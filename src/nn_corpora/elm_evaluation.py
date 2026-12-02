@@ -26,6 +26,8 @@ import copy
 
 import numpy as np
 
+from . import spec
+
 MARK = "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
 #: (A, Z) -> reason
 EXCLUDED_TARGETS: dict[tuple[int, int], str] = {
@@ -50,24 +52,25 @@ EXCLUDED_RECORDS: dict[tuple[str, float], str] = {
     ("13508002", 2.35): _RES.format(r="0.64 x"),
 }
 _D0049008_TRIPLET = (
-    "Carlson et al., NPA 249 (1975) 29 (EXFOR D0049008), 26Mg(p,n)26Al IAS (0.228 MeV) at 23 MeV: the IAS is one peak of "
-    "a 5+ (g.s.) / 0+ (0.228) / 3+ (0.418) triplet spaced 228 and 189 keV, fitted at 50-200 keV resolution; EXFOR "
-    "tabulates the three levels separately. Review: elm/calibrations/elm_lane_light_s1/runs/stage2L/DATA_CHECK_pn.md "
-    "section 1 (2026-12-01; Kyle, 2026-12-01)")
+    "Carlson et al., NPA 249 (1975) 29 (EXFOR D0049008), 26Mg(p,n)26Al IAS (0.229 MeV) at 23 MeV: the IAS is one peak of "
+    "a 5+ (g.s.) / 0+ (0.229) / 3+ (0.418) triplet spaced 229 and 189 keV, fitted at 50-200 keV resolution; EXFOR "
+    "tabulates the three levels separately (Kyle, 2026-12-01; elm_lane_light_s1/runs/stage2L/DATA_CHECK_pn.md section "
+    "1 and REVIEW_nnd_pn_fixes.md M2)")
 #: (subentry, energy MeV, ex_energy MeV or None) -> (CM angles deg, reason): points removed from one record
 EXCLUDED_POINTS: dict[tuple, tuple[tuple[float, ...], str]] = {
-    ("D0049008", 23.0, 0.229): ((18.28, 26.1), "the 3+ (0.418 MeV) level was not fitted at these angles (EXFOR "
-                                                "tabulates no 3+ value there), so any 3+ yield is inside the IAS. "
-                                                + _D0049008_TRIPLET),
+    ("D0049008", 23.0, 0.229): ((18.28, 26.1), "the 3+ (0.418 MeV) was not fitted at these angles (EXFOR tabulates no "
+                                                "3+ value there), so any 3+ yield is inside the IAS; unresolved "
+                                                "5+ / 0+ / 3+ triplet, see the added-error note"),
 }
 #: (subentry, energy MeV, ex_energy MeV or None) -> (theta_min, theta_max deg CM, fraction, reason): an allowance
 #: fraction x |y| added in quadrature to y_err at theta_min <= theta <= theta_max
 ADDED_ERRORS: dict[tuple, tuple[float, float, float, str]] = {
-    ("D0049008", 23.0, 0.229): (10.0, 57.5, 0.30, (
-        "unresolved-triplet allowance 30 % at 10-57 deg: there the fitted 3+ is 30-50 % of the IAS and the 5+ "
-        "comparable (IAS / sum of the three 0.48-0.68), so the IAS / 3+ / 5+ partition is uncertain at that level; "
-        "the review's range is 25-35 %, 30 % its middle. 64-154 deg keep their errors (IAS errors 5-9 %, the "
-        "neighbours weaker relative to the IAS). " + _D0049008_TRIPLET)),
+    ("D0049008", 23.0, 0.229): (0.0, 180.0, 0.30, (
+        "unresolved-triplet allowance 30 % at every angle: where fitted, the 3+ is 21-116 % of the IAS (24-49 % at "
+        "10-57 deg) and the 5+ 18-129 % (about equal to the IAS at 110-126 and 154 deg); the IAS is 0.32-0.68 of the triplet "
+        "sum, least at back angles, so the partition is uncertain at the tens-of-per-cent level at all angles, "
+        "most at back angles where the stated errors (5-14 %) are smallest. 30 % is the middle of the data check's "
+        "25-35 %. " + _D0049008_TRIPLET)),
 }
 #: largest CM angle difference (deg) at which an EXCLUDED_POINTS angle is the record's point
 POINT_ANGLE_TOL = 0.06
@@ -162,8 +165,8 @@ def excluded_record(payload: dict) -> str | None:
 
 
 def apply(records, corpus: str, sector: str):
-    """Evaluate a sector's records (serialize.Record) of the ELM corpus; excluded records removed."""
-    if corpus != "elm":
+    """Evaluate a sector's records (serialize.Record) of an ELM-family corpus; excluded records removed."""
+    if corpus not in spec.ELM_CORPORA:
         return records
     out = []
     for r in records:

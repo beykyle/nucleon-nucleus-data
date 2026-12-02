@@ -55,7 +55,8 @@ def _d0049008(x, y, e):
 
 
 def test_d0049008_triplet_points_and_allowance():
-    """26Mg IAS at 23 MeV (DATA_CHECK_pn.md section 1): 18.28 and 26.1 deg removed; 30 % in quadrature at 10-57 deg."""
+    """26Mg IAS at 23 MeV (DATA_CHECK_pn.md section 1; Kyle 2026-12-01): 18.28 and 26.1 deg removed; 30 % in
+    quadrature at every remaining angle."""
     x = [10.45, 18.28, 26.1, 33.89, 57.13, 64.8]
     y = [1.0, 1.0, 1.0, 2.0, 1.0, 1.0]
     e = [0.18, 0.06, 0.2, 0.34, 0.07, 0.05]
@@ -63,7 +64,8 @@ def test_d0049008_triplet_points_and_allowance():
     d = p["data"]
     assert d["x"] == [10.45, 33.89, 57.13, 64.8]
     assert d["y_err_before_added_error"] == pytest.approx([0.18, 0.34, 0.07, 0.05])
-    assert d["y_err"] == pytest.approx([np.hypot(0.18, 0.3), np.hypot(0.34, 0.6), np.hypot(0.07, 0.3), 0.05])
+    assert d["y_err"] == pytest.approx([np.hypot(0.18, 0.3), np.hypot(0.34, 0.6), np.hypot(0.07, 0.3),
+                                        np.hypot(0.05, 0.3)])
     assert any("removed 2 point(s)" in n for n in p["notes"]) and any("added error 30 %" in n for n in p["notes"])
     # idempotent, and other final states / energies of the subentry untouched
     assert elm_evaluation.evaluate(copy.deepcopy(p), "charge_exchange", (26, 12)) == p

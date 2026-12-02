@@ -84,17 +84,17 @@ def query_elastic(projectile: tuple[int, int], quantities: tuple[str, ...],
     }
 
 
-def query_pn(targets, einc_range, ias_window: float, vocal: bool = False) -> dict:
+def query_pn(targets, einc_range, ias_window: float, vocal: bool = False, ex_ias: dict | None = None) -> dict:
     """Query EXFOR for (p,n) scattering to the isobaric analog state.
 
     The analog state is selected by a window on the residual excitation energy rather
     than by ``elastic_only``. Entries that report the excitation energy some other way
     -- via a Q value, a level number, an analog-state number -- fall outside the window
-    and are re-added by hand in the notebook.
+    and are re-added by hand in the notebook. ``ex_ias``: {(A, Z): Ex MeV}, default spec.ELM_EX_IAS.
     """
     data = {}
     for (A, Z) in targets:
-        ex = spec.ELM_EX_IAS[(A, Z)]
+        ex = (spec.ELM_EX_IAS if ex_ias is None else ex_ias)[(A, Z)]
         settings = {
             "Einc_range": list(einc_range),
             "Ex_range": [ex - ias_window, ex + ias_window],
@@ -228,14 +228,17 @@ def apply_uncertainty_transplant(data: dict, result: ElmSectorResult) -> None:
 
 def finalize(data: dict, sector: str, projectile: str, result: ElmSectorResult,
              default_norm_err: float = munge.DEFAULT_SYSTEMATIC_NORM_ERR,
-             min_points: int = spec.ELM_MIN_NUM_PTS) -> None:
-    """Munge and serialize every measurement of one ELM sector."""
+             min_points: int = spec.ELM_MIN_NUM_PTS, corpus: str = "elm") -> None:
+    """Munge and serialize every measurement of one sector of an ELM-family corpus (spec.ELM_CORPORA)."""
+    if corpus not in spec.ELM_CORPORA:
+        raise ValueError(f"{corpus!r} is not an ELM-family corpus")
     for target, multi in data.items():
         for quantity, entries in multi.data.items():
             for entry_id, entry in entries.entries.items():
                 citation = entry.meta.citation() if entry.meta is not None else ""
+                merge_pointer_sets(entry, result)
                 for measurement in list(entry.measurements):
-                    why = (author_errors.drop_reason(str(measurement.subentry), "elm")
+                    why = (author_errors.drop_reason(str(measurement.subentry), corpus)
                            or _munge_one(measurement, sector, target, projectile, quantity,
                                          default_norm_err, min_points))
                     if why is not None:
@@ -246,7 +249,7 @@ def finalize(data: dict, sector: str, projectile: str, result: ElmSectorResult,
                     # quasi-elastic flag is applied here rather than in retrieve.
                     _flag_summed_scattering(measurement, entry_id)
                     result.records.append(serialize.to_record(
-                        measurement, corpus="elm", sector=sector,
+                        measurement, corpus=corpus, sector=sector,
                         projectile=projectile, target=target, citation=citation,
                     ))
                 # cite only entries that still contribute data
@@ -275,20 +278,120 @@ def has_several_pointers(subentry: str) -> bool:
     return len({key[2].strip() for key in errors.data_sets_for(sub[:5], sub)}) > 1
 
 
+#: value columns of an EXFOR data set (not limits, not errors)
+_VALUE_LABELS = ("DATA", "DATA-CM")
+_EN_SCALE = {"MEV": 1.0, "KEV": 1e-3, "EV": 1e-6}
+#: largest angle difference (deg) at which a measurement row is the EXFOR row
+POINTER_ANGLE_TOL = 0.05
+
+
+def _row_angle(labels, units, row) -> float | None:
+    for i, lab in enumerate(labels):
+        if row[i] is None:
+            continue
+        if lab.startswith("ANG"):
+            return float(row[i])
+        if lab.startswith("COS"):
+            return float(np.degrees(np.arccos(np.clip(row[i], -1.0, 1.0))))
+    return None
+
+
+def pointer_split_angles(subentry: str, energy: float | None) -> tuple[list[float], list[float]]:
+    """(angles of rows another pointer fills and some pointer leaves blank, angles of rows no pointer fills), at one
+    incident energy (rows of other energies ignored, where the table has an EN column), from the raw EXFOR table."""
+    sub = str(subentry)
+    sets = list(errors.data_sets_for(sub[:5], sub).values())
+    split, empty = [], []
+    if len(sets) < 2:
+        return split, empty
+    n = min(len(ds.data) for ds in sets)
+    for r in range(n):
+        ref = sets[0]
+        row = ref.data[r]
+        if energy is not None and "EN" in ref.labels:
+            i = ref.labels.index("EN")
+            scale = _EN_SCALE.get(str(ref.units[i]).upper())
+            if row[i] is not None and scale is not None and \
+                    abs(float(row[i]) * scale - float(energy)) > 1e-3 * max(1.0, abs(float(energy))):
+                continue
+        angle = _row_angle(ref.labels, ref.units, row)
+        if angle is None:
+            continue
+        filled = [any(ds.data[r][i] is not None for i, lab in enumerate(ds.labels) if lab in _VALUE_LABELS)
+                  for ds in sets]
+        if any(filled) and not all(filled):
+            split.append(angle)
+        elif not any(filled):
+            empty.append(angle)
+    return split, empty
+
+
 def drop_other_pointers_rows(measurement) -> int:
     """Remove the rows of a multi-pointer subentry that belong to another of its data sets (munge.drop_blank_rows).
 
-    Only for subentries with several pointers: a blank value in a single data set means something else (e.g. an
-    upper limit in DATA-MAX, 11319002 at 3.51 MeV), and such sets are left to the uncertainty checks as before.
+    A row is removed only if its value is blank here and, in the raw EXFOR table, another pointer's value column is
+    filled on that row (matched by angle, at the measurement's energy). A blank value that no pointer fills (e.g. an
+    upper limit in DATA-MAX), and every blank in a single-pointer subentry (11319002 at 3.51 MeV), stay, so the
+    uncertainty checks treat such sets as before.
     """
-    if np.all(np.isfinite(np.asarray(measurement.y, dtype=float))) or not has_several_pointers(measurement.subentry):
+    y = np.asarray(measurement.y, dtype=float)
+    if np.all(np.isfinite(y)) or not has_several_pointers(measurement.subentry):
         return 0
-    return munge.drop_blank_rows(measurement)
+    split, empty = pointer_split_angles(measurement.subentry, getattr(measurement, "Einc", None))
+    x = np.asarray(measurement.x, dtype=float)
+
+    def near(a, angles):
+        return any(abs(a - b) <= POINTER_ANGLE_TOL for b in angles)
+
+    eligible = np.array([not np.isfinite(v) and near(a, split) and not near(a, empty) for a, v in zip(x, y)])
+    return munge.drop_blank_rows(measurement, only=eligible)
+
+
+def _level(measurement):
+    ex = getattr(measurement, "Ex", None)
+    return None if ex is None or not np.isfinite(float(ex)) else round(float(ex), 6)
+
+
+def merge_pointer_sets(entry, result: ElmSectorResult) -> None:
+    """Split a multi-pointer subentry's rows by data set, then merge sets that are one measurement (Kyle, 2026-12-01).
+
+    Each measurement first loses the rows another pointer fills (``drop_other_pointers_rows``). Measurements of one
+    subentry that lost such rows and agree in quantity, incident energy, final-state level, units and reported
+    normalisation are the same observable split across pointers (E1667006, Jon et al. 26Mg(p,n) IAS at 35 MeV: "1st
+    / 2nd data set" of one figure on interleaved angles): they become one record, sorted by angle, so they share one
+    normalisation. Sets of different quantities sharing rows (Fricke O0393: sigma and Ay) stay separate.
+    """
+    groups: dict[tuple, list] = {}
+    for m in entry.measurements:
+        if drop_other_pointers_rows(m):
+            key = (str(m.subentry), m.quantity, round(float(m.Einc), 6), _level(m), m.x_units, m.y_units,
+                   float(m.systematic_norm_err), float(m.systematic_offset_err))
+            groups.setdefault(key, []).append(m)
+    for key, ms in groups.items():
+        if len(ms) < 2:
+            continue
+        first = ms[0]
+        x = np.concatenate([m.x for m in ms])
+        order = np.argsort(x, kind="stable")
+        for attr in ("x", "x_err", "y", "statistical_err"):
+            setattr(first, attr, np.concatenate([np.asarray(getattr(m, attr)) for m in ms])[order])
+        first.rows = int(x.size)
+        notes = []
+        for m in ms:
+            for n in (getattr(m, "notes", None) or []):
+                if n not in notes and "blank value" not in n:
+                    notes.append(n)
+        first.notes = notes
+        munge.note(first, f"merged {len(ms)} data sets (EXFOR pointers) of this subentry, each on the rows it fills, "
+                          "into one record: same quantity, energy and level, one normalisation")
+        for m in ms[1:]:
+            entry.measurements.remove(m)
+        result.repaired.append(f"{key[0]}: {len(ms)} pointer data sets at {key[2]:g} MeV merged into one record "
+                               f"({first.rows} points)")
 
 
 def _munge_one(measurement, sector, target, projectile_name, quantity,
                default_norm_err, min_points) -> str | None:
-    drop_other_pointers_rows(measurement)
     if munge.is_too_sparse(measurement, min_points):
         return (f"only {measurement.rows} scattering angle(s); too sparse to constrain "
                 "an optical potential")

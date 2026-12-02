@@ -32,8 +32,12 @@ data audit of the ELM-Lane calibration (`elm/calibrations/elm_lane/DATA_AUDIT.md
   `data.y_err_before_floor`, and `elm_evaluation.revert` restores them. `scripts/curate_sm3.py` does this, so sm3
   keeps the published errors.
 - **Point-level choices for single records** (2026-12-01; `EXCLUDED_POINTS`, `ADDED_ERRORS`): points removed, and an
-  error allowance added in quadrature over an angle range (errors before it in `data.y_err_before_added_error`;
-  `revert` does not undo it). So far only elm_light's D0049008 (26Mg IAS, unresolved triplet; ELM_LIGHT_DATA.md §7 on the elm-light branches); no data/elm record matches it.
+  error allowance added in quadrature over an angle range (all angles for D0049008) (errors before it in
+  `data.y_err_before_added_error`; `revert` does not undo it). So far only elm_light's D0049008 (26Mg IAS, unresolved
+  triplet; ELM_LIGHT_DATA.md §7); no data/elm record matches it.
+- **Pointer data sets** (`elm_curate.merge_pointer_sets`, 2026-12-01): rows of a multi-pointer subentry that another
+  pointer fills are removed from each set, and sets of one observable are merged (ELM_LIGHT_DATA.md §7). In data/elm
+  this added Greenlees O0393005/007 σ and O0393005/007/008 Ay (section 4).
 - **Marker:** each record is marked `elm-evaluation v1`, which makes the step idempotent.
 
 The same audit removed sets from every evaluated corpus (AUTHOR_UNCERTAINTIES.md §6): the Van Oers digitised
