@@ -41,13 +41,13 @@ same pipeline as KDUQ, CHUQ and Test, with an optional evaluated copy:
 | corpus | sector | measurements | data points | EXFOR entries | coverage |
 |---|---|---:|---:|---:|---:|
 | elm | charge exchange | 30 | 614 | 7 | — |
-| elm | elastic ay | 105 | 2978 | 39 | — |
-| elm | elastic diff xs | 578 | 11765 | 91 | — |
-| elm | elastic diff xs direct | 578 | 11765 | 91 | — |
+| elm | elastic ay | 108 | 3076 | 40 | — |
+| elm | elastic diff xs | 580 | 11880 | 91 | — |
+| elm | elastic diff xs direct | 580 | 11880 | 91 | — |
 | elm | neutron total | 13 | 25799 | 9 | — |
 | elm | proton reaction | 15 | 73 | 7 | — |
 | elm | proton reaction direct | 15 | 73 | 7 | — |
-| elm_light | charge exchange | 13 | 163 | 4 | — |
+| elm_light | charge exchange | 14 | 185 | 4 | — |
 | elm_light | elastic ay | 505 | 8121 | 73 | — |
 | elm_light | elastic diff xs | 4653 | 48706 | 210 | — |
 | elm_light | elastic diff xs direct | 4653 | 48706 | 210 | — |

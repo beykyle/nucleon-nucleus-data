@@ -199,7 +199,7 @@ class TestPointerDataSets:
         assert np.all(np.isfinite(ms[0].y)) and np.all(ms[0].statistical_err > 0) and np.all(np.diff(ms[0].x) > 0)
 
     def test_row_sharing_sets_of_two_observables(self):
-        """Fricke O0393005: sigma (pointer 1) on 59 rows, one blank; Ay (pointer 2) on every other row. Only rows the
+        """Greenlees O0393005: sigma (pointer 1) on 59 rows, one blank; Ay (pointer 2) on every other row. Only rows the
         other pointer fills are blank-and-split; none is blank in both."""
         from nn_corpora import elm_curate
 

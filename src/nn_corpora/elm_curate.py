@@ -359,7 +359,7 @@ def merge_pointer_sets(entry, result: ElmSectorResult) -> None:
     subentry that lost such rows and agree in quantity, incident energy, final-state level, units and reported
     normalisation are the same observable split across pointers (E1667006, Jon et al. 26Mg(p,n) IAS at 35 MeV: "1st
     / 2nd data set" of one figure on interleaved angles): they become one record, sorted by angle, so they share one
-    normalisation. Sets of different quantities sharing rows (Fricke O0393: sigma and Ay) stay separate.
+    normalisation. Sets of different quantities sharing rows (Greenlees O0393: sigma and Ay) stay separate.
     """
     groups: dict[tuple, list] = {}
     for m in entry.measurements:

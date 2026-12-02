@@ -331,12 +331,12 @@ Other subentries with blank values in a multi-pointer subentry, checked over bot
 review's whole-database scan found no others among dropped sets):
 - elm_light: C1978009 (natC(p,p) 30.6 MeV, plus / minus angles) and C1862002: their values also lack errors at most
   rows, so they stay dropped. No other light set changes.
-- data/elm (not rebuilt here; a rerun of the notebooks picks it up): Fricke O0393005 (64Ni, 9.69 MeV), O0393007 (90Zr,
-  9.7 MeV) and O0393008 (120Sn, 9.7 MeV). Not interleaved: σ (pointer 1) and Ay (pointer 2) share the rows, Ay on every
-  other angle, σ blank at one row of 005 and 007. Different quantities, so not merged. Today data/elm has only
-  O0393008 σ; the fix would add O0393005 σ (58 points) and Ay (28), O0393007 σ (57) and Ay (42), and O0393008 Ay (28).
-  To check then: O0393007 σ at 88.0° has a 0.17 % error (0.15 on 89.4 mb/sr; neighbours 1.3-1.4, likely a typo for
-  1.5); the 2 % floor covers it.
+- data/elm: Greenlees O0393005 (64Ni, 9.69 MeV), O0393007 (90Zr, 9.7 MeV) and O0393008 (120Sn, 9.7 MeV). Not
+  interleaved: σ (pointer 1) and Ay (pointer 2) share the rows, Ay on every other angle, σ blank at one row of 005 and
+  007. Different quantities, so not merged. data/elm was rebuilt with this fix: it adds O0393005 σ (58 points) and Ay
+  (28), O0393007 σ (57) and Ay (42), and O0393008 Ay (28) (O0393008 σ was already in). The O0393007 σ errors at 88.0°
+  and 90.5° (0.15 and 0.14 mb/sr, 0.17 %, against 1.6-1.9 % for the neighbours) are corrected to 1.5 and 1.4 mb/sr,
+  and the O0393005 σ at 50.7° to 186 mb/sr; see ELM_CALIBRATION_DATA.md §4.
 
 **D0049008 flagged (unresolved triplet).** Carlson et al., NPA 249, 29 (1975), 26Mg IAS at 23 MeV: the IAS is one peak
 of a 5+ (g.s.) / 0+ (0.229) / 3+ (0.418) triplet spaced 229 and 189 keV, fitted at 50-200 keV resolution; EXFOR
