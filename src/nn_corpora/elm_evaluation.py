@@ -12,6 +12,10 @@ calibration reading ``data/elm`` uses exactly this data:
    they cross zero, so a relative floor is meaningless there. The errors before the floor are kept in
    ``data["y_err_before_floor"]`` (only for records the floor changed), so a derived corpus that must stay faithful to
    the published errors (sm3) can undo the step (``revert``).
+3. Point-level choices for single records, applied before the floor: points removed (``EXCLUDED_POINTS``) and an
+   added per-point error allowance, in quadrature, over an angle range (``ADDED_ERRORS``), for a systematic the
+   published errors do not carry. The errors before the allowance are kept in ``data["y_err_before_added_error"]``.
+   ``revert`` does not undo these (they are calibration choices about the data, not the floor).
 
 Every record this step touches gets ``MARK`` as a note, and a record already carrying it is returned unchanged, so the
 step is idempotent. The audit behind these choices: elm/calibrations/elm_lane/DATA_AUDIT.md (2026-10-14).
@@ -45,6 +49,28 @@ EXCLUDED_RECORDS: dict[tuple[str, float], str] = {
         (1.749, 1.69))},
     ("13508002", 2.35): _RES.format(r="0.64 x"),
 }
+_D0049008_TRIPLET = (
+    "Carlson et al., NPA 249 (1975) 29 (EXFOR D0049008), 26Mg(p,n)26Al IAS (0.228 MeV) at 23 MeV: the IAS is one peak of "
+    "a 5+ (g.s.) / 0+ (0.228) / 3+ (0.418) triplet spaced 228 and 189 keV, fitted at 50-200 keV resolution; EXFOR "
+    "tabulates the three levels separately. Review: elm/calibrations/elm_lane_light_s1/runs/stage2L/DATA_CHECK_pn.md "
+    "section 1 (2026-12-01; Kyle, 2026-12-01)")
+#: (subentry, energy MeV, ex_energy MeV or None) -> (CM angles deg, reason): points removed from one record
+EXCLUDED_POINTS: dict[tuple, tuple[tuple[float, ...], str]] = {
+    ("D0049008", 23.0, 0.229): ((18.28, 26.1), "the 3+ (0.418 MeV) level was not fitted at these angles (EXFOR "
+                                                "tabulates no 3+ value there), so any 3+ yield is inside the IAS. "
+                                                + _D0049008_TRIPLET),
+}
+#: (subentry, energy MeV, ex_energy MeV or None) -> (theta_min, theta_max deg CM, fraction, reason): an allowance
+#: fraction x |y| added in quadrature to y_err at theta_min <= theta <= theta_max
+ADDED_ERRORS: dict[tuple, tuple[float, float, float, str]] = {
+    ("D0049008", 23.0, 0.229): (10.0, 57.5, 0.30, (
+        "unresolved-triplet allowance 30 % at 10-57 deg: there the fitted 3+ is 30-50 % of the IAS and the 5+ "
+        "comparable (IAS / sum of the three 0.48-0.68), so the IAS / 3+ / 5+ partition is uncertain at that level; "
+        "the review's range is 25-35 %, 30 % its middle. 64-154 deg keep their errors (IAS errors 5-9 %, the "
+        "neighbours weaker relative to the IAS). " + _D0049008_TRIPLET)),
+}
+#: largest CM angle difference (deg) at which an EXCLUDED_POINTS angle is the record's point
+POINT_ANGLE_TOL = 0.06
 REL_ERR_FLOOR = 0.02
 #: sectors the relative error floor applies to (cross sections, not analysing powers)
 FLOOR_SECTORS = {"elastic_diff_xs", "charge_exchange", "neutron_total", "proton_reaction"}
@@ -57,6 +83,8 @@ def evaluate(payload: dict, sector: str, target: tuple[int, int]) -> dict | None
         return None
     if MARK in (payload.get("notes") or []):
         return payload
+    _exclude_points(payload)
+    _add_errors(payload)
     if sector in FLOOR_SECTORS:
         data = payload["data"]
         y = np.asarray(data["y"], dtype=float)
@@ -71,6 +99,56 @@ def evaluate(payload: dict, sector: str, target: tuple[int, int]) -> dict | None
                 "(ELM calibration evaluation; errors before the floor in data.y_err_before_floor)")
     payload.setdefault("notes", []).append(MARK)
     return payload
+
+
+def _point_key(payload: dict, table: dict):
+    sub, energy, ex = str(payload.get("EXFORAccessionNumber", ""))[:8], payload.get("energy"), payload.get("ex_energy")
+    for key in table:
+        s, e, x = key
+        if s == sub and energy is not None and abs(float(energy) - e) < 1e-3 and \
+                ((x is None and ex is None) or (x is not None and ex is not None and abs(float(ex) - x) < 1e-3)):
+            return key
+    return None
+
+
+def _exclude_points(payload: dict) -> None:
+    key = _point_key(payload, EXCLUDED_POINTS)
+    if key is None:
+        return
+    angles, why = EXCLUDED_POINTS[key]
+    data = payload["data"]
+    x = np.asarray(data["x"], dtype=float)
+    drop = np.zeros(x.size, bool)
+    for a in angles:
+        hit = np.abs(x - a) <= POINT_ANGLE_TOL
+        if not hit.any():
+            raise ValueError(f"{key}: no point at {a} deg to remove (EXFOR changed?)")
+        drop |= hit
+    for k, v in list(data.items()):
+        if isinstance(v, list) and len(v) == x.size:
+            data[k] = [u for u, d in zip(v, drop) if not d]
+    payload.setdefault("notes", []).append(
+        f"removed {int(drop.sum())} point(s) at {', '.join(f'{a:g}' for a in angles)} deg (ELM calibration "
+        f"evaluation): {why}")
+
+
+def _add_errors(payload: dict) -> None:
+    key = _point_key(payload, ADDED_ERRORS)
+    if key is None:
+        return
+    lo, hi, frac, why = ADDED_ERRORS[key]
+    data = payload["data"]
+    x = np.asarray(data["x"], dtype=float)
+    y = np.asarray(data["y"], dtype=float)
+    e = np.asarray(data["y_err"], dtype=float)
+    on = (x >= lo) & (x <= hi)
+    if not on.any():
+        raise ValueError(f"{key}: no point in {lo}-{hi} deg for the added error (EXFOR changed?)")
+    data["y_err_before_added_error"] = e.tolist()
+    data["y_err"] = np.where(on, np.hypot(e, frac * np.abs(y)), e).tolist()
+    payload.setdefault("notes", []).append(
+        f"added error {100 * frac:g} % x |y| in quadrature at {int(on.sum())} of {x.size} points, {lo:g}-{hi:g} deg "
+        f"(ELM calibration evaluation; errors before it in data.y_err_before_added_error): {why}")
 
 
 def excluded_record(payload: dict) -> str | None:
