@@ -135,3 +135,18 @@ def test_integral_normalisations_and_systematics():
             assert np.all(e > 0.004), sub  # ERR-S (+) ERR-SYS, ERR-SYS alone ~0.5 %
             seen.add(sub[:5])
     assert {"13569010", "13569018", "D0356006", "O0341", "O0081", "14661"} <= seen
+
+
+def test_shared_row_pointers_restored():
+    """Greenlees et al., PRC 3, 1231 (1971), p + 64Ni/90Zr/120Sn at 9.7 MeV (O0393005/007/008): sigma (pointer 1) and
+    Ay (pointer 2) share the DATA rows, Ay on every other row and sigma blank on one row. Before the interleaved-pointer
+    fix the blank cells (NaN value, zero error) dropped the set whole; now each set keeps exactly its own rows."""
+    counts = {}
+    for path, rec in _elm_records():
+        sub = str(rec["EXFORAccessionNumber"])
+        if sub in ("O0393005", "O0393007", "O0393008"):
+            counts[(path.parent.name, sub)] = len(rec["data"]["x"])
+            assert np.all(np.isfinite(rec["data"]["y"])) and np.all(np.asarray(rec["data"]["y_err"]) > 0)
+    assert counts == {(s, sub): n for sub, (nxs, nay) in {"O0393005": (58, 28), "O0393007": (57, 42),
+                                                          "O0393008": (33, 28)}.items()
+                      for s, n in (("elastic_diff_xs", nxs), ("elastic_diff_xs_direct", nxs), ("elastic_ay", nay))}

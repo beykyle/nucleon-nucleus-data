@@ -148,3 +148,47 @@ uv run python scripts/talys_compound.py apply --sector proton_reaction
   subtraction on a synthetic case.
 - [tests/test_elm_evaluation.py](../tests/test_elm_evaluation.py): the floor, exclusions, idempotency, `revert`,
   the drops, and Rapaport's total.
+
+## 4. Several data sets in one DATA table (2026-12-01)
+
+One EXFOR subentry can hold several data sets, one per REACTION pointer (`DATA 1`, `DATA 2`, ...), in one DATA
+table. `exfor_tools` splits the table by pointer but keeps every row in every set: a row where a set's cell is blank
+comes through with a NaN value and a zero error (blank error cell). The error checks then dropped such a set whole.
+The fix (cherry-picked from elm-light-pn-fixes fe38be3, where it restored E1667006, 26Mg(p,n) IAS):
+`munge.drop_blank_rows`, called by `elm_curate.drop_other_pointers_rows` before the checks, removes the blank-value
+rows, and only in subentries with more than one pointer. A blank value in a single-pointer set (e.g. an upper limit)
+is left to the checks as before. Each removal is noted on the record.
+
+**Rebuild of `data/elm`** (branch elm-heavy-pointer-fix, from 6f9ace3; notebooks `elastic_diff_xs`, `elastic_ay`,
+`charge_exchange` re-run on X4-2025-12-31 with exfor_tools 1.3.dev11+gc623ddd6d, the repository's
+`external/exfor_tools` copy; the integral sectors do not go through this step and were not re-run). The only data
+change is one EXFOR entry, O0393 (Greenlees, Poppe, Sievers and Watson, PRC 3, 1231 (1971), p elastic at 9.7 MeV).
+There σ (pointer 1) and Ay (pointer 2) share the angle rows: σ fills (nearly) every row and Ay every other row (every
+row up to 85.5° for 90Zr), with σ blank on one row of 64Ni (120.8°) and 90Zr (85.5°).
+
+| subentry | target, E | added | before |
+|---|---|---|---|
+| O0393005 | 64Ni, 9.69 MeV | σ/σ_R 58 points (and its `_direct` copy), Ay 28 points | neither |
+| O0393007 | 90Zr, 9.7 MeV | σ/σ_R 57 points (and its `_direct` copy), Ay 42 points | neither |
+| O0393008 | 120Sn, 9.7 MeV | Ay 28 points | σ (33 points, no blank σ cell) already in |
+
+Every other record of `data/elm` is unchanged (record by record against 6f9ace3). The values match the EXFOR
+table (Ay and angles exactly; σ/σ_R at the published relative errors). Charge exchange: unchanged (no heavy (p,n)
+subentry has this layout).
+
+**Compound elastic.** The TALYS cache had no p + 64Ni at 9.69 MeV or p + 90Zr at 9.7 MeV. Both systems were re-run
+with the same TALYS build (49ef834) on their previous energies plus the new one: the previous energies' rows came
+back byte-identical, so the cache only gains the two energies. CE is small here: median `ce_fraction_model` 7e-4
+(64Ni) and 7e-3 (90Zr), largest 0.009 and 0.07 (back angles). The Ay sets get no CE correction (no `_direct` copy
+of `elastic_ay`, as for every Ay set).
+
+**Flags for the calibrations (not changed in the data):**
+- **O0393005 (64Ni) at 50.7°:** σ = 2.86E+02 mb/sr between 2.75E+02 (48.2°) and 1.41E+02 (53.2°), i.e. σ/σ_R 0.852
+  between 0.678 and 0.503, 16–18 standard deviations (2 % floor) off the angular trend (about 0.58 interpolated). Benveniste et al.'s
+  9.6 MeV set (O0432003), scaled to Greenlees at 40.6°, gives 0.55 there, which 1.86E+02 would match. A likely
+  transcription error in EXFOR or the paper; a candidate for `EXCLUDED_POINTS` (PI decision).
+- **O0393007 (90Zr) at 88.0° and 90.5°:** ERR-T 0.15 and 0.14 mb/sr on 89.4 and 81.2 mb/sr (0.17 %) between
+  neighbours at 1.6–1.9 %; likely 1.5 and 1.4. The 2 % floor raises both to 2 %; a corpus that reverts the floor
+  (sm3) would carry them as published.
+- **Ay:** the ELM-Lane likelihood does not read `elastic_ay` (its sectors are `elastic_diff_xs_direct`,
+  `charge_exchange`, `neutron_total`, `proton_reaction_direct`), so the three Ay sets are recorded but unused there.
