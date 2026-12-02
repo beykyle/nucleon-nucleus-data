@@ -20,7 +20,7 @@ import numpy as np
 from exfor_tools import curate as exfor_curate
 from exfor_tools.reaction import Reaction
 
-from . import author_errors, elm, munge, retrieve, serialize, spec
+from . import author_errors, elm, errors, munge, retrieve, serialize, spec
 from .kinematics import lab_to_cm_angle_elastic
 
 #: ELM sector -> (quantities, process, output directory name).
@@ -271,8 +271,26 @@ def _flag_summed_scattering(measurement, entry_id: str) -> None:
                f"corpus counts it as elastic, and it is kept on that basis")
 
 
+def has_several_pointers(subentry: str) -> bool:
+    """Whether the subentry's DATA table holds more than one data set (pointers 1, 2, ...)."""
+    sub = str(subentry)
+    return len({key[2].strip() for key in errors.data_sets_for(sub[:5], sub)}) > 1
+
+
+def drop_other_pointers_rows(measurement) -> int:
+    """Remove the rows of a multi-pointer subentry that belong to another of its data sets (munge.drop_blank_rows).
+
+    Only for subentries with several pointers: a blank value in a single data set means something else (e.g. an
+    upper limit in DATA-MAX, 11319002 at 3.51 MeV), and such sets are left to the uncertainty checks as before.
+    """
+    if np.all(np.isfinite(np.asarray(measurement.y, dtype=float))) or not has_several_pointers(measurement.subentry):
+        return 0
+    return munge.drop_blank_rows(measurement)
+
+
 def _munge_one(measurement, sector, target, projectile_name, quantity,
                default_norm_err, min_points) -> str | None:
+    drop_other_pointers_rows(measurement)
     if munge.is_too_sparse(measurement, min_points):
         return (f"only {measurement.rows} scattering angle(s); too sparse to constrain "
                 "an optical potential")

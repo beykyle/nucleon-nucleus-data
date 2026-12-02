@@ -12,7 +12,7 @@ EXFOR X4-2025-12-31
 | O_18 | 43/484 | 14/236 | — | — | — | 4/528 | — |
 | Ne_20 | 2/37 | 22/455 | — | 3/53 | — | 1/99 | 1/5 |
 | Mg_24 | 2/21 | 119/1928 | 1/10 | 114/1613 | — | 1/1600 | 1/7 |
-| Mg_26 | 1/23 | 101/613 | — | 1/25 | 1/19 | — | — |
+| Mg_26 | 1/23 | 101/613 | — | 1/25 | 3/41 | — | — |
 | Si_28 | 2586/21505 | 284/2960 | 5/85 | 69/1393 | — | 33/40395 | 3/60 |
 | Si_30 | — | 1/28 | — | 1/28 | 1/13 | — | — |
 | S_32 | 53/912 | 16/204 | 4/75 | 3/55 | — | 30/5242 | — |
@@ -1099,8 +1099,8 @@ elm_light/elastic_ay
 
 elm_light/charge_exchange
   targets                6
-  measurements           13
-  data points            163
+  measurements           15
+  data points            185
   excluded
     dXS/dA E1667 (O_18): sums the unresolved 18F quartet at 0.937 (3+), 1.042 (0+ IAS), 1.081 (0-) and 1.121 (5+) MeV, so it is not the analog transition alone
     dXS/dA E1673 (O_18): the 1.0 MeV group is the same unresolved quartet, and most points carry no uncertainty
@@ -1122,8 +1122,6 @@ elm_light/charge_exchange
     C1523005: one or more uncertainties below the dXS/dA floor 1e-09
     E1486002: one or more uncertainties below the dXS/dA floor 1e-09
     E1360003: one or more uncertainties below the dXS/dA floor 1e-09
-    E1667006: one or more uncertainties below the dXS/dA floor 1e-09
-    E1667006: one or more uncertainties below the dXS/dA floor 1e-09
   dropped as too sparse to constrain an optical potential (< 5 angles): 1 measurements of 1 subentries
     C0807002: 1
 
@@ -1359,4 +1357,4 @@ elm_light/proton_reaction
 
   none
 
-5441 records; 0 likely-duplicate pairs to review
+5443 records; 0 likely-duplicate pairs to review

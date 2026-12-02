@@ -94,7 +94,7 @@ writes `data/elm_light/<sector>/` through the author-error and ELM evaluations (
   agreeing to < 3 %; Kyle chose to drop all possible duplicates, so each pair lost one record (below). The check
   compares angular distributions from different entries only, not σ_tot sets or subentries of one entry.
 
-Records (sets / points; σ_tot and σ_R energy points), after all drops (2026-11-11):
+Records (sets / points; σ_tot and σ_R energy points), after all drops (2026-11-11; 26Mg pn 2026-12-01, §7):
 
 | target | nn | pp | nAy | pAy | pn | σtot | σR |
 |---|---|---|---|---|---|---|---|
@@ -104,7 +104,7 @@ Records (sets / points; σ_tot and σ_R energy points), after all drops (2026-11
 | 18O | 43/484 | 13/230 | — | — | — | 4/528 | — |
 | 20Ne | — | 12/316 | — | 1/26 | — | — | 1/5 |
 | 24Mg | 5/91 | 120/1937 | 1/10 | 115/1624 | — | 1/1600 | 1/7 |
-| 26Mg | 1/23 | 101/613 | — | 1/25 | 1/19 | — | — |
+| 26Mg | 1/23 | 101/613 | — | 1/25 | 3/41 | — | — |
 | 28Si | 13/271 | 70/905 | 2/31 | 16/325 | — | 2/10605 | 1/1 |
 | 30Si | — | 1/28 | — | 1/28 | 1/13 | — | — |
 | 32S | 18/401 | 16/204 | 4/75 | 1/23 | — | 1/1913 | — |
@@ -289,3 +289,42 @@ An adversarial review of the calibration's training sets at the ELM-Lane prior c
   column the same way.
 Calibration-level choices from the same review (14C(p,n) below 14 MeV, F1068007, elastic anchors, Pruitt
 normalisation groups) live in the calibration (`calibrations/elm_lane_light/README.md`); the corpus keeps those data.
+
+## 7. 26Mg (p,n) IAS: E1667006 restored, D0049008 flagged (Kyle, 2026-12-01)
+
+From the stage-2L (p,n) data check (elm/calibrations/elm_lane_light_s1/runs/stage2L/DATA_CHECK_pn.md, §§ summary and 1).
+
+**E1667006 restored: a parsing bug, not the data.** Jon et al., PRC 56, 900 (1997), 26Mg(p,n)26Al IAS (0.228 MeV) at
+35 MeV, the same Tohoku experiment as E1667009 (34S, 160 keV FWHM). The subentry holds two data sets (REACTION
+pointers 1 and 2, "1st / 2nd data set", from the paper's Fig. 6) on interleaved angles: every DATA row fills only one
+set's DATA-CM / DATA-ERR columns. `exfor_tools` splits the table by pointer but keeps all 24 rows in each set, the
+other set's rows with a NaN value and, since blank error cells are read as 0, a zero error; the 1e-9 error floor
+(`elm_curate._munge_one`) then dropped both sets whole ("uncertainties below the dXS/dA floor"). Fix
+(`elm_curate.drop_other_pointers_rows` -> `munge.drop_blank_rows`): in a subentry with several pointers, rows with a
+blank value are removed from each set before the checks. Rows with a value but no error still drop a set; a blank value
+in a single-pointer subentry (11319002 at 3.51 MeV, natC(n,n): an upper limit in DATA-MAX) is left as before. The two
+records (12 + 12 points, 0-122 deg) show the ΔL = 0 IAS shape: 2.72 mb/sr at 0°, minimum 1.07 at 15.6°, second maximum
+1.64-1.65 at 31-36°, falling to 0.015 mb/sr at 122°; errors 2.5-38 % (DATA-ERR, "no information on source"), the
+5 % default normalisation as E1667009. Tests: `test_munge.TestBlankRows`, `test_interleaved_pointers_restored`, and
+`test_records_unique` now keys angular records by their angles (one subentry, two pointers, one energy).
+
+Other subentries with the same pattern (blank values in a multi-pointer subentry), checked over both ELM queries
+(EXFOR X4-2025-12-31):
+- elm_light: C1978009 (natC(p,p) 30.6 MeV, plus / minus angles): its values also lack errors at 20-23 of the rows, so
+  it stays dropped. No other light set changes.
+- data/elm (not rebuilt here; a rerun of the notebooks picks it up): Fricke O0393005 (64Ni, 9.69 MeV), O0393007 (90Zr,
+  9.7 MeV) and O0393008 (120Sn, 9.7 MeV), each σ (pointer 1) and Ay (pointer 2, at every other angle). Today data/elm
+  has only O0393008 σ; the fix would add O0393005 σ (58 points) and Ay (28), O0393007 σ (57) and Ay (42), and
+  O0393008 Ay (28). Same bug, same fix; to be confirmed when data/elm is next rebuilt.
+
+**D0049008 flagged (unresolved triplet).** Carlson et al., NPA 249, 29 (1975), 26Mg IAS at 23 MeV: the IAS is one peak
+of a 5+ (g.s.) / 0+ (0.228) / 3+ (0.418) triplet spaced 228 and 189 keV, fitted at 50-200 keV resolution. In
+`elm_evaluation` (ELM calibration evaluation, applied before the 2 % floor):
+- `EXCLUDED_POINTS`: 18.28° and 26.10° removed. EXFOR tabulates no 3+ value there: it was not fitted, so any 3+ yield
+  is inside the IAS.
+- `ADDED_ERRORS`: 30 % x |y| in quadrature at 10-57° (10.45, 33.89, 41.67, 49.41, 57.13°). There the fitted 3+ is
+  30-50 % of the IAS and the IAS is 0.48-0.68 of the triplet sum, so the partition is uncertain at that level; the
+  check's range is 25-35 %, 30 % its middle. Errors before it: `data.y_err_before_added_error`. 64-154° keep their
+  errors (5-9 %, neighbours weaker relative to the IAS).
+- The ±11 % normalisation (`author_errors.NORM`, D0049) is unchanged. No shared normalisation group for the Carlson
+  sets (26Mg, 40Ar D0049011): a calibration decision, pending. E1667009 (34S) unchanged.

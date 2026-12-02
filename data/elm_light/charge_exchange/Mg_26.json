@@ -11,8 +11,6 @@
         "data": {
             "x": [
                 10.45,
-                18.28,
-                26.1,
                 33.89,
                 41.67,
                 49.41,
@@ -32,8 +30,6 @@
             ],
             "y": [
                 0.0007275,
-                0.0009836,
-                0.001403,
                 0.001812,
                 0.002758,
                 0.002076,
@@ -52,9 +48,27 @@
                 9.63e-05
             ],
             "y_err": [
+                0.0002549594134367272,
+                0.0006218560605156148,
+                0.0009047357404236886,
+                0.0006491292937466311,
+                0.0003657147659037026,
+                4.33e-05,
+                3.94e-05,
+                4.26e-05,
+                3.07e-05,
+                2.16e-05,
+                1.85e-05,
+                2.62e-05,
+                1.22e-05,
+                2.01e-05,
+                2.02e-05,
+                1.86e-05,
+                1.373e-05
+            ],
+            "systematic_normalization_error": 0.11,
+            "y_err_before_added_error": [
                 0.0001318,
-                5.62e-05,
-                0.000275,
                 0.000302,
                 0.000366,
                 0.000183,
@@ -71,8 +85,7 @@
                 2.02e-05,
                 1.86e-05,
                 1.373e-05
-            ],
-            "systematic_normalization_error": 0.11
+            ]
         },
         "ex_energy": 0.229,
         "ex_energy_err": 0.0,
@@ -85,6 +98,142 @@
             "assigned a default normalisation uncertainty of 5%, none reported",
             "normalisation uncertainty 11.0 % from the authors: Carlson et al., NPA 249 (1975) 29, p.36: error bars are relative only; absolute cross sections +-11 %",
             "author-errors v4 (docs/AUTHOR_UNCERTAINTIES.md)",
+            "removed 2 point(s) at 18.28, 26.1 deg (ELM calibration evaluation): the 3+ (0.418 MeV) level was not fitted at these angles (EXFOR tabulates no 3+ value there), so any 3+ yield is inside the IAS. Carlson et al., NPA 249 (1975) 29 (EXFOR D0049008), 26Mg(p,n)26Al IAS (0.228 MeV) at 23 MeV: the IAS is one peak of a 5+ (g.s.) / 0+ (0.228) / 3+ (0.418) triplet spaced 228 and 189 keV, fitted at 50-200 keV resolution; EXFOR tabulates the three levels separately. Review: elm/calibrations/elm_lane_light_s1/runs/stage2L/DATA_CHECK_pn.md section 1 (2026-12-01; Kyle, 2026-12-01)",
+            "added error 30 % x |y| in quadrature at 5 of 17 points, 10-57.5 deg (ELM calibration evaluation; errors before it in data.y_err_before_added_error): unresolved-triplet allowance 30 % at 10-57 deg: there the fitted 3+ is 30-50 % of the IAS and the 5+ comparable (IAS / sum of the three 0.48-0.68), so the IAS / 3+ / 5+ partition is uncertain at that level; the review's range is 25-35 %, 30 % its middle. 64-154 deg keep their errors (IAS errors 5-9 %, the neighbours weaker relative to the IAS). Carlson et al., NPA 249 (1975) 29 (EXFOR D0049008), 26Mg(p,n)26Al IAS (0.228 MeV) at 23 MeV: the IAS is one peak of a 5+ (g.s.) / 0+ (0.228) / 3+ (0.418) triplet spaced 228 and 189 keV, fitted at 50-200 keV resolution; EXFOR tabulates the three levels separately. Review: elm/calibrations/elm_lane_light_s1/runs/stage2L/DATA_CHECK_pn.md section 1 (2026-12-01; Kyle, 2026-12-01)",
+            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        ]
+    },
+    {
+        "type": "ECS",
+        "energy": 35.0,
+        "energy_err": 0.0,
+        "energy_units": "MeV",
+        "EXFORAccessionNumber": "E1667006",
+        "source": "G.C.Jon, H.Orihara, et al., Physical Review, Part C, Nuclear Physics 56, (2), 900 (1997);  Data taken from the EXFOR database, file EXFOR E1667001 dated 199708, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "CM-degrees",
+        "y_units": "b/sr",
+        "data": {
+            "x": [
+                0.0,
+                3.1,
+                15.6,
+                26.1,
+                36.4,
+                46.8,
+                57.0,
+                67.3,
+                77.4,
+                87.5,
+                97.5,
+                107.5
+            ],
+            "y": [
+                0.002724,
+                0.002578,
+                0.001074,
+                0.001373,
+                0.001639,
+                0.000735,
+                0.000186,
+                0.00018,
+                0.000184,
+                7.8e-05,
+                2.5e-05,
+                2.6e-05
+            ],
+            "y_err": [
+                7.5e-05,
+                7.3e-05,
+                4.7e-05,
+                5.4e-05,
+                5.9e-05,
+                4e-05,
+                2.1e-05,
+                1.6e-05,
+                1.2e-05,
+                9e-06,
+                5e-06,
+                1e-05
+            ],
+            "systematic_normalization_error": 0.05
+        },
+        "ex_energy": 0.228,
+        "ex_energy_err": 0.0,
+        "ex_energy_units": "MeV",
+        "corpus": "elm_light",
+        "sector": "charge_exchange",
+        "projectile": "proton",
+        "target": "Mg-26",
+        "notes": [
+            "removed 12 row(s) with a blank value (EXFOR rows that belong to another data set (pointer) of the same subentry)",
+            "assigned a default normalisation uncertainty of 5%, none reported",
+            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        ]
+    },
+    {
+        "type": "ECS",
+        "energy": 35.0,
+        "energy_err": 0.0,
+        "energy_units": "MeV",
+        "EXFORAccessionNumber": "E1667006",
+        "source": "G.C.Jon, H.Orihara, et al., Physical Review, Part C, Nuclear Physics 56, (2), 900 (1997);  Data taken from the EXFOR database, file EXFOR E1667001 dated 199708, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "CM-degrees",
+        "y_units": "b/sr",
+        "data": {
+            "x": [
+                10.4,
+                20.9,
+                31.2,
+                41.5,
+                51.9,
+                62.2,
+                72.3,
+                82.4,
+                92.5,
+                102.4,
+                112.3,
+                122.1
+            ],
+            "y": [
+                0.001708,
+                0.001208,
+                0.001645,
+                0.001347,
+                0.000455,
+                0.000211,
+                0.000141,
+                8.2e-05,
+                3.9e-05,
+                2.7e-05,
+                1.9e-05,
+                1.5e-05
+            ],
+            "y_err": [
+                4.3e-05,
+                4.2e-05,
+                4.1e-05,
+                3.8e-05,
+                2.2e-05,
+                1.6e-05,
+                1.4e-05,
+                1.1e-05,
+                6e-06,
+                5e-06,
+                6e-06,
+                5e-06
+            ],
+            "systematic_normalization_error": 0.05
+        },
+        "ex_energy": 0.228,
+        "ex_energy_err": 0.0,
+        "ex_energy_units": "MeV",
+        "corpus": "elm_light",
+        "sector": "charge_exchange",
+        "projectile": "proton",
+        "target": "Mg-26",
+        "notes": [
+            "removed 12 row(s) with a blank value (EXFOR rows that belong to another data set (pointer) of the same subentry)",
+            "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ]
     }
