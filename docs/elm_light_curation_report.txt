@@ -1,6 +1,6 @@
 # ELM-light curation report (scripts/curate_elm_light.py)
 
-EXFOR X4-2025-12-31
+EXFOR X4-2025-12-31; exfor_tools 1.3.dev11+gc623ddd6d (from external/exfor_tools/src)
 
 ## records / points per target
 
@@ -12,7 +12,7 @@ EXFOR X4-2025-12-31
 | O_18 | 43/484 | 14/236 | — | — | — | 4/528 | — |
 | Ne_20 | 2/37 | 22/455 | — | 3/53 | — | 1/99 | 1/5 |
 | Mg_24 | 2/21 | 119/1928 | 1/10 | 114/1613 | — | 1/1600 | 1/7 |
-| Mg_26 | 1/23 | 101/613 | — | 1/25 | 1/19 | — | — |
+| Mg_26 | 1/23 | 101/613 | — | 1/25 | 2/41 | — | — |
 | Si_28 | 2586/21505 | 284/2960 | 5/85 | 69/1393 | — | 33/40395 | 3/60 |
 | Si_30 | — | 1/28 | — | 1/28 | 1/13 | — | — |
 | S_32 | 53/912 | 16/204 | 4/75 | 3/55 | — | 30/5242 | — |
@@ -168,6 +168,7 @@ elm_light/elastic_diff_xs
     dXS/dA F0569 (O_0): supplement rule preference:ERR-T -> ['ERR-T']
     dXS/dA D4396 (Si_0): supplement rule preference:ERR-S -> ['ERR-S']
     dXS/dRuth A1497 (Ar_0): supplement rule preference:ERR-T -> ['ERR-T']
+    C1978009: 2 pointer data sets at 30.6 MeV merged into one record (49 points)
   dropped
     neutron dXS/dA 10415 (C_12): parse failed
     neutron dXS/dA 10685 (C_12): parse failed
@@ -424,7 +425,6 @@ elm_light/elastic_diff_xs
     O1199006: one or more uncertainties below the dXS/dRuth floor 1e-09
     O1199006: one or more uncertainties below the dXS/dRuth floor 1e-09
     O1199006: one or more uncertainties below the dXS/dRuth floor 1e-09
-    C1978009: one or more uncertainties below the dXS/dRuth floor 1e-09
     C1978009: one or more uncertainties below the dXS/dRuth floor 1e-09
     A1497005: one or more uncertainties below the dXS/dRuth floor 1e-09
     21490002 (Mg_24 6.1): natural sample (EXFOR SAMPLE), 79.0% Mg_24: below the 90% natural-target threshold
@@ -1099,8 +1099,8 @@ elm_light/elastic_ay
 
 elm_light/charge_exchange
   targets                6
-  measurements           13
-  data points            163
+  measurements           14
+  data points            185
   excluded
     dXS/dA E1667 (O_18): sums the unresolved 18F quartet at 0.937 (3+), 1.042 (0+ IAS), 1.081 (0-) and 1.121 (5+) MeV, so it is not the analog transition alone
     dXS/dA E1673 (O_18): the 1.0 MeV group is the same unresolved quartet, and most points carry no uncertainty
@@ -1111,6 +1111,7 @@ elm_light/charge_exchange
   repaired
     dXS/dA C0807 (C_14): supplement rule preference:DATA-ERR -> ['DATA-ERR']
     dXS/dA E1673 (O_18): supplement rule preference:ERR-T -> ['ERR-T']
+    E1667006: 2 pointer data sets at 35 MeV merged into one record (24 points)
   dropped
     proton dXS/dA C0132 (C_14): parse failed
     proton dXS/dA C1016 (O_18): parse failed
@@ -1122,8 +1123,6 @@ elm_light/charge_exchange
     C1523005: one or more uncertainties below the dXS/dA floor 1e-09
     E1486002: one or more uncertainties below the dXS/dA floor 1e-09
     E1360003: one or more uncertainties below the dXS/dA floor 1e-09
-    E1667006: one or more uncertainties below the dXS/dA floor 1e-09
-    E1667006: one or more uncertainties below the dXS/dA floor 1e-09
   dropped as too sparse to constrain an optical potential (< 5 angles): 1 measurements of 1 subentries
     C0807002: 1
 
@@ -1359,4 +1358,4 @@ elm_light/proton_reaction
 
   none
 
-5441 records; 0 likely-duplicate pairs to review
+5442 records; 0 likely-duplicate pairs to review

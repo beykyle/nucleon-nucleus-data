@@ -145,6 +145,29 @@ def _select(measurement, keep: np.ndarray) -> None:
     measurement.rows = int(keep.sum())
 
 
+def drop_blank_rows(measurement, only=None) -> int:
+    """Remove rows with no value (a blank DATA cell, parsed as NaN), restricted to ``only`` (boolean mask) if given;
+    return how many.
+
+    One EXFOR subentry can hold several data sets in its DATA table, one per pointer (``DATA-CM 1``, ``DATA-CM 2``,
+    ...), with each row filling only some sets' columns. ``exfor_tools`` (external/exfor_tools) splits the table by
+    pointer but keeps every row in every set, so a set carries the rows only other sets fill with a NaN value and a
+    zero uncertainty (blank error cells are read as 0). Those rows are not points of the set; without this step the
+    zero uncertainties drop the whole set (E1667006, Jon et al. 26Mg(p,n) IAS at 35 MeV). Callers decide which blank
+    rows are another set's (``elm_curate.drop_other_pointers_rows``: another pointer fills the row in EXFOR). Rows
+    with a value but no uncertainty are left for the uncertainty checks.
+    """
+    keep = np.isfinite(np.asarray(measurement.y, dtype=float))
+    if only is not None:
+        keep |= ~np.asarray(only, dtype=bool)
+    n = int((~keep).sum())
+    if n:
+        _select(measurement, keep)
+        note(measurement, f"removed {n} row(s) with a blank value (EXFOR rows that belong to another data set "
+                          "(pointer) of the same subentry)")
+    return n
+
+
 def is_too_sparse(measurement, min_points: int) -> bool:
     """Whether an angular distribution has too few angles to constrain a potential.
 

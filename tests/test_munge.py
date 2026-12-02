@@ -194,6 +194,26 @@ class TestSparsity:
         assert not munge.is_too_sparse(m, 3)
 
 
+class TestBlankRows:
+    """A subentry with two data sets (pointers 1 and 2) whose rows interleave: exfor_tools gives each set every row,
+    the other set's rows with a NaN value and a zero error (E1667006, Jon et al. 26Mg(p,n) IAS at 35 MeV)."""
+
+    def test_other_pointers_rows_are_removed_and_noted(self):
+        m = FakeMeasurement([0.0, 3.1, 10.4, 15.6, 20.9], [2.7, 2.6, np.nan, 1.1, np.nan],
+                            err=[0.075, 0.073, 0.0, 0.047, 0.0])
+        assert munge.drop_blank_rows(m) == 2
+        np.testing.assert_allclose(m.x, [0.0, 3.1, 15.6])
+        np.testing.assert_allclose(m.statistical_err, [0.075, 0.073, 0.047])
+        assert m.rows == 3 and len(m.x_err) == 3 and munge.has_usable_uncertainties(m)
+        assert len(m.notes) == 1 and "blank value" in m.notes[0]
+
+    def test_a_missing_error_is_not_a_blank_row(self):
+        """A value without an error stays, for the uncertainty checks to judge."""
+        m = FakeMeasurement([30, 60], [1.0, 0.5], err=[0.01, 0.0])
+        assert munge.drop_blank_rows(m) == 0 and m.rows == 2 and m.notes == []
+        assert not munge.has_usable_uncertainties(m)
+
+
 def test_scale_records_its_reason():
     m = FakeMeasurement([30, 60], [1.0, 0.5], err=[0.1, 0.05])
     munge.scale(m, 1000.0, "units mismatch in EXFOR")

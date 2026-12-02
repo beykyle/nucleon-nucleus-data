@@ -31,6 +31,13 @@ data audit of the ELM-Lane calibration (`elm/calibrations/elm_lane/DATA_AUDIT.md
   Analysing powers are exempt, since they cross zero. The errors before the floor are kept in
   `data.y_err_before_floor`, and `elm_evaluation.revert` restores them. `scripts/curate_sm3.py` does this, so sm3
   keeps the published errors.
+- **Point-level choices for single records** (2026-12-01; `EXCLUDED_POINTS`, `ADDED_ERRORS`): points removed, and an
+  error allowance added in quadrature over an angle range (all angles for D0049008) (errors before it in
+  `data.y_err_before_added_error`; `revert` does not undo it). So far only elm_light's D0049008 (26Mg IAS, unresolved
+  triplet; ELM_LIGHT_DATA.md §7); no data/elm record matches it.
+- **Pointer data sets** (`elm_curate.merge_pointer_sets`, 2026-12-01): rows of a multi-pointer subentry that another
+  pointer fills are removed from each set, and sets of one observable are merged (ELM_LIGHT_DATA.md §7). In data/elm
+  this added Greenlees O0393005/007 σ and O0393005/007/008 Ay (section 4).
 - **Marker:** each record is marked `elm-evaluation v1`, which makes the step idempotent.
 
 The same audit removed sets from every evaluated corpus (AUTHOR_UNCERTAINTIES.md §6): the Van Oers digitised
@@ -191,3 +198,67 @@ its energies or targets change.
   subtraction on a synthetic case.
 - [tests/test_elm_evaluation.py](../tests/test_elm_evaluation.py): the floor, exclusions, idempotency, `revert`,
   the drops, and Rapaport's total.
+
+## 4. Several data sets in one DATA table (2026-12-01)
+
+One EXFOR subentry can hold several data sets, one per REACTION pointer (`DATA 1`, `DATA 2`, ...), in one DATA
+table. `exfor_tools` splits the table by pointer but keeps every row in every set: a row where a set's cell is blank
+comes through with a NaN value and a zero error (blank error cell). The error checks then dropped such a set whole.
+The fix (from elm-light-pn-fixes, where it restored E1667006, 26Mg(p,n) IAS; ELM_LIGHT_DATA.md §7), run on every
+entry in `elm_curate.finalize` before the checks: `elm_curate.drop_other_pointers_rows` (via `munge.drop_blank_rows`)
+removes a set's row only if its value is blank there **and** another pointer fills that row in the raw EXFOR table
+(matched by angle, at the set's energy). A blank no pointer fills (e.g. an upper limit in DATA-MAX), and every blank
+of a single-pointer set, is left to the checks as before. Then `elm_curate.merge_pointer_sets` merges sets of one
+subentry that agree in quantity, energy, level, units and normalisation into one record (one observable split
+across pointers); sets of different quantities, as O0393's σ and Ay, stay separate. Each removal or merge is noted
+on the record.
+
+**Rebuild of `data/elm`** (branch elm-pointer-fixes, from 6f9ace3; notebooks `elastic_diff_xs`, `elastic_ay`,
+`charge_exchange` re-run on X4-2025-12-31 with exfor_tools 1.3.dev11+gc623ddd6d, the repository's
+`external/exfor_tools` copy; the integral sectors do not go through this step and were not re-run). The only data
+change is one EXFOR entry, O0393 (Greenlees, Poppe, Sievers and Watson, PRC 3, 1231 (1971), p elastic at 9.7 MeV).
+There σ (pointer 1) and Ay (pointer 2) share the angle rows: σ fills (nearly) every row and Ay every other row (every
+row up to 85.5° for 90Zr), with σ blank on one row of 64Ni (120.8°) and 90Zr (85.5°).
+
+| subentry | target, E | added | before |
+|---|---|---|---|
+| O0393005 | 64Ni, 9.69 MeV | σ/σ_R 58 points (and its `_direct` copy), Ay 28 points | neither |
+| O0393007 | 90Zr, 9.7 MeV | σ/σ_R 57 points (and its `_direct` copy), Ay 42 points | neither |
+| O0393008 | 120Sn, 9.7 MeV | Ay 28 points | σ (33 points, no blank σ cell) already in |
+
+Every other record of `data/elm` is unchanged (record by record against 6f9ace3). The values match the EXFOR
+table (Ay and angles exactly; σ/σ_R at the published relative errors). Charge exchange: unchanged (no heavy (p,n)
+subentry has this layout).
+
+**Compound elastic.** The TALYS cache had no p + 64Ni at 9.69 MeV or p + 90Zr at 9.7 MeV. After merging main's
+TALYS 7629373 cache (fbbb9ad), both systems were re-run with the same TALYS build (7629373) on their previous energies
+plus the new one: the previous energies' rows came back byte-identical, so the cache only gains the two energies, and
+the `_direct` sector was re-applied (only the O0393005 / O0393007 records change). CE is small here: median `ce_fraction_model` 7e-4
+(64Ni) and 7e-3 (90Zr), largest 0.009 and 0.07 (back angles). The Ay sets get no CE correction (no `_direct` copy
+of `elastic_ay`, as for every Ay set).
+
+**Flags for the calibrations (not changed in the data unless marked corrected):**
+- **O0393005 (64Ni) at 50.7°: corrected** (PI, 2026-12-01). EXFOR gives σ = 2.86E+02 mb/sr between 2.75E+02
+  (48.2°) and 1.41E+02 (53.2°), i.e. σ/σ_R 0.852 between 0.678 and 0.503, about 15 standard deviations (2 % floor) off
+  the smooth angular trend, a lone spike. Read as a transcription slip (2→1 in the hundreds digit) for 1.86E+02:
+  σ/σ_R 0.554, on the Greenlees trend and on the 11.0 / 11.7 / 12.0 MeV sets at that angle (0.55–0.56; Benveniste
+  9.6 MeV runs higher there, 0.67). The value is inferred, so its uncertainty is set to 10 % of 186 mb/sr.
+  Mechanism: `elm.POINT_FIXES` (factor 186/286 on raw row 14; no blank row precedes it) and
+  `elm.UNCERTAINTY_PATCHES` (1.86E-02 b/sr), applied by `elm_curate.apply_point_fixes` /
+  `apply_uncertainty_patches` in the `elastic_diff_xs` notebook; both carry a note on the record. The `_direct`
+  sector was re-applied from the TALYS cache. Only `data/elm` contains O0393005.
+- **O0393007 (90Zr) at 88.0° and 90.5°: corrected** (PI, 2026-12-01). EXFOR's ERR-T is 0.15 and 0.14 mb/sr on
+  89.4 and 81.2 mb/sr (0.17 %), where the other 55 σ points carry 1.3–2.1 % and the neighbours (80.5–95.5°)
+  1.6–1.9 %: a decimal slip for 1.5 and 1.4 mb/sr (1.7 %), which the curation now uses. Mechanism: the existing
+  per-point uncertainty patch, `elm.UNCERTAINTY_PATCHES` (as for 10817007 and C0134004), applied by
+  `elm_curate.apply_uncertainty_patches` in the `elastic_diff_xs` notebook before munging; each of the two points
+  gets a note on the record. Effect: in `data/elm` the 2 % floor still sets both errors (1.7 % < 2 %), so `y_err`
+  is unchanged in `elastic_diff_xs` and `elastic_diff_xs_direct`; the published errors kept in
+  `y_err_before_floor` go from 0.00153 / 0.00156 to 0.0153 / 0.0156 (σ/σ_R). That is what a corpus reverting the
+  floor reads (`elm_evaluation.revert`, used by `scripts/curate_sm3.py` for its ELM picks), so the correction holds
+  there too. O0393007 is not an sm3 pick, and no other corpus (KDUQ, CHUQ, Test or their evaluated copies)
+  contains O0393005 or O0393007 (kduq, kduq_evaluated and kduq_evaluated_direct hold only O0393001 and O0393008,
+  120Sn σ), so `data/elm` is the only corpus that changes. The TALYS cache is unchanged (errors only); the
+  `_direct` sector was re-applied from it (`talys_compound.py apply --sector elastic_diff_xs`).
+- **Ay:** the ELM-Lane likelihood does not read `elastic_ay` (its sectors are `elastic_diff_xs_direct`,
+  `charge_exchange`, `neutron_total`, `proton_reaction_direct`), so the three Ay sets are recorded but unused there.

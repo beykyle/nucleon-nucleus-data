@@ -147,11 +147,20 @@ POINT_FIXES: tuple[PointFix, ...] = (
              "12th from last point decreased by a factor of 10"),
     PointFix("C2174", "dXS/dA", (120, 50), 0, 8, 10.0,
              "8th point increased by a factor of 10", scale_uncertainty=False),
+    # O0393005: Greenlees et al., PRC 3, 1231 (1971), p + 64Ni at 9.69 MeV: EXFOR's 2.86E+02 mb/sr at 50.7 deg
+    # (sigma/sigma_R 0.852 between 0.678 at 48.2 and 0.503 at 53.2 deg, ~15 sigma off the smooth trend) is read as a
+    # transcription slip for 1.86E+02 (0.554, on the trend and on the 11.0/11.7/12.0 MeV sets at 0.55-0.56). Inferred,
+    # so its uncertainty is set to 10 % (UNCERTAINTY_PATCHES). PI decision 2026-12-01 (docs/ELM_CALIBRATION_DATA.md
+    # section 4). Index 14 is the raw row of 50.7 deg (no blank row precedes it).
+    PointFix("O0393", "dXS/dA", (64, 28), 0, 14, 186.0 / 286.0,
+             "50.7 deg point corrected from 286 to 186 mb/sr (inferred transcription slip; "
+             "docs/ELM_CALIBRATION_DATA.md section 4)"),
 )
 
 @dataclass(frozen=True)
 class UncertaintyPatch:
-    """An uncertainty absent from EXFOR, supplied from the original publication.
+    """An uncertainty absent from EXFOR, or misprinted there, supplied from the original publication or the
+    neighbouring points.
 
     Scoped to a single subentry. The original notebooks index into a per-entry list of
     measurements that spans several targets, so a patch written for one isotope would
@@ -177,6 +186,11 @@ class UncertaintyPatch:
 #: C0134004: read off Fig. 5 of Phys. Rev. C 31 (1985) 1147, where "the markers used are
 #: larger than the error bars for the points with missing error"; set conservatively to
 #: about the size of the first reported one.
+#: O0393007: Greenlees et al., PRC 3, 1231 (1971), p + 90Zr at 9.7 MeV: ERR-T at 88.0 and 90.5 deg is 0.15 and
+#: 0.14 mb/sr on 89.4 and 81.2 mb/sr (0.17 %), where the other 55 points carry 1.3-2.1 % (83 deg 1.9 %, 93 deg
+#: 1.8 %): a decimal slip for 1.5 and 1.4 mb/sr (1.7 %). Indices are rows of the raw subentry, which here still
+#: include the 85.5 deg row with no cross section (it is Ay's, removed later by elm_curate.drop_other_pointers_rows);
+#: values in b/sr, the units at this step. PI decision 2026-12-01 (docs/ELM_CALIBRATION_DATA.md section 4).
 UNCERTAINTY_PATCHES: tuple[UncertaintyPatch, ...] = (
     UncertaintyPatch("10817007", "dXS/dA", 1, 7, 3.0e-4,
                      "single missing uncertainty supplied by interpolation from its "
@@ -184,6 +198,14 @@ UNCERTAINTY_PATCHES: tuple[UncertaintyPatch, ...] = (
     UncertaintyPatch("C0134004", "dXS/dA", 0, None, 3.0e-5,
                      "missing uncertainties set to the size of the first reported one, "
                      "read from Fig. 5 of Phys. Rev. C 31 (1985) 1147"),
+    *(UncertaintyPatch("O0393007", "dXS/dA", 0, i, err,
+                       f"uncertainty at {theta:g} deg corrected from {printed:g} to {err * 1e3:g} mb/sr: EXFOR's "
+                       f"ERR-T there (0.17 %) is a decimal slip; the neighbouring points carry 1.6-1.9 % "
+                       f"(docs/ELM_CALIBRATION_DATA.md section 4)")
+      for i, theta, printed, err in ((28, 88.0, 0.15, 1.5e-3), (29, 90.5, 0.14, 1.4e-3))),
+    UncertaintyPatch("O0393005", "dXS/dA", 0, 14, 1.86e-2,
+                     "uncertainty at 50.7 deg set to 10 % of the corrected 186 mb/sr: the value is an inferred "
+                     "correction of EXFOR's 286 mb/sr (POINT_FIXES; docs/ELM_CALIBRATION_DATA.md section 4)"),
 )
 
 #: 144Sm: the two 65 MeV data sets, published by the same author in consecutive years,

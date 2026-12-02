@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import numpy as np
 import pytest
 
 from nn_corpora import retrieve, spec
@@ -175,3 +176,39 @@ class TestScatteringCode:
 
         # A resolved ground state is not a bound, and must not be flagged as one.
         assert retrieve.summed_scattering_bound("13965", "13965002") is None
+
+
+class TestPointerDataSets:
+    """Subentries whose DATA table holds several data sets (pointers), rows filled by only some of them
+    (elm_curate.drop_other_pointers_rows, merge_pointer_sets). Needs the EXFOR database."""
+
+    def test_interleaved_sets_of_one_observable_merge(self):
+        from exfor_tools import ExforEntry
+        from exfor_tools.reaction import Reaction
+
+        from nn_corpora import elm_curate
+
+        entry = ExforEntry(entry="E1667", reaction=Reaction(target=(26, 12), projectile=(1, 1), product=(1, 0),
+                                                            residual=(26, 13)),
+                           quantity="dXS/dA", Einc_range=[30.0, 40.0], Ex_range=[0.0, 0.5],
+                           filter_kwargs={"min_num_pts": 1, "allow_cos": True, "filter_lab_angle": False})
+        result = elm_curate.ElmSectorResult(sector="charge_exchange")
+        elm_curate.merge_pointer_sets(entry, result)
+        ms = [m for m in entry.measurements if m.subentry == "E1667006"]
+        assert len(ms) == 1 and ms[0].rows == 24
+        assert np.all(np.isfinite(ms[0].y)) and np.all(ms[0].statistical_err > 0) and np.all(np.diff(ms[0].x) > 0)
+
+    def test_row_sharing_sets_of_two_observables(self):
+        """Greenlees O0393005: sigma (pointer 1) on 59 rows, one blank; Ay (pointer 2) on every other row. Only rows the
+        other pointer fills are blank-and-split; none is blank in both."""
+        from nn_corpora import elm_curate
+
+        split, empty = elm_curate.pointer_split_angles("O0393005", 9.69)
+        assert len(split) == 59 - 28 + 1 and not empty
+
+    def test_single_pointer_blank_is_not_split(self):
+        """11319002 at 3.51 MeV: a blank value with an upper limit (DATA-MAX), one pointer: nothing is another set's."""
+        from nn_corpora import elm_curate
+
+        assert not elm_curate.has_several_pointers("11319002")
+        assert elm_curate.pointer_split_angles("11319002", 3.51) == ([], [])

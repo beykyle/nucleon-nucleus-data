@@ -47,6 +47,35 @@ def test_revert_restores_the_published_errors():
     assert r["data"]["y_err"] == pytest.approx([0.001, 0.1]) and elm_evaluation.MARK not in r["notes"]
 
 
+def _d0049008(x, y, e):
+    p = _payload(y, e)
+    p.update(EXFORAccessionNumber="D0049008", energy=23.0, ex_energy=0.229)
+    p["data"]["x"] = list(x)
+    return p
+
+
+def test_d0049008_triplet_points_and_allowance():
+    """26Mg IAS at 23 MeV (DATA_CHECK_pn.md section 1; Kyle 2026-12-01): 18.28 and 26.1 deg removed; 30 % in
+    quadrature at every remaining angle."""
+    x = [10.45, 18.28, 26.1, 33.89, 57.13, 64.8]
+    y = [1.0, 1.0, 1.0, 2.0, 1.0, 1.0]
+    e = [0.18, 0.06, 0.2, 0.34, 0.07, 0.05]
+    p = elm_evaluation.evaluate(_d0049008(x, y, e), "charge_exchange", (26, 12))
+    d = p["data"]
+    assert d["x"] == [10.45, 33.89, 57.13, 64.8]
+    assert d["y_err_before_added_error"] == pytest.approx([0.18, 0.34, 0.07, 0.05])
+    assert d["y_err"] == pytest.approx([np.hypot(0.18, 0.3), np.hypot(0.34, 0.6), np.hypot(0.07, 0.3),
+                                        np.hypot(0.05, 0.3)])
+    assert any("removed 2 point(s)" in n for n in p["notes"]) and any("added error 30 %" in n for n in p["notes"])
+    # idempotent, and other final states / energies of the subentry untouched
+    assert elm_evaluation.evaluate(copy.deepcopy(p), "charge_exchange", (26, 12)) == p
+    q = _d0049008(x, y, e)
+    q["ex_energy"] = 0.418
+    assert elm_evaluation.evaluate(q, "charge_exchange", (26, 12))["data"]["x"] == x
+    with pytest.raises(ValueError):  # a listed point that is gone is an error, not a silent no-op
+        elm_evaluation.evaluate(_d0049008([10.45, 33.89, 41.67], [1.0] * 3, [0.1] * 3), "charge_exchange", (26, 12))
+
+
 def test_new_drops_have_reasons():
     for sub in ("O0287004", "O0287010", "C0622002", "14662004"):
         assert author_errors.drop_reason(sub, "elm")
@@ -108,3 +137,59 @@ def test_integral_normalisations_and_systematics():
             assert np.all(e > 0.004), sub  # ERR-S (+) ERR-SYS, ERR-SYS alone ~0.5 %
             seen.add(sub[:5])
     assert {"13569010", "13569018", "D0356006", "O0341", "O0081", "14661"} <= seen
+
+
+def test_shared_row_pointers_restored():
+    """Greenlees et al., PRC 3, 1231 (1971), p + 64Ni/90Zr/120Sn at 9.7 MeV (O0393005/007/008): sigma (pointer 1) and
+    Ay (pointer 2) share the DATA rows, Ay on every other row and sigma blank on one row. Before the interleaved-pointer
+    fix the blank cells (NaN value, zero error) dropped the set whole; now each set keeps exactly its own rows."""
+    counts = {}
+    for path, rec in _elm_records():
+        sub = str(rec["EXFORAccessionNumber"])
+        if sub in ("O0393005", "O0393007", "O0393008"):
+            counts[(path.parent.name, sub)] = len(rec["data"]["x"])
+            assert np.all(np.isfinite(rec["data"]["y"])) and np.all(np.asarray(rec["data"]["y_err"]) > 0)
+    assert counts == {(s, sub): n for sub, (nxs, nay) in {"O0393005": (58, 28), "O0393007": (57, 42),
+                                                          "O0393008": (33, 28)}.items()
+                      for s, n in (("elastic_diff_xs", nxs), ("elastic_diff_xs_direct", nxs), ("elastic_ay", nay))}
+
+
+def test_o0393007_misprinted_errors_corrected():
+    """Greenlees et al., PRC 3, 1231 (1971), p + 90Zr at 9.7 MeV (O0393007): EXFOR's ERR-T at 88.0 and 90.5 deg is
+    0.15 and 0.14 mb/sr (0.17 %), a decimal slip for 1.5 and 1.4 mb/sr (elm.UNCERTAINTY_PATCHES, PI 2026-12-01). The
+    published (pre-floor) errors carry the correction in both sectors, so a corpus that reverts the 2 % floor (sm3)
+    gets 1.7 %, not 0.17 %; every other point keeps EXFOR's relative error (1.3-2.1 %)."""
+    fixed = {88.0: 1.5 / 89.4, 90.5: 1.4 / 81.2}
+    seen = set()
+    for path, rec in _elm_records():
+        if str(rec["EXFORAccessionNumber"]) != "O0393007" or path.parent.name == "elastic_ay":
+            continue
+        published = elm_evaluation.revert(rec)["data"]
+        x, y = np.asarray(published["x"]), np.asarray(published.get("y_measured", published["y"]))
+        rel = np.asarray(published["y_err"]) / np.abs(y)  # revert: y_err is the pre-floor (and pre-CE) error
+        for theta, r in fixed.items():
+            i = int(np.argmin(np.abs(x - theta)))
+            assert abs(x[i] - theta) < 0.06 and rel[i] == pytest.approx(r, rel=1e-6), (path, theta, rel[i])
+        assert np.all((rel > 0.0125) & (rel < 0.021)), path
+        assert sum("decimal slip" in n for n in rec["notes"]) == 2
+        seen.add(path.parent.name)
+    assert seen == {"elastic_diff_xs", "elastic_diff_xs_direct"}
+
+
+def test_o0393005_transcription_slip_corrected():
+    """Greenlees et al., PRC 3, 1231 (1971), p + 64Ni at 9.69 MeV (O0393005): EXFOR's 286 mb/sr at 50.7 deg is read
+    as 186 mb/sr (elm.POINT_FIXES; PI 2026-12-01), with a 10 % error (elm.UNCERTAINTY_PATCHES), in both sectors; the
+    point now lies between its neighbours."""
+    seen = set()
+    for path, rec in _elm_records():
+        if str(rec["EXFORAccessionNumber"]) != "O0393005" or path.parent.name == "elastic_ay":
+            continue
+        published = elm_evaluation.revert(rec)["data"]
+        x, y = np.asarray(published["x"]), np.asarray(published.get("y_measured", published["y"]))
+        i = int(np.argmin(np.abs(x - 50.7)))
+        assert abs(x[i] - 50.7) < 0.06
+        assert y[i - 1] > y[i] > y[i + 1], (path, y[i - 1: i + 2])
+        assert np.asarray(published["y_err"])[i] / abs(y[i]) == pytest.approx(0.10, rel=1e-6)
+        assert sum("186 mb/sr" in n for n in rec["notes"]) == 2
+        seen.add(path.parent.name)
+    assert seen == {"elastic_diff_xs", "elastic_diff_xs_direct"}
