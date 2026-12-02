@@ -126,6 +126,22 @@ def curate_integral(sector: str, vocal: bool = False):
     return out
 
 
+def _exfor_tools_version() -> str:
+    import exfor_tools
+    return exfor_tools.__version__
+
+
+def _exfor_tools_source() -> str:
+    """Where exfor_tools was imported from: the vendored submodule (external/exfor_tools) or elsewhere. How blank
+    EXFOR cells are read (NaN values, zero errors) depends on it."""
+    import exfor_tools
+    path = Path(exfor_tools.__file__).resolve()
+    try:
+        return str(path.parents[1].relative_to(REPO_ROOT))
+    except ValueError:
+        return str(path.parents[1])
+
+
 SPARSE = "too sparse to constrain an optical potential"
 
 
@@ -265,7 +281,8 @@ def main() -> None:
             serialize.write_sector(res.records, corpus=CORPUS, sector=sector, bibtex=res.bibtex)
     unused = unused_drop_keys(results)
     report = ["# ELM-light curation report (scripts/curate_elm_light.py)", "",
-              f"EXFOR {serialize.exfor_database_tag()}", ""]
+              f"EXFOR {serialize.exfor_database_tag()}; exfor_tools {_exfor_tools_version()} (from "
+              f"{_exfor_tools_source()})", ""]
     report += ["## records / points per target", ""] + counts_table(results) + [""]
     for res in results.values():
         report += [compact_summary(res), ""]

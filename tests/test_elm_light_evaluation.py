@@ -124,12 +124,11 @@ def test_direct_copies_mirror_the_curated_sectors():
 def test_records_unique():
     """No two records share sector, target, subentry, energy and final state (O0257007 once held the asymmetry and the
     Ay of one 38 MeV data set under one key)."""
-    # one subentry can hold several data sets (pointers 1 and 2): 14269002, natC sigma_tot of two samples; E1667006,
-    # 26Mg(p,n) IAS at 35 MeV on interleaved angles. So the first value (integral sets) or the angles (angular sets)
-    # are part of the key; a duplicate repeats them
+    # integral sets: one subentry can hold several measurements (14269002, natC sigma_tot of two samples, pointers 1
+    # and 2), so their first value is part of the key; a duplicate repeats it. Angular sets split across pointers of
+    # one subentry are merged into one record (E1667006; elm_curate.merge_pointer_sets), so they need no such key
     keys = Counter((p.parent.name, p.stem, r["EXFORAccessionNumber"], r.get("energy"), r.get("ex_energy"),
-                    r["data"]["y"][0] if "energy" not in r else tuple(np.round(r["data"]["x"], 2)))
-                   for p, r in _records())
+                    r["data"]["y"][0] if "energy" not in r else None) for p, r in _records())
     assert not [k for k, n in keys.items() if n > 1]
 
 
@@ -155,11 +154,11 @@ def test_point_energy_cuts_applied():
 
 def test_interleaved_pointers_restored():
     """E1667006 (Jon et al., PRC 56, 900 (1997), 26Mg(p,n) IAS at 35 MeV): two data sets on interleaved angles, each row
-    filling one; once dropped whole because the other set's blank error cells read as zero (munge.drop_blank_rows)."""
+    filling one; once dropped whole because the other set's blank error cells read as zero. Now one 24-point record
+    (elm_curate.merge_pointer_sets)."""
     recs = [r for p, r in _records() if p.parent.name == "charge_exchange" and r["EXFORAccessionNumber"] == "E1667006"]
-    assert len(recs) == 2
-    x = sorted(a for r in recs for a in r["data"]["x"])
-    assert len(x) == 24 and x[0] == 0.0 and len(set(x)) == 24
-    for r in recs:
-        y, e = np.asarray(r["data"]["y"]), np.asarray(r["data"]["y_err"])
-        assert np.all(np.isfinite(y)) and np.all(y > 0) and np.all(e > 0)
+    assert len(recs) == 1
+    x, y, e = (np.asarray(recs[0]["data"][k]) for k in ("x", "y", "y_err"))
+    assert len(x) == 24 and x[0] == 0.0 and len(set(x)) == 24 and np.all(np.diff(x) > 0)
+    assert np.all(np.isfinite(y)) and np.all(y > 0) and np.all(e > 0)
+    assert any("merged 2 data sets" in n for n in recs[0]["notes"])
