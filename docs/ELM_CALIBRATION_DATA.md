@@ -182,13 +182,22 @@ back byte-identical, so the cache only gains the two energies. CE is small here:
 (64Ni) and 7e-3 (90Zr), largest 0.009 and 0.07 (back angles). The Ay sets get no CE correction (no `_direct` copy
 of `elastic_ay`, as for every Ay set).
 
-**Flags for the calibrations (not changed in the data):**
+**Flags for the calibrations (not changed in the data unless marked corrected):**
 - **O0393005 (64Ni) at 50.7°:** σ = 2.86E+02 mb/sr between 2.75E+02 (48.2°) and 1.41E+02 (53.2°), i.e. σ/σ_R 0.852
   between 0.678 and 0.503, 16–18 standard deviations (2 % floor) off the angular trend (about 0.58 interpolated). Benveniste et al.'s
   9.6 MeV set (O0432003), scaled to Greenlees at 40.6°, gives 0.55 there, which 1.86E+02 would match. A likely
   transcription error in EXFOR or the paper; a candidate for `EXCLUDED_POINTS` (PI decision).
-- **O0393007 (90Zr) at 88.0° and 90.5°:** ERR-T 0.15 and 0.14 mb/sr on 89.4 and 81.2 mb/sr (0.17 %) between
-  neighbours at 1.6–1.9 %; likely 1.5 and 1.4. The 2 % floor raises both to 2 %; a corpus that reverts the floor
-  (sm3) would carry them as published.
+- **O0393007 (90Zr) at 88.0° and 90.5°: corrected** (PI, 2026-12-01). EXFOR's ERR-T is 0.15 and 0.14 mb/sr on
+  89.4 and 81.2 mb/sr (0.17 %), where the other 55 σ points carry 1.3–2.1 % and the neighbours (80.5–95.5°)
+  1.6–1.9 %: a decimal slip for 1.5 and 1.4 mb/sr (1.7 %), which the curation now uses. Mechanism: the existing
+  per-point uncertainty patch, `elm.UNCERTAINTY_PATCHES` (as for 10817007 and C0134004), applied by
+  `elm_curate.apply_uncertainty_patches` in the `elastic_diff_xs` notebook before munging; each of the two points
+  gets a note on the record. Effect: in `data/elm` the 2 % floor still sets both errors (1.7 % < 2 %), so `y_err`
+  is unchanged in `elastic_diff_xs` and `elastic_diff_xs_direct`; the published errors kept in
+  `y_err_before_floor` go from 0.00153 / 0.00156 to 0.0153 / 0.0156 (σ/σ_R). That is what a corpus reverting the
+  floor reads (`elm_evaluation.revert`, used by `scripts/curate_sm3.py` for its ELM picks), so the correction holds
+  there too. O0393007 is not an sm3 pick, and no other corpus (KDUQ, CHUQ, Test or their evaluated copies)
+  contains O0393, so `data/elm` is the only corpus that changes. The TALYS cache is unchanged (errors only); the
+  `_direct` sector was re-applied from it (`talys_compound.py apply --sector elastic_diff_xs`).
 - **Ay:** the ELM-Lane likelihood does not read `elastic_ay` (its sectors are `elastic_diff_xs_direct`,
   `charge_exchange`, `neutron_total`, `proton_reaction_direct`), so the three Ay sets are recorded but unused there.

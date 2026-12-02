@@ -150,3 +150,25 @@ def test_shared_row_pointers_restored():
     assert counts == {(s, sub): n for sub, (nxs, nay) in {"O0393005": (58, 28), "O0393007": (57, 42),
                                                           "O0393008": (33, 28)}.items()
                       for s, n in (("elastic_diff_xs", nxs), ("elastic_diff_xs_direct", nxs), ("elastic_ay", nay))}
+
+
+def test_o0393007_misprinted_errors_corrected():
+    """Greenlees et al., PRC 3, 1231 (1971), p + 90Zr at 9.7 MeV (O0393007): EXFOR's ERR-T at 88.0 and 90.5 deg is
+    0.15 and 0.14 mb/sr (0.17 %), a decimal slip for 1.5 and 1.4 mb/sr (elm.UNCERTAINTY_PATCHES, PI 2026-12-01). The
+    published (pre-floor) errors carry the correction in both sectors, so a corpus that reverts the 2 % floor (sm3)
+    gets 1.7 %, not 0.17 %; every other point keeps EXFOR's relative error (1.3-2.1 %)."""
+    fixed = {88.0: 1.5 / 89.4, 90.5: 1.4 / 81.2}
+    seen = set()
+    for path, rec in _elm_records():
+        if str(rec["EXFORAccessionNumber"]) != "O0393007" or path.parent.name == "elastic_ay":
+            continue
+        published = elm_evaluation.revert(rec)["data"]
+        x, y = np.asarray(published["x"]), np.asarray(published.get("y_measured", published["y"]))
+        rel = np.asarray(published["y_err"]) / np.abs(y)  # revert: y_err is the pre-floor (and pre-CE) error
+        for theta, r in fixed.items():
+            i = int(np.argmin(np.abs(x - theta)))
+            assert abs(x[i] - theta) < 0.06 and rel[i] == pytest.approx(r, rel=1e-6), (path, theta, rel[i])
+        assert np.all((rel > 0.0125) & (rel < 0.021)), path
+        assert sum("decimal slip" in n for n in rec["notes"]) == 2
+        seen.add(path.parent.name)
+    assert seen == {"elastic_diff_xs", "elastic_diff_xs_direct"}
