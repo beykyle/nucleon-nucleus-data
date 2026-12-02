@@ -183,10 +183,15 @@ back byte-identical, so the cache only gains the two energies. CE is small here:
 of `elastic_ay`, as for every Ay set).
 
 **Flags for the calibrations (not changed in the data unless marked corrected):**
-- **O0393005 (64Ni) at 50.7°:** σ = 2.86E+02 mb/sr between 2.75E+02 (48.2°) and 1.41E+02 (53.2°), i.e. σ/σ_R 0.852
-  between 0.678 and 0.503, 16–18 standard deviations (2 % floor) off the angular trend (about 0.58 interpolated). Benveniste et al.'s
-  9.6 MeV set (O0432003), scaled to Greenlees at 40.6°, gives 0.55 there, which 1.86E+02 would match. A likely
-  transcription error in EXFOR or the paper; a candidate for `EXCLUDED_POINTS` (PI decision).
+- **O0393005 (64Ni) at 50.7°: corrected** (PI, 2026-12-01). EXFOR gives σ = 2.86E+02 mb/sr between 2.75E+02
+  (48.2°) and 1.41E+02 (53.2°), i.e. σ/σ_R 0.852 between 0.678 and 0.503, about 15 standard deviations (2 % floor) off
+  the smooth angular trend, a lone spike. Read as a transcription slip (2→1 in the hundreds digit) for 1.86E+02:
+  σ/σ_R 0.554, on the Greenlees trend and on the 11.0 / 11.7 / 12.0 MeV sets at that angle (0.55–0.56; Benveniste
+  9.6 MeV runs higher there, 0.67). The value is inferred, so its uncertainty is set to 10 % of 186 mb/sr.
+  Mechanism: `elm.POINT_FIXES` (factor 186/286 on raw row 14; no blank row precedes it) and
+  `elm.UNCERTAINTY_PATCHES` (1.86E-02 b/sr), applied by `elm_curate.apply_point_fixes` /
+  `apply_uncertainty_patches` in the `elastic_diff_xs` notebook; both carry a note on the record. The `_direct`
+  sector was re-applied from the unchanged TALYS cache. Only `data/elm` contains O0393.
 - **O0393007 (90Zr) at 88.0° and 90.5°: corrected** (PI, 2026-12-01). EXFOR's ERR-T is 0.15 and 0.14 mb/sr on
   89.4 and 81.2 mb/sr (0.17 %), where the other 55 σ points carry 1.3–2.1 % and the neighbours (80.5–95.5°)
   1.6–1.9 %: a decimal slip for 1.5 and 1.4 mb/sr (1.7 %), which the curation now uses. Mechanism: the existing

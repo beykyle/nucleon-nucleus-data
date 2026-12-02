@@ -172,3 +172,22 @@ def test_o0393007_misprinted_errors_corrected():
         assert sum("decimal slip" in n for n in rec["notes"]) == 2
         seen.add(path.parent.name)
     assert seen == {"elastic_diff_xs", "elastic_diff_xs_direct"}
+
+
+def test_o0393005_transcription_slip_corrected():
+    """Greenlees et al., PRC 3, 1231 (1971), p + 64Ni at 9.69 MeV (O0393005): EXFOR's 286 mb/sr at 50.7 deg is read
+    as 186 mb/sr (elm.POINT_FIXES; PI 2026-12-01), with a 10 % error (elm.UNCERTAINTY_PATCHES), in both sectors; the
+    point now lies between its neighbours."""
+    seen = set()
+    for path, rec in _elm_records():
+        if str(rec["EXFORAccessionNumber"]) != "O0393005" or path.parent.name == "elastic_ay":
+            continue
+        published = elm_evaluation.revert(rec)["data"]
+        x, y = np.asarray(published["x"]), np.asarray(published.get("y_measured", published["y"]))
+        i = int(np.argmin(np.abs(x - 50.7)))
+        assert abs(x[i] - 50.7) < 0.06
+        assert y[i - 1] > y[i] > y[i + 1], (path, y[i - 1: i + 2])
+        assert np.asarray(published["y_err"])[i] / abs(y[i]) == pytest.approx(0.10, rel=1e-6)
+        assert sum("186 mb/sr" in n for n in rec["notes"]) == 2
+        seen.add(path.parent.name)
+    assert seen == {"elastic_diff_xs", "elastic_diff_xs_direct"}

@@ -147,6 +147,14 @@ POINT_FIXES: tuple[PointFix, ...] = (
              "12th from last point decreased by a factor of 10"),
     PointFix("C2174", "dXS/dA", (120, 50), 0, 8, 10.0,
              "8th point increased by a factor of 10", scale_uncertainty=False),
+    # O0393005: Greenlees et al., PRC 3, 1231 (1971), p + 64Ni at 9.69 MeV: EXFOR's 2.86E+02 mb/sr at 50.7 deg
+    # (sigma/sigma_R 0.852 between 0.678 at 48.2 and 0.503 at 53.2 deg, ~15 sigma off the smooth trend) is read as a
+    # transcription slip for 1.86E+02 (0.554, on the trend and on the 11.0/11.7/12.0 MeV sets at 0.55-0.56). Inferred,
+    # so its uncertainty is set to 10 % (UNCERTAINTY_PATCHES). PI decision 2026-12-01 (docs/ELM_CALIBRATION_DATA.md
+    # section 4). Index 14 is the raw row of 50.7 deg (no blank row precedes it).
+    PointFix("O0393", "dXS/dA", (64, 28), 0, 14, 186.0 / 286.0,
+             "50.7 deg point corrected from 286 to 186 mb/sr (inferred transcription slip; "
+             "docs/ELM_CALIBRATION_DATA.md section 4)"),
 )
 
 @dataclass(frozen=True)
@@ -195,6 +203,9 @@ UNCERTAINTY_PATCHES: tuple[UncertaintyPatch, ...] = (
                        f"ERR-T there (0.17 %) is a decimal slip; the neighbouring points carry 1.6-1.9 % "
                        f"(docs/ELM_CALIBRATION_DATA.md section 4)")
       for i, theta, printed, err in ((28, 88.0, 0.15, 1.5e-3), (29, 90.5, 0.14, 1.4e-3))),
+    UncertaintyPatch("O0393005", "dXS/dA", 0, 14, 1.86e-2,
+                     "uncertainty at 50.7 deg set to 10 % of the corrected 186 mb/sr: the value is an inferred "
+                     "correction of EXFOR's 286 mb/sr (POINT_FIXES; docs/ELM_CALIBRATION_DATA.md section 4)"),
 )
 
 #: 144Sm: the two 65 MeV data sets, published by the same author in consecutive years,
