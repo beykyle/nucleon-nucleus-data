@@ -193,8 +193,9 @@ Also:
 - **Angle-integrated data (neutron total, proton reaction), 2026-10-14:** the authors' normalisations where stated,
   Finlay et al. (13569: < 3 % for 40Ca and 90Zr, < 0.5 % for 208Pb), Auce et al. (D0356 ERR-SYS, 2–4 %), Dicello &
   Igo (O0341, 4 % ⊕ 2 %) and Menet et al. (O0081, 5 %); and Pruitt et al.'s per-point ERR-SYS (14661) added in
-  quadrature (`SYS_COLUMN`). Carlson et al.'s σ_R (C0424, 120Sn; C0462004, 48Ca, added 2026-12-08) state no
-  normalisation and keep the default 5 %; C0462's DATA-ERR is already the total (statistics ⊕ areal density).
+  quadrature (`SYS_COLUMN`). Carlson et al.'s σ_R (O0330, 40Ca and 208Pb; C0424, 120Sn; C0462004, 48Ca, added
+  2026-12-08) state no normalisation and keep the default 5 %; C0462's DATA-ERR is already the total (statistics ⊕
+  areal density).
 
 **Already author-based, not changed:**
 - Fulmer et al. (O0211), whose tables carry per-point errors: only the normalisation changes (§5).

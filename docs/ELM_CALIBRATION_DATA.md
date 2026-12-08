@@ -281,7 +281,8 @@ added.
 **Errors.** EXFOR's DATA-ERR is the authors' total, statistics and the target areal density added in quadrature
 (ERR-ANALYS): 20–55 mb, 2.3–5.5 %, above the 2 % floor at every point, so the published errors are used as they are.
 No separate normalisation uncertainty is stated (the paper is not in `papers/`), so the record has the repository's
-default 5 %, as the group's other σ_R set in ELM, Carlson et al. C0424006 (120Sn, CJP 73, 512 (1995)), has. Since
+default 5 %, as the group's other σ_R sets in ELM have: Carlson et al. O0330003/004 (40Ca, 208Pb; PRC 12, 1167
+(1975)) and C0424006 (120Sn; CJP 73, 512 (1995)). Since
 the areal density is already in the per-point total, that 5 % double-counts part of it; it is the conservative
 choice, and a calibration that fits a free normalisation per set is not affected.
 

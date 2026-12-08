@@ -56,7 +56,7 @@ def test_carlson_48ca_record():
     # EXFOR DATA-ERR (2.3-5.5 %) is above the 2 % floor everywhere: errors as published
     np.testing.assert_allclose(d["y_err"], C0462004[:, 2] / 1000)
     assert "y_err_before_floor" not in d
-    # no normalisation stated apart from the per-point total: the default, as for Carlson's C0424 (120Sn)
+    # no normalisation stated apart from the per-point total: the default, as for Carlson's O0330 and C0424
     assert d["systematic_normalization_error"] == 0.05
 
 
