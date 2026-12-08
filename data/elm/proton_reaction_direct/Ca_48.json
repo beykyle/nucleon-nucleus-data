@@ -1,0 +1,112 @@
+[
+    {
+        "type": "CS",
+        "EXFORAccessionNumber": "C0462004",
+        "source": "R.F.Carlson, A.J.Cox, et al., Physical Review, Part C, Nuclear Physics 49, 3090 (1994);  Data taken from the EXFOR database, file EXFOR C0462001 dated 199406, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "MeV",
+        "y_units": "b",
+        "data": {
+            "x": [
+                23.0,
+                25.3,
+                30.3,
+                35.1,
+                39.9,
+                45.3,
+                48.0
+            ],
+            "y": [
+                1.0620000297928,
+                1.05800000846584,
+                0.999000000717608,
+                0.9710000001578569,
+                0.951000000106119,
+                0.908000000100542,
+                0.883000000100171
+            ],
+            "y_err": [
+                0.04200000000000095,
+                0.04700000000000007,
+                0.055,
+                0.032,
+                0.031,
+                0.034,
+                0.02
+            ],
+            "x_err": [
+                0.15,
+                0.15,
+                0.15,
+                0.15,
+                0.15,
+                0.15,
+                0.15
+            ],
+            "systematic_normalization_error": 0.05,
+            "y_measured": [
+                1.062,
+                1.058,
+                0.999,
+                0.971,
+                0.951,
+                0.908,
+                0.883
+            ],
+            "compound_elastic": [
+                2.97928e-08,
+                8.46584e-09,
+                7.17608e-10,
+                1.57857e-10,
+                1.06119e-10,
+                1.00542e-10,
+                1.0017100000000001e-10
+            ],
+            "ce_fraction": [
+                2.8053483992467043e-08,
+                8.001739130434781e-09,
+                7.183263263263264e-10,
+                1.6257157569515964e-10,
+                1.1158675078864353e-10,
+                1.1072907488986783e-10,
+                1.1344394110985278e-10
+            ],
+            "talys_model": [
+                1.0922100000000001,
+                1.0855,
+                1.0635899999999998,
+                1.03302,
+                0.9999600000000001,
+                0.963047,
+                0.945074
+            ],
+            "ce_fraction_model": [
+                2.727753820236035e-08,
+                7.799023491478582e-09,
+                6.747035981910324e-10,
+                1.5281117500145206e-10,
+                1.0612324492979718e-10,
+                1.0439988910198567e-10,
+                1.0599275823903738e-10
+            ],
+            "y_err_before_compound": [
+                0.042,
+                0.047,
+                0.055,
+                0.032,
+                0.031,
+                0.034,
+                0.02
+            ],
+            "compound_uncertainty": 0.3
+        },
+        "corpus": "elm",
+        "sector": "proton_reaction_direct",
+        "projectile": "proton",
+        "target": "Ca-48",
+        "notes": [
+            "assigned a default normalisation uncertainty of 5%, none reported",
+            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
+            "reaction (OM) = measured nonelastic + TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
+        ]
+    }
+]
