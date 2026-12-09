@@ -32,6 +32,9 @@ publication taking precedence. Each evaluated copy is its static corpus with tha
 applied, so a user can choose either. See
 [docs/AUTHOR_UNCERTAINTIES.md](docs/AUTHOR_UNCERTAINTIES.md).
 
+**Snapshots.** Calibrations pin their data with a content-hashed, read-only export of `data/` at a commit, and read
+it back with `nn_corpora.read`: [docs/SNAPSHOTS.md](docs/SNAPSHOTS.md).
+
 **Adding a corpus.** A new corpus is a table of EXFOR subentries and energies, curated by the
 same pipeline as KDUQ, CHUQ and Test, with an optional evaluated copy:
 [docs/ADDING_A_CORPUS.md](docs/ADDING_A_CORPUS.md).

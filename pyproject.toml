@@ -18,6 +18,9 @@ dependencies = [
     "x4i3>=1.2.0",
 ]
 
+[project.scripts]
+nnd-snapshot = "nn_corpora.snapshot:main"
+
 [project.optional-dependencies]
 dev = [
     "pytest>=8.0",
