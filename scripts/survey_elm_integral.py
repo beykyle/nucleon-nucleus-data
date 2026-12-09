@@ -51,10 +51,10 @@ for sector, (proj, rxs) in FWD.items():
             for sub, ptr, q in db.execute("select distinct subent, pointer, quantity from theworks where projectile=? and "
                                           "target=? and reaction=?", (proj, code(*t), rx)):
                 rows.setdefault((sub, ptr.strip()), dict(sector=sector, kin="forward", target=t, domain=dom, rx=rx, q=q))
-# inverse kinematics: any projectile A >= 9 on hydrogen
+# inverse kinematics: any projectile A >= 9 on hydrogen (TCC, total charge-changing, is listed but is not sigma_R)
 for sub, ptr, rx, pj, q in db.execute("select distinct subent, pointer, reaction, projectile, quantity from theworks where "
                                       "target in ('H-1','H-0') and (reaction like '%,NON' or reaction like '%,R' or reaction "
-                                      "like '%,ABS' or reaction like '%,TOT' or reaction like '%,INT')"):
+                                      "like '%,ABS' or reaction like '%,TOT' or reaction like '%,INT' or reaction like '%,TCC')"):
     m = re.match(r"(\d+)-([A-Z]+)-(\d+)", pj)
     if not m or int(m.group(3)) < 9:
         continue
@@ -97,7 +97,9 @@ for (sub, ptr), info in sorted(rows.items()):
     ds = next(iter(sets.values()), None)
     if ds is not None:
         rx = ds.reaction[0]
-        rec["quantity"] = ",".join(getattr(rx, "quantity", None) or [])
+        q = getattr(rx, "quantity", None) or []
+        # x4i3 gives a coupled REACTION (several codes for one data set) as the string "Coupled", not a list
+        rec["quantity"] = q if isinstance(q, str) else ",".join(q)
         labels, units = list(ds.labels), [str(u).upper() for u in ds.units]
         rec["columns"] = " ".join(f"{l}[{u}]" for l, u in zip(labels, units))
         en = [i for i, l in enumerate(labels) if l in ("EN", "EN-MEAN", "EN-MIN", "EN-MAX", "EN-CM")]
@@ -118,8 +120,10 @@ for (sub, ptr), info in sorted(rows.items()):
             rec["emin_MeV"], rec["emax_MeV"] = float(v.min()), float(v.max())
         rec["points"] = len(ds.data)
         if evals:
-            e0 = np.array([r[en[0]] for r in ds.data], dtype=float) * TO_MEV.get(units[en[0]].replace("/A", ""), np.nan)
-            if info["kin"] == "inverse" and "/A" not in units[en[0]]:
+            u0 = units[en[0]]
+            e0 = np.array([r[en[0]] for r in ds.data], dtype=float) * TO_MEV.get(u0.replace("/A", "").replace("/U", ""),
+                                                                                  np.nan)
+            if info["kin"] == "inverse" and "/A" not in u0 and "/U" not in u0:
                 e0 = e0 / max(info["target"][0], 1)
             rec["points_le_300"] = int(np.sum(e0 <= EMAX))
             rec["points_lt_0.1"] = int(np.sum(e0 < 0.1))

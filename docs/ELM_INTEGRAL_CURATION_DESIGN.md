@@ -1,6 +1,6 @@
 # Design: curating σ_tot(n) and σ_R(p) for ELM from scratch (stage-4 item D-5)
 
-Status: **design for review (2026-12-09), nothing curated yet.** Implements item D-5 of the stage-4 data plan
+Status: **design reviewed and decided (2026-12-09; decisions in section 11); curation in progress.** Implements item D-5 of the stage-4 data plan
 (`elm/calibrations/consolidation/08_S4_DATA_PLAN.md`, with Kyle's 12-09 changes) and the error rules of item D′
 (`elm/calibrations/elm_lane/PLAN_STAGE2_3.md`). Decisions that need Kyle are collected in section 11.
 
@@ -43,11 +43,11 @@ in a readable order, plots every set, and writes the sector. σ_tot and σ_R get
 
 ## 3. What exists (EXFOR X4-2025-12-31, survey 2026-12-09)
 
-`scripts/survey_elm_integral.py` lists every index row for the queries of section 9 (1556 subentry/pointer data
-sets) with energy range, error columns, SAMPLE, ERR-ANALYS, and whether the stage-1 snapshots (heavy corpus_6f9ace3,
+`scripts/survey_elm_integral.py` lists every index row for the queries of section 9 (1586 subentry/pointer data
+sets, of which 30 are inverse-kinematics `TCC`, charge-changing, listed only) with energy range, error columns, SAMPLE, ERR-ANALYS, and whether the stage-1 snapshots (heavy corpus_6f9ace3,
 light corpus_c149506), current main or the kduq/test tables hold it: [elm_integral_inventory.csv](elm_integral_inventory.csv).
 Counts below are **usable candidates**: quantity `SIG` (or `SIG,,EXP`), at least one error column, first point
-≤ 300 MeV. They are before any cleaning (duplicates, quantity checks, composition), so they are an upper bound.
+≤ 300 MeV, not `TCC`. They are before any cleaning (duplicates, quantity checks, composition), so they are an upper bound.
 
 **σ_tot, isotopic, ELM (heavy) targets** (sets; points ≤ 300 MeV; lowest–highest energy; sets in stage 1):
 
@@ -86,7 +86,7 @@ since 12-08), 64Ni 1 (O0081011), 90Zr 4 (3), 92/94/96Zr 1/1/1, 112Sn 2, 116Sn 4,
 65.5 MeV, C1217 at 14.5 MeV). Light: 12C 14 (11), 16O 4 (4), 20Ne 1, 24Mg 1, 28Si 1, 40Ar 1 (all in stage 1);
 natC 5, natSi 2. Heavy natural: natCa 2, natNi 6, natZr 2, natMo 1, natSn 2, natPb 5.
 
-**σ_R(p), inverse kinematics on 1-H-1** (28 usable candidates by the filter above, plus 15 coded as coupled reactions):
+**σ_R(p), inverse kinematics on 1-H-1** (28 usable candidates by the filter above, plus 14 coded as coupled reactions):
 de Vismes O1011006–026 (9Li, 9–11Be, 21–24F, 23–26Ne, 25–29Na, 29–32Mg; 34–67 MeV/u; ERR-T 5–6 %); Tanaka/
 Yamaguchi E2174/E2350 (19,20,22C, 9Be at 40 MeV/u); Kanungo E2018003 (17B, coded ABS: an interaction cross section, ±30 %); and, coded as
 coupled reactions (section 10, issue X5), Tanaka E2707 (13–15B, 46–120 MeV/u), Du E2720 (15,16C), Moriguchi E2669
@@ -135,21 +135,24 @@ SAMPLE); 13569012 "90Zr" is an enriched ZrO2 sample (oxygen subtracted); 1033800
   `x_err` without saying which), `bin_width` (EN-MIN/EN-MAX, or the authors' averaging, e.g. Finlay "averaged over bins
   of 1 % of the energy"), `region` (per point, as above), and the set's `energy_range`.
 
-### 4.1 A data-driven fluctuation estimate
+### 4.1 Fluctuations: a library function and per-set inputs, not a stored table
 
-For the likelihood (designed with stage-4 item G, not in this curation) the corpus provides, per target, the scatter of
-the unaveraged data about their averaged curve:
-- on a log-energy grid, Lorentz-average the target's pooled σ_tot (all sets, before any normalisation) with width
-  I(E) (default I = 0.5 MeV as the vb variant, and a few widths for comparison);
-- the fluctuation estimate is the relative standard deviation of the unaveraged points about the averaged curve inside
-  the averaging window, minus their stated errors in quadrature (floored at 0), with its count;
-- written as a derived, deterministic file per target (`data/<corpus>/neutron_total_fluctuations/<Target>.json`:
-  E grid, I, relative fluctuation, n points, region), with the script and its inputs' hash, like the `_direct` sectors.
-
-This generalises the fixed 2 % `fluct` term of the vb σ_tot variant (smoothing below 5 MeV). The 2026-10-14 table in
-ELM_CALIBRATION_DATA.md §2 (208Pb 16–51 % at 0.1–0.75 MeV, 40Ca up to 140 %, 90Zr 64 %) is the first version of it.
-The resolved/unresolved boundary is where that estimate stops falling smoothly with energy and the per-point
-transmissions reach their limits; the rule is reported per target for review, not applied silently.
+What the likelihood needs (designed with stage-4 item G) is the fluctuation of the **averaged** datum about the
+optical-model (energy-averaged) value. That depends on the averaging width I, which is a likelihood choice, so the
+corpus does not store one fixed estimate. Instead (review 12-09):
+- **Per-set inputs in the record:** per-point `energy_resolution` and `bin_width` (and the authors' averaging, e.g.
+  Finlay's 1 %-of-energy bins, Harper's ±50 keV), the `region` flag, and the set's normalisation group, so an estimate
+  can be made per set, after normalisation, and aware of resolution (a set measured with 1 keV resolution fluctuates
+  more than one averaged over 100 keV at the same energy).
+- **A library function** in nnd, e.g. `nn_corpora.fluctuation.estimate(records, width=I(E), ...)`: per set (sets
+  first put on a common scale by their normalisation, or with a fitted per-set scale), Lorentz-average with a width
+  that scales with energy or with the level spacing (a fixed 0.5 MeV means nothing at keV energies: I(E) = c·E, or
+  I = k·D(E) with D the s-wave level spacing where known), and return the relative scatter of the averaged values
+  about a smooth reference beyond their propagated statistical errors, with counts and the effective number of
+  independent averages. Deterministic, tested on a synthetic resonance ladder; the calibration calls it with its own I.
+- The 2026-10-14 table in ELM_CALIBRATION_DATA.md §2 (208Pb 16–51 % at 0.1–0.75 MeV, 40Ca up to 140 %, 90Zr 64 %) is
+  the unaveraged version and the first test case. The resolved/unresolved boundary per target is reported from the
+  same function (where the scatter stops falling smoothly with energy) for review, not applied silently.
 
 ## 5. Errors: classify every set
 
@@ -181,20 +184,30 @@ does.
   018 208Pb, which light and the tables now give 5 %). Normalisation group **per target** (13569/Ca, 13569/Zr,
   13569/Pb, 13569/C, …), so 3 % and 0.5 % sets are not one fully correlated mode. 13569006/007/015/016 ("final
   values being withheld pending renormalization") are excluded.
-- **14269002 pointers 1 and 2** (Shane, natC): EXFOR's SAMPLE says two natC samples, 25.42 mm (4.72 b/atom) and
-  12.71 mm (9.46 b/atom): two transmission measurements in one run, values 0–1 % apart, ERR-S counting only. Not a
-  duplicate in EXFOR's sense; options in section 11.
+- **14269002 pointers 1 and 2** (Shane, natC): EXFOR's SAMPLE says two natC samples, 25.42 mm (1/n = 4.72 b/atom)
+  and 12.71 mm (9.46 b/atom): two transmission measurements in one run, ERR-S counting only. Pointer 2 (the thinner
+  sample) is systematically higher: mean +0.4 %, up to 2.4 %, 6 of 42 rows differ by more than 1 %, largest 2.9σ
+  (review 12-09). So not a duplicate, and not identical within statistics: a sample-dependent systematic (thickness,
+  in-scattering) of a few tenths of a per cent. Options in section 11.
 - **Pruitt 14661 ERR-SYS** (thickness-only for the solid samples: 0.06 % Sn, 0.5 % Ni; energy-dependent 0.27–1.23 % for
   the water samples): classified `norm` (solid) and `sys_point` (water); **not** used as the set's overall
   normalisation; the solid samples keep the default (few-%) normalisation, the thickness term noted. Citation PRC 102,
   034601 (2020).
-- **10468, 10338, 14269003:** EXFOR gives one combined per-point column each: 10468002 (Guenther, 90Zr; also 10468005
-  92Zr) DATA-ERR "includes statistical (2–5 %) and systematic" parts; 10338004 (Stooksberry, 90Zr) "includes
-  statistical and systematic"; 14269003 (Shane, 48Ca) "counting statistics and systematic uncertainty due to
-  oxidation of sample". The systematic part cannot be split from EXFOR. Proposal: read the three papers' budgets
-  (Guenther PRC 12, 1797 (1975); Stooksberry NSE 51, 235 (1973); Shane NIM A 614, 468 (2010)); where they state the
-  systematic as an overall-scale term, record it as `norm_err` and reduce the per-point error to the statistical part
-  (quadrature); otherwise keep `total` and the default normalisation. Per set, decided by Kyle.
+- **10468, 10338, 14269003:** EXFOR gives one combined per-point column each, but already states the systematic
+  part for two of them:
+  - 10468002 (Guenther, 90Zr) and 10468005 (92Zr): DATA-ERR "includes statistical error (2 to 5 %), systematic
+    uncertainties (< 3 %)". Proposal: `norm_err` 3 % (authors'), per-point error reduced to the statistical part by
+    removing 3 % in quadrature where the combined error exceeds it (floor: the 2 % ELM floor), noted.
+  - 14269003 (Shane, 48Ca): DATA-ERR "counting statistics and systematic uncertainty due to oxidation of sample (up
+    to 1.5 %)": a sample-scale term. Proposal: `norm_err` 1.5 %, per-point error reduced by 1.5 % in quadrature.
+  - 10338004 (Stooksberry, 90Zr): "includes statistical and systematic uncertainties", no size: kept `total`, default
+    normalisation, unless the paper (NSE 51, 235 (1973)) gives the split.
+- **Harper 12791002–006** (116–124Sn, natC 12791007; PRC 26, 1432 (1982)): EXFOR STATUS "(CURVE) Fig. 6", HISTORY
+  "digitized the cross section curves per S. Mughabghab", and a DATA-ERR that is a placeholder (10 %, review 12-09),
+  while ERR-ANALYS states the authors' errors: 1.0–1.8 % below 2.3 MeV, 2.0–2.4 % from 2.3 to 5.0 MeV (fluctuations
+  2–3× statistics included), with ±50 keV averaging. So: `digitized: true` (reader provenance, as `author_errors`
+  treats reader columns), y_err from the paper's statement (energy-dependent, as stated), `bin_width` 0.1 MeV, and
+  the authors' remark that unresolved fine structure is visible below 1 MeV kept in the notes.
 - **Changelog per set** (old → new: points, energies, y_err, norm, group) in the agreement report, and loader
   regression tests (old snapshot vs new records of every set that exists in both).
 
@@ -240,11 +253,21 @@ Every record gets a `composition` block, written by the curation and read by `nn
 - **Priority of sources:** EXFOR isotopic-composition fields (`ENR=` codes in SAMPLE), then SAMPLE text, then the
   paper's table, then (natural samples only) the IUPAC/CIAAW representative abundances with the table's version.
   `kind: unknown` when an isotopic code has no stated enrichment and no paper is at hand: kept and flagged (decision).
+- **Test cases:** 14269003 "48Ca" is ENR 0.923 with 0.07 40Ca (`isotopes` [[48,20,0.923],[40,20,0.07],…]);
+  14661006 "64Ni" ENR 0.922; 13569018 "208Pb" radiogenic + natural Pb; 13569012 ZrO2 enriched in 90Zr; 10338003
+  Zircaloy-2. Stage 1 treated the first two as pure isotopes.
 - `target` stays as EXFOR gives it (A = 0 for natural), so file names and existing loaders are unchanged; ELM-light's
   "natural used as dominant isotope" rule becomes a reader-side choice from `composition` (the current
   `natural_target` flag is kept for compatibility).
 - **Manifest:** per sector, counts by `composition.kind` and the elements/isotopes involved, so a calibration sees
   which isotopes its inputs tables need.
+- **Further schema additions** (with the error-role and averaging fields above):
+  - inverse kinematics: `inverse_kinematics: true`, `nucleus` (the beam nucleus, which is what `target` names),
+    `energy_per_nucleon` (MeV/u, with how it was obtained: EXFOR MEV/A, or EN/A from a total energy) and the
+    equal-velocity proton energy used as `x`; `measured_quantity`: `sigma_R` (NON/R) or `sigma_I` (ABS, interaction)
+    — never mixed silently;
+  - reader provenance: `digitized: true` (STATUS CURVE, or a reader/digitisation column or history) with the source
+    figure, so a calibration can treat digitised sets separately.
 - **What the model side (rxmc composite target) needs from this:** the isotope list with fractions (and optionally
   their uncertainties) per set; the element; whether other elements were subtracted; the observable type for the
   weighting rule (σ-like linear in fractions; A_y σ-weighted, which needs the per-isotope σ at the same angles, so the
@@ -293,7 +316,7 @@ the rest are proposals for phase 2.
 | X2 | x4i3 units, `parse_inc_energy` | `MEV/A` incident energies are not an x4i3 energy unit; every inverse-kinematics σ set except O1011 uses it. O1011 gives the total beam energy in MeV, so EN/A must be applied by hand | inventory `e_units` | an `EnergyDistribution` option: per-nucleon energy (MEV/A, or EN/A_proj) and the equal-velocity proton energy; unit table entry | M |
 | X3 | `parse_energy_distribution` | blank error cells become 0 (`np.nan_to_num`), so a multi-pointer integral subentry gets zero-error points (the angular bug fixed in nnd `elm_curate.drop_other_pointers_rows`) | same code path as ELM_CALIBRATION_DATA §4 | keep NaN; let the caller drop or flag | S |
 | X4 | `parse_inc_energy` (x4i3 column pairs) | EN-RSL-FW (×0.5), EN-RES, EN-ERR and EN-MIN/EN-MAX half-widths all land in one `x_err`; the record cannot say which. Energy resolution / bin width is exactly the averaging metadata of section 4 | x4i3 `incidentEnergyParserList` | return the source label (or kind) with `Einc_err`; nnd stores it as `energy_resolution` / `bin_width` | S–M |
-| X5 | x4i3 / `is_match` | Coupled REACTION codings (two codes for one data set, e.g. forward and inverse) come back as the string "Coupled" instead of reaction objects; the quantity match fails, so 37 rows, including 15 inverse-kinematics σ_R sets (E2707, E2720, E2669, E2794, …), are invisible to the query | inventory `quantity` = "Coupled" | in exfor_tools, expand a coupled reaction into its codes and match any | M |
+| X5 | x4i3 / `is_match` | Coupled REACTION codings (two codes for one data set, e.g. forward and inverse) come back as the string "Coupled" instead of reaction objects; the quantity match fails, so 37 rows (43 with the listed TCC sets), including 14 inverse-kinematics σ_R sets (E2707, E2720, E2669, E2794, …), are invisible to the query | inventory `quantity` = "Coupled" | in exfor_tools, expand a coupled reaction into its codes and match any | M |
 | X6 | `is_match`, x4i3 target | Compound/chemical target codes (`14-SI-OXI`) parse as the natural element; 10377008 SiO2 became 28Si | ELM-light, sigtot review | reject (or expose) non-numeric mass codes | S |
 | X7 | `EnergyDistribution.parse_subentry` | every ERR column (except EN/E-LVL/E-EXC) is passed as a statistical error unless the caller names roles; ERR-SYS, ERR-1..n of integral sets are summed per point by default | code | integral route passes explicit roles (section 5); document the default | S (doc) |
 | X8 | `parse_energy_dependent_xs` | error columns must have the data's units unless PER-CENT; to verify whether x4i3 converts MB data but not MB errors (mismatch raises) | code reading; not yet seen in data | test on an MB-unit set in phase 2; convert errors with the data | S |
@@ -312,30 +335,22 @@ the rest are proposals for phase 2.
 
 ## 11. Decisions needed from Kyle
 
-1. **Rare isotopes (inverse kinematics):** where do they go? (a) the same `proton_reaction` sector of `elm` (A ≥ 40) /
-   `elm_light` (A < 40), flagged `inverse_kinematics` and keyed by the nucleus; (b) a separate sector
-   `proton_reaction_inverse`. Which nuclei: (i) all A ≥ 9 found (p-shell B/C/Be/Li included), (ii) only Z of
-   ELM/ELM-light elements' range (F–Mg and up), (iii) only nuclei whose neighbours are ELM targets. Recommendation
-   (b) + (ii), with the p shell recorded but not written. Note: nothing exists for A ≥ 40 below 300 MeV/u except 136Xe.
-2. **14269002 pointers 1 and 2** (natC, two sample thicknesses, same run): (a) keep both, one normalisation group
-   (recommended); (b) keep the thicker sample only; (c) average them.
-3. **Low energies:** curate every point to the lowest measured energy and flag `resolved` / `unresolved` / `smooth`
-   per point (recommended), or keep a curated floor (e.g. 1 keV) to bound file sizes (heavy σ_tot would grow from
-   ~26k to ~160k points, mostly resolved-resonance transmission data).
-4. **Fluctuation estimate (4.1):** derived per-target file computed in nnd (recommended) vs. computed by the
-   calibration from the raw points.
-5. **Pruitt 14661 solid samples:** normalisation default (5 % as now, or a stated few-%, e.g. 2–3 %, citing Pruitt vs
-   Finlay natSn −1.4 %); thickness term recorded but not used as the normalisation (D′).
-6. **10468 / 10338 / 14269003:** after reading the papers, move the stated systematics into `norm_err` set by set?
-7. **Composition of unknown-enrichment isotopic sets** (45 heavy, 47 light σ_tot candidates state nothing): keep
-   flagged `unknown` (recommended) or drop; and the enrichment below which an "isotopic" set is treated as a mixture
-   (e.g. < 90 %).
-8. **Duplicates and outliers:** flag-only with evidence and decide case by case (as ELM-light), or drop every
-   flagged pair automatically (ELM-light's 11-10 choice for angular data).
-9. **Upper energy:** 300 MeV for σ_tot and σ_R now (before D-6 extends the other sectors)?
-10. **TALYS CE for σ_R above ~50 MeV and for unstable nuclei:** CE = 0 with a note (recommended), or run TALYS.
-11. **One PR or two:** heavy + light integral curation in one branch (one route, recommended), or light separately.
-12. **Single-point sets with "error not specified"** (e.g. Dyumin 40585, 14.2 MeV, ten isotopes, DATA-ERR "Not
-    specified"): keep with their column, or drop as unsupported.
-13. **D-4 snapshot PR** (branch s4-snapshot-tools): open now, before the stage-4 snapshot work needs it?
+"Reviewer (12-09)" is the phase-1 review's view where it gave one ("—" where it did not comment); the last column is
+Kyle's decision (12-09), which the curation follows.
 
+| # | question | options; recommendation (this note) | reviewer (12-09) | Kyle (12-09) |
+|---|---|---|---|---|
+| 1 | Rare isotopes in inverse kinematics: where, and which nuclei | sector: (a) same `proton_reaction` of elm/elm_light, flagged, keyed by the nucleus; (b) separate `proton_reaction_inverse`. Nuclei: (i) all A ≥ 9 found; (ii) Z of the ELM/ELM-light range (F–Mg and up); (iii) only neighbours of ELM targets. **Rec. (b) + (ii)**, p shell recorded, not written. Nothing exists for A ≥ 40 below 300 MeV/u except 136Xe | schema must carry `inverse_kinematics`, nucleus, energy per nucleon, σ_R vs σ_I (adopted, 7.1) | (b) separate `proton_reaction_inverse`, default hold-out/extrapolation tests. Scope: de Vismes O1011 (F–Mg, 9Li, 9–11Be), RIKEN B/Be/C (E2174, E2350, E2437, E2474, E2669, E2707, E2710, E2720, E2794, E2018; σ_I vs σ_R flagged per set), 136Xe E2616005; ≤ 300 MeV/u (D0643, E2012 listed, not written); WID entries excluded; coupled codings and MeV/A handled; energy per nucleon recorded |
+| 2 | 14269002 pointers 1 and 2 (natC, two thicknesses, one run) | (a) keep both, one normalisation group; (b) thicker only; (c) average. **Rec. (a)**, with a per-pointer scale allowed by the group | pointer 2 (thinner) systematically higher, +0.4 % mean, up to 2.4 % (6/42 rows > 1 %, max 2.9σ): a sample-dependent systematic, so they are not interchangeable | weighted average of the two thicknesses, their spread as a systematic |
+| 3 | Low energies | every point to the lowest measured energy with `region` flags (**rec.**), or a curated floor (e.g. 1 keV); heavy σ_tot grows from ~26k to ~160k points | — (F3 assumes the per-point flags and resolution fields) | curate unresolved + smooth points; resolved-resonance points only feed the fluctuation/boundary estimates (not written) |
+| 4 | Fluctuation estimate | **library function + per-set inputs** (4.1, revised), not a stored per-target file | per set, resolution-aware, after normalisation; I(E) scaling with E or level spacing; the needed quantity depends on I, a likelihood choice (adopted) | library function + per-set inputs (resolution-aware), no stored file |
+| 5 | Pruitt 14661 solid samples: normalisation | default 5 % as now, or a stated few-% (2–3 %, citing Pruitt vs Finlay natSn −1.4 %); thickness term recorded, not used as the normalisation (D′). No recommendation: the stage-1 σ_tot review found no support for a universal 3 % and the heavy hold-out (one shared mode) cannot discriminate | — | 2–3 %, chosen from the paper's stated scale/thickness budget, basis stated |
+| 6 | 10468 / 14269003 / 10338: systematics into `norm_err` | **10468: 3 % and 14269003: 1.5 % from EXFOR's own statements** (5, revised); 10338: keep total unless the paper splits it | EXFOR already states 10468 "< 3 %" and 14269003 "up to 1.5 %" (oxidation, a scale term) | set by set; EXFOR's own statements when they suffice, the paper only otherwise |
+| 7 | Composition: unknown-enrichment isotopic sets, and enriched samples | keep unknown ones flagged `unknown` (**rec.**) or drop; record every stated enrichment (no longer treat ENR 0.92 as pure); threshold below which an "isotopic" set is modelled as a mixture (e.g. < 90 %) | 14269003 48Ca ENR 0.923 (7 % 40Ca) and 14661006 64Ni ENR 0.922 were treated as pure: must be recorded (adopted as test cases, 7.1) | keep flagged; ≥ 90 % = isotopic; calibrations exclude `unknown` by default |
+| 8 | Duplicates and outliers | flag with evidence, decide case by case (**rec.**), or drop every flagged pair (ELM-light 11-10 choice for angular data) | — | flag only, case by case, listed for Kyle |
+| 9 | Upper energy now | 300 MeV for σ_tot and σ_R in this curation (**rec.**), before D-6 extends the other sectors | — | curate to 300 MeV; calibration windows stay at 200 MeV until the D-6 checks pass |
+| 10 | TALYS CE for σ_R above ~50 MeV and for unstable nuclei | CE = 0 with a note (**rec.**; CE < 1e-7 of σ_R at 48 MeV in 48Ca), or run TALYS | — | CE = 0 above ~50 MeV and for unstable nuclei, threshold justified from existing TALYS runs |
+| 11 | One PR or two | heavy + light in one branch (**rec.**, one route), or light separately | — | one nnd PR (heavy + light); exfor_tools fixes as a separate PR first |
+| 12 | Single points with "error not specified" (Dyumin 40585, 14.2 MeV, ten isotopes) | keep with their column, or drop as unsupported (EXFOR says the error source is not specified). No recommendation | — | drop |
+| 13 | Harper 12791 (digitised curves, placeholder DATA-ERR) | **paper errors (1.0–2.4 %), `digitized` flag, bin_width 0.1 MeV** (5), or drop as digitised | digitised (STATUS CURVE), DATA-ERR a 10 % placeholder, authors' errors in ERR-ANALYS, ±50 keV averaging (adopted) | (not asked; Harper treatment as proposed unless Kyle says otherwise) |
+| 14 | D-4 snapshot PR (s4-snapshot-tools) | open now | approved with minor fixes (done: e249484) | open |
