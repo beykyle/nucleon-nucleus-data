@@ -54,7 +54,8 @@ total uncertainty for entry 10817 (§4.2).
   NO-DIM (§6, `DROP_MISCOMPILED`).
 - **Angle-integrated sectors:** [scripts/curate_elm_integral.py](../scripts/curate_elm_integral.py) curates the
   test and kduq spec subentries for ELM targets: σ_tot 14269, 14661, 10721, 13569, 10338, 10468, 13736, 12215 and
-  13735; σ_R D0356, O0341, O0330, O0150, O0579, C1217, O0081 and C0424.
+  13735; σ_R D0356, O0341, O0330, O0150, O0579, C1217, O0081 and C0424. Since 2026-12-08 it also curates
+  ELM-only additions that neither table lists (`ELM_ADDED_ROWS`): σ_R C0462004 (48Ca, section 5).
   - The energy window is 0.1–200 MeV. Below 0.1 MeV the data are resolved resonances: 90Zr transmission (13736003)
     reaches zero at 13 keV.
   - There is no thinning to one point per MeV. How to energy-average the resonance region (Lorentz smoothing) is
@@ -262,3 +263,36 @@ of `elastic_ay`, as for every Ay set).
   `_direct` sector was re-applied from it (`talys_compound.py apply --sector elastic_diff_xs`).
 - **Ay:** the ELM-Lane likelihood does not read `elastic_ay` (its sectors are `elastic_diff_xs_direct`,
   `charge_exchange`, `neutron_total`, `proton_reaction_direct`), so the three Ay sets are recorded but unused there.
+
+## 5. Carlson et al. 48Ca σ_R (2026-12-08)
+
+**What.** R. F. Carlson, A. J. Cox, N. E. Davison, T. Eliyakut-Roshko, R. H. McCamis and W. T. H. van Oers, PRC 49,
+3090 (1994), EXFOR C0462004: 48Ca(p,non) σ_R at 23.0, 25.3, 30.3, 35.1, 39.9, 45.3 and 48.0 MeV (7 points,
+1.062–0.883 b), attenuation technique at the Manitoba cyclotron, target enriched to 90.81 % 48Ca. Added to
+`proton_reaction` and `proton_reaction_direct` (PI, 2026-12-08). It is the corpus's first σ_R on 48Ca.
+
+**Why it was missing.** 48Ca is an ELM target (β2 0.107 < 0.16), but `curate_elm_integral.py` took σ_R subentries
+only from the test and kduq spec tables, and neither lists a 48Ca set. Those tables reproduce the published corpora,
+so they are not changed: the subentry is an explicit ELM-only addition, `ELM_ADDED_ROWS` in
+[scripts/curate_elm_integral.py](../scripts/curate_elm_integral.py), which rejects a row whose target is not an ELM
+target. The same entry's 42Ca (C0462002) and 44Ca (C0462003) are not ELM targets (β2 0.245 and 0.251) and are not
+added.
+
+**Errors.** EXFOR's DATA-ERR is the authors' total, statistics and the target areal density added in quadrature
+(ERR-ANALYS): 20–55 mb, 2.3–5.5 %, above the 2 % floor at every point, so the published errors are used as they are.
+No separate normalisation uncertainty is stated (the paper is not in `papers/`), so the record has the repository's
+default 5 %, as the group's other σ_R sets in ELM have: Carlson et al. O0330003/004 (40Ca, 208Pb; PRC 12, 1167
+(1975)) and C0424006 (120Sn; CJP 73, 512 (1995)). Since
+the areal density is already in the per-point total, that 5 % double-counts part of it; it is the conservative
+choice, and a calibration that fits a free normalisation per set is not affected.
+
+**Compound elastic.** TALYS 7629373 (the main checkout's `external/talys`, via `NN_TALYS_DIR`) was run for the new
+system p + 48Ca at the 7 energies only; no other system's cache changed. CE is 3e-5 mb at 23 MeV and falls to 1e-7 mb
+at 48 MeV (`ce_fraction_model` < 3e-8), so the `_direct` copy equals the measurement to 8 digits. TALYS's σ_R is
+1092–945 mb, 3–7 % above the data.
+
+**Rebuild.** `curate_elm_integral.py --sector proton_reaction` (X4-2025-12-31), `talys_compound.py run` for Ca_48
+and `apply --sector proton_reaction`, `build_manifests.py`. Every other file in `data/` and `compound_elastic/` is
+byte-identical to main (the four existing σ_R files and their `_direct` copies included); `data/elm/manifest.json`
+changes only in the two σ_R sectors (15 → 16 sets, 73 → 80 points, entry C0462, target Ca-48). Test:
+[tests/test_elm_integral.py](../tests/test_elm_integral.py).

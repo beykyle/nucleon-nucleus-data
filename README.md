@@ -45,8 +45,8 @@ same pipeline as KDUQ, CHUQ and Test, with an optional evaluated copy:
 | elm | elastic diff xs | 580 | 11880 | 91 | — |
 | elm | elastic diff xs direct | 580 | 11880 | 91 | — |
 | elm | neutron total | 13 | 25799 | 9 | — |
-| elm | proton reaction | 15 | 73 | 7 | — |
-| elm | proton reaction direct | 15 | 73 | 7 | — |
+| elm | proton reaction | 16 | 80 | 8 | — |
+| elm | proton reaction direct | 16 | 80 | 8 | — |
 | elm_light | charge exchange | 14 | 185 | 4 | — |
 | elm_light | elastic ay | 505 | 8121 | 73 | — |
 | elm_light | elastic diff xs | 4653 | 48706 | 210 | — |
@@ -291,7 +291,7 @@ python scripts/extract_corpus_tables.py     # PDF -> spec/*.csv
 uv run pytest --nbmake notebooks/           # execute every notebook, rewriting data/
 #   or, without the plots, per tabulated corpus: uv run python scripts/curate_corpus.py kduq
 python scripts/refresh_known_missing.py     # regenerate the allowlist after review
-uv run python scripts/curate_elm_integral.py  # ELM neutron total and proton reaction
+uv run python scripts/curate_elm_integral.py  # ELM neutron total and proton reaction (--sector for one)
 uv run python scripts/talys_compound.py build   # optional: TALYS (submodule, ~9 GB) for the compound elastic
 #   or point NN_TALYS_DIR at an existing TALYS build (e.g. another worktree's external/talys)
 uv run python scripts/talys_compound.py run --sector elastic_diff_xs   # and --sector proton_reaction
