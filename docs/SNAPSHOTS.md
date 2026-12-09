@@ -49,7 +49,9 @@ uv run nnd-snapshot verify DIR [DIR ...]       # exits non-zero on any mismatch
 
 `snapshot.verify(DIR)` re-hashes the directory and returns the problems (empty if none): changed, missing or
 unexpected files, or a manifest whose `content_hash` does not match its own file list. It needs only the directory,
-not git.
+not git. `verify` only checks the directory against its own manifest, so it cannot detect files tampered with and a
+manifest rewritten to match; calibrations should record the snapshot's `content_hash` in their own config and compare
+`Snapshot.content_hash` (or `snapshot.json`) to it when they load.
 
 ## Read
 
