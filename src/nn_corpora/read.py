@@ -6,7 +6,7 @@ compound-elastic cuts, minimum point counts, normalisation grouping) is the cali
 here.
 
     from nn_corpora import read
-    snap = read.Snapshot.open("corpus_6f9ace3.json")            # verifies the content hash first
+    snap = read.Snapshot.open("my_run/corpus")                   # verifies every file against the manifest
     for m in snap.load("elm", "neutron_total", targets=[(208, 82)]):
         print(m.subentry, m.x.size, m.norm_err)
     records = read.load(spec.DATA_DIR, "elm", "charge_exchange")  # the working tree's data/
@@ -23,14 +23,6 @@ import periodictable
 
 from . import snapshot as _snapshot
 
-#: per-point arrays records carry today besides x, y, y_err, x_err (documentation; ``Measurement.extra`` takes every
-#: per-point ``data`` array of the record's length, so fields added later, e.g. y_err_stat, y_err_sys_point, region,
-#: energy_resolution, bin_width, reach users without a reader change)
-POINT_FIELDS = ("y_measured", "compound_elastic", "ce_fraction", "talys_model", "ce_fraction_model",
-                "y_err_before_compound", "y_err_before_floor", "y_err_before_added_error")
-#: scalar ``data`` fields besides the normalisation. ``systematic_offset_error`` (an additive offset uncertainty, y
-#: units) is written by exfor_tools' schema only where a source states one; no record in data/ carries it today
-SCALAR_FIELDS = ("compound_uncertainty", "systematic_offset_error")
 #: top-level record keys mapped to Measurement fields; every other top-level key goes to ``extra``
 _MAPPED = {"type", "energy", "energy_err", "energy_units", "EXFORAccessionNumber", "source", "x_units", "y_units", "data",
            "corpus", "sector", "projectile", "target", "notes", "ex_energy", "ex_energy_err", "ex_energy_units"}
@@ -85,16 +77,6 @@ class Measurement:
     @property
     def is_integral(self) -> bool:
         return self.sector in INTEGRAL_SECTORS
-
-    @property
-    def natural_target(self) -> bool:
-        """ELM-light: a natural sample used as its dominant isotope."""
-        return bool(self.payload.get("natural_target"))
-
-    @property
-    def summed_excitation_max_mev(self) -> float | None:
-        """Quasi-elastic records: EXFOR's SCT summed below this excitation (MeV); None for resolved elastic."""
-        return self.payload.get("summed_excitation_max_MeV")
 
     def get(self, name: str, default=None):
         """An extra field (e.g. ``"ce_fraction_model"``), or ``default`` if the record has none."""
@@ -173,27 +155,26 @@ def load(root: str | os.PathLike, corpus: str, sector: str, *, targets=None,
 
 @dataclass
 class Snapshot:
-    """A verified snapshot directory and its pointer."""
+    """A snapshot directory (``nn_corpora.snapshot``) and its manifest."""
 
-    pointer: _snapshot.Pointer
     root: Path
+    manifest: dict
 
     @classmethod
-    def open(cls, pointer: str | os.PathLike, *, verify: bool = True,
-             directory: str | os.PathLike | None = None) -> "Snapshot":
-        """Open ``corpus_<sha7>.json`` (the directory beside it, or ``directory``); with ``verify`` (default) the
-        directory's content hash must equal the pointer's."""
-        p = _snapshot.Pointer.read(pointer)
-        root = Path(directory) if directory is not None else p.directory
-        if verify:
-            result = _snapshot.verify(p, directory=root)
-            if not result.ok:
-                raise ValueError(f"{root}: {result.message}")
-        return cls(p, root)
+    def open(cls, root: str | os.PathLike, *, verify: bool = True) -> "Snapshot":
+        """Open a snapshot directory; with ``verify`` (default) every file must match the manifest."""
+        root = Path(root)
+        if verify and (problems := _snapshot.verify(root)):
+            raise ValueError(f"{root} does not verify: " + "; ".join(problems))
+        return cls(root, json.loads((root / _snapshot.MANIFEST).read_text()))
 
     @property
     def content_hash(self) -> str:
-        return self.pointer.content_hash
+        return self.manifest["content_hash"]
+
+    @property
+    def nnd_commit(self) -> str:
+        return self.manifest["nnd_commit"]
 
     def corpora(self) -> list[str]:
         return corpora(self.root)
