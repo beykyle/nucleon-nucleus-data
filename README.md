@@ -19,6 +19,10 @@ KDUQ, CHUQ and Test are specified by the tables of
 [Pruitt, et al., *Phys. Rev. C* **107**, 014602 (2023)](https://journals.aps.org/prc/abstract/10.1103/PhysRevC.107.014602) - the paper which introduced CHUQ and KDUQ. 
 The ELM corpus is that used in [Beyer et al., arxiv:2603.28599](https://arxiv.org/abs/2603.28599). 
 
+The PDF is not distributed with this repository (it is the journal's supplemental material). To re-run
+`scripts/extract_corpus_tables.py` or the spec cross-check test, download it from the paper's supplemental material
+and place it at the repository root as `supplement_experimentalCorpora.pdf`.
+
 `supplement_experimentalCorpora.pdf` lists, per corpus and sector, the EXFOR
 subentry and scattering energy of every data set. Those tables are transcribed to
 `spec/*.csv` and are the ground truth for what belongs in each of the three.
