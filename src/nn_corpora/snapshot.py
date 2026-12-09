@@ -55,13 +55,14 @@ def _git(repo: Path, *args: str) -> bytes:
         raise ValueError(f"git {' '.join(args)}: {exc.stderr.decode(errors='replace').strip()}") from None
 
 
-def export(ref: str = "HEAD", paths=("data/elm",), out: str | os.PathLike = "corpus_snapshot", *,
+def export(ref: str = "HEAD", paths=("data/elm",), *, out: str | os.PathLike,
            repo: str | os.PathLike = REPO_ROOT, allow_dirty: bool = False) -> dict:
     """Write ``paths`` at ``ref`` into the new directory ``out`` (read-only, with its manifest); return the manifest.
 
     The files come from the commit (``git archive``), never the working tree. Exporting ``HEAD`` while those paths
     have uncommitted changes is refused unless ``allow_dirty``, since the snapshot would not hold what the working
-    tree shows. Atomic: written to a temporary directory beside ``out``, then renamed into place.
+    tree shows. Atomic: written to a temporary directory beside ``out``, then renamed into place. ``out`` is a
+    required keyword (no default directory), so a snapshot is never written somewhere the caller did not name.
     """
     repo, out, paths = Path(repo), Path(out), [PurePosixPath(p).as_posix() for p in paths]
     if not paths or any(PurePosixPath(p).parts[0] != "data" or ".." in PurePosixPath(p).parts for p in paths):
@@ -125,7 +126,7 @@ def main(argv: list[str] | None = None) -> int:
     ve.add_argument("dirs", nargs="+", type=Path)
     a = ap.parse_args(argv)
     if a.cmd == "export":
-        m = export(a.ref, a.paths or ["data/elm"], a.out, repo=a.repo, allow_dirty=a.allow_dirty)
+        m = export(a.ref, a.paths or ["data/elm"], out=a.out, repo=a.repo, allow_dirty=a.allow_dirty)
         print(f"{a.out}: {len(m['files'])} files at {m['nnd_commit']}, content hash {m['content_hash']}")
         return 0
     bad = 0

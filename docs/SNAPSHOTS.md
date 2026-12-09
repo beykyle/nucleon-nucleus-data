@@ -32,7 +32,8 @@ uv run nnd-snapshot export --path data/elm --out ../calibrations/my_run/corpus  
 uv run nnd-snapshot export --ref origin/main --path data/elm --path data/test_evaluated/neutron_total --out DIR
 ```
 
-From Python: `snapshot.export(ref="HEAD", paths=["data/elm"], out=DIR)`, which returns the manifest.
+From Python: `snapshot.export(ref="HEAD", paths=["data/elm"], out=DIR)`, which returns the manifest. `out` is a
+required keyword argument (as `--out` is required on the command line): there is no default directory.
 
 - Files come from the commit (`git archive`), never from the working tree.
 - Exporting `HEAD` while the exported paths have uncommitted changes is refused (`--allow-dirty` overrides), so
@@ -62,12 +63,17 @@ nn = read.load(spec.DATA_DIR, "elm", "elastic_diff_xs_direct", projectile="neutr
 
 `snap.content_hash` and `snap.nnd_commit` come from the manifest. Each record becomes a `read.Measurement` with
 typed fields: `corpus`, `sector`, `subentry` (and `entry`), `target` (A, Z; A = 0 natural), `projectile`, `type`,
-`x`, `y`, `y_err`, `x_err`, units, `norm_err` (the fractional normalisation as written; `None` if the record has
-none), `energy` and `energy_err` (angular records), `ex_energy` (charge exchange), `notes`, `source`. Everything
-else is passed through unchanged in `extra` (read with `m.get(name)`): every per-point `data` array of the record's
-length as a float array (blank → NaN; non-numeric lists stay lists), other `data` values as stored (e.g.
+`x`, `y`, `y_err`, `x_err`, units, `norm_err` (the fractional normalisation as written; **`None` if the record has
+none**, so handle it, e.g. `m.norm_err_or(0.05)`), `energy` and `energy_err` (angular records), `ex_energy` (charge
+exchange), `notes`, `source`. Everything else is passed through unchanged in `extra` (read with `m.get(name)`):
+every per-point `data` array as a float array (blank → NaN), other `data` values as stored (e.g.
 `compound_uncertainty`), and every unmapped top-level key (e.g. `natural_target`, `summed_excitation_max_MeV`).
 Fields added to records later reach users without a reader change. `payload` is the record as stored.
+
+"Per-point" is decided by length alone: a `data` list of numbers (or blanks) whose length equals `len(x)` becomes a
+float array; a list of another length, or with non-numeric entries, stays as stored. A numeric list that is not
+per-point but happens to have `len(x)` entries is therefore converted too (harmless for the current records; a
+future field of that kind should be a dict or sit at the top level).
 
 The reader selects by corpus, sector, target and projectile only. Energy windows, compound-elastic cuts, minimum
 point counts and normalisation grouping are a calibration's choices.

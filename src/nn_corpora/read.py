@@ -54,7 +54,7 @@ class Measurement:
     x_units: str
     y_units: str
     #: fractional normalisation uncertainty as written (the default where the authors give none; see notes); None if
-    #: the record has no normalisation field
+    #: the record has no normalisation field -- callers must handle None (``norm_err_or(default)``)
     norm_err: float | None
     #: incident energy (MeV) of an angular record; None for an excitation function
     energy: float | None
@@ -63,9 +63,12 @@ class Measurement:
     ex_energy: float | None
     notes: list[str]
     source: str
-    #: everything else on the record: per-point ``data`` arrays (numpy, length of x), other ``data`` values as
-    #: stored, and every unmapped top-level key (e.g. natural_target, summed_excitation_max_MeV, and future
-    #: norm_group, composition, inverse_kinematics)
+    #: everything else on the record: per-point ``data`` arrays (numpy), other ``data`` values as stored, and every
+    #: unmapped top-level key (e.g. natural_target, summed_excitation_max_MeV, and future norm_group, composition,
+    #: inverse_kinematics). "Per-point" is decided by length alone: a ``data`` list of numbers/None whose length
+    #: equals ``len(x)`` becomes a float array (None -> NaN); any other value, or a list of another length or with
+    #: non-numeric entries, is passed through as stored. A non-per-point numeric list that happens to have
+    #: ``len(x)`` entries is therefore converted too.
     extra: dict = field(default_factory=dict)
     #: the record as stored
     payload: dict = field(default_factory=dict, repr=False)
@@ -81,6 +84,12 @@ class Measurement:
     def get(self, name: str, default=None):
         """An extra field (e.g. ``"ce_fraction_model"``), or ``default`` if the record has none."""
         return self.extra.get(name, default)
+
+    def norm_err_or(self, default: float) -> float:
+        """``norm_err``, or ``default`` where the record has no normalisation field (``norm_err`` is None).
+
+        The fallback is the calibration's choice, so it must be stated: ``m.norm_err_or(0.05)``."""
+        return default if self.norm_err is None else self.norm_err
 
     @classmethod
     def from_payload(cls, payload: dict, *, corpus: str | None = None, sector: str | None = None,
