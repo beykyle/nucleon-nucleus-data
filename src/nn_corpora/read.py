@@ -23,11 +23,18 @@ import periodictable
 
 from . import snapshot as _snapshot
 
-#: per-point arrays a record's ``data`` may carry besides x, y, y_err, x_err (scalars below)
+#: per-point arrays records carry today besides x, y, y_err, x_err (documentation; ``Measurement.extra`` takes every
+#: per-point ``data`` array of the record's length, so fields added later, e.g. y_err_stat, y_err_sys_point, region,
+#: energy_resolution, bin_width, reach users without a reader change)
 POINT_FIELDS = ("y_measured", "compound_elastic", "ce_fraction", "talys_model", "ce_fraction_model",
                 "y_err_before_compound", "y_err_before_floor", "y_err_before_added_error")
-#: scalar ``data`` fields besides the normalisation
+#: scalar ``data`` fields besides the normalisation. ``systematic_offset_error`` (an additive offset uncertainty, y
+#: units) is written by exfor_tools' schema only where a source states one; no record in data/ carries it today
 SCALAR_FIELDS = ("compound_uncertainty", "systematic_offset_error")
+#: top-level record keys mapped to Measurement fields; every other top-level key goes to ``extra``
+_MAPPED = {"type", "energy", "energy_err", "energy_units", "EXFORAccessionNumber", "source", "x_units", "y_units", "data",
+           "corpus", "sector", "projectile", "target", "notes", "ex_energy", "ex_energy_err", "ex_energy_units"}
+_DATA_MAPPED = {"x", "y", "y_err", "x_err", "systematic_normalization_error"}
 #: sectors whose x is the incident energy (one record = an excitation function) rather than an angle
 INTEGRAL_SECTORS = ("neutron_total", "proton_reaction", "proton_reaction_direct")
 
@@ -54,8 +61,9 @@ class Measurement:
     x_err: np.ndarray | None
     x_units: str
     y_units: str
-    #: fractional normalisation uncertainty as written (the default where the authors give none; see notes)
-    norm_err: float
+    #: fractional normalisation uncertainty as written (the default where the authors give none; see notes); None if
+    #: the record has no normalisation field
+    norm_err: float | None
     #: incident energy (MeV) of an angular record; None for an excitation function
     energy: float | None
     energy_err: float | None
@@ -63,7 +71,9 @@ class Measurement:
     ex_energy: float | None
     notes: list[str]
     source: str
-    #: per-point extras present on the record (POINT_FIELDS) and scalars (SCALAR_FIELDS)
+    #: everything else on the record: per-point ``data`` arrays (numpy, length of x), other ``data`` values as
+    #: stored, and every unmapped top-level key (e.g. natural_target, summed_excitation_max_MeV, and future
+    #: norm_group, composition, inverse_kinematics)
     extra: dict = field(default_factory=dict)
     #: the record as stored
     payload: dict = field(default_factory=dict, repr=False)
@@ -102,9 +112,18 @@ class Measurement:
             v = payload.get(k)
             return None if v is None else float(v)
 
-        extra = {k: arr(k) for k in POINT_FIELDS if k in d}
-        extra.update({k: float(d[k]) for k in SCALAR_FIELDS if k in d and d[k] is not None})
+        n = len(d["x"])
+        extra = {}
+        for k, v in d.items():
+            if k in _DATA_MAPPED:
+                continue
+            if isinstance(v, list) and len(v) == n and all(isinstance(e, (int, float)) or e is None for e in v):
+                extra[k] = np.asarray([np.nan if e is None else e for e in v], dtype=float)
+            else:
+                extra[k] = v
+        extra.update({k: v for k, v in payload.items() if k not in _MAPPED})
         notes = payload.get("notes") or []
+        norm = d.get("systematic_normalization_error")
         return cls(
             corpus=payload.get("corpus", corpus), sector=payload.get("sector", sector),
             subentry=str(payload["EXFORAccessionNumber"]),
@@ -112,7 +131,7 @@ class Measurement:
             projectile=payload.get("projectile", ""), type=payload.get("type", ""),
             x=arr("x"), y=arr("y"), y_err=arr("y_err"), x_err=arr("x_err") if "x_err" in d else None,
             x_units=payload.get("x_units", ""), y_units=payload.get("y_units", ""),
-            norm_err=float(d.get("systematic_normalization_error") or 0.0),
+            norm_err=None if norm is None else float(norm),
             energy=opt("energy"), energy_err=opt("energy_err"), ex_energy=opt("ex_energy"),
             notes=list(notes) if isinstance(notes, (list, tuple)) else [str(notes)],
             source=payload.get("source", ""), extra=extra, payload=payload)

@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 import subprocess
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -105,7 +106,9 @@ def exported(tmp_path_factory):
 def test_export_writes_pointer_and_read_only_tree(exported):
     assert exported.content_hash == "8c5b184ab3789689" and exported.files == 85
     on_disk = json.loads(exported.path.read_text())
-    assert list(on_disk) == ["ref", "commit", "repo", "paths", "content_hash", "files"]
+    keys = ["ref", "commit", "repo", "paths", "content_hash", "files"]
+    assert list(on_disk) in (keys, keys + ["remote"])  # remote: only when origin is a public https/GitHub URL
+    assert on_disk.get("remote", "https://").startswith("https://")
     assert exported.path.name == "corpus_6f9ace3.json"
     assert (exported.directory / "elm" / "neutron_total" / "Pb_208.json").is_file()
     assert not os.access(exported.directory / "elm" / "manifest.json", os.W_OK) or os.geteuid() == 0
@@ -131,8 +134,53 @@ def test_verify_reports_tampering(tmp_path):
 def test_export_requires_a_ref_and_data_paths(tmp_path):
     with pytest.raises(ValueError):
         snapshot.resolve_commit("", REPO)
+    with pytest.raises(ValueError, match="not a commit"):
+        snapshot.resolve_commit("no-such-branch-xyz", REPO)
     with pytest.raises(ValueError):
         snapshot.git_content_hash("HEAD", ["src"], REPO)
+    with pytest.raises(ValueError, match="overlapping"):
+        snapshot.git_content_hash("HEAD", ["data/elm", "data/elm/neutron_total"], REPO)
+    with pytest.raises(ValueError, match="overlapping"):
+        snapshot.git_content_hash("HEAD", ["data/elm", "data/elm"], REPO)
+    with pytest.raises(ValueError, match="not a git repository"):
+        snapshot.git_content_hash("HEAD", ["data/elm"], tmp_path)
+
+
+def test_pointer_round_trip_keeps_old_format(tmp_path):
+    old = {"ref": "main", "commit": "c" * 40, "repo": "/x", "paths": ["data/elm"], "content_hash": "0" * 16,
+           "files": 1}
+    (tmp_path / "corpus_ccccccc.json").write_text(json.dumps(old, indent=1) + "\n")
+    p = snapshot.Pointer.read(tmp_path / "corpus_ccccccc.json")
+    assert p.remote is None and json.loads(p.to_json()) == old
+    p.remote = "https://github.com/beykyle/nucleon-nucleus-data"
+    assert json.loads(p.to_json())["remote"] == p.remote
+
+
+def test_export_is_atomic_on_failure(tmp_path, monkeypatch):
+    commit = EXISTING_POINTERS[9][0]
+    if not _have_commit(commit):
+        pytest.skip("6f9ace3 not in this clone")
+
+    def boom(root):
+        raise RuntimeError("interrupted")
+
+    monkeypatch.setattr(snapshot, "content_hash", boom)
+    with pytest.raises(RuntimeError, match="interrupted"):
+        snapshot.export(commit, ["data/elm"], tmp_path, REPO)
+    assert list(tmp_path.iterdir()) == []
+
+
+def test_read_and_snapshot_need_no_curation_dependencies():
+    """nn_corpora.read / snapshot import with exfor_tools, x4i3, pandas and matplotlib unavailable (the core
+    install: numpy and periodictable only)."""
+    code = ("import sys\n"
+            "for m in ('exfor_tools', 'x4i3', 'pandas', 'matplotlib'): sys.modules[m] = None\n"
+            "from nn_corpora import read, snapshot\n"
+            "print(read.parse_target('Ca-48'))\n")
+    out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True,
+                         env={**os.environ, "PYTHONPATH": str(REPO / "src")})
+    assert out.returncode == 0, out.stderr
+    assert out.stdout.strip() == "(48, 20)"
 
 
 def test_cli_verify(exported, capsys):
@@ -163,6 +211,19 @@ def test_reader_round_trips_the_records():
         np.testing.assert_array_equal(m.y, r["data"]["y"])
         np.testing.assert_array_equal(m.y_err, r["data"]["y_err"])
         assert m.norm_err == r["data"]["systematic_normalization_error"]
+
+
+def test_reader_passes_unknown_fields_through():
+    payload = {"type": "CS", "EXFORAccessionNumber": "X0000002", "source": "", "x_units": "MeV", "y_units": "b",
+               "target": "Sn-0", "projectile": "neutron", "notes": [],
+               "data": {"x": [1.0, 2.0], "y": [5.0, 5.1], "y_err": [0.1, 0.1], "y_err_stat": [0.05, None],
+                        "region": ["unresolved", "smooth"], "bin_width": 0.01},
+               "norm_group": "13569/Sn", "composition": {"kind": "natural"}}
+    m = read.Measurement.from_payload(payload, corpus="elm", sector="neutron_total")
+    assert m.target == (0, 50) and m.norm_err is None
+    np.testing.assert_array_equal(m.get("y_err_stat"), [0.05, np.nan])
+    assert m.get("region") == ["unresolved", "smooth"] and m.get("bin_width") == 0.01
+    assert m.get("norm_group") == "13569/Sn" and m.get("composition") == {"kind": "natural"}
 
 
 def test_reader_projectile_filter_and_extras():

@@ -222,6 +222,10 @@ source scripts/setup_exfor_db.sh 2025     # or 2024; exports X43I_DATAPATH
 uv run pytest tests/ -q                   # unit and data-integrity tests
 ```
 
+To only read corpora and snapshots (`nn_corpora.read`, `nn_corpora.snapshot`, `nnd-snapshot`), the core install
+needs numpy and periodictable alone, no submodule: `pip install "nn-corpora @ git+<repo-url>"`. Curation needs
+the `curate` extra (exfor_tools, x4i3, pandas, matplotlib), which `--extra dev` includes.
+
 Finally, run the notebooks to reproduce the data:
 ```bash
 uv run jupyter lab notebooks/             # the curation notebooks
