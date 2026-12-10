@@ -291,8 +291,12 @@ def test_kyle_1210_answers_in_the_written_data():
                 assert c["fraction_at_E1"] == want, (sub, c)
         if sub[:5] in ("O0475", "O0732") or sub in ("22027002", "12886002"):
             assert sel["default_use"] is False, sub
-        if sub in ("20742002", "20742003"):
-            assert sel["default_use_e_range_MeV"][1] == D.CIERJACKS_MAX_MEV
+        if sub in ("20742002", "20742003"):  # trimmed above 20 MeV where covered, else kept with a drift step
+            kept = any(c["group"].startswith(sub + "/drift_above") for c in r["normalization_components"])
+            assert kept or (sel["default_use_e_range_MeV"][1] == D.CIERJACKS_MAX_MEV
+                            and any("coverage check" in x for x in sel["reasons"])), sub
+        if any(x.startswith("thicker sample") for x in sel["reasons"]):  # thin preference only where covered
+            assert "coverage check" in [x for x in sel["reasons"] if x.startswith("thicker sample")][0], sub
         if sub in D.THICKNESS_OVERRIDE:
             assert r["sample_thickness"]["atoms_per_b"] == D.THICKNESS_OVERRIDE[sub]["atoms_per_b"]
         if sub == "13569010":

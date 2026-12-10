@@ -511,3 +511,22 @@ def test_kyle_1210_answers_switches():
         assert sub in D.SET_ASIDE
     for sub in ("13587003", "13587007", "13587008", "13587009", "13742002"):
         assert sub in D.SET_ASIDE
+
+
+def test_unique_coverage_check():
+    """Kyle 12-10: trims drop a set's energies only where another default-use set of the target covers them."""
+    assert D.DROP_ONLY_WHERE_COVERED and set(D.COVERAGE_CHECKED_TRIMS) == {"20742002", "20742003"}
+
+    class R:
+        def __init__(self, sub, x, use=True):
+            self.target = (0, 6)
+            self.payload = {"sector": "neutron_total", "EXFORAccessionNumber": sub, "data": {"x": list(x)},
+                            "selection": {"default_use": use, "default_use_e_range_MeV": None}}
+
+    a = R("20742002", np.linspace(21, 32, 50))
+    full = R("13569003", np.linspace(5, 40, 200))
+    part = R("13753007", np.linspace(5, 25, 100))
+    unused = R("99999002", np.linspace(5, 40, 200), use=False)
+    assert ic.unique_coverage([a, full], a, a.payload["data"]["x"]) == []
+    gaps = ic.unique_coverage([a, part, unused], a, a.payload["data"]["x"])
+    assert gaps and gaps[0][0] >= 25 * 0.8 and gaps[-1][1] >= 32

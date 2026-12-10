@@ -1348,3 +1348,16 @@ for _s in ("O0741008", "O0741015", "O0741016", "O0741017", "O0741019"):
 E_LOW_TABLE[(206, 82)] = (0.754, 0.18, "refreshed 12-10 (rebuilt head): 0.754 at the written-data start (was 1.28)")
 E_LOW_TABLE[(0, 40)] = (0.471, 0.017, "refreshed 12-10 (rebuilt head): 0.471 at the written-data start (was 0.64)")
 E_LOW_TABLE_SOURCE += "; refreshed 12-10 at the rebuilt head for 206Pb and natZr (elm_integral, last section)"
+
+# -- Kyle 12-10 (answers to the rebuild report): drop only where other default-use sets cover ------------------------
+#: a trim (thin-preferred rule, Cierjacks above 20 MeV) removes a set's energies only where another default-use set of
+#: the same sector and target has a point in every factor-COVERAGE_BIN_RATIO bin; where it gives unique coverage the
+#: set is kept there with a systematic (self-shielding component; drift step for Cierjacks). Duplicates (22027002) are
+#: dropped outright. False restores unconditional trims
+DROP_ONLY_WHERE_COVERED = True
+COVERAGE_BIN_RATIO = 1.25
+#: subentry -> (E cut MeV, shape-systematic fraction if kept above the cut, reason)
+COVERAGE_CHECKED_TRIMS: dict[str, tuple[float, float, str]] = {
+    "20742002": (CIERJACKS_MAX_MEV, 0.05, "Cierjacks 1980 C: +2 to +4.7 % vs Finlay / Abfalterer / Pruitt at 20-32 MeV"),
+    "20742003": (CIERJACKS_MAX_MEV, 0.03, "Cierjacks 1980 O: -1 to -3 % vs Finlay at 22-32 MeV"),
+}

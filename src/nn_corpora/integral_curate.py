@@ -1636,6 +1636,40 @@ def _thicker_samples(records) -> dict[str, str]:
     return out
 
 
+def _used_x(p: dict) -> np.ndarray:
+    """The default-use energies of a record (empty unless default_use is True)."""
+    sel = p.get("selection") or {}
+    x = np.asarray(p["data"]["x"], float)
+    if sel.get("default_use") is not True:
+        return x[:0]
+    a, b = sel.get("default_use_e_range_MeV") or [None, None]
+    m = np.ones(x.size, bool)
+    if a is not None:
+        m &= x >= a
+    if b is not None:
+        m &= x <= b
+    return x[m]
+
+
+def unique_coverage(records, rec, lost: np.ndarray) -> list[list[float]]:
+    """Energy bins (factor D.COVERAGE_BIN_RATIO) holding points of ``rec`` in ``lost`` that NO other default-use
+    record of the same sector and target covers (Kyle 12-10: drop a set's range only where others cover it)."""
+    lost = np.sort(np.asarray(lost, float))
+    if not lost.size:
+        return []
+    p0 = rec.payload
+    others = np.concatenate([_used_x(r.payload) for r in records
+                             if r is not rec and tuple(r.target) == tuple(rec.target)
+                             and r.payload["sector"] == p0["sector"]
+                             and r.payload["EXFORAccessionNumber"] != p0["EXFORAccessionNumber"]] or [np.zeros(0)])
+    edges = log_bins(lost[0], lost[-1] * (1 + 1e-9), D.COVERAGE_BIN_RATIO)
+    out = []
+    for lo, hi in zip(edges[:-1], edges[1:]):
+        if ((lost >= lo) & (lost < hi)).any() and not ((others >= lo) & (others < hi)).any():
+            out.append([float(lo), float(hi)])
+    return out
+
+
 def _apply_thin_preferred(records, log: list[str]) -> None:
     thick = _thicker_samples(records)
     emax = D.SELF_SHIELDING_S[-1][0]
@@ -1645,11 +1679,45 @@ def _apply_thin_preferred(records, log: list[str]) -> None:
         if sub not in thick:
             continue
         sel = p["selection"]
+        key = sub + (f"#{p['pointer']}" if p.get("pointer") else "")
+        x = _used_x(p)
+        gaps = unique_coverage(records, r, x[x < emax]) if D.DROP_ONLY_WHERE_COVERED else []
+        if gaps:  # unique coverage: keep the set; its self-shielding shape component carries the thickness
+            sel["flags"].append(f"thicker sample kept for unique coverage {gaps} MeV: {thick[sub]}; the "
+                                "self-shielding component carries the thickness difference")
+            log.append(f"thick sample {key} ({p['target']}): kept, unique coverage in {gaps} MeV")
+            continue
         old = sel.get("default_use_e_range_MeV") or [None, None]
         sel["default_use_e_range_MeV"] = [max(emax, old[0]) if old[0] is not None else emax, old[1]]
-        sel["reasons"].append(thick[sub])
-        key = sub + (f"#{p['pointer']}" if p.get("pointer") else "")
-        log.append(f"thick sample {key} ({p['target']}): not used below {emax:g} MeV by default: {thick[sub]}")
+        sel["reasons"].append(thick[sub] + "; the range below is covered by other default-use sets (coverage check)")
+        log.append(f"thick sample {key} ({p['target']}): not used below {emax:g} MeV by default (covered): {thick[sub]}")
+
+
+def _apply_coverage_checked_trims(records, log: list[str]) -> None:
+    """Range trims of D.COVERAGE_CHECKED_TRIMS hold only where other default-use sets cover the trimmed energies; where
+    they do not, the set is kept there with a zero-mean shape systematic sized from the observed drift (Kyle 12-10)."""
+    for r in records:
+        p = r.payload
+        sub = p["EXFORAccessionNumber"]
+        if sub not in D.COVERAGE_CHECKED_TRIMS or p["sector"] != "neutron_total":
+            continue
+        e_cut, frac, why = D.COVERAGE_CHECKED_TRIMS[sub]
+        x = np.asarray(p["data"]["x"], float)
+        gaps = unique_coverage(records, r, x[x > e_cut])
+        sel = p["selection"]
+        if gaps:
+            rng = sel.get("default_use_e_range_MeV") or [None, None]
+            sel["default_use_e_range_MeV"] = [rng[0], None]
+            p["normalization_components"].append({"group": f"{sub}/drift_above_{e_cut:g}MeV", "fraction": frac,
+                                                  "kind": "shape", "form": "step above E_min", "E_min_MeV": e_cut,
+                                                  "zero_mean": True, "reason": why})
+            sel["flags"].append(f"kept above {e_cut:g} MeV for unique coverage {gaps} MeV with a {100 * frac:g} % "
+                                f"shape systematic: {why}")
+            log.append(f"coverage-checked trim {sub} ({p['target']}): kept, unique coverage {gaps} MeV")
+        else:
+            sel["reasons"].append(f"above {e_cut:g} MeV covered by other default-use sets (coverage check): not used "
+                                  "there by default")
+            log.append(f"coverage-checked trim {sub} ({p['target']}): above {e_cut:g} MeV fully covered: trimmed")
 
 
 def apply_selection(records) -> list[str]:
@@ -1749,6 +1817,7 @@ def apply_selection(records) -> list[str]:
                 log.append(f"{D.EVAL_12C} {key} ({p['exfor']['author']} {p['exfor']['year']}): {st['status']}")
         p["selection"] = sel
     _apply_thin_preferred(records, log)  # Kyle 12-10 (F): prefer thin samples among USED siblings
+    _apply_coverage_checked_trims(records, log)  # Kyle 12-10: drop only where others cover
     return log
 
 
