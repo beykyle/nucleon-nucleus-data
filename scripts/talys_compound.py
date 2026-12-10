@@ -59,6 +59,10 @@ from nn_corpora import serialize, spec  # noqa: E402
 TALYS = Path(os.environ.get("NN_TALYS_DIR", REPO_ROOT / "external" / "talys"))
 CACHE = REPO_ROOT / "compound_elastic"  # parsed TALYS results, outside data/ (not corpus records)
 CE_UNCERTAINTY = 0.30  # fractional uncertainty of the TALYS compound elastic, added in quadrature
+#: proton reaction cross sections: compound elastic set to 0 above this energy, TALYS not run there (decision 10, Kyle
+#: 12-09). From the TALYS runs in compound_elastic/{elm,elm_light}/proton_reaction (commit 7629373), the largest
+#: CE / sigma_R at 50 MeV is 1.3e-5 (12C), 7.5e-7 (16O), <= 1e-8 for A >= 20 and ~1e-10 for Ca-Pb: negligible.
+CE_ZERO_ABOVE_MEV = 50.0
 PROJ = {"neutron": ("n", "nn"), "proton": ("p", "pp")}
 SMOKE = Path(os.environ.get("JITR_TALYS_REGRESSION", Path.home() / "jitr-jax-core/tests/regression/talys"))
 
@@ -164,6 +168,10 @@ def systems(corpus: str, sector: str, targets=None) -> dict:
                 Es = [float(rec["energy"])]
             else:  # energy distributions: their x
                 Es = [float(e) for e in rec["data"]["x"]]
+            if sector.startswith("proton_reaction"):
+                Es = [e for e in Es if e <= CE_ZERO_ABOVE_MEV]  # CE = 0 above (decision 10)
+            if not Es:
+                continue
             out.setdefault((rec["projectile"], path.stem), set()).update(round(e, 3) for e in Es if e > 0)
     return {k: sorted(v) for k, v in out.items()}
 
@@ -335,11 +343,24 @@ def apply(args) -> None:
             d = rec["data"]
             y, e = np.asarray(d["y"], float), np.asarray(d["y_err"], float)
             if args.sector == "proton_reaction":
-                t = np.loadtxt(base / "integral.csv", delimiter=",", skiprows=1, ndmin=2)
-                ce = np.interp(np.asarray(d["x"], float), t[:, 0], t[:, 1]) / 1000.0  # mb -> b
-                model = np.interp(np.asarray(d["x"], float), t[:, 0], t[:, 3]) / 1000.0  # TALYS sigma_R (OM)
+                x = np.asarray(d["x"], float)
+                low = x <= CE_ZERO_ABOVE_MEV
+                ce, model = np.zeros_like(x), np.full_like(x, np.nan)
+                if low.any():
+                    t = np.loadtxt(base / "integral.csv", delimiter=",", skiprows=1, ndmin=2)
+                    if x[low].min() < t[:, 0].min() - 1e-6 or x[low].max() > t[:, 0].max() + 1e-6:
+                        raise SystemExit(f"{path.stem} {rec['EXFORAccessionNumber']}: energies outside the TALYS run "
+                                         f"({t[:, 0].min()}-{t[:, 0].max()} MeV); run  talys_compound.py run  first")
+                    ce[low] = np.interp(x[low], t[:, 0], t[:, 1]) / 1000.0  # mb -> b
+                    model[low] = np.interp(x[low], t[:, 0], t[:, 3]) / 1000.0  # TALYS sigma_R (OM)
                 d["y"] = (y + ce).tolist()
                 note = "reaction (OM) = measured nonelastic + TALYS compound elastic"
+                if (~low).any():
+                    note += (f"; compound elastic set to 0 above {CE_ZERO_ABOVE_MEV:g} MeV ({int((~low).sum())} "
+                             f"point(s); CE / sigma_R <= 1.3e-5 there in every TALYS run, decision 10)")
+                if not low.any():
+                    note = (f"reaction (OM) = measured nonelastic: every point above {CE_ZERO_ABOVE_MEV:g} MeV, "
+                            "compound elastic set to 0 (CE / sigma_R <= 1.3e-5 there in every TALYS run, decision 10)")
             else:
                 table = load_angular(base / "angular.csv")
                 ratio = str(rec.get("y_units", "")).lower() in ("no-dim", "", "arb-units") and rec["projectile"] == "proton"
@@ -353,13 +374,15 @@ def apply(args) -> None:
             d["ce_fraction"] = (np.abs(ce) / np.abs(y)).tolist()
             # TALYS's own elastic (measured-like: shape + compound) or sigma_R, and CE as a fraction of it: a model
             # quantity, so a cut on it does not select on the measured values (ce_fraction does)
-            d["talys_model"] = model.tolist()
-            d["ce_fraction_model"] = (np.abs(ce) / np.abs(model)).tolist()
+            d["talys_model"] = [None if not np.isfinite(v) else float(v) for v in model]
+            d["ce_fraction_model"] = [None if not np.isfinite(v) else float(v) for v in np.abs(ce) / np.abs(model)]
             d["y_err_before_compound"] = e.tolist()
             d["compound_uncertainty"] = CE_UNCERTAINTY
             d["y_err"] = np.sqrt(e ** 2 + (CE_UNCERTAINTY * ce) ** 2).tolist()
+            meta = base / "meta.json"
+            commit = json.loads(meta.read_text())["talys_commit"][:7] if meta.exists() else "not run"
             rec.setdefault("notes", []).append(
-                f"{note} (TALYS {json.loads((base / 'meta.json').read_text())['talys_commit'][:7]}, default settings + "
+                f"{note} (TALYS {commit}, default settings + "
                 f"outangle/cpang; CE uncertainty {100 * CE_UNCERTAINTY:g} % in quadrature; scripts/talys_compound.py)")
             rec["sector"] = dst_sector
             if out_corpus:
