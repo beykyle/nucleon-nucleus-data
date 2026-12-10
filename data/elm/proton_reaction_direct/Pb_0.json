@@ -124,13 +124,21 @@
             "reaction": "P,NON",
             "quantity": "SIG",
             "author": "R.Goloskie",
-            "year": "2019",
+            "year": "1962",
             "institute": "(1USAHRV)",
             "facility": "(CYCLO,1USAHRV)",
             "exfor_target": "Pb-0"
         },
         "energy_resolution_source": "EN-RSL (full width, halved)",
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": false,
+            "reasons": [
+                "natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"
+            ],
+            "flags": [],
+            "evaluation_sets": {}
+        }
     },
     {
         "type": "CS",
@@ -140,41 +148,32 @@
         "y_units": "b",
         "data": {
             "x": [
-                226.0,
                 226.0
             ],
             "y": [
-                1.737,
-                1.7670000000000001
+                1.737
             ],
             "y_err": [
-                0.047,
-                0.048
+                0.047
             ],
             "systematic_normalization_error": 0.05,
             "y_measured": [
-                1.737,
-                1.7670000000000001
+                1.737
             ],
             "compound_elastic": [
-                0.0,
                 0.0
             ],
             "ce_fraction": [
-                0.0,
                 0.0
             ],
             "talys_model": [
-                null,
                 null
             ],
             "ce_fraction_model": [
-                null,
                 null
             ],
             "y_err_before_compound": [
-                0.047,
-                0.048
+                0.047
             ],
             "compound_uncertainty": 0.3
         },
@@ -183,8 +182,9 @@
         "projectile": "proton",
         "target": "Pb-0",
         "notes": [
+            "4 of 8 rows removed, MISC = 0 kept: Renberg et al. (O0213): one run, two Cu-absorber energy-loss cuts (MISC, g/cm2) at each energy, not two samples; the 0-absorber value is kept (paper NPA 183, 81 not accessible here; flagged, review bug 5)",
             "measured on a natural Pb target; kept as the natural element (composition block gives the isotopes)",
-            "6 of 8 point(s) above 300 MeV removed",
+            "3 of 4 point(s) above 300 MeV removed",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
             "reaction (OM) = measured nonelastic: every point above 50 MeV, compound elastic set to 0 (CE / sigma_R <= 1.3e-5 there in every TALYS run, decision 10) (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
@@ -233,7 +233,17 @@
             "facility": "(SYNCY,2ZZZCER).The Cern 600 MeV Synchrocyclotron.",
             "exfor_target": "Pb-0"
         },
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": false,
+            "reasons": [
+                "natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"
+            ],
+            "flags": [
+                "two Cu-absorber cuts per energy in EXFOR: the 0-absorber value kept (ROW_SELECT)"
+            ],
+            "evaluation_sets": {}
+        }
     },
     {
         "type": "CS",
@@ -327,7 +337,15 @@
             "facility": "(SYNCY,1CANMCG)",
             "exfor_target": "Pb-0"
         },
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": false,
+            "reasons": [
+                "natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"
+            ],
+            "flags": [],
+            "evaluation_sets": {}
+        }
     },
     {
         "type": "CS",
@@ -415,12 +433,20 @@
             "reaction": "P,NON",
             "quantity": "SIG",
             "author": "R.E.Pollock",
-            "year": "2019",
+            "year": "1965",
             "institute": "(1USAPTN)",
             "facility": "(CYCLO,1USAPTN)",
             "exfor_target": "Pb-0"
         },
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": false,
+            "reasons": [
+                "natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"
+            ],
+            "flags": [],
+            "evaluation_sets": {}
+        }
     },
     {
         "type": "CS",
@@ -514,11 +540,19 @@
             "reaction": "P,NON",
             "quantity": "SIG",
             "author": "J.M.Cassels",
-            "year": "2019",
+            "year": "1954",
             "institute": "(2UK HAR)",
             "facility": "(CYCLO,2UK HAR)",
             "exfor_target": "Pb-0"
         },
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": false,
+            "reasons": [
+                "natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"
+            ],
+            "flags": [],
+            "evaluation_sets": {}
+        }
     }
 ]

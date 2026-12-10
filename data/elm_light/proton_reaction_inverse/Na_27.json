@@ -38,7 +38,7 @@
             "reaction": "11-NA-27,NON",
             "quantity": "SIG",
             "author": "A.De Vismes",
-            "year": "2020",
+            "year": "2002",
             "institute": "(2FR GAN) DSM/CEA,IN2P3/CNRS (2GRCGRC) The University of Ioannina (2FR SAC) CEA/DSM/DAPNIA/SPhN (2FR CAE) and LPC.IN2P3/CNRS,ISMRa (1CANMCG) Department of physics (2FR BRC) CEA/DAM/DPTA/SPN (4ZZZDUB) Flerov's Laboratory (3RUMRUM) Institute of Atomic Physics, Bucharest. (2UK SUR) Department of physics (2SPNSPN) University of Santiago de Compostela. (3CZRUJF) (3BZLUSP)",
             "facility": "(ACCEL,2FR GAN) GANIL accelerator complex.",
             "exfor_target": "Na-27"
@@ -46,6 +46,12 @@
         "inverse_kinematics": true,
         "nucleus": "Na-27",
         "measured_quantity": "sigma_R",
-        "energy_per_nucleon_source": "EXFOR incident energy per nucleon (MEV/A, or the total beam energy divided by A; exfor_tools.parsing.parse_inc_energy)"
+        "energy_per_nucleon_source": "EXFOR incident energy per nucleon (MEV/A, or the total beam energy divided by A; exfor_tools.parsing.parse_inc_energy)",
+        "selection": {
+            "default_use": "holdout_only",
+            "reasons": ["inverse kinematics: hold-out / extrapolation by default (decision 1)"],
+            "flags": [],
+            "evaluation_sets": {}
+        }
     }
 ]

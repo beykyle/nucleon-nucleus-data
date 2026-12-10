@@ -8,7 +8,7 @@
         "data": {
             "x": [169.3748948076734],
             "y": [1.161],
-            "y_err": [0.013601470508735444],
+            "y_err": [0.13051441491268312],
             "energy_per_nucleon": [168.0],
             "y_err_stat": [0.008],
             "y_err_sys_point": [0.011],
@@ -19,7 +19,7 @@
         "projectile": "proton",
         "target": "Xe-136",
         "notes": ["quantity SIG,DERIV taken: 136Xe + p at 168 MeV/u (Sun et al., RIKEN), coded SIG,DERIV: sigma_R derived by the authors from their measured isotope-production cross sections; included by Kyle's decision 1 (12-09)", "x is the equal-velocity proton energy on the nucleus at rest; the beam energy per nucleon is in data.energy_per_nucleon", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = ERR-S (+) ERR-SYS; normalisation 5 % (default 5 % (none stated)); roles {ERR-S: stat, ERR-SYS: sys_point}",
+        "error_model": "per-point = ERR-S (+) ERR-SYS; 11.2 % added in quadrature per point: E2616001 ERR-ANALYS: acceptance of the ZeroDegree spectrometer (<10 %) and charge-state distribution (<5 %), not in ERR-SYS; normalisation 5 % (default 5 % (none stated)); roles {ERR-S: stat, ERR-SYS: sys_point}",
         "error_roles": {
             "ERR-S": "stat",
             "ERR-SYS": "sys_point"
@@ -49,6 +49,12 @@
         "inverse_kinematics": true,
         "nucleus": "Xe-136",
         "measured_quantity": "sigma_R",
-        "energy_per_nucleon_source": "EXFOR incident energy per nucleon (MEV/A, or the total beam energy divided by A; exfor_tools.parsing.parse_inc_energy)"
+        "energy_per_nucleon_source": "EXFOR incident energy per nucleon (MEV/A, or the total beam energy divided by A; exfor_tools.parsing.parse_inc_energy)",
+        "selection": {
+            "default_use": "holdout_only",
+            "reasons": ["inverse kinematics: hold-out / extrapolation by default (decision 1)"],
+            "flags": ["sigma_R as the sum of measured isotope-production cross sections (ANALYSIS): effectively a lower bound on sigma_R (review bug 9)"],
+            "evaluation_sets": {}
+        }
     }
 ]

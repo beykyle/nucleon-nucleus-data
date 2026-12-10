@@ -46,9 +46,24 @@
             "exfor_target": "Mg-24"
         },
         "regions": {
-            "resolved_max_MeV": 0.0,
+            "low_energy_limit_MeV": 0.52,
             "smooth_min_MeV": 10.0,
-            "note": "points below resolved_max_MeV are not written (decision 3); between it and smooth_min_MeV the data are unresolved resonances or fluctuations, to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth. Limit: no resolved-resonance limit set for this target"
+            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.52 MeV)",
+            "limit_details": {
+                "floor_MeV": 1e-06,
+                "D0_eV": 480000.0,
+                "level_spacing_MeV": 47.99999999999999,
+                "endf_resolved_top_MeV": 0.52,
+                "base_MeV": 0.52,
+                "boundary_MeV": null
+            },
+            "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "selection": {
+            "default_use": true,
+            "reasons": [],
+            "flags": [],
+            "evaluation_sets": {}
         }
     }
 ]

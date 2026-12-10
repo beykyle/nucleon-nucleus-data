@@ -8,15 +8,16 @@
         "data": {
             "x": [41.17863566024256, 76.33112951654718],
             "y": [0.712, 0.47300000000000003],
-            "y_err": [0.014, 0.016],
+            "y_err": [0.01424, 0.016],
             "energy_per_nucleon": [41.0, 76.0],
-            "systematic_normalization_error": 0.05
+            "systematic_normalization_error": 0.05,
+            "y_err_before_floor": [0.014, 0.016]
         },
         "corpus": "elm_light",
         "sector": "proton_reaction_inverse",
         "projectile": "proton",
         "target": "Be-14",
-        "notes": ["x is the equal-velocity proton energy on the nucleus at rest; the beam energy per nucleon is in data.energy_per_nucleon", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "notes": ["x is the equal-velocity proton energy on the nucleus at rest; the beam energy per nucleon is in data.energy_per_nucleon", "relative error floor 2 % applied at 1 of 2 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
         "error_model": "per-point = ERR-T (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-T: total}",
         "error_roles": {
             "ERR-T": "total"
@@ -38,7 +39,7 @@
             "reaction": "4-BE-14,NON",
             "quantity": "SIG",
             "author": "T.Moriguchi",
-            "year": "2020",
+            "year": "2014",
             "institute": "(2JPNTSU) Institute of Physics (2JPNKEK) (2JPNOSA) Department of Physics (2JPNSUU) Department of Physics (2JPNIPC) RIKEN Nishina Center (2JPNNII) Department of Physics",
             "facility": "(PRJFS,2JPNIPC) RIKEN projectile fragment separator (RIPS) at (CYCLO,2JPNIPC)",
             "exfor_target": "Be-14"
@@ -46,6 +47,12 @@
         "inverse_kinematics": true,
         "nucleus": "Be-14",
         "measured_quantity": "sigma_R",
-        "energy_per_nucleon_source": "EXFOR incident energy per nucleon (MEV/A, or the total beam energy divided by A; exfor_tools.parsing.parse_inc_energy)"
+        "energy_per_nucleon_source": "EXFOR incident energy per nucleon (MEV/A, or the total beam energy divided by A; exfor_tools.parsing.parse_inc_energy)",
+        "selection": {
+            "default_use": "holdout_only",
+            "reasons": ["inverse kinematics: hold-out / extrapolation by default (decision 1)"],
+            "flags": [],
+            "evaluation_sets": {}
+        }
     }
 ]

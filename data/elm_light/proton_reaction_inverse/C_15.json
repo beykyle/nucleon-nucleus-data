@@ -38,7 +38,7 @@
             "reaction": "6-C-15,NON",
             "quantity": "SIG",
             "author": "H.Du",
-            "year": "2020",
+            "year": "2017",
             "institute": "(2JPNOSA,2JPNSUT,2JPNNII,2JPNSUU,2JPNIRS,2JPNTSU)",
             "facility": "(SYNCH,2JPNIRS) HIMAC",
             "exfor_target": "C-15"
@@ -46,6 +46,12 @@
         "inverse_kinematics": true,
         "nucleus": "C-15",
         "measured_quantity": "sigma_R",
-        "energy_per_nucleon_source": "EXFOR incident energy per nucleon (MEV/A, or the total beam energy divided by A; exfor_tools.parsing.parse_inc_energy)"
+        "energy_per_nucleon_source": "EXFOR incident energy per nucleon (MEV/A, or the total beam energy divided by A; exfor_tools.parsing.parse_inc_energy)",
+        "selection": {
+            "default_use": "holdout_only",
+            "reasons": ["inverse kinematics: hold-out / extrapolation by default (decision 1)"],
+            "flags": [],
+            "evaluation_sets": {}
+        }
     }
 ]

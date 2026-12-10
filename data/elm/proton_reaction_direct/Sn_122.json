@@ -151,11 +151,17 @@
             "reaction": "P,NON",
             "quantity": "SIG",
             "author": "R.F.CARLSON",
-            "year": "2019",
+            "year": "1995",
             "institute": "(1CANMNA)",
             "facility": "(CYCLO) Sector-focused cyclotron.",
             "exfor_target": "Sn-122"
         },
-        "energy_resolution_source": "EN-RSL-FW (full width, halved)"
+        "energy_resolution_source": "EN-RSL-FW (full width, halved)",
+        "selection": {
+            "default_use": true,
+            "reasons": [],
+            "flags": [],
+            "evaluation_sets": {}
+        }
     }
 ]

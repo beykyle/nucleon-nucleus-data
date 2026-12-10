@@ -38,7 +38,7 @@
             "reaction": "3-LI-11,NON",
             "quantity": "SIG",
             "author": "T.Moriguchi",
-            "year": "2020",
+            "year": "2013",
             "institute": "(2JPNTSU) Institute of Physics (2JPNKEK) (2JPNOSA) Department of Physics (2JPNSUU) Department of Physics (2JPNIPC) RIKEN Nishina Center (2JPNNII) Department of Physics",
             "facility": "(PRJFS,2JPNIPC) RIKEN projectile fragment separator (RIPS) (CYCLO,2JPNIPC)",
             "exfor_target": "Li-11"
@@ -46,6 +46,12 @@
         "inverse_kinematics": true,
         "nucleus": "Li-11",
         "measured_quantity": "sigma_R",
-        "energy_per_nucleon_source": "EXFOR incident energy per nucleon (MEV/A, or the total beam energy divided by A; exfor_tools.parsing.parse_inc_energy)"
+        "energy_per_nucleon_source": "EXFOR incident energy per nucleon (MEV/A, or the total beam energy divided by A; exfor_tools.parsing.parse_inc_energy)",
+        "selection": {
+            "default_use": "holdout_only",
+            "reasons": ["inverse kinematics: hold-out / extrapolation by default (decision 1)"],
+            "flags": [],
+            "evaluation_sets": {}
+        }
     }
 ]

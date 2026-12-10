@@ -129,6 +129,96 @@
    "O2097002#2",
    "C_0",
    "reaction P,TOT: process TOT is not curated (P,TOT: widths/attenuation; TCC: charge-changing)"
+  ],
+  [
+   "C1863002",
+   "Ca_40",
+   "not in the x4i3 index and its .x4 file does not parse (BrokenNumberError: 'Badly formatted number: \"\\'C  2.0\\'\"'); found by the raw-file search (design section 9 step 5), to report to x4i3 / the NRDC"
+  ],
+  [
+   "C1863003",
+   "Ca_44",
+   "not in the x4i3 index and its .x4 file does not parse (BrokenNumberError: 'Badly formatted number: \"\\'C  2.0\\'\"'); found by the raw-file search (design section 9 step 5), to report to x4i3 / the NRDC"
+  ],
+  [
+   "C1863004",
+   "Ca_48",
+   "not in the x4i3 index and its .x4 file does not parse (BrokenNumberError: 'Badly formatted number: \"\\'C  2.0\\'\"'); found by the raw-file search (design section 9 step 5), to report to x4i3 / the NRDC"
+  ],
+  [
+   "O0150002",
+   "Ca_40",
+   "not in the x4i3 index and its .x4 file does not parse (BrokenNumberError: 'Badly formatted number: \"\\'O      1062\\'\"'); found by the raw-file search (design section 9 step 5), to report to x4i3 / the NRDC"
+  ],
+  [
+   "O0150007",
+   "Sn_120",
+   "not in the x4i3 index and its .x4 file does not parse (BrokenNumberError: 'Badly formatted number: \"\\'O      1062\\'\"'); found by the raw-file search (design section 9 step 5), to report to x4i3 / the NRDC"
+  ],
+  [
+   "O0150008",
+   "Pb_208",
+   "not in the x4i3 index and its .x4 file does not parse (BrokenNumberError: 'Badly formatted number: \"\\'O      1062\\'\"'); found by the raw-file search (design section 9 step 5), to report to x4i3 / the NRDC"
+  ],
+  [
+   "O0475002",
+   "C_12",
+   "not in the x4i3 index and its .x4 file does not parse (BrokenNumberError: 'Badly formatted number: \"\\'O         6\\'\"'); found by the raw-file search (design section 9 step 5), to report to x4i3 / the NRDC"
+  ],
+  [
+   "O0475005",
+   "Sn_0",
+   "not in the x4i3 index and its .x4 file does not parse (BrokenNumberError: 'Badly formatted number: \"\\'O         6\\'\"'); found by the raw-file search (design section 9 step 5), to report to x4i3 / the NRDC"
+  ],
+  [
+   "O0475006",
+   "Pb_0",
+   "not in the x4i3 index and its .x4 file does not parse (BrokenNumberError: 'Badly formatted number: \"\\'O         6\\'\"'); found by the raw-file search (design section 9 step 5), to report to x4i3 / the NRDC"
+  ],
+  [
+   "O0732002",
+   "C_12",
+   "not in the x4i3 index and its .x4 file does not parse (BrokenNumberError: 'Badly formatted number: \"\\'O        10\\'\"'); found by the raw-file search (design section 9 step 5), to report to x4i3 / the NRDC"
+  ],
+  [
+   "O0732005",
+   "Sn_0",
+   "not in the x4i3 index and its .x4 file does not parse (BrokenNumberError: 'Badly formatted number: \"\\'O        10\\'\"'); found by the raw-file search (design section 9 step 5), to report to x4i3 / the NRDC"
+  ],
+  [
+   "O0732006",
+   "Pb_0",
+   "not in the x4i3 index and its .x4 file does not parse (BrokenNumberError: 'Badly formatted number: \"\\'O        10\\'\"'); found by the raw-file search (design section 9 step 5), to report to x4i3 / the NRDC"
+  ],
+  [
+   "O0741003",
+   "C_12",
+   "not in the x4i3 index and its .x4 file does not parse (BrokenNumberError: 'Badly formatted number: \"\\'O         1\\'\"'); found by the raw-file search (design section 9 step 5), to report to x4i3 / the NRDC"
+  ],
+  [
+   "O0741008",
+   "Ni_0",
+   "not in the x4i3 index and its .x4 file does not parse (BrokenNumberError: 'Badly formatted number: \"\\'O         1\\'\"'); found by the raw-file search (design section 9 step 5), to report to x4i3 / the NRDC"
+  ],
+  [
+   "O0741015",
+   "Sn_0",
+   "not in the x4i3 index and its .x4 file does not parse (BrokenNumberError: 'Badly formatted number: \"\\'O         1\\'\"'); found by the raw-file search (design section 9 step 5), to report to x4i3 / the NRDC"
+  ],
+  [
+   "O0741016",
+   "Zr_0",
+   "not in the x4i3 index and its .x4 file does not parse (BrokenNumberError: 'Badly formatted number: \"\\'O         1\\'\"'); found by the raw-file search (design section 9 step 5), to report to x4i3 / the NRDC"
+  ],
+  [
+   "O0741017",
+   "Mo_0",
+   "not in the x4i3 index and its .x4 file does not parse (BrokenNumberError: 'Badly formatted number: \"\\'O         1\\'\"'); found by the raw-file search (design section 9 step 5), to report to x4i3 / the NRDC"
+  ],
+  [
+   "O0741019",
+   "Pb_0",
+   "not in the x4i3 index and its .x4 file does not parse (BrokenNumberError: 'Badly formatted number: \"\\'O         1\\'\"'); found by the raw-file search (design section 9 step 5), to report to x4i3 / the NRDC"
   ]
  ],
  "excluded": [
@@ -151,6 +241,8 @@
   "O1207002 (Ar_40): no point at or below 300 MeV"
  ],
  "repaired": [
+  "O0213009: rows with MISC = 0 kept (4 of 8)",
+  "O0213010: rows with MISC = 0 kept (4 of 8)",
   "C1862004: EXFOR codes 16O, SAMPLE says natural: recoded as natural O (file O_16)",
   "D0356002: EXFOR codes 12C, SAMPLE says natural: recoded as natural C (file C_12)",
   "D0356003: EXFOR codes 40Ca, SAMPLE says natural: recoded as natural Ca (file Ca_0)",
@@ -162,20 +254,7 @@
   "O0579006: EXFOR codes 40Ca, SAMPLE says natural: recoded as natural Ca (file Ca_0)"
  ],
  "flagged": [
-  "C1217014 (Zr_90): composition unknown (isotopic code, no enrichment or composition stated in EXFOR); kept, excluded by default (decision 7)",
-  "C1217016 (Zr_92): composition unknown (isotopic code, no enrichment or composition stated in EXFOR); kept, excluded by default (decision 7)",
-  "C1217017 (Zr_94): composition unknown (isotopic code, no enrichment or composition stated in EXFOR); kept, excluded by default (decision 7)",
-  "C1217018 (Sn_116): composition unknown (isotopic code, no enrichment or composition stated in EXFOR); kept, excluded by default (decision 7)",
-  "C1217020 (Sn_118): composition unknown (isotopic code, no enrichment or composition stated in EXFOR); kept, excluded by default (decision 7)",
-  "C1217022 (Sn_120): composition unknown (isotopic code, no enrichment or composition stated in EXFOR); kept, excluded by default (decision 7)",
-  "O0081004 (Zr_90): composition unknown (enriched sample, enrichment not stated in EXFOR); kept, excluded by default (decision 7)",
-  "O0081005 (Sn_120): composition unknown (enriched sample, enrichment not stated in EXFOR); kept, excluded by default (decision 7)",
-  "O0081006 (Sn_116): composition unknown (enriched sample, enrichment not stated in EXFOR); kept, excluded by default (decision 7)",
-  "O0081007 (Pb_208): composition unknown (enriched sample, enrichment not stated in EXFOR); kept, excluded by default (decision 7)",
-  "O0081011 (Ni_64): composition unknown (enriched sample, enrichment not stated in EXFOR); kept, excluded by default (decision 7)",
-  "O0081021 (Zr_96): composition unknown (enriched sample, enrichment not stated in EXFOR); kept, excluded by default (decision 7)",
-  "O0743009 (Zr_90): composition unknown (enriched sample, enrichment not stated in EXFOR); kept, excluded by default (decision 7)",
-  "O0743010 (Sn_120): composition unknown (enriched sample, enrichment not stated in EXFOR); kept, excluded by default (decision 7)",
-  "O0743011 (Pb_208): composition unknown (enriched sample, enrichment not stated in EXFOR); kept, excluded by default (decision 7)"
+  "flag O0213009 (Sn-0): two Cu-absorber cuts per energy in EXFOR: the 0-absorber value kept (ROW_SELECT)",
+  "flag O0213010 (Pb-0): two Cu-absorber cuts per energy in EXFOR: the 0-absorber value kept (ROW_SELECT)"
  ]
 }

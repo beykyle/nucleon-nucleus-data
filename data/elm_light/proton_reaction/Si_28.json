@@ -40,12 +40,18 @@
             "reaction": "P,NON",
             "quantity": "SIG",
             "author": "I.Slaus",
-            "year": "2019",
+            "year": "1975",
             "institute": "(3CRORBZ,1USACST,1USARDL,1CANMNA,1USACLA)",
             "facility": "(CYCLO,1USACLA) Experiment performed at the UCLA 50 MeV Cyclotron Laboratory",
             "exfor_target": "Si-0"
         },
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": true,
+            "reasons": [],
+            "flags": [],
+            "evaluation_sets": {}
+        }
     },
     {
         "type": "CS",
@@ -90,13 +96,19 @@
             "reaction": "P,NON",
             "quantity": "SIG",
             "author": "W.F.McGill",
-            "year": "2019",
+            "year": "1974",
             "institute": "(1USACLA,1USACST,1USALOY,1USARDL)",
             "facility": "(CYCLO,1USACLA)",
             "exfor_target": "Si-0"
         },
         "energy_resolution_source": "EN-RSL-FW (full width, halved)",
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": true,
+            "reasons": [],
+            "flags": [],
+            "evaluation_sets": {}
+        }
     },
     {
         "type": "CS",
@@ -140,11 +152,17 @@
             "reaction": "P,NON",
             "quantity": "SIG",
             "author": "A.INGEMARSSON",
-            "year": "2019",
+            "year": "1999",
             "institute": "(2SWDUPP) (1USAUSA) University of Redlands. (1USAOSU) (2JPNHIR) Hiroshima University of Economics.",
             "facility": "(CYCLO,2SWDUPP) Sector-Focused Cyclotron.",
             "exfor_target": "Si-28"
         },
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": true,
+            "reasons": [],
+            "flags": [],
+            "evaluation_sets": {}
+        }
     }
 ]

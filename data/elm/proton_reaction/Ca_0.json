@@ -48,13 +48,19 @@
             "reaction": "P,NON",
             "quantity": "SIG",
             "author": "A.Auce",
-            "year": "2020",
+            "year": "2005",
             "institute": "(2SWDUPP,1USARDL,3SAFSTL,3SAFITH)",
             "facility": "(CYCLO,3SAFITH) iThemba Separated Sector Cyclotron. A series of target-in and target-out measurements, was performed for each target.",
             "exfor_target": "Ca-40"
         },
         "energy_resolution_source": "EN-RSL-FW (full width, halved)",
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": false,
+            "reasons": ["natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"],
+            "flags": [],
+            "evaluation_sets": {}
+        }
     },
     {
         "type": "CS",
@@ -99,12 +105,18 @@
             "reaction": "P,NON",
             "quantity": "SIG",
             "author": "A.Johansson",
-            "year": "2019",
+            "year": "1961",
             "institute": "(2SWDUPP) The Gustaf Werner Institute for Nuclear Chemistry, University of Uppsala.",
             "facility": "(CYCLO,2SWDUPP) A series of runs was always begun by adjusting the cyclotron magnetic field to such a value that the extracted protons were of the correct energy.",
             "exfor_target": "Ca-0"
         },
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": false,
+            "reasons": ["natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"],
+            "flags": [],
+            "evaluation_sets": {}
+        }
     },
     {
         "type": "CS",
@@ -155,7 +167,13 @@
             "facility": "(SYNCY,1CANMCG)",
             "exfor_target": "Ca-0"
         },
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": false,
+            "reasons": ["natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"],
+            "flags": [],
+            "evaluation_sets": {}
+        }
     },
     {
         "type": "CS",
@@ -202,11 +220,17 @@
             "reaction": "P,NON",
             "quantity": "SIG",
             "author": "A.INGEMARSSON",
-            "year": "2019",
+            "year": "1999",
             "institute": "(2SWDUPP) (1USAUSA) University of Redlands. (1USAOSU) (2JPNHIR) Hiroshima University of Economics.",
             "facility": "(CYCLO,2SWDUPP) Sector-Focused Cyclotron.",
             "exfor_target": "Ca-40"
         },
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": false,
+            "reasons": ["natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"],
+            "flags": [],
+            "evaluation_sets": {}
+        }
     }
 ]

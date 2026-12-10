@@ -39,7 +39,7 @@
             "reaction": "4-BE-9,NON",
             "quantity": "SIG",
             "author": "T.Yamaguchi",
-            "year": "2020",
+            "year": "2011",
             "institute": "(2JPNSUU) Department of physics (2JPNIPC) Nishina center (2JPNTSU) Institute of physics (2JPNNII) Department of physics (2JPNOSA) Department of physics (2JPNTOH) Department of physics (2JPNNII) Radioisotope center (2JPNTIT) Department of physics (2JPNTOK) Department of physics (2JPNYOK) Department of physics",
             "facility": "(CYCLO,2JPNIPC) To accelerate primary 63 MeV/A 40Ar beam (PRJFS,2JPNIPC) To separate fragment from Ta target target bombarded by 40Ar beam",
             "exfor_target": "Be-9"
@@ -47,7 +47,13 @@
         "inverse_kinematics": true,
         "nucleus": "Be-9",
         "measured_quantity": "sigma_R",
-        "energy_per_nucleon_source": "EXFOR incident energy per nucleon (MEV/A, or the total beam energy divided by A; exfor_tools.parsing.parse_inc_energy)"
+        "energy_per_nucleon_source": "EXFOR incident energy per nucleon (MEV/A, or the total beam energy divided by A; exfor_tools.parsing.parse_inc_energy)",
+        "selection": {
+            "default_use": "holdout_only",
+            "reasons": ["inverse kinematics: hold-out / extrapolation by default (decision 1)"],
+            "flags": [],
+            "evaluation_sets": {}
+        }
     },
     {
         "type": "CS",
@@ -88,7 +94,7 @@
             "reaction": "4-BE-9,NON",
             "quantity": "SIG",
             "author": "A.De Vismes",
-            "year": "2020",
+            "year": "2002",
             "institute": "(2FR GAN) DSM/CEA,IN2P3/CNRS (2GRCGRC) The University of Ioannina (2FR SAC) CEA/DSM/DAPNIA/SPhN (2FR CAE) and LPC.IN2P3/CNRS,ISMRa (1CANMCG) Department of physics (2FR BRC) CEA/DAM/DPTA/SPN (4ZZZDUB) Flerov's Laboratory (3RUMRUM) Institute of Atomic Physics, Bucharest. (2UK SUR) Department of physics (2SPNSPN) University of Santiago de Compostela. (3CZRUJF) (3BZLUSP)",
             "facility": "(ACCEL,2FR GAN) GANIL accelerator complex.",
             "exfor_target": "Be-9"
@@ -96,6 +102,12 @@
         "inverse_kinematics": true,
         "nucleus": "Be-9",
         "measured_quantity": "sigma_R",
-        "energy_per_nucleon_source": "EXFOR incident energy per nucleon (MEV/A, or the total beam energy divided by A; exfor_tools.parsing.parse_inc_energy)"
+        "energy_per_nucleon_source": "EXFOR incident energy per nucleon (MEV/A, or the total beam energy divided by A; exfor_tools.parsing.parse_inc_energy)",
+        "selection": {
+            "default_use": "holdout_only",
+            "reasons": ["inverse kinematics: hold-out / extrapolation by default (decision 1)"],
+            "flags": [],
+            "evaluation_sets": {}
+        }
     }
 ]

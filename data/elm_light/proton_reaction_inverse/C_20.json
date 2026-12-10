@@ -38,7 +38,7 @@
             "reaction": "6-C-20,NON",
             "quantity": "SIG",
             "author": "K.Tanaka",
-            "year": "2020",
+            "year": "2010",
             "institute": "(2JPNIPC) Nishina Center (2JPNSUU) Department of Physics (2JPNNII) Department of Physics (2JPNOSA) Department of Physics (2JPNKYU) Department of Physics (2JPNTSU) Institute of Physics (2JPNNII) Radio-Isotope Center (2JPNTOH) Department of Physics (2JPNTIT) Department of Physics (2JPNTOK) Department of Physics (2JPNYOK) Department of Physics",
             "facility": "(CYCLO,2JPNIPC) (PRJFS,2JPNIPC)",
             "exfor_target": "C-20"
@@ -46,56 +46,12 @@
         "inverse_kinematics": true,
         "nucleus": "C-20",
         "measured_quantity": "sigma_R",
-        "energy_per_nucleon_source": "EXFOR incident energy per nucleon (MEV/A, or the total beam energy divided by A; exfor_tools.parsing.parse_inc_energy)"
-    },
-    {
-        "type": "CS",
-        "EXFORAccessionNumber": "E2350004",
-        "source": "T.Yamaguchi, K.Tanaka, et al., Nuclear Physics, Section A 864, (1), 1 (2011);  Data taken from the EXFOR database, file EXFOR E2350001 dated 201108, retrieved from the IAEA Nuclear Data Services website.",
-        "x_units": "MeV",
-        "y_units": "b",
-        "data": {
-            "x": [40.21672103078659],
-            "y": [0.791],
-            "y_err": [0.034],
-            "energy_per_nucleon": [40.0],
-            "y_err_stat": [0.034],
-            "systematic_normalization_error": 0.05
-        },
-        "corpus": "elm_light",
-        "sector": "proton_reaction_inverse",
-        "projectile": "proton",
-        "target": "C-20",
-        "notes": ["x is the equal-velocity proton energy on the nucleus at rest; the beam energy per nucleon is in data.energy_per_nucleon", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = ERR-S; normalisation 5 % (default 5 % (none stated)); roles {ERR-S: stat}",
-        "error_roles": {
-            "ERR-S": "stat"
-        },
-        "norm_err_source": "default 5 % (none stated)",
-        "norm_group": "E2350",
-        "composition": {
-            "kind": "isotopic",
-            "isotopes": [
-                [20, 6, 1.0]
-            ],
-            "fraction_err": null,
-            "source": "inverse kinematics: a separated secondary beam of one nucleus",
-            "other_elements": "",
-            "note": "the target is hydrogen (CH2 or H2): the authors' carbon subtraction, if any, as published"
-        },
-        "digitized": false,
-        "exfor": {
-            "reaction": "6-C-20,NON",
-            "quantity": "SIG",
-            "author": "T.Yamaguchi",
-            "year": "2020",
-            "institute": "(2JPNSUU) Department of physics (2JPNIPC) Nishina center (2JPNTSU) Institute of physics (2JPNNII) Department of physics (2JPNOSA) Department of physics (2JPNTOH) Department of physics (2JPNNII) Radioisotope center (2JPNTIT) Department of physics (2JPNTOK) Department of physics (2JPNYOK) Department of physics",
-            "facility": "(CYCLO,2JPNIPC) To accelerate primary 63 MeV/A 40Ar beam (PRJFS,2JPNIPC) To separate fragment from Ta target target bombarded by 40Ar beam",
-            "exfor_target": "C-20"
-        },
-        "inverse_kinematics": true,
-        "nucleus": "C-20",
-        "measured_quantity": "sigma_R",
-        "energy_per_nucleon_source": "EXFOR incident energy per nucleon (MEV/A, or the total beam energy divided by A; exfor_tools.parsing.parse_inc_energy)"
+        "energy_per_nucleon_source": "EXFOR incident energy per nucleon (MEV/A, or the total beam energy divided by A; exfor_tools.parsing.parse_inc_energy)",
+        "selection": {
+            "default_use": "holdout_only",
+            "reasons": ["inverse kinematics: hold-out / extrapolation by default (decision 1)"],
+            "flags": [],
+            "evaluation_sets": {}
+        }
     }
 ]

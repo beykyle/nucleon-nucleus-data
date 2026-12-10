@@ -1,0 +1,895 @@
+{
+ "screened": [
+  [
+   "10274004#1",
+   "Th_232",
+   "quantity SIG,RAW: uncorrected (SIG,RAW: e.g. not corrected for self-shielding or resolution)"
+  ],
+  [
+   "10274004#2",
+   "Th_232",
+   "quantity SIG,RAW: uncorrected (SIG,RAW: e.g. not corrected for self-shielding or resolution)"
+  ],
+  [
+   "10274004#3",
+   "Th_232",
+   "quantity SIG,RAW: uncorrected (SIG,RAW: e.g. not corrected for self-shielding or resolution)"
+  ],
+  [
+   "10274004#4",
+   "Th_232",
+   "quantity SIG,RAW: uncorrected (SIG,RAW: e.g. not corrected for self-shielding or resolution)"
+  ],
+  [
+   "10274007#1",
+   "U_238",
+   "quantity SIG,RAW: uncorrected (SIG,RAW: e.g. not corrected for self-shielding or resolution)"
+  ],
+  [
+   "10274007#2",
+   "U_238",
+   "quantity SIG,RAW: uncorrected (SIG,RAW: e.g. not corrected for self-shielding or resolution)"
+  ],
+  [
+   "10274007#3",
+   "U_238",
+   "quantity SIG,RAW: uncorrected (SIG,RAW: e.g. not corrected for self-shielding or resolution)"
+  ],
+  [
+   "10274007#4",
+   "U_238",
+   "quantity SIG,RAW: uncorrected (SIG,RAW: e.g. not corrected for self-shielding or resolution)"
+  ],
+  [
+   "10280003",
+   "U_238",
+   "index row with no x4i3 data set under this (subentry, pointer) (design issue X10)"
+  ],
+  [
+   "10403011",
+   "U_238",
+   "incident energy in 'GeV/c', expected MeV"
+  ],
+  [
+   "10554005#2",
+   "Th_232",
+   "index row with no x4i3 data set under this (subentry, pointer) (design issue X10)"
+  ],
+  [
+   "10554006#2",
+   "Th_232",
+   "index row with no x4i3 data set under this (subentry, pointer) (design issue X10)"
+  ],
+  [
+   "10561003",
+   "U_238",
+   "quantity TRN: not the measured cross section (only SIG and SIG,,EXP are taken)"
+  ],
+  [
+   "10561009",
+   "U_238",
+   "quantity TRN: not the measured cross section (only SIG and SIG,,EXP are taken)"
+  ],
+  [
+   "10561010",
+   "U_238",
+   "quantity TRN: not the measured cross section (only SIG and SIG,,EXP are taken)"
+  ],
+  [
+   "10561011",
+   "U_238",
+   "quantity TRN: not the measured cross section (only SIG and SIG,,EXP are taken)"
+  ],
+  [
+   "10561012",
+   "U_238",
+   "quantity TRN: not the measured cross section (only SIG and SIG,,EXP are taken)"
+  ],
+  [
+   "10561013",
+   "U_238",
+   "quantity TRN: not the measured cross section (only SIG and SIG,,EXP are taken)"
+  ],
+  [
+   "10561014",
+   "U_238",
+   "quantity TRN: not the measured cross section (only SIG and SIG,,EXP are taken)"
+  ],
+  [
+   "10577004",
+   "U_238",
+   "quantity TRN,AV: an average over an energy interval or spectrum (SIG,AV), not the cross section at an energy"
+  ],
+  [
+   "10577005",
+   "U_238",
+   "quantity TRN,AV: an average over an energy interval or spectrum (SIG,AV), not the cross section at an energy"
+  ],
+  [
+   "10577006",
+   "U_238",
+   "quantity TRN,AV: an average over an energy interval or spectrum (SIG,AV), not the cross section at an energy"
+  ],
+  [
+   "10577007",
+   "U_238",
+   "quantity TRN,AV: an average over an energy interval or spectrum (SIG,AV), not the cross section at an energy"
+  ],
+  [
+   "10577008",
+   "U_238",
+   "quantity TRN,AV: an average over an energy interval or spectrum (SIG,AV), not the cross section at an energy"
+  ],
+  [
+   "10577009",
+   "U_238",
+   "quantity TRN,AV: an average over an energy interval or spectrum (SIG,AV), not the cross section at an energy"
+  ],
+  [
+   "10577010",
+   "U_238",
+   "quantity TRN,AV: an average over an energy interval or spectrum (SIG,AV), not the cross section at an energy"
+  ],
+  [
+   "10577041",
+   "U_238",
+   "quantity TRN,AV: an average over an energy interval or spectrum (SIG,AV), not the cross section at an energy"
+  ],
+  [
+   "10577042",
+   "U_238",
+   "quantity TRN,AV: an average over an energy interval or spectrum (SIG,AV), not the cross section at an energy"
+  ],
+  [
+   "10714005",
+   "U_238",
+   "quantity TRN: not the measured cross section (only SIG and SIG,,EXP are taken)"
+  ],
+  [
+   "10714008",
+   "U_238",
+   "quantity TRN: not the measured cross section (only SIG and SIG,,EXP are taken)"
+  ],
+  [
+   "10714009",
+   "U_238",
+   "quantity TRN: not the measured cross section (only SIG and SIG,,EXP are taken)"
+  ],
+  [
+   "10956002",
+   "Th_232",
+   "quantity SIG,AV: an average over an energy interval or spectrum (SIG,AV), not the cross section at an energy"
+  ],
+  [
+   "10956003",
+   "Th_232",
+   "quantity SIG,DERIV: derived (DERIV) from other measured quantities"
+  ],
+  [
+   "10973005",
+   "Th_232",
+   "quantity TRN: not the measured cross section (only SIG and SIG,,EXP are taken)"
+  ],
+  [
+   "10973006",
+   "Th_232",
+   "quantity TRN: not the measured cross section (only SIG and SIG,,EXP are taken)"
+  ],
+  [
+   "10973007",
+   "Th_232",
+   "quantity TRN: not the measured cross section (only SIG and SIG,,EXP are taken)"
+  ],
+  [
+   "10973008",
+   "Th_232",
+   "quantity TRN: not the measured cross section (only SIG and SIG,,EXP are taken)"
+  ],
+  [
+   "10973009",
+   "Th_232",
+   "quantity TRN: not the measured cross section (only SIG and SIG,,EXP are taken)"
+  ],
+  [
+   "10973010",
+   "Th_232",
+   "quantity TRN: not the measured cross section (only SIG and SIG,,EXP are taken)"
+  ],
+  [
+   "10973011",
+   "Th_232",
+   "quantity TRN: not the measured cross section (only SIG and SIG,,EXP are taken)"
+  ],
+  [
+   "10973012",
+   "Th_232",
+   "quantity TRN: not the measured cross section (only SIG and SIG,,EXP are taken)"
+  ],
+  [
+   "11206009",
+   "U_0",
+   "parse failed: TypeError: 'NoneType' object is not subscriptable"
+  ],
+  [
+   "11373003#1",
+   "U_0",
+   "quantity WID: not the measured cross section (only SIG and SIG,,EXP are taken)"
+  ],
+  [
+   "11434006#1",
+   "U_238",
+   "quantity SIG,RES: resonance (RES) quantity"
+  ],
+  [
+   "11434006#2",
+   "U_238",
+   "quantity WID: not the measured cross section (only SIG and SIG,,EXP are taken)"
+  ],
+  [
+   "11434006#3",
+   "U_238",
+   "quantity WID,S0: not the measured cross section (only SIG and SIG,,EXP are taken)"
+  ],
+  [
+   "11434006#4",
+   "U_238",
+   "quantity WID,SQ/S0: not the measured cross section (only SIG and SIG,,EXP are taken)"
+  ],
+  [
+   "11912044#1",
+   "U_238",
+   "quantity WID: not the measured cross section (only SIG and SIG,,EXP are taken)"
+  ],
+  [
+   "11946013#4",
+   "U_238",
+   "quantity SIG,RES: resonance (RES) quantity"
+  ],
+  [
+   "12073002#2",
+   "Th_232",
+   "quantity WID: not the measured cross section (only SIG and SIG,,EXP are taken)"
+  ],
+  [
+   "12274004#4",
+   "U_238",
+   "quantity WID: not the measured cross section (only SIG and SIG,,EXP are taken)"
+  ],
+  [
+   "12274004#5",
+   "U_238",
+   "quantity SIG,RES: resonance (RES) quantity"
+  ],
+  [
+   "12304003#2",
+   "Th_232",
+   "quantity SIG,RES: resonance (RES) quantity"
+  ],
+  [
+   "12304003#3",
+   "Th_232",
+   "quantity WID: not the measured cross section (only SIG and SIG,,EXP are taken)"
+  ],
+  [
+   "12457002",
+   "U_238",
+   "quantity SIG,RES: resonance (RES) quantity"
+  ],
+  [
+   "12457004",
+   "U_238",
+   "quantity WID: not the measured cross section (only SIG and SIG,,EXP are taken)"
+  ],
+  [
+   "12457006",
+   "U_238",
+   "quantity SIG,RES: resonance (RES) quantity"
+  ],
+  [
+   "12457009",
+   "U_238",
+   "quantity WID: not the measured cross section (only SIG and SIG,,EXP are taken)"
+  ],
+  [
+   "12460002#5",
+   "U_238",
+   "quantity WID: not the measured cross section (only SIG and SIG,,EXP are taken)"
+  ],
+  [
+   "12634073",
+   "Th_232",
+   "quantity SIG,MXW: Maxwellian-averaged (MXW)"
+  ],
+  [
+   "12634074",
+   "U_0",
+   "quantity SIG,MXW: Maxwellian-averaged (MXW)"
+  ],
+  [
+   "13026011",
+   "U_0",
+   "incident energy in 'GeV/c', expected MeV"
+  ],
+  [
+   "13632015",
+   "U_238",
+   "quantity SIG,AV: an average over an energy interval or spectrum (SIG,AV), not the cross section at an energy"
+  ],
+  [
+   "13632016",
+   "U_238",
+   "quantity SIG,AV: an average over an energy interval or spectrum (SIG,AV), not the cross section at an energy"
+  ],
+  [
+   "13632017",
+   "U_238",
+   "quantity SIG,AV: an average over an energy interval or spectrum (SIG,AV), not the cross section at an energy"
+  ],
+  [
+   "20149055",
+   "Th_232",
+   "index row with no x4i3 data set under this (subentry, pointer) (design issue X10)"
+  ],
+  [
+   "20149059",
+   "Th_232",
+   "quantity WID: not the measured cross section (only SIG and SIG,,EXP are taken)"
+  ],
+  [
+   "20161002",
+   "TH-OXI",
+   "compound/chemical target code TH-OXI (e.g. SiO2), not the element"
+  ],
+  [
+   "20161004",
+   "U-OXI",
+   "compound/chemical target code U-OXI (e.g. SiO2), not the element"
+  ],
+  [
+   "20161005",
+   "TH-OXI",
+   "compound/chemical target code TH-OXI (e.g. SiO2), not the element"
+  ],
+  [
+   "20960002",
+   "Th_232",
+   "quantity SIG,AV: an average over an energy interval or spectrum (SIG,AV), not the cross section at an energy"
+  ],
+  [
+   "20960003",
+   "Th_232",
+   "quantity SIG,AV: an average over an energy interval or spectrum (SIG,AV), not the cross section at an energy"
+  ],
+  [
+   "20963003#3",
+   "U_238",
+   "quantity WID: not the measured cross section (only SIG and SIG,,EXP are taken)"
+  ],
+  [
+   "21027006#1",
+   "U_238",
+   "quantity WID: not the measured cross section (only SIG and SIG,,EXP are taken)"
+  ],
+  [
+   "21036005",
+   "U_0",
+   "index row with no x4i3 data set under this (subentry, pointer) (design issue X10)"
+  ],
+  [
+   "21570002",
+   "U-OXI",
+   "compound/chemical target code U-OXI (e.g. SiO2), not the element"
+  ],
+  [
+   "21570003",
+   "U-OXI",
+   "compound/chemical target code U-OXI (e.g. SiO2), not the element"
+  ],
+  [
+   "21570004",
+   "U-OXI",
+   "compound/chemical target code U-OXI (e.g. SiO2), not the element"
+  ],
+  [
+   "21570005",
+   "U-OXI",
+   "compound/chemical target code U-OXI (e.g. SiO2), not the element"
+  ],
+  [
+   "21570006",
+   "U-OXI",
+   "compound/chemical target code U-OXI (e.g. SiO2), not the element"
+  ],
+  [
+   "21570007",
+   "U-OXI",
+   "compound/chemical target code U-OXI (e.g. SiO2), not the element"
+  ],
+  [
+   "21570008",
+   "U-OXI",
+   "compound/chemical target code U-OXI (e.g. SiO2), not the element"
+  ],
+  [
+   "21759002",
+   "Th_232",
+   "quantity SIG,AV: an average over an energy interval or spectrum (SIG,AV), not the cross section at an energy"
+  ],
+  [
+   "21813002",
+   "U_238",
+   "quantity SIG,AV: an average over an energy interval or spectrum (SIG,AV), not the cross section at an energy"
+  ],
+  [
+   "22357002",
+   "U_238",
+   "quantity SIG/TMP,RAW: temperature-dependent (TMP)"
+  ],
+  [
+   "22357003",
+   "U_238",
+   "quantity SIG/TMP,RAW: temperature-dependent (TMP)"
+  ],
+  [
+   "22357004#1",
+   "U_238",
+   "quantity SIG/TMP: temperature-dependent (TMP)"
+  ],
+  [
+   "22357004#2",
+   "U_238",
+   "quantity SIG/TMP: temperature-dependent (TMP)"
+  ],
+  [
+   "22357005#1",
+   "U_238",
+   "quantity SIG/TMP: temperature-dependent (TMP)"
+  ],
+  [
+   "22357005#2",
+   "U_238",
+   "quantity SIG/TMP: temperature-dependent (TMP)"
+  ],
+  [
+   "22357006",
+   "U_238",
+   "quantity SIG/TMP,RAW: temperature-dependent (TMP)"
+  ],
+  [
+   "22357007",
+   "U_238",
+   "quantity TRN: not the measured cross section (only SIG and SIG,,EXP are taken)"
+  ],
+  [
+   "22357008",
+   "U_238",
+   "quantity TRN: not the measured cross section (only SIG and SIG,,EXP are taken)"
+  ],
+  [
+   "22357009",
+   "U_238",
+   "quantity SIG/TMP,RAW: temperature-dependent (TMP)"
+  ],
+  [
+   "22357010",
+   "U_238",
+   "quantity TRN: not the measured cross section (only SIG and SIG,,EXP are taken)"
+  ],
+  [
+   "22357011",
+   "U_238",
+   "quantity TRN: not the measured cross section (only SIG and SIG,,EXP are taken)"
+  ],
+  [
+   "23397004",
+   "U_0",
+   "quantity SIG,SPA: spectrum-averaged (SPA)"
+  ],
+  [
+   "30168002",
+   "U-OXI",
+   "compound/chemical target code U-OXI (e.g. SiO2), not the element"
+  ],
+  [
+   "30636002",
+   "U_0",
+   "quantity SIG/TMP: temperature-dependent (TMP)"
+  ],
+  [
+   "30636004",
+   "U-OXI",
+   "compound/chemical target code U-OXI (e.g. SiO2), not the element"
+  ],
+  [
+   "40070012#1",
+   "U_238",
+   "quantity WID: not the measured cross section (only SIG and SIG,,EXP are taken)"
+  ],
+  [
+   "40072039",
+   "U_238",
+   "quantity TRN: not the measured cross section (only SIG and SIG,,EXP are taken)"
+  ],
+  [
+   "40072040#1",
+   "U_238",
+   "quantity TRN: not the measured cross section (only SIG and SIG,,EXP are taken)"
+  ],
+  [
+   "40072040#2",
+   "U_238",
+   "quantity TRN: not the measured cross section (only SIG and SIG,,EXP are taken)"
+  ],
+  [
+   "40082021",
+   "Th_232",
+   "quantity SIG,AV: an average over an energy interval or spectrum (SIG,AV), not the cross section at an energy"
+  ],
+  [
+   "40328003",
+   "U_238",
+   "quantity TRN: not the measured cross section (only SIG and SIG,,EXP are taken)"
+  ],
+  [
+   "40382004#2",
+   "Th_232",
+   "quantity WID,SQ/S0: not the measured cross section (only SIG and SIG,,EXP are taken)"
+  ],
+  [
+   "40382031#2",
+   "U_238",
+   "quantity SIG,RES: resonance (RES) quantity"
+  ],
+  [
+   "40382035#2",
+   "U_238",
+   "quantity WID,SQ/S0: not the measured cross section (only SIG and SIG,,EXP are taken)"
+  ],
+  [
+   "40382038#2",
+   "U_238",
+   "quantity WID,SQ/S0: not the measured cross section (only SIG and SIG,,EXP are taken)"
+  ],
+  [
+   "40460014",
+   "Th_232",
+   "quantity SIG,SPA: spectrum-averaged (SPA)"
+  ],
+  [
+   "40492002",
+   "Th_232",
+   "quantity TRN: not the measured cross section (only SIG and SIG,,EXP are taken)"
+  ],
+  [
+   "40492003",
+   "U_0",
+   "quantity TRN: not the measured cross section (only SIG and SIG,,EXP are taken)"
+  ],
+  [
+   "40729055",
+   "U_238",
+   "quantity TRN: not the measured cross section (only SIG and SIG,,EXP are taken)"
+  ],
+  [
+   "40839008",
+   "U_238",
+   "quantity SIG,SPA: spectrum-averaged (SPA)"
+  ],
+  [
+   "40876004",
+   "U_238",
+   "quantity TRN,SPA: spectrum-averaged (SPA)"
+  ],
+  [
+   "40880004",
+   "U_238",
+   "quantity TRN,FIS: fission-weighted (FIS)"
+  ],
+  [
+   "40929005",
+   "Th_232",
+   "quantity SIG,SPA: spectrum-averaged (SPA)"
+  ],
+  [
+   "40991005",
+   "U_238",
+   "quantity SIG,SPA: spectrum-averaged (SPA)"
+  ],
+  [
+   "41016002",
+   "U_238",
+   "quantity TRN: not the measured cross section (only SIG and SIG,,EXP are taken)"
+  ],
+  [
+   "41016003",
+   "U_238",
+   "quantity TRN: not the measured cross section (only SIG and SIG,,EXP are taken)"
+  ],
+  [
+   "41016004",
+   "U_238",
+   "quantity TRN: not the measured cross section (only SIG and SIG,,EXP are taken)"
+  ],
+  [
+   "41016005",
+   "U_238",
+   "quantity TRN: not the measured cross section (only SIG and SIG,,EXP are taken)"
+  ],
+  [
+   "41016006",
+   "U_238",
+   "quantity TRN: not the measured cross section (only SIG and SIG,,EXP are taken)"
+  ],
+  [
+   "41016007",
+   "U_238",
+   "quantity TRN: not the measured cross section (only SIG and SIG,,EXP are taken)"
+  ],
+  [
+   "41016008",
+   "U_238",
+   "quantity TRN: not the measured cross section (only SIG and SIG,,EXP are taken)"
+  ],
+  [
+   "41016015",
+   "U_238",
+   "quantity SIG,AV: an average over an energy interval or spectrum (SIG,AV), not the cross section at an energy"
+  ],
+  [
+   "41151002",
+   "Th_232",
+   "quantity TRN: not the measured cross section (only SIG and SIG,,EXP are taken)"
+  ],
+  [
+   "41151004",
+   "Th_232",
+   "quantity SIG,AV: an average over an energy interval or spectrum (SIG,AV), not the cross section at an energy"
+  ],
+  [
+   "41154002",
+   "U_238",
+   "quantity SIG,AV: an average over an energy interval or spectrum (SIG,AV), not the cross section at an energy"
+  ],
+  [
+   "41199012",
+   "U_238",
+   "quantity SIG,FIS: fission-weighted (FIS)"
+  ],
+  [
+   "41299002",
+   "Th_232",
+   "quantity TRN,AV: an average over an energy interval or spectrum (SIG,AV), not the cross section at an energy"
+  ],
+  [
+   "41299003",
+   "Th_232",
+   "quantity SIG,RAW/AV: an average over an energy interval or spectrum (SIG,AV), not the cross section at an energy"
+  ],
+  [
+   "41299004",
+   "Th_232",
+   "quantity SIG,AV: an average over an energy interval or spectrum (SIG,AV), not the cross section at an energy"
+  ],
+  [
+   "41363002",
+   "Th_232",
+   "quantity SIG,AV: an average over an energy interval or spectrum (SIG,AV), not the cross section at an energy"
+  ],
+  [
+   "41372002#1",
+   "Th_232",
+   "quantity TRN: not the measured cross section (only SIG and SIG,,EXP are taken)"
+  ],
+  [
+   "41372002#2",
+   "Th_232",
+   "quantity SIG,AV,DERIV: an average over an energy interval or spectrum (SIG,AV), not the cross section at an energy"
+  ],
+  [
+   "41372004",
+   "Th_232",
+   "quantity SIG,AV: an average over an energy interval or spectrum (SIG,AV), not the cross section at an energy"
+  ],
+  [
+   "41394002",
+   "U_238",
+   "quantity TRN: not the measured cross section (only SIG and SIG,,EXP are taken)"
+  ],
+  [
+   "41405003",
+   "Th_232",
+   "quantity TRN,AV: an average over an energy interval or spectrum (SIG,AV), not the cross section at an energy"
+  ],
+  [
+   "41405007",
+   "Th_232",
+   "quantity TRN,AV: an average over an energy interval or spectrum (SIG,AV), not the cross section at an energy"
+  ],
+  [
+   "41405009",
+   "Th_232",
+   "quantity SIG,AV: an average over an energy interval or spectrum (SIG,AV), not the cross section at an energy"
+  ],
+  [
+   "41490003",
+   "Th_232",
+   "quantity SIG,AV: an average over an energy interval or spectrum (SIG,AV), not the cross section at an energy"
+  ],
+  [
+   "11671014",
+   "Th_232",
+   "not in the x4i3 index and its .x4 file does not parse (BrokenNumberError: 'Badly formatted number: \"\\'.        1.\\'\"'); found by the raw-file search (design section 9 step 5), to report to x4i3 / the NRDC"
+  ],
+  [
+   "11671019",
+   "Th_232",
+   "not in the x4i3 index and its .x4 file does not parse (BrokenNumberError: 'Badly formatted number: \"\\'.        1.\\'\"'); found by the raw-file search (design section 9 step 5), to report to x4i3 / the NRDC"
+  ],
+  [
+   "11671020",
+   "Th_232",
+   "not in the x4i3 index and its .x4 file does not parse (BrokenNumberError: 'Badly formatted number: \"\\'.        1.\\'\"'); found by the raw-file search (design section 9 step 5), to report to x4i3 / the NRDC"
+  ],
+  [
+   "11671021",
+   "Th_232",
+   "not in the x4i3 index and its .x4 file does not parse (BrokenNumberError: 'Badly formatted number: \"\\'.        1.\\'\"'); found by the raw-file search (design section 9 step 5), to report to x4i3 / the NRDC"
+  ]
+ ],
+ "excluded": [
+  "10047098 (U_238): Foster & Glasgow natU: the same values as 10047099 (238U, 'enriched to 100 %') at every energy (local ratios to Lisowski and Abfalterer identical); the 238U-coded set is kept"
+ ],
+ "dropped": [
+  "10523018 (Th_232): no stated uncertainty",
+  "10523019 (U_0): no stated uncertainty",
+  "11002004 (Th_232): no stated uncertainty",
+  "11002007 (U_0): no stated uncertainty",
+  "11746010#1 (Th_232): no stated uncertainty",
+  "11746010#2 (Th_232): no stated uncertainty",
+  "11773005 (Th_232): no stated uncertainty",
+  "11788024 (U_0): no stated uncertainty",
+  "11912042 (U_0): no stated uncertainty",
+  "12247002 (Th_232): no stated uncertainty",
+  "12278002 (Th_232): no stated uncertainty",
+  "12278005 (U_238): no stated uncertainty",
+  "12290002 (Th_232): no stated uncertainty",
+  "12304002 (Th_232): no stated uncertainty",
+  "12310002 (Th_232): no stated uncertainty",
+  "12376002 (U_0): no stated uncertainty",
+  "12376003 (U_0): no stated uncertainty",
+  "12386002 (U_0): no stated uncertainty",
+  "12457013 (U_238): no stated uncertainty",
+  "12469002 (U_238): no stated uncertainty",
+  "20115002 (U_238): no stated uncertainty",
+  "20115003 (U_238): no stated uncertainty",
+  "20115004 (U_238): no stated uncertainty",
+  "20115005 (U_238): no stated uncertainty",
+  "20963002 (U_238): no stated uncertainty",
+  "21026002 (U_0): no stated uncertainty",
+  "21036004 (Th_232): no stated uncertainty",
+  "21070003 (U_0): no stated uncertainty",
+  "21082002 (U_0): no stated uncertainty",
+  "21088003 (Th_232): no stated uncertainty",
+  "21088005 (U_238): no stated uncertainty",
+  "30636003 (U_238): no stated uncertainty",
+  "10009002 (U_238): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "10009003 (U_238): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "10082013 (U_238): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "10225005 (Th_232): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "10225006 (Th_232): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "10374002 (Th_232): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "10793004 (Th_232): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "10797002 (Th_232): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "10935004 (Th_232): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "10935007 (U_238): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "10973002 (Th_232): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "11026034 (Th_232): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "11039033 (Th_232): 1 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "11039034 (U_238): 1 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "11060013 (U_238): 7 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "11068014 (U_238): 3 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "11087018 (U_238): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "11108042 (U_238): 4 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "11146015 (U_238): 1 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "11155033 (U_238): 3 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "11174015 (U_238): 1 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "11175013 (U_238): 1 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "11176011 (U_238): 1 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "11177008 (U_238): 1 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "11178008 (U_238): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "11514006 (U_238): 6 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "11788022 (Th_232): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "11936009 (Th_232): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "11936010 (U_238): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "12205003 (U_238): 10 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "12370002 (U_238): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "12370003 (U_238): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "12377002 (U_238): 3 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "12396006 (U_238): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "12524055 (Th_232): 1 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "12524057 (U_238): 1 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "12661007 (U_238): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "12853052 (Th_232): 13 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "12853055 (U_238): 12 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "13568014 (Th_232): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "13568015 (U_238): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "13632007 (U_238): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "13632008 (U_238): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "13769002 (U_238): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "13769003 (U_238): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "13769004 (U_238): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "13769005 (U_238): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "14085002 (Th_232): 1 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "20016002 (U_238): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "20149052 (Th_232): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "20149053 (Th_232): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "20149054 (Th_232): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "20161003 (U_238): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "20169005 (Th_232): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "20171004 (U_238): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "20195018 (Th_232): 1 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "20195019 (U_238): 1 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "20204008 (U_238): median local ratio to 14825005 0.9637 over 17 common energies, outside +-3 %",
+  "20288007 (Th_232): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "20359010 (U_238): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "20480019 (U_238): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "20480020 (U_238): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "20480021 (U_238): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "20487002 (U_238): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "20500002 (Th_232): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "20583032 (U_238): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "20701002 (Th_232): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "20806016 (U_238): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "20913002 (Th_232): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "21019008 (Th_232): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "21019013 (U_238): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "21092002 (U_238): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "21179008 (U_238): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "21284003 (U_238): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "21284004 (U_238): 1 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "21725002 (U_238): 1 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "21766002 (Th_232): 1 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "21964002 (Th_232): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "22117015 (U_238): 8 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "22138002 (Th_232): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "22357012#1 (U_238): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "22357012#2 (U_238): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "22549009 (U_238): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "22554002 (Th_232): 3 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "22554005 (U_238): 3 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "22554006 (Th_232): 2 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "22573002 (U_238): 1 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "30305004 (U_238): 4 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "31457003 (U_238): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "32825004 (U_238): 1 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "32865002 (Th_232): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "32865003 (Th_232): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "40082022 (U_238): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "40307025#1 (U_238): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "40328002 (U_238): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "40562005 (U_238): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "40562006 (U_238): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "40709002 (U_238): 1 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "40729012 (U_238): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "40924002 (U_238): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "40924003 (U_238): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "40924014 (U_238): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "40924017 (U_238): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "40974005#1 (U_238): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "40974005#2 (U_238): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "41016009 (U_238): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "41214002 (Th_232): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "41261013 (U_238): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "41753002 (U_238): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)"
+ ],
+ "repaired": [
+  "10047094 (Th_232): taken, median ratio to the reference 0.9750 (25 energies)",
+  "10047099 (U_238): taken, median ratio to the reference 0.9994 (25 energies)",
+  "10279002 (U_238): taken, median ratio to the reference 1.0151 (73 energies)",
+  "10280006 (U_238): taken, median ratio to the reference 1.0062 (60 energies)",
+  "13753029 (Th_232): taken, median ratio to the reference 0.9941 (248 energies)",
+  "13753030 (U_238): taken, median ratio to the reference 1.0023 (248 energies)",
+  "21103008 (U_238): taken, median ratio to the reference 0.9932 (46 energies)"
+ ],
+ "flagged": []
+}

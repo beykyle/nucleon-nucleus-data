@@ -46,18 +46,34 @@
             "reaction": "N,TOT",
             "quantity": "SIG",
             "author": "D.G.FOSTER JR",
-            "year": "2019",
+            "year": "1971",
             "institute": "(1USABNW)",
             "facility": "",
             "exfor_target": "Ba-0"
         },
         "energy_resolution_source": "EN-RSL-FW (full width, halved)",
         "regions": {
-            "resolved_max_MeV": 0.000669504,
+            "low_energy_limit_MeV": 0.13999999999999999,
             "smooth_min_MeV": 3.0,
-            "note": "points below resolved_max_MeV are not written (decision 3); between it and smooth_min_MeV the data are unresolved resonances or fluctuations, to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth. Limit: fluctuation.boundary on the 2025 EXFOR data (notebooks/elm/neutron_total.ipynb, 2026-12-09): below this energy the 5 %-of-E Lorentz average of 11643002 still fluctuates by 26 % (> 25 %) beyond statistics; proposal, for Kyle's review"
+            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.14 MeV)",
+            "limit_details": {
+                "floor_MeV": 1e-06,
+                "isotope_used": "138Ba (most abundant)",
+                "D0_eV": 18700.0,
+                "level_spacing_MeV": 1.8699999999999999,
+                "endf_resolved_top_MeV": 0.13999999999999999,
+                "base_MeV": 0.13999999999999999,
+                "boundary_MeV": null
+            },
+            "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": false,
+            "reasons": ["natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"],
+            "flags": [],
+            "evaluation_sets": {}
+        }
     },
     {
         "type": "CS",
@@ -105,17 +121,33 @@
             "reaction": "N,TOT",
             "quantity": "SIG",
             "author": "R.H.Hildebrand",
-            "year": "2019",
+            "year": "1950",
             "institute": "(1USABRK)",
             "facility": "(CYCLO,1USABRK)",
             "exfor_target": "Ba-0"
         },
         "regions": {
-            "resolved_max_MeV": 0.000669504,
+            "low_energy_limit_MeV": 0.13999999999999999,
             "smooth_min_MeV": 3.0,
-            "note": "points below resolved_max_MeV are not written (decision 3); between it and smooth_min_MeV the data are unresolved resonances or fluctuations, to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth. Limit: fluctuation.boundary on the 2025 EXFOR data (notebooks/elm/neutron_total.ipynb, 2026-12-09): below this energy the 5 %-of-E Lorentz average of 11643002 still fluctuates by 26 % (> 25 %) beyond statistics; proposal, for Kyle's review"
+            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.14 MeV)",
+            "limit_details": {
+                "floor_MeV": 1e-06,
+                "isotope_used": "138Ba (most abundant)",
+                "D0_eV": 18700.0,
+                "level_spacing_MeV": 1.8699999999999999,
+                "endf_resolved_top_MeV": 0.13999999999999999,
+                "base_MeV": 0.13999999999999999,
+                "boundary_MeV": null
+            },
+            "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": false,
+            "reasons": ["natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"],
+            "flags": [],
+            "evaluation_sets": {}
+        }
     },
     {
         "type": "CS",
@@ -173,11 +205,27 @@
         },
         "energy_resolution_source": "EN-RSL (full width, halved)",
         "regions": {
-            "resolved_max_MeV": 0.000669504,
+            "low_energy_limit_MeV": 0.13999999999999999,
             "smooth_min_MeV": 3.0,
-            "note": "points below resolved_max_MeV are not written (decision 3); between it and smooth_min_MeV the data are unresolved resonances or fluctuations, to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth. Limit: fluctuation.boundary on the 2025 EXFOR data (notebooks/elm/neutron_total.ipynb, 2026-12-09): below this energy the 5 %-of-E Lorentz average of 11643002 still fluctuates by 26 % (> 25 %) beyond statistics; proposal, for Kyle's review"
+            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.14 MeV)",
+            "limit_details": {
+                "floor_MeV": 1e-06,
+                "isotope_used": "138Ba (most abundant)",
+                "D0_eV": 18700.0,
+                "level_spacing_MeV": 1.8699999999999999,
+                "endf_resolved_top_MeV": 0.13999999999999999,
+                "base_MeV": 0.13999999999999999,
+                "boundary_MeV": null
+            },
+            "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": false,
+            "reasons": ["natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"],
+            "flags": [],
+            "evaluation_sets": {}
+        }
     },
     {
         "type": "CS",
@@ -226,18 +274,34 @@
             "reaction": "N,TOT",
             "quantity": "SIG",
             "author": "J.P.Conner",
-            "year": "2019",
+            "year": "1958",
             "institute": "(1USALAS)",
             "facility": "(CCW,1USALAS)",
             "exfor_target": "Ba-0"
         },
         "energy_resolution_source": "EN-RSL (full width, halved)",
         "regions": {
-            "resolved_max_MeV": 0.000669504,
+            "low_energy_limit_MeV": 0.13999999999999999,
             "smooth_min_MeV": 3.0,
-            "note": "points below resolved_max_MeV are not written (decision 3); between it and smooth_min_MeV the data are unresolved resonances or fluctuations, to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth. Limit: fluctuation.boundary on the 2025 EXFOR data (notebooks/elm/neutron_total.ipynb, 2026-12-09): below this energy the 5 %-of-E Lorentz average of 11643002 still fluctuates by 26 % (> 25 %) beyond statistics; proposal, for Kyle's review"
+            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.14 MeV)",
+            "limit_details": {
+                "floor_MeV": 1e-06,
+                "isotope_used": "138Ba (most abundant)",
+                "D0_eV": 18700.0,
+                "level_spacing_MeV": 1.8699999999999999,
+                "endf_resolved_top_MeV": 0.13999999999999999,
+                "base_MeV": 0.13999999999999999,
+                "boundary_MeV": null
+            },
+            "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": false,
+            "reasons": ["natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"],
+            "flags": [],
+            "evaluation_sets": {}
+        }
     },
     {
         "type": "CS",
@@ -292,67 +356,27 @@
         },
         "energy_resolution_source": "EN-RSL (full width, halved)",
         "regions": {
-            "resolved_max_MeV": 0.000669504,
+            "low_energy_limit_MeV": 0.13999999999999999,
             "smooth_min_MeV": 3.0,
-            "note": "points below resolved_max_MeV are not written (decision 3); between it and smooth_min_MeV the data are unresolved resonances or fluctuations, to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth. Limit: fluctuation.boundary on the 2025 EXFOR data (notebooks/elm/neutron_total.ipynb, 2026-12-09): below this energy the 5 %-of-E Lorentz average of 11643002 still fluctuates by 26 % (> 25 %) beyond statistics; proposal, for Kyle's review"
+            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.14 MeV)",
+            "limit_details": {
+                "floor_MeV": 1e-06,
+                "isotope_used": "138Ba (most abundant)",
+                "D0_eV": 18700.0,
+                "level_spacing_MeV": 1.8699999999999999,
+                "endf_resolved_top_MeV": 0.13999999999999999,
+                "base_MeV": 0.13999999999999999,
+                "boundary_MeV": null
+            },
+            "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
-        "natural_target": true
-    },
-    {
-        "type": "CS",
-        "EXFORAccessionNumber": "11643002",
-        "source": "L.M.Bollinger, R.T.Carpenter, et al., Progress report: WASH-1013 1 (1958);  Data taken from the EXFOR database, file EXFOR 11643001 dated 5811, retrieved from the IAEA Nuclear Data Services website.",
-        "x_units": "MeV",
-        "y_units": "b",
-        "data": {
-            "x": [0.0006721, 0.0008411, 0.0008611, 0.0008699, 0.0008789, 0.000929, 0.0009389, 0.001016, 0.001035, 0.001074, 0.001087, 0.001165, 0.001247],
-            "y": [7.46, 6.89, 7.2, 8.74, 11.6, 7.62, 9.19, 7.3, 7.64, 7.05, 6.67, 7.31, 7.48],
-            "y_err": [1.3, 1.2, 0.9, 0.5, 0.6, 0.8, 0.5, 0.8, 0.5, 0.8, 0.9, 0.8, 0.5],
-            "systematic_normalization_error": 0.05
-        },
-        "corpus": "elm",
-        "sector": "neutron_total",
-        "projectile": "neutron",
-        "target": "Ba-0",
-        "notes": ["removed 517 of 723 point(s) without an uncertainty", "measured on a natural Ba target; kept as the natural element (composition block gives the isotopes)", "193 of 206 point(s) below 0.000669504 MeV removed: resolved-resonance region (decision 3; fluctuation.boundary on the 2025 EXFOR data (notebooks/elm/neutron_total.ipynb, 2026-12-09): below this energy the 5 %-of-E Lorentz average of 11643002 still fluctuates by 26 % (> 25 %) beyond statistics; proposal, for Kyle's review)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
-        "error_roles": {
-            "DATA-ERR": "total"
-        },
-        "norm_err_source": "default 5 % (none stated)",
-        "norm_group": "11643",
-        "composition": {
-            "kind": "natural",
-            "isotopes": [
-                [130, 56, 0.0011],
-                [132, 56, 0.001],
-                [134, 56, 0.0242],
-                [135, 56, 0.0659],
-                [136, 56, 0.0785],
-                [137, 56, 0.11230000000000001],
-                [138, 56, 0.7170000000000001]
-            ],
-            "fraction_err": null,
-            "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
-            "other_elements": "",
-            "note": ""
-        },
-        "digitized": false,
-        "exfor": {
-            "reaction": "N,TOT",
-            "quantity": "SIG",
-            "author": "L.M.BOLLINGER",
-            "year": "1958",
-            "institute": "(1USAANL)",
-            "facility": "(CHOPF) FAST CHOPPER",
-            "exfor_target": "Ba-0"
-        },
-        "regions": {
-            "resolved_max_MeV": 0.000669504,
-            "smooth_min_MeV": 3.0,
-            "note": "points below resolved_max_MeV are not written (decision 3); between it and smooth_min_MeV the data are unresolved resonances or fluctuations, to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth. Limit: fluctuation.boundary on the 2025 EXFOR data (notebooks/elm/neutron_total.ipynb, 2026-12-09): below this energy the 5 %-of-E Lorentz average of 11643002 still fluctuates by 26 % (> 25 %) beyond statistics; proposal, for Kyle's review"
-        },
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": false,
+            "reasons": ["natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"],
+            "flags": [],
+            "evaluation_sets": {}
+        }
     },
     {
         "type": "CS",
@@ -401,18 +425,34 @@
             "reaction": "N,TOT",
             "quantity": "SIG",
             "author": "J.H.Coon",
-            "year": "2019",
+            "year": "1952",
             "institute": "(1USALAS)",
             "facility": "(CCW) Diatomic deuterium ions accelerated to 220 keV",
             "exfor_target": "Ba-0"
         },
         "energy_resolution_source": "EN-RSL (full width, halved)",
         "regions": {
-            "resolved_max_MeV": 0.000669504,
+            "low_energy_limit_MeV": 0.13999999999999999,
             "smooth_min_MeV": 3.0,
-            "note": "points below resolved_max_MeV are not written (decision 3); between it and smooth_min_MeV the data are unresolved resonances or fluctuations, to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth. Limit: fluctuation.boundary on the 2025 EXFOR data (notebooks/elm/neutron_total.ipynb, 2026-12-09): below this energy the 5 %-of-E Lorentz average of 11643002 still fluctuates by 26 % (> 25 %) beyond statistics; proposal, for Kyle's review"
+            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.14 MeV)",
+            "limit_details": {
+                "floor_MeV": 1e-06,
+                "isotope_used": "138Ba (most abundant)",
+                "D0_eV": 18700.0,
+                "level_spacing_MeV": 1.8699999999999999,
+                "endf_resolved_top_MeV": 0.13999999999999999,
+                "base_MeV": 0.13999999999999999,
+                "boundary_MeV": null
+            },
+            "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": false,
+            "reasons": ["natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"],
+            "flags": [],
+            "evaluation_sets": {}
+        }
     },
     {
         "type": "CS",
@@ -468,11 +508,27 @@
         },
         "energy_resolution_source": "EN-RSL (full width, halved)",
         "regions": {
-            "resolved_max_MeV": 0.000669504,
+            "low_energy_limit_MeV": 0.13999999999999999,
             "smooth_min_MeV": 3.0,
-            "note": "points below resolved_max_MeV are not written (decision 3); between it and smooth_min_MeV the data are unresolved resonances or fluctuations, to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth. Limit: fluctuation.boundary on the 2025 EXFOR data (notebooks/elm/neutron_total.ipynb, 2026-12-09): below this energy the 5 %-of-E Lorentz average of 11643002 still fluctuates by 26 % (> 25 %) beyond statistics; proposal, for Kyle's review"
+            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.14 MeV)",
+            "limit_details": {
+                "floor_MeV": 1e-06,
+                "isotope_used": "138Ba (most abundant)",
+                "D0_eV": 18700.0,
+                "level_spacing_MeV": 1.8699999999999999,
+                "endf_resolved_top_MeV": 0.13999999999999999,
+                "base_MeV": 0.13999999999999999,
+                "boundary_MeV": null
+            },
+            "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": false,
+            "reasons": ["natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"],
+            "flags": [],
+            "evaluation_sets": {}
+        }
     },
     {
         "type": "CS",
@@ -525,10 +581,26 @@
             "exfor_target": "Ba-0"
         },
         "regions": {
-            "resolved_max_MeV": 0.000669504,
+            "low_energy_limit_MeV": 0.13999999999999999,
             "smooth_min_MeV": 3.0,
-            "note": "points below resolved_max_MeV are not written (decision 3); between it and smooth_min_MeV the data are unresolved resonances or fluctuations, to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth. Limit: fluctuation.boundary on the 2025 EXFOR data (notebooks/elm/neutron_total.ipynb, 2026-12-09): below this energy the 5 %-of-E Lorentz average of 11643002 still fluctuates by 26 % (> 25 %) beyond statistics; proposal, for Kyle's review"
+            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.14 MeV)",
+            "limit_details": {
+                "floor_MeV": 1e-06,
+                "isotope_used": "138Ba (most abundant)",
+                "D0_eV": 18700.0,
+                "level_spacing_MeV": 1.8699999999999999,
+                "endf_resolved_top_MeV": 0.13999999999999999,
+                "base_MeV": 0.13999999999999999,
+                "boundary_MeV": null
+            },
+            "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": false,
+            "reasons": ["natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"],
+            "flags": [],
+            "evaluation_sets": {}
+        }
     }
 ]

@@ -40,13 +40,19 @@
             "reaction": "P,NON",
             "quantity": "SIG",
             "author": "R.Goloskie",
-            "year": "2019",
+            "year": "1962",
             "institute": "(1USAHRV)",
             "facility": "(CYCLO,1USAHRV)",
             "exfor_target": "C-0"
         },
         "energy_resolution_source": "EN-RSL (full width, halved)",
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": true,
+            "reasons": [],
+            "flags": [],
+            "evaluation_sets": {}
+        }
     },
     {
         "type": "CS",
@@ -89,13 +95,19 @@
             "reaction": "P,NON",
             "quantity": "SIG",
             "author": "M.Q.Makino",
-            "year": "2019",
+            "year": "1965",
             "institute": "(1USAUSC) (1USAUSA) Univ. California, Santa Barbara",
             "facility": "(CYCLO,1USAUSC)",
             "exfor_target": "C-0"
         },
         "energy_resolution_source": "EN-RSL (full width, halved)",
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": true,
+            "reasons": [],
+            "flags": [],
+            "evaluation_sets": {}
+        }
     },
     {
         "type": "CS",
@@ -137,10 +149,16 @@
             "reaction": "P,NON",
             "quantity": "SIG",
             "author": "I.Slaus",
-            "year": "2019",
+            "year": "1975",
             "institute": "(3CRORBZ,1USACST,1USARDL,1CANMNA,1USACLA)",
             "facility": "(CYCLO,1USACLA) Experiment performed at the UCLA 50 MeV Cyclotron Laboratory",
             "exfor_target": "C-12"
+        },
+        "selection": {
+            "default_use": true,
+            "reasons": [],
+            "flags": [],
+            "evaluation_sets": {}
         }
     },
     {
@@ -184,10 +202,16 @@
             "reaction": "P,NON",
             "quantity": "SIG",
             "author": "I.Slaus",
-            "year": "2019",
+            "year": "1975",
             "institute": "(3CRORBZ,1USACST,1USARDL,1CANMNA,1USACLA)",
             "facility": "(CYCLO,1USACLA) Experiment performed at the UCLA 50 MeV Cyclotron Laboratory",
             "exfor_target": "C-12"
+        },
+        "selection": {
+            "default_use": true,
+            "reasons": [],
+            "flags": [],
+            "evaluation_sets": {}
         }
     },
     {
@@ -235,13 +259,19 @@
             "reaction": "P,NON",
             "quantity": "SIG",
             "author": "A.Auce",
-            "year": "2020",
+            "year": "2005",
             "institute": "(2SWDUPP,1USARDL,3SAFSTL,3SAFITH)",
             "facility": "(CYCLO,3SAFITH) iThemba Separated Sector Cyclotron. A series of target-in and target-out measurements, was performed for each target.",
             "exfor_target": "C-12"
         },
         "energy_resolution_source": "EN-RSL-FW (full width, halved)",
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": true,
+            "reasons": [],
+            "flags": [],
+            "evaluation_sets": {}
+        }
     },
     {
         "type": "CS",
@@ -282,12 +312,18 @@
             "reaction": "P,NON",
             "quantity": "SIG",
             "author": "A.Johansson",
-            "year": "2019",
+            "year": "1961",
             "institute": "(2SWDUPP) The Gustaf Werner Institute for Nuclear Chemistry, University of Uppsala.",
             "facility": "(CYCLO,2SWDUPP) A series of runs was always begun by adjusting the cyclotron magnetic field to such a value that the extracted protons were of the correct energy.",
             "exfor_target": "C-0"
         },
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": true,
+            "reasons": [],
+            "flags": [],
+            "evaluation_sets": {}
+        }
     },
     {
         "type": "CS",
@@ -333,7 +369,13 @@
             "facility": "(LINAC,2UK KCL) proton linear accelerator at the National Institute for Research in Nuclear Science, Chilton.",
             "exfor_target": "C-0"
         },
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": true,
+            "reasons": [],
+            "flags": [],
+            "evaluation_sets": {}
+        }
     },
     {
         "type": "CS",
@@ -364,20 +406,26 @@
                 [12, 6, null]
             ],
             "fraction_err": null,
-            "source": "none stated; natural abundance of 12C is 0.9894 (IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes))",
+            "source": "EXFOR O0081001: 'All the targets were isotopically enriched to at least 90%' (Menet et al., PRC 4, 1114 (1971))",
             "other_elements": "",
-            "lower_bound": 0.9894,
-            "note": "EXFOR codes 12C and states no composition; natural or enriched, the sample is at least 98.9% 12C, so isotopic by the >= 90% rule (decision 7)"
+            "lower_bound": 0.9,
+            "note": "12C at least 90% (elm_integral.ENRICHMENT)"
         },
         "digitized": false,
         "exfor": {
             "reaction": "P,NON",
             "quantity": "SIG",
             "author": "J.J.H.Menet",
-            "year": "2019",
+            "year": "1971",
             "institute": "(1USAORL)",
             "facility": "(CYCLO,1USAORL)",
             "exfor_target": "C-12"
+        },
+        "selection": {
+            "default_use": true,
+            "reasons": [],
+            "flags": [],
+            "evaluation_sets": {}
         }
     },
     {
@@ -425,7 +473,13 @@
             "facility": "(SYNCY,2ZZZCER).The Cern 600 MeV Synchrocyclotron.",
             "exfor_target": "C-12"
         },
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": true,
+            "reasons": [],
+            "flags": [],
+            "evaluation_sets": {}
+        }
     },
     {
         "type": "CS",
@@ -474,7 +528,13 @@
             "facility": "(SYNCY,2UK HAR)",
             "exfor_target": "C-12"
         },
-        "energy_resolution_source": "EN-RSL-FW (full width, halved)"
+        "energy_resolution_source": "EN-RSL-FW (full width, halved)",
+        "selection": {
+            "default_use": true,
+            "reasons": [],
+            "flags": [],
+            "evaluation_sets": {}
+        }
     },
     {
         "type": "CS",
@@ -519,13 +579,19 @@
             "reaction": "P,NON",
             "quantity": "SIG",
             "author": "W.F.McGill",
-            "year": "2019",
+            "year": "1974",
             "institute": "(1USACLA,1USACST,1USALOY,1USARDL)",
             "facility": "(CYCLO,1USACLA)",
             "exfor_target": "C-0"
         },
         "energy_resolution_source": "EN-RSL-FW (full width, halved)",
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": true,
+            "reasons": [],
+            "flags": [],
+            "evaluation_sets": {}
+        }
     },
     {
         "type": "CS",
@@ -571,6 +637,12 @@
             "institute": "(1CANMCG)",
             "facility": "(SYNCY,1CANMCG)",
             "exfor_target": "C-12"
+        },
+        "selection": {
+            "default_use": true,
+            "reasons": [],
+            "flags": [],
+            "evaluation_sets": {}
         }
     },
     {
@@ -620,7 +692,13 @@
             "facility": "(CYCLO,1USALAS)",
             "exfor_target": "C-12"
         },
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": true,
+            "reasons": [],
+            "flags": [],
+            "evaluation_sets": {}
+        }
     },
     {
         "type": "CS",
@@ -661,10 +739,16 @@
             "reaction": "P,NON",
             "quantity": "SIG",
             "author": "R.E.Pollock",
-            "year": "2019",
+            "year": "1965",
             "institute": "(1USAPTN)",
             "facility": "(CYCLO,1USAPTN)",
             "exfor_target": "C-12"
+        },
+        "selection": {
+            "default_use": true,
+            "reasons": [],
+            "flags": [],
+            "evaluation_sets": {}
         }
     },
     {
@@ -710,6 +794,12 @@
             "institute": "(1USAUSC) (1USAUSA).UNIVERSITY OF CALIFORNIA,SANTA BARBARA.",
             "facility": "(LINAC,1USAUSC)",
             "exfor_target": "C-12"
+        },
+        "selection": {
+            "default_use": true,
+            "reasons": [],
+            "flags": [],
+            "evaluation_sets": {}
         }
     },
     {
@@ -753,12 +843,18 @@
             "reaction": "P,NON",
             "quantity": "SIG",
             "author": "A.INGEMARSSON",
-            "year": "2019",
+            "year": "1999",
             "institute": "(2SWDUPP) (1USAUSA) University of Redlands. (1USAOSU) (2JPNHIR) Hiroshima University of Economics.",
             "facility": "(CYCLO,2SWDUPP) Sector-Focused Cyclotron.",
             "exfor_target": "C-12"
         },
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": true,
+            "reasons": [],
+            "flags": [],
+            "evaluation_sets": {}
+        }
     },
     {
         "type": "CS",
@@ -789,20 +885,26 @@
                 [12, 6, null]
             ],
             "fraction_err": null,
-            "source": "none stated; natural abundance of 12C is 0.9894 (IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes))",
+            "source": "EXFOR O0743001: 'All Targets were Enriched To at Least 90%'",
             "other_elements": "",
-            "lower_bound": 0.9894,
-            "note": "EXFOR codes 12C and states no composition; natural or enriched, the sample is at least 98.9% 12C, so isotopic by the >= 90% rule (decision 7)"
+            "lower_bound": 0.9,
+            "note": "12C at least 90% (elm_integral.ENRICHMENT)"
         },
         "digitized": false,
         "exfor": {
             "reaction": "P,NON",
             "quantity": "SIG",
             "author": "J.J.MENET",
-            "year": "2019",
+            "year": "1969",
             "institute": "(1USAORL)",
             "facility": "(ISOCY,1USAORL)",
             "exfor_target": "C-12"
+        },
+        "selection": {
+            "default_use": true,
+            "reasons": [],
+            "flags": [],
+            "evaluation_sets": {}
         }
     },
     {
@@ -845,10 +947,16 @@
             "reaction": "P,NON",
             "quantity": "SIG",
             "author": "E.J.Burge",
-            "year": "2019",
+            "year": "1959",
             "institute": "(2UK KCL)",
             "facility": "(LINAC,2UK KCL) proton linear accelerator",
             "exfor_target": "C-12"
+        },
+        "selection": {
+            "default_use": true,
+            "reasons": [],
+            "flags": [],
+            "evaluation_sets": {}
         }
     },
     {
@@ -892,10 +1000,16 @@
             "reaction": "P,NON",
             "quantity": "SIG",
             "author": "J.M.Cassels",
-            "year": "2019",
+            "year": "1954",
             "institute": "(2UK HAR)",
             "facility": "(CYCLO,2UK HAR)",
             "exfor_target": "C-12"
+        },
+        "selection": {
+            "default_use": true,
+            "reasons": [],
+            "flags": [],
+            "evaluation_sets": {}
         }
     }
 ]

@@ -51,7 +51,7 @@
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "C1217",
         "composition": {
-            "kind": "unknown",
+            "kind": "isotopic",
             "isotopes": [
                 [
                     94,
@@ -60,19 +60,26 @@
                 ]
             ],
             "fraction_err": null,
-            "source": "none stated",
+            "source": "EXFOR C1217001: 'Data corrected for samples impurities' (Ingemarsson-type correction to the pure isotope; enrichment itself not stated): read as isotopic",
             "other_elements": "",
-            "note": "isotopic code, no enrichment or composition stated in EXFOR"
+            "lower_bound": 0.9,
+            "note": "94Zr at least 90% (elm_integral.ENRICHMENT)"
         },
         "digitized": false,
         "exfor": {
             "reaction": "P,NON",
             "quantity": "SIG",
             "author": "J.F.Dicello",
-            "year": "2019",
+            "year": "1967",
             "institute": "(1USALAS)",
             "facility": "(VDGT,1USALAS) Tandem Van de Graaff",
             "exfor_target": "Zr-94"
+        },
+        "selection": {
+            "default_use": true,
+            "reasons": [],
+            "flags": [],
+            "evaluation_sets": {}
         }
     }
 ]

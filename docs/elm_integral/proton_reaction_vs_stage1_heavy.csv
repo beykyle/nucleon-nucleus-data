@@ -1,85 +1,85 @@
-against,subentry,old_target,new_target,old_points,new_points,new_emin,new_emax,new_norm,new_norm_source,status,old_emin,old_emax,old_norm,matched,median_abs_rel_diff,median_err_ratio_after_floor
-stage-1 heavy 6f9ace3,C0215005,,Ne-20,0,5,22.9,47.0,0.05,default 5 % (none stated),new,,,,,,
-stage-1 heavy 6f9ace3,C0215006,,Ar-40,0,5,22.9,46.9,0.05,default 5 % (none stated),new,,,,,,
-stage-1 heavy 6f9ace3,C0424002,,Sn-112,0,7,22.8,47.8,0.05,default 5 % (none stated),new,,,,,,
-stage-1 heavy 6f9ace3,C0424004,,Sn-116,0,7,22.8,47.9,0.05,default 5 % (none stated),new,,,,,,
-stage-1 heavy 6f9ace3,C0424005,,Sn-118,0,7,22.8,47.9,0.05,default 5 % (none stated),new,,,,,,
-stage-1 heavy 6f9ace3,C0424006,Sn-120,Sn-120,7,7,22.8,47.9,0.05,default 5 % (none stated),in both,22.8,47.9,0.05,7,0.0,1.0
-stage-1 heavy 6f9ace3,C0424007,,Sn-122,0,7,22.8,47.9,0.05,default 5 % (none stated),new,,,,,,
-stage-1 heavy 6f9ace3,C0424008,,Sn-124,0,7,22.9,47.9,0.05,default 5 % (none stated),new,,,,,,
-stage-1 heavy 6f9ace3,C0462004,,Ca-48,0,7,23.0,48.0,0.05,default 5 % (none stated),new,,,,,,
-stage-1 heavy 6f9ace3,C1211002,,C-12,0,4,77.0,133.0,0.05,default 5 % (none stated),new,,,,,,
-stage-1 heavy 6f9ace3,C1211006,,Pb-0,0,4,77.0,133.0,0.05,default 5 % (none stated),new,,,,,,
-stage-1 heavy 6f9ace3,C1212013,,Ni-0,0,1,28.0,28.0,0.05,default 5 % (none stated),new,,,,,,
-stage-1 heavy 6f9ace3,C1215002,,C-12,0,10,16.2,28.0,0.05,default 5 % (none stated),new,,,,,,
-stage-1 heavy 6f9ace3,C1217014,Zr-90,Zr-90,1,1,14.5,14.5,0.05,default 5 % (none stated),in both,14.5,14.5,0.05,1,0.0,1.0
-stage-1 heavy 6f9ace3,C1217016,,Zr-92,0,1,14.5,14.5,0.05,default 5 % (none stated),new,,,,,,
-stage-1 heavy 6f9ace3,C1217017,,Zr-94,0,1,14.5,14.5,0.05,default 5 % (none stated),new,,,,,,
-stage-1 heavy 6f9ace3,C1217018,,Sn-116,0,1,14.5,14.5,0.05,default 5 % (none stated),new,,,,,,
-stage-1 heavy 6f9ace3,C1217020,,Sn-118,0,1,14.5,14.5,0.05,default 5 % (none stated),new,,,,,,
-stage-1 heavy 6f9ace3,C1217022,Sn-120,Sn-120,1,1,14.5,14.5,0.05,default 5 % (none stated),in both,14.5,14.5,0.05,1,2.220446049250313e-16,1.0
-stage-1 heavy 6f9ace3,C1862002,,C-12,0,40,21.7,35.2,0.05,default 5 % (none stated),new,,,,,,
-stage-1 heavy 6f9ace3,C1862004,,O-16,0,27,20.9,43.2,0.05,default 5 % (none stated),new,,,,,,
-stage-1 heavy 6f9ace3,C1862005,,Si-28,0,50,20.7,38.1,0.05,default 5 % (none stated),new,,,,,,
-stage-1 heavy 6f9ace3,C1868002,,Mg-24,0,7,17.5,48.0,0.05,default 5 % (none stated),new,,,,,,
-stage-1 heavy 6f9ace3,D0314006,,Ni-0,0,4,9.68,11.21,0.05,default 5 % (none stated),new,,,,,,
-stage-1 heavy 6f9ace3,D0337004,,Ni-0,0,2,11.03,11.55,0.05,default 5 % (none stated),new,,,,,,
-stage-1 heavy 6f9ace3,D0356002,,C-12,0,6,81.0,180.0,0.01,author: EXFOR constant column(s) ERR-SYS,new,,,,,,
-stage-1 heavy 6f9ace3,D0356003,Ca-40,Ca-0,6,6,81.0,180.0,0.02,"author: Auce et al., PRC 71, 064606 (2005): ERR-SYS (thickness and uniformity of the targets, 1-4 %) 2 % (40Ca)",in both,81.0,180.0,0.02,6,0.0,1.0
-stage-1 heavy 6f9ace3,D0356005,Zr-90,Zr-90,6,6,81.0,180.0,0.02,"author: Auce et al., PRC 71, 064606 (2005): ERR-SYS 2 % (90Zr)",in both,81.0,180.0,0.02,6,0.0,1.0
-stage-1 heavy 6f9ace3,D0356006,Pb-208,Pb-208,6,6,81.0,180.0,0.04,"author: Auce et al., PRC 71, 064606 (2005): ERR-SYS 4 % (208Pb)",in both,81.0,180.0,0.04,6,0.0,1.0
-stage-1 heavy 6f9ace3,D0533004,,C-12,0,1,179.6,179.6,0.05,default 5 % (none stated),new,,,,,,
-stage-1 heavy 6f9ace3,D0533006,,Ca-0,0,1,179.6,179.6,0.05,default 5 % (none stated),new,,,,,,
-stage-1 heavy 6f9ace3,D0534002,,Mg-0,0,1,9.15,9.15,0.05,default 5 % (none stated),new,,,,,,
-stage-1 heavy 6f9ace3,D0534007,,Zr-0,0,1,9.2,9.2,0.05,default 5 % (none stated),new,,,,,,
-stage-1 heavy 6f9ace3,D0536002,,C-12,0,2,22.0,42.0,0.05,default 5 % (none stated),new,,,,,,
-stage-1 heavy 6f9ace3,O0081002,,C-12,0,4,30.0,60.8,0.05,"author: Menet et al., PRC 4, 1114 (1971), ERR-ANALYS: ERR-1 2 % for the thick targets, 5 % for the thin (which is which not given): 5 %",new,,,,,,
-stage-1 heavy 6f9ace3,O0081004,Zr-90,Zr-90,4,4,30.0,60.8,0.05,"author: Menet et al., PRC 4, 1114 (1971), ERR-ANALYS: ERR-1 2 % for the thick targets, 5 % for the thin (which is which not given): 5 %",in both,30.0,60.8,0.05,4,0.0,1.0
-stage-1 heavy 6f9ace3,O0081005,Sn-120,Sn-120,3,3,30.0,49.5,0.05,"author: Menet et al., PRC 4, 1114 (1971), ERR-ANALYS: ERR-1 2 % for the thick targets, 5 % for the thin (which is which not given): 5 %",in both,30.0,49.5,0.05,3,0.0,1.0
-stage-1 heavy 6f9ace3,O0081006,,Sn-116,0,1,60.8,60.8,0.05,"author: Menet et al., PRC 4, 1114 (1971), ERR-ANALYS: ERR-1 2 % for the thick targets, 5 % for the thin (which is which not given): 5 %",new,,,,,,
-stage-1 heavy 6f9ace3,O0081007,Pb-208,Pb-208,4,4,30.0,60.8,0.05,"author: Menet et al., PRC 4, 1114 (1971), ERR-ANALYS: ERR-1 2 % for the thick targets, 5 % for the thin (which is which not given): 5 %",in both,30.0,60.8,0.05,4,0.0,1.0
-stage-1 heavy 6f9ace3,O0081011,,Ni-64,0,2,40.0,60.8,0.05,"author: Menet et al., PRC 4, 1114 (1971), ERR-ANALYS: ERR-1 2 % for the thick targets, 5 % for the thin (which is which not given): 5 %",new,,,,,,
-stage-1 heavy 6f9ace3,O0081021,,Zr-96,0,1,60.8,60.8,0.05,"author: Menet et al., PRC 4, 1114 (1971), ERR-ANALYS: ERR-1 2 % for the thick targets, 5 % for the thin (which is which not given): 5 %",new,,,,,,
-stage-1 heavy 6f9ace3,O0213003,,C-12,0,2,231.0,231.0,0.05,default 5 % (none stated),new,,,,,,
-stage-1 heavy 6f9ace3,O0213009,,Sn-0,0,2,221.0,221.0,0.05,default 5 % (none stated),new,,,,,,
-stage-1 heavy 6f9ace3,O0213010,,Pb-0,0,2,226.0,226.0,0.05,default 5 % (none stated),new,,,,,,
-stage-1 heavy 6f9ace3,O0247008,,C-12,0,1,137.0,137.0,0.05,default 5 % (none stated),new,,,,,,
-stage-1 heavy 6f9ace3,O0247010,,O-16,0,1,138.0,138.0,0.05,default 5 % (none stated),new,,,,,,
-stage-1 heavy 6f9ace3,O0325004,,C-12,0,14,23.2,47.7,0.01,author: EXFOR constant column(s) ERR-1,new,,,,,,
-stage-1 heavy 6f9ace3,O0325006,,Si-28,0,9,24.7,47.8,0.01,author: EXFOR constant column(s) ERR-1,new,,,,,,
-stage-1 heavy 6f9ace3,O0330002,,O-16,0,74,18.8,47.7,0.05,default 5 % (none stated),new,,,,,,
-stage-1 heavy 6f9ace3,O0330003,Ca-40,Ca-40,6,6,24.9,48.0,0.05,default 5 % (none stated),in both,24.9,48.0,0.05,6,0.0,1.0
-stage-1 heavy 6f9ace3,O0330004,Pb-208,Pb-208,9,9,21.1,48.0,0.05,default 5 % (none stated),in both,21.1,48.0,0.05,9,0.0,1.0
-stage-1 heavy 6f9ace3,O0340003,,C-12,0,1,99.1,99.1,0.05,default 5 % (none stated),new,,,,,,
-stage-1 heavy 6f9ace3,O0340005,,Mg-0,0,1,99.4,99.4,0.05,default 5 % (none stated),new,,,,,,
-stage-1 heavy 6f9ace3,O0340007,,Ca-0,0,1,99.3,99.3,0.05,default 5 % (none stated),new,,,,,,
-stage-1 heavy 6f9ace3,O0340013,,Ni-0,0,1,98.5,98.5,0.05,default 5 % (none stated),new,,,,,,
-stage-1 heavy 6f9ace3,O0340016,,Zr-0,0,1,98.8,98.8,0.05,default 5 % (none stated),new,,,,,,
-stage-1 heavy 6f9ace3,O0340018,,Mo-0,0,1,99.1,99.1,0.05,default 5 % (none stated),new,,,,,,
-stage-1 heavy 6f9ace3,O0340023,,Sn-0,0,1,99.1,99.1,0.05,default 5 % (none stated),new,,,,,,
-stage-1 heavy 6f9ace3,O0340040,,Pb-0,0,1,99.2,99.2,0.05,default 5 % (none stated),new,,,,,,
-stage-1 heavy 6f9ace3,O0341002,,C-12,0,10,9.88,19.46,0.044721359549995794,"author: Dicello & Igo, PRC 2, 488 (1970): ERR-1 elastic corrections 4 % (absolute) (+) ERR-2 average areal density 2 %",new,,,,,,
-stage-1 heavy 6f9ace3,O0341003,Ca-40,Ca-40,17,17,10.34,21.59,0.044721359549995794,"author: Dicello & Igo, PRC 2, 488 (1970): ERR-1 elastic corrections 4 % (absolute) (+) ERR-2 average areal density 2 %",in both,10.34,21.59,0.044721359549995794,17,0.0,1.0
-stage-1 heavy 6f9ace3,O0368002,,C-12,0,1,16.48,16.48,0.05,default 5 % (none stated),new,,,,,,
-stage-1 heavy 6f9ace3,O0368003,,Mg-0,0,1,16.47,16.47,0.05,default 5 % (none stated),new,,,,,,
-stage-1 heavy 6f9ace3,O0368005,,Ni-0,0,1,16.33,16.33,0.05,default 5 % (none stated),new,,,,,,
-stage-1 heavy 6f9ace3,O0368007,,Pb-0,0,1,16.31,16.31,0.05,default 5 % (none stated),new,,,,,,
-stage-1 heavy 6f9ace3,O0369002,,C-12,0,1,29.0,29.0,0.05,default 5 % (none stated),new,,,,,,
-stage-1 heavy 6f9ace3,O0369004,,Ni-0,0,1,29.0,29.0,0.05,default 5 % (none stated),new,,,,,,
-stage-1 heavy 6f9ace3,O0579003,,C-12,0,1,65.5,65.5,0.05,default 5 % (none stated),new,,,,,,
-stage-1 heavy 6f9ace3,O0579004,,O-16,0,1,65.5,65.5,0.05,default 5 % (none stated),new,,,,,,
-stage-1 heavy 6f9ace3,O0579005,,Si-28,0,1,65.5,65.5,0.05,default 5 % (none stated),new,,,,,,
-stage-1 heavy 6f9ace3,O0579006,Ca-40,Ca-0,1,1,65.5,65.5,0.05,default 5 % (none stated),in both,65.5,65.5,0.05,1,0.0,1.0
-stage-1 heavy 6f9ace3,O0579009,,Sn-112,0,1,65.5,65.5,0.05,default 5 % (none stated),new,,,,,,
-stage-1 heavy 6f9ace3,O0579010,,Sn-116,0,1,65.5,65.5,0.05,default 5 % (none stated),new,,,,,,
-stage-1 heavy 6f9ace3,O0579011,,Sn-118,0,1,65.5,65.5,0.05,default 5 % (none stated),new,,,,,,
-stage-1 heavy 6f9ace3,O0579012,Sn-120,Sn-120,1,1,65.5,65.5,0.05,default 5 % (none stated),in both,65.5,65.5,0.05,1,0.0,1.0
-stage-1 heavy 6f9ace3,O0579013,,Sn-124,0,1,65.5,65.5,0.05,default 5 % (none stated),new,,,,,,
-stage-1 heavy 6f9ace3,O0579014,Pb-208,Pb-208,1,1,65.5,65.5,0.05,default 5 % (none stated),in both,65.5,65.5,0.05,1,0.0,1.0
-stage-1 heavy 6f9ace3,O0743002,,C-12,0,1,60.0,60.0,0.05,default 5 % (none stated),new,,,,,,
-stage-1 heavy 6f9ace3,O0743009,,Zr-90,0,1,60.0,60.0,0.05,default 5 % (none stated),new,,,,,,
-stage-1 heavy 6f9ace3,O0743010,,Sn-120,0,1,60.0,60.0,0.05,default 5 % (none stated),new,,,,,,
-stage-1 heavy 6f9ace3,O0743011,,Pb-208,0,1,60.0,60.0,0.05,default 5 % (none stated),new,,,,,,
-stage-1 heavy 6f9ace3,O1946002,,C-12,0,2,25.0,54.0,0.05,default 5 % (none stated),new,,,,,,
-stage-1 heavy 6f9ace3,O1947002,,C-12,0,1,134.0,134.0,0.05,default 5 % (none stated),new,,,,,,
-stage-1 heavy 6f9ace3,O1947006,,Pb-0,0,1,134.0,134.0,0.05,default 5 % (none stated),new,,,,,,
+against,subentry,old_target,new_target,old_points,new_points,new_emin,new_emax,new_norm,new_norm_source,status,old_emin,old_emax,old_norm,matched,median_abs_rel_diff,median_err_ratio_after_floor,new_default_use,excluded_why
+stage-1 heavy 6f9ace3,C0215005,,Ne-20,0,5,22.9,47.0,0.05,default 5 % (none stated),new,,,,,,,,
+stage-1 heavy 6f9ace3,C0215006,,Ar-40,0,5,22.9,46.9,0.05,default 5 % (none stated),new,,,,,,,,
+stage-1 heavy 6f9ace3,C0424002,,Sn-112,0,7,22.8,47.8,0.05,default 5 % (none stated),new,,,,,,,,
+stage-1 heavy 6f9ace3,C0424004,,Sn-116,0,7,22.8,47.9,0.05,default 5 % (none stated),new,,,,,,,,
+stage-1 heavy 6f9ace3,C0424005,,Sn-118,0,7,22.8,47.9,0.05,default 5 % (none stated),new,,,,,,,,
+stage-1 heavy 6f9ace3,C0424006,Sn-120,Sn-120,7,7,22.8,47.9,0.05,default 5 % (none stated),in both,22.8,47.9,0.05,7,0.0,1.0,,
+stage-1 heavy 6f9ace3,C0424007,,Sn-122,0,7,22.8,47.9,0.05,default 5 % (none stated),new,,,,,,,,
+stage-1 heavy 6f9ace3,C0424008,,Sn-124,0,7,22.9,47.9,0.05,default 5 % (none stated),new,,,,,,,,
+stage-1 heavy 6f9ace3,C0462004,,Ca-48,0,7,23.0,48.0,0.05,default 5 % (none stated),new,,,,,,,,
+stage-1 heavy 6f9ace3,C1211002,,C-12,0,4,77.0,133.0,0.05,default 5 % (none stated),new,,,,,,,,
+stage-1 heavy 6f9ace3,C1211006,,Pb-0,0,4,77.0,133.0,0.05,default 5 % (none stated),new,,,,,,,False,"natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"
+stage-1 heavy 6f9ace3,C1212013,,Ni-0,0,1,28.0,28.0,0.05,default 5 % (none stated),new,,,,,,,False,"natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"
+stage-1 heavy 6f9ace3,C1215002,,C-12,0,10,16.2,28.0,0.05,default 5 % (none stated),new,,,,,,,,
+stage-1 heavy 6f9ace3,C1217014,Zr-90,Zr-90,1,1,14.5,14.5,0.05,default 5 % (none stated),in both,14.5,14.5,0.05,1,0.0,1.0,,
+stage-1 heavy 6f9ace3,C1217016,,Zr-92,0,1,14.5,14.5,0.05,default 5 % (none stated),new,,,,,,,,
+stage-1 heavy 6f9ace3,C1217017,,Zr-94,0,1,14.5,14.5,0.05,default 5 % (none stated),new,,,,,,,,
+stage-1 heavy 6f9ace3,C1217018,,Sn-116,0,1,14.5,14.5,0.05,default 5 % (none stated),new,,,,,,,,
+stage-1 heavy 6f9ace3,C1217020,,Sn-118,0,1,14.5,14.5,0.05,default 5 % (none stated),new,,,,,,,,
+stage-1 heavy 6f9ace3,C1217022,Sn-120,Sn-120,1,1,14.5,14.5,0.05,default 5 % (none stated),in both,14.5,14.5,0.05,1,2.220446049250313e-16,1.0,,
+stage-1 heavy 6f9ace3,C1862002,,C-12,0,40,21.7,35.2,0.05,default 5 % (none stated),new,,,,,,,,
+stage-1 heavy 6f9ace3,C1862004,,O-16,0,27,20.9,43.2,0.05,default 5 % (none stated),new,,,,,,,,
+stage-1 heavy 6f9ace3,C1862005,,Si-28,0,50,20.7,38.1,0.05,default 5 % (none stated),new,,,,,,,,
+stage-1 heavy 6f9ace3,C1868002,,Mg-24,0,7,17.5,48.0,0.05,default 5 % (none stated),new,,,,,,,,
+stage-1 heavy 6f9ace3,D0314006,,Ni-0,0,4,9.68,11.21,0.05,default 5 % (none stated),new,,,,,,,False,"natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"
+stage-1 heavy 6f9ace3,D0337004,,Ni-0,0,2,11.03,11.55,0.05,default 5 % (none stated),new,,,,,,,False,"natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"
+stage-1 heavy 6f9ace3,D0356002,,C-12,0,6,81.0,180.0,0.01,author: EXFOR constant column(s) ERR-SYS,new,,,,,,,,
+stage-1 heavy 6f9ace3,D0356003,Ca-40,Ca-0,6,6,81.0,180.0,0.02,"author: Auce et al., PRC 71, 064606 (2005): ERR-SYS (thickness and uniformity of the targets, 1-4 %) 2 % (40Ca)",in both,81.0,180.0,0.02,6,0.0,1.0,False,"natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"
+stage-1 heavy 6f9ace3,D0356005,Zr-90,Zr-90,6,6,81.0,180.0,0.02,"author: Auce et al., PRC 71, 064606 (2005): ERR-SYS 2 % (90Zr)",in both,81.0,180.0,0.02,6,0.0,1.0,,
+stage-1 heavy 6f9ace3,D0356006,Pb-208,Pb-208,6,6,81.0,180.0,0.04,"author: Auce et al., PRC 71, 064606 (2005): ERR-SYS 4 % (208Pb)",in both,81.0,180.0,0.04,6,0.0,1.0,,
+stage-1 heavy 6f9ace3,D0533004,,C-12,0,1,179.6,179.6,0.05,default 5 % (none stated),new,,,,,,,,
+stage-1 heavy 6f9ace3,D0533006,,Ca-0,0,1,179.6,179.6,0.05,default 5 % (none stated),new,,,,,,,False,"natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"
+stage-1 heavy 6f9ace3,D0534002,,Mg-0,0,1,9.15,9.15,0.05,default 5 % (none stated),new,,,,,,,False,"natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"
+stage-1 heavy 6f9ace3,D0534007,,Zr-0,0,1,9.2,9.2,0.05,default 5 % (none stated),new,,,,,,,False,"natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"
+stage-1 heavy 6f9ace3,D0536002,,C-12,0,2,22.0,42.0,0.05,default 5 % (none stated),new,,,,,,,,
+stage-1 heavy 6f9ace3,O0081002,,C-12,0,4,30.0,60.8,0.05,"author: Menet et al., PRC 4, 1114 (1971), ERR-ANALYS: ERR-1 2 % for the thick targets, 5 % for the thin (which is which not given): 5 %",new,,,,,,,,
+stage-1 heavy 6f9ace3,O0081004,Zr-90,Zr-90,4,4,30.0,60.8,0.05,"author: Menet et al., PRC 4, 1114 (1971), ERR-ANALYS: ERR-1 2 % for the thick targets, 5 % for the thin (which is which not given): 5 %",in both,30.0,60.8,0.05,4,0.0,1.0,,
+stage-1 heavy 6f9ace3,O0081005,Sn-120,Sn-120,3,3,30.0,49.5,0.05,"author: Menet et al., PRC 4, 1114 (1971), ERR-ANALYS: ERR-1 2 % for the thick targets, 5 % for the thin (which is which not given): 5 %",in both,30.0,49.5,0.05,3,0.0,1.0,,
+stage-1 heavy 6f9ace3,O0081006,,Sn-116,0,1,60.8,60.8,0.05,"author: Menet et al., PRC 4, 1114 (1971), ERR-ANALYS: ERR-1 2 % for the thick targets, 5 % for the thin (which is which not given): 5 %",new,,,,,,,,
+stage-1 heavy 6f9ace3,O0081007,Pb-208,Pb-208,4,4,30.0,60.8,0.05,"author: Menet et al., PRC 4, 1114 (1971), ERR-ANALYS: ERR-1 2 % for the thick targets, 5 % for the thin (which is which not given): 5 %",in both,30.0,60.8,0.05,4,0.0,1.0,,
+stage-1 heavy 6f9ace3,O0081011,,Ni-64,0,2,40.0,60.8,0.05,"author: Menet et al., PRC 4, 1114 (1971), ERR-ANALYS: ERR-1 2 % for the thick targets, 5 % for the thin (which is which not given): 5 %",new,,,,,,,,
+stage-1 heavy 6f9ace3,O0081021,,Zr-96,0,1,60.8,60.8,0.05,"author: Menet et al., PRC 4, 1114 (1971), ERR-ANALYS: ERR-1 2 % for the thick targets, 5 % for the thin (which is which not given): 5 %",new,,,,,,,,
+stage-1 heavy 6f9ace3,O0213003,,C-12,0,2,231.0,231.0,0.05,default 5 % (none stated),new,,,,,,,,
+stage-1 heavy 6f9ace3,O0213009,,Sn-0,0,1,221.0,221.0,0.05,default 5 % (none stated),new,,,,,,,False,"natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"
+stage-1 heavy 6f9ace3,O0213010,,Pb-0,0,1,226.0,226.0,0.05,default 5 % (none stated),new,,,,,,,False,"natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"
+stage-1 heavy 6f9ace3,O0247008,,C-12,0,1,137.0,137.0,0.05,default 5 % (none stated),new,,,,,,,,
+stage-1 heavy 6f9ace3,O0247010,,O-16,0,1,138.0,138.0,0.05,default 5 % (none stated),new,,,,,,,,
+stage-1 heavy 6f9ace3,O0325004,,C-12,0,14,23.2,47.7,0.01,author: EXFOR constant column(s) ERR-1,new,,,,,,,,
+stage-1 heavy 6f9ace3,O0325006,,Si-28,0,9,24.7,47.8,0.01,author: EXFOR constant column(s) ERR-1,new,,,,,,,,
+stage-1 heavy 6f9ace3,O0330002,,O-16,0,74,18.8,47.7,0.05,default 5 % (none stated),new,,,,,,,,
+stage-1 heavy 6f9ace3,O0330003,Ca-40,Ca-40,6,6,24.9,48.0,0.05,default 5 % (none stated),in both,24.9,48.0,0.05,6,0.0,1.0,,
+stage-1 heavy 6f9ace3,O0330004,Pb-208,Pb-208,9,9,21.1,48.0,0.05,default 5 % (none stated),in both,21.1,48.0,0.05,9,0.0,1.0,,
+stage-1 heavy 6f9ace3,O0340003,,C-12,0,1,99.1,99.1,0.05,default 5 % (none stated),new,,,,,,,,
+stage-1 heavy 6f9ace3,O0340005,,Mg-0,0,1,99.4,99.4,0.05,default 5 % (none stated),new,,,,,,,False,"natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"
+stage-1 heavy 6f9ace3,O0340007,,Ca-0,0,1,99.3,99.3,0.05,default 5 % (none stated),new,,,,,,,False,"natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"
+stage-1 heavy 6f9ace3,O0340013,,Ni-0,0,1,98.5,98.5,0.05,default 5 % (none stated),new,,,,,,,False,"natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"
+stage-1 heavy 6f9ace3,O0340016,,Zr-0,0,1,98.8,98.8,0.05,default 5 % (none stated),new,,,,,,,False,"natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"
+stage-1 heavy 6f9ace3,O0340018,,Mo-0,0,1,99.1,99.1,0.05,default 5 % (none stated),new,,,,,,,False,"natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"
+stage-1 heavy 6f9ace3,O0340023,,Sn-0,0,1,99.1,99.1,0.05,default 5 % (none stated),new,,,,,,,False,"natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"
+stage-1 heavy 6f9ace3,O0340040,,Pb-0,0,1,99.2,99.2,0.05,default 5 % (none stated),new,,,,,,,False,"natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"
+stage-1 heavy 6f9ace3,O0341002,,C-12,0,10,9.88,19.46,0.044721359549995794,"author: Dicello & Igo, PRC 2, 488 (1970): ERR-1 elastic corrections 4 % (absolute) (+) ERR-2 average areal density 2 %",new,,,,,,,,
+stage-1 heavy 6f9ace3,O0341003,Ca-40,Ca-40,17,17,10.34,21.59,0.044721359549995794,"author: Dicello & Igo, PRC 2, 488 (1970): ERR-1 elastic corrections 4 % (absolute) (+) ERR-2 average areal density 2 %",in both,10.34,21.59,0.044721359549995794,17,0.0,1.0,,
+stage-1 heavy 6f9ace3,O0368002,,C-12,0,1,16.48,16.48,0.05,default 5 % (none stated),new,,,,,,,,
+stage-1 heavy 6f9ace3,O0368003,,Mg-0,0,1,16.47,16.47,0.05,default 5 % (none stated),new,,,,,,,False,"natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"
+stage-1 heavy 6f9ace3,O0368005,,Ni-0,0,1,16.33,16.33,0.05,default 5 % (none stated),new,,,,,,,False,"natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"
+stage-1 heavy 6f9ace3,O0368007,,Pb-0,0,1,16.31,16.31,0.05,default 5 % (none stated),new,,,,,,,False,"natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"
+stage-1 heavy 6f9ace3,O0369002,,C-12,0,1,29.0,29.0,0.05,default 5 % (none stated),new,,,,,,,,
+stage-1 heavy 6f9ace3,O0369004,,Ni-0,0,1,29.0,29.0,0.05,default 5 % (none stated),new,,,,,,,False,"natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"
+stage-1 heavy 6f9ace3,O0579003,,C-12,0,1,65.5,65.5,0.05,default 5 % (none stated),new,,,,,,,,
+stage-1 heavy 6f9ace3,O0579004,,O-16,0,1,65.5,65.5,0.05,default 5 % (none stated),new,,,,,,,,
+stage-1 heavy 6f9ace3,O0579005,,Si-28,0,1,65.5,65.5,0.05,default 5 % (none stated),new,,,,,,,,
+stage-1 heavy 6f9ace3,O0579006,Ca-40,Ca-0,1,1,65.5,65.5,0.05,default 5 % (none stated),in both,65.5,65.5,0.05,1,0.0,1.0,False,"natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"
+stage-1 heavy 6f9ace3,O0579009,,Sn-112,0,1,65.5,65.5,0.05,default 5 % (none stated),new,,,,,,,,
+stage-1 heavy 6f9ace3,O0579010,,Sn-116,0,1,65.5,65.5,0.05,default 5 % (none stated),new,,,,,,,,
+stage-1 heavy 6f9ace3,O0579011,,Sn-118,0,1,65.5,65.5,0.05,default 5 % (none stated),new,,,,,,,,
+stage-1 heavy 6f9ace3,O0579012,Sn-120,Sn-120,1,1,65.5,65.5,0.05,default 5 % (none stated),in both,65.5,65.5,0.05,1,0.0,1.0,,
+stage-1 heavy 6f9ace3,O0579013,,Sn-124,0,1,65.5,65.5,0.05,default 5 % (none stated),new,,,,,,,,
+stage-1 heavy 6f9ace3,O0579014,Pb-208,Pb-208,1,1,65.5,65.5,0.05,default 5 % (none stated),in both,65.5,65.5,0.05,1,0.0,1.0,,
+stage-1 heavy 6f9ace3,O0743002,,C-12,0,1,60.0,60.0,0.05,default 5 % (none stated),new,,,,,,,,
+stage-1 heavy 6f9ace3,O0743009,,Zr-90,0,1,60.0,60.0,0.05,default 5 % (none stated),new,,,,,,,,
+stage-1 heavy 6f9ace3,O0743010,,Sn-120,0,1,60.0,60.0,0.05,default 5 % (none stated),new,,,,,,,,
+stage-1 heavy 6f9ace3,O0743011,,Pb-208,0,1,60.0,60.0,0.05,default 5 % (none stated),new,,,,,,,,
+stage-1 heavy 6f9ace3,O1946002,,C-12,0,2,25.0,54.0,0.05,default 5 % (none stated),new,,,,,,,,
+stage-1 heavy 6f9ace3,O1947002,,C-12,0,1,134.0,134.0,0.05,default 5 % (none stated),new,,,,,,,,
+stage-1 heavy 6f9ace3,O1947006,,Pb-0,0,1,134.0,134.0,0.05,default 5 % (none stated),new,,,,,,,False,"natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"

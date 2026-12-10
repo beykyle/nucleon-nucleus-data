@@ -23,24 +23,31 @@
         "norm_err_source": "author: Menet et al., PRC 4, 1114 (1971), ERR-ANALYS: ERR-1 2 % for the thick targets, 5 % for the thin (which is which not given): 5 %",
         "norm_group": "O0081",
         "composition": {
-            "kind": "unknown",
+            "kind": "isotopic",
             "isotopes": [
                 [96, 40, null]
             ],
             "fraction_err": null,
-            "source": "EXFOR SAMPLE text",
+            "source": "EXFOR O0081001: 'All the targets were isotopically enriched to at least 90%' (Menet et al., PRC 4, 1114 (1971))",
             "other_elements": "",
-            "note": "enriched sample, enrichment not stated in EXFOR"
+            "lower_bound": 0.9,
+            "note": "96Zr at least 90% (elm_integral.ENRICHMENT)"
         },
         "digitized": false,
         "exfor": {
             "reaction": "P,NON",
             "quantity": "SIG",
             "author": "J.J.H.Menet",
-            "year": "2019",
+            "year": "1971",
             "institute": "(1USAORL)",
             "facility": "(CYCLO,1USAORL)",
             "exfor_target": "Zr-96"
+        },
+        "selection": {
+            "default_use": true,
+            "reasons": [],
+            "flags": [],
+            "evaluation_sets": {}
         }
     }
 ]

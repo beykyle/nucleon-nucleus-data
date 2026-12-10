@@ -348,12 +348,18 @@
             "reaction": "P,NON",
             "quantity": "SIG",
             "author": "I.Slaus",
-            "year": "2019",
+            "year": "1975",
             "institute": "(3CRORBZ,1USACST,1USARDL,1CANMNA,1USACLA)",
             "facility": "(CYCLO,1USACLA) Experiment performed at the UCLA 50 MeV Cyclotron Laboratory",
             "exfor_target": "O-16"
         },
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": true,
+            "reasons": [],
+            "flags": [],
+            "evaluation_sets": {}
+        }
     },
     {
         "type": "CS",
@@ -437,7 +443,13 @@
             "facility": "(SYNCY,2UK HAR)",
             "exfor_target": "O-16"
         },
-        "energy_resolution_source": "EN-RSL-FW (full width, halved)"
+        "energy_resolution_source": "EN-RSL-FW (full width, halved)",
+        "selection": {
+            "default_use": true,
+            "reasons": [],
+            "flags": [],
+            "evaluation_sets": {}
+        }
     },
     {
         "type": "CS",
@@ -1257,12 +1269,18 @@
             "reaction": "P,NON",
             "quantity": "SIG",
             "author": "R.F.Carlson",
-            "year": "2019",
+            "year": "1975",
             "institute": "(1USARDL,1CANMNA,1USACST,1USARDL)",
             "facility": "(CYCLO,1CANMNA)",
             "exfor_target": "O-16"
         },
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": true,
+            "reasons": [],
+            "flags": [],
+            "evaluation_sets": {}
+        }
     },
     {
         "type": "CS",
@@ -1338,10 +1356,16 @@
             "reaction": "P,NON",
             "quantity": "SIG",
             "author": "A.INGEMARSSON",
-            "year": "2019",
+            "year": "1999",
             "institute": "(2SWDUPP) (1USAUSA) University of Redlands. (1USAOSU) (2JPNHIR) Hiroshima University of Economics.",
             "facility": "(CYCLO,2SWDUPP) Sector-Focused Cyclotron.",
             "exfor_target": "O-16"
+        },
+        "selection": {
+            "default_use": true,
+            "reasons": [],
+            "flags": [],
+            "evaluation_sets": {}
         }
     }
 ]

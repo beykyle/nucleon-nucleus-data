@@ -191,10 +191,15 @@
    "not in the inverse-kinematics scope (elm_integral.INVERSE_ENTRIES, decision 1)"
   ]
  ],
- "excluded": [],
+ "excluded": [
+  "E2350003 (C_19): the same value as E2174002 (19C + p at 40 MeV/u; Yamaguchi 2011 re-reports Tanaka 2010); E2174002 kept (the first publication; review bug 4)",
+  "E2350004 (C_20): the same value as E2174003 (20C + p at 40 MeV/u); E2174003 kept (review bug 4)"
+ ],
  "dropped": [
   "E2669005 (Ne_17): no point at or below 300 MeV/u"
  ],
  "repaired": [],
- "flagged": []
+ "flagged": [
+  "flag E2616005 (Xe-136): sigma_R as the sum of measured isotope-production cross sections (ANALYSIS): effectively a lower bound on sigma_R (review bug 9)"
+ ]
 }

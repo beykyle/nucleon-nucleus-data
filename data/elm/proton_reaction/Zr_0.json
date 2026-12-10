@@ -41,12 +41,18 @@
             "reaction": "P,NON",
             "quantity": "SIG",
             "author": "P.J.Bulman",
-            "year": "2019",
+            "year": "1968",
             "institute": "(2UK BIR) Department of Physics",
             "facility": "(CYCLO,2UK BIR)Birmingham University Nuffield cyclotron",
             "exfor_target": "Zr-0"
         },
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": false,
+            "reasons": ["natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"],
+            "flags": [],
+            "evaluation_sets": {}
+        }
     },
     {
         "type": "CS",
@@ -96,6 +102,12 @@
             "facility": "(SYNCY,1CANMCG)",
             "exfor_target": "Zr-0"
         },
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": false,
+            "reasons": ["natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"],
+            "flags": [],
+            "evaluation_sets": {}
+        }
     }
 ]

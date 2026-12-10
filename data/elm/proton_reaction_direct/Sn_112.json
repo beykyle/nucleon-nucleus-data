@@ -151,12 +151,18 @@
             "reaction": "P,NON",
             "quantity": "SIG",
             "author": "R.F.CARLSON",
-            "year": "2019",
+            "year": "1995",
             "institute": "(1CANMNA)",
             "facility": "(CYCLO) Sector-focused cyclotron.",
             "exfor_target": "Sn-112"
         },
-        "energy_resolution_source": "EN-RSL-FW (full width, halved)"
+        "energy_resolution_source": "EN-RSL-FW (full width, halved)",
+        "selection": {
+            "default_use": true,
+            "reasons": [],
+            "flags": [],
+            "evaluation_sets": {}
+        }
     },
     {
         "type": "CS",
@@ -231,10 +237,16 @@
             "reaction": "P,NON",
             "quantity": "SIG",
             "author": "A.INGEMARSSON",
-            "year": "2019",
+            "year": "1999",
             "institute": "(2SWDUPP) (1USAUSA) University of Redlands. (1USAOSU) (2JPNHIR) Hiroshima University of Economics.",
             "facility": "(CYCLO,2SWDUPP) Sector-Focused Cyclotron.",
             "exfor_target": "Sn-112"
+        },
+        "selection": {
+            "default_use": true,
+            "reasons": [],
+            "flags": [],
+            "evaluation_sets": {}
         }
     }
 ]

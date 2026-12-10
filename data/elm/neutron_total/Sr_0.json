@@ -43,18 +43,34 @@
             "reaction": "N,TOT",
             "quantity": "SIG",
             "author": "D.G.FOSTER JR",
-            "year": "2019",
+            "year": "1971",
             "institute": "(1USABNW)",
             "facility": "",
             "exfor_target": "Sr-0"
         },
         "energy_resolution_source": "EN-RSL-FW (full width, halved)",
         "regions": {
-            "resolved_max_MeV": 0.0,
+            "low_energy_limit_MeV": 0.95,
             "smooth_min_MeV": 3.0,
-            "note": "points below resolved_max_MeV are not written (decision 3); between it and smooth_min_MeV the data are unresolved resonances or fluctuations, to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth. Limit: no resolved-resonance limit set for this target"
+            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.95 MeV)",
+            "limit_details": {
+                "floor_MeV": 1e-06,
+                "isotope_used": "88Sr (most abundant)",
+                "D0_eV": 23700.0,
+                "level_spacing_MeV": 2.3699999999999997,
+                "endf_resolved_top_MeV": 0.95,
+                "base_MeV": 0.95,
+                "boundary_MeV": null
+            },
+            "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": false,
+            "reasons": ["natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"],
+            "flags": [],
+            "evaluation_sets": {}
+        }
     },
     {
         "type": "CS",
@@ -99,17 +115,33 @@
             "reaction": "N,TOT",
             "quantity": "SIG",
             "author": "R.H.Hildebrand",
-            "year": "2019",
+            "year": "1950",
             "institute": "(1USABRK)",
             "facility": "(CYCLO,1USABRK)",
             "exfor_target": "Sr-0"
         },
         "regions": {
-            "resolved_max_MeV": 0.0,
+            "low_energy_limit_MeV": 0.95,
             "smooth_min_MeV": 3.0,
-            "note": "points below resolved_max_MeV are not written (decision 3); between it and smooth_min_MeV the data are unresolved resonances or fluctuations, to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth. Limit: no resolved-resonance limit set for this target"
+            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.95 MeV)",
+            "limit_details": {
+                "floor_MeV": 1e-06,
+                "isotope_used": "88Sr (most abundant)",
+                "D0_eV": 23700.0,
+                "level_spacing_MeV": 2.3699999999999997,
+                "endf_resolved_top_MeV": 0.95,
+                "base_MeV": 0.95,
+                "boundary_MeV": null
+            },
+            "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": false,
+            "reasons": ["natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"],
+            "flags": [],
+            "evaluation_sets": {}
+        }
     },
     {
         "type": "CS",
@@ -161,11 +193,27 @@
         },
         "energy_resolution_source": "EN-RSL (full width, halved)",
         "regions": {
-            "resolved_max_MeV": 0.0,
+            "low_energy_limit_MeV": 0.95,
             "smooth_min_MeV": 3.0,
-            "note": "points below resolved_max_MeV are not written (decision 3); between it and smooth_min_MeV the data are unresolved resonances or fluctuations, to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth. Limit: no resolved-resonance limit set for this target"
+            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.95 MeV)",
+            "limit_details": {
+                "floor_MeV": 1e-06,
+                "isotope_used": "88Sr (most abundant)",
+                "D0_eV": 23700.0,
+                "level_spacing_MeV": 2.3699999999999997,
+                "endf_resolved_top_MeV": 0.95,
+                "base_MeV": 0.95,
+                "boundary_MeV": null
+            },
+            "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": false,
+            "reasons": ["natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"],
+            "flags": [],
+            "evaluation_sets": {}
+        }
     },
     {
         "type": "CS",
@@ -211,18 +259,34 @@
             "reaction": "N,TOT",
             "quantity": "SIG",
             "author": "J.H.Coon",
-            "year": "2019",
+            "year": "1952",
             "institute": "(1USALAS)",
             "facility": "(CCW) Diatomic deuterium ions accelerated to 220 keV",
             "exfor_target": "Sr-0"
         },
         "energy_resolution_source": "EN-RSL (full width, halved)",
         "regions": {
-            "resolved_max_MeV": 0.0,
+            "low_energy_limit_MeV": 0.95,
             "smooth_min_MeV": 3.0,
-            "note": "points below resolved_max_MeV are not written (decision 3); between it and smooth_min_MeV the data are unresolved resonances or fluctuations, to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth. Limit: no resolved-resonance limit set for this target"
+            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.95 MeV)",
+            "limit_details": {
+                "floor_MeV": 1e-06,
+                "isotope_used": "88Sr (most abundant)",
+                "D0_eV": 23700.0,
+                "level_spacing_MeV": 2.3699999999999997,
+                "endf_resolved_top_MeV": 0.95,
+                "base_MeV": 0.95,
+                "boundary_MeV": null
+            },
+            "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": false,
+            "reasons": ["natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"],
+            "flags": [],
+            "evaluation_sets": {}
+        }
     },
     {
         "type": "CS",
@@ -274,65 +338,27 @@
         },
         "energy_resolution_source": "EN-RSL (full width, halved)",
         "regions": {
-            "resolved_max_MeV": 0.0,
+            "low_energy_limit_MeV": 0.95,
             "smooth_min_MeV": 3.0,
-            "note": "points below resolved_max_MeV are not written (decision 3); between it and smooth_min_MeV the data are unresolved resonances or fluctuations, to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth. Limit: no resolved-resonance limit set for this target"
+            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.95 MeV)",
+            "limit_details": {
+                "floor_MeV": 1e-06,
+                "isotope_used": "88Sr (most abundant)",
+                "D0_eV": 23700.0,
+                "level_spacing_MeV": 2.3699999999999997,
+                "endf_resolved_top_MeV": 0.95,
+                "base_MeV": 0.95,
+                "boundary_MeV": null
+            },
+            "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
-        "natural_target": true
-    },
-    {
-        "type": "CS",
-        "EXFORAccessionNumber": "21842021",
-        "source": "L.Koester, K.Knopf, et al., Zeitschrift fuer Physik, Section A 301, 215 (1981); Progress report: NEANDC(E)-222 5 (1981);  Data taken from the EXFOR database, file EXFOR 21842001 dated 1981, retrieved from the IAEA Nuclear Data Services website.",
-        "x_units": "MeV",
-        "y_units": "b",
-        "data": {
-            "x": [1.26e-06, 5.19e-06],
-            "y": [6.43, 6.54],
-            "y_err": [0.1286, 0.1308],
-            "systematic_normalization_error": 0.05,
-            "y_err_before_floor": [0.02, 0.06]
-        },
-        "corpus": "elm",
-        "sector": "neutron_total",
-        "projectile": "neutron",
-        "target": "Sr-0",
-        "notes": ["measured on a natural Sr target; kept as the natural element (composition block gives the isotopes)", "relative error floor 2 % applied at 2 of 2 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
-        "error_roles": {
-            "DATA-ERR": "total"
-        },
-        "norm_err_source": "default 5 % (none stated)",
-        "norm_group": "21842",
-        "composition": {
-            "kind": "natural",
-            "isotopes": [
-                [84, 38, 0.005599999999999999],
-                [86, 38, 0.0986],
-                [87, 38, 0.07],
-                [88, 38, 0.8258]
-            ],
-            "fraction_err": null,
-            "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
-            "other_elements": "compound or chemical sample ('powder' in EXFOR SAMPLE); the other elements' contribution as subtracted by the authors",
-            "note": ""
-        },
-        "digitized": false,
-        "exfor": {
-            "reaction": "N,TOT",
-            "quantity": "SIG",
-            "author": "L.Koester",
-            "year": "1981",
-            "institute": "(2GERMUN)",
-            "facility": "(REAC,2GERMUN) FRM research reactor is an open pool reactor with a thermal power of 4 megaWatt.",
-            "exfor_target": "Sr-0"
-        },
-        "regions": {
-            "resolved_max_MeV": 0.0,
-            "smooth_min_MeV": 3.0,
-            "note": "points below resolved_max_MeV are not written (decision 3); between it and smooth_min_MeV the data are unresolved resonances or fluctuations, to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth. Limit: no resolved-resonance limit set for this target"
-        },
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": false,
+            "reasons": ["natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"],
+            "flags": [],
+            "evaluation_sets": {}
+        }
     },
     {
         "type": "CS",
@@ -381,11 +407,27 @@
             "exfor_target": "Sr-0"
         },
         "regions": {
-            "resolved_max_MeV": 0.0,
+            "low_energy_limit_MeV": 0.95,
             "smooth_min_MeV": 3.0,
-            "note": "points below resolved_max_MeV are not written (decision 3); between it and smooth_min_MeV the data are unresolved resonances or fluctuations, to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth. Limit: no resolved-resonance limit set for this target"
+            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.95 MeV)",
+            "limit_details": {
+                "floor_MeV": 1e-06,
+                "isotope_used": "88Sr (most abundant)",
+                "D0_eV": 23700.0,
+                "level_spacing_MeV": 2.3699999999999997,
+                "endf_resolved_top_MeV": 0.95,
+                "base_MeV": 0.95,
+                "boundary_MeV": null
+            },
+            "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": false,
+            "reasons": ["natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"],
+            "flags": [],
+            "evaluation_sets": {}
+        }
     },
     {
         "type": "CS",
@@ -434,10 +476,26 @@
             "exfor_target": "Sr-0"
         },
         "regions": {
-            "resolved_max_MeV": 0.0,
+            "low_energy_limit_MeV": 0.95,
             "smooth_min_MeV": 3.0,
-            "note": "points below resolved_max_MeV are not written (decision 3); between it and smooth_min_MeV the data are unresolved resonances or fluctuations, to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth. Limit: no resolved-resonance limit set for this target"
+            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.95 MeV)",
+            "limit_details": {
+                "floor_MeV": 1e-06,
+                "isotope_used": "88Sr (most abundant)",
+                "D0_eV": 23700.0,
+                "level_spacing_MeV": 2.3699999999999997,
+                "endf_resolved_top_MeV": 0.95,
+                "base_MeV": 0.95,
+                "boundary_MeV": null
+            },
+            "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": false,
+            "reasons": ["natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"],
+            "flags": [],
+            "evaluation_sets": {}
+        }
     }
 ]

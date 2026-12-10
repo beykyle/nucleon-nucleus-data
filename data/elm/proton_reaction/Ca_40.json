@@ -38,10 +38,16 @@
             "reaction": "P,NON",
             "quantity": "SIG",
             "author": "R.F.Carlson",
-            "year": "2019",
+            "year": "1975",
             "institute": "(1USARDL,1CANMNA,1USACST,1USARDL)",
             "facility": "(CYCLO,1CANMNA)",
             "exfor_target": "Ca-40"
+        },
+        "selection": {
+            "default_use": true,
+            "reasons": [],
+            "flags": [],
+            "evaluation_sets": {}
         }
     },
     {
@@ -90,6 +96,12 @@
             "institute": "(1USALAS)",
             "facility": "(CYCLO,1USALAS)",
             "exfor_target": "Ca-40"
+        },
+        "selection": {
+            "default_use": true,
+            "reasons": [],
+            "flags": [],
+            "evaluation_sets": {}
         }
     }
 ]

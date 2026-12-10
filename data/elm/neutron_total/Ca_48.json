@@ -6,16 +6,16 @@
         "x_units": "MeV",
         "y_units": "b",
         "data": {
-            "x": [0.4440638428, 0.44660171509999996, 0.4478432007, 0.44908782960000004, 0.449901123, 0.450313324, 0.4507280273, 0.45114251710000003, 0.4515629272, 0.4519783325, 0.4523966064, 0.4528128357, 0.45323519900000003, 0.4536491089, 0.45406802370000005, 0.45449383540000005, 0.4549087219, 0.45533334350000004, 0.4561859131, 0.45745321660000005, 0.45874121090000003, 0.46002050780000003, 0.46131182860000003, 0.4625862122, 0.46388452150000004, 0.4652012024, 0.466503418, 0.46849612430000004, 0.47113943480000003, 0.4738240356, 0.4765621033, 0.47924432370000003, 0.4829222107, 0.4875458374, 0.4922668457, 0.4970313416, 0.50185672, 0.5068029175, 0.5117731323, 0.5168488159, 0.5219636841, 0.5271976929, 0.5325028076, 0.5378476563000001, 0.5433359984999999, 0.5488859253, 0.5544893799, 0.5601743774000001, 0.5659946289, 0.5718891602, 0.5751580199999999, 0.5757583618, 0.5763594971, 0.5767201538000001, 0.5768399048, 0.5769603882000001, 0.5770813599000001],
-            "y": [0.8648099, 1.1448779, 1.7043289, 2.4404902, 3.8960795, 4.9371448, 5.1201901, 5.8051047, 6.4214282, 5.2282701, 4.8119435, 4.4154029, 3.5380361, 3.0220747, 2.8238306, 1.9782044, 1.7643269, 2.1973739, 1.5152513, 1.0014701, 1.2474959, 1.2627434, 0.8286763, 0.9117806, 0.8990277, 0.4904968, 0.6239452, 0.7229506, 0.6427343, 0.8357874, 0.6619752, 0.677644, 0.708247, 0.7210885, 0.6343819, 0.7510057, 0.6367459, 0.7183222, 0.6964925, 0.6939688, 0.6546316, 0.591279, 0.636478, 0.7135992, 0.6872951, 0.7132031, 0.534694, 0.6362176, 0.6220863, 0.6241444, 0.6065319, 0.733821, 0.9900094, 1.0874372, 2.1130209, 2.2538819, 2.8369956],
-            "y_err": [0.1379549, 0.229636, 0.2216638, 0.2164645, 0.3655113, 0.3649913, 0.3637781, 0.3655113, 0.3741768, 0.3571924, 0.3454073, 0.3395147, 0.3232236, 0.3176776, 0.317331, 0.307799, 0.3029463, 0.3046794, 0.1693241, 0.1644714, 0.1584055, 0.1533795, 0.1464471, 0.1412478, 0.1395147, 0.1358752, 0.1322357, 0.0902946, 0.0889081, 0.084922, 0.0804159, 0.0750433, 0.0566724, 0.0544194, 0.0528596, 0.0506066, 0.0499133, 0.0481802, 0.0473137, 0.0461005, 0.045234, 0.045234, 0.0441941, 0.0438475, 0.0429809, 0.0421144, 0.0415945, 0.0412478, 0.0409012, 0.0409012, 0.1294627, 0.1299827, 0.1292894, 0.2923743, 0.2935875, 0.2956673, 0.2979203],
+            "x": [0.50185672, 0.5068029175, 0.5117731323, 0.5168488159, 0.5219636841, 0.5271976929, 0.5325028076, 0.5378476563000001, 0.5433359984999999, 0.5488859253, 0.5544893799, 0.5601743774000001, 0.5659946289, 0.5718891602, 0.5751580199999999, 0.5757583618, 0.5763594971, 0.5767201538000001, 0.5768399048, 0.5769603882000001, 0.5770813599000001],
+            "y": [0.6367459, 0.7183222, 0.6964925, 0.6939688, 0.6546316, 0.591279, 0.636478, 0.7135992, 0.6872951, 0.7132031, 0.534694, 0.6362176, 0.6220863, 0.6241444, 0.6065319, 0.733821, 0.9900094, 1.0874372, 2.1130209, 2.2538819, 2.8369956],
+            "y_err": [0.0499133, 0.0481802, 0.0473137, 0.0461005, 0.045234, 0.045234, 0.0441941, 0.0438475, 0.0429809, 0.0421144, 0.0415945, 0.0412478, 0.0409012, 0.0409012, 0.1294627, 0.1299827, 0.1292894, 0.2923743, 0.2935875, 0.2956673, 0.2979203],
             "systematic_normalization_error": 0.05
         },
         "corpus": "elm",
         "sector": "neutron_total",
         "projectile": "neutron",
         "target": "Ca-48",
-        "notes": ["2 of 250 point(s) <= 0 removed (transmission data at resonance minima)", "191 of 248 point(s) below 0.440891 MeV removed: resolved-resonance region (decision 3; fluctuation.boundary on the 2025 EXFOR data (notebooks/elm/neutron_total.ipynb, 2026-12-09): below this energy the 5 %-of-E Lorentz average of 12955004 still fluctuates by 40 % (> 25 %) beyond statistics; proposal, for Kyle's review)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "notes": ["2 of 250 point(s) <= 0 kept (transmission data at resonance minima; removing them would bias an energy average upward)", "229 of 250 point(s) below 0.5 MeV removed: top of the ENDF/B-VIII.1 resolved-resonance range (0.5 MeV)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
         "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
         "error_roles": {
             "DATA-ERR": "total"
@@ -43,9 +43,22 @@
             "exfor_target": "Ca-48"
         },
         "regions": {
-            "resolved_max_MeV": 0.440891,
+            "low_energy_limit_MeV": 0.5,
             "smooth_min_MeV": 3.0,
-            "note": "points below resolved_max_MeV are not written (decision 3); between it and smooth_min_MeV the data are unresolved resonances or fluctuations, to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth. Limit: fluctuation.boundary on the 2025 EXFOR data (notebooks/elm/neutron_total.ipynb, 2026-12-09): below this energy the 5 %-of-E Lorentz average of 12955004 still fluctuates by 40 % (> 25 %) beyond statistics; proposal, for Kyle's review"
+            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.5 MeV)",
+            "limit_details": {
+                "floor_MeV": 1e-06,
+                "endf_resolved_top_MeV": 0.5,
+                "base_MeV": 0.5,
+                "boundary_MeV": null
+            },
+            "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "selection": {
+            "default_use": true,
+            "reasons": [],
+            "flags": [],
+            "evaluation_sets": {}
         }
     },
     {
@@ -89,15 +102,28 @@
             "reaction": "N,TOT",
             "quantity": "SIG",
             "author": "R.Shane",
-            "year": "2020",
+            "year": "2010",
             "institute": "(1USAWAS,1USALAS)",
             "facility": "(LINAC,1USALAS) WNR facility, Los Alamos Neutron Science Center (LANSCE)",
             "exfor_target": "Ca-48"
         },
         "regions": {
-            "resolved_max_MeV": 0.440891,
+            "low_energy_limit_MeV": 0.5,
             "smooth_min_MeV": 3.0,
-            "note": "points below resolved_max_MeV are not written (decision 3); between it and smooth_min_MeV the data are unresolved resonances or fluctuations, to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth. Limit: fluctuation.boundary on the 2025 EXFOR data (notebooks/elm/neutron_total.ipynb, 2026-12-09): below this energy the 5 %-of-E Lorentz average of 12955004 still fluctuates by 40 % (> 25 %) beyond statistics; proposal, for Kyle's review"
+            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.5 MeV)",
+            "limit_details": {
+                "floor_MeV": 1e-06,
+                "endf_resolved_top_MeV": 0.5,
+                "base_MeV": 0.5,
+                "boundary_MeV": null
+            },
+            "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "selection": {
+            "default_use": true,
+            "reasons": [],
+            "flags": [],
+            "evaluation_sets": {}
         }
     }
 ]

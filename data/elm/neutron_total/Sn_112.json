@@ -49,9 +49,24 @@
         },
         "energy_resolution_source": "EN-RSL (full width, halved)",
         "regions": {
-            "resolved_max_MeV": 0.0,
+            "low_energy_limit_MeV": 0.0015,
             "smooth_min_MeV": 3.0,
-            "note": "points below resolved_max_MeV are not written (decision 3); between it and smooth_min_MeV the data are unresolved resonances or fluctuations, to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth. Limit: no resolved-resonance limit set for this target"
+            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.0015 MeV)",
+            "limit_details": {
+                "floor_MeV": 1e-06,
+                "D0_eV": 158.0,
+                "level_spacing_MeV": 0.015799999999999998,
+                "endf_resolved_top_MeV": 0.0015,
+                "base_MeV": 0.0015,
+                "boundary_MeV": null
+            },
+            "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "selection": {
+            "default_use": true,
+            "reasons": [],
+            "flags": [],
+            "evaluation_sets": {}
         }
     },
     {
@@ -64,7 +79,6 @@
             "x": [14.2],
             "y": [4.41],
             "y_err": [0.0882],
-            "y_err_sys_point": [0.00882],
             "systematic_normalization_error": 0.05,
             "y_err_before_floor": [0.03]
         },
@@ -73,9 +87,9 @@
         "projectile": "neutron",
         "target": "Sn-112",
         "notes": ["relative error floor 2 % applied at 1 of 1 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-1: sys_point, DATA-ERR: total, ERR-2: component}",
+        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-1: component, DATA-ERR: total, ERR-2: component}",
         "error_roles": {
-            "ERR-1": "sys_point",
+            "ERR-1": "component",
             "DATA-ERR": "total",
             "ERR-2": "component"
         },
@@ -102,58 +116,24 @@
             "exfor_target": "Sn-112"
         },
         "regions": {
-            "resolved_max_MeV": 0.0,
+            "low_energy_limit_MeV": 0.0015,
             "smooth_min_MeV": 3.0,
-            "note": "points below resolved_max_MeV are not written (decision 3); between it and smooth_min_MeV the data are unresolved resonances or fluctuations, to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth. Limit: no resolved-resonance limit set for this target"
-        }
-    },
-    {
-        "type": "CS",
-        "EXFORAccessionNumber": "40957003",
-        "source": "V.A.Anufriev, S.I.Babich, et al., Atomnaya Energiya 63, 397 (1987); Soviet Atomic Energy 63, 912 (1987);  Data taken from the EXFOR database, file EXFOR 40957001 dated 1987, retrieved from the IAEA Nuclear Data Services website.",
-        "x_units": "MeV",
-        "y_units": "b",
-        "data": {
-            "x": [2.5e-08],
-            "y": [4.8],
-            "y_err": [0.5],
-            "systematic_normalization_error": 0.05
+            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.0015 MeV)",
+            "limit_details": {
+                "floor_MeV": 1e-06,
+                "D0_eV": 158.0,
+                "level_spacing_MeV": 0.015799999999999998,
+                "endf_resolved_top_MeV": 0.0015,
+                "base_MeV": 0.0015,
+                "boundary_MeV": null
+            },
+            "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
-        "corpus": "elm",
-        "sector": "neutron_total",
-        "projectile": "neutron",
-        "target": "Sn-112",
-        "notes": ["elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
-        "error_roles": {
-            "DATA-ERR": "total"
-        },
-        "norm_err_source": "default 5 % (none stated)",
-        "norm_group": "40957",
-        "composition": {
-            "kind": "unknown",
-            "isotopes": [
-                [112, 50, null]
-            ],
-            "fraction_err": null,
-            "source": "none stated",
-            "other_elements": "",
-            "note": "isotopic code, no enrichment or composition stated in EXFOR"
-        },
-        "digitized": false,
-        "exfor": {
-            "reaction": "N,TOT",
-            "quantity": "SIG",
-            "author": "V.A.Anufriev",
-            "year": "2019",
-            "institute": "(4RUSNIR)",
-            "facility": "(REAC,4RUSNIR)     Reactor SM-2 (CHOPF) Rotor  chopper details: Rotational frequency,1/min  350       1660     6660 Energy Egr,eV               0.007     0.23     3.88 Pulse,microsec              85.       18.4     4.6 Pulse of analyzer,microsec  32.       4.8      1.2 Measuring region,eV         0.02-0.8  0.5-10.  7.-600. Time resolution,nsec/m      1100.     220.     58. Energy resolution, %        2-0.4     2.-0.4   2.0-0.4 Background/effect , %       3.-0.1    1.5-0.4  3.-1.8",
-            "exfor_target": "Sn-112"
-        },
-        "regions": {
-            "resolved_max_MeV": 0.0,
-            "smooth_min_MeV": 3.0,
-            "note": "points below resolved_max_MeV are not written (decision 3); between it and smooth_min_MeV the data are unresolved resonances or fluctuations, to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth. Limit: no resolved-resonance limit set for this target"
+        "selection": {
+            "default_use": true,
+            "reasons": [],
+            "flags": [],
+            "evaluation_sets": {}
         }
     }
 ]

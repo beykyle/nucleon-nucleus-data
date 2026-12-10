@@ -41,16 +41,31 @@
             "reaction": "N,TOT",
             "quantity": "SIG",
             "author": "P.Lambropoulos",
-            "year": "2019",
+            "year": "1973",
             "institute": "(1USAANL)",
             "facility": "(VDG)",
             "exfor_target": "Mo-92"
         },
         "energy_resolution_source": "EN-RSL (full width, halved)",
         "regions": {
-            "resolved_max_MeV": 0.0,
+            "low_energy_limit_MeV": 0.04,
             "smooth_min_MeV": 3.0,
-            "note": "points below resolved_max_MeV are not written (decision 3); between it and smooth_min_MeV the data are unresolved resonances or fluctuations, to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth. Limit: no resolved-resonance limit set for this target"
+            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.04 MeV)",
+            "limit_details": {
+                "floor_MeV": 1e-06,
+                "D0_eV": 2700.0,
+                "level_spacing_MeV": 0.26999999999999996,
+                "endf_resolved_top_MeV": 0.04,
+                "base_MeV": 0.04,
+                "boundary_MeV": null
+            },
+            "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "selection": {
+            "default_use": false,
+            "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)"],
+            "flags": [],
+            "evaluation_sets": {}
         }
     },
     {
@@ -92,15 +107,30 @@
             "reaction": "N,TOT",
             "quantity": "SIG",
             "author": "A.B.Smith",
-            "year": "2019",
+            "year": "1975",
             "institute": "(1USAANL)",
             "facility": "(DYNAM,1USAANL)",
             "exfor_target": "Mo-92"
         },
         "regions": {
-            "resolved_max_MeV": 0.0,
+            "low_energy_limit_MeV": 0.04,
             "smooth_min_MeV": 3.0,
-            "note": "points below resolved_max_MeV are not written (decision 3); between it and smooth_min_MeV the data are unresolved resonances or fluctuations, to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth. Limit: no resolved-resonance limit set for this target"
+            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.04 MeV)",
+            "limit_details": {
+                "floor_MeV": 1e-06,
+                "D0_eV": 2700.0,
+                "level_spacing_MeV": 0.26999999999999996,
+                "endf_resolved_top_MeV": 0.04,
+                "base_MeV": 0.04,
+                "boundary_MeV": null
+            },
+            "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "selection": {
+            "default_use": false,
+            "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)"],
+            "flags": [],
+            "evaluation_sets": {}
         }
     },
     {
@@ -148,9 +178,24 @@
             "exfor_target": "Mo-92"
         },
         "regions": {
-            "resolved_max_MeV": 0.0,
+            "low_energy_limit_MeV": 0.04,
             "smooth_min_MeV": 3.0,
-            "note": "points below resolved_max_MeV are not written (decision 3); between it and smooth_min_MeV the data are unresolved resonances or fluctuations, to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth. Limit: no resolved-resonance limit set for this target"
+            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.04 MeV)",
+            "limit_details": {
+                "floor_MeV": 1e-06,
+                "D0_eV": 2700.0,
+                "level_spacing_MeV": 0.26999999999999996,
+                "endf_resolved_top_MeV": 0.04,
+                "base_MeV": 0.04,
+                "boundary_MeV": null
+            },
+            "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "selection": {
+            "default_use": true,
+            "reasons": [],
+            "flags": [],
+            "evaluation_sets": {}
         }
     }
 ]

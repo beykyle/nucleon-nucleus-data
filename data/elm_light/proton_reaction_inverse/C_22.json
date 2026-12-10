@@ -38,7 +38,7 @@
             "reaction": "6-C-22,NON",
             "quantity": "SIG",
             "author": "K.Tanaka",
-            "year": "2020",
+            "year": "2010",
             "institute": "(2JPNIPC) Nishina Center (2JPNSUU) Department of Physics (2JPNNII) Department of Physics (2JPNOSA) Department of Physics (2JPNKYU) Department of Physics (2JPNTSU) Institute of Physics (2JPNNII) Radio-Isotope Center (2JPNTOH) Department of Physics (2JPNTIT) Department of Physics (2JPNTOK) Department of Physics (2JPNYOK) Department of Physics",
             "facility": "(CYCLO,2JPNIPC) (PRJFS,2JPNIPC)",
             "exfor_target": "C-22"
@@ -46,6 +46,12 @@
         "inverse_kinematics": true,
         "nucleus": "C-22",
         "measured_quantity": "sigma_R",
-        "energy_per_nucleon_source": "EXFOR incident energy per nucleon (MEV/A, or the total beam energy divided by A; exfor_tools.parsing.parse_inc_energy)"
+        "energy_per_nucleon_source": "EXFOR incident energy per nucleon (MEV/A, or the total beam energy divided by A; exfor_tools.parsing.parse_inc_energy)",
+        "selection": {
+            "default_use": "holdout_only",
+            "reasons": ["inverse kinematics: hold-out / extrapolation by default (decision 1)"],
+            "flags": [],
+            "evaluation_sets": {}
+        }
     }
 ]
