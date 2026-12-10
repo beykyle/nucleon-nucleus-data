@@ -54,7 +54,7 @@ SCOPE = {*spec.ELM_CORPORA, "sm3", *EVALUATED.values()}
 #: largest angle difference (deg) at which a record point is the same point as an EXFOR row
 ANGLE_TOL = 0.06
 #: largest lab -> centre-of-mass angle shift (deg) accepted when matching records to EXFOR rows by position
-FRAME_TOL = 5.0
+FRAME_TOL = 8.0  # the relativistic lab -> CM map (12-10) moves p + 12C at 65 MeV by up to 5.2 deg
 
 # -- 1. drops -------------------------------------------------------------------------------------------------------
 

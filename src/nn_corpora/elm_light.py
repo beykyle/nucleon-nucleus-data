@@ -131,6 +131,14 @@ MANUAL_RECORD_DROPS: dict[tuple[str, float], str] = {
     # newly readable with the x4i3 fix (12-10): the same rule (fewer angles dropped)
     ("14784003", 1.3): "C_12 n elastic_diff_xs 1.3 MeV: near duplicate of 20007017 at 1.25 MeV (newly readable with the "
                        "x4i3 fix, 14 angles vs 11), which is kept",
+    # after the lab-frame fix (12-10) 20007 (Kyle's "if sane" return to default use) and 14784003 / 007 agree to a
+    # median 2-3 %: the same rule (fewer angles, or on 14 vs 14 at 1.75 MeV the larger median error, 10.4 % vs 3.2 %)
+    **{("14784003", e): (f"C_12 n elastic_diff_xs {e:g} MeV: near duplicate of 20007{k} at {e2:g} MeV (agree once both "
+                         "are in the CM frame, lab-frame fix 12-10), which is kept")
+       for e, k, e2 in ((0.8, "008", 0.8), (1.5, "023", 1.55), (1.75, "027", 1.75), (1.8, "030", 1.9),
+                        (1.9, "030", 1.9))},
+    ("14784007", 2.0): ("C_12 n elastic_diff_xs 2 MeV: near duplicate of 20007032 at 2 MeV (9 angles vs 14; agree once "
+                        "both are in the CM frame, lab-frame fix 12-10), which is kept"),
     ("E0823002", 65.0): "Si_28 p elastic_diff_xs 65 MeV: near duplicate of E0166008 (31 angles vs 22; median |ratio - 1| "
                         "1.7 %), which is kept (E0823 newly readable with the x4i3 fix)",
     ("10027002", 5.04): "C_12 n elastic_diff_xs 5.04 MeV: within 3 % of 10174002 at 5.05 MeV, which is kept",
