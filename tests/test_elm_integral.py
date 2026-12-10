@@ -416,8 +416,10 @@ def test_isotope_coded_samples_flagged_and_decided_from_the_paper(sigtot, lead):
     (g,) = _rec(sigtot, "21096002")  # reactor-grade graphite, '1.1 percent of C-13'
     assert g["target"] == "C-0" and g["composition"]["kind"] == "natural"
     assert any(f.startswith("isotope_coded_no_stated_composition") for f in g["selection"]["flags"])
-    (j,) = _rec(sigtot, "10721002")  # Johnson Ca: not stated, 96.9 % < 98 %
-    assert j["composition"]["kind"] == "unknown" and j["selection"]["default_use"] is False
+    (j,) = _rec(sigtot, "10721002")  # Johnson Ca: not stated; Kyle 12-10: natural Ca (worst case), 8 % below 2.5 MeV
+    assert j["target"] == "Ca-0" and j["composition"]["kind"] == "natural" and j["selection"]["default_use"] is True
+    (low,) = [c for c in j["normalization_components"] if c["group"] == "10721002/low_energy"]
+    assert low["fraction"] == 0.08 and low["E_max_MeV"] == 2.5 and low["kind"] == "shape"
     (w,) = _rec(sigtot, "30201003")  # EXFOR 001: 99.9 % Ca-40
     assert w["composition"]["isotopes"] == [[40, 20, 0.999]] and w["selection"]["default_use"] is True
     for sub, dec in D.ISOTOPE_CODED.items():
@@ -434,9 +436,12 @@ def test_author_corrected_data_get_no_composition_weights(sigtot):
     """Kyle 12-10 (B): data the authors corrected to the pure isotope are the pure isotope (no double correction)."""
     from nn_corpora import composition as C
 
-    (f,) = _rec(sigtot, "13569010")
+    (f,) = _rec(sigtot, "13569010")  # a +2 % renormalisation to ORNL Ca, not an isotopic correction (Kyle 12-10)
     c = f["composition"]
-    assert c["isotopes"] == [[40, 20, 1.0]] and "erroneous" in c["composition_corrected_by_authors"]["quote"]
+    assert c["isotopes"] == [[40, 20, 1.0]] and c["composition_corrected_by_authors"] is None
+    assert "erroneous" in c["renormalised_by_authors"]["quote"] and c["renormalised_by_authors"]["shift"] == 0.02
+    assert "13569010" not in D.AUTHOR_CORRECTED
+    assert any(x.startswith("renormalised_by_authors") for x in f["selection"]["flags"])
     w = C.weights(f, min_fraction=D.CALIBRATION_MIN_FRACTION, remainder=D.CALIBRATION_REMAINDER)
     assert w.isotopes == [(40, 20, 1.0)]
     assert f["data"]["systematic_normalization_error"] == pytest.approx(0.03)
@@ -460,3 +465,45 @@ def test_sample_thickness_and_self_shielding():
     assert thick["fraction_profile"][0] - thin["fraction_profile"][0] == pytest.approx((0.9211 - 0.2304) * 3.4 * 0.04)
     dflt = ic.self_shielding(x, y, {"atoms_per_b": None}, 3.0)
     assert dflt["tau_assumed"] == pytest.approx(np.log(2)) and ic.self_shielding(x[x > 4], y[x > 4], {}, 3.0) is None
+
+
+def test_thickness_overrides_and_thin_preferred_rule():
+    """A-K review: 20302008 is ~0.1 atoms/b (9.984 is b/atom); 12715003 uses the carbon samples, not CH2. The
+    thin-preferred rule compares stated thickness among USED siblings with overlapping energies."""
+    assert D.THICKNESS_OVERRIDE["20302008"]["atoms_per_b"] == pytest.approx(0.1002, abs=1e-3)
+    assert D.THICKNESS_OVERRIDE["12715003"]["atoms_per_b"] == 4.91
+
+    class R:
+        def __init__(self, sub, n, x, use=True, rng=None):
+            self.target = (86, 38)
+            self.payload = {"sector": "neutron_total", "EXFORAccessionNumber": sub, "target": "Sr-86",
+                            "data": {"x": list(x)}, "sample_thickness": {"atoms_per_b": n},
+                            "selection": {"default_use": use, "default_use_e_range_MeV": rng, "reasons": []}}
+
+    x1, x2 = np.linspace(0.1, 2.0, 20), np.linspace(2.5, 3.2, 10)
+    # identical stated thickness: nobody is thicker (86Sr 14261002 / 003)
+    assert ic._thicker_samples([R("14261002", 0.4916, x1), R("14261003", 0.4916, x1)]) == {}
+    # the thinner sibling is not used: no preference
+    assert ic._thicker_samples([R("10000002", 0.9, x1), R("10000003", 0.2, x1, use=False)]) == {}
+    # no energy overlap in the resonance region: no preference
+    assert ic._thicker_samples([R("10000002", 0.9, x1), R("10000003", 0.2, x2)]) == {}
+    # used, overlapping, thinner: the thick one loses the resonance region
+    out = ic._thicker_samples([R("10000002", 0.9, x1), R("10000003", 0.2, x1)])
+    assert list(out) == ["10000002"] and "stated 0.9" in out["10000002"]
+
+
+def test_kyle_1210_answers_switches():
+    """Kyle 12-10 answers to the A-K review: Musaelyan sibling assays, silent C / O natural, drift fractions, newly
+    readable Meyer / Gooding set aside, 144Sm dropped."""
+    assert D.ISOTOPE_CODED["41005029"]["isotopes"] == [[120, 50, 0.996]]
+    assert D.ISOTOPE_CODED["41005030"]["sibling_assay"] == "41005035"
+    assert "assay from sibling subentry" in D.FLAGGED["41005027"]
+    for sub in D.SILENT_CO.split():
+        assert D.ISOTOPE_CODED[sub]["action"] == "natural"
+    assert D.ENERGY_SYSTEMATIC["14661"][2] == 0.09
+    assert D.ENERGY_SYSTEMATIC["13569"][2] == D.ENERGY_SYSTEMATIC["13753"][2] == 0.05
+    assert D.ENERGY_SYSTEMATIC_AS_SHAPE_ONLY
+    for sub in ("O0475002", "O0475005", "O0475006", "O0732002", "O0732005", "O0732006"):
+        assert sub in D.SET_ASIDE
+    for sub in ("13587003", "13587007", "13587008", "13587009", "13742002"):
+        assert sub in D.SET_ASIDE

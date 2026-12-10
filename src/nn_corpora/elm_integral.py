@@ -1206,3 +1206,121 @@ SET_ASIDE.update({
     "13587007": ("144Sm Macklin 1993 thin capture disk (0.00161 atoms/b): per-point errors ~100 %, below 0.2 MeV only, in "
                  "resolved resonances (averaging REPORT: E_low none) (G; Kyle 12-10: drop)"),
 })
+
+# =====================================================================================================================
+# Kyle 12-10 answers to the A-K review, and the review's fixes (08_S4_DATA_PLAN.md, last entries; rebuilt on the
+# restored 2025 EXFOR tree). Each a one-line switch.
+# =====================================================================================================================
+
+# -- Johnson 10721002: natural Ca (worst case), composition-weighted, with the per-set low-energy systematic ----------
+JOHNSON_AS_NATURAL_CA = True
+if JOHNSON_AS_NATURAL_CA:
+    _ic("natural", "10721002", "Johnson (ORNL) 1973, report unavailable, EXFOR states no composition; title 'Total "
+                               "neutron cross section of calcium': natural Ca (Kyle 12-10: Ca_0, composition-weighted, "
+                               "the worst case)")
+    LOW_E_SET_SYSTEMATIC["10721002"] = (2.5, 0.08, LOW_E_SET_SYSTEMATIC["10721002"][2])
+
+# -- Musaelyan 41005027-031 Sn sigma_tot: the assays of the sibling elastic subentries 41005032-036 ------------------
+MUSAELYAN_SIBLING_ASSAY = True
+SIBLING_ASSAY: dict[str, tuple[str, int, float]] = {  # sigma_tot subentry -> (elastic sibling, A, enrichment)
+    "41005027": ("41005032", 116, 0.978), "41005028": ("41005033", 118, 0.985), "41005029": ("41005034", 120, 0.996),
+    "41005030": ("41005035", 122, 0.957), "41005031": ("41005036", 124, 0.972)}
+if MUSAELYAN_SIBLING_ASSAY:
+    for _s, (_sib, _a, _f) in SIBLING_ASSAY.items():
+        _ic("isotopic", _s, f"assay from sibling subentry {_sib} (EXFOR SAMPLE '(50-SN-{_a},ENR={_f:.3f}) Metal sample "
+                            f"of {100 * _f:.1f}% enrichment'; same entry, same metal samples: inference, Kyle 12-10)",
+            isotopes=[[_a, 50, _f]], sibling_assay=_sib)
+        FLAGGED[_s] = f"assay from sibling subentry {_sib}: {_a}Sn {100 * _f:.1f} % (Kyle 12-10)"
+
+# -- the 98 % rule accepted; the silent C / O records recoded as natural (X_0) -----------------------------------------
+SILENT_CO_AS_NATURAL = True
+SILENT_CO = ("10037011 11288002 11327002 20910004 21103002 21257002 21378003 30764002 40482002 41382006 30141003 "
+             "30410003 O0247008 O0247010 O0340003 O0368002 O0369002 O1946002 O1947002")
+if SILENT_CO_AS_NATURAL:
+    _ic("natural", SILENT_CO, "no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample "
+                              "with nothing said: natural (Kyle 12-10: 98 % rule accepted, silent C / O recoded as "
+                              "natural, X_0 file, composition weights)")
+
+# -- 144Sm sigma_tot dropped (every Macklin set; 13587003/007/008/009 in SET_ASIDE above); 88Sr set aside as before ---
+DROP_144SM_SIGMA_TOT = True
+
+# -- high-energy drift: Pruitt 9 % per run configuration, LANSCE analog family (Finlay / Abfalterer) 5 % ----------------
+HIGH_E_DRIFT_FRACTION_PRUITT = 0.09
+HIGH_E_DRIFT_FRACTION_ANALOG = 0.05
+PRUITT_HIGH_E_FRACTION = HIGH_E_DRIFT_FRACTION_PRUITT
+ENERGY_SYSTEMATIC = {
+    "14661": (100.0, 300.0, HIGH_E_DRIFT_FRACTION_PRUITT, _DRIFT.format(f"{100 * HIGH_E_DRIFT_FRACTION_PRUITT:g}")),
+    "13569": (100.0, 300.0, HIGH_E_DRIFT_FRACTION_ANALOG, _DRIFT.format(f"{100 * HIGH_E_DRIFT_FRACTION_ANALOG:g}")),
+    "13753": (100.0, 300.0, HIGH_E_DRIFT_FRACTION_ANALOG, _DRIFT.format(f"{100 * HIGH_E_DRIFT_FRACTION_ANALOG:g}")),
+}
+ENERGY_SYSTEMATIC_AS_SHAPE_ONLY = True
+
+# -- sets newly readable with the x4i3 fix: reviewed before training (Kyle 12-10) ---------------------------------------
+NEWLY_READABLE_REVIEWED = True
+if NEWLY_READABLE_REVIEWED:
+    for _s in ("O0475002", "O0475005", "O0475006"):
+        SET_ASIDE[_s] = ("Meyer (O0475), newly readable with the x4i3 fix: sigma_R ~30 % low for Sn, ~12 % for Pb, C "
+                         "0.20 b vs 0.29-0.31 b of the other sets (A-K review; Kyle 12-10: set aside)")
+    for _s in ("O0732002", "O0732005", "O0732006"):
+        SET_ASIDE[_s] = ("Gooding (O0732), newly readable with the x4i3 fix: sigma_R(Sn) > sigma_R(Pb), unphysical "
+                         "(A-K review; Kyle 12-10: set aside)")
+
+# -- thin-preferred rule (fixed): stated thickness, used siblings only, energy overlap ----------------------------------
+#: a set is "thicker" when its STATED areal density exceeds that of a used, overlapping sibling by more than this ratio
+THIN_PREFERRED_MIN_RATIO = 1.10
+#: thickness read by hand where the SAMPLE text misleads the parser (subentry -> sample_thickness block)
+THICKNESS_OVERRIDE: dict[str, dict] = {
+    "20302008": {"atoms_per_b": round(1.0 / 9.984, 5), "all_atoms_per_b": [round(1.0 / 9.984, 5)],
+                 "source": "EXFOR SAMPLE '9.984 atoms/barn, ... 1.18 cm in thick, reactor grade' (graphite): 1.18 cm "
+                           "x ~1.7 g/cm3 is ~0.10 atoms/b, so 9.984 is the inverse thickness in b/atom (inference; "
+                           "elm_integral.THICKNESS_OVERRIDE)"},
+    "12715003": {"atoms_per_b": 4.91, "all_atoms_per_b": [4.91, 3.20],
+                 "source": "EXFOR 12715001 SAMPLE: carbon samples 'C 4.91 AND 3.20 ATOMS/B' (the CH(2) 19.23 / 12.83 "
+                           "and CH 8.10 / 6.50 atoms/b samples are for hydrogen); the largest carbon value "
+                           "(elm_integral.THICKNESS_OVERRIDE)"},
+}
+
+# -- Finlay 13569010: an author RENORMALISATION (+2 % to ORNL Ca), not an isotopic correction -------------------------
+AUTHOR_RENORMALISED: dict[str, dict] = {
+    "13569010": {"quote": "the mass numbers written on the container were clearly erroneous. We renormalized our "
+                          "transmission measurements upward by 2% to two compatible Ca measurements below 80 MeV from "
+                          "Oak Ridge",
+                 "source": "Finlay et al., PRC 47, 237 (1993), p. 243", "shift": 0.02, "reference": "ORNL Ca",
+                 "note": "the authors' 40Ca values (EXFOR target 40Ca) after a +2 % renormalisation to ORNL Ca; not "
+                         "an isotopic correction; 3 % normalisation (AUTHOR_NORM, p. 241)"}}
+for _k in AUTHOR_RENORMALISED:
+    AUTHOR_CORRECTED.pop(_k, None)
+FLAGGED["13569010"] = ("author_renormalised: Finlay 40Ca, container mass numbers 'clearly erroneous' (p. 243), "
+                       "renormalised +2 % to ORNL Ca by the authors (a renormalisation, not an isotopic correction); "
+                       "the authors' values, 3 % normalisation")
+AUTHOR_NORM["13569010"] = (0.03, "Finlay et al., PRC 47, 237 (1993), p. 241/243: renormalised cases (Ca +2 % to ORNL, "
+                                 "Zr, N) carry a 3 % normalisation uncertainty")
+
+# -- newly readable sigma_tot sets: checks of the A-K review (build/s4/scripts_e/ratio.py; S4_ISOTOPE_CODED_REPORT.md) -
+#: Cierjacks 1980 (KfK) C / O: within +-0.7 % (C) and +1.5-2.3 % (O) of Finlay / Abfalterer / Pruitt to 18 MeV, then
+#: a progressive departure (C +2 % at 20-24, +3.5 % at 26-30, +4.7 % at 31-32 MeV, the last point +12 %; O -1 % to
+#: -3 % above 22 MeV, opposite sign): not only an edge artefact; trimmed to <= 20 MeV
+CIERJACKS_MAX_MEV = 20.0
+if CIERJACKS_MAX_MEV is not None:
+    for _s in ("20742002", "20742003"):
+        DEFAULT_USE_E_RANGE[_s] = ((None, CIERJACKS_MAX_MEV), (
+            f"Cierjacks 1980 (KfK) departs from Finlay / Abfalterer / Pruitt above ~20 MeV (C +2 to +5 %, O -1 to -3 %, "
+            f"opposite signs; the 32 MeV edge point +12 %): default use <= {CIERJACKS_MAX_MEV:g} MeV (A-K review)"))
+#: Weigmann 1987 (Geel) natSi is compiled twice (22027002 and 22072010: same paper PRC 36, 585, same 0.07356 atoms/b
+#: sample, 3437 common energies, point ratio median 1.000, 5-95 % +-6 %): 22027002 set aside as a duplicate; the
+#: "2-5 % low at 3-6 MeV" is the accepted 28Si member 22072010's -1.4 % to -3 % offset, not a new problem
+SET_ASIDE["22027002"] = ("duplicate compilation of Weigmann et al. 1987 (PRC 36, 585; Geel, 0.07356 atoms/b): the same "
+                         "measurement as 22072010 (28Si evaluation member; point ratio median 1.000 at 3437 common "
+                         "energies): set aside to avoid double counting (A-K review)")
+EVAL_SETS["28Si"]["set_aside"]["22027002"] = (None, "duplicate compilation of 22072010 (Weigmann 1987)")
+#: Weigmann 1976 (ORELA) natMg 10791002 vs 10791010: two runs of the same sample (EXFOR: 'a different run'); the
+#: reported 3-5 % offset was a point-mean artefact (unequal sampling of resonances): energy-weighted averages agree to
+#: < 0.1 % in every bin 0.5-41 MeV and the point ratio median is 1.000. Both kept, one norm group (10791)
+#: 34S Carlton 1984 (12886002, 0.48-1.54 MeV): below the light calibration windows; not used by default
+SET_ASIDE["12886002"] = ("34S Carlton 1984 (ORELA) covers 0.48-1.54 MeV only, below the light calibration windows "
+                         "(A-K review: out of default training unless the light windows reach below 1.5 MeV)")
+#: Takahashi 1987 (OKTAVIAN) 22075221: C coded 12C, a single 14.1 MeV point, composition not stated: natural by the
+#: accepted 98 % rule for silent C / O (Kyle 12-10)
+if SILENT_CO_AS_NATURAL:
+    _ic("natural", "22075221", "Takahashi 1987 (OKTAVIAN), single 14.1 MeV point, composition not stated: silent "
+                               "carbon sample, natural (Kyle 12-10: silent C / O recoded as natural)")

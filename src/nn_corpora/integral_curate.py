@@ -966,6 +966,13 @@ def composition(s: IntegralSet) -> dict:
         block.pop("lower_bound", None)
         if "isotope_coded" in block:
             block["isotope_coded"] = {"action": "author_corrected", "source": corr["source"]}
+    ren = D.AUTHOR_RENORMALISED.get(s.subentry)
+    if ren is not None:  # Kyle 12-10: an author renormalisation (Finlay 13569010), not an isotopic correction
+        block.update(kind="isotopic", isotopes=[[A, Z, 1.0]], fraction_err=None, composition_corrected_by_authors=None,
+                     renormalised_by_authors={k: ren[k] for k in ("quote", "source", "shift", "reference")},
+                     source=ren["source"], note=ren["note"])
+        for k in ("lower_bound", "isotope_coded", "recoded_from"):
+            block.pop(k, None)
     return block
 
 
@@ -1500,7 +1507,7 @@ def _record(s: IntegralSet, limits: dict | None = None) -> serialize.Record:
                                        "energy-averaged with the residual fluctuation as an uncertainty "
                                        "(nn_corpora.fluctuation); above, smooth")}
     if sector in ("neutron_total", D.HOLDOUT_SECTOR):  # Kyle 12-10 (F): thickness metadata and self-shielding
-        th = sample_thickness(s.sample)
+        th = dict(D.THICKNESS_OVERRIDE[s.subentry]) if s.subentry in D.THICKNESS_OVERRIDE else sample_thickness(s.sample)
         payload["sample_thickness"] = th
         smooth = (payload.get("regions") or {}).get("smooth_min_MeV", 3.0)
         ss = self_shielding(s.x, s.y, th, smooth) if D.SELF_SHIELDING else None
@@ -1574,54 +1581,75 @@ def _eval_status(payload: dict, spec_: dict) -> dict:
     return {"status": "not_selected", "e_range_MeV": None, "reason": f"not in {spec_['name']}"}
 
 
-def _ss_at_1mev(p: dict) -> float | None:
-    for c in p.get("normalization_components", []):
-        if c["group"].endswith("/self_shielding") and c.get("thickness_atoms_per_b"):
-            E, f = np.asarray(c["E_MeV"]), np.asarray(c["fraction_profile"])
-            return float(np.interp(np.log(1.0), np.log(E), f)) if E.size else None
-    return None
+def _resonance_span(p: dict) -> tuple[float, float] | None:
+    """The record's default-use energy span inside the resonance region (below the last self-shielding step)."""
+    x = np.asarray(p["data"]["x"], float)
+    lo_u, hi_u = (p.get("selection", {}).get("default_use_e_range_MeV") or [None, None])
+    m = x < D.SELF_SHIELDING_S[-1][0]
+    if lo_u is not None:
+        m &= x >= lo_u
+    if hi_u is not None:
+        m &= x <= hi_u
+    return (float(x[m].min()), float(x[m].max())) if m.sum() >= 2 else None
 
 
 def _thicker_samples(records) -> dict[str, str]:
-    """subentry -> reason, for sigma_tot sets of one entry and target with stated thickness whose self-shielding at
-    1 MeV exceeds the entry's thinnest set by more than elm_integral.THIN_PREFERRED_MIN_EXCESS (Kyle 12-10, F)."""
+    """subentry -> reason, for sigma_tot sets with a thinner sibling (Kyle 12-10, F; fixed after the A-K review):
+    siblings are sets of the same entry and target that are themselves used by default, compared by their STATED
+    thickness (atoms/b in EXFOR SAMPLE or elm_integral.THICKNESS_OVERRIDE; never a thickness derived from sigma), and
+    only when their default-use spans overlap in the resonance region. A set is "thicker" when its stated thickness
+    exceeds the thinner sibling's by more than elm_integral.THIN_PREFERRED_MIN_RATIO."""
     groups: dict = {}
     for r in records:
         p = r.payload
-        if p["sector"] != "neutron_total":
+        if p["sector"] != "neutron_total" or p.get("selection", {}).get("default_use") is not True:
             continue
-        v = _ss_at_1mev(p)
-        if v is not None:
-            groups.setdefault((p["EXFORAccessionNumber"][:5], tuple(r.target)), []).append((v, p))
+        th = p.get("sample_thickness") or {}
+        n = th.get("atoms_per_b")
+        if not n or th.get("stated") is False:
+            continue
+        span = _resonance_span(p)
+        if span is None:
+            continue
+        groups.setdefault((p["EXFORAccessionNumber"][:5], tuple(r.target)), []).append((n, span, p))
     out = {}
     for (entry, t), rows in groups.items():
-        if len(rows) < 2:
-            continue
-        vmin, pmin = min(rows, key=lambda vp: vp[0])
-        for v, p in rows:
-            if v - vmin > D.THIN_PREFERRED_MIN_EXCESS:
+        for n, (a, b), p in rows:
+            thinner = [(n2, q) for n2, (a2, b2), q in rows
+                       if q is not p and n > D.THIN_PREFERRED_MIN_RATIO * n2 and min(b, b2) > max(a, a2)]
+            if thinner:
+                n2, q = min(thinner, key=lambda v: v[0])
                 out[p["EXFORAccessionNumber"]] = (
-                    f"thicker sample of entry {entry} ({p['sample_thickness']['atoms_per_b']:.4g} atoms/b; "
-                    f"self-shielding {100 * v:.1f} % at 1 MeV vs {100 * vmin:.1f} % for the thinner "
-                    f"{pmin['EXFORAccessionNumber']}): thin samples preferred in the resonance region (Kyle 12-10)")
+                    f"thicker sample of entry {entry} (stated {n:.4g} atoms/b vs {n2:.4g} for the used, overlapping "
+                    f"{q['EXFORAccessionNumber']}): thin samples preferred in the resonance region (Kyle 12-10)")
     return out
+
+
+def _apply_thin_preferred(records, log: list[str]) -> None:
+    thick = _thicker_samples(records)
+    emax = D.SELF_SHIELDING_S[-1][0]
+    for r in records:
+        p = r.payload
+        sub = p["EXFORAccessionNumber"]
+        if sub not in thick:
+            continue
+        sel = p["selection"]
+        old = sel.get("default_use_e_range_MeV") or [None, None]
+        sel["default_use_e_range_MeV"] = [max(emax, old[0]) if old[0] is not None else emax, old[1]]
+        sel["reasons"].append(thick[sub])
+        key = sub + (f"#{p['pointer']}" if p.get("pointer") else "")
+        log.append(f"thick sample {key} ({p['target']}): not used below {emax:g} MeV by default: {thick[sub]}")
 
 
 def apply_selection(records) -> list[str]:
     """``payload["selection"]``: default_use (with reasons), review flags, evaluation-set membership. Returns lines
     for the curation log."""
     log = []
-    thick = _thicker_samples(records)
     for r in records:
         p = r.payload
         sub = p["EXFORAccessionNumber"]
         key = sub + (f"#{p['pointer']}" if p.get("pointer") else "")
         sel = {"default_use": True, "reasons": [], "flags": [], "evaluation_sets": {}}
-        if sub in thick:  # Kyle 12-10 (F): prefer thin samples in training
-            emax = D.SELF_SHIELDING_S[-1][0]
-            sel["default_use_e_range_MeV"] = [emax, None]
-            sel["reasons"].append(thick[sub])
-            log.append(f"thick sample {key} ({p['target']}): not used below {emax:g} MeV by default: {thick[sub]}")
         if p["sector"] == D.HOLDOUT_SECTOR:
             sel["default_use"] = "holdout_only"
             sel["reasons"].append("deformed actinide: hold-out / extrapolation only, never training (Kyle 12-09)")
@@ -1682,6 +1710,9 @@ def apply_selection(records) -> list[str]:
         corr = p["composition"].get("composition_corrected_by_authors")
         if corr:
             sel["flags"].append(f"composition_corrected_by_authors: {corr['source']}: '{corr['quote']}'")
+        ren = p["composition"].get("renormalised_by_authors")
+        if ren:
+            sel["flags"].append(f"renormalised_by_authors: {ren['source']}: '{ren['quote']}'")
         det = (p.get("regions") or {}).get("limit_details") or {}
         if det.get("default_use_from_MeV") is not None and p["sector"] == "neutron_total":  # Kyle 12-10 (I)
             lo = det["default_use_from_MeV"]
@@ -1706,6 +1737,7 @@ def apply_selection(records) -> list[str]:
             if st["status"] != "not_selected":
                 log.append(f"{D.EVAL_12C} {key} ({p['exfor']['author']} {p['exfor']['year']}): {st['status']}")
         p["selection"] = sel
+    _apply_thin_preferred(records, log)  # Kyle 12-10 (F): prefer thin samples among USED siblings
     return log
 
 

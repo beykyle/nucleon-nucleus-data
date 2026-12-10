@@ -263,3 +263,47 @@ def test_resonance_table_from_ripl3_nook():
     text = (spec.REPO_ROOT / D.RESONANCE_TABLE).read_text().splitlines()
     assert "beykyle/nook commit 7a911c52ab" in text[0] and "resonances0.dat" in text[0]
     assert text[1].split(",")[:5] == ["Z", "A", "D0_eV", "dD0_eV", "D0_talys_eV"]
+
+
+def test_kyle_1210_answers_in_the_written_data():
+    """Kyle 12-10 answers to the A-K review and the review's fixes, in the written integral sectors."""
+    seen = {}
+    for path, r in records(("neutron_total", "proton_reaction")):
+        sub = r["EXFORAccessionNumber"]
+        sel = r["selection"]
+        seen.setdefault(sub, []).append((path, r))
+        if sub == "10721002":  # Johnson: natural Ca, 8 % below 2.5 MeV
+            assert path.stem == "Ca_0" and r["composition"]["kind"] == "natural" and sel["default_use"] is True
+            assert any(c["group"] == "10721002/low_energy" and c["fraction"] == 0.08
+                       for c in r["normalization_components"])
+        if sub in D.SIBLING_ASSAY:  # Musaelyan: sibling elastic assays, flagged
+            sib, a, f = D.SIBLING_ASSAY[sub]
+            assert r["composition"]["isotopes"] == [[a, 50, f]] and sel["default_use"] is True
+            assert any("assay from sibling subentry " + sib in x for x in sel["flags"])
+        if sub in D.SILENT_CO.split():  # 98 % rule: silent C / O are natural
+            assert path.stem in ("C_0", "O_0") and r["composition"]["kind"] == "natural", (path, sub)
+        if r["target"] == "Sm-144" and r["sector"] == "neutron_total":
+            assert sel["default_use"] is False
+        for c in r["normalization_components"]:
+            if c["group"].endswith("high_energy_drift"):
+                assert c["kind"] == "shape" and c["E0_MeV"] == 100.0 and c["E1_MeV"] == 300.0
+                want = 0.05 if c["group"] == "lanl_analog/high_energy_drift" else 0.09
+                assert c["fraction_at_E1"] == want, (sub, c)
+        if sub[:5] in ("O0475", "O0732") or sub in ("22027002", "12886002"):
+            assert sel["default_use"] is False, sub
+        if sub in ("20742002", "20742003"):
+            assert sel["default_use_e_range_MeV"][1] == D.CIERJACKS_MAX_MEV
+        if sub in D.THICKNESS_OVERRIDE:
+            assert r["sample_thickness"]["atoms_per_b"] == D.THICKNESS_OVERRIDE[sub]["atoms_per_b"]
+        if sub == "13569010":
+            assert r["composition"]["composition_corrected_by_authors"] is None
+            assert r["composition"]["renormalised_by_authors"]["shift"] == 0.02
+            assert r["data"]["systematic_normalization_error"] == 0.03
+        # thin-preferred rule fixed: identical stated thickness (86Sr), Green 10225, 12853016 are not "thicker"
+        if sub in ("14261002", "12853016") or sub.startswith("10225"):
+            assert not any(x.startswith("thicker sample") for x in sel["reasons"]), (sub, sel["reasons"])
+    for sub in ("10721002", "41005027", "41005031", "20302008", "12715003", "13569010", "14261002"):
+        assert sub in seen, sub
+    # Perey natNi thin / thick pair: the thick sample still loses the resonance region
+    (_, perey), = [v for v in seen["10342003"]]
+    assert perey["selection"]["default_use_e_range_MeV"][0] == D.SELF_SHIELDING_S[-1][0]
