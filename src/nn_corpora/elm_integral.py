@@ -839,3 +839,61 @@ for _k in ("14661010", "14661009"):
     FLAGGED[_k] = ("Pruitt water sample: 14661010 is -5.6 % from the accepted 16O members over common energies "
                    "(0.9524 vs Finlay; members mean 1.0091), more than the paper's 2-3 % H-subtraction systematic "
                    "(p. 6, Fig. 8): water term not applied, pending Kyle (no ad-hoc inflation)")
+
+# -- Review C (CURATION_REVIEW_C_20261210) interim fixes, each a one-line switch --------------------------------------
+
+#: (1) file target -> ((E_min, E_max), reason): points outside are written but not used by default
+#: (selection.default_use_e_range_MeV), until the I(E) = f E diagnostic decides the heavy limits
+DEFAULT_USE_E_RANGE_BY_TARGET: dict[tuple[int, int], tuple[tuple[float | None, float | None], str]] = {
+    (208, 82): ((1.5, None), "208Pb 10 keV-1.5 MeV not used by default (review C): at I = 0.5 MeV the two ORELA sets "
+                             "(13735002, 13732002) still differ by 23 % at 0.51 MeV, 8 % at 1 MeV, 4 % at 1.5 MeV; "
+                             "interim until the I(E) = f E diagnostic"),
+}
+#: (1) heavy targets without a RIPL-3 D0 (48Ca): the nearest-A even-even isotope of the same element with a D0, used
+#: unscaled and flagged in limit_details (D0_fallback). Unscaled: no level-density model is assumed here; at
+#: I = 0.5 MeV it only matters if 5 D0 > 0.5 MeV
+D0_FALLBACK_NEAREST_EVEN_EVEN = True
+
+#: (2) Pruitt water samples: not used by default until Kyle decides (review C: -4 to -5 % vs Finlay at 20-100 MeV)
+PRUITT_WATER_HOLDOUT = True
+_PRUITT_WATER = ("Pruitt 2020 O from H2O - H (and 18O from H2 18O): -4 to -5 % vs Finlay 13569005 at 20-100 MeV "
+                 "(median local ratio, common energies: 5-20 MeV 0.941, 20-100 MeV 0.962, 100-300 MeV 0.951; review C: "
+                 "-4.8 % overall, -3.8 % at 20-100 MeV, -6.0 % pooled vs the 16O members), more than the paper's 2-3 % "
+                 "H-subtraction systematic (p. 6, Fig. 8); Abfalterer 13753 has no oxygen in EXFOR, so the paper's "
+                 "'2 % from [12]' cannot be checked. Not used by default until Kyle decides (review C)")
+if PRUITT_WATER_HOLDOUT:
+    SET_ASIDE.update({"14661010": _PRUITT_WATER, "14661009": _PRUITT_WATER})
+
+#: (3) Pruitt > 100 MeV drift: fraction at 300 MeV. 0.09 from the corpus comparison; 0.05 is the paper's estimate
+#: (Kyle decides). Carried ONLY as a correlated shape component per run configuration (normalization_components,
+#: kind "shape"), not in y_err
+PRUITT_HIGH_E_FRACTION = 0.09  # alternative: 0.05 (Pruitt et al. 2020)
+ENERGY_SYSTEMATIC["14661"] = (100.0, 300.0, PRUITT_HIGH_E_FRACTION, ENERGY_SYSTEMATIC["14661"][3].replace(
+    "linear to 9 %", f"linear to {100 * PRUITT_HIGH_E_FRACTION:g} %"))
+ENERGY_SYSTEMATIC_AS_SHAPE_ONLY = True
+
+#: (4) entries whose subentries are separate normalisation groups (different runs / samples)
+NORM_GROUP_BY_SUBENTRY: dict[str, str] = {
+    "13766": "Harvey et al. 1977 (ORELA natSi): 13766002 and 13766003 are different runs with different sample "
+             "thicknesses (review C): one normalisation group each",
+}
+
+#: (5) D-7 rule for angular points without a statistical error: subentry -> (angles deg, rule, flag)
+ANGULAR_MISSING_ERRORS: dict[str, tuple[tuple[float, ...], str, str]] = {
+    "C0136002": ((0.30, 4.05), "median relative ERR-S of the set's other points",
+                 "Flanders et al. (PRC 40, 1985) 208Pb(p,n) IAS at 134 MeV: the two most forward points have no ERR-S "
+                 "in EXFOR; given the set's median relative ERR-S and flagged (review C), never zero error, never "
+                 "dropped silently"),
+}
+
+#: (7) subentry -> reason: hold-out only, shape only (its normalisation free), with the stated normalisation
+HOLDOUT_SHAPE_ONLY: dict[str, str] = {
+    "13569012": ("Finlay et al. 1993 90Zr (ZrO2): renormalised by -2.5 % to ENDF/B-VI and composition unknown: kept "
+                 "out of training; hold-out, shape only, 3 % normalisation (review C)"),
+}
+AUTHOR_NORM["13569012"] = (0.03, "Finlay et al., PRC 47, 237 (1993), p. 241: renormalised cases (Ca, Zr, N) carry a "
+                                 "3 % normalisation uncertainty")
+
+#: (8) the >= natural-abundance rule's caveat (review C)
+FLAGGED["13569010"] = ("Finlay 40Ca: EXFOR/paper 'corrected for uncertain isotopic composition' (+2 % renormalisation "
+                       "to ORNL data): read under the >= natural-abundance rule as 40Ca; the correction is the authors'")

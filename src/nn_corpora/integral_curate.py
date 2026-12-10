@@ -798,7 +798,13 @@ def _classify(s: IntegralSet) -> str | None:
     if s.entry in D.ENERGY_SYSTEMATIC:  # Pruitt above 100 MeV (12-10): energy-dependent, correlated within the set
         e0, e1, f1, why = D.ENERGY_SYSTEMATIC[s.entry]
         frac = f1 * np.clip((s.x - e0) / (e1 - e0), 0.0, None)
-        if np.any(frac > 0):
+        if np.any(frac > 0) and D.ENERGY_SYSTEMATIC_AS_SHAPE_ONLY:  # review C: a shape component only
+            rc = D.RUN_CONFIGURATION.get(s.subentry, {}).get("group", f"{s.entry}/config_not_stated")
+            s.norm_components.append((f"{rc}/high_energy_drift", f1, why, {
+                "kind": "shape", "form": "linear above E0", "E0_MeV": e0, "E1_MeV": e1, "fraction_at_E1": f1}))
+            parts.append(f"energy-dependent drift above {e0:g} MeV (linear to {100 * f1:g} % at {e1:g} MeV) carried "
+                         f"only as the correlated shape component {rc}/high_energy_drift (not in y_err)")
+        elif np.any(frac > 0):
             sys_e = frac * np.abs(s.y)
             s.y_err = np.hypot(s.y_err, sys_e)
             s.y_err_sys_point = sys_e if s.y_err_sys_point is None else np.hypot(s.y_err_sys_point, sys_e)
@@ -1061,6 +1067,8 @@ def equivalent_proton_energy(e_per_nucleon: np.ndarray, A: int, Z: int) -> np.nd
 
 
 def norm_group(s: IntegralSet) -> str:
+    if s.entry in D.NORM_GROUP_BY_SUBENTRY:
+        return s.subentry
     if s.entry in D.NORM_GROUP_BY_TARGET:
         return f"{s.entry}/{_label(s.nucleus)}"
     return s.entry
@@ -1159,6 +1167,18 @@ def _heavy_limit(t, iso, row, sets, det) -> tuple[float, str, dict]:
                    f"{D.AVERAGING_FRACTION:.0%}-of-E criterion")
     else:
         why += " (no RIPL-3 D0)"
+        if D.D0_FALLBACK_NEAREST_EVEN_EVEN:  # review C: nearest-A even-even isotope of the element, unscaled, flagged
+            A, Z = iso
+            cands = [(abs(a - A), a) for (a, z), r in resonance_table().items()
+                     if z == Z and a % 2 == 0 and Z % 2 == 0 and r.get("D0_eV")]
+            if cands:
+                a = min(cands)[1]
+                d0 = float(resonance_table()[(a, Z)]["D0_eV"]) * 1e-6
+                det.update(D0_fallback={"from": f"{a}{_symbol(Z)}", "D0_eV": d0 * 1e6, "scaled": False},
+                           spacings_in_width=width / d0)
+                why += f"; D0 fallback {a}{_symbol(Z)} ({d0 * 1e3:.4g} keV, unscaled): {width / d0:.1f} spacings"
+                if width < D.LEVEL_SPACINGS * d0:
+                    base = max(D.E_FLOOR_MEV, D.LEVEL_SPACINGS * d0 / D.AVERAGING_FRACTION)
     if row.get("range1_LRU") == "1" and row.get("range1_EH_eV"):
         det["endf_resolved_top_MeV"] = float(row["range1_EH_eV"]) * 1e-6  # flag only
     above = [(s.key, s.x[s.x >= base], s.y[s.x >= base], s.y_err[s.x >= base]) for s in sets
@@ -1288,12 +1308,13 @@ def _record(s: IntegralSet, limits: dict | None = None) -> serialize.Record:
     payload["error_roles"] = dict(s.roles)
     payload["norm_err_source"] = s.norm_err_source
     payload["norm_group"] = norm_group(s)
-    payload["normalization_components"] = [{"group": g, "fraction": float(f), "reason": w}
-                                           for g, f, w in (s.norm_components or [(norm_group(s), s.norm_err, "")])]
+    payload["normalization_components"] = [
+        {"group": c[0], "fraction": float(c[1]), "reason": c[2], **(c[3] if len(c) > 3 else {"kind": "scale"})}
+        for c in (s.norm_components or [(norm_group(s), s.norm_err, "")])]
     payload["composition"] = s.composition
     if s.subentry in D.RUN_CONFIGURATION:
         payload["run_configuration"] = dict(D.RUN_CONFIGURATION[s.subentry])
-    if s.entry in D.ENERGY_SYSTEMATIC:
+    if s.entry in D.ENERGY_SYSTEMATIC and not D.ENERGY_SYSTEMATIC_AS_SHAPE_ONLY:
         e0, e1, f1, why = D.ENERGY_SYSTEMATIC[s.entry]
         payload["energy_dependent_systematic"] = {"form": "linear above E0", "E0_MeV": e0, "E1_MeV": e1,
                                                   "fraction_at_E1": f1, "correlated": "within the set",
@@ -1425,6 +1446,19 @@ def apply_selection(records) -> list[str]:
                 out |= x > hi
             log.append(f"point range {key} ({p['target']}): default use only in [{lo}, {hi}] MeV ({int(out.sum())} of "
                        f"{x.size} points outside): {why}")
+        rng = D.DEFAULT_USE_E_RANGE_BY_TARGET.get(tuple(r.target))
+        if rng is not None and p["sector"] == "neutron_total":  # review C (1): 208Pb below 1.5 MeV
+            (lo, hi), why = rng
+            old = sel.get("default_use_e_range_MeV")
+            if old:
+                lo = max(x for x in (lo, old[0]) if x is not None) if (lo is not None or old[0] is not None) else None
+                hi = min(x for x in (hi, old[1]) if x is not None) if (hi is not None or old[1] is not None) else None
+            sel["default_use_e_range_MeV"] = [lo, hi]
+            sel["reasons"].append(why)
+        if sub in D.HOLDOUT_SHAPE_ONLY:  # review C (7)
+            sel["default_use"] = "holdout_only"
+            sel["shape_only"] = True
+            sel["reasons"].append(D.HOLDOUT_SHAPE_ONLY[sub])
         if sub in D.SET_ASIDE:
             sel["default_use"] = False
             sel["reasons"].append(D.SET_ASIDE[sub])

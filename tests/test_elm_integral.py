@@ -390,3 +390,11 @@ def test_rapaport_enrichment_from_the_paper():
         sub = f"108170{k:02d}"
         assert sub not in D.ENRICHMENT_NOT_FOUND
         assert D.COMPOSITION_OVERRIDES[sub]["lower_bound"] == 0.90
+
+
+def test_d0_fallback_for_48ca():
+    """Review C (1): 48Ca has no RIPL-3 D0: the nearest-A even-even Ca D0, unscaled, flagged in limit_details."""
+    assert not ic.resonance_table()[(48, 20)].get("D0_eV")
+    v, why, det = ic.low_energy_limit((48, 20), [])
+    fb = det["D0_fallback"]
+    assert fb["from"] == "44Ca" and fb["scaled"] is False and "fallback" in why

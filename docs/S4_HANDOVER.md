@@ -122,3 +122,12 @@ Add a test for each fix, then rerun `run_all.slurm`, commit in logical pieces, a
 - **Next:** Kyle's I(E) decision (energy-dependent averaging width, low-energy Sn); D-7 (merge nnd main 33dad7c,
   apply `ANGULAR_SELECTION`, `ANGULAR_ERRORS`, `PN_HIGH_ENERGY` after the D-6 model checks, split manifest into the
   snapshot), then stop for review before publishing a snapshot.
+
+## Review C interim fixes (12-10)
+
+Applied as switches (`docs/S4_SELECTION.md`, last section): 208Pb 10 keV-1.5 MeV not used by default; D0 fallback
+(48Ca -> 44Ca, unscaled, flagged); Pruitt water samples set aside; Pruitt drift as a shape component only
+(`PRUITT_HIGH_E_FRACTION` 0.09 / 0.05); Harvey 13766 groups per subentry; C0136002 D-7 rule; Finlay 13569012 hold-out
+shape-only 3 %; 13569010 caveat; split v2 (anchors, capped points, entry keys across corpora). Open: 13735 (ORELA
+208Pb, 47 % of stage-1 heavy sigma_tot points) is held out by the seeded draw; pin it as an anchor? The x4i3 fix
+waits on Kyle (review C recommends fixing x4i3 and rebuilding the index).

@@ -1,20 +1,23 @@
-"""Entry-level train / hold-out split (stage-4 item D-2).
+"""Entry-level train / hold-out split (stage-4 item D-2; revised after review C).
 
-Whole normalisation groups go to training or hold-out, per sector, so that no experiment's normalisation is shared
-between the two; inside each sector the groups are balanced by stratum (A tier x energy band). The assignment is
-deterministic (a seeded hash orders the groups) and is written as a split manifest that travels with the snapshot.
+Whole normalisation groups go to training or hold-out, one decision per group across every corpus and sector (an
+EXFOR entry measured in several sectors is one experiment), balanced by stratum (sector x A tier x energy band) and
+deterministic (a seeded hash orders the groups). The manifest travels with the snapshot.
 
 Rules (``assign``):
 
-- unit: the record's ``norm_group`` (integral sectors), else its EXFOR entry (angular sectors: one entry is one
-  experiment's normalisation in the ELM corpora);
+- unit: the record's ``norm_group`` (integral sectors: the entry, or entry/target or the subentry where the authors'
+  normalisations differ), else its EXFOR entry; one key across corpora and sectors;
+- anchors are pinned to training, never drawn: groups containing an entry of ``ANCHOR_ENTRIES`` or a subentry of
+  ``anchor_subentries()`` (the 12C / 16O / 28Si evaluation-set members, Finlay 40Ca);
 - records whose ``selection.default_use`` is ``"holdout_only"`` fix their group to hold-out; ``False`` leaves the
-  record out of the split (it is listed as ``excluded``); records without a selection block count as usable;
-- stratum of a group: (A tier, energy band) of the majority of its points; A tiers ``A_TIERS`` (12C is its own tier,
-  D-2), energy bands ``E_BANDS``;
-- in each (sector, stratum), groups in seeded-hash order go to hold-out until the hold-out share of the stratum's
-  points reaches ``fraction``; a stratum with a single group, or a group that would take the hold-out above
-  ``max_fraction`` of the stratum's points, stays in training (so every stratum keeps training data).
+  record out of the split (listed as ``excluded``); records without a selection block count as usable;
+- stratum of a group: (sector, A tier, energy band) of the majority of its points; A tiers ``A_TIERS`` (12C its own
+  tier), energy bands ``E_BANDS``;
+- the draw counts capped points (``min(points, POINT_CAP)`` per group) so one dense TOF set does not decide a
+  stratum: in each stratum, free groups in seeded-hash order go to hold-out until the hold-out share of the capped
+  points reaches ``fraction``; a group that would take it above ``max_fraction``, or the only free group, stays in
+  training.
 """
 from __future__ import annotations
 
@@ -68,62 +71,93 @@ def _hash(seed: str, key: str) -> str:
     return hashlib.sha256(f"{seed}/{key}".encode()).hexdigest()
 
 
-def assign(records, fraction: float = FRACTION, max_fraction: float = MAX_FRACTION, seed: str = SEED) -> dict:
+#: capped points per group in the draw (review C: the point-weighted draw was dominated by dense ORELA sets)
+POINT_CAP = 100
+#: entries pinned to training (review C): 14269 Shane (the only 48Ca sigma_tot above 10 MeV; 40Ca above 80 MeV)
+ANCHOR_ENTRIES = {"14269"}
+
+
+def anchor_subentries() -> set[str]:
+    """Evaluation-set members (12C, 16O, 28Si) and Finlay 40Ca (13569010): pinned to training (review C)."""
+    from . import elm_integral as D
+
+    subs = set(D.EVAL_12C_MEMBERS) | {"13569010"}
+    for spec_ in D.EVAL_SETS.values():
+        subs |= set(spec_["members"])
+    return subs
+
+
+def assign(records, fraction: float = FRACTION, max_fraction: float = MAX_FRACTION, seed: str = SEED,
+           anchors: set[str] | None = None) -> dict:
     """records: iterable of (sector, corpus, target (A, Z), payload). Returns the split manifest dict."""
-    groups: dict = defaultdict(lambda: {"records": [], "points": defaultdict(int), "fixed": None, "targets": set()})
+    anchors = anchor_subentries() if anchors is None else anchors
+    groups: dict = defaultdict(lambda: {"records": [], "points": defaultdict(int), "fixed": None, "targets": set(),
+                                        "anchor": False, "cs": defaultdict(lambda: [0, 0])})
     excluded = []
     for sector, corpus, (A, Z), r in records:
         sel = r.get("selection", {})
         use = sel.get("default_use", True)
-        key = r["EXFORAccessionNumber"] + (f"#{r['pointer']}" if r.get("pointer") else "") + (
+        sub = r["EXFORAccessionNumber"]
+        key = sub + (f"#{r['pointer']}" if r.get("pointer") else "") + (
             f"@{r['energy']:g}" if r.get("energy") is not None else "")
         if use is False:
             excluded.append(f"{corpus}/{sector}/{key}")
             continue
-        g = groups[(sector, corpus, group_of(r))]
-        g["records"].append(key)
+        g = groups[group_of(r)]
+        g["records"].append(f"{corpus}/{sector}/{key}")
         g["targets"].add(f"{A}-{Z}")
         tier = a_tier(A, Z)
+        g["cs"][f"{corpus}/{sector}"][0] += 1
+        g["cs"][f"{corpus}/{sector}"][1] += len(r["data"]["x"])
         for e in _energies(r):
-            g["points"][(tier, e_band(e))] += 1
+            g["points"][(sector, tier, e_band(e))] += 1
         if use == "holdout_only":
             g["fixed"] = "holdout"
+        if sub in anchors or sub[:5] in ANCHOR_ENTRIES:
+            g["anchor"] = True
     strata: dict = defaultdict(list)
     for k, g in groups.items():
         g["stratum"] = max(g["points"].items(), key=lambda kv: kv[1])[0]
         g["n_points"] = int(sum(g["points"].values()))
-        strata[(k[0], k[1], g["stratum"])].append(k)
-    for (sector, corpus, stratum), keys in strata.items():
-        free = [k for k in keys if groups[k]["fixed"] is None]
-        total = sum(groups[k]["n_points"] for k in free)
-        held = 0
+        strata[g["stratum"]].append(k)
+    for stratum, keys in strata.items():
+        label = "/".join(stratum)
         for k in keys:
             if groups[k]["fixed"]:
                 groups[k]["split"], groups[k]["why"] = "holdout", "selection.default_use = holdout_only"
-        for k in sorted(free, key=lambda k: _hash(seed, "/".join(k))):
-            n = groups[k]["n_points"]
+            elif groups[k]["anchor"]:
+                groups[k]["split"], groups[k]["why"] = "train", "anchor (pinned to training)"
+        free = [k for k in keys if groups[k]["fixed"] is None and not groups[k]["anchor"]]
+        cap = {k: min(groups[k]["n_points"], POINT_CAP) for k in free}
+        total = sum(cap.values()) + sum(min(groups[k]["n_points"], POINT_CAP) for k in keys
+                                        if groups[k]["anchor"] and not groups[k]["fixed"])
+        held = 0
+        for k in sorted(free, key=lambda k: _hash(seed, k)):
+            n = cap[k]
             if len(free) > 1 and held < fraction * total and held + n <= max_fraction * total:
-                groups[k]["split"], groups[k]["why"] = "holdout", f"stratum {stratum}: seeded draw"
+                groups[k]["split"], groups[k]["why"] = "holdout", f"stratum {label}: seeded draw"
                 held += n
             else:
                 groups[k]["split"] = "train"
-                groups[k]["why"] = ("only group of its stratum" if len(free) == 1 else
-                                    f"stratum {stratum}: hold-out share reached" if held >= fraction * total else
-                                    f"stratum {stratum}: would exceed max_fraction")
-    out_groups: dict = defaultdict(dict)
+                groups[k]["why"] = ("only free group of its stratum" if len(free) == 1 else
+                                    f"stratum {label}: hold-out share reached" if held >= fraction * total else
+                                    f"stratum {label}: would exceed max_fraction")
+    out_groups: dict = {}
     counts: dict = defaultdict(lambda: defaultdict(lambda: {"groups": 0, "records": 0, "points": 0}))
-    for (sector, corpus, name), g in sorted(groups.items()):
-        out_groups[f"{corpus}/{sector}"][name] = {
-            "split": g["split"], "why": g["why"], "stratum": list(g["stratum"]), "n_points": g["n_points"],
-            "targets": sorted(g["targets"]), "records": sorted(g["records"])}
-        c = counts[f"{corpus}/{sector}"][g["split"]]
-        c["groups"] += 1
-        c["records"] += len(g["records"])
-        c["points"] += g["n_points"]
-    return {"version": 1, "seed": seed, "fraction": fraction, "max_fraction": max_fraction,
+    for name, g in sorted(groups.items()):
+        out_groups[name] = {"split": g["split"], "why": g["why"], "stratum": list(g["stratum"]),
+                            "n_points": g["n_points"], "anchor": g["anchor"], "targets": sorted(g["targets"]),
+                            "records": sorted(g["records"])}
+        for cs, (nrec, npts) in g["cs"].items():
+            c = counts[cs][g["split"]]
+            c["groups"] += 1
+            c["records"] += nrec
+            c["points"] += npts
+    return {"version": 2, "seed": seed, "fraction": fraction, "max_fraction": max_fraction, "point_cap": POINT_CAP,
+            "anchor_entries": sorted(ANCHOR_ENTRIES), "anchor_subentries": sorted(anchors),
             "rules": __doc__.split("Rules (``assign``):")[1].strip(),
             "a_tiers": [list(t) for t in A_TIERS], "e_bands_MeV": [list(b) for b in E_BANDS],
-            "counts": json.loads(json.dumps(counts)), "excluded": sorted(excluded), "groups": dict(out_groups)}
+            "counts": json.loads(json.dumps(counts)), "excluded": sorted(excluded), "groups": out_groups}
 
 
 def corpus_records(data_dir: Path, corpora=("elm", "elm_light"), sectors=None):

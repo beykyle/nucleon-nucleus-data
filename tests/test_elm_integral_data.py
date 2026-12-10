@@ -30,7 +30,9 @@ def test_every_record_has_a_selection_block():
         if sel["default_use"] is not True:
             assert sel["reasons"], (path, r["EXFORAccessionNumber"])
         if r["composition"]["kind"] == "unknown" and D.EXCLUDE_UNKNOWN_COMPOSITION:
-            assert sel["default_use"] is False
+            # review C (7): a hold-out shape-only set is not training either
+            assert sel["default_use"] is False or (r["EXFORAccessionNumber"] in D.HOLDOUT_SHAPE_ONLY
+                                                   and sel["default_use"] == "holdout_only")
 
 
 def test_flagged_keys_match_records_and_carry_the_flag():
@@ -120,7 +122,7 @@ def test_known_compositions_are_used_and_weights_resolve():
     for path, r in records(("neutron_total", "proton_reaction")):
         kind = r["composition"]["kind"]
         if kind == "unknown":
-            assert r["selection"]["default_use"] is False
+            assert r["selection"]["default_use"] is False or r["EXFORAccessionNumber"] in D.HOLDOUT_SHAPE_ONLY
             continue
         if r["selection"]["default_use"] is True:
             w = C.weights(r, min_fraction=D.CALIBRATION_MIN_FRACTION, remainder=D.CALIBRATION_REMAINDER)
@@ -157,7 +159,7 @@ def test_16o_28si_evaluation_sets_and_pruitt_water_components():
         for sub, note in spec_["flags"].items():
             assert note in recs[sub]["selection"]["flags"]
     for p, r in records(("neutron_total",)):
-        comps = r["normalization_components"]
+        comps = [c for c in r["normalization_components"] if c["kind"] == "scale"]
         assert r["data"]["systematic_normalization_error"] == pytest.approx(
             float(np.sqrt(sum(c["fraction"] ** 2 for c in comps))))
         if r["EXFORAccessionNumber"] in D.NORM_COMPONENTS:
@@ -168,19 +170,55 @@ def test_16o_28si_evaluation_sets_and_pruitt_water_components():
 
 
 def test_pruitt_energy_systematic_and_run_configuration():
-    """Pruitt 2020 (12-10): energy-dependent systematic above 100 MeV in y_err_sys_point; run configuration metadata."""
+    """Pruitt 2020 / review C (3): the > 100 MeV drift only as a correlated shape component per run configuration
+    (switch PRUITT_HIGH_E_FRACTION, 0.09 or the paper's 0.05), not in y_err; run configuration metadata."""
     e0, e1, f1, _ = D.ENERGY_SYSTEMATIC["14661"]
+    assert f1 == D.PRUITT_HIGH_E_FRACTION and D.PRUITT_HIGH_E_FRACTION in (0.09, 0.05)
     seen = 0
     for p, r in records(("neutron_total",)):
         if not r["EXFORAccessionNumber"].startswith("14661"):
             continue
         seen += 1
-        x, y = np.asarray(r["data"]["x"]), np.abs(np.asarray(r["data"]["y"]))
-        sp, ey = np.asarray(r["data"]["y_err_sys_point"], float), np.asarray(r["data"]["y_err"], float)
-        hi = x >= e1 - 5
-        want = f1 * np.clip((x - e0) / (e1 - e0), 0, None) * y
-        assert np.all(sp[hi] >= want[hi] * (1 - 1e-9)) and np.all(ey >= want * (1 - 1e-9))
-        assert r["energy_dependent_systematic"]["fraction_at_E1"] == f1
-        if r["EXFORAccessionNumber"] in D.RUN_CONFIGURATION:
-            assert r["run_configuration"]["group"] == D.RUN_CONFIGURATION[r["EXFORAccessionNumber"]]["group"]
+        shape = [c for c in r["normalization_components"] if c["kind"] == "shape"]
+        assert len(shape) == 1 and shape[0]["fraction_at_E1"] == f1 and shape[0]["group"].endswith("/high_energy_drift")
+        rc = r.get("run_configuration", {}).get("group", "14661/config_not_stated")
+        assert shape[0]["group"] == f"{rc}/high_energy_drift"
+        assert "energy_dependent_systematic" not in r and "not in y_err" in r["error_model"]
     assert seen >= 8
+
+
+def test_review_c_interim_switches():
+    """Review C: 208Pb below 1.5 MeV not used by default; Pruitt water samples set aside; Harvey 13766 groups per
+    subentry; Finlay 13569012 hold-out shape-only at 3 %; 13569010 caveat flagged."""
+    (lo, hi), _ = D.DEFAULT_USE_E_RANGE_BY_TARGET[(208, 82)]
+    for p, r in records(("neutron_total",), ("elm",)):
+        sub = r["EXFORAccessionNumber"]
+        if p.stem == "Pb_208":
+            assert r["selection"]["default_use_e_range_MeV"][0] >= lo
+        if sub.startswith("13766"):
+            assert r["norm_group"] == sub
+        if sub == "13569012":
+            assert r["selection"]["default_use"] == "holdout_only" and r["selection"]["shape_only"]
+            assert r["data"]["systematic_normalization_error"] == 0.03
+    for p, r in records(("neutron_total",), ("elm_light",)):
+        sub = r["EXFORAccessionNumber"]
+        if sub.startswith("13766"):
+            assert r["norm_group"] == sub
+        if sub in ("14661010", "14661009"):
+            assert r["selection"]["default_use"] is (not D.PRUITT_WATER_HOLDOUT)
+    assert "13569010" in D.FLAGGED
+
+
+def test_c0136002_missing_stat_errors_rule():
+    """Review C (5): the forward points of C0136002 have no ERR-S in EXFOR; the D-7 rule gives them the set's median
+    relative ERR-S (flagged)."""
+    from nn_corpora import errors
+
+    angles, rule, flag = D.ANGULAR_MISSING_ERRORS["C0136002"]
+    (ds,) = [v for k, v in errors.entry_data_sets("C0136").items() if k[1] == "C0136002"]
+    lab = list(ds.labels)
+    ia, ie, iy = lab.index("ANG"), lab.index("ERR-S"), lab.index("DATA")
+    blank = sorted(r[ia] for r in ds.data if not r[ie])
+    assert blank == list(angles) and "median" in rule and flag
+    rel = [r[ie] / r[iy] for r in ds.data if r[ie]]
+    assert len(rel) >= 2 and np.median(rel) > 0

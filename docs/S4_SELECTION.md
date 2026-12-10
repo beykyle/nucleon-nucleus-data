@@ -96,3 +96,17 @@ These supersede rows above where they differ. Switches in `elm_integral` (each o
 | Pruitt water samples 14661010 (16O), 14661009 (18O) (Kyle 12-10) | `NORM_COMPONENTS` (empty), `WATER_TERM = None`, `FLAGGED` | used with the entry term `14661` (1 %) only; the offset against the 16O members is -5.6 %, larger than the paper's 2-3 % (p. 6, Fig. 8), so by Kyle's rule no water term is applied: flagged, pending Kyle. Every record carries `normalization_components` (one per group; a shared group name correlates) |
 | Pruitt 14661 above 100 MeV (Pruitt PRC 102, 034601, read 12-10) | `ENERGY_SYSTEMATIC` | 0 at 100 MeV, linear to 9 % at 300 MeV, in y_err and `y_err_sys_point` (correlated within the set); sized from the corpus: Pruitt natC/natSn/natPb/natNi vs Finlay/Abfalterer fall 7–10 % below their 5–50 MeV level at 250–300 MeV (paper: ~5 %) |
 | Pruitt run configurations | `RUN_CONFIGURATION` | `run_configuration` metadata: `14661/sn_o` (Sn, O, water; 2554 cm, 228.1 ns), `14661/ni_rh` (2709 cm, 159.7 ns); C and Pb not stated |
+
+## Review C interim fixes (12-10; each a one-line switch)
+
+| what | where | effect |
+|---|---|---|
+| 208Pb 10 keV–1.5 MeV | `DEFAULT_USE_E_RANGE_BY_TARGET` | written, not used by default (`default_use_e_range_MeV = [1.5, null]`): the ORELA sets differ 23 % at 0.51 MeV at I = 0.5 MeV; until the I(E) = f·E diagnostic. Other heavy limits unchanged |
+| D0 fallback (48Ca) | `D0_FALLBACK_NEAREST_EVEN_EVEN` | nearest-A even-even isotope of the element with a RIPL-3 D0 (48Ca → 44Ca, 24.1 keV), unscaled, recorded in `limit_details.D0_fallback`; no level-density scaling assumed |
+| Pruitt water 14661010, 14661009 | `PRUITT_WATER_HOLDOUT` (`SET_ASIDE`) | `default_use: false` until Kyle decides: −4 to −5 % vs Finlay at 20–100 MeV (5–20: 0.941, 20–100: 0.962, 100–300: 0.951) |
+| Pruitt > 100 MeV drift | `PRUITT_HIGH_E_FRACTION = 0.09` (alternative 0.05, the paper), `ENERGY_SYSTEMATIC_AS_SHAPE_ONLY` | only a correlated shape component `<run configuration>/high_energy_drift` in `normalization_components` (`kind: shape`); not in y_err |
+| Harvey 13766002 / 003 | `NORM_GROUP_BY_SUBENTRY` | separate normalisation groups (different runs and thicknesses) |
+| C0136002 forward points (0.30°, 4.05°) | `ANGULAR_MISSING_ERRORS` | D-7 rule: the set's median relative ERR-S, flagged |
+| Finlay 13569012 | `HOLDOUT_SHAPE_ONLY`, `AUTHOR_NORM` 3 % | `default_use: holdout_only`, `shape_only: true` |
+| Finlay 13569010 | `FLAGGED` | caveat: "corrected for uncertain isotopic composition" (+2 %), read under the ≥ natural rule |
+| D-2 split v2 | `nn_corpora.split` | anchors pinned to training (14269, Finlay 40Ca, 12C/16O/28Si members); capped points (100 per group) in the draw; one group key across corpora and sectors |
