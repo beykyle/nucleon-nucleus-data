@@ -471,7 +471,7 @@ def test_thickness_overrides_and_thin_preferred_rule():
     """A-K review: 20302008 is ~0.1 atoms/b (9.984 is b/atom); 12715003 uses the carbon samples, not CH2. The
     thin-preferred rule compares stated thickness among USED siblings with overlapping energies."""
     assert D.THICKNESS_OVERRIDE["20302008"]["atoms_per_b"] == pytest.approx(0.1002, abs=1e-3)
-    assert D.THICKNESS_OVERRIDE["12715003"]["atoms_per_b"] == 4.91
+    assert D.THICKNESS_OVERRIDE["12715003"]["atoms_per_b"] == pytest.approx(0.3125)
 
     class R:
         def __init__(self, sub, n, x, use=True, rng=None):
@@ -530,3 +530,18 @@ def test_unique_coverage_check():
     assert ic.unique_coverage([a, full], a, a.payload["data"]["x"]) == []
     gaps = ic.unique_coverage([a, part, unused], a, a.payload["data"]["x"])
     assert gaps and gaps[0][0] >= 25 * 0.8 and gaps[-1][1] >= 32
+
+
+def test_review_1210_rebuild_switches():
+    """Review of the rebuild (12-10): Cierjacks <= 18 MeV, 22027002 dropped, one Weigmann natMg set, b/atom readings,
+    'X AND Y atoms/b', author self-shielding correction (12853), Zircaloy note, silent carbons, Pruitt flag."""
+    assert D.CIERJACKS_MAX_MEV == 18.0 and D.DEFAULT_USE_E_RANGE["20742002"][0] == (None, 18.0)
+    assert "99.3 %" in D.SET_ASIDE["22027002"]
+    assert D.WEIGMANN_MG_KEEP == "10791002" and D.DEFAULT_USE_E_RANGE["10791010"][0][0] > 39.8
+    assert D.THICKNESS_OVERRIDE["12715003"]["all_atoms_per_b"] == [pytest.approx(0.2037, abs=1e-4), 0.3125]
+    th = ic.sample_thickness("NATURAL ZIRCONIUM WITH THICKNESSES OF 0.0646 AND 0.1649 ATOMS/BARN")
+    assert th["all_atoms_per_b"] == [0.0646, 0.1649] and th["atoms_per_b"] == 0.1649
+    assert "SELF-SHIELDING" in D.AUTHOR_SELF_SHIELDING_CORRECTED["12853"]
+    assert all(D.COMPOSITION_OVERRIDES[s]["kind"] == "compound" for s in ("10225015", "10225016", "10225017"))
+    assert D.ISOTOPE_CODED["O0475002"]["action"] == D.ISOTOPE_CODED["O0732002"]["action"] == "natural"
+    assert "config_not_stated" in D.FLAGGED["14661014"] and not hasattr(D, "DROP_144SM_SIGMA_TOT")

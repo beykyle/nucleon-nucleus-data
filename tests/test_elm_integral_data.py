@@ -312,3 +312,32 @@ def test_kyle_1210_answers_in_the_written_data():
     # Perey natNi thin / thick pair: the thick sample still loses the resonance region
     (_, perey), = [v for v in seen["10342003"]]
     assert perey["selection"]["default_use_e_range_MeV"][0] == D.SELF_SHIELDING_S[-1][0]
+
+
+def test_review_1210_rebuild_in_the_written_data():
+    """Review of the rebuild (12-10), in the written data."""
+    from nn_corpora import elm_light
+
+    seen = set()
+    for path, r in records(("neutron_total",)):
+        sub = r["EXFORAccessionNumber"]
+        seen.add(sub)
+        comps = [c["group"] for c in r["normalization_components"]]
+        if sub.startswith("12853"):
+            assert not any(g.endswith("/self_shielding") for g in comps), sub
+            assert any(f.startswith("self_shielding_corrected_by_authors") for f in r["selection"]["flags"]), sub
+            assert not any(x.startswith("thicker sample") for x in r["selection"]["reasons"]), sub
+        if sub == "10791010":
+            assert r["selection"]["default_use_e_range_MeV"][0] > 39.8
+        if sub in ("10225015", "10225016", "10225017"):
+            assert r["composition"]["kind"] == "compound" and "Zircaloy" in r["composition"]["note"]
+    assert {"12853016", "10791010", "10225017"} <= seen
+    n = 0
+    for c in ("elm_light",):
+        for s in ("elastic_diff_xs", "elastic_diff_xs_direct"):
+            for path in sorted((spec.DATA_DIR / c / s).glob("*.json")):
+                for r in json.loads(path.read_text()):
+                    if r["EXFORAccessionNumber"] in elm_light.LAB_FRAME_HOLDOUT:
+                        assert r["selection"]["default_use"] is False
+                        n += 1
+    assert n >= 36

@@ -1242,7 +1242,6 @@ if SILENT_CO_AS_NATURAL:
                               "natural, X_0 file, composition weights)")
 
 # -- 144Sm sigma_tot dropped (every Macklin set; 13587003/007/008/009 in SET_ASIDE above); 88Sr set aside as before ---
-DROP_144SM_SIGMA_TOT = True
 
 # -- high-energy drift: Pruitt 9 % per run configuration, LANSCE analog family (Finlay / Abfalterer) 5 % ----------------
 HIGH_E_DRIFT_FRACTION_PRUITT = 0.09
@@ -1302,7 +1301,7 @@ AUTHOR_NORM["13569010"] = (0.03, "Finlay et al., PRC 47, 237 (1993), p. 241/243:
 #: Cierjacks 1980 (KfK) C / O: within +-0.7 % (C) and +1.5-2.3 % (O) of Finlay / Abfalterer / Pruitt to 18 MeV, then
 #: a progressive departure (C +2 % at 20-24, +3.5 % at 26-30, +4.7 % at 31-32 MeV, the last point +12 %; O -1 % to
 #: -3 % above 22 MeV, opposite sign): not only an edge artefact; trimmed to <= 20 MeV
-CIERJACKS_MAX_MEV = 20.0
+CIERJACKS_MAX_MEV = 18.0  # review 12-10: C already +1-1.6 % at 18-20 MeV
 if CIERJACKS_MAX_MEV is not None:
     for _s in ("20742002", "20742003"):
         DEFAULT_USE_E_RANGE[_s] = ((None, CIERJACKS_MAX_MEV), (
@@ -1361,3 +1360,46 @@ COVERAGE_CHECKED_TRIMS: dict[str, tuple[float, float, str]] = {
     "20742002": (CIERJACKS_MAX_MEV, 0.05, "Cierjacks 1980 C: +2 to +4.7 % vs Finlay / Abfalterer / Pruitt at 20-32 MeV"),
     "20742003": (CIERJACKS_MAX_MEV, 0.03, "Cierjacks 1980 O: -1 to -3 % vs Finlay at 22-32 MeV"),
 }
+
+
+# -- review of the rebuild (12-10), Kyle's rule "drop unless unique coverage, else trim or add a systematic" ------------
+SET_ASIDE["22027002"] = ("duplicate compilation of Weigmann et al. 1987 (PRC 36, 585; Geel, 0.07356 atoms/b): 99.3 % of "
+                         "its y values are identical to 22072010 (28Si evaluation member): dropped (review 12-10)")
+#: Weigmann 1976 natMg: 10791002 and 10791010 are not independent (identical y at every point below 0.1 MeV, 38-74 % at
+#: 0.1-2 MeV, run scatter ~1 sigma). 10791002 kept: its error budget is documented (ERR-S statistical, 3 % systematic
+#: correlated over the whole range, NE-110 detector, dead-time and background corrections, approved by Larson); 10791010
+#: (J. Harvey's CD) gives only an 'absolute uncertainty' (default 5 % normalisation). 10791010 used only where
+#: 10791002 has no points (its energies above 10791002's last point)
+WEIGMANN_MG_KEEP = "10791002"
+WEIGMANN_MG_002_MAX_MEV = 39.807
+DEFAULT_USE_E_RANGE["10791010"] = ((WEIGMANN_MG_002_MAX_MEV + 1e-6, None), (
+    "Weigmann 1976 natMg: not independent of 10791002 (identical y below 0.1 MeV, 38-74 % identical at 0.1-2 MeV); "
+    "10791002 kept (documented error budget); 10791010 used only above 10791002's range (review 12-10)"))
+#: Poenitz & Whalen (12853001 CORRECTION): 'corrected for dead-time, background and resonance self-shielding': no
+#: extra self-shielding mode, no thin-sample preference, flag kept (as other author corrections)
+AUTHOR_SELF_SHIELDING_CORRECTED: dict[str, str] = {
+    "12853": "EXFOR 12853001 CORRECTION: 'THE DATA WERE CORRECTED FOR DEAD-TIME, BACKGROUND AND RESONANCE "
+             "SELF-SHIELDING' (Poenitz & Whalen)"}
+#: 12715003: the SAMPLE values are b/atom (same misreading as 20302008): C 4.91 and 3.20 b/atom -> 0.204 and 0.3125
+#: atoms/b (2.54 cm diameter graphite cylinders; CH2 19.23 / 12.83 and CH 8.10 / 6.50 are b/atom too)
+THICKNESS_OVERRIDE["12715003"] = {
+    "atoms_per_b": round(1 / 3.20, 4), "all_atoms_per_b": [round(1 / 4.91, 4), round(1 / 3.20, 4)],
+    "source": "EXFOR 12715001 SAMPLE 'C 4.91 AND 3.20 ATOMS/B' read as inverse thicknesses (b/atom; as 20302008): "
+              "0.204 and 0.3125 atoms/b, the larger used (review 12-10; elm_integral.THICKNESS_OVERRIDE)"}
+#: Green 1973 natZr 10225015/016/017: Zircaloy (grade not stated); kept. Impact (inference): ~1.1 at.% Sn with
+#: sigma_Sn / sigma_Zr ~ 1.1-1.3 and ~0.4 at.% Fe / Cr / Ni at ~0.5-0.7 sigma_Zr: |bias| <~ 0.3 %
+for _s in ("10225015", "10225016", "10225017"):
+    COMPOSITION_OVERRIDES[_s] = {
+        "kind": "compound", "element_natural": True,
+        "note": "Zircaloy (EXFOR SAMPLE 'Zircalloy sample'; grade not stated; Zircaloy-2/4 ~98.2 % Zr, 1.2-1.7 % Sn, "
+                "0.1-0.2 % Fe, 0.1 % Cr, <= 0.05 % Ni by mass); the other elements are not subtracted; estimated "
+                "bias <~ 0.3 % (inference)",
+        "other_elements": "Sn ~1.5 %, Fe ~0.2 %, Cr ~0.1 %, Ni <= 0.05 % (by mass, typical Zircaloy), not subtracted"}
+# the silent carbons of the set-aside Meyer / Gooding entries: natural, for consistency (still set aside)
+_ic("natural", "O0475002 O0732002", "carbon coded 12C, composition not stated: silent carbon sample, natural "
+                                   "(Kyle 12-10; the sets stay set aside)")
+#: Pruitt C / Pb (14661014 / 015) carry their own 9 % drift mode (group 14661/config_not_stated): the paper does not
+#: give their run configuration
+for _s in ("14661014", "14661015"):
+    FLAGGED[_s] = ("Pruitt run configuration not stated in the paper: own 9 % high-energy drift mode "
+                   "14661/config_not_stated (review 12-10; for Kyle)")

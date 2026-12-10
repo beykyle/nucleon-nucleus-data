@@ -230,6 +230,7 @@ def main() -> None:
         # the evaluations write_sector applies (both idempotent), applied here so the report counts what is written
         n0 = len(res.records)
         res.records = elm_evaluation.apply(author_errors.apply(res.records, CORPUS, sector), CORPUS, sector)
+        elm_light.mark_lab_frame_holdout(res.records)  # review 12-10: new lab-frame sets held out
         if len(res.records) < n0:
             res.dropped.append(f"{n0 - len(res.records)} record(s) removed by the author-error / ELM evaluations")
         print(compact_summary(res), flush=True)

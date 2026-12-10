@@ -1103,6 +1103,7 @@ def _composition(s: IntegralSet) -> dict:
 
 _NUM = r"(\d+(?:\.\d*)?|\.\d+)"
 _THICK_N = re.compile(_NUM + r"\s*(?:\+-?\s*[\d.]+\s*)?(?:atoms?|nuclei|nucleii|at\.?)\s*/\s*(?:b\b|barn)", re.I)
+_THICK_AND = re.compile(_NUM + r"\s+AND\s+" + _NUM + r"\s*(?:atoms?|nuclei|nucleii|at\.?)\s*/\s*(?:b\b|barn)", re.I)
 _THICK_INV = re.compile(_NUM + r"\s*(?:\+-?\s*[\d.]+\s*)?b(?:arns?)?\s*/\s*(atoms?|at\b|molecules?)", re.I)
 _THICK_CM2 = re.compile(_NUM + r"\s*[x*]\s*10\s*\*\*\s*\(?(\d+)\)?\s*(?:atoms?|nuclei|nucleii)\s*/\s*"
                         r"(?:sq\.?\s*cm|cm\s*\*?\*?\s*2)", re.I)
@@ -1113,6 +1114,8 @@ def sample_thickness(text: str) -> dict:
     atoms/cm2". Several samples: all values, the largest used for the shielding estimate. {"atoms_per_b": None,
     "source": "not stated"} otherwise (g/cm2 and lengths are not converted)."""
     vals = []
+    for m in _THICK_AND.finditer(text):  # "X AND Y ATOMS/BARN" (two samples, one unit)
+        vals.append(float(m.group(1)))
     for m in _THICK_N.finditer(text):
         vals.append(float(m.group(1)))
     for m in _THICK_INV.finditer(text):
@@ -1510,7 +1513,10 @@ def _record(s: IntegralSet, limits: dict | None = None) -> serialize.Record:
         th = dict(D.THICKNESS_OVERRIDE[s.subentry]) if s.subentry in D.THICKNESS_OVERRIDE else sample_thickness(s.sample)
         payload["sample_thickness"] = th
         smooth = (payload.get("regions") or {}).get("smooth_min_MeV", 3.0)
-        ss = self_shielding(s.x, s.y, th, smooth) if D.SELF_SHIELDING else None
+        ss_corr = D.AUTHOR_SELF_SHIELDING_CORRECTED.get(s.entry)
+        if ss_corr:
+            payload["self_shielding_corrected_by_authors"] = ss_corr
+        ss = self_shielding(s.x, s.y, th, smooth) if D.SELF_SHIELDING and not ss_corr else None
         if ss is not None:
             payload["normalization_components"].append({"group": f"{s.subentry}/self_shielding", "reason": (
                 "resonance-region self-shielding: tau(E) s(E)" + ("" if th["atoms_per_b"] else
@@ -1603,6 +1609,8 @@ def _thicker_samples(records) -> dict[str, str]:
     for r in records:
         p = r.payload
         if p["sector"] != "neutron_total" or p.get("selection", {}).get("default_use") is not True:
+            continue
+        if p["EXFORAccessionNumber"][:5] in D.AUTHOR_SELF_SHIELDING_CORRECTED:  # review 12-10: authors corrected it
             continue
         th = p.get("sample_thickness") or {}
         n = th.get("atoms_per_b")
@@ -1789,6 +1797,8 @@ def apply_selection(records) -> list[str]:
         corr = p["composition"].get("composition_corrected_by_authors")
         if corr:
             sel["flags"].append(f"composition_corrected_by_authors: {corr['source']}: '{corr['quote']}'")
+        if p.get("self_shielding_corrected_by_authors"):
+            sel["flags"].append(f"self_shielding_corrected_by_authors: {p['self_shielding_corrected_by_authors']}")
         ren = p["composition"].get("renormalised_by_authors")
         if ren:
             sel["flags"].append(f"renormalised_by_authors: {ren['source']}: '{ren['quote']}'")

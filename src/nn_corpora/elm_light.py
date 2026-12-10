@@ -618,3 +618,23 @@ def near_duplicates(records) -> list[tuple[str, str]]:
                                       f"({len(a['data']['x'])} pts) vs {b['EXFORAccessionNumber']} "
                                       f"({len(b['data']['x'])} pts): {n} common angles, median |ratio-1| = {dev:.3f}"))
     return rows
+
+
+#: review of the x4i3-fix rebuild (12-10): newly readable angular sets in the LAB frame are held out of training
+#: (selection.default_use False) until the lab-frame handling is verified; angles and frames are not changed here
+LAB_FRAME_HOLDOUT: dict[str, str] = {
+    **{f"20007{k:03d}": "12C n elastic 0.5-2 MeV, lab frame (newly readable with the x4i3 fix)" for k in range(2, 33)},
+    "22075177": "12C n elastic 14.1 MeV, lab frame (newly readable with the x4i3 fix)",
+    "22075202": "28Si n elastic 14.1 MeV, lab frame (newly readable with the x4i3 fix)",
+    **{f"E0823{k:03d}": "28Si p elastic 45-60 MeV, lab frame (newly readable with the x4i3 fix)" for k in range(3, 7)},
+}
+
+
+def mark_lab_frame_holdout(records) -> None:
+    """selection.default_use False for LAB_FRAME_HOLDOUT records (the reader filters on it)."""
+    for r in records:
+        p = r.payload if hasattr(r, "payload") else r
+        why = LAB_FRAME_HOLDOUT.get(p.get("EXFORAccessionNumber"))
+        if why:
+            p["selection"] = {"default_use": False, "reasons": [
+                f"{why}: held out until the lab-frame handling is verified (review 12-10)"], "flags": []}

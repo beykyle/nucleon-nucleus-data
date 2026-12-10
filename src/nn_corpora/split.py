@@ -17,7 +17,8 @@ Rules (``assign``):
 - the draw counts capped points (``min(points, POINT_CAP)`` per group) so one dense TOF set does not decide a
   stratum: in each stratum, free groups in seeded-hash order go to hold-out until the hold-out share of the capped
   points reaches ``fraction``; a group that would take it above ``max_fraction``, or the only free group, stays in
-  training.
+  training. v3 (review 12-10, ``DRAW = "per_group_hash"``): each free group independently by its own seeded hash
+  (hold-out iff u(group) < fraction), so adding or removing groups does not move unrelated ones.
 """
 from __future__ import annotations
 
@@ -37,6 +38,14 @@ E_BANDS = ((0.0, 10.0), (10.0, 30.0), (30.0, 80.0), (80.0, 1e9))
 FRACTION = 0.2
 MAX_FRACTION = 0.4
 SEED = "s4-2026-12"
+#: "per_group_hash" (review 12-10): each free group goes to hold-out iff its own seeded hash u(group) < fraction (and
+#: it is not the only free group of its stratum and does not exceed max_fraction of the stratum's capped points): a
+#: group's role does not depend on which other groups exist. "sequential": the v2 cumulative fill in hash order
+DRAW = "per_group_hash"
+
+
+def _u(seed: str, key: str) -> float:
+    return int(_hash(seed, key)[:15], 16) / 16 ** 15
 
 
 def a_tier(A: int, Z: int) -> str:
@@ -133,6 +142,16 @@ def assign(records, fraction: float = FRACTION, max_fraction: float = MAX_FRACTI
         total = sum(cap.values()) + sum(min(groups[k]["n_points"], POINT_CAP) for k in keys
                                         if groups[k]["anchor"] and not groups[k]["fixed"])
         held = 0
+        if DRAW == "per_group_hash":
+            for k in free:
+                if len(free) > 1 and _u(seed, k) < fraction and cap[k] <= max_fraction * total:
+                    groups[k]["split"], groups[k]["why"] = "holdout", f"stratum {label}: per-group hash draw"
+                else:
+                    groups[k]["split"] = "train"
+                    groups[k]["why"] = ("only free group of its stratum" if len(free) == 1 else
+                                        f"stratum {label}: per-group hash draw" if _u(seed, k) >= fraction else
+                                        f"stratum {label}: would exceed max_fraction")
+            free = []
         for k in sorted(free, key=lambda k: _hash(seed, k)):
             n = cap[k]
             if len(free) > 1 and held < fraction * total and held + n <= max_fraction * total:
@@ -154,7 +173,7 @@ def assign(records, fraction: float = FRACTION, max_fraction: float = MAX_FRACTI
             c["groups"] += 1
             c["records"] += nrec
             c["points"] += npts
-    return {"version": 2, "seed": seed, "fraction": fraction, "max_fraction": max_fraction, "point_cap": POINT_CAP,
+    return {"version": 3 if DRAW == "per_group_hash" else 2, "draw": DRAW, "seed": seed, "fraction": fraction, "max_fraction": max_fraction, "point_cap": POINT_CAP,
             "anchor_entries": sorted(ANCHOR_ENTRIES), "anchor_subentries": sorted(anchors),
             "rules": __doc__.split("Rules (``assign``):")[1].strip(),
             "a_tiers": [list(t) for t in A_TIERS], "e_bands_MeV": [list(b) for b in E_BANDS],

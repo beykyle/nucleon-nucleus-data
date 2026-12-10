@@ -1,4 +1,6 @@
 """nn_corpora.split on mock records (D-2)."""
+import numpy as np
+
 from nn_corpora import split
 
 
@@ -11,7 +13,8 @@ def rec(sub, x, group=None, use=True, energy=None):
     return r
 
 
-def test_whole_groups_fixed_holdout_and_exclusions():
+def test_whole_groups_fixed_holdout_and_exclusions(monkeypatch):
+    monkeypatch.setattr(split, "DRAW", "sequential")  # the v2 cumulative fill: hold-out share within [f, max_f]
     recs = [("neutron_total", "elm", (208, 82), rec(f"X{k:04d}002", [1.0 + 0.5 * i for i in range(10)])) for k in range(10)]
     recs.append(("neutron_total", "elm", (208, 82), rec("X0000003", [7.0, 8.0])))  # same entry X0000 as X0000002
     recs.append(("neutron_total", "elm", (208, 82), rec("Y0001002", [6.0], use=False)))
@@ -47,3 +50,19 @@ def test_strata_and_single_group_stays_in_training():
     (g,) = m["groups"].values()
     assert g["split"] == "train" and g["stratum"] == ["elastic_diff_xs", "Ca", "30-80"]
     assert g["why"] == "only free group of its stratum"
+
+
+def test_per_group_hash_draw_is_stable_under_adding_groups():
+    """Review 12-10: a group's role does not depend on the other groups (per-group seeded hash)."""
+    from nn_corpora import split
+
+    def rec(sub, n=50):
+        return ("neutron_total", "elm", (208, 82), {"EXFORAccessionNumber": sub, "norm_group": sub[:5],
+                                                     "data": {"x": list(np.linspace(1, 9, n))}, "selection": {}})
+    base = [rec(f"{10000 + i}002") for i in range(40)]
+    m1 = split.assign(base, anchors=set())
+    m2 = split.assign(base + [rec(f"{20000 + i}002") for i in range(15)], anchors=set())
+    assert split.DRAW == "per_group_hash" and m1["version"] == 3
+    roles1 = {k: v["split"] for k, v in m1["groups"].items()}
+    assert all(m2["groups"][k]["split"] == r for k, r in roles1.items())
+    assert 0 < sum(r == "holdout" for r in roles1.values()) < 40
