@@ -34,7 +34,7 @@ from pathlib import Path
 import numpy as np
 
 from . import elm_integral as D
-from . import errors, serialize, x4text
+from . import errors, serialize, spec, x4text
 
 M_PROTON = 938.27208816  # MeV (CODATA 2018)
 U_MEV = 931.49410242  # MeV per u
@@ -121,6 +121,8 @@ class IntegralResult:
     flagged: list[str] = field(default_factory=list)
     records: list[serialize.Record] = field(default_factory=list)
     bibtex: dict = field(default_factory=dict)
+    #: sigma_tot: file target -> (low-energy limit MeV, reason, details) (low_energy_limit)
+    limits: dict = field(default_factory=dict)
 
     def summary(self) -> str:
         n_pts = sum(len(r.payload["data"]["x"]) for r in self.records)
@@ -175,6 +177,54 @@ def index_candidates(sector: str, targets) -> dict[tuple[str, str], dict]:
             if rx in reactions and not suffix.isdigit():
                 out.setdefault((sub, ptr.strip()), dict(target=None, reaction=rx, index_quantity=q, compound=tg))
     return out
+
+
+_RAW_RX = re.compile(r"\((\d+)-([A-Z]+)-(\d+)(?:-[A-Z]+)?\(([A-Z]),(TOT|NON|R|ABS|INT)\)")
+
+
+@lru_cache(maxsize=1)
+def raw_reactions() -> dict[str, list[tuple[int, int, str, str]]]:
+    """{subentry: [(A, Z, projectile, process), ...]} from the REACTION fields of every raw .x4 file (design section 9
+    step 5): catches subentries the x4i3 index does not list. Only REACTION (not MONITOR, which often names C(n,tot))."""
+    out: dict[str, list] = {}
+    for path in sorted(Path(x4text.x4_dir()).glob("*/*.x4")):
+        sub, in_rx = None, False
+        for line in path.read_text(errors="replace").splitlines():
+            if line.startswith("SUBENT"):
+                sub = line[14:22].strip()
+                continue
+            key = line[:11].strip()
+            if key:
+                in_rx = key == "REACTION"
+            if not in_rx or sub is None or line.startswith(("ENDBIB", "NOCOMMON", "COMMON", "DATA")):
+                continue
+            for m in _RAW_RX.finditer(line[11:66]):
+                out.setdefault(sub, []).append((int(m.group(3)), int(m.group(1)), m.group(4), m.group(5)))
+    return out
+
+
+@lru_cache(maxsize=64)
+def raw_entry_data_sets(entry: str) -> dict:
+    """Every data set of an entry read from its .x4 file (x4i3's retrieve returns only subentries its index lists)."""
+    from x4i3.exfor_entry import x4EntryFactory
+
+    return dict(x4EntryFactory(entry, customDBPath=str(x4text.x4_dir())).getDataSets())
+
+
+def raw_only_candidates(sector: str, targets, indexed: set[str]) -> list[tuple[str, tuple[int, int], str]]:
+    """(subentry, target, reaction code) of REACTION fields on the targets that the index search did not find."""
+    proj, reactions = D.FORWARD_REACTIONS[sector]
+    procs = {rx.split(",")[1] for rx in reactions if rx.split(",")[1] in D.CURATED_PROCESSES[sector]}
+    want = {tuple(t) for t in targets}
+    out = []
+    for sub, rows in raw_reactions().items():
+        if sub in indexed:
+            continue
+        for A, Z, p, proc in rows:
+            if p == proj and proc in procs and (A, Z) in want:
+                out.append((sub, (A, Z), f"{p},{proc}"))
+                break
+    return sorted(out)
 
 
 def inverse_candidates() -> dict[tuple[str, str], dict]:
@@ -270,14 +320,14 @@ def _first_author(text: str) -> str:
 
 
 def _year(reference: str) -> str:
-    m = re.search(r",(\d{2})(\d{2})(\d{2})?\)?\s*$", reference or "") or re.search(r",(\d{4})\d*\)", reference or "")
+    """Year of the first reference: EXFOR dates are YYYYMMDD, YYYYMM or (old) YYMM, closing a reference code."""
+    m = re.search(r",(\d{8}|\d{6}|\d{4})\)", reference or "")
     if not m:
         return ""
-    g = m.group(1)
-    if len(g) == 4:
-        return g
-    yy = int(g)
-    return str(1900 + yy if yy > 30 else 2000 + yy)
+    d = m.group(1)
+    if len(d) in (6, 8) or d[:2] in ("19", "20"):  # a bare 4-digit year (2024) is not YYMM
+        return d[:4]
+    return "19" + d[:2]
 
 
 def _energy_columns(ds, x_mev: np.ndarray):
@@ -316,7 +366,7 @@ def _energy_columns(ds, x_mev: np.ndarray):
 
 
 def read_set(sector: str, entry: str, subentry: str, pointer: str, nucleus, reaction: str,
-             result: IntegralResult) -> IntegralSet | None:
+             result: IntegralResult, raw: bool = False) -> IntegralSet | None:
     """Read one data set from x4i3 with every data-error column, or record why not."""
     from exfor_tools.parsing import parse_energy_dependent_xs, parse_inc_energy
 
@@ -324,9 +374,17 @@ def read_set(sector: str, entry: str, subentry: str, pointer: str, nucleus, reac
     tlabel = "?" if nucleus is None else _label(nucleus)
     try:
         ds = _data_set(entry, subentry, pointer)
-    except errors.EntryUnavailable as exc:
-        result.screened.append((key, tlabel, f"entry not readable by x4i3: {exc}"))
-        return None
+    except errors.EntryUnavailable:
+        ds = None
+    if ds is None and raw:
+        try:
+            ds = next((v for k, v in raw_entry_data_sets(entry).items()
+                       if k[1] == subentry and k[2].strip() == pointer), None)
+        except Exception as exc:  # noqa: BLE001 - reported
+            result.screened.append((key, tlabel, f"not in the x4i3 index and its .x4 file does not parse "
+                                                 f"({type(exc).__name__}: {str(exc)[:80]}); found by the raw-file "
+                                                 "search (design section 9 step 5), to report to x4i3 / the NRDC"))
+            return None
     if ds is None:
         result.screened.append((key, tlabel, "index row with no x4i3 data set under this (subentry, pointer) "
                                              "(design issue X10)"))
@@ -371,8 +429,18 @@ def read_set(sector: str, entry: str, subentry: str, pointer: str, nucleus, reac
     s = IntegralSet(sector=sector, entry=entry, subentry=subentry, pointer=pointer, nucleus=tuple(nucleus),
                     reaction=reaction, quantity=q, kinematics="inverse" if sector.endswith("inverse") else "forward",
                     x=x, x_err=x_err, y=y, columns=columns)
+    if subentry in D.ROW_SELECT:  # rows chosen by a column value (review bug 5: O0213 absorber cuts)
+        col, val, why = D.ROW_SELECT[subentry]
+        i = labels.index(col)
+        keep = np.array([r[i] is not None and abs(float(r[i]) - val) < 1e-9 for r in ds.data])
+        s.select(keep)
+        s.notes.append(f"{int((~keep).sum())} of {keep.size} rows removed, {col} = {val:g} kept: {why}")
+        result.repaired.append(f"{key}: rows with {col} = {val:g} kept ({int(keep.sum())} of {keep.size})")
     if s.kinematics == "forward":
-        res, res_lab, width, width_lab = _energy_columns(ds, x)
+        res, res_lab, width, width_lab = _energy_columns(ds, s.x if subentry in D.ROW_SELECT else x)
+        if subentry in D.ROW_SELECT:
+            res = None if res is None else res[keep]
+            width = None if width is None else width[keep]
         s.energy_resolution, s.energy_resolution_source = res, res_lab
         s.bin_width, s.bin_width_source = width, width_lab
     bib = _bib(entry, subentry)
@@ -432,6 +500,26 @@ def query_integral(sector: str, targets=None, result: IntegralResult | None = No
         s = read_set(sector, sub[:5], sub, ptr, info["target"], info["reaction"], result)
         if s is not None:
             result.sets.append(s)
+    # design section 9 step 5: REACTION fields of the raw files that the index does not list
+    indexed = {sub for sub, _ in index_candidates(sector, targets)}
+    for sub, t, rx in raw_only_candidates(sector, targets, indexed):
+        try:
+            sets = {k: v for k, v in raw_entry_data_sets(sub[:5]).items() if k[1] == sub}
+        except Exception as exc:  # noqa: BLE001
+            result.screened.append((sub, _label(t), f"not in the x4i3 index and its .x4 file does not parse "
+                                                    f"({type(exc).__name__}: {str(exc)[:80]}); found by the raw-file "
+                                                    "search (design section 9 step 5), to report to x4i3 / the NRDC"))
+            continue
+        if not sets:
+            result.screened.append((sub, _label(t), "raw-file REACTION match, but x4i3 returns no data set"))
+            continue
+        for (_, _, ptr) in sets:
+            s = read_set(sector, sub[:5], sub, ptr.strip(), t, rx, result, raw=True)
+            if s is not None:
+                s.notes.append("not listed in the x4i3 index; read from the raw .x4 file (raw-file search, design "
+                               "section 9 step 5)")
+                result.repaired.append(f"{s.key} ({_label(t)}): found by the raw-file search, read from the .x4 file")
+                result.sets.append(s)
     return result
 
 
@@ -495,8 +583,15 @@ def _is_constant_relative(v: np.ndarray, y: np.ndarray, blank: np.ndarray) -> fl
 
 def default_roles(s: IntegralSet) -> dict[str, str]:
     """Role of each error column from its label and ERR-ANALYS text, overridden by elm_integral.ERROR_ROLES."""
+    def data_err_is_stat(lab):
+        desc = s.err_analys.get(lab, "")
+        return bool(_STAT.search(desc)) and not _NOT_ONLY_STAT.search(desc)
+
     labels = [lab for lab, _, _ in s.columns]
-    has_total = any(lab in ("ERR-T", "+ERR-T", "-ERR-T") for lab in labels)
+    # first pass, so that the roles do not depend on the column order (review bug 8: 11876, 32825003)
+    has_total = any(lab in ("ERR-T", "+ERR-T", "-ERR-T") for lab in labels) or any(
+        lab.lstrip("+-").startswith("DATA-ERR") and not data_err_is_stat(lab) and not
+        (lab == "ERR-DIG" or x4text.READER.search(s.err_analys.get(lab, ""))) for lab in labels)
     roles: dict[str, str] = {}
     for lab, v, blank in s.columns:
         desc = s.err_analys.get(lab, "")
@@ -507,11 +602,7 @@ def default_roles(s: IntegralSet) -> dict[str, str]:
         elif lab == "ERR-S":
             role = "stat"
         elif lab.lstrip("+-").startswith("DATA-ERR"):
-            if _STAT.search(desc) and not _NOT_ONLY_STAT.search(desc):
-                role = "stat"
-            else:
-                role = "total"
-                has_total = True
+            role = "stat" if data_err_is_stat(lab) else "total"
         else:  # ERR-SYS, ERR-n
             const = _is_constant_relative(v, s.y, blank)
             if _STAT.search(desc) and not _NOT_ONLY_STAT.search(desc):
@@ -612,8 +703,11 @@ def _classify(s: IntegralSet) -> str | None:
             by_role["norm"], by_role["norm_component"] = [], []
             parts.append("the only stated error is constant: used per point (no statistical error tabulated)")
         if total is None and stat is None and sysp is None:
-            if reader is not None:
+            if reader is not None and D.DROP_READER_ONLY:
                 return "only a reader (digitisation) error: no author uncertainty (docs/AUTHOR_UNCERTAINTIES.md)"
+            if reader is not None:
+                sysp = reader
+                parts.append("only a reader (digitisation) error: used per point (elm_integral.DROP_READER_ONLY off)")
             return "no stated uncertainty"
         if total is not None:
             missing = np.all(blanks["total"], axis=0)
@@ -684,6 +778,10 @@ def _classify(s: IntegralSet) -> str | None:
                      f"{np.median(s.y_err / s.y):.2%})")
         if s.y_err_stat is None:
             s.y_err_stat = s.y_err.copy()
+    if s.subentry in D.ADDED_ERRORS:  # review bug 9
+        frac, why = D.ADDED_ERRORS[s.subentry]
+        s.y_err = np.hypot(s.y_err, frac * np.abs(s.y))
+        parts.append(f"{100 * frac:.3g} % added in quadrature per point: {why}")
     roles = ", ".join(f"{lab}: {r}" for lab, r in s.roles.items())
     s.error_model = (f"{'; '.join(parts)}; normalisation {100 * norm:.3g} % ({src}); roles {{{roles}}}"
                      + ("; digitised (EXFOR STATUS CURVE or reader column)" if s.digitized else ""))
@@ -726,13 +824,14 @@ def average_pointers(result: IntegralResult) -> None:
         base.y_err_sys_point = half_spread
         base.y_err = np.hypot(stat, half_spread)
         base.columns = []
+        pointers = ", ".join(o.pointer for o in sets)
         base.pointer = ""
-        base.error_model = (f"weighted mean of pointers {', '.join(o.pointer for o in sets)} (two samples, one run); "
+        base.error_model = (f"weighted mean of pointers {pointers} (two samples, one run); "
                             f"per-point = statistical (+) half the difference of the pointers (median "
                             f"{np.median(half_spread / mean):.2%}); normalisation {100 * base.norm_err:.3g} % "
                             f"({base.norm_err_source})")
         base.notes.append(f"{D.POINTER_AVERAGE[sub]}; {common.size} common energies")
-        result.repaired.append(f"{sub}: pointers {', '.join(o.pointer for o in sets)} averaged at {common.size} "
+        result.repaired.append(f"{sub}: pointers {pointers} averaged at {common.size} "
                                f"energies (median |difference|/2 = {np.median(half_spread / mean):.2%})")
         merged = {id(o) for o in sets[1:]}
         result.sets = [s for s in result.sets if id(s) not in merged]
@@ -748,7 +847,7 @@ _PCT_ISO = re.compile(r"(\d+(?:\.\d+)?)\s*(?:%|per\s*-?\s*cent|percent)\s*(?:of\
 _ISO_PCT = re.compile(r"\b(\d{1,3})\s*-?\s*([A-Z][a-z]?)\s*(?:\(|:|=|to|is)?\s*(\d+(?:\.\d+)?)\s*(?:%|per\s*-?\s*cent|"
                       r"percent)", re.I)
 _ENRICH_PCT = re.compile(r"enrich\w*\s*(?:to|in|of)?\s*(?:\w+\s+)?(\d+(?:\.\d+)?)\s*(?:%|per\s*-?\s*cent|percent)", re.I)
-_NATURAL = re.compile(r"natur|NAT=|radiogenic", re.I)
+_NATURAL = re.compile(r"natur|NAT=", re.I)  # not "radiogenic" (13569018, review bug 1)
 #: not plain "isotopic": "natural isotopic composition" (22072001) is a natural sample
 _ENRICHED = re.compile(r"enrich|ENR=|isotopically (?:pure|separated|enriched)|separated isotope", re.I)
 _COMPOUND = re.compile(r"oxide|\b[A-Z][a-z]?\d?O\d\b|\bO2\b|H2O|water|D2O|CO2|carbonate|teflon|nitride|fluoride|"
@@ -760,15 +859,19 @@ def natural_abundances(Z: int) -> list[list]:
     """[[A, Z, atom fraction], ...] of the natural element (periodictable: CIAAW representative abundances)."""
     from periodictable import elements
 
+    if Z in D.NATURAL_ABUNDANCE_SUPPLEMENT:
+        return [[A, Z, f] for A, f in D.NATURAL_ABUNDANCE_SUPPLEMENT[Z][0]]
     el = elements[Z]
     iso = [[int(A), int(Z), float(el[A].abundance) / 100.0] for A in el.isotopes if el[A].abundance > 0]
     tot = sum(f for _, _, f in iso)
     return [[A, z, f / tot] for A, z, f in iso]
 
 
-def natural_source() -> str:
+def natural_source(Z: int | None = None) -> str:
     import periodictable
 
+    if Z in D.NATURAL_ABUNDANCE_SUPPLEMENT:
+        return D.NATURAL_ABUNDANCE_SUPPLEMENT[Z][1]
     return (f"IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable {periodictable.__version__} "
             "(centre of the CIAAW range; Pb and Ar per periodictable's notes)")
 
@@ -777,6 +880,31 @@ def _symbol(Z: int) -> str:
     from periodictable import elements
 
     return elements[Z].symbol
+
+
+_LIST_ITEM = re.compile(r"\b(\d{1,3})\s*-?\s*([A-Z][A-Za-z]?)\s*\(\s*<?\s*(\d+(?:\.\d+)?)\s*%?\s*\)")
+
+
+def isotope_listing(text: str, Z: int, A: int) -> list | None:
+    """[[A, Z, fraction], ...] from an isotopic-composition listing in SAMPLE ('206Pb (92.4%), 207Pb (7.6%)'): the
+    items of element Z, split into one listing per sample where the mass number restarts (13569018 lists R206, R208 and
+    natural Pb); the listing with the largest fraction of the coded isotope A. None without a listing of A."""
+    sym = _symbol(Z).lower()
+    items = [(int(m.group(1)), float(m.group(3)) / 100.0) for m in _LIST_ITEM.finditer(text)
+             if m.group(2).lower() == sym]
+    runs, cur = [], []
+    for a, f in items:
+        if cur and a <= cur[-1][0]:
+            runs.append(cur)
+            cur = []
+        cur.append((a, f))
+    if cur:
+        runs.append(cur)
+    runs = [r for r in runs if any(a == A for a, _ in r)]
+    if not runs:
+        return None
+    best = max(runs, key=lambda r: dict(r)[A])
+    return [[a, Z, f] for a, f in best]
 
 
 def composition(s: IntegralSet) -> dict:
@@ -795,10 +923,11 @@ def composition(s: IntegralSet) -> dict:
         block = {"kind": override["kind"], "fraction_err": None, "source": "EXFOR SAMPLE (read by hand)",
                  "other_elements": override.get("other_elements", other), "note": override.get("note", "")}
         block["isotopes"] = natural_abundances(Z) if override.get("element_natural") else override["isotopes"]
+        block["source"] = "EXFOR SAMPLE, read by hand (elm_integral.COMPOSITION_OVERRIDES)"
         return block
     if A == 0:
         return {"kind": "natural", "isotopes": natural_abundances(Z), "fraction_err": None,
-                "source": natural_source(), "other_elements": other, "note": ""}
+                "source": natural_source(Z), "other_elements": other, "note": ""}
     enr = [(int(m.group(3)), int(m.group(1)), float(m.group(4)), m.group(5)) for m in _ENR.finditer(text)]
     enr = [e for e in enr if e[1] == Z]
     if enr:
@@ -811,6 +940,19 @@ def composition(s: IntegralSet) -> dict:
                 "source": "EXFOR SAMPLE (ENR= codes)", "other_elements": other,
                 "note": (f"{A}{_symbol(Z)} {mine:.4g}" + (f"; {rest:.2g} of the element not itemised" if rest > 1e-3
                                                           else ""))}
+    listing = isotope_listing(text, Z, A)
+    if listing:
+        mine = next(f for a, _, f in listing if a == A)
+        kind = "isotopic" if mine >= D.ISOTOPIC_MIN else "enriched"
+        return {"kind": kind, "isotopes": listing, "fraction_err": None,
+                "source": "EXFOR SAMPLE text (isotopic composition listed)", "other_elements": other,
+                "note": f"{A}{_symbol(Z)} {mine:.4g}; the listing with the largest {A}{_symbol(Z)} fraction"}
+    for key in (s.subentry, s.entry):
+        if key in D.ENRICHMENT:
+            low, src = D.ENRICHMENT[key]
+            return {"kind": "isotopic" if low >= D.ISOTOPIC_MIN else "enriched", "isotopes": [[A, Z, None]],
+                    "fraction_err": None, "source": src, "other_elements": other, "lower_bound": low,
+                    "note": f"{A}{_symbol(Z)} at least {low:.0%} (elm_integral.ENRICHMENT)"}
     frac = None
     for m in _PCT_ISO.finditer(text):
         if int(m.group(2)) == A and m.group(3).lower() == _symbol(Z).lower():
@@ -829,13 +971,13 @@ def composition(s: IntegralSet) -> dict:
                 "source": "EXFOR SAMPLE text", "other_elements": other,
                 "note": f"{A}{_symbol(Z)} {frac:.4g}; the remainder not itemised"}
     if _NATURAL.search(text) and not _ENRICHED.search(text):
-        return {"kind": "natural", "isotopes": natural_abundances(Z), "fraction_err": None, "source": natural_source(),
+        return {"kind": "natural", "isotopes": natural_abundances(Z), "fraction_err": None, "source": natural_source(Z),
                 "other_elements": other, "note": f"EXFOR codes the sample as {A}{_symbol(Z)}; SAMPLE says natural",
                 "recoded_from": [A, Z]}
     nat = {a: f for a, _, f in natural_abundances(Z)}.get(A, 0.0)
     if nat >= D.ISOTOPIC_MIN:
         return {"kind": "isotopic", "isotopes": [[A, Z, None]], "fraction_err": None,
-                "source": f"none stated; natural abundance of {A}{_symbol(Z)} is {nat:.4g} ({natural_source()})",
+                "source": f"none stated; natural abundance of {A}{_symbol(Z)} is {nat:.4g} ({natural_source(Z)})",
                 "other_elements": other, "lower_bound": nat,
                 "note": (f"EXFOR codes {A}{_symbol(Z)} and states no composition; natural or enriched, the sample is "
                          f"at least {nat:.1%} {A}{_symbol(Z)}, so isotopic by the >= {D.ISOTOPIC_MIN:.0%} rule "
@@ -892,27 +1034,98 @@ def equivalent_proton_energy(e_per_nucleon: np.ndarray, A: int, Z: int) -> np.nd
     return M_PROTON * A * np.asarray(e_per_nucleon, dtype=float) / M
 
 
-def region_of(target: tuple[int, int], corpus: str, x: np.ndarray) -> np.ndarray:
-    res = D.RESOLVED_MAX_MEV.get(tuple(target), (0.0, ""))[0]
-    smooth = D.SMOOTH_MIN_MEV.get(tuple(target), D.SMOOTH_MIN_DEFAULT[corpus])
-    return np.where(x < res, "resolved", np.where(x < smooth, "unresolved", "smooth"))
-
-
 def norm_group(s: IntegralSet) -> str:
     if s.entry in D.NORM_GROUP_BY_TARGET:
         return f"{s.entry}/{_label(s.nucleus)}"
     return s.entry
 
 
+@lru_cache(maxsize=1)
+def resonance_table() -> dict[tuple[int, int], dict]:
+    """{(A, Z): row} of external/resonance_limits.csv (D0 and the first ENDF/B-VIII.1 resonance range)."""
+    import csv
+
+    path = Path(spec.REPO_ROOT) / D.RESONANCE_TABLE
+    rows = [line for line in path.read_text().splitlines() if not line.startswith("#")]
+    out = {}
+    for r in csv.DictReader(rows):
+        out[(int(r["A"]), int(r["Z"]))] = r
+    return out
+
+
+def low_energy_limit(target: tuple[int, int], sets) -> tuple[float, str, dict]:
+    """(limit MeV, reason, details) below which a target's sigma_tot points are not written (review default b):
+    the 1 eV floor; then, unless the target is a smooth-potential case (12C), the lower of (a) the energy where the
+    averaging width AVERAGING_FRACTION * E covers LEVEL_SPACINGS s-wave spacings D0 (RIPL-3) and (b) the top of the
+    evaluated resolved-resonance range (ENDF/B-VIII.1, LRU = 1), whichever exist; then fluctuation.boundary on the data
+    above that, if it is higher. A natural target uses its most abundant isotope. Manual overrides:
+    elm_integral.RESOLVED_MAX_MEV."""
+    from . import fluctuation
+
+    t = tuple(target)
+    det: dict = {"floor_MeV": D.E_FLOOR_MEV}
+    if t in D.RESOLVED_MAX_MEV:
+        v, why = D.RESOLVED_MAX_MEV[t]
+        return max(v, D.E_FLOOR_MEV), f"manual: {why}", {**det, "manual_MeV": v}
+    if t in D.SMOOTH_POTENTIAL:
+        base, why = D.E_FLOOR_MEV, D.SMOOTH_POTENTIAL[t]
+    else:
+        A, Z = t
+        if A == 0:
+            A = max(natural_abundances(Z), key=lambda r: r[2])[0]
+            det["isotope_used"] = f"{A}{_symbol(Z)} (most abundant)"
+        row = resonance_table().get((A, Z), {})
+        cands = []
+        if row.get("D0_eV"):
+            e_d0 = D.LEVEL_SPACINGS * float(row["D0_eV"]) * 1e-6 / D.AVERAGING_FRACTION
+            det.update(D0_eV=float(row["D0_eV"]), level_spacing_MeV=e_d0)
+            cands.append((e_d0, f"{D.AVERAGING_FRACTION:.0%}-of-E averaging covers {D.LEVEL_SPACINGS:g} D0 "
+                                f"(D0 = {float(row['D0_eV']):.4g} eV, RIPL-3)"))
+        if row.get("range1_LRU") == "1" and row.get("range1_EH_eV"):
+            e_rr = float(row["range1_EH_eV"]) * 1e-6
+            det["endf_resolved_top_MeV"] = e_rr
+            cands.append((e_rr, f"top of the ENDF/B-VIII.1 resolved-resonance range ({e_rr:.4g} MeV)"))
+        if cands:
+            base, why = min(cands)
+        else:
+            base, why = D.E_FLOOR_MEV, "no D0 and no evaluated resolved range: the 1 eV floor"
+        base = max(base, D.E_FLOOR_MEV)
+    above = []
+    for s in sets:
+        m = s.x >= base
+        if m.sum() >= 30:
+            above.append((s.key, s.x[m], s.y[m], s.y_err[m]))
+    b, bwhy = fluctuation.boundary(above) if above else (None, "no dense set above the limit")
+    det.update(base_MeV=base, boundary_MeV=b)
+    if b is not None and b > base:
+        return b, f"fluctuation.boundary above {base:.4g} MeV ({why}): {bwhy}", det
+    return base, why, det
+
+
+def compute_low_energy_limits(result: IntegralResult) -> list[str]:
+    """result.limits for every sigma_tot file target; lines for the log."""
+    by: dict = {}
+    for s in result.sets:
+        by.setdefault(tuple(s.file_target), []).append(s)
+    lines = []
+    for t, ss in sorted(by.items(), key=lambda kv: (kv[0][1], kv[0][0])):
+        result.limits[t] = low_energy_limit(t, ss)
+        v, why, _ = result.limits[t]
+        lines.append(f"{_label(t):8s} {v:.4g} MeV: {why}")
+    return lines
+
+
 def to_records(result: IntegralResult) -> None:
     """Energy window, point cuts, regions, and the JSON records (not yet evaluated or written)."""
     result.records = []
+    if result.sector == "neutron_total" and not result.limits:
+        result.repaired += [f"low-energy limit {line}" for line in compute_low_energy_limits(result)]
     for s in result.sets:
         why = _window(s, result)
         if why is not None:
             result.dropped.append(f"{s.key} ({_label(s.nucleus)}): {why}")
             continue
-        result.records.append(_record(s))
+        result.records.append(_record(s, result.limits))
         if s.entry not in result.bibtex:
             result.bibtex[s.entry] = bibtex(s.entry)
 
@@ -934,25 +1147,19 @@ def _window(s: IntegralSet, result: IntegralResult) -> str | None:
             s.notes.append(f"points above {emax:g} MeV removed ({int((~k).sum())} of {s.n}): {why}")
             result.repaired.append(f"{s.key}: {int((~k).sum())} of {s.n} points above {emax:g} MeV removed")
             s.select(k)
-    pos = s.y > 0
-    if not pos.all():
-        if not pos.any():
-            return "no positive value"
-        s.notes.append(f"{int((~pos).sum())} of {s.n} point(s) <= 0 removed (transmission data at resonance minima)")
-        s.select(pos)
-    if s.sector == "neutron_total":
-        corpus = D.corpus_of(s.file_target)
-        reg = region_of(s.file_target, corpus, s.x)
-        res = reg == "resolved"
-        if res.all():
-            return (f"every point in the resolved-resonance region (below "
-                    f"{D.RESOLVED_MAX_MEV[tuple(s.file_target)][0]:g} MeV): feeds the fluctuation / boundary "
-                    f"estimates only (decision 3)")
-        if res.any():
-            s.notes.append(f"{int(res.sum())} of {s.n} point(s) below {D.RESOLVED_MAX_MEV[tuple(s.file_target)][0]:g}"
-                           f" MeV removed: resolved-resonance region (decision 3; "
-                           f"{D.RESOLVED_MAX_MEV[tuple(s.file_target)][1]})")
-            s.select(~res)
+    nonpos = s.y <= 0
+    if nonpos.any():
+        # kept (review bug 2): dropping them biases energy averages upward; the likelihood is Gaussian in sigma
+        s.notes.append(f"{int(nonpos.sum())} of {s.n} point(s) <= 0 kept (transmission data at resonance minima; "
+                       "removing them would bias an energy average upward)")
+    if s.sector == "neutron_total":  # (the hold-out sector starts at HOLDOUT_E_MIN)
+        limit, why, _ = result.limits.get(tuple(s.file_target), (D.E_FLOOR_MEV, "floor", {}))
+        low = s.x < limit
+        if low.all():
+            return f"every point below the low-energy limit {limit:.4g} MeV ({why})"
+        if low.any():
+            s.notes.append(f"{int(low.sum())} of {s.n} point(s) below {limit:.4g} MeV removed: {why}")
+            s.select(~low)
     order = np.argsort(s.x, kind="stable")
     if np.any(np.diff(s.x) < 0):
         for attr in ("x", "x_err", "y", "energy_resolution", "bin_width", "y_err", "y_err_stat", "y_err_sys_point"):
@@ -967,9 +1174,9 @@ def _list(v):
     return None if v is None else [None if not np.isfinite(a) else float(a) for a in np.asarray(v, dtype=float)]
 
 
-def _record(s: IntegralSet) -> serialize.Record:
+def _record(s: IntegralSet, limits: dict | None = None) -> serialize.Record:
     sector = s.sector
-    projectile = "neutron" if sector == "neutron_total" else "proton"
+    projectile = "neutron" if sector.startswith("neutron") else "proton"
     data: dict = {"x": _list(s.x), "y": _list(s.y), "y_err": _list(s.y_err)}
     if s.kinematics == "inverse":
         A, Z = s.nucleus
@@ -1015,13 +1222,14 @@ def _record(s: IntegralSet) -> serialize.Record:
         payload["bin_width_source"] = s.bin_width_source or D.AUTHOR_BIN_WIDTH[s.entry][2]
     if sector == "neutron_total":
         t = tuple(s.file_target)
-        res = D.RESOLVED_MAX_MEV.get(t, (0.0, "no resolved-resonance limit set for this target"))
+        lim, why, det = (limits or {}).get(t, (D.E_FLOOR_MEV, "floor", {}))
         smooth = D.SMOOTH_MIN_MEV.get(t, D.SMOOTH_MIN_DEFAULT[corpus])
-        payload["regions"] = {"resolved_max_MeV": res[0], "smooth_min_MeV": smooth,
-                              "note": ("points below resolved_max_MeV are not written (decision 3); between it and "
-                                       "smooth_min_MeV the data are unresolved resonances or fluctuations, to be "
+        payload["regions"] = {"low_energy_limit_MeV": lim, "smooth_min_MeV": smooth, "limit_reason": why,
+                              "limit_details": det,
+                              "note": ("points below low_energy_limit_MeV are not written (decision 3, review default b); "
+                                       "between it and smooth_min_MeV the data are resonances or fluctuations to be "
                                        "energy-averaged with the residual fluctuation as an uncertainty "
-                                       "(nn_corpora.fluctuation); above, smooth. Limit: " + res[1])}
+                                       "(nn_corpora.fluctuation); above, smooth")}
     if s.natural_target:
         payload["natural_target"] = True
     if s.kinematics == "inverse":
@@ -1037,6 +1245,153 @@ def _record(s: IntegralSet) -> serialize.Record:
 
 
 # ---------------------------------------------------------------------------
+# 7. Selection flags (stage-4 items 3-4): travel with the records, nothing removed here
+# ---------------------------------------------------------------------------
+
+
+def _in_range(x, rng):
+    return rng is None or (min(x) >= rng[0] - 1e-9 and max(x) <= rng[1] + 1e-9)
+
+
+def eval_12c_status(payload: dict) -> dict:
+    """Membership of a 12C sigma_tot record in the accepted 12C evaluation set (elm_integral.EVAL_12C_*)."""
+    sub = payload["EXFORAccessionNumber"]
+    x = payload["data"]["x"]
+    if sub in D.EVAL_12C_MEMBERS:
+        rng, note = D.EVAL_12C_MEMBERS[sub]
+        return {"status": "member", "e_range_MeV": list(rng) if rng else None, "reason": note}
+    if sub in D.EVAL_12C_SET_ASIDE:
+        rng, why = D.EVAL_12C_SET_ASIDE[sub]
+        if rng is None:
+            return {"status": "set_aside", "e_range_MeV": None, "reason": why}
+        return {"status": "member_outside_range_set_aside", "set_aside_e_range_MeV": list(rng), "reason": why}
+    year = int(payload["exfor"].get("year") or 0)
+    old = year == 0 or year < 1970
+    if old and len(x) <= 3 and _in_range(x, (13.5, 15.0)):
+        return {"status": "set_aside", "e_range_MeV": None, "reason": D.EVAL_12C_RULES["single_point_14MeV"]}
+    fac = (payload["exfor"].get("facility") or "").upper()
+    if (year == 0 or year < 1990) and len(x) <= 30 and min(x) >= 20.0 and max(x) >= 40.0 and min(x) <= 190.0 \
+            and ("CYCLO" in fac or "SYNCY" in fac or not fac):
+        return {"status": "set_aside", "e_range_MeV": None, "reason": D.EVAL_12C_RULES["cyclotron_40_190"]}
+    return {"status": "not_selected", "e_range_MeV": None, "reason": "not in the accepted 12C evaluation set"}
+
+
+def apply_selection(records) -> list[str]:
+    """``payload["selection"]``: default_use (with reasons), review flags, evaluation-set membership. Returns lines
+    for the curation log."""
+    log = []
+    for r in records:
+        p = r.payload
+        sub = p["EXFORAccessionNumber"]
+        key = sub + (f"#{p['pointer']}" if p.get("pointer") else "")
+        sel = {"default_use": True, "reasons": [], "flags": [], "evaluation_sets": {}}
+        if p["sector"] == D.HOLDOUT_SECTOR:
+            sel["default_use"] = "holdout_only"
+            sel["reasons"].append("deformed actinide: hold-out / extrapolation only, never training (Kyle 12-09)")
+        elif p["sector"] == "proton_reaction_inverse":
+            sel["default_use"] = "holdout_only"
+            sel["reasons"].append("inverse kinematics: hold-out / extrapolation by default (decision 1)")
+        if p["composition"]["kind"] == "unknown" and D.EXCLUDE_UNKNOWN_COMPOSITION:
+            sel["default_use"] = False
+            sel["reasons"].append("composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)")
+        if p["target"].endswith("-0") and D.EXCLUDE_NATURAL_ELEMENT:
+            sel["default_use"] = False if sel["default_use"] is True else sel["default_use"]
+            sel["reasons"].append("natural element: needs a composite-target model (D-8, "
+                                  "docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists")
+        if sub in D.SET_ASIDE:
+            sel["default_use"] = False
+            sel["reasons"].append(D.SET_ASIDE[sub])
+            log.append(f"set aside {key} ({p['target']}): {D.SET_ASIDE[sub]}")
+        for k in (key, sub):
+            if k in D.FLAGGED:
+                sel["flags"].append(D.FLAGGED[k])
+                log.append(f"flag {key} ({p['target']}): {D.FLAGGED[k]}")
+                break
+        if p["sector"] == "neutron_total" and tuple(r.target) == D.C12:
+            st = eval_12c_status(p)
+            sel["evaluation_sets"][D.EVAL_12C] = st
+            if st["status"] != "not_selected":
+                log.append(f"{D.EVAL_12C} {key} ({p['exfor']['author']} {p['exfor']['year']}): {st['status']}")
+        p["selection"] = sel
+    return log
+
+
+# ---------------------------------------------------------------------------
+# 8. Actinide sigma_tot hold-out (Kyle 12-09)
+# ---------------------------------------------------------------------------
+
+
+def curate_holdout() -> IntegralResult:
+    """232Th and 238U sigma_tot (and their natural elements, >= 99 % one isotope), 10-300 MeV, the reference set and
+    the dense sets that agree with it over their common energies; sector elm_integral.HOLDOUT_SECTOR."""
+    from . import integral_report as R
+
+    result = IntegralResult(D.HOLDOUT_SECTOR)
+    targets = list(D.HOLDOUT_TARGETS) + list(D.HOLDOUT_NATURAL_AS_ISOTOPE)
+    query_integral("neutron_total", targets, result)
+    apply_exclusions(result)
+    classify_errors(result)
+    for s in result.sets:
+        s.sector = D.HOLDOUT_SECTOR
+    assign_composition(result)
+    for s in result.sets:  # natural Th / U written as the isotope (>= 99 %)
+        if s.nucleus in D.HOLDOUT_NATURAL_AS_ISOTOPE:
+            s.file_target, s.natural_target = D.HOLDOUT_NATURAL_AS_ISOTOPE[s.nucleus], True
+            s.notes = [n for n in s.notes if not n.startswith("measured on a natural")]
+            A = s.file_target[0]
+            frac = {a: f for a, _, f in s.composition["isotopes"]}.get(A, 0.0)
+            s.notes.append(f"measured on a natural {_symbol(s.nucleus[1])} target; treated as {A}"
+                           f"{_symbol(s.nucleus[1])} ({frac:.2%} abundant; composition block gives the isotopes)")
+        else:
+            s.file_target = s.nucleus
+    keep = []
+    refs = {}
+    for s in result.sets:
+        m = (s.x >= D.HOLDOUT_E_MIN) & (s.x <= D.E_MAX)
+        if s.subentry in D.HOLDOUT_REFERENCE.values():
+            refs[tuple(s.file_target)] = {"EXFORAccessionNumber": s.subentry,
+                                          "data": {"x": s.x[m].tolist(), "y": s.y[m].tolist()}}
+    for s in result.sets:
+        m = (s.x >= D.HOLDOUT_E_MIN) & (s.x <= D.E_MAX)
+        t = tuple(s.file_target)
+        if s.subentry in D.HOLDOUT_EXCLUDED:
+            result.excluded.append(f"{s.key} ({_label(t)}): {D.HOLDOUT_EXCLUDED[s.subentry]}")
+            continue
+        if s.subentry == D.HOLDOUT_REFERENCE.get(t):
+            s.notes.append(f"hold-out reference set (Lisowski et al. 2024); {D.HOLDOUT_E_MIN_REASON}")
+        else:
+            if m.sum() < D.HOLDOUT_MIN_POINTS:
+                result.dropped.append(f"{s.key} ({_label(t)}): {int(m.sum())} point(s) in {D.HOLDOUT_E_MIN:g}-"
+                                      f"{D.E_MAX:g} MeV, fewer than {D.HOLDOUT_MIN_POINTS} (not dense)")
+                continue
+            a = {"EXFORAccessionNumber": s.subentry, "data": {"x": s.x[m].tolist(), "y": s.y[m].tolist()}}
+            _, ratio = R.local_ratio(a, refs[t])
+            if ratio.size < 3:
+                result.dropped.append(f"{s.key} ({_label(t)}): fewer than 3 energies overlap the reference")
+                continue
+            med = float(np.median(ratio))
+            if abs(med - 1) > D.HOLDOUT_AGREEMENT:
+                result.dropped.append(f"{s.key} ({_label(t)}): median local ratio to {D.HOLDOUT_REFERENCE[t]} "
+                                      f"{med:.4f} over {ratio.size} common energies, outside +-"
+                                      f"{100 * D.HOLDOUT_AGREEMENT:g} %")
+                continue
+            s.notes.append(f"agrees with the reference {D.HOLDOUT_REFERENCE[t]}: median local ratio {med:.4f} over "
+                           f"{ratio.size} common energies (+-2 % windows, overlap only)")
+            result.repaired.append(f"{s.key} ({_label(t)}): taken, median ratio to the reference {med:.4f} "
+                                   f"({ratio.size} energies)")
+        s.select(m)
+        s.notes.append(f"restricted to {D.HOLDOUT_E_MIN:g}-{D.E_MAX:g} MeV: {D.HOLDOUT_E_MIN_REASON}")
+        keep.append(s)
+    result.sets = keep
+    to_records(result)
+    for r in result.records:
+        r.payload["regions"] = {"resolved_max_MeV": 0.0, "smooth_min_MeV": D.HOLDOUT_E_MIN,
+                                "note": "hold-out window starts at " + str(D.HOLDOUT_E_MIN) + " MeV"}
+    result.flagged += apply_selection(result.records)
+    return result
+
+
+# ---------------------------------------------------------------------------
 # Whole sector, plots
 # ---------------------------------------------------------------------------
 
@@ -1049,6 +1404,7 @@ def curate_sector(sector: str, targets=None) -> IntegralResult:
     average_pointers(result)
     assign_composition(result)
     to_records(result)
+    result.flagged += apply_selection(result.records)
     return result
 
 

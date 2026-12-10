@@ -75,7 +75,8 @@ ADDED_ERRORS: dict[tuple, tuple[float, float, float, str]] = {
 POINT_ANGLE_TOL = 0.06
 REL_ERR_FLOOR = 0.02
 #: sectors the relative error floor applies to (cross sections, not analysing powers)
-FLOOR_SECTORS = {"elastic_diff_xs", "charge_exchange", "neutron_total", "proton_reaction"}
+FLOOR_SECTORS = {"elastic_diff_xs", "charge_exchange", "neutron_total", "proton_reaction", "proton_reaction_inverse",
+                 "neutron_total_holdout"}
 FLOOR_NOTE = "relative error floor"
 
 

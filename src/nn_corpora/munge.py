@@ -254,8 +254,10 @@ def inverse_kinematics_reason(measurement) -> str | None:
     frame of the corpus, and EXFOR does not say uniformly whose c.m. angle (the proton's or the beam nucleus's,
     pi - theta) is tabulated; so it is dropped with this reason rather than relabelled (design issue N10; first
     case F0818002, 18O(p,p) at 43 MeV/A)."""
+    from . import elm_integral
+
     units = getattr(measurement, "Einc_units", None) or getattr(measurement, "x_units", None)
-    if units != PER_NUCLEON:
+    if units != PER_NUCLEON or not elm_integral.DROP_INVERSE_KINEMATICS_ANGULAR:
         return None
     return ("inverse kinematics (beam energy per nucleon, MEV/A): angular data not curated, because the c.m. angle "
             "convention (proton or beam nucleus) is not uniform in EXFOR; the integral sectors keep such data with "

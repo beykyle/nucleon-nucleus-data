@@ -37,7 +37,12 @@ def sigtot():
 
 @pytest.fixture(scope="module")
 def sigr():
-    return ic.curate_sector("proton_reaction", targets=[(48, 20), (40, 20), (208, 82)])
+    return ic.curate_sector("proton_reaction", targets=[(48, 20), (40, 20), (208, 82), (0, 50), (0, 82)])
+
+
+@pytest.fixture(scope="module")
+def lead():
+    return ic.curate_sector("neutron_total", targets=[(208, 82), (206, 82), (0, 82)])
 
 
 @pytest.fixture(scope="module")
@@ -133,7 +138,7 @@ def test_every_record_is_well_formed(sigtot, sigr, inverse):
             assert p["error_model"] and p["norm_err_source"] and p["norm_group"]
             d = p["data"]
             assert len(d["x"]) == len(d["y"]) == len(d["y_err"]) > 0
-            assert np.all(np.asarray(d["y_err"]) > 0) and np.all(np.asarray(d["y"]) > 0)
+            assert np.all(np.asarray(d["y_err"]) > 0) and np.all(np.isfinite(np.asarray(d["y"], dtype=float)))
             assert np.all(np.diff(d["x"]) >= 0)
             assert max(d.get("energy_per_nucleon", d["x"])) <= D.E_MAX
             assert 0 < d["systematic_normalization_error"] < 0.5
@@ -169,3 +174,102 @@ def test_quantity_screen_reasons():
     assert ic._quantity_reason(("SIG",)) is None and ic._quantity_reason(("SIG", "EXP")) is None
     assert "average" in ic._quantity_reason(("SIG", "AV"))
     assert "partial" in ic._quantity_reason(("PAR", "SIG"))
+
+
+# --- review of checkpoint (a) (CURATION_REVIEW_A_20261209) ---------------------------------------------------------
+
+
+def test_finlay_208pb_is_not_natural_lead(lead):
+    """bug 1: 13569018 (radiogenic R208 + natural Pb, coded 208Pb) stays 208Pb."""
+    (p,) = _rec(lead, "13569018")
+    assert p["target"] == "Pb-208" and not p.get("natural_target")
+    assert p["composition"]["kind"] != "natural"
+
+
+def test_isotope_listing_is_parsed(lead):
+    """bug 7: every stated Pb fraction of 10047091/092, from the SAMPLE text."""
+    for sub, A in (("10047091", 206), ("10047092", 208)):
+        (p,) = _rec(lead, sub)
+        sample = x4text.bib_fields(x4text.subentries("10047")[sub])["SAMPLE"]
+        stated = {int(a): float(f) / 100 for a, f in re.findall(r"(\d{3})Pb \(([\d.]+)%\)", sample)}
+        assert {a: pytest.approx(f) for a, _, f in p["composition"]["isotopes"]} == stated
+        assert p["target"] == f"Pb-{A}"
+
+
+def test_nonpositive_values_are_kept():
+    """bug 2: points <= 0 are kept (mock set), only noted."""
+    s = ic.IntegralSet("neutron_total", "X0000", "X0000002", "", (90, 40), "N,TOT", ("SIG",),
+                       x=np.array([1.0, 2.0, 3.0]), x_err=np.zeros(3), y=np.array([1.0, -0.1, 0.0]))
+    s.y_err, s.file_target = np.full(3, 0.1), (90, 40)
+    r = ic.IntegralResult("neutron_total")
+    r.limits[(90, 40)] = (0.5, "mock", {})
+    assert ic._window(s, r) is None and s.n == 3 and any("<= 0 kept" in n for n in s.notes)
+
+
+def test_raw_file_search_reads_reaction_not_monitor():
+    """bug 3: REACTION fields of unindexed subentries are found; MONITOR (C(n,tot) as flux monitor) is not."""
+    raw = ic.raw_reactions()
+    assert any(p == "N" and proc == "TOT" for _, _, p, proc in raw.get("22451032", []))
+    assert not any(proc == "TOT" for _, _, _, proc in raw.get("12742002", []))
+
+
+def test_inverse_duplicates_dropped(inverse):
+    """bug 4: E2350003/004 repeat E2174002/003."""
+    subs = {r.payload["EXFORAccessionNumber"] for r in inverse.records}
+    assert {"E2174002", "E2174003"} <= subs and not {"E2350003", "E2350004"} & subs
+
+
+def test_renberg_one_value_per_energy(sigr):
+    """bug 5: O0213009/010, one Cu-absorber cut (MISC = 0) per energy."""
+    for sub in ("O0213009", "O0213010"):
+        (p,) = _rec(sigr, sub)
+        x = p["data"]["x"]
+        assert len(x) == len(set(x))
+        ds = _raw("O0213", sub)
+        assert len(x) == sum(1 for r in ds.data if r[list(ds.labels).index("MISC")] == 0.0 and r[0] <= D.E_MAX)
+
+
+def test_year_from_reference():
+    """bug 6: the year of the first reference (YYYYMMDD, YYYYMM, YYMM or a bare year)."""
+    for entry in ("14825", "14269", "12791"):
+        ref = x4text.bib_fields(x4text.subentries(entry)[entry + "001"])["REFERENCE"]
+        first = re.search(r",(\d{4,8})\)", ref).group(1)
+        want = first[:4] if len(first) in (6, 8) or first[:2] in ("19", "20") else "19" + first[:2]
+        assert ic._year(ref) == want
+
+
+def test_roles_do_not_depend_on_column_order():
+    """bug 8: a constant ERR-n before or after a total DATA-ERR gets the same role."""
+    y = np.array([1.0, 2.0, 4.0])
+    cols = [("ERR-1", 0.02 * y, np.zeros(3, bool)), ("DATA-ERR", np.array([0.05, 0.12, 0.2]), np.zeros(3, bool))]
+    roles = []
+    for order in (cols, cols[::-1]):
+        s = ic.IntegralSet("neutron_total", "X0000", "X0000002", "", (90, 40), "N,TOT", ("SIG",), y=y,
+                           columns=list(order))
+        roles.append(ic.default_roles(s))
+    assert roles[0] == roles[1] == {"ERR-1": "norm_component", "DATA-ERR": "total"}
+
+
+def test_xe136_flagged_and_widened(inverse):
+    """bug 9: E2616005 is a sum of isotope-production cross sections: flagged, acceptance and charge state added."""
+    (p,) = _rec(inverse, "E2616005")
+    assert any("lower bound" in f for f in p["selection"]["flags"])
+    assert p["data"]["y_err"][0] / p["data"]["y"][0] >= D.ADDED_ERRORS["E2616005"][0]
+
+
+def test_pointer_average_names_both_pointers(sigtot):
+    """bug 10: 'pointers 1, 2', not 'pointers , 2'."""
+    (p,) = _rec(sigtot, "14269002")
+    assert "pointers 1, 2" in p["error_model"]
+
+
+def test_low_energy_limits(sigtot, lead):
+    """review default b: 1 eV floor everywhere; 12C by the smooth-potential rule; 208Pb by D0 / ENDF."""
+    for res in (sigtot, lead):
+        for r in res.records:
+            assert min(r.payload["data"]["x"]) >= D.E_FLOOR_MEV
+    (c,) = [r.payload for r in sigtot.records if r.payload["EXFORAccessionNumber"] == "13569003"]
+    assert "smooth potential" in c["regions"]["limit_reason"]
+    pb = [r.payload for r in lead.records if r.payload["target"] == "Pb-208"]
+    det = pb[0]["regions"]["limit_details"]
+    assert det.get("endf_resolved_top_MeV") or det.get("D0_eV")

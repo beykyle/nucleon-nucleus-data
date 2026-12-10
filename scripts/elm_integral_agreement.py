@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from nn_corpora import integral_report as R  # noqa: E402
 
-SECTORS = ("neutron_total", "proton_reaction", "proton_reaction_inverse")
+SECTORS = ("neutron_total", "proton_reaction", "proton_reaction_inverse", "neutron_total_holdout")
 CORPORA = ("elm", "elm_light")
 
 
@@ -65,7 +65,7 @@ def main() -> None:
                f"{len(new)} records, {sum(len(p['data']['x']) for p in new)} points, "
                f"{len({(p['corpus'], p['target']) for p in new})} files; composition "
                + ", ".join(f"{k} {v}" for k, v in Counter(p['composition']['kind'] for p in new).most_common()), ""]
-        if sector != "proton_reaction_inverse":
+        if sector in ("neutron_total", "proton_reaction"):
             tab = R.table_comparison(new, sector, ROOT / "data", logs_by_subentry(sector))
             R.write_csv(tab, out_dir / f"{sector}_tables.csv")
             both = [r for r in tab if r["status"] == "in both"]
@@ -75,8 +75,8 @@ def main() -> None:
                    f"{len(only)} only in the tables ({len(bugs)} without a recorded reason)", ""]
             md += R.md_table(sorted(both, key=lambda r: (r["table"], r["subentry"])),
                              ["table", "subentry", "table_target", "new_target", "table_points", "new_points",
-                              "matched", "median_abs_rel_diff", "max_abs_rel_diff", "median_err_ratio", "table_norm",
-                              "new_norm"]) + [""]
+                              "matched", "unmatched", "unmatched_why", "median_abs_rel_diff", "max_abs_rel_diff",
+                              "median_err_ratio", "table_norm", "new_norm"]) + [""]
             if only:
                 md += ["Only in the tables:", ""] + R.md_table(only, ["table", "subentry", "table_target", "status"]) \
                     + [""]
@@ -97,6 +97,14 @@ def main() -> None:
             moved = [r for r in ch if r["status"] == "in both" and (r.get("median_abs_rel_diff") or 0) > 1e-6]
             md += [f"### Against {label}: " + ", ".join(f"{k} {v}" for k, v in sorted(cnt.items()))
                    + f"; {len(moved)} common sets with values changed at matched energies", ""]
+            moved_t = [r for r in ch if r["status"] == "in both" and r["old_target"] != r["new_target"]]
+            md += [f"Target changes against {label} ({len(moved_t)}):", ""]
+            md += (R.md_table(moved_t, ["subentry", "old_target", "new_target", "old_points", "new_points"])
+                   if moved_t else ["none"]) + [""]
+            off = [r for r in ch if r["status"] == "in both" and r.get("new_default_use")]
+            md += [f"Sets in {label} now excluded by default ({len(off)}):", ""]
+            md += (R.md_table(off, ["subentry", "new_target", "new_default_use", "excluded_why"]) if off
+                   else ["none"]) + [""]
             removed = [r for r in ch if r["status"] == "removed"]
             if removed:
                 md += [f"Removed relative to {label} ({len(removed)}):", ""] + R.md_table(
@@ -119,7 +127,54 @@ def main() -> None:
         if flagged:
             md += R.md_table(sorted(flagged, key=lambda r: (r["target"], r["set"])),
                              ["target", "set", "author", "year", "partners", "median_ratio", "combined_norm"]) + [""]
+    md += eval_12c_section(out_dir)
     (ROOT / "docs" / "elm_integral_agreement.md").write_text("\n".join(md) + "\n")
+
+
+def eval_12c_section(out_dir: Path) -> list[str]:
+    """Each 12C sigma_tot set with >= 30 points above 5 MeV against Abfalterer 2001 (13753007) over their common
+    energies only (+-2 % truncated top-hat windows), on the full overlap and on 6-30 MeV (the review's window), with
+    its status in the accepted evaluation set."""
+    import numpy as np
+
+    from nn_corpora import elm_integral as D
+
+    recs = [p for p in R.load_corpus(ROOT / "data", "elm_light", "neutron_total") if p["target"] == "C-12"]
+    ref = next(p for p in recs if p["EXFORAccessionNumber"] == "13753007")
+    rows = []
+    for p in recs:
+        x = np.asarray(p["data"]["x"])
+        if p is ref or (x >= 5).sum() < 30:
+            continue
+        st = p["selection"]["evaluation_sets"].get(D.EVAL_12C, {})
+        row = dict(set=p["EXFORAccessionNumber"], author=p["exfor"]["author"], year=p["exfor"]["year"],
+                   status=st.get("status", ""), norm=p["data"]["systematic_normalization_error"],
+                   facility=p["exfor"]["facility"][:30])
+        for label, emin, emax in (("overlap", 5.0, 300.0), ("6-30 MeV", 6.0, 30.0)):
+            cut = lambda q: {"EXFORAccessionNumber": q["EXFORAccessionNumber"], "data": {  # noqa: E731
+                "x": [v for v in q["data"]["x"] if emin <= v <= emax],
+                "y": [w for v, w in zip(q["data"]["x"], q["data"]["y"]) if emin <= v <= emax]}}
+            a, b = cut(p), cut(ref)
+            if len(a["data"]["x"]) < 3 or len(b["data"]["x"]) < 3:
+                continue
+            _, r = R.local_ratio(a, b)
+            if r.size >= 3:
+                row[f"ratio {label}"] = float(np.median(r))
+                row[f"n {label}"] = int(r.size)
+        rows.append(row)
+    R.write_csv(rows, out_dir / "eval_12c.csv")
+    rows.sort(key=lambda r: (r["status"] != "member", r["status"], r["set"]))
+    out = ["## 12C sigma_tot evaluation set (accepted by Kyle 12-09)", "",
+           "Dense sets (>= 30 points above 5 MeV) against Abfalterer 2001 (13753007), median local ratio over the common "
+           "energies only (+-2 % truncated windows; full-range Lorentz weights made a false +2-3 % facility step). "
+           "Per-entry normalisations (`norm`): the authors' where stated, else 5 %; no facility-level terms. Status "
+           "from `elm_integral.EVAL_12C_*`, carried in each record's `selection.evaluation_sets`.", ""]
+    out += R.md_table(rows, ["set", "author", "year", "status", "norm", "ratio overlap", "n overlap", "ratio 6-30 MeV",
+                             "n 6-30 MeV", "facility"]) + [""]
+    sa = [p for p in recs if p["selection"]["evaluation_sets"].get(D.EVAL_12C, {}).get("status") == "set_aside"]
+    out += [f"Set aside ({len(sa)} records): " + ", ".join(
+        f"{p['EXFORAccessionNumber']} ({p['exfor']['author']} {p['exfor']['year']})" for p in sa), ""]
+    return out
     print("wrote docs/elm_integral_agreement.md")
 
 

@@ -43,3 +43,11 @@ def test_local_ratio_uses_only_the_common_range():
     b = rec("B0000002", np.linspace(5, 20, 100), 2 * np.ones(100))
     x, r = R.local_ratio(a, b)
     assert x.min() >= 5 and x.max() <= 10 and np.allclose(r, 0.5)
+
+
+def test_single_point_sets_can_be_duplicates():
+    # review bug 4 (E2174002 = E2350003): one common energy is enough when a set has one point
+    a, b = rec("A0000002", [40.0], [0.75]), rec("B0000002", [40.0], [0.75])
+    c = rec("C0000002", [40.0], [0.80])
+    dup = R.duplicates([a, b, c])
+    assert [(d["a"], d["b"]) for d in dup] == [("A0000002", "B0000002")]

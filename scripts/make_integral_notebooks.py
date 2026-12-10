@@ -22,11 +22,10 @@ from scratch from an EXFOR query (stage-4 item D-5; design `docs/ELM_INTEGRAL_CU
 `scripts/curate_elm_integral.py` and the integral path of `scripts/curate_elm_light.py`. The judgements are data in
 `src/nn_corpora/elm_integral.py`, each with its reason; this notebook applies them in order and shows every one.
 
-Energies: up to 300 MeV (calibration windows stay at 200 MeV until the D-6 checks); down to the lowest energy where
-the data can be energy-averaged. Points below a target's resolved-resonance limit (isolated resonances) are not
-written (decision 3); the limit is proposed from the data below (`fluctuation.boundary`) and recorded in
-`elm_integral.RESOLVED_MAX_MEV`. Above it the resonances are smoothed by the calibration's Lorentz average and their
-residual fluctuation is an uncertainty (`nn_corpora.fluctuation`), not a reason to drop data.""",
+Energies: up to 300 MeV (calibration windows stay at 200 MeV until the D-6 checks); down to a per-target low-energy
+limit (section below: a 1 eV floor, the level spacing D0 and the evaluated resolved range, then the data). Above it
+the resonances are smoothed by the calibration's Lorentz average and their residual fluctuation is an uncertainty
+(`nn_corpora.fluctuation`), not a reason to drop data.""",
     "proton_reaction": """# ELM and ELM-light: proton reaction cross sections
 
 $\\sigma_R(p)$ (EXFOR P,NON, P,R, P,ABS, P,INT) on every ELM and ELM-light target and their natural elements, curated
@@ -90,21 +89,24 @@ def cells(sector: str) -> list:
             code("ic.assign_composition(result)\nprint(Counter(s.composition['kind'] for s in result.sets))\n"
                  "print('\\n'.join(result.flagged) or 'no flags')")]
     if sector == "neutron_total":
-        out += [md("## Resolved-resonance limits (decision 3)\n\nPer file target, `fluctuation.boundary`: the "
-                   "highest energy at which the unaveraged points scatter about a smooth local reference by more "
-                   "than 30 % beyond statistics (isolated resonances), with I = 0.05 E. These proposals were "
-                   "reviewed into `elm_integral.RESOLVED_MAX_MEV` (shown beside them); the points below are not "
-                   "written."),
-                code("by = {}\nfor s in result.sets:\n    by.setdefault(tuple(s.file_target), []).append(s)\n"
-                     "for t, ss in sorted(by.items(), key=lambda kv: (kv[0][1], kv[0][0])):\n"
-                     "    lim, why = fluctuation.boundary([(s.key, s.x, s.y, s.y_err) for s in ss])\n"
-                     "    used = D.RESOLVED_MAX_MEV.get(t, (None, ''))[0]\n"
-                     "    print(f'{serialize.target_filename(t):8s} proposed {lim if lim is None else round(lim, 4)!s:>8} "
-                     "MeV  used {used!s:>8}  {why}')")]
+        out += [md("## Low-energy limits (decision 3; review default b)\n\nPer file target: no point below "
+                   "1 eV (thermal / solid-state data are not optical-model observables); above that, the lower of "
+                   "(a) the energy where a 5 %-of-E average covers 5 s-wave spacings D0 (RIPL-3) and (b) the top of "
+                   "the ENDF/B-VIII.1 resolved-resonance range (both from TALYS, `external/resonance_limits.csv`); 12C "
+                   "is smooth potential scattering below 2 MeV and keeps the 1 eV floor only; then "
+                   "`fluctuation.boundary` on the data above, if higher. Points below the limit are not written. "
+                   "Each record keeps the limit and its reason in `regions`."),
+                code("for line in ic.compute_low_energy_limits(result):\n    print(line)")]
     out += [md("## Records\n\nUnits b, lab MeV" + (" (equal-velocity proton energy)" if inverse else "")
                + ", sorted, energy window, point cuts" + (", regions" if sector == "neutron_total" else "")
                + ", normalisation groups."),
-            code("ic.to_records(result)\nprint(result.summary())")]
+            code("ic.to_records(result)\nprint(result.summary())"),
+            md("## Selection (stage-4 items 3-4)\n\nNothing is removed here: each record gets `selection` "
+               "(`default_use` with reasons, review `flags`, evaluation-set membership) from `elm_integral` "
+               "(`FLAGGED`, `EXCLUDE_UNKNOWN_COMPOSITION`, `EXCLUDE_NATURAL_ELEMENT`, the 12C evaluation set). Each "
+               "default is a one-line switch there."),
+            code("log = ic.apply_selection(result.records)\nresult.flagged += log\nprint('\\n'.join(log) or 'no flags')\n"
+                 "print(Counter(str(r.payload['selection']['default_use']) for r in result.records))")]
     if sector == "neutron_total":
         out += [md("## Fluctuation at I = 0.05 E\n\nThe residual relative fluctuation of the Lorentz-averaged data "
                    "about a smooth local reference, per set, for the densest sets of each target: the input an "
@@ -135,7 +137,56 @@ def cells(sector: str) -> list:
     return out
 
 
+HOLDOUT_INTRO = """# ELM: neutron total cross sections of 232Th and 238U (hold-out only)
+
+Deformed actinides, curated for hold-out / extrapolation tests only, never training (Kyle 12-09): sector
+`neutron_total_holdout` in `data/elm`. Reference: Lisowski et al. 2024 (EXFOR 14825; 232Th 14825002, 238U 14825005;
+237Np and 235U of the same entry are not queried), with Abfalterer 2001 (13753) and any other dense set (>= 20
+points) whose median local ratio to the reference over their common energies is within 3 %. Window 10-300 MeV;
+the start is justified by the fluctuation analysis below (`elm_integral.HOLDOUT_E_MIN_REASON`). Per-entry
+normalisations as for every sigma_tot set (Lisowski 0.7 %, Bowen 1 %, others 5 % unless stated). Natural Th and U
+(>= 99 % one isotope) are written as the isotope with `natural_target`. Actinide elastic and sigma_R(p) are not
+curated."""
+
+
+def holdout_cells() -> list:
+    md, code = nbf.v4.new_markdown_cell, nbf.v4.new_code_cell
+    return [md(HOLDOUT_INTRO),
+            code("%matplotlib inline\nimport json\nfrom pathlib import Path\n\nimport numpy as np\n"
+                 "from matplotlib import pyplot as plt\n\nfrom nn_corpora import elm_integral as D\n"
+                 "from nn_corpora import fluctuation, integral_curate as ic, serialize, spec"),
+            md("## Fluctuations: where can the hold-out start?\n\nResidual fluctuation of the 5 %-of-E Lorentz "
+               "average about a smooth local reference, beyond statistics, for every dense set (>= 20 points "
+               "between 1 and 300 MeV)."),
+            code("for t in [(232, 90), (238, 92), (0, 92)]:\n"
+                 "    r = ic.IntegralResult('neutron_total')\n"
+                 "    ic.query_integral('neutron_total', [t], r); ic.apply_exclusions(r); ic.classify_errors(r)\n"
+                 "    for s in r.sets:\n"
+                 "        m = (s.x >= 1) & (s.x <= 300)\n"
+                 "        if m.sum() < 20:\n            continue\n"
+                 "        est = fluctuation.estimate_set((s.key, s.x[m], s.y[m], s.y_err[m]), "
+                 "fluctuation.relative_width(0.05), min_averages=3)\n"
+                 "        b = [f'{x.e_lo:.3g}-{x.e_hi:.3g}: {x.fluct:.1%}' for x in est.bins if np.isfinite(x.fluct)]\n"
+                 "        print(serialize.target_filename(t), s.key, s.author, s.year, ' | '.join(b))"),
+            md("## Curate\n\nReference sets, then the dense sets in agreement with them (overlap only); every "
+               "other set is listed with its reason."),
+            code("result = ic.curate_holdout()\nprint(result.summary())"),
+            md("## Inspect"),
+            code("n = ic.plot_records(result.records)\nassert n == len(result.records)\nprint(f'plotted all {n} "
+                 "records')\nplt.show()"),
+            md("## Write"),
+            code("out = serialize.write_sector(result.records, corpus='elm', sector=D.HOLDOUT_SECTOR, "
+                 "bibtex=result.bibtex)\nprint(f'wrote {len(result.records)} records to {out}')\n"
+                 "log = Path(spec.REPO_ROOT) / 'docs' / 'elm_integral'\nlog.mkdir(exist_ok=True)\n"
+                 "(log / f'{D.HOLDOUT_SECTOR}_log.json').write_text(json.dumps({k: getattr(result, k) for k in "
+                 "('screened', 'excluded', 'dropped', 'repaired', 'flagged')}, indent=1) + '\\n')")]
+
+
 def main() -> None:
+    nb = nbf.v4.new_notebook()
+    nb.cells = holdout_cells()
+    nb.metadata["kernelspec"] = {"display_name": "Python 3", "language": "python", "name": "python3"}
+    nbf.write(nb, ROOT / "notebooks" / "elm" / "neutron_total_holdout.ipynb")
     for sector in INTRO:
         nb = nbf.v4.new_notebook()
         nb.cells = cells(sector)

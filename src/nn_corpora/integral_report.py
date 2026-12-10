@@ -140,6 +140,19 @@ def table_comparison(new: list[dict], sector: str, data_root: Path, logs: dict[s
                     n_match += ia.size
                     rel.extend((_arr(np_, "y")[ib] / _arr(tp, "y")[ia] - 1).tolist())
                     err_ratio.extend((_err_before_floor(np_)[ib] / _arr(tp, "y_err")[ia]).tolist())
+            # table points with no match: below the new record's first energy (low-energy limit), above its last
+            # (300 MeV), or within its range (value or energy differs)
+            lo = min(min(p["data"]["x"]) for p in nps)
+            hi = max(max(p["data"]["x"]) for p in nps)
+            xt = np.concatenate([_arr(p, "x") for p in tps])
+            n_unmatched = int(xt.size - n_match)
+            below, above = int((xt < lo * (1 - MATCH_RTOL)).sum()), int((xt > hi * (1 + MATCH_RTOL)).sum())
+            row["unmatched"] = n_unmatched
+            if n_unmatched:
+                lim = (nps[0].get("regions") or {}).get("low_energy_limit_MeV")
+                row["unmatched_why"] = (f"{below} below the new first energy {lo:.4g} MeV"
+                                        + (f" (low-energy limit {lim:.4g} MeV)" if lim else "")
+                                        + f", {above} above {hi:.4g} MeV, {n_unmatched - below - above} inside")
             tn = tps[0]["data"].get("systematic_normalization_error")
             nn = nps[0]["data"].get("systematic_normalization_error")
             row.update(status="in both", new_target=nps[0]["target"], table_points=sum(len(p["data"]["x"]) for p in tps),
@@ -210,6 +223,12 @@ def changelog(new: list[dict], old: list[dict], label: str) -> list[dict]:
             row.update(new_emin=float(xn.min()), new_emax=float(xn.max()),
                        new_norm=n[0]["data"].get("systematic_normalization_error"),
                        new_norm_source=n[0].get("norm_err_source", ""))
+        if n:
+            sel = [p.get("selection") or {} for p in n]
+            off = [x for x in sel if x.get("default_use") is not True]
+            if off:
+                row["new_default_use"] = ",".join(sorted({str(x.get("default_use")) for x in off}))
+                row["excluded_why"] = "; ".join(sorted({r for x in off for r in x.get("reasons", [])}))[:300]
         if n and o:
             rel, er = [], []
             for a in o:
@@ -243,7 +262,9 @@ def duplicates(records: list[dict], min_matched: int = 3) -> list[dict]:
         for i, a in enumerate(ps):
             for b in ps[i + 1:]:
                 ia, ib = matched(a, b)
-                if ia.size < min_matched:
+                # single- and two-point sets (E2174002 = E2350003, review bug 4) need fewer common energies
+                need = max(1, min(min_matched, len(a["data"]["x"]), len(b["data"]["x"])))
+                if ia.size < need:
                     continue
                 same = np.abs(_arr(a, "y")[ia] / _arr(b, "y")[ib] - 1) <= IDENTICAL_RTOL
                 if same.mean() >= 0.8:
