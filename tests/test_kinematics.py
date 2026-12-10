@@ -204,10 +204,12 @@ JITR_CASES = [((40, 20), 0.5, {}), ((12, 6), 14.0, {}), ((12, 6), 65.0, {}),
 @pytest.mark.parametrize("target,E,kw", JITR_CASES)
 @pytest.mark.parametrize("relativistic", [False, True])
 def test_jacobian_matches_jitr(target, E, kw, relativistic):
-    """Cross-check with jitr's jacobian_lab_to_cm (beykyle/jitr lab-cm-jacobian, 063c25a) where installed."""
+    """Cross-check with jitr's jacobian_lab_to_cm (beykyle/jitr lab-cm-jacobian, 8f45176) where installed."""
     k = pytest.importorskip("jitr.utils.kinematics")
-    if not hasattr(k, "jacobian_lab_to_cm"):
-        pytest.skip("installed jitr has no lab <-> CM Jacobian yet")
+    import inspect
+
+    if not hasattr(k, "jacobian_lab_to_cm") or "kinematics" not in inspect.signature(k.jacobian_lab_to_cm).parameters:
+        pytest.skip("installed jitr has no lab <-> CM Jacobian (taking a ChannelKinematics, 8f45176) yet")
     ma, mb = kin.nuclear_mass(1, 1), kin.nuclear_mass(*target)
     mc = kin.nuclear_mass(*kw["ejectile"]) if kw else ma
     md = kin.nuclear_mass(*kw["residual"]) + kw["Ex"] if kw else mb
@@ -216,7 +218,9 @@ def test_jacobian_matches_jitr(target, E, kw, relativistic):
                              relativistic=relativistic, **kw)
     if not kw and target == (12, 6) and E == 14.0:
         ma = mc = kin.nuclear_mass(1, 0)
-    theirs = np.asarray(k.jacobian_lab_to_cm(cm, ma, mb, mc, md, E, ma + mb - mc - md, relativistic=relativistic))
+    channel = k.semi_relativistic_kinematics(mb, ma, E)  # (target, projectile)
+    theirs = np.asarray(k.jacobian_lab_to_cm(cm, ma, mb, mc, md, channel, ma + mb - mc - md,
+                                             relativistic=relativistic))
     np.testing.assert_allclose(kin.dOmega_lab_dOmega_cm(cm, ft), theirs, rtol=1e-6)
     if hasattr(k, "lab_to_cm_frame") and not relativistic:
         lab = kin.cm_to_lab_angle(cm, ft)
