@@ -131,3 +131,55 @@ Applied as switches (`docs/S4_SELECTION.md`, last section): 208Pb 10 keV-1.5 MeV
 shape-only 3 %; 13569010 caveat; split v2 (anchors, capped points, entry keys across corpora). Open: 13735 (ORELA
 208Pb, 47 % of stage-1 heavy sigma_tot points) is held out by the seeded draw; pin it as an anchor? The x4i3 fix
 waits on Kyle (review C recommends fixing x4i3 and rebuilding the index).
+
+## Next agent: Kyle's 12-10 decisions A–K (not started; handed over for context length)
+
+State: head cc7a731 pushed; 412 tests (410 on slurm job 22679198 + 2 test fixes re-run). D-7 on hold. Analysis
+scripts used for checkpoint (c) are kept in `build/s4/scripts_c/` (git-ignored): `compare.py` (data change vs a
+commit, heavy low-energy sets, Sn ranges, min_fraction table), `o_si_table.py` (sets vs Finlay, overlap only),
+`stage1_frac.py` (held-out share of stage-1 points), `reparse66.py` / `lpr_scan.py` (x4i3 row-collapse bug),
+`d6_pn.py` / `d6_el.py` (D-6 EXFOR inventories). Run them from the worktree root with `.venv/bin/python`.
+
+The coordinator's full instruction (12-10) is the brief; summary with code pointers:
+
+- **A. Isotope-coded samples, no stated composition:** drop the ">= natural abundance" rule
+  (`integral_curate.composition`, branch `nat >= D.ISOTOPIC_MIN` near the end). Flag every such record; check papers in
+  `nucleon_nucleus_data/papers/` (CATALOG.md, git-excluded); download missing APS PDFs via
+  `https://journals.aps.org/<journal>/pdf/<doi>` as `<entry>_<journal><vol>_<page>.pdf` + CATALOG row (never commit
+  PDFs); Elsevier blocked: list DOIs. Write `docs/S4_ISOTOPE_CODED_REPORT.md` (entry, target, EXFOR, paper page+quote,
+  natural abundance, proposed action; "keep" only if the paper confirms or abundance >= a proposed threshold, e.g.
+  98-99 %, justified).
+- **B. No double correction:** sets corrected by the authors to the pure isotope (Pruitt 64Ni "corrected for the
+  isotopic enrichment using our measured natNi"; Finlay 13569010; check Guenther, Carlton, Rapaport, Harper and every
+  enriched record) get no composition weights: pure isotope + stated correction systematic, field
+  `composition_corrected_by_authors` with the quote. Audit all weighted records; include in the report.
+- **C. Natural targets in their own files:** `X_nat` (C_nat, O_nat, Ca_nat, Pb_nat, ...), never under the dominant
+  isotope. Touch: `elm_integral.natural_as_isotope` / `LIGHT_NATURAL_AS_ISOTOPE` / `NATURAL_CA_AS_40CA`,
+  `integral_curate.assign_composition`, `serialize` file naming (A = 0 is now `X_0`; check
+  `serialize.target_filename`/`parse_target_symbol`), `EVAL_12C` / `EVAL_SETS` (keyed by target (12, 6) etc.: make
+  them cover the natural file), agreement report, manifests, tests, split tiers (`split.a_tier` handles A = 0).
+- **D. Pruitt water:** back in training (`PRUITT_WATER_HOLDOUT = False`), `NORM_COMPONENTS` for 14661010/009 = entry
+  `14661` 1 % + `14661/water` 5 % (Kyle). Update `FLAGGED` texts and the tests in `test_elm_integral_data.py`.
+- **E. High-energy drift:** arbitrate with independent > 100 MeV sigma_tot (Franz 22117003 C 160-300 MeV and others
+  on C, Pb, Ca, Sn, Ni; inventory with `d6_el.py`-style search for N,TOT). Until decided: symmetric zero-mean shape
+  modes, one per Pruitt run configuration (exists: `<rc>/high_energy_drift`) AND one shared by the LANSCE analog
+  family Finlay 13569 + Abfalterer 13753 (add), prior width covering 7-10 %. Currently only Pruitt carries it, with
+  `PRUITT_HIGH_E_FRACTION`.
+- **F. Self-shielding systematic** in the resonance region for every sigma_tot set: size from thin/thick pairs (Perey
+  natNi 10342002/003: thin 7-11 % higher below 1.3 MeV; Salah natZr 12940004-009 thickness series) and areal density x
+  local fluctuation (`nn_corpora.fluctuation`); carry sample thickness (atoms/b) as metadata on every record (parse
+  SAMPLE text / EXFOR; record "not stated"). Prefer thin samples in training.
+- **G. 88Sr / 144Sm:** why no low-energy limit (88Sr Koehler 13742 ends 0.17 MeV; natSr via composition?); Macklin
+  144Sm 13587007 vs 008 (-30 to -50 %): read paper/EXFOR, self-shielding or thickness/units error; fix or drop.
+- **H.** 208Pb Harvey (13732002) vs Carlton (13735002) ~10 % at 0.6-1.1 MeV (detector/background) and 40Ca Johnson
+  (+6-11 % vs Perey/Schwartz): per-set low-energy systematics or flags with reasons.
+- **I. Approved defaults:** pin 13735 in `split.ANCHOR_ENTRIES`; `CALIBRATION_MIN_FRACTION = 0.001`; fluctuation
+  threshold X = 5 % with 40Ca allowed to ~2.5 MeV (see `fluctuation.boundary` and the heavy limit, `_heavy_limit`).
+- **J. RIPL-3 D0:** from Kyle's nook repo (https://github.com/beykyle/nook, commit 7a911c5,
+  `data/ripl3/resonances/resonances{0,1}.dat` + readme), cloned outside nnd; regenerate `external/resonance_limits.csv`
+  (`scripts/make_resonance_limits.py`) with provenance; report differences from the TALYS copy.
+- **K. x4i3:** wait for Kyle's fork URL; then `exfor_section.py:256` `[0:67]` -> `[0:66]` + test, rebuild index, pin
+  nnd/exfor_tools to the fork, rebuild and diff all sectors incl. KDUQ/CHUQ. Do not patch before the URL arrives.
+- Then rebuild (`build/s4/run_all.slurm`), full suite, commit, push; report with the notebook list for Kyle:
+  `notebooks/elm/{neutron_total,proton_reaction,proton_reaction_inverse}.ipynb` (selection is applied inside them via
+  `integral_curate.apply_selection`); the split is `scripts/make_split.py` (no notebook).
