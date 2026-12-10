@@ -118,7 +118,7 @@ Add a test for each fix, then rerun `run_all.slurm`, commit in logical pieces, a
 - **D-2:** `nn_corpora.split` + `scripts/make_split.py` → `docs/split/split_manifest.json` (seed `s4-2026-12`,
   fraction 0.2 of each stratum's points, max 0.4; strata A tier × energy band; whole norm groups per sector).
 - **Also 12-10:** Rapaport enrichments (> 90 %); 16O / 28Si evaluation sets (`EVAL_SETS`, table
-  `docs/elm_integral/eval_16o_28si.md`); Pruitt water terms as separate `normalization_components`.
+  `docs/elm_integral/eval_16o_28si.md`); every record carries `normalization_components`; Pruitt water term NOT applied (offset −5.6 % > paper 2–3 %, pending Kyle); Pruitt energy systematic above 100 MeV and run configurations.
 - **Next:** Kyle's I(E) decision (energy-dependent averaging width, low-energy Sn); D-7 (merge nnd main 33dad7c,
   apply `ANGULAR_SELECTION`, `ANGULAR_ERRORS`, `PN_HIGH_ENERGY` after the D-6 model checks, split manifest into the
   snapshot), then stop for review before publishing a snapshot.
