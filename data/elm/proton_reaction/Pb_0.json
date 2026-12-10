@@ -1,0 +1,248 @@
+[
+    {
+        "type": "CS",
+        "EXFORAccessionNumber": "C1211006",
+        "source": "R.Goloskie, K.Strauch, Nuclear Physics 29, 474 (1962);  Data taken from the EXFOR database, file EXFOR C1211001 dated 1962, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "MeV",
+        "y_units": "b",
+        "data": {
+            "x": [77.0, 95.0, 113.0, 133.0],
+            "y": [1.665, 1.756, 1.716, 1.834],
+            "y_err": [0.06, 0.067, 0.056, 0.062],
+            "x_err": [2.5, 2.5, 2.5, 2.5],
+            "systematic_normalization_error": 0.05,
+            "energy_resolution": [2.5, 2.5, 2.5, 2.5]
+        },
+        "corpus": "elm",
+        "sector": "proton_reaction",
+        "projectile": "proton",
+        "target": "Pb-0",
+        "notes": ["measured on a natural Pb target; kept as the natural element (composition block gives the isotopes)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "error_model": "per-point = ERR-T (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-T: total}",
+        "error_roles": {
+            "ERR-T": "total"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "C1211",
+        "composition": {
+            "kind": "natural",
+            "isotopes": [
+                [204, 82, 0.014000000000000002],
+                [206, 82, 0.241],
+                [207, 82, 0.221],
+                [208, 82, 0.524]
+            ],
+            "fraction_err": null,
+            "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
+            "other_elements": "",
+            "note": ""
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG",
+            "author": "R.Goloskie",
+            "year": "2019",
+            "institute": "(1USAHRV)",
+            "facility": "(CYCLO,1USAHRV)",
+            "exfor_target": "Pb-0"
+        },
+        "energy_resolution_source": "EN-RSL (full width, halved)",
+        "natural_target": true
+    },
+    {
+        "type": "CS",
+        "EXFORAccessionNumber": "O0213010",
+        "source": "P.U.Renberg, D.F.Measday, et al., Nuclear Physics, Section A 183, 81 (1972);  Data taken from the EXFOR database, file EXFOR O0213001 dated 72, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "MeV",
+        "y_units": "b",
+        "data": {
+            "x": [226.0, 226.0],
+            "y": [1.737, 1.7670000000000001],
+            "y_err": [0.047, 0.048],
+            "systematic_normalization_error": 0.05
+        },
+        "corpus": "elm",
+        "sector": "proton_reaction",
+        "projectile": "proton",
+        "target": "Pb-0",
+        "notes": ["measured on a natural Pb target; kept as the natural element (composition block gives the isotopes)", "6 of 8 point(s) above 300 MeV removed", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "error_model": "per-point = ERR-T (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-T: total}",
+        "error_roles": {
+            "ERR-T": "total"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "O0213",
+        "composition": {
+            "kind": "natural",
+            "isotopes": [
+                [204, 82, 0.014000000000000002],
+                [206, 82, 0.241],
+                [207, 82, 0.221],
+                [208, 82, 0.524]
+            ],
+            "fraction_err": null,
+            "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
+            "other_elements": "",
+            "note": ""
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG,EXP",
+            "author": "P.U.RENBERG",
+            "year": "",
+            "institute": "(2ZZZCER) (2SWTZUR).Swiss Institute of Nuclear Research,Zurich. (2FR GRE). Grenoble University.",
+            "facility": "(SYNCY,2ZZZCER).The Cern 600 MeV Synchrocyclotron.",
+            "exfor_target": "Pb-0"
+        },
+        "natural_target": true
+    },
+    {
+        "type": "CS",
+        "EXFORAccessionNumber": "O0340040",
+        "source": "P.Kirkby, W.T.Link, Canadian Journal of Physics 44, 1847 (1966);  Data taken from the EXFOR database, file EXFOR O0340001 dated 66, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "MeV",
+        "y_units": "b",
+        "data": {
+            "x": [99.2],
+            "y": [1.831],
+            "y_err": [0.051267999999999994],
+            "systematic_normalization_error": 0.05
+        },
+        "corpus": "elm",
+        "sector": "proton_reaction",
+        "projectile": "proton",
+        "target": "Pb-0",
+        "notes": ["measured on a natural Pb target; kept as the natural element (composition block gives the isotopes)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "error_model": "per-point = ERR-T (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-T: total, ERR-1: component}",
+        "error_roles": {
+            "ERR-T": "total",
+            "ERR-1": "component"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "O0340",
+        "composition": {
+            "kind": "natural",
+            "isotopes": [
+                [204, 82, 0.014000000000000002],
+                [206, 82, 0.241],
+                [207, 82, 0.221],
+                [208, 82, 0.524]
+            ],
+            "fraction_err": null,
+            "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
+            "other_elements": "",
+            "note": ""
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG,EXP",
+            "author": "P.KIRKBY",
+            "year": "",
+            "institute": "(1CANMCG)",
+            "facility": "(SYNCY,1CANMCG)",
+            "exfor_target": "Pb-0"
+        },
+        "natural_target": true
+    },
+    {
+        "type": "CS",
+        "EXFORAccessionNumber": "O0368007",
+        "source": "R.E.Pollock, G.Schrank, Physical Review 140, B575 (1965);  Data taken from the EXFOR database, file EXFOR O0368001 dated 1965, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "MeV",
+        "y_units": "b",
+        "data": {
+            "x": [16.31],
+            "y": [1.33],
+            "y_err": [0.18],
+            "systematic_normalization_error": 0.05
+        },
+        "corpus": "elm",
+        "sector": "proton_reaction",
+        "projectile": "proton",
+        "target": "Pb-0",
+        "notes": ["measured on a natural Pb target; kept as the natural element (composition block gives the isotopes)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "error_model": "per-point = ERR-T (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-T: total}",
+        "error_roles": {
+            "ERR-T": "total"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "O0368",
+        "composition": {
+            "kind": "natural",
+            "isotopes": [
+                [204, 82, 0.014000000000000002],
+                [206, 82, 0.241],
+                [207, 82, 0.221],
+                [208, 82, 0.524]
+            ],
+            "fraction_err": null,
+            "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
+            "other_elements": "",
+            "note": ""
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG",
+            "author": "R.E.Pollock",
+            "year": "2019",
+            "institute": "(1USAPTN)",
+            "facility": "(CYCLO,1USAPTN)",
+            "exfor_target": "Pb-0"
+        },
+        "natural_target": true
+    },
+    {
+        "type": "CS",
+        "EXFORAccessionNumber": "O1947006",
+        "source": "J.M.Cassels, J.D.Lawson, Proc.Physical Society (London), Section A 67, 125 (1954);  Data taken from the EXFOR database, file EXFOR O1947001 dated 1954, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "MeV",
+        "y_units": "b",
+        "data": {
+            "x": [134.0],
+            "y": [1.782],
+            "y_err": [0.14300000000000002],
+            "x_err": [4.0],
+            "y_err_stat": [0.14300000000000002],
+            "systematic_normalization_error": 0.05
+        },
+        "corpus": "elm",
+        "sector": "proton_reaction",
+        "projectile": "proton",
+        "target": "Pb-0",
+        "notes": ["measured on a natural Pb target; kept as the natural element (composition block gives the isotopes)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "error_model": "per-point = ERR-S; normalisation 5 % (default 5 % (none stated)); roles {ERR-S: stat}",
+        "error_roles": {
+            "ERR-S": "stat"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "O1947",
+        "composition": {
+            "kind": "natural",
+            "isotopes": [
+                [204, 82, 0.014000000000000002],
+                [206, 82, 0.241],
+                [207, 82, 0.221],
+                [208, 82, 0.524]
+            ],
+            "fraction_err": null,
+            "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
+            "other_elements": "",
+            "note": ""
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG",
+            "author": "J.M.Cassels",
+            "year": "2019",
+            "institute": "(2UK HAR)",
+            "facility": "(CYCLO,2UK HAR)",
+            "exfor_target": "Pb-0"
+        },
+        "natural_target": true
+    }
+]

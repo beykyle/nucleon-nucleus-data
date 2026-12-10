@@ -1,0 +1,54 @@
+[
+    {
+        "type": "CS",
+        "EXFORAccessionNumber": "O0340018",
+        "source": "P.Kirkby, W.T.Link, Canadian Journal of Physics 44, 1847 (1966);  Data taken from the EXFOR database, file EXFOR O0340001 dated 66, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "MeV",
+        "y_units": "b",
+        "data": {
+            "x": [99.1],
+            "y": [1.119],
+            "y_err": [0.031332],
+            "systematic_normalization_error": 0.05
+        },
+        "corpus": "elm",
+        "sector": "proton_reaction",
+        "projectile": "proton",
+        "target": "Mo-0",
+        "notes": ["measured on a natural Mo target; kept as the natural element (composition block gives the isotopes)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "error_model": "per-point = ERR-T (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-T: total, ERR-1: component}",
+        "error_roles": {
+            "ERR-T": "total",
+            "ERR-1": "component"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "O0340",
+        "composition": {
+            "kind": "natural",
+            "isotopes": [
+                [92, 42, 0.14649],
+                [94, 42, 0.09187],
+                [95, 42, 0.15873],
+                [96, 42, 0.16673],
+                [97, 42, 0.09582],
+                [98, 42, 0.24291999999999997],
+                [100, 42, 0.09744]
+            ],
+            "fraction_err": null,
+            "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
+            "other_elements": "",
+            "note": ""
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG,EXP",
+            "author": "P.KIRKBY",
+            "year": "",
+            "institute": "(1CANMCG)",
+            "facility": "(SYNCY,1CANMCG)",
+            "exfor_target": "Mo-0"
+        },
+        "natural_target": true
+    }
+]

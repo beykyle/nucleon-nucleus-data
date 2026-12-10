@@ -1,117 +1,6 @@
 [
     {
         "type": "CS",
-        "EXFORAccessionNumber": "D0356003",
-        "source": "A.Auce, A.Ingemarsson, et al., Physical Review, Part C, Nuclear Physics 71, 064606 (2005); Conf.on Nucl.Data for Sci.and Techn., Santa Fe 2004 1, 846 (2004);  Data taken from the EXFOR database, file EXFOR D0356001 dated 2005, retrieved from the IAEA Nuclear Data Services website.",
-        "x_units": "MeV",
-        "y_units": "b",
-        "data": {
-            "x": [
-                81.0,
-                100.0,
-                119.0,
-                141.0,
-                158.0,
-                180.0
-            ],
-            "y": [
-                0.6600000000937527,
-                0.6040000000899671,
-                0.5630000000881173,
-                0.5360000000862285,
-                0.5240000000849304,
-                0.5170000000832717
-            ],
-            "y_err": [
-                0.025,
-                0.024,
-                0.012,
-                0.01072,
-                0.010480000000000001,
-                0.01034
-            ],
-            "x_err": [
-                0.15,
-                0.15,
-                0.15,
-                0.15,
-                0.15,
-                0.15
-            ],
-            "systematic_normalization_error": 0.02,
-            "y_err_before_floor": [
-                0.025,
-                0.024,
-                0.012,
-                0.008,
-                0.008,
-                0.007
-            ],
-            "y_measured": [
-                0.66,
-                0.604,
-                0.563,
-                0.536,
-                0.524,
-                0.517
-            ],
-            "compound_elastic": [
-                9.375270000000001e-11,
-                8.99672e-11,
-                8.81174e-11,
-                8.62285e-11,
-                8.49304e-11,
-                8.32717e-11
-            ],
-            "ce_fraction": [
-                1.4204954545454545e-10,
-                1.489523178807947e-10,
-                1.5651403197158083e-10,
-                1.6087406716417908e-10,
-                1.6208091603053435e-10,
-                1.6106711798839457e-10
-            ],
-            "talys_model": [
-                0.652131,
-                0.606846,
-                0.573693,
-                0.5449980000000001,
-                0.527629,
-                0.509319
-            ],
-            "ce_fraction_model": [
-                1.4376359964485663e-10,
-                1.4825375795506604e-10,
-                1.535967843428454e-10,
-                1.582180118092176e-10,
-                1.6096613340055226e-10,
-                1.6349615859608615e-10
-            ],
-            "y_err_before_compound": [
-                0.025,
-                0.024,
-                0.012,
-                0.01072,
-                0.010480000000000001,
-                0.01034
-            ],
-            "compound_uncertainty": 0.3
-        },
-        "corpus": "elm",
-        "sector": "proton_reaction_direct",
-        "projectile": "proton",
-        "target": "Ca-40",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "normalisation uncertainty 2.0 % from the authors: Auce et al., PRC 71, 064606 (2005): ERR-SYS (thickness and uniformity of the targets, 1-4 %) 2 % (40Ca)",
-            "author-errors v4 (docs/AUTHOR_UNCERTAINTIES.md)",
-            "relative error floor 2 % applied at 3 of 6 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
-            "reaction (OM) = measured nonelastic + TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
-        ]
-    },
-    {
-        "type": "CS",
         "EXFORAccessionNumber": "O0330003",
         "source": "R.F.Carlson, A.J.Cox, et al., Physical Review, Part C, Nuclear Physics 12, 1167 (1975);  Data taken from the EXFOR database, file EXFOR O0330001 dated 1975, retrieved from the IAEA Nuclear Data Services website.",
         "x_units": "MeV",
@@ -135,7 +24,7 @@
             ],
             "y_err": [
                 0.03300000001958865,
-                0.0260000000000601,
+                0.026000000000060104,
                 0.025000000000000275,
                 0.024000000000000004,
                 0.023,
@@ -192,7 +81,7 @@
             ],
             "y_err_before_compound": [
                 0.033,
-                0.026,
+                0.026000000000000002,
                 0.025,
                 0.024,
                 0.023,
@@ -205,10 +94,39 @@
         "projectile": "proton",
         "target": "Ca-40",
         "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
             "reaction (OM) = measured nonelastic + TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
-        ]
+        ],
+        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
+        "error_roles": {
+            "DATA-ERR": "total"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "O0330",
+        "composition": {
+            "kind": "isotopic",
+            "isotopes": [
+                [
+                    40,
+                    20,
+                    0.9997
+                ]
+            ],
+            "fraction_err": null,
+            "source": "EXFOR SAMPLE text",
+            "other_elements": "",
+            "note": "40Ca 0.9997; the remainder not itemised"
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG",
+            "author": "R.F.Carlson",
+            "year": "2019",
+            "institute": "(1USARDL,1CANMNA,1USACST,1USARDL)",
+            "facility": "(CYCLO,1CANMNA)",
+            "exfor_target": "Ca-40"
+        }
     },
     {
         "type": "CS",
@@ -242,21 +160,21 @@
                 0.7286848,
                 0.7536848,
                 0.93690366,
-                0.9588661399999999,
+                0.95886614,
                 0.88719469,
                 0.84900215,
                 0.9230021500000001,
-                0.8241735499999999,
+                0.82417355,
                 0.7675228000000001,
                 0.765781061,
                 0.850394176,
-                0.8212006009999999,
+                0.821200601,
                 0.8061049450000001,
                 0.8510553103999999,
                 0.8710291877
             ],
             "y_err": [
-                0.0607086135779759,
+                0.060708613577975905,
                 0.05445606825984042,
                 0.0630974493113121,
                 0.06709163964007439,
@@ -300,15 +218,15 @@
                 0.717,
                 0.742,
                 0.931,
-                0.953,
+                0.9530000000000001,
                 0.883,
                 0.846,
                 0.92,
-                0.822,
+                0.8220000000000001,
                 0.766,
                 0.765,
                 0.85,
-                0.821,
+                0.8210000000000001,
                 0.806,
                 0.851,
                 0.871
@@ -390,7 +308,7 @@
                 3.201743272134521e-05
             ],
             "y_err_before_compound": [
-                0.059,
+                0.059000000000000004,
                 0.054,
                 0.063,
                 0.067,
@@ -415,61 +333,41 @@
         "projectile": "proton",
         "target": "Ca-40",
         "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "normalisation uncertainty 4.5 % from the authors: Dicello & Igo, PRC 2, 488 (1970): ERR-1 elastic corrections 4 % (absolute) (+) ERR-2 average areal density 2 %",
-            "author-errors v4 (docs/AUTHOR_UNCERTAINTIES.md)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
             "reaction (OM) = measured nonelastic + TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
-        ]
-    },
-    {
-        "type": "CS",
-        "EXFORAccessionNumber": "O0579006",
-        "source": "A.Ingemarsson, J.Nyberg, et al., Nuclear Physics, Section A 653, 341 (1999);  Data taken from the EXFOR database, file EXFOR O0579001 dated 1999, retrieved from the IAEA Nuclear Data Services website.",
-        "x_units": "MeV",
-        "y_units": "b",
-        "data": {
-            "x": [
-                65.5
-            ],
-            "y": [
-                0.6875000000986328
-            ],
-            "y_err": [
-                0.0167
-            ],
-            "x_err": [
-                0.15
-            ],
-            "systematic_normalization_error": 0.05,
-            "y_measured": [
-                0.6875
-            ],
-            "compound_elastic": [
-                9.86328e-11
-            ],
-            "ce_fraction": [
-                1.4346589090909092e-10
-            ],
-            "talys_model": [
-                0.7029059999999999
-            ],
-            "ce_fraction_model": [
-                1.4032146545910835e-10
-            ],
-            "y_err_before_compound": [
-                0.0167
-            ],
-            "compound_uncertainty": 0.3
+        ],
+        "error_model": "per-point = ERR-T (total); constant component(s) ERR-1, ERR-2 (4.5 %) exceed the total at 6 point(s), so are not part of it: normalisation, total unchanged; normalisation 4.47 % (author: Dicello & Igo, PRC 2, 488 (1970): ERR-1 elastic corrections 4 % (absolute) (+) ERR-2 average areal density 2 %); roles {ERR-1: norm_component, ERR-2: norm_component, ERR-T: total}",
+        "error_roles": {
+            "ERR-1": "norm_component",
+            "ERR-2": "norm_component",
+            "ERR-T": "total"
         },
-        "corpus": "elm",
-        "sector": "proton_reaction_direct",
-        "projectile": "proton",
-        "target": "Ca-40",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
-            "reaction (OM) = measured nonelastic + TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
-        ]
+        "norm_err_source": "author: Dicello & Igo, PRC 2, 488 (1970): ERR-1 elastic corrections 4 % (absolute) (+) ERR-2 average areal density 2 %",
+        "norm_group": "O0341",
+        "composition": {
+            "kind": "isotopic",
+            "isotopes": [
+                [
+                    40,
+                    20,
+                    null
+                ]
+            ],
+            "fraction_err": null,
+            "source": "none stated; natural abundance of 40Ca is 0.9694 (IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes))",
+            "other_elements": "",
+            "lower_bound": 0.96941,
+            "note": "EXFOR codes 40Ca and states no composition; natural or enriched, the sample is at least 96.9% 40Ca, so isotopic by the >= 90% rule (decision 7)"
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG,EXP",
+            "author": "J.F.DICELLO",
+            "year": "",
+            "institute": "(1USALAS)",
+            "facility": "(CYCLO,1USALAS)",
+            "exfor_target": "Ca-40"
+        }
     }
 ]

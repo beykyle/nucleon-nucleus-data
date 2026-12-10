@@ -22,7 +22,7 @@
             ],
             "y_err": [
                 0.027000107190589904,
-                0.026000000425498507,
+                0.02600000042549851,
                 0.02000000000061296,
                 0.017000000000001535,
                 0.02900000000000002
@@ -35,6 +35,13 @@
                 0.1
             ],
             "systematic_normalization_error": 0.05,
+            "energy_resolution": [
+                0.075,
+                0.075,
+                0.075,
+                0.075,
+                0.075
+            ],
             "y_measured": [
                 0.718,
                 0.686,
@@ -72,7 +79,7 @@
             ],
             "y_err_before_compound": [
                 0.027,
-                0.026,
+                0.026000000000000002,
                 0.02,
                 0.017,
                 0.029
@@ -84,9 +91,39 @@
         "projectile": "proton",
         "target": "Ne-20",
         "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
             "reaction (OM) = measured nonelastic + TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
-        ]
+        ],
+        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
+        "error_roles": {
+            "DATA-ERR": "total"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "C0215",
+        "composition": {
+            "kind": "isotopic",
+            "isotopes": [
+                [
+                    20,
+                    10,
+                    0.9995
+                ]
+            ],
+            "fraction_err": null,
+            "source": "EXFOR SAMPLE text",
+            "other_elements": "",
+            "note": "20Ne 0.9995; the remainder not itemised"
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG",
+            "author": "R.F.CARLSON",
+            "year": "2019",
+            "institute": "(1USARDL,1CANMNA,1USACST)",
+            "facility": "(CYCLO,1CANMNA) The sector-focused syclotron.",
+            "exfor_target": "Ne-20"
+        },
+        "energy_resolution_source": "EN-RSL-FW (full width, halved)"
     }
 ]

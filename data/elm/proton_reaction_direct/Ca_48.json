@@ -20,7 +20,7 @@
                 1.05800000846584,
                 0.999000000717608,
                 0.9710000001578569,
-                0.951000000106119,
+                0.9510000001061191,
                 0.908000000100542,
                 0.883000000100171
             ],
@@ -48,7 +48,7 @@
                 1.058,
                 0.999,
                 0.971,
-                0.951,
+                0.9510000000000001,
                 0.908,
                 0.883
             ],
@@ -66,7 +66,7 @@
                 8.001739130434781e-09,
                 7.183263263263264e-10,
                 1.6257157569515964e-10,
-                1.1158675078864353e-10,
+                1.1158675078864352e-10,
                 1.1072907488986783e-10,
                 1.1344394110985278e-10
             ],
@@ -104,9 +104,38 @@
         "projectile": "proton",
         "target": "Ca-48",
         "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
             "reaction (OM) = measured nonelastic + TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
-        ]
+        ],
+        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
+        "error_roles": {
+            "DATA-ERR": "total"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "C0462",
+        "composition": {
+            "kind": "isotopic",
+            "isotopes": [
+                [
+                    48,
+                    20,
+                    0.9081
+                ]
+            ],
+            "fraction_err": null,
+            "source": "EXFOR SAMPLE text",
+            "other_elements": "",
+            "note": "48Ca 0.9081; the remainder not itemised"
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG",
+            "author": "R.F.CARLSON",
+            "year": "2019",
+            "institute": "(1USARDL,1CANMNA)",
+            "facility": "(CYCLO,1CANMNA) The sector-focused syclotron.",
+            "exfor_target": "Ca-48"
+        }
     }
 ]

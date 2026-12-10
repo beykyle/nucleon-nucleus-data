@@ -1,0 +1,54 @@
+[
+    {
+        "type": "CS",
+        "EXFORAccessionNumber": "E2616005",
+        "source": "X.H.Sun, H.Wang, et al., Physical Review, Part C, Nuclear Physics 101, 064623 (2020); Report containing conference proc.: CERN-PROC-2019-001 153 (2019); Report containing conference proc.: JAEA-C-2018-001 99 (2018);  Data taken from the EXFOR database, file EXFOR E2616001 dated 2020, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "MeV",
+        "y_units": "b",
+        "data": {
+            "x": [169.3748948076734],
+            "y": [1.161],
+            "y_err": [0.013601470508735444],
+            "energy_per_nucleon": [168.0],
+            "y_err_stat": [0.008],
+            "y_err_sys_point": [0.011],
+            "systematic_normalization_error": 0.05
+        },
+        "corpus": "elm",
+        "sector": "proton_reaction_inverse",
+        "projectile": "proton",
+        "target": "Xe-136",
+        "notes": ["quantity SIG,DERIV taken: 136Xe + p at 168 MeV/u (Sun et al., RIKEN), coded SIG,DERIV: sigma_R derived by the authors from their measured isotope-production cross sections; included by Kyle's decision 1 (12-09)", "x is the equal-velocity proton energy on the nucleus at rest; the beam energy per nucleon is in data.energy_per_nucleon", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "error_model": "per-point = ERR-S (+) ERR-SYS; normalisation 5 % (default 5 % (none stated)); roles {ERR-S: stat, ERR-SYS: sys_point}",
+        "error_roles": {
+            "ERR-S": "stat",
+            "ERR-SYS": "sys_point"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "E2616",
+        "composition": {
+            "kind": "isotopic",
+            "isotopes": [
+                [136, 54, 1.0]
+            ],
+            "fraction_err": null,
+            "source": "inverse kinematics: a separated secondary beam of one nucleus",
+            "other_elements": "",
+            "note": "the target is hydrogen (CH2 or H2): the authors' carbon subtraction, if any, as published"
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "54-XE-136,NON",
+            "quantity": "SIG,DERIV",
+            "author": "X.H.Sun",
+            "year": "2020",
+            "institute": "(3CPRBJG) School of Physics and State Key Laboratory of Nuclear Physics and Technology (2JPNIPC) RIKEN Nishina Center (2JPNHOK) Faculty of Science (2JPNMZK) Faculty of Engineering (2JPNTOK) Graduate School of Science (2JPNHOK) Graduate School of Medicine (2JPNJPN) JEin Institute for Fundamental Science, NPO Einstein, Kyoto (2JPNJPN) Faculty of Fukuoka Medical Technology, Teikyo University, Fukuoka (2JPNKYU) Department of Advanced Energy Engineering Science (2JPNJAE) Nuclear Data Center (2JPNYOK) Department of Physics",
+            "facility": "(CYCLO,2JPNIPC)",
+            "exfor_target": "Xe-136"
+        },
+        "inverse_kinematics": true,
+        "nucleus": "Xe-136",
+        "measured_quantity": "sigma_R",
+        "energy_per_nucleon_source": "EXFOR incident energy per nucleon (MEV/A, or the total beam energy divided by A; exfor_tools.parsing.parse_inc_energy)"
+    }
+]

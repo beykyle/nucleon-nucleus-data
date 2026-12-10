@@ -1,0 +1,240 @@
+[
+    {
+        "type": "CS",
+        "EXFORAccessionNumber": "C0424002",
+        "source": "R.F.Carlson, A.J.Cox, et al., Canadian Journal of Physics 73, 512 (1995);  Data taken from the EXFOR database, file EXFOR C0424001 dated 199508, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "MeV",
+        "y_units": "b",
+        "data": {
+            "x": [
+                22.8,
+                25.1,
+                30.1,
+                34.9,
+                39.6,
+                45.2,
+                47.8
+            ],
+            "y": [
+                1.4300000021027899,
+                1.439000000348217,
+                1.520000000103793,
+                1.488000000100099,
+                1.451000000100004,
+                1.4250000001,
+                1.4490000001
+            ],
+            "y_err": [
+                0.061000000000000006,
+                0.034,
+                0.049,
+                0.056,
+                0.055,
+                0.045,
+                0.028980000000000002
+            ],
+            "x_err": [
+                0.1,
+                0.1,
+                0.1,
+                0.1,
+                0.1,
+                0.1,
+                0.1
+            ],
+            "systematic_normalization_error": 0.05,
+            "energy_resolution": [
+                0.075,
+                0.075,
+                0.075,
+                0.075,
+                0.075,
+                0.075,
+                0.075
+            ],
+            "y_err_before_floor": [
+                0.061,
+                0.034,
+                0.049,
+                0.056,
+                0.055,
+                0.045,
+                0.022
+            ],
+            "y_measured": [
+                1.43,
+                1.439,
+                1.52,
+                1.488,
+                1.451,
+                1.425,
+                1.449
+            ],
+            "compound_elastic": [
+                2.1027900000000003e-09,
+                3.48217e-10,
+                1.03793e-10,
+                1.00099e-10,
+                1.00004e-10,
+                9.999999999999999e-11,
+                9.999999999999999e-11
+            ],
+            "ce_fraction": [
+                1.4704825174825177e-09,
+                2.419854065323141e-10,
+                6.828486842105263e-11,
+                6.727083333333334e-11,
+                6.892074431426602e-11,
+                7.017543859649122e-11,
+                6.901311249137335e-11
+            ],
+            "talys_model": [
+                1.32099,
+                1.36469,
+                1.42299,
+                1.45344,
+                1.4568299999999998,
+                1.44828,
+                1.44026
+            ],
+            "ce_fraction_model": [
+                1.5918288556310042e-09,
+                2.551619781781943e-10,
+                7.294007688037161e-11,
+                6.887040400704535e-11,
+                6.864493454967293e-11,
+                6.904742176927113e-11,
+                6.943190812769915e-11
+            ],
+            "y_err_before_compound": [
+                0.061,
+                0.034,
+                0.049,
+                0.056,
+                0.055,
+                0.045,
+                0.028980000000000002
+            ],
+            "compound_uncertainty": 0.3
+        },
+        "corpus": "elm",
+        "sector": "proton_reaction_direct",
+        "projectile": "proton",
+        "target": "Sn-112",
+        "notes": [
+            "relative error floor 2 % applied at 1 of 7 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)",
+            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
+            "reaction (OM) = measured nonelastic + TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
+        ],
+        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
+        "error_roles": {
+            "DATA-ERR": "total"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "C0424",
+        "composition": {
+            "kind": "enriched",
+            "isotopes": [
+                [
+                    112,
+                    50,
+                    0.8004000000000001
+                ]
+            ],
+            "fraction_err": null,
+            "source": "EXFOR SAMPLE text",
+            "other_elements": "",
+            "note": "112Sn 0.8004; the remainder not itemised"
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG",
+            "author": "R.F.CARLSON",
+            "year": "2019",
+            "institute": "(1CANMNA)",
+            "facility": "(CYCLO) Sector-focused cyclotron.",
+            "exfor_target": "Sn-112"
+        },
+        "energy_resolution_source": "EN-RSL-FW (full width, halved)"
+    },
+    {
+        "type": "CS",
+        "EXFORAccessionNumber": "O0579009",
+        "source": "A.Ingemarsson, J.Nyberg, et al., Nuclear Physics, Section A 653, 341 (1999);  Data taken from the EXFOR database, file EXFOR O0579001 dated 1999, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "MeV",
+        "y_units": "b",
+        "data": {
+            "x": [
+                65.5
+            ],
+            "y": [
+                1.4114000000000002
+            ],
+            "y_err": [
+                0.0431
+            ],
+            "x_err": [
+                0.15
+            ],
+            "systematic_normalization_error": 0.05,
+            "y_measured": [
+                1.4114000000000002
+            ],
+            "compound_elastic": [
+                0.0
+            ],
+            "ce_fraction": [
+                0.0
+            ],
+            "talys_model": [
+                null
+            ],
+            "ce_fraction_model": [
+                null
+            ],
+            "y_err_before_compound": [
+                0.0431
+            ],
+            "compound_uncertainty": 0.3
+        },
+        "corpus": "elm",
+        "sector": "proton_reaction_direct",
+        "projectile": "proton",
+        "target": "Sn-112",
+        "notes": [
+            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
+            "reaction (OM) = measured nonelastic: every point above 50 MeV, compound elastic set to 0 (CE / sigma_R <= 1.3e-5 there in every TALYS run, decision 10) (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
+        ],
+        "error_model": "per-point = ERR-T (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-T: total}",
+        "error_roles": {
+            "ERR-T": "total"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "O0579",
+        "composition": {
+            "kind": "enriched",
+            "isotopes": [
+                [
+                    112,
+                    50,
+                    0.8004000000000001
+                ]
+            ],
+            "fraction_err": null,
+            "source": "EXFOR SAMPLE text",
+            "other_elements": "",
+            "note": "112Sn 0.8004; the remainder not itemised"
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG",
+            "author": "A.INGEMARSSON",
+            "year": "2019",
+            "institute": "(2SWDUPP) (1USAUSA) University of Redlands. (1USAOSU) (2JPNHIR) Hiroshima University of Economics.",
+            "facility": "(CYCLO,2SWDUPP) Sector-Focused Cyclotron.",
+            "exfor_target": "Sn-112"
+        }
+    }
+]

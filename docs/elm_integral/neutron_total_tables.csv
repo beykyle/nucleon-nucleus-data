@@ -1,0 +1,40 @@
+table,subentry,table_target,status,new_target,table_points,new_points,matched,median_abs_rel_diff,max_abs_rel_diff,median_err_ratio,table_norm,new_norm,new_norm_source,note
+kduq,13753010,natMg,in both,Mg-0,205,404,205,0.0,0.0,1.0,0.05,0.05,default 5 % (none stated),
+kduq,10791002,natMg,"ONLY IN TABLE: entry 10791 is not readable by x4i3 (malformed numbers; errors.EntryUnavailable), so it is not in the index the query searches; the static corpus does not have it either",,,,,,,,,,,
+kduq,10377005,natSi,in both,Si-28,48,2607,47,0.0,0.0,1.0,0.05,0.05,default 5 % (none stated),"target Si-0 in the table corpus, Si-28 here"
+kduq,12882006,natSi,in both,Si-28,77,685,77,0.0,0.0,1.0,0.05,0.05,default 5 % (none stated),"target Si-0 in the table corpus, Si-28 here"
+kduq,13569009,natSi,in both,Si-28,205,404,205,0.0,0.0,1.0,0.05,0.005,author: EXFOR ERR-ANALYS (13569009): 'NORMALIZATION UNCERTAINTY IS <0.5%',"target Si-0 in the table corpus, Si-28 here"
+kduq,10047018,natS,in both,S-32,13,244,13,0.0,0.0,1.0,0.05,0.05,default 5 % (none stated),"target S-0 in the table corpus, S-32 here"
+kduq,11540002,natS,in both,S-32,2,540,2,0.0,0.0,1.0,0.05,0.05,default 5 % (none stated),"target S-0 in the table corpus, S-32 here"
+kduq,13753012,natS,in both,S-32,205,404,205,0.0,0.0,1.0,0.05,0.05,default 5 % (none stated),"target S-0 in the table corpus, S-32 here"
+kduq,10721002,40Ca,in both,Ca-40,7,3697,6,0.0,0.0,1.0,0.05,0.05,default 5 % (none stated),
+kduq,13569010,40Ca,in both,Ca-40,205,404,205,0.0,0.0,1.0,0.05,0.03,author: EXFOR ERR-ANALYS (13569010): 'NORMALIZATION UNCERTAINTY IS <3%',
+kduq,10338004,90Zr,in both,Zr-90,2,18,2,0.0,0.0,1.0,0.05,0.05,default 5 % (none stated),
+kduq,10468002,90Zr,in both,Zr-90,5,129,5,0.0,0.0,0.8821634062140391,0.05,0.03,"author: Guenther et al., EXFOR DATA-ERR: 'statistical error (2 to 5%), systematic uncertainties (<3%)'",
+kduq,13569012,90Zr,in both,Zr-90,205,404,205,0.0,0.0,1.0,0.05,0.03,author: EXFOR ERR-ANALYS (13569012): 'NORMALIZATION UNCERTAINTY IS <3%',
+kduq,13736003,90Zr,in both,Zr-90,2,5539,2,0.0,0.0,1.0,0.05,0.05,default 5 % (none stated),
+kduq,10047047,natMo,in both,Mo-0,13,247,13,0.0,0.0,1.0,0.05,0.05,default 5 % (none stated),
+kduq,10277034,natMo,in both,Mo-0,2,462,2,0.0,0.0,1.0,0.05,0.05,default 5 % (none stated),
+kduq,12853021,natMo,in both,Mo-0,2,20,2,0.0,0.0,1.0,0.05,0.05,default 5 % (none stated),
+kduq,12853022,natMo,in both,Mo-0,18,68,18,0.0,0.0,1.0,0.05,0.05,default 5 % (none stated),
+kduq,12853023,natMo,in both,Mo-0,4,24,4,0.0,0.0,1.0,0.05,0.05,default 5 % (none stated),
+kduq,13753023,natMo,in both,Mo-0,205,404,205,0.0,0.0,1.0,0.05,0.05,default 5 % (none stated),
+kduq,10639005,natSn,in both,Sn-120,2,13611,2,0.0,0.0,1.0,0.05,0.05,default 5 % (none stated),
+kduq,12853042,natSn,in both,Sn-0,2,20,2,0.0,0.0,1.0,0.05,0.05,default 5 % (none stated),
+kduq,13569014,natSn,in both,Sn-0,205,404,205,0.0,0.0,1.0,0.05,0.005,author: EXFOR ERR-ANALYS (13569014): 'NORMALIZATION UNCERTAINTY IS <0.5%',
+kduq,10047089,208Pb,in both,Pb-0,12,231,12,0.0,0.0,1.0,0.05,0.05,default 5 % (none stated),
+kduq,12215003,208Pb,in both,Pb-208,2,536,2,0.0,0.0,1.0,0.05,0.05,default 5 % (none stated),
+kduq,13735002,208Pb,in both,Pb-208,1,13040,1,0.0,0.0,1.0,0.05,0.05,default 5 % (none stated),
+kduq,13569018,208Pb,in both,Pb-0,205,404,205,0.0,0.0,1.0,0.05,0.005,author: EXFOR ERR-ANALYS (13569018): 'NORMALIZATION UNCERTAINTY IS <0.5%',"target Pb-208 in the table corpus, Pb-0 here"
+test,31807004,natS,in both,S-32,1,1,1,0.0,0.0,1.0,0.05,0.05,default 5 % (none stated),"target S-0 in the table corpus, S-32 here"
+test,14269004,40Ca,in both,Ca-0,69,69,69,0.0,0.0,1.0,0.05,0.05,default 5 % (none stated),"target Ca-40 in the table corpus, Ca-0 here"
+test,14269003,48Ca,in both,Ca-48,69,69,69,0.0,0.0,1.0,0.05,0.015,"author: Shane et al., NIM A 614, 468 (2010), EXFOR DATA-ERR: 'counting statistics and systematic uncertainty due to oxidation of sample (up to 1.5%)'",
+test,14661008,natNi,in both,Ni-0,113,489,113,0.0,0.0,1.0,0.05,0.01,"author: Pruitt et al., PRC 102, 034601 (2020), read by Kyle 12-09: overall normalisation about 1 % (DAQ effects a few tenths of a per cent; long and short natC samples agree within 1 %); the EXFOR ERR-SYS of the solid samples is the thickness term only and is not the normalisation",
+test,14661006,64Ni,in both,Ni-64,113,489,113,0.0,0.0,1.0,0.05,0.01,"author: Pruitt et al., PRC 102, 034601 (2020), read by Kyle 12-09: overall normalisation about 1 % (DAQ effects a few tenths of a per cent; long and short natC samples agree within 1 %); the EXFOR ERR-SYS of the solid samples is the thickness term only and is not the normalisation",
+test,14576008,natZr,in both,Zr-0,25,6225,25,0.0,0.0,1.0,0.05,0.05,default 5 % (none stated),
+test,14576009,natZr,in both,Zr-0,25,7706,25,0.0,0.0,1.0,0.05,0.05,default 5 % (none stated),
+test,14661004,112Sn,in both,Sn-112,120,491,120,0.0,0.0,1.0,0.05,0.01,"author: Pruitt et al., PRC 102, 034601 (2020), read by Kyle 12-09: overall normalisation about 1 % (DAQ effects a few tenths of a per cent; long and short natC samples agree within 1 %); the EXFOR ERR-SYS of the solid samples is the thickness term only and is not the normalisation",
+test,14661002,natSn,in both,Sn-0,120,491,120,0.0,0.0,1.0,0.05,0.01,"author: Pruitt et al., PRC 102, 034601 (2020), read by Kyle 12-09: overall normalisation about 1 % (DAQ effects a few tenths of a per cent; long and short natC samples agree within 1 %); the EXFOR ERR-SYS of the solid samples is the thickness term only and is not the normalisation",
+test,14661003,124Sn,in both,Sn-124,120,491,120,0.0,0.0,1.0,0.05,0.01,"author: Pruitt et al., PRC 102, 034601 (2020), read by Kyle 12-09: overall normalisation about 1 % (DAQ effects a few tenths of a per cent; long and short natC samples agree within 1 %); the EXFOR ERR-SYS of the solid samples is the thickness term only and is not the normalisation",
+test,14661015,natPb,in both,Pb-0,113,489,113,0.0,0.0,1.0,0.05,0.01,"author: Pruitt et al., PRC 102, 034601 (2020), read by Kyle 12-09: overall normalisation about 1 % (DAQ effects a few tenths of a per cent; long and short natC samples agree within 1 %); the EXFOR ERR-SYS of the solid samples is the thickness term only and is not the normalisation",
+test,31807007,natPb,in both,Pb-0,1,1,1,0.0,0.0,1.0,0.05,0.05,default 5 % (none stated),

@@ -1,0 +1,199 @@
+[
+    {
+        "type": "CS",
+        "EXFORAccessionNumber": "D0534007",
+        "source": "P.J.Bulman, J.A.R.Griffith, Nuclear Physics, Section A 111, 315 (1968);  Data taken from the EXFOR database, file EXFOR D0534001 dated 1968, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "MeV",
+        "y_units": "b",
+        "data": {
+            "x": [
+                9.2
+            ],
+            "y": [
+                0.88733902
+            ],
+            "y_err": [
+                0.050048451617511966
+            ],
+            "systematic_normalization_error": 0.05,
+            "y_measured": [
+                0.88
+            ],
+            "compound_elastic": [
+                0.00733902
+            ],
+            "ce_fraction": [
+                0.008339795454545454
+            ],
+            "talys_model": [
+                0.680501
+            ],
+            "ce_fraction_model": [
+                0.010784730661674267
+            ],
+            "y_err_before_compound": [
+                0.05
+            ],
+            "compound_uncertainty": 0.3
+        },
+        "corpus": "elm",
+        "sector": "proton_reaction_direct",
+        "projectile": "proton",
+        "target": "Zr-0",
+        "notes": [
+            "measured on a natural Zr target; kept as the natural element (composition block gives the isotopes)",
+            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
+            "reaction (OM) = measured nonelastic + TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
+        ],
+        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
+        "error_roles": {
+            "DATA-ERR": "total"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "D0534",
+        "composition": {
+            "kind": "natural",
+            "isotopes": [
+                [
+                    90,
+                    40,
+                    0.5145
+                ],
+                [
+                    91,
+                    40,
+                    0.1122
+                ],
+                [
+                    92,
+                    40,
+                    0.1715
+                ],
+                [
+                    94,
+                    40,
+                    0.17380000000000004
+                ],
+                [
+                    96,
+                    40,
+                    0.028000000000000004
+                ]
+            ],
+            "fraction_err": null,
+            "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
+            "other_elements": "",
+            "note": ""
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG",
+            "author": "P.J.Bulman",
+            "year": "2019",
+            "institute": "(2UK BIR) Department of Physics",
+            "facility": "(CYCLO,2UK BIR)Birmingham University Nuffield cyclotron",
+            "exfor_target": "Zr-0"
+        },
+        "natural_target": true
+    },
+    {
+        "type": "CS",
+        "EXFORAccessionNumber": "O0340016",
+        "source": "P.Kirkby, W.T.Link, Canadian Journal of Physics 44, 1847 (1966);  Data taken from the EXFOR database, file EXFOR O0340001 dated 66, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "MeV",
+        "y_units": "b",
+        "data": {
+            "x": [
+                98.8
+            ],
+            "y": [
+                1.077
+            ],
+            "y_err": [
+                0.030156
+            ],
+            "systematic_normalization_error": 0.05,
+            "y_measured": [
+                1.077
+            ],
+            "compound_elastic": [
+                0.0
+            ],
+            "ce_fraction": [
+                0.0
+            ],
+            "talys_model": [
+                null
+            ],
+            "ce_fraction_model": [
+                null
+            ],
+            "y_err_before_compound": [
+                0.030156
+            ],
+            "compound_uncertainty": 0.3
+        },
+        "corpus": "elm",
+        "sector": "proton_reaction_direct",
+        "projectile": "proton",
+        "target": "Zr-0",
+        "notes": [
+            "measured on a natural Zr target; kept as the natural element (composition block gives the isotopes)",
+            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
+            "reaction (OM) = measured nonelastic: every point above 50 MeV, compound elastic set to 0 (CE / sigma_R <= 1.3e-5 there in every TALYS run, decision 10) (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
+        ],
+        "error_model": "per-point = ERR-T (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-T: total, ERR-1: component}",
+        "error_roles": {
+            "ERR-T": "total",
+            "ERR-1": "component"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "O0340",
+        "composition": {
+            "kind": "natural",
+            "isotopes": [
+                [
+                    90,
+                    40,
+                    0.5145
+                ],
+                [
+                    91,
+                    40,
+                    0.1122
+                ],
+                [
+                    92,
+                    40,
+                    0.1715
+                ],
+                [
+                    94,
+                    40,
+                    0.17380000000000004
+                ],
+                [
+                    96,
+                    40,
+                    0.028000000000000004
+                ]
+            ],
+            "fraction_err": null,
+            "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
+            "other_elements": "",
+            "note": ""
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG,EXP",
+            "author": "P.KIRKBY",
+            "year": "",
+            "institute": "(1CANMCG)",
+            "facility": "(SYNCY,1CANMCG)",
+            "exfor_target": "Zr-0"
+        },
+        "natural_target": true
+    }
+]

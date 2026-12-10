@@ -6,41 +6,46 @@
         "x_units": "MeV",
         "y_units": "b",
         "data": {
-            "x": [
-                77.0,
-                95.0,
-                113.0,
-                133.0
-            ],
-            "y": [
-                0.2187,
-                0.2325,
-                0.2194,
-                0.2231
-            ],
-            "y_err": [
-                0.0077,
-                0.0073,
-                0.0072,
-                0.0063
-            ],
-            "x_err": [
-                2.5,
-                2.5,
-                2.5,
-                2.5
-            ],
-            "systematic_normalization_error": 0.05
+            "x": [77.0, 95.0, 113.0, 133.0],
+            "y": [0.2187, 0.2325, 0.2194, 0.2231],
+            "y_err": [0.0077, 0.0073, 0.0072, 0.0063],
+            "x_err": [2.5, 2.5, 2.5, 2.5],
+            "systematic_normalization_error": 0.05,
+            "energy_resolution": [2.5, 2.5, 2.5, 2.5]
         },
         "corpus": "elm_light",
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "C-12",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural C target; treated as C-12 (98.93% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ],
+        "notes": ["measured on a natural C target; treated as 12C (natural abundance >= 90 %; composition block gives the isotopes)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "error_model": "per-point = ERR-T (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-T: total}",
+        "error_roles": {
+            "ERR-T": "total"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "C1211",
+        "composition": {
+            "kind": "natural",
+            "isotopes": [
+                [12, 6, 0.9894],
+                [13, 6, 0.010599999999999998]
+            ],
+            "fraction_err": null,
+            "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
+            "other_elements": "",
+            "note": ""
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG",
+            "author": "R.Goloskie",
+            "year": "2019",
+            "institute": "(1USAHRV)",
+            "facility": "(CYCLO,1USAHRV)",
+            "exfor_target": "C-0"
+        },
+        "energy_resolution_source": "EN-RSL (full width, halved)",
         "natural_target": true
     },
     {
@@ -50,66 +55,140 @@
         "x_units": "MeV",
         "y_units": "b",
         "data": {
-            "x": [
-                16.2,
-                17.3,
-                18.6,
-                19.9,
-                21.1,
-                21.8,
-                23.8,
-                25.3,
-                26.4,
-                28.0
+            "x": [16.2, 17.3, 18.6, 19.9, 21.1, 21.8, 23.8, 25.3, 26.4, 28.0],
+            "y": [0.43, 0.431, 0.417, 0.438, 0.448, 0.441, 0.435, 0.41600000000000004, 0.378, 0.396],
+            "y_err": [0.016, 0.017, 0.017, 0.017, 0.017, 0.021, 0.018000000000000002, 0.019, 0.018000000000000002, 0.013000000000000001],
+            "x_err": [0.55, 0.55, 0.5, 0.5, 0.45, 0.45, 0.4, 0.4, 0.4, 0.75],
+            "systematic_normalization_error": 0.05,
+            "energy_resolution": [0.55, 0.55, 0.5, 0.5, 0.45, 0.45, 0.4, 0.4, 0.4, 0.75]
+        },
+        "corpus": "elm_light",
+        "sector": "proton_reaction",
+        "projectile": "proton",
+        "target": "C-12",
+        "notes": ["measured on a natural C target; treated as 12C (natural abundance >= 90 %; composition block gives the isotopes)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
+        "error_roles": {
+            "DATA-ERR": "total"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "C1215",
+        "composition": {
+            "kind": "natural",
+            "isotopes": [
+                [12, 6, 0.9894],
+                [13, 6, 0.010599999999999998]
             ],
-            "y": [
-                0.43,
-                0.431,
-                0.417,
-                0.438,
-                0.448,
-                0.441,
-                0.435,
-                0.416,
-                0.378,
-                0.396
-            ],
-            "y_err": [
-                0.016,
-                0.017,
-                0.017,
-                0.017,
-                0.017,
-                0.021,
-                0.018,
-                0.019,
-                0.018,
-                0.013
-            ],
-            "x_err": [
-                0.55,
-                0.55,
-                0.5,
-                0.5,
-                0.45,
-                0.45,
-                0.4,
-                0.4,
-                0.4,
-                0.75
-            ],
+            "fraction_err": null,
+            "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
+            "other_elements": "",
+            "note": ""
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG",
+            "author": "M.Q.Makino",
+            "year": "2019",
+            "institute": "(1USAUSC) (1USAUSA) Univ. California, Santa Barbara",
+            "facility": "(CYCLO,1USAUSC)",
+            "exfor_target": "C-0"
+        },
+        "energy_resolution_source": "EN-RSL (full width, halved)",
+        "natural_target": true
+    },
+    {
+        "type": "CS",
+        "EXFORAccessionNumber": "C1862002",
+        "source": "I.Slaus, D.J.Margaziotis, et al., Physical Review, Part C, Nuclear Physics 12, 1093 (1975);  Data taken from the EXFOR database, file EXFOR C1862001 dated 1975, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "MeV",
+        "y_units": "b",
+        "data": {
+            "x": [21.7, 21.9, 22.1, 22.3, 22.4, 22.7, 22.8, 23.0, 23.1, 23.2, 23.3, 23.3, 23.5, 23.6, 23.8, 23.9, 24.0, 24.4, 25.0, 27.5],
+            "y": [0.44830000000000003, 0.44930000000000003, 0.4614, 0.45039999999999997, 0.4136, 0.4248, 0.4352, 0.45180000000000003, 0.4442, 0.4477, 0.4693, 0.4556, 0.4532, 0.44610000000000005, 0.4285, 0.4267, 0.3935, 0.4097, 0.3916, 0.3822],
+            "y_err": [0.0128, 0.0132, 0.0119, 0.0121, 0.0117, 0.0121, 0.012199999999999999, 0.0112, 0.0112, 0.0125, 0.0112, 0.0125, 0.0114, 0.0123, 0.0127, 0.011800000000000001, 0.0125, 0.0119, 0.011, 0.0106],
             "systematic_normalization_error": 0.05
         },
         "corpus": "elm_light",
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "C-12",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural C target; treated as C-12 (98.93% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ],
-        "natural_target": true
+        "notes": ["removed 20 row(s) with a blank value", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "pointer": "1",
+        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}; digitised (EXFOR STATUS CURVE or reader column)",
+        "error_roles": {
+            "DATA-ERR": "total"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "C1862",
+        "composition": {
+            "kind": "isotopic",
+            "isotopes": [
+                [12, 6, null]
+            ],
+            "fraction_err": null,
+            "source": "none stated; natural abundance of 12C is 0.9894 (IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes))",
+            "other_elements": "",
+            "lower_bound": 0.9894,
+            "note": "EXFOR codes 12C and states no composition; natural or enriched, the sample is at least 98.9% 12C, so isotopic by the >= 90% rule (decision 7)"
+        },
+        "digitized": true,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG",
+            "author": "I.Slaus",
+            "year": "2019",
+            "institute": "(3CRORBZ,1USACST,1USARDL,1CANMNA,1USACLA)",
+            "facility": "(CYCLO,1USACLA) Experiment performed at the UCLA 50 MeV Cyclotron Laboratory",
+            "exfor_target": "C-12"
+        }
+    },
+    {
+        "type": "CS",
+        "EXFORAccessionNumber": "C1862002",
+        "source": "I.Slaus, D.J.Margaziotis, et al., Physical Review, Part C, Nuclear Physics 12, 1093 (1975);  Data taken from the EXFOR database, file EXFOR C1862001 dated 1975, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "MeV",
+        "y_units": "b",
+        "data": {
+            "x": [22.1, 23.1, 24.2, 24.7, 25.1, 25.6, 26.2, 26.7, 27.2, 28.2, 29.2, 30.2, 30.8, 31.2, 31.8, 32.3, 32.8, 33.3, 34.3, 35.2],
+            "y": [0.45980000000000004, 0.454, 0.43110000000000004, 0.4269, 0.4198, 0.42710000000000004, 0.4282, 0.41910000000000003, 0.4172, 0.4054, 0.39730000000000004, 0.4134, 0.3981, 0.39180000000000004, 0.4002, 0.39780000000000004, 0.38689999999999997, 0.38289999999999996, 0.377, 0.3654],
+            "y_err": [0.009196000000000001, 0.009080000000000001, 0.008622000000000001, 0.008538, 0.008396, 0.008542000000000001, 0.008564, 0.008382, 0.008344, 0.008108, 0.007946000000000002, 0.008268, 0.007962, 0.007836000000000001, 0.008004, 0.007956000000000001, 0.007737999999999999, 0.007657999999999999, 0.00754, 0.007308],
+            "systematic_normalization_error": 0.05,
+            "y_err_before_floor": [0.0064, 0.0068, 0.0074, 0.007, 0.0070999999999999995, 0.006500000000000001, 0.0073, 0.0067, 0.007, 0.006500000000000001, 0.0063, 0.0067, 0.007200000000000001, 0.005900000000000001, 0.0063, 0.005900000000000001, 0.007, 0.0066, 0.0063, 0.0060999999999999995]
+        },
+        "corpus": "elm_light",
+        "sector": "proton_reaction",
+        "projectile": "proton",
+        "target": "C-12",
+        "notes": ["removed 20 row(s) with a blank value", "relative error floor 2 % applied at 20 of 20 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "pointer": "2",
+        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}; digitised (EXFOR STATUS CURVE or reader column)",
+        "error_roles": {
+            "DATA-ERR": "total"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "C1862",
+        "composition": {
+            "kind": "isotopic",
+            "isotopes": [
+                [12, 6, null]
+            ],
+            "fraction_err": null,
+            "source": "none stated; natural abundance of 12C is 0.9894 (IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes))",
+            "other_elements": "",
+            "lower_bound": 0.9894,
+            "note": "EXFOR codes 12C and states no composition; natural or enriched, the sample is at least 98.9% 12C, so isotopic by the >= 90% rule (decision 7)"
+        },
+        "digitized": true,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG",
+            "author": "I.Slaus",
+            "year": "2019",
+            "institute": "(3CRORBZ,1USACST,1USARDL,1CANMNA,1USACLA)",
+            "facility": "(CYCLO,1USACLA) Experiment performed at the UCLA 50 MeV Cyclotron Laboratory",
+            "exfor_target": "C-12"
+        }
     },
     {
         "type": "CS",
@@ -118,58 +197,50 @@
         "x_units": "MeV",
         "y_units": "b",
         "data": {
-            "x": [
-                81.0,
-                100.0,
-                119.0,
-                141.0,
-                158.0,
-                180.0
-            ],
-            "y": [
-                0.279,
-                0.275,
-                0.237,
-                0.222,
-                0.212,
-                0.211
-            ],
-            "y_err": [
-                0.01,
-                0.021,
-                0.007,
-                0.005,
-                0.00424,
-                0.00422
-            ],
-            "x_err": [
-                0.15,
-                0.15,
-                0.15,
-                0.15,
-                0.15,
-                0.15
-            ],
-            "systematic_normalization_error": 0.05,
-            "y_err_before_floor": [
-                0.01,
-                0.021,
-                0.007,
-                0.005,
-                0.004,
-                0.003
-            ]
+            "x": [81.0, 100.0, 119.0, 141.0, 158.0, 180.0],
+            "y": [0.279, 0.275, 0.23700000000000002, 0.222, 0.212, 0.211],
+            "y_err": [0.01, 0.021, 0.007, 0.005, 0.00424, 0.00422],
+            "x_err": [0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
+            "y_err_stat": [0.01, 0.021, 0.007, 0.005, 0.004, 0.003],
+            "systematic_normalization_error": 0.01,
+            "energy_resolution": [0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
+            "y_err_before_floor": [0.01, 0.021, 0.007, 0.005, 0.004, 0.003]
         },
         "corpus": "elm_light",
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "C-12",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural C target (EXFOR SAMPLE; coded as the isotope); treated as C-12 (98.93% abundant)",
-            "relative error floor 2 % applied at 2 of 6 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ],
+        "notes": ["measured on a natural C target; treated as 12C (natural abundance >= 90 %; composition block gives the isotopes)", "relative error floor 2 % applied at 2 of 6 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "error_model": "per-point = ERR-S; normalisation 1 % (author: EXFOR constant column(s) ERR-SYS); roles {ERR-SYS: norm, ERR-S: stat}",
+        "error_roles": {
+            "ERR-SYS": "norm",
+            "ERR-S": "stat"
+        },
+        "norm_err_source": "author: EXFOR constant column(s) ERR-SYS",
+        "norm_group": "D0356",
+        "composition": {
+            "kind": "natural",
+            "isotopes": [
+                [12, 6, 0.9894],
+                [13, 6, 0.010599999999999998]
+            ],
+            "fraction_err": null,
+            "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
+            "other_elements": "",
+            "note": "EXFOR codes the sample as 12C; SAMPLE says natural",
+            "recoded_from": [12, 6]
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG",
+            "author": "A.Auce",
+            "year": "2020",
+            "institute": "(2SWDUPP,1USARDL,3SAFSTL,3SAFITH)",
+            "facility": "(CYCLO,3SAFITH) iThemba Separated Sector Cyclotron. A series of target-in and target-out measurements, was performed for each target.",
+            "exfor_target": "C-12"
+        },
+        "energy_resolution_source": "EN-RSL-FW (full width, halved)",
         "natural_target": true
     },
     {
@@ -179,29 +250,43 @@
         "x_units": "MeV",
         "y_units": "b",
         "data": {
-            "x": [
-                179.6
-            ],
-            "y": [
-                0.2123
-            ],
-            "y_err": [
-                0.0048
-            ],
-            "x_err": [
-                null
-            ],
+            "x": [179.6],
+            "y": [0.21230000000000002],
+            "y_err": [0.0048],
             "systematic_normalization_error": 0.05
         },
         "corpus": "elm_light",
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "C-12",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural C target; treated as C-12 (98.93% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ],
+        "notes": ["measured on a natural C target; treated as 12C (natural abundance >= 90 %; composition block gives the isotopes)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
+        "error_roles": {
+            "DATA-ERR": "total"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "D0533",
+        "composition": {
+            "kind": "natural",
+            "isotopes": [
+                [12, 6, 0.9894],
+                [13, 6, 0.010599999999999998]
+            ],
+            "fraction_err": null,
+            "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
+            "other_elements": "",
+            "note": ""
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG",
+            "author": "A.Johansson",
+            "year": "2019",
+            "institute": "(2SWDUPP) The Gustaf Werner Institute for Nuclear Chemistry, University of Uppsala.",
+            "facility": "(CYCLO,2SWDUPP) A series of runs was always begun by adjusting the cyclotron magnetic field to such a value that the extracted protons were of the correct energy.",
+            "exfor_target": "C-0"
+        },
         "natural_target": true
     },
     {
@@ -211,33 +296,43 @@
         "x_units": "MeV",
         "y_units": "b",
         "data": {
-            "x": [
-                22.0,
-                42.0
-            ],
-            "y": [
-                0.42,
-                0.405
-            ],
-            "y_err": [
-                0.042,
-                0.038
-            ],
-            "x_err": [
-                null,
-                null
-            ],
+            "x": [22.0, 42.0],
+            "y": [0.42, 0.405],
+            "y_err": [0.042, 0.038],
             "systematic_normalization_error": 0.05
         },
         "corpus": "elm_light",
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "C-12",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural C target; treated as C-12 (98.93% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ],
+        "notes": ["measured on a natural C target; treated as 12C (natural abundance >= 90 %; composition block gives the isotopes)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
+        "error_roles": {
+            "DATA-ERR": "total"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "D0536",
+        "composition": {
+            "kind": "natural",
+            "isotopes": [
+                [12, 6, 0.9894],
+                [13, 6, 0.010599999999999998]
+            ],
+            "fraction_err": null,
+            "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
+            "other_elements": "",
+            "note": ""
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG",
+            "author": "R.A.Giles",
+            "year": "1964",
+            "institute": "(2UK KCL)",
+            "facility": "(LINAC,2UK KCL) proton linear accelerator at the National Institute for Research in Nuclear Science, Chilton.",
+            "exfor_target": "C-0"
+        },
         "natural_target": true
     },
     {
@@ -247,40 +342,90 @@
         "x_units": "MeV",
         "y_units": "b",
         "data": {
-            "x": [
-                30.0,
-                40.0,
-                49.5,
-                60.8
-            ],
-            "y": [
-                0.447,
-                0.371,
-                0.345,
-                0.31
-            ],
-            "y_err": [
-                0.02,
-                0.011,
-                0.013,
-                0.013
-            ],
-            "x_err": [
-                null,
-                null,
-                null,
-                null
-            ],
+            "x": [30.0, 40.0, 49.5, 60.8],
+            "y": [0.447, 0.371, 0.34500000000000003, 0.31],
+            "y_err": [0.02, 0.011, 0.013000000000000001, 0.013000000000000001],
             "systematic_normalization_error": 0.05
         },
         "corpus": "elm_light",
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "C-12",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        "notes": ["elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (author: Menet et al., PRC 4, 1114 (1971), ERR-ANALYS: ERR-1 2 % for the thick targets, 5 % for the thin (which is which not given): 5 %); roles {DATA-ERR: total}",
+        "error_roles": {
+            "DATA-ERR": "total"
+        },
+        "norm_err_source": "author: Menet et al., PRC 4, 1114 (1971), ERR-ANALYS: ERR-1 2 % for the thick targets, 5 % for the thin (which is which not given): 5 %",
+        "norm_group": "O0081",
+        "composition": {
+            "kind": "isotopic",
+            "isotopes": [
+                [12, 6, null]
+            ],
+            "fraction_err": null,
+            "source": "none stated; natural abundance of 12C is 0.9894 (IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes))",
+            "other_elements": "",
+            "lower_bound": 0.9894,
+            "note": "EXFOR codes 12C and states no composition; natural or enriched, the sample is at least 98.9% 12C, so isotopic by the >= 90% rule (decision 7)"
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG",
+            "author": "J.J.H.Menet",
+            "year": "2019",
+            "institute": "(1USAORL)",
+            "facility": "(CYCLO,1USAORL)",
+            "exfor_target": "C-12"
+        }
+    },
+    {
+        "type": "CS",
+        "EXFORAccessionNumber": "O0213003",
+        "source": "P.U.Renberg, D.F.Measday, et al., Nuclear Physics, Section A 183, 81 (1972);  Data taken from the EXFOR database, file EXFOR O0213001 dated 72, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "MeV",
+        "y_units": "b",
+        "data": {
+            "x": [231.0, 231.0],
+            "y": [0.2152, 0.218],
+            "y_err": [0.0054, 0.0054],
+            "systematic_normalization_error": 0.05
+        },
+        "corpus": "elm_light",
+        "sector": "proton_reaction",
+        "projectile": "proton",
+        "target": "C-12",
+        "notes": ["measured on a natural C target; treated as 12C (natural abundance >= 90 %; composition block gives the isotopes)", "6 of 8 point(s) above 300 MeV removed", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "error_model": "per-point = ERR-T (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-T: total}",
+        "error_roles": {
+            "ERR-T": "total"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "O0213",
+        "composition": {
+            "kind": "natural",
+            "isotopes": [
+                [12, 6, 0.9894],
+                [13, 6, 0.010599999999999998]
+            ],
+            "fraction_err": null,
+            "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
+            "other_elements": "",
+            "note": "EXFOR codes the sample as 12C; SAMPLE says natural",
+            "recoded_from": [12, 6]
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG,EXP",
+            "author": "P.U.RENBERG",
+            "year": "",
+            "institute": "(2ZZZCER) (2SWTZUR).Swiss Institute of Nuclear Research,Zurich. (2FR GRE). Grenoble University.",
+            "facility": "(SYNCY,2ZZZCER).The Cern 600 MeV Synchrocyclotron.",
+            "exfor_target": "C-12"
+        },
+        "natural_target": true
     },
     {
         "type": "CS",
@@ -289,32 +434,47 @@
         "x_units": "MeV",
         "y_units": "b",
         "data": {
-            "x": [
-                137.0
-            ],
-            "y": [
-                0.353
-            ],
-            "y_err": [
-                0.0070599999999999994
-            ],
-            "x_err": [
-                1.0
-            ],
+            "x": [137.0],
+            "y": [0.353],
+            "y_err": [0.0070599999999999994],
+            "x_err": [1.0],
             "systematic_normalization_error": 0.05,
-            "y_err_before_floor": [
-                0.007
-            ]
+            "energy_resolution": [1.0],
+            "y_err_before_floor": [0.007]
         },
         "corpus": "elm_light",
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "C-12",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "relative error floor 2 % applied at 1 of 1 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        "notes": ["relative error floor 2 % applied at 1 of 1 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "error_model": "per-point = ERR-T (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-T: total}",
+        "error_roles": {
+            "ERR-T": "total"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "O0247",
+        "composition": {
+            "kind": "isotopic",
+            "isotopes": [
+                [12, 6, null]
+            ],
+            "fraction_err": null,
+            "source": "none stated; natural abundance of 12C is 0.9894 (IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes))",
+            "other_elements": "",
+            "lower_bound": 0.9894,
+            "note": "EXFOR codes 12C and states no composition; natural or enriched, the sample is at least 98.9% 12C, so isotopic by the >= 90% rule (decision 7)"
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG,EXP",
+            "author": "A.E.TAYLOR",
+            "year": "",
+            "institute": "(2UK HAR)",
+            "facility": "(SYNCY,2UK HAR)",
+            "exfor_target": "C-12"
+        },
+        "energy_resolution_source": "EN-RSL-FW (full width, halved)"
     },
     {
         "type": "CS",
@@ -323,81 +483,48 @@
         "x_units": "MeV",
         "y_units": "b",
         "data": {
-            "x": [
-                23.2,
-                24.7,
-                26.1,
-                27.9,
-                29.8,
-                31.0,
-                33.0,
-                34.4,
-                35.2,
-                39.5,
-                43.0,
-                44.6,
-                46.1,
-                47.7
-            ],
-            "y": [
-                0.452,
-                0.432,
-                0.432,
-                0.405,
-                0.413,
-                0.399,
-                0.381,
-                0.378,
-                0.365,
-                0.361,
-                0.356,
-                0.351,
-                0.344,
-                0.341
-            ],
-            "y_err": [
-                0.013,
-                0.012,
-                0.011,
-                0.011,
-                0.011,
-                0.011,
-                0.009,
-                0.009,
-                0.012,
-                0.008,
-                0.009,
-                0.008,
-                0.008,
-                0.007
-            ],
-            "x_err": [
-                1.0,
-                1.0,
-                1.0,
-                1.0,
-                1.0,
-                1.0,
-                1.0,
-                1.0,
-                1.0,
-                1.0,
-                1.0,
-                1.0,
-                1.0,
-                1.0
-            ],
-            "systematic_normalization_error": 0.05
+            "x": [23.2, 24.7, 26.1, 27.9, 29.8, 31.0, 33.0, 34.4, 35.2, 39.5, 43.0, 44.6, 46.1, 47.7],
+            "y": [0.452, 0.432, 0.432, 0.405, 0.41300000000000003, 0.399, 0.381, 0.378, 0.365, 0.361, 0.356, 0.35100000000000003, 0.34400000000000003, 0.341],
+            "y_err": [0.012188912995013132, 0.011195427638102978, 0.010116204821967574, 0.010227291919173912, 0.010195248893479746, 0.010250848745347868, 0.008153766001057427, 0.008167716939267669, 0.011431425982789723, 0.00722, 0.008265978465977274, 0.007188873347055156, 0.007222631099537065, 0.0068200000000000005],
+            "x_err": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0],
+            "systematic_normalization_error": 0.01,
+            "energy_resolution": [0.075, 0.075, 0.075, 0.075, 0.075, 0.075, 0.075, 0.075, 0.075, 0.075, 0.075, 0.075, 0.075, 0.075],
+            "y_err_before_floor": [0.012188912995013132, 0.011195427638102978, 0.010116204821967574, 0.010227291919173912, 0.010195248893479746, 0.010250848745347868, 0.008153766001057427, 0.008167716939267669, 0.011431425982789723, 0.007139180625253853, 0.008265978465977274, 0.007188873347055156, 0.007222631099537065, 0.006113256088207004]
         },
         "corpus": "elm_light",
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "C-12",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural C target; treated as C-12 (98.93% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ],
+        "notes": ["measured on a natural C target; treated as 12C (natural abundance >= 90 %; composition block gives the isotopes)", "relative error floor 2 % applied at 2 of 14 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "error_model": "per-point = ERR-T (total); constant component(s) ERR-1 (1 %) removed in quadrature into the normalisation; normalisation 1 % (author: EXFOR constant column(s) ERR-1); roles {ERR-1: norm_component, ERR-T: total}",
+        "error_roles": {
+            "ERR-1": "norm_component",
+            "ERR-T": "total"
+        },
+        "norm_err_source": "author: EXFOR constant column(s) ERR-1",
+        "norm_group": "O0325",
+        "composition": {
+            "kind": "natural",
+            "isotopes": [
+                [12, 6, 0.9894],
+                [13, 6, 0.010599999999999998]
+            ],
+            "fraction_err": null,
+            "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
+            "other_elements": "",
+            "note": ""
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG",
+            "author": "W.F.McGill",
+            "year": "2019",
+            "institute": "(1USACLA,1USACST,1USALOY,1USARDL)",
+            "facility": "(CYCLO,1USACLA)",
+            "exfor_target": "C-0"
+        },
+        "energy_resolution_source": "EN-RSL-FW (full width, halved)",
         "natural_target": true
     },
     {
@@ -407,28 +534,44 @@
         "x_units": "MeV",
         "y_units": "b",
         "data": {
-            "x": [
-                99.1
-            ],
-            "y": [
-                0.245
-            ],
-            "y_err": [
-                0.00686
-            ],
-            "x_err": [
-                null
-            ],
+            "x": [99.1],
+            "y": [0.245],
+            "y_err": [0.006859999999999999],
             "systematic_normalization_error": 0.05
         },
         "corpus": "elm_light",
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "C-12",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        "notes": ["elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "error_model": "per-point = ERR-T (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-T: total, ERR-1: component}",
+        "error_roles": {
+            "ERR-T": "total",
+            "ERR-1": "component"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "O0340",
+        "composition": {
+            "kind": "isotopic",
+            "isotopes": [
+                [12, 6, null]
+            ],
+            "fraction_err": null,
+            "source": "none stated; natural abundance of 12C is 0.9894 (IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes))",
+            "other_elements": "",
+            "lower_bound": 0.9894,
+            "note": "EXFOR codes 12C and states no composition; natural or enriched, the sample is at least 98.9% 12C, so isotopic by the >= 90% rule (decision 7)"
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG,EXP",
+            "author": "P.KIRKBY",
+            "year": "",
+            "institute": "(1CANMCG)",
+            "facility": "(SYNCY,1CANMCG)",
+            "exfor_target": "C-12"
+        }
     },
     {
         "type": "CS",
@@ -437,67 +580,46 @@
         "x_units": "MeV",
         "y_units": "b",
         "data": {
-            "x": [
-                9.88,
-                10.2,
-                10.4,
-                10.72,
-                13.51,
-                13.77,
-                14.54,
-                14.79,
-                17.41,
-                19.46
-            ],
-            "y": [
-                0.195,
-                0.181,
-                0.434,
-                0.318,
-                0.207,
-                0.38,
-                0.324,
-                0.235,
-                0.343,
-                0.401
-            ],
-            "y_err": [
-                0.047,
-                0.053,
-                0.058,
-                0.061,
-                0.039,
-                0.043,
-                0.042,
-                0.04,
-                0.024,
-                0.024
-            ],
-            "x_err": [
-                0.05,
-                0.05,
-                0.05,
-                0.05,
-                0.05,
-                0.05,
-                0.05,
-                0.05,
-                0.05,
-                0.05
-            ],
+            "x": [9.88, 10.2, 10.4, 10.72, 13.51, 13.77, 14.54, 14.79, 17.41, 19.46],
+            "y": [0.195, 0.181, 0.434, 0.318, 0.20700000000000002, 0.38, 0.324, 0.23500000000000001, 0.343, 0.401],
+            "y_err": [0.04634824700029118, 0.052503165618846256, 0.05534103721471075, 0.05965904457833699, 0.03811091182325608, 0.04022387350815434, 0.03995044930911291, 0.038879814814373796, 0.019691663210607682, 0.017852686072409384],
+            "x_err": [0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05],
             "systematic_normalization_error": 0.044721359549995794
         },
         "corpus": "elm_light",
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "C-12",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural C target (EXFOR SAMPLE; coded as the isotope); treated as C-12 (98.93% abundant)",
-            "normalisation uncertainty 4.5 % from the authors: Dicello & Igo, PRC 2, 488 (1970): ERR-1 elastic corrections 4 % (absolute) (+) ERR-2 average areal density 2 %",
-            "author-errors v4 (docs/AUTHOR_UNCERTAINTIES.md)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ],
+        "notes": ["measured on a natural C target; treated as 12C (natural abundance >= 90 %; composition block gives the isotopes)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "error_model": "per-point = ERR-T (total); constant component(s) ERR-1 (4 %) removed in quadrature into the normalisation; normalisation 4.47 % (author: Dicello & Igo, PRC 2, 488 (1970): ERR-1 elastic corrections 4 % (absolute) (+) ERR-2 average areal density 2 %); roles {ERR-1: norm_component, ERR-T: total}",
+        "error_roles": {
+            "ERR-1": "norm_component",
+            "ERR-T": "total"
+        },
+        "norm_err_source": "author: Dicello & Igo, PRC 2, 488 (1970): ERR-1 elastic corrections 4 % (absolute) (+) ERR-2 average areal density 2 %",
+        "norm_group": "O0341",
+        "composition": {
+            "kind": "natural",
+            "isotopes": [
+                [12, 6, 0.9894],
+                [13, 6, 0.010599999999999998]
+            ],
+            "fraction_err": null,
+            "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
+            "other_elements": "",
+            "note": "EXFOR codes the sample as 12C; SAMPLE says natural",
+            "recoded_from": [12, 6]
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG,EXP",
+            "author": "J.F.DICELLO",
+            "year": "",
+            "institute": "(1USALAS)",
+            "facility": "(CYCLO,1USALAS)",
+            "exfor_target": "C-12"
+        },
         "natural_target": true
     },
     {
@@ -507,28 +629,43 @@
         "x_units": "MeV",
         "y_units": "b",
         "data": {
-            "x": [
-                16.48
-            ],
-            "y": [
-                0.368
-            ],
-            "y_err": [
-                0.03
-            ],
-            "x_err": [
-                null
-            ],
+            "x": [16.48],
+            "y": [0.368],
+            "y_err": [0.03],
             "systematic_normalization_error": 0.05
         },
         "corpus": "elm_light",
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "C-12",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        "notes": ["elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "error_model": "per-point = ERR-T (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-T: total}",
+        "error_roles": {
+            "ERR-T": "total"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "O0368",
+        "composition": {
+            "kind": "isotopic",
+            "isotopes": [
+                [12, 6, null]
+            ],
+            "fraction_err": null,
+            "source": "none stated; natural abundance of 12C is 0.9894 (IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes))",
+            "other_elements": "",
+            "lower_bound": 0.9894,
+            "note": "EXFOR codes 12C and states no composition; natural or enriched, the sample is at least 98.9% 12C, so isotopic by the >= 90% rule (decision 7)"
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG",
+            "author": "R.E.Pollock",
+            "year": "2019",
+            "institute": "(1USAPTN)",
+            "facility": "(CYCLO,1USAPTN)",
+            "exfor_target": "C-12"
+        }
     },
     {
         "type": "CS",
@@ -537,28 +674,43 @@
         "x_units": "MeV",
         "y_units": "b",
         "data": {
-            "x": [
-                29.0
-            ],
-            "y": [
-                0.418
-            ],
-            "y_err": [
-                0.018
-            ],
-            "x_err": [
-                null
-            ],
+            "x": [29.0],
+            "y": [0.418],
+            "y_err": [0.018000000000000002],
             "systematic_normalization_error": 0.05
         },
         "corpus": "elm_light",
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "C-12",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        "notes": ["elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "error_model": "per-point = ERR-T (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-T: total}",
+        "error_roles": {
+            "ERR-T": "total"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "O0369",
+        "composition": {
+            "kind": "isotopic",
+            "isotopes": [
+                [12, 6, null]
+            ],
+            "fraction_err": null,
+            "source": "none stated; natural abundance of 12C is 0.9894 (IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes))",
+            "other_elements": "",
+            "lower_bound": 0.9894,
+            "note": "EXFOR codes 12C and states no composition; natural or enriched, the sample is at least 98.9% 12C, so isotopic by the >= 90% rule (decision 7)"
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG,EXP",
+            "author": "M.Q.MAKINO",
+            "year": "",
+            "institute": "(1USAUSC) (1USAUSA).UNIVERSITY OF CALIFORNIA,SANTA BARBARA.",
+            "facility": "(LINAC,1USAUSC)",
+            "exfor_target": "C-12"
+        }
     },
     {
         "type": "CS",
@@ -567,29 +719,45 @@
         "x_units": "MeV",
         "y_units": "b",
         "data": {
-            "x": [
-                65.5
-            ],
-            "y": [
-                0.2955
-            ],
-            "y_err": [
-                0.0077
-            ],
-            "x_err": [
-                0.15
-            ],
+            "x": [65.5],
+            "y": [0.2955],
+            "y_err": [0.0077],
+            "x_err": [0.15],
             "systematic_normalization_error": 0.05
         },
         "corpus": "elm_light",
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "C-12",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural C target (EXFOR SAMPLE; coded as the isotope); treated as C-12 (98.93% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ],
+        "notes": ["measured on a natural C target; treated as 12C (natural abundance >= 90 %; composition block gives the isotopes)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "error_model": "per-point = ERR-T (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-T: total}",
+        "error_roles": {
+            "ERR-T": "total"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "O0579",
+        "composition": {
+            "kind": "natural",
+            "isotopes": [
+                [12, 6, 0.9894],
+                [13, 6, 0.010599999999999998]
+            ],
+            "fraction_err": null,
+            "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
+            "other_elements": "",
+            "note": "EXFOR codes the sample as 12C; SAMPLE says natural",
+            "recoded_from": [12, 6]
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG",
+            "author": "A.INGEMARSSON",
+            "year": "2019",
+            "institute": "(2SWDUPP) (1USAUSA) University of Redlands. (1USAOSU) (2JPNHIR) Hiroshima University of Economics.",
+            "facility": "(CYCLO,2SWDUPP) Sector-Focused Cyclotron.",
+            "exfor_target": "C-12"
+        },
         "natural_target": true
     },
     {
@@ -599,28 +767,43 @@
         "x_units": "MeV",
         "y_units": "b",
         "data": {
-            "x": [
-                60.0
-            ],
-            "y": [
-                0.293
-            ],
-            "y_err": [
-                0.012
-            ],
-            "x_err": [
-                null
-            ],
+            "x": [60.0],
+            "y": [0.293],
+            "y_err": [0.012],
             "systematic_normalization_error": 0.05
         },
         "corpus": "elm_light",
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "C-12",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        "notes": ["elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "error_model": "per-point = ERR-T (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-T: total}",
+        "error_roles": {
+            "ERR-T": "total"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "O0743",
+        "composition": {
+            "kind": "isotopic",
+            "isotopes": [
+                [12, 6, null]
+            ],
+            "fraction_err": null,
+            "source": "none stated; natural abundance of 12C is 0.9894 (IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes))",
+            "other_elements": "",
+            "lower_bound": 0.9894,
+            "note": "EXFOR codes 12C and states no composition; natural or enriched, the sample is at least 98.9% 12C, so isotopic by the >= 90% rule (decision 7)"
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG",
+            "author": "J.J.MENET",
+            "year": "2019",
+            "institute": "(1USAORL)",
+            "facility": "(ISOCY,1USAORL)",
+            "exfor_target": "C-12"
+        }
     },
     {
         "type": "CS",
@@ -629,32 +812,44 @@
         "x_units": "MeV",
         "y_units": "b",
         "data": {
-            "x": [
-                25.0,
-                54.0
-            ],
-            "y": [
-                0.376,
-                0.355
-            ],
-            "y_err": [
-                0.04,
-                0.05
-            ],
-            "x_err": [
-                15.0,
-                14.0
-            ],
+            "x": [25.0, 54.0],
+            "y": [0.376, 0.355],
+            "y_err": [0.04, 0.05],
+            "x_err": [15.0, 14.0],
             "systematic_normalization_error": 0.05
         },
         "corpus": "elm_light",
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "C-12",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        "notes": ["elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
+        "error_roles": {
+            "DATA-ERR": "total"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "O1946",
+        "composition": {
+            "kind": "isotopic",
+            "isotopes": [
+                [12, 6, null]
+            ],
+            "fraction_err": null,
+            "source": "none stated; natural abundance of 12C is 0.9894 (IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes))",
+            "other_elements": "",
+            "lower_bound": 0.9894,
+            "note": "EXFOR codes 12C and states no composition; natural or enriched, the sample is at least 98.9% 12C, so isotopic by the >= 90% rule (decision 7)"
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG",
+            "author": "E.J.Burge",
+            "year": "2019",
+            "institute": "(2UK KCL)",
+            "facility": "(LINAC,2UK KCL) proton linear accelerator",
+            "exfor_target": "C-12"
+        }
     },
     {
         "type": "CS",
@@ -663,27 +858,44 @@
         "x_units": "MeV",
         "y_units": "b",
         "data": {
-            "x": [
-                134.0
-            ],
-            "y": [
-                0.22
-            ],
-            "y_err": [
-                0.024
-            ],
-            "x_err": [
-                4.0
-            ],
+            "x": [134.0],
+            "y": [0.22],
+            "y_err": [0.024],
+            "x_err": [4.0],
+            "y_err_stat": [0.024],
             "systematic_normalization_error": 0.05
         },
         "corpus": "elm_light",
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "C-12",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        "notes": ["elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "error_model": "per-point = ERR-S; normalisation 5 % (default 5 % (none stated)); roles {ERR-S: stat}",
+        "error_roles": {
+            "ERR-S": "stat"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "O1947",
+        "composition": {
+            "kind": "isotopic",
+            "isotopes": [
+                [12, 6, null]
+            ],
+            "fraction_err": null,
+            "source": "none stated; natural abundance of 12C is 0.9894 (IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes))",
+            "other_elements": "",
+            "lower_bound": 0.9894,
+            "note": "EXFOR codes 12C and states no composition; natural or enriched, the sample is at least 98.9% 12C, so isotopic by the >= 90% rule (decision 7)"
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG",
+            "author": "J.M.Cassels",
+            "year": "2019",
+            "institute": "(2UK HAR)",
+            "facility": "(CYCLO,2UK HAR)",
+            "exfor_target": "C-12"
+        }
     }
 ]

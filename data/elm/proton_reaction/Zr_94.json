@@ -1,0 +1,46 @@
+[
+    {
+        "type": "CS",
+        "EXFORAccessionNumber": "C1217017",
+        "source": "J.F.Dicello, G.J.Igo, et al., Physical Review 157, 1001 (1967); Physics Letters 23, 685 (1966);  Data taken from the EXFOR database, file EXFOR C1217001 dated 1967, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "MeV",
+        "y_units": "b",
+        "data": {
+            "x": [14.5],
+            "y": [1.093],
+            "y_err": [0.024],
+            "systematic_normalization_error": 0.05
+        },
+        "corpus": "elm",
+        "sector": "proton_reaction",
+        "projectile": "proton",
+        "target": "Zr-94",
+        "notes": ["elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
+        "error_roles": {
+            "DATA-ERR": "total"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "C1217",
+        "composition": {
+            "kind": "unknown",
+            "isotopes": [
+                [94, 40, null]
+            ],
+            "fraction_err": null,
+            "source": "none stated",
+            "other_elements": "",
+            "note": "isotopic code, no enrichment or composition stated in EXFOR"
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG",
+            "author": "J.F.Dicello",
+            "year": "2019",
+            "institute": "(1USALAS)",
+            "facility": "(VDGT,1USALAS) Tandem Van de Graaff",
+            "exfor_target": "Zr-94"
+        }
+    }
+]

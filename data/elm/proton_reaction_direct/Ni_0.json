@@ -1,0 +1,637 @@
+[
+    {
+        "type": "CS",
+        "EXFORAccessionNumber": "C1212013",
+        "source": "M.Q.Makino, C.N.Waddell, et al., Physics Letters 9, 178 (1964);  Data taken from the EXFOR database, file EXFOR C1212001 dated 1964, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "MeV",
+        "y_units": "b",
+        "data": {
+            "x": [
+                28.0
+            ],
+            "y": [
+                0.950000103463
+            ],
+            "y_err": [
+                0.03200000000001505
+            ],
+            "systematic_normalization_error": 0.05,
+            "y_measured": [
+                0.9500000000000001
+            ],
+            "compound_elastic": [
+                1.0346299999999999e-07
+            ],
+            "ce_fraction": [
+                1.0890842105263156e-07
+            ],
+            "talys_model": [
+                1.0937999999999999
+            ],
+            "ce_fraction_model": [
+                9.45904187237155e-08
+            ],
+            "y_err_before_compound": [
+                0.032
+            ],
+            "compound_uncertainty": 0.3
+        },
+        "corpus": "elm",
+        "sector": "proton_reaction_direct",
+        "projectile": "proton",
+        "target": "Ni-0",
+        "notes": [
+            "measured on a natural Ni target; kept as the natural element (composition block gives the isotopes)",
+            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
+            "reaction (OM) = measured nonelastic + TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
+        ],
+        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
+        "error_roles": {
+            "DATA-ERR": "total"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "C1212",
+        "composition": {
+            "kind": "natural",
+            "isotopes": [
+                [
+                    58,
+                    28,
+                    0.680769
+                ],
+                [
+                    60,
+                    28,
+                    0.262231
+                ],
+                [
+                    61,
+                    28,
+                    0.011399
+                ],
+                [
+                    62,
+                    28,
+                    0.036345
+                ],
+                [
+                    64,
+                    28,
+                    0.009256
+                ]
+            ],
+            "fraction_err": null,
+            "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
+            "other_elements": "",
+            "note": ""
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG",
+            "author": "M.Q.Makino",
+            "year": "1964",
+            "institute": "(1USAUSC) (1USAUSA) Univ. of California, Santa Barbara",
+            "facility": "(LINAC,1USAUSC) Proton linear accelerator",
+            "exfor_target": "Ni-0"
+        },
+        "natural_target": true
+    },
+    {
+        "type": "CS",
+        "EXFORAccessionNumber": "D0314006",
+        "source": "K.Bearpark, W.R.Graham, et al., Nuclear Physics 73, 206 (1965); Nuclear Instrum.and Methods in Physics Res. 35, 235 (1965);  Data taken from the EXFOR database, file EXFOR D0314001 dated 1965, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "MeV",
+        "y_units": "b",
+        "data": {
+            "x": [
+                9.68,
+                10.2,
+                10.7,
+                11.21
+            ],
+            "y": [
+                0.61225696,
+                0.66552316,
+                0.70875828,
+                0.73647114
+            ],
+            "y_err": [
+                0.03311664562964891,
+                0.03205978236786245,
+                0.03203182340376919,
+                0.030018067778605672
+            ],
+            "x_err": [
+                0.32,
+                0.3,
+                0.29,
+                0.28
+            ],
+            "systematic_normalization_error": 0.05,
+            "y_measured": [
+                0.603,
+                0.659,
+                0.704,
+                0.733
+            ],
+            "compound_elastic": [
+                0.00925696,
+                0.00652316,
+                0.00475828,
+                0.00347114
+            ],
+            "ce_fraction": [
+                0.01535150912106136,
+                0.009898573596358118,
+                0.006758920454545455,
+                0.004735525238744884
+            ],
+            "talys_model": [
+                0.77312,
+                0.805651,
+                0.835028,
+                0.862467
+            ],
+            "ce_fraction_model": [
+                0.011973509933774834,
+                0.008096756536018698,
+                0.005698347839832916,
+                0.004024664132076938
+            ],
+            "y_err_before_compound": [
+                0.033,
+                0.032,
+                0.032,
+                0.03
+            ],
+            "compound_uncertainty": 0.3
+        },
+        "corpus": "elm",
+        "sector": "proton_reaction_direct",
+        "projectile": "proton",
+        "target": "Ni-0",
+        "notes": [
+            "measured on a natural Ni target; kept as the natural element (composition block gives the isotopes)",
+            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
+            "reaction (OM) = measured nonelastic + TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
+        ],
+        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
+        "error_roles": {
+            "DATA-ERR": "total"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "D0314",
+        "composition": {
+            "kind": "natural",
+            "isotopes": [
+                [
+                    58,
+                    28,
+                    0.680769
+                ],
+                [
+                    60,
+                    28,
+                    0.262231
+                ],
+                [
+                    61,
+                    28,
+                    0.011399
+                ],
+                [
+                    62,
+                    28,
+                    0.036345
+                ],
+                [
+                    64,
+                    28,
+                    0.009256
+                ]
+            ],
+            "fraction_err": null,
+            "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
+            "other_elements": "",
+            "note": ""
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG",
+            "author": "K.Bearpark",
+            "year": "1965",
+            "institute": "(2UK OXF)",
+            "facility": "(VDGT,2UK HAR)",
+            "exfor_target": "Ni-0"
+        },
+        "natural_target": true
+    },
+    {
+        "type": "CS",
+        "EXFORAccessionNumber": "D0337004",
+        "source": "K.Bearpark, W.R.Graham, et al., Nuclear Instrum.and Methods in Physics Res. 35, 235 (1965);  Data taken from the EXFOR database, file EXFOR D0337001 dated 1965, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "MeV",
+        "y_units": "b",
+        "data": {
+            "x": [
+                11.03,
+                11.55
+            ],
+            "y": [
+                1.46389131,
+                1.4628296
+            ],
+            "y_err": [
+                0.06001135564554803,
+                0.06000600467665215
+            ],
+            "x_err": [
+                0.47,
+                0.45
+            ],
+            "systematic_normalization_error": 0.05,
+            "y_measured": [
+                1.46,
+                1.46
+            ],
+            "compound_elastic": [
+                0.00389131,
+                0.0028296000000000003
+            ],
+            "ce_fraction": [
+                0.002665280821917808,
+                0.0019380821917808222
+            ],
+            "talys_model": [
+                0.8530979999999999,
+                0.879212
+            ],
+            "ce_fraction_model": [
+                0.004561386851217562,
+                0.0032183364194301265
+            ],
+            "y_err_before_compound": [
+                0.06,
+                0.06
+            ],
+            "compound_uncertainty": 0.3
+        },
+        "corpus": "elm",
+        "sector": "proton_reaction_direct",
+        "projectile": "proton",
+        "target": "Ni-0",
+        "notes": [
+            "measured on a natural Ni target; kept as the natural element (composition block gives the isotopes)",
+            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
+            "reaction (OM) = measured nonelastic + TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
+        ],
+        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
+        "error_roles": {
+            "DATA-ERR": "total"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "D0337",
+        "composition": {
+            "kind": "natural",
+            "isotopes": [
+                [
+                    58,
+                    28,
+                    0.680769
+                ],
+                [
+                    60,
+                    28,
+                    0.262231
+                ],
+                [
+                    61,
+                    28,
+                    0.011399
+                ],
+                [
+                    62,
+                    28,
+                    0.036345
+                ],
+                [
+                    64,
+                    28,
+                    0.009256
+                ]
+            ],
+            "fraction_err": null,
+            "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
+            "other_elements": "",
+            "note": ""
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG",
+            "author": "K.Bearpark",
+            "year": "2019",
+            "institute": "(2UK OXF) Oxford University",
+            "facility": "(VDGT,2UK HAR) AERE Harwell Tandem Electrostatic Generator.",
+            "exfor_target": "Ni-0"
+        },
+        "natural_target": true
+    },
+    {
+        "type": "CS",
+        "EXFORAccessionNumber": "O0340013",
+        "source": "P.Kirkby, W.T.Link, Canadian Journal of Physics 44, 1847 (1966);  Data taken from the EXFOR database, file EXFOR O0340001 dated 66, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "MeV",
+        "y_units": "b",
+        "data": {
+            "x": [
+                98.5
+            ],
+            "y": [
+                0.771
+            ],
+            "y_err": [
+                0.021588
+            ],
+            "systematic_normalization_error": 0.05,
+            "y_measured": [
+                0.771
+            ],
+            "compound_elastic": [
+                0.0
+            ],
+            "ce_fraction": [
+                0.0
+            ],
+            "talys_model": [
+                null
+            ],
+            "ce_fraction_model": [
+                null
+            ],
+            "y_err_before_compound": [
+                0.021588
+            ],
+            "compound_uncertainty": 0.3
+        },
+        "corpus": "elm",
+        "sector": "proton_reaction_direct",
+        "projectile": "proton",
+        "target": "Ni-0",
+        "notes": [
+            "measured on a natural Ni target; kept as the natural element (composition block gives the isotopes)",
+            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
+            "reaction (OM) = measured nonelastic: every point above 50 MeV, compound elastic set to 0 (CE / sigma_R <= 1.3e-5 there in every TALYS run, decision 10) (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
+        ],
+        "error_model": "per-point = ERR-T (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-T: total, ERR-1: component}",
+        "error_roles": {
+            "ERR-T": "total",
+            "ERR-1": "component"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "O0340",
+        "composition": {
+            "kind": "natural",
+            "isotopes": [
+                [
+                    58,
+                    28,
+                    0.680769
+                ],
+                [
+                    60,
+                    28,
+                    0.262231
+                ],
+                [
+                    61,
+                    28,
+                    0.011399
+                ],
+                [
+                    62,
+                    28,
+                    0.036345
+                ],
+                [
+                    64,
+                    28,
+                    0.009256
+                ]
+            ],
+            "fraction_err": null,
+            "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
+            "other_elements": "",
+            "note": ""
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG,EXP",
+            "author": "P.KIRKBY",
+            "year": "",
+            "institute": "(1CANMCG)",
+            "facility": "(SYNCY,1CANMCG)",
+            "exfor_target": "Ni-0"
+        },
+        "natural_target": true
+    },
+    {
+        "type": "CS",
+        "EXFORAccessionNumber": "O0368005",
+        "source": "R.E.Pollock, G.Schrank, Physical Review 140, B575 (1965);  Data taken from the EXFOR database, file EXFOR O0368001 dated 1965, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "MeV",
+        "y_units": "b",
+        "data": {
+            "x": [
+                16.33
+            ],
+            "y": [
+                0.898161799
+            ],
+            "y_err": [
+                0.05300002222737719
+            ],
+            "systematic_normalization_error": 0.05,
+            "y_measured": [
+                0.898
+            ],
+            "compound_elastic": [
+                0.000161799
+            ],
+            "ce_fraction": [
+                0.00018017706013363026
+            ],
+            "talys_model": [
+                1.0288499999999998
+            ],
+            "ce_fraction_model": [
+                0.00015726199154395687
+            ],
+            "y_err_before_compound": [
+                0.053
+            ],
+            "compound_uncertainty": 0.3
+        },
+        "corpus": "elm",
+        "sector": "proton_reaction_direct",
+        "projectile": "proton",
+        "target": "Ni-0",
+        "notes": [
+            "measured on a natural Ni target; kept as the natural element (composition block gives the isotopes)",
+            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
+            "reaction (OM) = measured nonelastic + TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
+        ],
+        "error_model": "per-point = ERR-T (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-T: total}",
+        "error_roles": {
+            "ERR-T": "total"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "O0368",
+        "composition": {
+            "kind": "natural",
+            "isotopes": [
+                [
+                    58,
+                    28,
+                    0.680769
+                ],
+                [
+                    60,
+                    28,
+                    0.262231
+                ],
+                [
+                    61,
+                    28,
+                    0.011399
+                ],
+                [
+                    62,
+                    28,
+                    0.036345
+                ],
+                [
+                    64,
+                    28,
+                    0.009256
+                ]
+            ],
+            "fraction_err": null,
+            "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
+            "other_elements": "",
+            "note": ""
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG",
+            "author": "R.E.Pollock",
+            "year": "2019",
+            "institute": "(1USAPTN)",
+            "facility": "(CYCLO,1USAPTN)",
+            "exfor_target": "Ni-0"
+        },
+        "natural_target": true
+    },
+    {
+        "type": "CS",
+        "EXFORAccessionNumber": "O0369004",
+        "source": "M.Q.Makino, C.N.Waddell, et al., Nuclear Physics 50, 145 (1964);  Data taken from the EXFOR database, file EXFOR O0369001 dated 64, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "MeV",
+        "y_units": "b",
+        "data": {
+            "x": [
+                29.0
+            ],
+            "y": [
+                1.0230000545899
+            ],
+            "y_err": [
+                0.04000000000000335
+            ],
+            "systematic_normalization_error": 0.05,
+            "y_measured": [
+                1.0230000000000001
+            ],
+            "compound_elastic": [
+                5.4589899999999996e-08
+            ],
+            "ce_fraction": [
+                5.3362561094819146e-08
+            ],
+            "talys_model": [
+                1.0917000000000001
+            ],
+            "ce_fraction_model": [
+                5.0004488412567546e-08
+            ],
+            "y_err_before_compound": [
+                0.04
+            ],
+            "compound_uncertainty": 0.3
+        },
+        "corpus": "elm",
+        "sector": "proton_reaction_direct",
+        "projectile": "proton",
+        "target": "Ni-0",
+        "notes": [
+            "measured on a natural Ni target; kept as the natural element (composition block gives the isotopes)",
+            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
+            "reaction (OM) = measured nonelastic + TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
+        ],
+        "error_model": "per-point = ERR-T (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-T: total}",
+        "error_roles": {
+            "ERR-T": "total"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "O0369",
+        "composition": {
+            "kind": "natural",
+            "isotopes": [
+                [
+                    58,
+                    28,
+                    0.680769
+                ],
+                [
+                    60,
+                    28,
+                    0.262231
+                ],
+                [
+                    61,
+                    28,
+                    0.011399
+                ],
+                [
+                    62,
+                    28,
+                    0.036345
+                ],
+                [
+                    64,
+                    28,
+                    0.009256
+                ]
+            ],
+            "fraction_err": null,
+            "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
+            "other_elements": "",
+            "note": ""
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG,EXP",
+            "author": "M.Q.MAKINO",
+            "year": "",
+            "institute": "(1USAUSC) (1USAUSA).UNIVERSITY OF CALIFORNIA,SANTA BARBARA.",
+            "facility": "(LINAC,1USAUSC)",
+            "exfor_target": "Ni-0"
+        },
+        "natural_target": true
+    }
+]

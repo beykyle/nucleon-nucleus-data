@@ -36,16 +36,16 @@
                 43.2
             ],
             "y": [
-                0.5290361899999999,
-                0.53887726,
+                0.52903619,
+                0.5388772599999999,
                 0.5392612400000001,
-                0.5441577,
+                0.5441577000000001,
                 0.55173795,
                 0.54660404,
-                0.521581737,
+                0.5215817369999999,
                 0.522184658,
-                0.5049688689999999,
-                0.504833028,
+                0.504968869,
+                0.5048330280000001,
                 0.506019949,
                 0.48984971000000005,
                 0.494331561,
@@ -55,26 +55,26 @@
                 0.4778311654,
                 0.4747302781,
                 0.46491854239999997,
-                0.4558173418,
+                0.45581734180000005,
                 0.4567125815,
                 0.4537103608,
                 0.4475081602,
-                0.45780531103,
-                0.44860509223,
+                0.45780531103000005,
+                0.44860509223000006,
                 0.43570130777,
                 0.43270125805
             ],
             "y_err": [
-                0.013067944763980639,
+                0.01306794476398064,
                 0.01233459596499553,
                 0.01232038111790313,
                 0.012508732095464353,
                 0.011016261925817896,
                 0.011005929043426729,
-                0.013801992615066318,
+                0.013801992615066322,
                 0.01043501300449246,
                 0.012500791392248913,
-                0.010090494620601636,
+                0.010090494620601638,
                 0.010116215200391602,
                 0.009900101877130812,
                 0.00988407880111773,
@@ -82,69 +82,40 @@
                 0.009658011085998688,
                 0.010600009271183878,
                 0.00955600457384749,
-                0.010400003966763693,
+                0.010400003966763695,
                 0.009298001664005755,
                 0.00990000136699094,
                 0.009134000779859437,
                 0.01030000046898814,
                 0.008950000334804338,
-                0.009156000138632239,
+                0.00915600013863224,
                 0.008972000130058659,
                 0.008714000008831973,
                 0.008654000008229842
             ],
-            "x_err": [
-                null,
-                null,
-                null,
-                null,
-                null,
-                null,
-                null,
-                null,
-                null,
-                null,
-                null,
-                null,
-                null,
-                null,
-                null,
-                null,
-                null,
-                null,
-                null,
-                null,
-                null,
-                null,
-                null,
-                null,
-                null,
-                null,
-                null
-            ],
             "systematic_normalization_error": 0.05,
             "y_err_before_floor": [
-                0.013,
+                0.013000000000000001,
                 0.0123,
                 0.0123,
                 0.0125,
-                0.0082,
+                0.008199999999999999,
                 0.011,
-                0.0138,
+                0.013800000000000002,
                 0.0078,
                 0.0125,
                 0.0075,
-                0.0084,
+                0.008400000000000001,
                 0.0099,
-                0.0084,
+                0.008400000000000001,
                 0.0078,
                 0.0076,
                 0.0106,
                 0.0075,
-                0.0104,
+                0.010400000000000001,
                 0.0073,
                 0.0099,
-                0.0071,
+                0.0070999999999999995,
                 0.0103,
                 0.0076,
                 0.0086,
@@ -153,16 +124,16 @@
                 0.0086
             ],
             "y_measured": [
-                0.5246,
-                0.5358,
+                0.5246000000000001,
+                0.5357999999999999,
                 0.5369,
-                0.5426,
+                0.5426000000000001,
                 0.5505,
                 0.5454,
-                0.5208,
+                0.5207999999999999,
                 0.5217,
-                0.5045,
-                0.5045,
+                0.5045000000000001,
+                0.5045000000000001,
                 0.5058,
                 0.4897,
                 0.4942,
@@ -172,12 +143,12 @@
                 0.4778,
                 0.4747,
                 0.4649,
-                0.4558,
+                0.45580000000000004,
                 0.4567,
                 0.4537,
                 0.4475,
-                0.4578,
-                0.4486,
+                0.45780000000000004,
+                0.44860000000000005,
                 0.4357,
                 0.4327
             ],
@@ -211,16 +182,16 @@
                 1.25805e-06
             ],
             "ce_fraction": [
-                0.008456328631338163,
-                0.005743299738708473,
+                0.008456328631338161,
+                0.005743299738708474,
                 0.004397913950456323,
-                0.0028708072244747517,
+                0.0028708072244747512,
                 0.002248773841961853,
                 0.0022076274294096075,
-                0.0015010311059907833,
+                0.0015010311059907835,
                 0.0009289975081464442,
-                0.0009293736372646184,
-                0.0006601149653121903,
+                0.0009293736372646183,
+                0.0006601149653121902,
                 0.0004348536971134836,
                 0.00030571778639983663,
                 0.00026621003642250104,
@@ -230,12 +201,12 @@
                 6.522687316868982e-05,
                 6.378365283336844e-05,
                 3.988470638847064e-05,
-                3.80469504168495e-05,
+                3.804695041684949e-05,
                 2.7548719071600618e-05,
                 2.283623539783998e-05,
                 1.8235083798882683e-05,
-                1.1601201397990388e-05,
-                1.1351382077574676e-05,
+                1.1601201397990386e-05,
+                1.1351382077574674e-05,
                 3.0015377553362406e-06,
                 2.907441645481858e-06
             ],
@@ -298,16 +269,16 @@
                 2.5026258623570693e-06
             ],
             "y_err_before_compound": [
-                0.013,
+                0.013000000000000001,
                 0.0123,
                 0.0123,
                 0.0125,
                 0.01101,
                 0.011,
-                0.0138,
+                0.013800000000000002,
                 0.010434,
                 0.0125,
-                0.01009,
+                0.010090000000000002,
                 0.010116,
                 0.0099,
                 0.009884,
@@ -315,13 +286,13 @@
                 0.009658,
                 0.0106,
                 0.009556,
-                0.0104,
+                0.010400000000000001,
                 0.009297999999999999,
                 0.0099,
                 0.009134,
                 0.0103,
                 0.00895,
-                0.009156,
+                0.009156000000000001,
                 0.008972,
                 0.008714,
                 0.008654
@@ -333,12 +304,55 @@
         "projectile": "proton",
         "target": "O-16",
         "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural O target (EXFOR SAMPLE; coded as the isotope); treated as O-16 (99.76% abundant)",
+            "measured on a natural O target; treated as 16O (natural abundance >= 90 %; composition block gives the isotopes)",
             "relative error floor 2 % applied at 15 of 27 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
             "reaction (OM) = measured nonelastic + TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
+        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}; digitised (EXFOR STATUS CURVE or reader column)",
+        "error_roles": {
+            "DATA-ERR": "total"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "C1862",
+        "composition": {
+            "kind": "natural",
+            "isotopes": [
+                [
+                    16,
+                    8,
+                    0.9975714963572446
+                ],
+                [
+                    17,
+                    8,
+                    0.0003835005752508629
+                ],
+                [
+                    18,
+                    8,
+                    0.002045003067504601
+                ]
+            ],
+            "fraction_err": null,
+            "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
+            "other_elements": "compound or chemical sample ('SiO2' in EXFOR SAMPLE); the other elements' contribution as subtracted by the authors",
+            "note": "EXFOR codes the sample as 16O; SAMPLE says natural",
+            "recoded_from": [
+                16,
+                8
+            ]
+        },
+        "digitized": true,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG",
+            "author": "I.Slaus",
+            "year": "2019",
+            "institute": "(3CRORBZ,1USACST,1USARDL,1CANMNA,1USACLA)",
+            "facility": "(CYCLO,1USACLA) Experiment performed at the UCLA 50 MeV Cyclotron Laboratory",
+            "exfor_target": "O-16"
+        },
         "natural_target": true
     },
     {
@@ -352,7 +366,7 @@
                 138.0
             ],
             "y": [
-                0.493000000090422
+                0.493
             ],
             "y_err": [
                 0.01
@@ -361,20 +375,23 @@
                 1.0
             ],
             "systematic_normalization_error": 0.05,
+            "energy_resolution": [
+                1.0
+            ],
             "y_measured": [
                 0.493
             ],
             "compound_elastic": [
-                9.0422e-11
+                0.0
             ],
             "ce_fraction": [
-                1.8341176470588236e-10
+                0.0
             ],
             "talys_model": [
-                0.287122
+                null
             ],
             "ce_fraction_model": [
-                3.1492536273779094e-10
+                null
             ],
             "y_err_before_compound": [
                 0.01
@@ -386,10 +403,41 @@
         "projectile": "proton",
         "target": "O-16",
         "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
-            "reaction (OM) = measured nonelastic + TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
-        ]
+            "reaction (OM) = measured nonelastic: every point above 50 MeV, compound elastic set to 0 (CE / sigma_R <= 1.3e-5 there in every TALYS run, decision 10) (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
+        ],
+        "error_model": "per-point = ERR-T (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-T: total}",
+        "error_roles": {
+            "ERR-T": "total"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "O0247",
+        "composition": {
+            "kind": "isotopic",
+            "isotopes": [
+                [
+                    16,
+                    8,
+                    null
+                ]
+            ],
+            "fraction_err": null,
+            "source": "none stated; natural abundance of 16O is 0.9976 (IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes))",
+            "other_elements": "",
+            "lower_bound": 0.9975714963572446,
+            "note": "EXFOR codes 16O and states no composition; natural or enriched, the sample is at least 99.8% 16O, so isotopic by the >= 90% rule (decision 7)"
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG,EXP",
+            "author": "A.E.TAYLOR",
+            "year": "",
+            "institute": "(2UK HAR)",
+            "facility": "(SYNCY,2UK HAR)",
+            "exfor_target": "O-16"
+        },
+        "energy_resolution_source": "EN-RSL-FW (full width, halved)"
     },
     {
         "type": "CS",
@@ -479,14 +527,14 @@
                 0.53537652,
                 0.52843619,
                 0.53807726,
-                0.5493612400000001,
                 0.5263612400000001,
+                0.5493612400000001,
                 0.53161661,
                 0.55450005,
                 0.5492379500000001,
                 0.5512379500000001,
-                0.53720404,
                 0.55320404,
+                0.53720404,
                 0.524919702,
                 0.517648471,
                 0.521484658,
@@ -501,8 +549,8 @@
                 0.507219949,
                 0.499192395,
                 0.492177565,
-                0.4981544,
                 0.4871544,
+                0.4981544,
                 0.490131561,
                 0.490127959,
                 0.491114079,
@@ -512,19 +560,19 @@
                 0.4830636349,
                 0.4800611353,
                 0.48605364959999997,
-                0.4790455482,
+                0.47904554820000006,
                 0.46104183340000005,
-                0.4810386786,
                 0.46203867860000003,
-                0.4750386786,
+                0.47503867860000004,
+                0.4810386786,
                 0.4940335812,
                 0.48103116539999996,
                 0.46803027810000003,
-                0.4770294657,
+                0.47702946570000004,
                 0.4640252776,
                 0.4620214058,
                 0.46602084720000003,
-                0.47101854239999996,
+                0.4710185424,
                 0.45901651390000003,
                 0.44501490990000003,
                 0.4520144157,
@@ -551,7 +599,7 @@
                 0.418000181577
             ],
             "y_err": [
-                0.01820404479138087,
+                0.018204044791380873,
                 0.017107290862609897,
                 0.016055253979755317,
                 0.015028381736557133,
@@ -563,11 +611,11 @@
                 0.021003283715129523,
                 0.015004348506647797,
                 0.015004348506647797,
-                0.018002114505223887,
+                0.01800211450522389,
                 0.014001351588950465,
                 0.021000503336918542,
                 0.014000706604758365,
-                0.01800054958695774,
+                0.018000549586957744,
                 0.021000308516603353,
                 0.021000237657902602,
                 0.020000188280473157,
@@ -577,24 +625,24 @@
                 0.02000010884921965,
                 0.020000083285457645,
                 0.01200011823440212,
-                0.019000056461558213,
                 0.014000076626304587,
+                0.019000056461558213,
                 0.019000040993290116,
-                0.013000056677396114,
+                0.013000056677396116,
                 0.01900003082264978,
-                0.018000024720667585,
-                0.018000018113697124,
-                0.018000013130073576,
-                0.013000014017148013,
-                0.01800000934380984,
-                0.018000007195697512,
+                0.018000024720667588,
+                0.018000018113697128,
+                0.01800001313007358,
+                0.013000014017148015,
+                0.018000009343809843,
+                0.018000007195697516,
                 0.017000005491689323,
                 0.012000006562623289,
-                0.01600000420759535,
                 0.012000005610126556,
                 0.0170000039600898,
+                0.01600000420759535,
                 0.017000002985080014,
-                0.013000003362130108,
+                0.013000003362130112,
                 0.01200000343786203,
                 0.017000002298249047,
                 0.017000001691356844,
@@ -603,7 +651,7 @@
                 0.017000000910113323,
                 0.017000000721876466,
                 0.012000000833644163,
-                0.013000000719350617,
+                0.01300000071935062,
                 0.01500000058008878,
                 0.015000000429498027,
                 0.015000000322038527,
@@ -618,12 +666,12 @@
                 0.012000000092240748,
                 0.015000000073792598,
                 0.01500000004693177,
-                0.013000000005920139,
-                0.013000000005920139,
+                0.01300000000592014,
+                0.01300000000592014,
                 0.012000000005935086,
                 0.012000000000503488,
                 0.012000000000503488,
-                0.013000000000392009,
+                0.01300000000039201,
                 0.01200000000012364
             ],
             "x_err": [
@@ -708,14 +756,14 @@
                 0.529,
                 0.524,
                 0.535,
-                0.547,
                 0.524,
+                0.547,
                 0.53,
                 0.553,
                 0.548,
                 0.55,
-                0.536,
                 0.552,
+                0.536,
                 0.524,
                 0.517,
                 0.521,
@@ -730,8 +778,8 @@
                 0.507,
                 0.499,
                 0.492,
-                0.498,
                 0.487,
+                0.498,
                 0.49,
                 0.49,
                 0.491,
@@ -741,19 +789,19 @@
                 0.483,
                 0.48,
                 0.486,
-                0.479,
+                0.47900000000000004,
                 0.461,
-                0.481,
                 0.462,
-                0.475,
+                0.47500000000000003,
+                0.481,
                 0.494,
                 0.481,
                 0.468,
-                0.477,
+                0.47700000000000004,
                 0.464,
                 0.462,
                 0.466,
-                0.471,
+                0.47100000000000003,
                 0.459,
                 0.445,
                 0.452,
@@ -860,14 +908,14 @@
                 0.01205391304347826,
                 0.008466011450381679,
                 0.005751887850467289,
-                0.004316709323583181,
                 0.004506183206106871,
+                0.004316709323583181,
                 0.0030502075471698113,
                 0.0027125678119349008,
                 0.0022590328467153283,
                 0.0022508181818181815,
-                0.0022463432835820893,
                 0.002181231884057971,
+                0.0022463432835820893,
                 0.0017551564885496182,
                 0.0012542959381044488,
                 0.0009302456813819577,
@@ -882,8 +930,8 @@
                 0.0004338244575936884,
                 0.00038556112224448903,
                 0.00036090447154471544,
-                0.0003100401606425703,
                 0.0003170431211498974,
+                0.0003100401606425703,
                 0.0002684918367346939,
                 0.0002611408163265306,
                 0.0002323401221995927,
@@ -895,17 +943,17 @@
                 0.00011039012345679011,
                 9.50901878914405e-05,
                 9.074490238611713e-05,
-                8.041288981288981e-05,
                 8.371991341991341e-05,
                 8.142863157894736e-05,
+                8.041288981288981e-05,
                 6.797813765182186e-05,
                 6.47929313929314e-05,
                 6.469679487179487e-05,
-                6.177295597484278e-05,
+                6.177295597484276e-05,
                 5.447758620689655e-05,
                 4.6332900432900425e-05,
                 4.4736480686695275e-05,
-                3.9368152866242044e-05,
+                3.936815286624204e-05,
                 3.597799564270153e-05,
                 3.350539325842697e-05,
                 3.189314159292035e-05,
@@ -1084,7 +1132,7 @@
                 3.792430052549354e-07
             ],
             "y_err_before_compound": [
-                0.018,
+                0.018000000000000002,
                 0.017,
                 0.016,
                 0.015,
@@ -1096,11 +1144,11 @@
                 0.021,
                 0.015,
                 0.015,
-                0.018,
+                0.018000000000000002,
                 0.014,
                 0.021,
                 0.014,
-                0.018,
+                0.018000000000000002,
                 0.021,
                 0.021,
                 0.02,
@@ -1110,24 +1158,24 @@
                 0.02,
                 0.02,
                 0.012,
-                0.019,
                 0.014,
                 0.019,
-                0.013,
                 0.019,
-                0.018,
-                0.018,
-                0.018,
-                0.013,
-                0.018,
-                0.018,
+                0.013000000000000001,
+                0.019,
+                0.018000000000000002,
+                0.018000000000000002,
+                0.018000000000000002,
+                0.013000000000000001,
+                0.018000000000000002,
+                0.018000000000000002,
                 0.017,
                 0.012,
+                0.012,
+                0.017,
                 0.016,
-                0.012,
                 0.017,
-                0.017,
-                0.013,
+                0.013000000000000001,
                 0.012,
                 0.017,
                 0.017,
@@ -1136,7 +1184,7 @@
                 0.017,
                 0.017,
                 0.012,
-                0.013,
+                0.013000000000000001,
                 0.015,
                 0.015,
                 0.015,
@@ -1151,12 +1199,12 @@
                 0.012,
                 0.015,
                 0.015,
-                0.013,
-                0.013,
+                0.013000000000000001,
+                0.013000000000000001,
                 0.012,
                 0.012,
                 0.012,
-                0.013,
+                0.013000000000000001,
                 0.012
             ],
             "compound_uncertainty": 0.3
@@ -1166,11 +1214,54 @@
         "projectile": "proton",
         "target": "O-16",
         "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural O target (EXFOR SAMPLE; coded as the isotope); treated as O-16 (99.76% abundant)",
+            "measured on a natural O target; treated as 16O (natural abundance >= 90 %; composition block gives the isotopes)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
             "reaction (OM) = measured nonelastic + TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
+        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
+        "error_roles": {
+            "DATA-ERR": "total"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "O0330",
+        "composition": {
+            "kind": "natural",
+            "isotopes": [
+                [
+                    16,
+                    8,
+                    0.9975714963572446
+                ],
+                [
+                    17,
+                    8,
+                    0.0003835005752508629
+                ],
+                [
+                    18,
+                    8,
+                    0.002045003067504601
+                ]
+            ],
+            "fraction_err": null,
+            "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
+            "other_elements": "",
+            "note": "EXFOR codes the sample as 16O; SAMPLE says natural",
+            "recoded_from": [
+                16,
+                8
+            ]
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG",
+            "author": "R.F.Carlson",
+            "year": "2019",
+            "institute": "(1USARDL,1CANMNA,1USACST,1USARDL)",
+            "facility": "(CYCLO,1CANMNA)",
+            "exfor_target": "O-16"
+        },
         "natural_target": true
     },
     {
@@ -1184,7 +1275,7 @@
                 65.5
             ],
             "y": [
-                0.3650000000969652
+                0.365
             ],
             "y_err": [
                 0.015
@@ -1197,16 +1288,16 @@
                 0.365
             ],
             "compound_elastic": [
-                9.696520000000001e-11
+                0.0
             ],
             "ce_fraction": [
-                2.6565808219178085e-10
+                0.0
             ],
             "talys_model": [
-                0.40685899999999997
+                null
             ],
             "ce_fraction_model": [
-                2.3832629977461484e-10
+                null
             ],
             "y_err_before_compound": [
                 0.015
@@ -1218,9 +1309,39 @@
         "projectile": "proton",
         "target": "O-16",
         "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
-            "reaction (OM) = measured nonelastic + TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
-        ]
+            "reaction (OM) = measured nonelastic: every point above 50 MeV, compound elastic set to 0 (CE / sigma_R <= 1.3e-5 there in every TALYS run, decision 10) (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
+        ],
+        "error_model": "per-point = ERR-T (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-T: total}",
+        "error_roles": {
+            "ERR-T": "total"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "O0579",
+        "composition": {
+            "kind": "isotopic",
+            "isotopes": [
+                [
+                    16,
+                    8,
+                    null
+                ]
+            ],
+            "fraction_err": null,
+            "source": "none stated; natural abundance of 16O is 0.9976 (IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes))",
+            "other_elements": "",
+            "lower_bound": 0.9975714963572446,
+            "note": "EXFOR codes 16O and states no composition; natural or enriched, the sample is at least 99.8% 16O, so isotopic by the >= 90% rule (decision 7)"
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG",
+            "author": "A.INGEMARSSON",
+            "year": "2019",
+            "institute": "(2SWDUPP) (1USAUSA) University of Redlands. (1USAOSU) (2JPNHIR) Hiroshima University of Economics.",
+            "facility": "(CYCLO,2SWDUPP) Sector-Focused Cyclotron.",
+            "exfor_target": "O-16"
+        }
     }
 ]

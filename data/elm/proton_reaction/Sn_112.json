@@ -1,0 +1,95 @@
+[
+    {
+        "type": "CS",
+        "EXFORAccessionNumber": "C0424002",
+        "source": "R.F.Carlson, A.J.Cox, et al., Canadian Journal of Physics 73, 512 (1995);  Data taken from the EXFOR database, file EXFOR C0424001 dated 199508, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "MeV",
+        "y_units": "b",
+        "data": {
+            "x": [22.8, 25.1, 30.1, 34.9, 39.6, 45.2, 47.8],
+            "y": [1.43, 1.439, 1.52, 1.488, 1.451, 1.425, 1.449],
+            "y_err": [0.061, 0.034, 0.049, 0.056, 0.055, 0.045, 0.028980000000000002],
+            "x_err": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1],
+            "systematic_normalization_error": 0.05,
+            "energy_resolution": [0.075, 0.075, 0.075, 0.075, 0.075, 0.075, 0.075],
+            "y_err_before_floor": [0.061, 0.034, 0.049, 0.056, 0.055, 0.045, 0.022]
+        },
+        "corpus": "elm",
+        "sector": "proton_reaction",
+        "projectile": "proton",
+        "target": "Sn-112",
+        "notes": ["relative error floor 2 % applied at 1 of 7 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
+        "error_roles": {
+            "DATA-ERR": "total"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "C0424",
+        "composition": {
+            "kind": "enriched",
+            "isotopes": [
+                [112, 50, 0.8004000000000001]
+            ],
+            "fraction_err": null,
+            "source": "EXFOR SAMPLE text",
+            "other_elements": "",
+            "note": "112Sn 0.8004; the remainder not itemised"
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG",
+            "author": "R.F.CARLSON",
+            "year": "2019",
+            "institute": "(1CANMNA)",
+            "facility": "(CYCLO) Sector-focused cyclotron.",
+            "exfor_target": "Sn-112"
+        },
+        "energy_resolution_source": "EN-RSL-FW (full width, halved)"
+    },
+    {
+        "type": "CS",
+        "EXFORAccessionNumber": "O0579009",
+        "source": "A.Ingemarsson, J.Nyberg, et al., Nuclear Physics, Section A 653, 341 (1999);  Data taken from the EXFOR database, file EXFOR O0579001 dated 1999, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "MeV",
+        "y_units": "b",
+        "data": {
+            "x": [65.5],
+            "y": [1.4114000000000002],
+            "y_err": [0.0431],
+            "x_err": [0.15],
+            "systematic_normalization_error": 0.05
+        },
+        "corpus": "elm",
+        "sector": "proton_reaction",
+        "projectile": "proton",
+        "target": "Sn-112",
+        "notes": ["elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "error_model": "per-point = ERR-T (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-T: total}",
+        "error_roles": {
+            "ERR-T": "total"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "O0579",
+        "composition": {
+            "kind": "enriched",
+            "isotopes": [
+                [112, 50, 0.8004000000000001]
+            ],
+            "fraction_err": null,
+            "source": "EXFOR SAMPLE text",
+            "other_elements": "",
+            "note": "112Sn 0.8004; the remainder not itemised"
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG",
+            "author": "A.INGEMARSSON",
+            "year": "2019",
+            "institute": "(2SWDUPP) (1USAUSA) University of Redlands. (1USAOSU) (2JPNHIR) Hiroshima University of Economics.",
+            "facility": "(CYCLO,2SWDUPP) Sector-Focused Cyclotron.",
+            "exfor_target": "Sn-112"
+        }
+    }
+]

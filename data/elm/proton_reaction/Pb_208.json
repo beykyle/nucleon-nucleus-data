@@ -6,59 +6,48 @@
         "x_units": "MeV",
         "y_units": "b",
         "data": {
-            "x": [
-                81.0,
-                100.0,
-                119.0,
-                141.0,
-                158.0,
-                180.0
-            ],
-            "y": [
-                2.01,
-                1.86,
-                1.84,
-                1.78,
-                1.72,
-                1.72
-            ],
-            "y_err": [
-                0.08,
-                0.09,
-                0.06,
-                0.04,
-                0.04,
-                0.0344
-            ],
-            "x_err": [
-                0.15,
-                0.15,
-                0.15,
-                0.15,
-                0.15,
-                0.15
-            ],
+            "x": [81.0, 100.0, 119.0, 141.0, 158.0, 180.0],
+            "y": [2.0100000000000002, 1.86, 1.84, 1.78, 1.72, 1.72],
+            "y_err": [0.08, 0.09, 0.06, 0.04, 0.04, 0.0344],
+            "x_err": [0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
+            "y_err_stat": [0.08, 0.09, 0.06, 0.04, 0.04, 0.03],
             "systematic_normalization_error": 0.04,
-            "y_err_before_floor": [
-                0.08,
-                0.09,
-                0.06,
-                0.04,
-                0.04,
-                0.03
-            ]
+            "energy_resolution": [0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
+            "y_err_before_floor": [0.08, 0.09, 0.06, 0.04, 0.04, 0.03]
         },
         "corpus": "elm",
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "Pb-208",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "normalisation uncertainty 4.0 % from the authors: Auce et al., PRC 71, 064606 (2005): ERR-SYS (thickness and uniformity of the targets, 1-4 %) 4 % (208Pb)",
-            "author-errors v4 (docs/AUTHOR_UNCERTAINTIES.md)",
-            "relative error floor 2 % applied at 1 of 6 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        "notes": ["relative error floor 2 % applied at 1 of 6 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "error_model": "per-point = ERR-S; normalisation 4 % (author: Auce et al., PRC 71, 064606 (2005): ERR-SYS 4 % (208Pb)); roles {ERR-SYS: norm, ERR-S: stat}",
+        "error_roles": {
+            "ERR-SYS": "norm",
+            "ERR-S": "stat"
+        },
+        "norm_err_source": "author: Auce et al., PRC 71, 064606 (2005): ERR-SYS 4 % (208Pb)",
+        "norm_group": "D0356",
+        "composition": {
+            "kind": "enriched",
+            "isotopes": [
+                [208, 82, 0.88]
+            ],
+            "fraction_err": null,
+            "source": "EXFOR SAMPLE text",
+            "other_elements": "",
+            "note": "208Pb 0.88; the remainder not itemised"
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG",
+            "author": "A.Auce",
+            "year": "2020",
+            "institute": "(2SWDUPP,1USARDL,3SAFSTL,3SAFITH)",
+            "facility": "(CYCLO,3SAFITH) iThemba Separated Sector Cyclotron. A series of target-in and target-out measurements, was performed for each target.",
+            "exfor_target": "Pb-208"
+        },
+        "energy_resolution_source": "EN-RSL-FW (full width, halved)"
     },
     {
         "type": "CS",
@@ -67,40 +56,42 @@
         "x_units": "MeV",
         "y_units": "b",
         "data": {
-            "x": [
-                30.0,
-                40.0,
-                49.5,
-                60.8
-            ],
-            "y": [
-                2.117,
-                2.023,
-                1.842,
-                1.993
-            ],
-            "y_err": [
-                0.09,
-                0.1,
-                0.093,
-                0.095
-            ],
-            "x_err": [
-                null,
-                null,
-                null,
-                null
-            ],
+            "x": [30.0, 40.0, 49.5, 60.8],
+            "y": [2.117, 2.023, 1.842, 1.993],
+            "y_err": [0.09, 0.1, 0.093, 0.095],
             "systematic_normalization_error": 0.05
         },
         "corpus": "elm",
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "Pb-208",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        "notes": ["elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (author: Menet et al., PRC 4, 1114 (1971), ERR-ANALYS: ERR-1 2 % for the thick targets, 5 % for the thin (which is which not given): 5 %); roles {DATA-ERR: total}",
+        "error_roles": {
+            "DATA-ERR": "total"
+        },
+        "norm_err_source": "author: Menet et al., PRC 4, 1114 (1971), ERR-ANALYS: ERR-1 2 % for the thick targets, 5 % for the thin (which is which not given): 5 %",
+        "norm_group": "O0081",
+        "composition": {
+            "kind": "unknown",
+            "isotopes": [
+                [208, 82, null]
+            ],
+            "fraction_err": null,
+            "source": "EXFOR SAMPLE text",
+            "other_elements": "",
+            "note": "enriched sample, enrichment not stated in EXFOR"
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG",
+            "author": "J.J.H.Menet",
+            "year": "2019",
+            "institute": "(1USAORL)",
+            "facility": "(CYCLO,1USAORL)",
+            "exfor_target": "Pb-208"
+        }
     },
     {
         "type": "CS",
@@ -109,72 +100,44 @@
         "x_units": "MeV",
         "y_units": "b",
         "data": {
-            "x": [
-                21.1,
-                24.2,
-                26.4,
-                30.3,
-                35.1,
-                40.1,
-                45.1,
-                46.7,
-                48.0
-            ],
-            "y": [
-                1.511,
-                1.706,
-                1.751,
-                1.862,
-                1.974,
-                2.012,
-                1.979,
-                2.023,
-                2.026
-            ],
-            "y_err": [
-                0.064,
-                0.052,
-                0.049,
-                0.041,
-                0.03948,
-                0.04024,
-                0.041,
-                0.04046,
-                0.048
-            ],
-            "x_err": [
-                0.1,
-                0.1,
-                0.1,
-                0.1,
-                0.1,
-                0.1,
-                0.1,
-                0.1,
-                0.1
-            ],
+            "x": [21.1, 24.2, 26.4, 30.3, 35.1, 40.1, 45.1, 46.7, 48.0],
+            "y": [1.5110000000000001, 1.706, 1.7510000000000001, 1.862, 1.974, 2.012, 1.979, 2.023, 2.0260000000000002],
+            "y_err": [0.064, 0.052000000000000005, 0.049, 0.041, 0.03948, 0.04024, 0.041, 0.04046, 0.048],
+            "x_err": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1],
             "systematic_normalization_error": 0.05,
-            "y_err_before_floor": [
-                0.064,
-                0.052,
-                0.049,
-                0.041,
-                0.038,
-                0.037,
-                0.041,
-                0.037,
-                0.048
-            ]
+            "y_err_before_floor": [0.064, 0.052000000000000005, 0.049, 0.041, 0.038, 0.037, 0.041, 0.037, 0.048]
         },
         "corpus": "elm",
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "Pb-208",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "relative error floor 2 % applied at 3 of 9 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        "notes": ["relative error floor 2 % applied at 3 of 9 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
+        "error_roles": {
+            "DATA-ERR": "total"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "O0330",
+        "composition": {
+            "kind": "isotopic",
+            "isotopes": [
+                [208, 82, 0.993]
+            ],
+            "fraction_err": null,
+            "source": "EXFOR SAMPLE text",
+            "other_elements": "",
+            "note": "208Pb 0.993; the remainder not itemised"
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG",
+            "author": "R.F.Carlson",
+            "year": "2019",
+            "institute": "(1USARDL,1CANMNA,1USACST,1USARDL)",
+            "facility": "(CYCLO,1CANMNA)",
+            "exfor_target": "Pb-208"
+        }
     },
     {
         "type": "CS",
@@ -183,27 +146,86 @@
         "x_units": "MeV",
         "y_units": "b",
         "data": {
-            "x": [
-                65.5
-            ],
-            "y": [
-                2.0189
-            ],
-            "y_err": [
-                0.0545
-            ],
-            "x_err": [
-                0.15
-            ],
+            "x": [65.5],
+            "y": [2.0189],
+            "y_err": [0.0545],
+            "x_err": [0.15],
             "systematic_normalization_error": 0.05
         },
         "corpus": "elm",
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "Pb-208",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        "notes": ["elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "error_model": "per-point = ERR-T (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-T: total}",
+        "error_roles": {
+            "ERR-T": "total"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "O0579",
+        "composition": {
+            "kind": "isotopic",
+            "isotopes": [
+                [208, 82, 0.9986]
+            ],
+            "fraction_err": null,
+            "source": "EXFOR SAMPLE text",
+            "other_elements": "",
+            "note": "208Pb 0.9986; the remainder not itemised"
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG",
+            "author": "A.INGEMARSSON",
+            "year": "2019",
+            "institute": "(2SWDUPP) (1USAUSA) University of Redlands. (1USAOSU) (2JPNHIR) Hiroshima University of Economics.",
+            "facility": "(CYCLO,2SWDUPP) Sector-Focused Cyclotron.",
+            "exfor_target": "Pb-208"
+        }
+    },
+    {
+        "type": "CS",
+        "EXFORAccessionNumber": "O0743011",
+        "source": "J.J.Menet, E.E.Gross, et al., Physical Review Letters 22, 1128 (1969);  Data taken from the EXFOR database, file EXFOR O0743001 dated 1969, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "MeV",
+        "y_units": "b",
+        "data": {
+            "x": [60.0],
+            "y": [1.98],
+            "y_err": [0.09],
+            "systematic_normalization_error": 0.05
+        },
+        "corpus": "elm",
+        "sector": "proton_reaction",
+        "projectile": "proton",
+        "target": "Pb-208",
+        "notes": ["elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "error_model": "per-point = ERR-T (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-T: total}",
+        "error_roles": {
+            "ERR-T": "total"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "O0743",
+        "composition": {
+            "kind": "unknown",
+            "isotopes": [
+                [208, 82, null]
+            ],
+            "fraction_err": null,
+            "source": "EXFOR SAMPLE text",
+            "other_elements": "",
+            "note": "enriched sample, enrichment not stated in EXFOR"
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG",
+            "author": "J.J.MENET",
+            "year": "2019",
+            "institute": "(1USAORL)",
+            "facility": "(ISOCY,1USAORL)",
+            "exfor_target": "Pb-208"
+        }
     }
 ]

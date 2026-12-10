@@ -1,0 +1,139 @@
+[
+    {
+        "type": "CS",
+        "EXFORAccessionNumber": "C0424005",
+        "source": "R.F.Carlson, A.J.Cox, et al., Canadian Journal of Physics 73, 512 (1995);  Data taken from the EXFOR database, file EXFOR C0424001 dated 199508, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "MeV",
+        "y_units": "b",
+        "data": {
+            "x": [22.8, 25.1, 30.2, 35.0, 39.7, 45.2, 47.9],
+            "y": [1.559, 1.561, 1.625, 1.6360000000000001, 1.602, 1.566, 1.591],
+            "y_err": [0.052000000000000005, 0.035, 0.0325, 0.036000000000000004, 0.03204, 0.05, 0.03182],
+            "x_err": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1],
+            "systematic_normalization_error": 0.05,
+            "energy_resolution": [0.075, 0.075, 0.075, 0.075, 0.075, 0.075, 0.075],
+            "y_err_before_floor": [0.052000000000000005, 0.035, 0.032, 0.036000000000000004, 0.032, 0.05, 0.027]
+        },
+        "corpus": "elm",
+        "sector": "proton_reaction",
+        "projectile": "proton",
+        "target": "Sn-118",
+        "notes": ["relative error floor 2 % applied at 3 of 7 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
+        "error_roles": {
+            "DATA-ERR": "total"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "C0424",
+        "composition": {
+            "kind": "isotopic",
+            "isotopes": [
+                [118, 50, 0.9779000000000001]
+            ],
+            "fraction_err": null,
+            "source": "EXFOR SAMPLE text",
+            "other_elements": "",
+            "note": "118Sn 0.9779; the remainder not itemised"
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG",
+            "author": "R.F.CARLSON",
+            "year": "2019",
+            "institute": "(1CANMNA)",
+            "facility": "(CYCLO) Sector-focused cyclotron.",
+            "exfor_target": "Sn-118"
+        },
+        "energy_resolution_source": "EN-RSL-FW (full width, halved)"
+    },
+    {
+        "type": "CS",
+        "EXFORAccessionNumber": "C1217020",
+        "source": "J.F.Dicello, G.J.Igo, et al., Physical Review 157, 1001 (1967); Physics Letters 23, 685 (1966);  Data taken from the EXFOR database, file EXFOR C1217001 dated 1967, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "MeV",
+        "y_units": "b",
+        "data": {
+            "x": [14.5],
+            "y": [1.194],
+            "y_err": [0.029],
+            "systematic_normalization_error": 0.05
+        },
+        "corpus": "elm",
+        "sector": "proton_reaction",
+        "projectile": "proton",
+        "target": "Sn-118",
+        "notes": ["elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
+        "error_roles": {
+            "DATA-ERR": "total"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "C1217",
+        "composition": {
+            "kind": "unknown",
+            "isotopes": [
+                [118, 50, null]
+            ],
+            "fraction_err": null,
+            "source": "none stated",
+            "other_elements": "",
+            "note": "isotopic code, no enrichment or composition stated in EXFOR"
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG",
+            "author": "J.F.Dicello",
+            "year": "2019",
+            "institute": "(1USALAS)",
+            "facility": "(VDGT,1USALAS) Tandem Van de Graaff",
+            "exfor_target": "Sn-118"
+        }
+    },
+    {
+        "type": "CS",
+        "EXFORAccessionNumber": "O0579011",
+        "source": "A.Ingemarsson, J.Nyberg, et al., Nuclear Physics, Section A 653, 341 (1999);  Data taken from the EXFOR database, file EXFOR O0579001 dated 1999, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "MeV",
+        "y_units": "b",
+        "data": {
+            "x": [65.5],
+            "y": [1.5355999999999999],
+            "y_err": [0.047299999999999995],
+            "x_err": [0.15],
+            "systematic_normalization_error": 0.05
+        },
+        "corpus": "elm",
+        "sector": "proton_reaction",
+        "projectile": "proton",
+        "target": "Sn-118",
+        "notes": ["elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "error_model": "per-point = ERR-T (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-T: total}",
+        "error_roles": {
+            "ERR-T": "total"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "O0579",
+        "composition": {
+            "kind": "isotopic",
+            "isotopes": [
+                [118, 50, 0.9779000000000001]
+            ],
+            "fraction_err": null,
+            "source": "EXFOR SAMPLE text",
+            "other_elements": "",
+            "note": "118Sn 0.9779; the remainder not itemised"
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG",
+            "author": "A.INGEMARSSON",
+            "year": "2019",
+            "institute": "(2SWDUPP) (1USAUSA) University of Redlands. (1USAOSU) (2JPNHIR) Hiroshima University of Economics.",
+            "facility": "(CYCLO,2SWDUPP) Sector-Focused Cyclotron.",
+            "exfor_target": "Sn-118"
+        }
+    }
+]

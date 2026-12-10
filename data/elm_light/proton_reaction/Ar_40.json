@@ -6,43 +6,44 @@
         "x_units": "MeV",
         "y_units": "b",
         "data": {
-            "x": [
-                22.9,
-                28.9,
-                35.9,
-                42.9,
-                46.9
-            ],
-            "y": [
-                1.015,
-                0.995,
-                0.964,
-                0.926,
-                0.875
-            ],
-            "y_err": [
-                0.036,
-                0.034,
-                0.031,
-                0.019,
-                0.022
-            ],
-            "x_err": [
-                0.1,
-                0.1,
-                0.1,
-                0.1,
-                0.1
-            ],
-            "systematic_normalization_error": 0.05
+            "x": [22.9, 28.9, 35.9, 42.9, 46.9],
+            "y": [1.0150000000000001, 0.995, 0.964, 0.926, 0.875],
+            "y_err": [0.036000000000000004, 0.034, 0.031, 0.019, 0.022],
+            "x_err": [0.1, 0.1, 0.1, 0.1, 0.1],
+            "systematic_normalization_error": 0.05,
+            "energy_resolution": [0.075, 0.075, 0.075, 0.075, 0.075]
         },
         "corpus": "elm_light",
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "Ar-40",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        "notes": ["elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
+        "error_roles": {
+            "DATA-ERR": "total"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "C0215",
+        "composition": {
+            "kind": "isotopic",
+            "isotopes": [
+                [40, 18, 0.996]
+            ],
+            "fraction_err": null,
+            "source": "EXFOR SAMPLE text",
+            "other_elements": "",
+            "note": "40Ar 0.996; the remainder not itemised"
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG",
+            "author": "R.F.CARLSON",
+            "year": "2019",
+            "institute": "(1USARDL,1CANMNA,1USACST)",
+            "facility": "(CYCLO,1CANMNA) The sector-focused syclotron.",
+            "exfor_target": "Ar-40"
+        },
+        "energy_resolution_source": "EN-RSL-FW (full width, halved)"
     }
 ]

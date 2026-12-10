@@ -1,0 +1,264 @@
+[
+    {
+        "type": "CS",
+        "EXFORAccessionNumber": "O0213009",
+        "source": "P.U.Renberg, D.F.Measday, et al., Nuclear Physics, Section A 183, 81 (1972);  Data taken from the EXFOR database, file EXFOR O0213001 dated 72, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "MeV",
+        "y_units": "b",
+        "data": {
+            "x": [
+                221.0,
+                221.0
+            ],
+            "y": [
+                1.173,
+                1.187
+            ],
+            "y_err": [
+                0.02346,
+                0.02374
+            ],
+            "systematic_normalization_error": 0.05,
+            "y_err_before_floor": [
+                0.023,
+                0.023
+            ],
+            "y_measured": [
+                1.173,
+                1.187
+            ],
+            "compound_elastic": [
+                0.0,
+                0.0
+            ],
+            "ce_fraction": [
+                0.0,
+                0.0
+            ],
+            "talys_model": [
+                null,
+                null
+            ],
+            "ce_fraction_model": [
+                null,
+                null
+            ],
+            "y_err_before_compound": [
+                0.02346,
+                0.02374
+            ],
+            "compound_uncertainty": 0.3
+        },
+        "corpus": "elm",
+        "sector": "proton_reaction_direct",
+        "projectile": "proton",
+        "target": "Sn-0",
+        "notes": [
+            "measured on a natural Sn target; kept as the natural element (composition block gives the isotopes)",
+            "6 of 8 point(s) above 300 MeV removed",
+            "relative error floor 2 % applied at 2 of 2 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)",
+            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
+            "reaction (OM) = measured nonelastic: every point above 50 MeV, compound elastic set to 0 (CE / sigma_R <= 1.3e-5 there in every TALYS run, decision 10) (TALYS not run, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
+        ],
+        "error_model": "per-point = ERR-T (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-T: total}",
+        "error_roles": {
+            "ERR-T": "total"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "O0213",
+        "composition": {
+            "kind": "natural",
+            "isotopes": [
+                [
+                    112,
+                    50,
+                    0.0097
+                ],
+                [
+                    114,
+                    50,
+                    0.0066
+                ],
+                [
+                    115,
+                    50,
+                    0.0034
+                ],
+                [
+                    116,
+                    50,
+                    0.1454
+                ],
+                [
+                    117,
+                    50,
+                    0.0768
+                ],
+                [
+                    118,
+                    50,
+                    0.2422
+                ],
+                [
+                    119,
+                    50,
+                    0.0859
+                ],
+                [
+                    120,
+                    50,
+                    0.3258
+                ],
+                [
+                    122,
+                    50,
+                    0.0463
+                ],
+                [
+                    124,
+                    50,
+                    0.0579
+                ]
+            ],
+            "fraction_err": null,
+            "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
+            "other_elements": "",
+            "note": ""
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG,EXP",
+            "author": "P.U.RENBERG",
+            "year": "",
+            "institute": "(2ZZZCER) (2SWTZUR).Swiss Institute of Nuclear Research,Zurich. (2FR GRE). Grenoble University.",
+            "facility": "(SYNCY,2ZZZCER).The Cern 600 MeV Synchrocyclotron.",
+            "exfor_target": "Sn-0"
+        },
+        "natural_target": true
+    },
+    {
+        "type": "CS",
+        "EXFORAccessionNumber": "O0340023",
+        "source": "P.Kirkby, W.T.Link, Canadian Journal of Physics 44, 1847 (1966);  Data taken from the EXFOR database, file EXFOR O0340001 dated 66, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "MeV",
+        "y_units": "b",
+        "data": {
+            "x": [
+                99.1
+            ],
+            "y": [
+                1.292
+            ],
+            "y_err": [
+                0.036176
+            ],
+            "systematic_normalization_error": 0.05,
+            "y_measured": [
+                1.292
+            ],
+            "compound_elastic": [
+                0.0
+            ],
+            "ce_fraction": [
+                0.0
+            ],
+            "talys_model": [
+                null
+            ],
+            "ce_fraction_model": [
+                null
+            ],
+            "y_err_before_compound": [
+                0.036176
+            ],
+            "compound_uncertainty": 0.3
+        },
+        "corpus": "elm",
+        "sector": "proton_reaction_direct",
+        "projectile": "proton",
+        "target": "Sn-0",
+        "notes": [
+            "measured on a natural Sn target; kept as the natural element (composition block gives the isotopes)",
+            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
+            "reaction (OM) = measured nonelastic: every point above 50 MeV, compound elastic set to 0 (CE / sigma_R <= 1.3e-5 there in every TALYS run, decision 10) (TALYS not run, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
+        ],
+        "error_model": "per-point = ERR-T (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-T: total, ERR-1: component}",
+        "error_roles": {
+            "ERR-T": "total",
+            "ERR-1": "component"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "O0340",
+        "composition": {
+            "kind": "natural",
+            "isotopes": [
+                [
+                    112,
+                    50,
+                    0.0097
+                ],
+                [
+                    114,
+                    50,
+                    0.0066
+                ],
+                [
+                    115,
+                    50,
+                    0.0034
+                ],
+                [
+                    116,
+                    50,
+                    0.1454
+                ],
+                [
+                    117,
+                    50,
+                    0.0768
+                ],
+                [
+                    118,
+                    50,
+                    0.2422
+                ],
+                [
+                    119,
+                    50,
+                    0.0859
+                ],
+                [
+                    120,
+                    50,
+                    0.3258
+                ],
+                [
+                    122,
+                    50,
+                    0.0463
+                ],
+                [
+                    124,
+                    50,
+                    0.0579
+                ]
+            ],
+            "fraction_err": null,
+            "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
+            "other_elements": "",
+            "note": ""
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG,EXP",
+            "author": "P.KIRKBY",
+            "year": "",
+            "institute": "(1CANMCG)",
+            "facility": "(SYNCY,1CANMCG)",
+            "exfor_target": "Sn-0"
+        },
+        "natural_target": true
+    }
+]

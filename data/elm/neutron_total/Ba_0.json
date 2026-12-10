@@ -1,0 +1,534 @@
+[
+    {
+        "type": "CS",
+        "EXFORAccessionNumber": "10047060",
+        "source": "D.G.Foster Jr, D.W.Glasgow, Physical Review, Part C, Nuclear Physics 3, 576 (1971);  Data taken from the EXFOR database, file EXFOR 10047001 dated 197102, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "MeV",
+        "y_units": "b",
+        "data": {
+            "x": [2.254, 2.265, 2.275, 2.287, 2.297, 2.309, 2.319, 2.331, 2.343, 2.354, 2.366, 2.378, 2.39, 2.402, 2.414, 2.426, 2.437, 2.45, 2.463, 2.476, 2.488, 2.501, 2.514, 2.527, 2.539, 2.552, 2.565, 2.578, 2.591, 2.606, 2.619, 2.633, 2.647, 2.661, 2.674, 2.688, 2.703, 2.717, 2.731, 2.746, 2.761, 2.776, 2.79, 2.806, 2.821, 2.836, 2.851, 2.867, 2.882, 2.897, 2.913, 2.928, 2.945, 2.962, 2.979, 2.995, 3.013, 3.03, 3.047, 3.064, 3.081, 3.098, 3.115, 3.133, 3.152, 3.169, 3.187, 3.206, 3.226, 3.245, 3.264, 3.284, 3.303, 3.322, 3.342, 3.362, 3.383, 3.403, 3.423, 3.444, 3.465, 3.486, 3.507, 3.529, 3.551, 3.574, 3.597, 3.62, 3.642, 3.664, 3.686, 3.708, 3.731, 3.756, 3.78, 3.805, 3.829, 3.852, 3.876, 3.9, 3.927, 3.953, 3.979, 4.004, 4.031, 4.059, 4.085, 4.112, 4.139, 4.165, 4.192, 4.22, 4.248, 4.277, 4.306, 4.335, 4.363, 4.393, 4.423, 4.451, 4.481, 4.512, 4.543, 4.573, 4.605, 4.638, 4.671, 4.704, 4.738, 4.771, 4.805, 4.841, 4.875, 4.909, 4.945, 4.981, 5.018, 5.055, 5.092, 5.13, 5.168, 5.206, 5.244, 5.282, 5.321, 5.361, 5.4, 5.44, 5.481, 5.522, 5.563, 5.605, 5.649, 5.693, 5.736, 5.779, 5.826, 5.873, 5.919, 5.965, 6.012, 6.06, 6.109, 6.16, 6.212, 6.263, 6.313, 6.367, 6.419, 6.47, 6.523, 6.577, 6.63, 6.685, 6.741, 6.798, 6.855, 6.912, 6.97, 7.028, 7.086, 7.145, 7.205, 7.265, 7.33, 7.394, 7.457, 7.522, 7.589, 7.657, 7.727, 7.799, 7.869, 7.938, 8.011, 8.085, 8.16, 8.24, 8.318, 8.395, 8.471, 8.549, 8.631, 8.715, 8.798, 8.884, 8.974, 9.064, 9.151, 9.24, 9.335, 9.432, 9.528, 9.621, 9.715, 9.81, 9.905, 10.003, 10.102, 10.207, 10.312, 10.418, 10.532, 10.648, 10.765, 10.881, 11.001, 11.121, 11.239, 11.364, 11.493, 11.62, 11.749, 11.882, 12.023, 12.162, 12.3, 12.448, 12.592, 12.74, 12.894, 13.042, 13.189, 13.344, 13.51, 13.675, 13.844, 14.018, 14.203, 14.388, 14.558, 14.639, 14.828],
+            "y": [6.6138, 6.5388, 6.2736, 6.1022, 7.1939, 6.236, 6.6854, 6.5221, 6.6884, 6.7357, 7.2778, 7.3675, 6.0638, 5.8306, 6.6565, 6.0134, 6.5692, 6.6193, 6.5417, 5.8529, 6.5169, 6.4562, 6.5032, 5.9429, 6.3715, 6.5246, 6.728, 6.4068, 6.3305, 6.3588, 6.2095, 6.3117, 6.3817, 6.2404, 6.1834, 6.4399, 6.1435, 6.1725, 5.9905, 6.2468, 6.4463, 6.2914, 6.1736, 5.9789, 6.0858, 6.1293, 5.93, 6.0196, 5.9319, 6.1089, 6.0571, 6.019, 6.0028, 5.9847, 6.0113, 6.0257, 5.9593, 6.0191, 5.9087, 5.8181, 5.7393, 5.6837, 5.8385, 5.7637, 5.7829, 5.8185, 5.923, 5.7871, 5.7873, 5.8226, 5.7679, 5.646, 5.5228, 5.6815, 5.648, 5.7495, 5.8707, 5.7104, 5.791, 5.7658, 5.6381, 5.5273, 5.5782, 5.5721, 5.6291, 5.3896, 5.4556, 5.5109, 5.5664, 5.4324, 5.2907, 5.3253, 5.494, 5.405, 5.3744, 5.2695, 5.2761, 5.4507, 5.331, 5.2702, 5.1939, 5.1736, 5.2262, 5.1013, 5.3277, 5.1726, 5.1495, 5.1497, 5.1211, 5.1075, 5.0075, 5.0026, 4.9219, 4.9812, 5.0481, 5.0654, 4.9817, 4.9239, 4.8062, 4.8562, 4.8831, 4.835, 4.7641, 4.7778, 4.8794, 4.7672, 4.7561, 4.5741, 4.6579, 4.7205, 4.6879, 4.696, 4.6988, 4.6948, 4.6381, 4.6479, 4.6783, 4.5803, 4.5506, 4.5197, 4.4613, 4.4222, 4.5051, 4.5682, 4.4939, 4.3324, 4.4644, 4.4075, 4.4686, 4.4408, 4.4113, 4.3749, 4.5012, 4.5028, 4.3405, 4.381, 4.3994, 4.4353, 4.3826, 4.3953, 4.4375, 4.5059, 4.4282, 4.3867, 4.2586, 4.3022, 4.3507, 4.4463, 4.4366, 4.3892, 4.3604, 4.3464, 4.2859, 4.2514, 4.2911, 4.3778, 4.3704, 4.2837, 4.4007, 4.2396, 4.4218, 4.4899, 4.4285, 4.3171, 4.4193, 4.4238, 4.4042, 4.2663, 4.2909, 4.4191, 4.5563, 4.4825, 4.36, 4.3969, 4.4551, 4.4246, 4.4963, 4.5216, 4.5081, 4.625, 4.5536, 4.5603, 4.6028, 4.5791, 4.5554, 4.5618, 4.6793, 4.5969, 4.6412, 4.7133, 4.7491, 4.6546, 4.6656, 4.7538, 4.8923, 4.7096, 4.8886, 4.7789, 4.78, 4.8608, 4.8501, 4.9085, 4.8711, 4.8899, 5.017, 4.8494, 4.9533, 5.0099, 5.0414, 5.019, 5.0406, 5.0791, 5.038, 5.0065, 4.9808, 5.0177, 4.9907, 4.93, 4.9671, 4.9712, 4.9668, 5.0212, 4.9696, 4.9415, 5.0272, 4.9815, 5.0744, 5.113, 5.0819, 5.0881, 5.0326, 4.9569, 4.8326],
+            "y_err": [0.3669, 0.3318, 0.3318, 0.3199, 0.3414, 0.2871, 0.3328, 0.3034, 0.3243, 0.3333, 0.3242, 0.3235, 0.2828, 0.291, 0.3085, 0.2508, 0.2959, 0.2953, 0.272, 0.2597, 0.2697, 0.1759, 0.1765, 0.1595, 0.1652, 0.1591, 0.162, 0.1546, 0.1554, 0.1551, 0.1537, 0.1446, 0.1497, 0.1424, 0.1393, 0.1515, 0.1429, 0.1418, 0.1358, 0.1467, 0.1541, 0.1496, 0.1433, 0.1325, 0.1338, 0.1323, 0.1332, 0.1291, 0.1236, 0.1223, 0.121142, 0.12038, 0.120056, 0.11969400000000001, 0.12022600000000001, 0.120514, 0.119186, 0.120382, 0.118174, 0.11636200000000001, 0.114786, 0.113674, 0.11677, 0.115274, 0.115658, 0.11637, 0.11846000000000001, 0.115742, 0.115746, 0.11645200000000001, 0.115358, 0.11292, 0.110456, 0.11363, 0.11295999999999999, 0.11499000000000001, 0.117414, 0.114208, 0.11582, 0.11531599999999999, 0.112762, 0.110546, 0.111564, 0.111442, 0.112582, 0.107792, 0.10911199999999999, 0.11021800000000001, 0.111328, 0.10864800000000001, 0.105814, 0.106506, 0.10987999999999999, 0.1081, 0.107488, 0.10539, 0.10552199999999999, 0.10901400000000001, 0.10662, 0.105404, 0.10387800000000001, 0.10347200000000001, 0.104524, 0.102026, 0.10655400000000001, 0.103452, 0.10299, 0.102994, 0.10242200000000001, 0.10215, 0.10015, 0.100052, 0.098438, 0.099624, 0.100962, 0.10130800000000001, 0.099634, 0.098478, 0.09612399999999999, 0.097124, 0.097662, 0.09670000000000001, 0.095282, 0.095556, 0.09758800000000001, 0.095344, 0.095122, 0.091482, 0.09315799999999999, 0.09441000000000001, 0.09375800000000001, 0.09392, 0.093976, 0.093896, 0.092762, 0.092958, 0.09356600000000001, 0.091606, 0.09101200000000001, 0.090394, 0.089226, 0.08844400000000001, 0.090102, 0.091364, 0.089878, 0.086648, 0.089288, 0.08814999999999999, 0.08937200000000001, 0.088816, 0.088226, 0.087498, 0.09002399999999999, 0.090056, 0.08681, 0.08762, 0.087988, 0.088706, 0.08765200000000001, 0.087906, 0.08875, 0.09011799999999999, 0.088564, 0.087734, 0.08517200000000001, 0.086044, 0.087014, 0.088926, 0.088732, 0.087784, 0.08720800000000001, 0.086928, 0.085718, 0.085028, 0.08582200000000001, 0.087556, 0.087408, 0.0895, 0.0917, 0.093, 0.0982, 0.1003, 0.0945, 0.0913, 0.0898, 0.0888, 0.0885, 0.0877, 0.0889, 0.0899, 0.09112600000000001, 0.0912, 0.0911, 0.0907, 0.0904, 0.0895, 0.08992599999999999, 0.09043200000000001, 0.09016199999999999, 0.0925, 0.09107200000000001, 0.091206, 0.09205600000000001, 0.09158200000000001, 0.091108, 0.091236, 0.09358599999999999, 0.09193799999999999, 0.092824, 0.094266, 0.09498200000000001, 0.09309200000000001, 0.093312, 0.09507600000000001, 0.09784599999999999, 0.094192, 0.09777200000000001, 0.09557800000000001, 0.0956, 0.09721600000000001, 0.097002, 0.09817000000000001, 0.09742200000000001, 0.097798, 0.10034000000000001, 0.096988, 0.09906599999999999, 0.10019800000000001, 0.10082800000000001, 0.10038000000000001, 0.10081200000000001, 0.101582, 0.10076, 0.10013, 0.09961600000000001, 0.100354, 0.09981400000000001, 0.0986, 0.09934200000000001, 0.099424, 0.09933600000000001, 0.10042400000000001, 0.099392, 0.09882999999999999, 0.100544, 0.09963, 0.101488, 0.10226000000000002, 0.101638, 0.101762, 0.100652, 0.099138, 0.096652],
+            "x_err": [0.024, 0.024, 0.024, 0.0245, 0.0245, 0.0245, 0.025, 0.025, 0.025, 0.025, 0.0255, 0.0255, 0.0255, 0.026, 0.026, 0.026, 0.0265, 0.0265, 0.0265, 0.027, 0.027, 0.0265, 0.0265, 0.027, 0.0265, 0.0275, 0.0275, 0.0275, 0.0275, 0.028, 0.028, 0.0285, 0.0285, 0.0285, 0.029, 0.029, 0.029, 0.0295, 0.0295, 0.0295, 0.0295, 0.03, 0.03, 0.0305, 0.0305, 0.0305, 0.031, 0.031, 0.0315, 0.0315, 0.0315, 0.032, 0.032, 0.0325, 0.0325, 0.033, 0.033, 0.033, 0.0335, 0.0335, 0.034, 0.034, 0.0345, 0.0345, 0.035, 0.035, 0.0355, 0.0355, 0.036, 0.036, 0.036, 0.0365, 0.0365, 0.037, 0.037, 0.0375, 0.038, 0.038, 0.0385, 0.0385, 0.039, 0.0395, 0.0395, 0.04, 0.0405, 0.0405, 0.041, 0.0415, 0.0415, 0.042, 0.0425, 0.0425, 0.043, 0.0435, 0.0435, 0.044, 0.0445, 0.0445, 0.0445, 0.045, 0.0455, 0.046, 0.046, 0.0465, 0.047, 0.0475, 0.0475, 0.048, 0.0485, 0.049, 0.0495, 0.0495, 0.05, 0.0505, 0.051, 0.0515, 0.052, 0.0525, 0.0525, 0.053, 0.0535, 0.054, 0.0545, 0.0545, 0.055, 0.056, 0.056, 0.057, 0.0575, 0.058, 0.0585, 0.059, 0.0595, 0.06, 0.0605, 0.061, 0.062, 0.0625, 0.063, 0.0635, 0.064, 0.0645, 0.0655, 0.066, 0.0665, 0.0675, 0.068, 0.0685, 0.069, 0.07, 0.0705, 0.071, 0.072, 0.0725, 0.073, 0.074, 0.0745, 0.0755, 0.076, 0.077, 0.078, 0.0785, 0.0795, 0.0805, 0.0815, 0.082, 0.083, 0.084, 0.085, 0.0855, 0.0865, 0.0875, 0.0885, 0.0895, 0.0905, 0.092, 0.093, 0.0935, 0.0945, 0.096, 0.097, 0.0975, 0.0985, 0.1, 0.1005, 0.102, 0.1035, 0.1045, 0.106, 0.107, 0.108, 0.11, 0.111, 0.1125, 0.114, 0.115, 0.1165, 0.1175, 0.119, 0.121, 0.1225, 0.124, 0.126, 0.1275, 0.129, 0.1305, 0.133, 0.1345, 0.1355, 0.1375, 0.1395, 0.1415, 0.1435, 0.1455, 0.147, 0.1495, 0.1515, 0.1535, 0.1555, 0.158, 0.16, 0.1615, 0.1635, 0.166, 0.1685, 0.171, 0.1735, 0.176, 0.179, 0.1815, 0.184, 0.1865, 0.19, 0.1925, 0.1955, 0.199, 0.2025, 0.206, 0.209, 0.2125, 0.216, 0.2195, 0.223, 0.2265, 0.2305, 0.234, 0.238, 0.2405, 0.2445, 0.251, 0.256, 0.2485, 0.253],
+            "systematic_normalization_error": 0.05,
+            "energy_resolution": [0.024, 0.024, 0.024, 0.0245, 0.0245, 0.0245, 0.025, 0.025, 0.025, 0.025, 0.0255, 0.0255, 0.0255, 0.026, 0.026, 0.026, 0.0265, 0.0265, 0.0265, 0.027, 0.027, 0.0265, 0.0265, 0.027, 0.0265, 0.0275, 0.0275, 0.0275, 0.0275, 0.028, 0.028, 0.0285, 0.0285, 0.0285, 0.029, 0.029, 0.029, 0.0295, 0.0295, 0.0295, 0.0295, 0.03, 0.03, 0.0305, 0.0305, 0.0305, 0.031, 0.031, 0.0315, 0.0315, 0.0315, 0.032, 0.032, 0.0325, 0.0325, 0.033, 0.033, 0.033, 0.0335, 0.0335, 0.034, 0.034, 0.0345, 0.0345, 0.035, 0.035, 0.0355, 0.0355, 0.036, 0.036, 0.036, 0.0365, 0.0365, 0.037, 0.037, 0.0375, 0.038, 0.038, 0.0385, 0.0385, 0.039, 0.0395, 0.0395, 0.04, 0.0405, 0.0405, 0.041, 0.0415, 0.0415, 0.042, 0.0425, 0.0425, 0.043, 0.0435, 0.0435, 0.044, 0.0445, 0.0445, 0.0445, 0.045, 0.0455, 0.046, 0.046, 0.0465, 0.047, 0.0475, 0.0475, 0.048, 0.0485, 0.049, 0.0495, 0.0495, 0.05, 0.0505, 0.051, 0.0515, 0.052, 0.0525, 0.0525, 0.053, 0.0535, 0.054, 0.0545, 0.0545, 0.055, 0.056, 0.056, 0.057, 0.0575, 0.058, 0.0585, 0.059, 0.0595, 0.06, 0.0605, 0.061, 0.062, 0.0625, 0.063, 0.0635, 0.064, 0.0645, 0.0655, 0.066, 0.0665, 0.0675, 0.068, 0.0685, 0.069, 0.07, 0.0705, 0.071, 0.072, 0.0725, 0.073, 0.074, 0.0745, 0.0755, 0.076, 0.077, 0.078, 0.0785, 0.0795, 0.0805, 0.0815, 0.082, 0.083, 0.084, 0.085, 0.0855, 0.0865, 0.0875, 0.0885, 0.0895, 0.0905, 0.092, 0.093, 0.0935, 0.0945, 0.096, 0.097, 0.0975, 0.0985, 0.1, 0.1005, 0.102, 0.1035, 0.1045, 0.106, 0.107, 0.108, 0.11, 0.111, 0.1125, 0.114, 0.115, 0.1165, 0.1175, 0.119, 0.121, 0.1225, 0.124, 0.126, 0.1275, 0.129, 0.1305, 0.133, 0.1345, 0.1355, 0.1375, 0.1395, 0.1415, 0.1435, 0.1455, 0.147, 0.1495, 0.1515, 0.1535, 0.1555, 0.158, 0.16, 0.1615, 0.1635, 0.166, 0.1685, 0.171, 0.1735, 0.176, 0.179, 0.1815, 0.184, 0.1865, 0.19, 0.1925, 0.1955, 0.199, 0.2025, 0.206, 0.209, 0.2125, 0.216, 0.2195, 0.223, 0.2265, 0.2305, 0.234, 0.238, 0.2405, 0.2445, 0.251, 0.256, 0.2485, 0.253],
+            "y_err_before_floor": [0.3669, 0.3318, 0.3318, 0.3199, 0.3414, 0.2871, 0.3328, 0.3034, 0.3243, 0.3333, 0.3242, 0.3235, 0.2828, 0.291, 0.3085, 0.2508, 0.2959, 0.2953, 0.272, 0.2597, 0.2697, 0.1759, 0.1765, 0.1595, 0.1652, 0.1591, 0.162, 0.1546, 0.1554, 0.1551, 0.1537, 0.1446, 0.1497, 0.1424, 0.1393, 0.1515, 0.1429, 0.1418, 0.1358, 0.1467, 0.1541, 0.1496, 0.1433, 0.1325, 0.1338, 0.1323, 0.1332, 0.1291, 0.1236, 0.1223, 0.1194, 0.1147, 0.112, 0.1133, 0.1089, 0.1135, 0.1104, 0.1084, 0.1068, 0.1065, 0.1035, 0.1055, 0.1097, 0.1114, 0.1039, 0.1084, 0.1141, 0.1108, 0.1124, 0.1117, 0.1091, 0.1011, 0.0968, 0.0945, 0.0955, 0.0924, 0.0941, 0.0906, 0.0883, 0.0893, 0.0861, 0.0858, 0.084, 0.0857, 0.0866, 0.0837, 0.0821, 0.081, 0.0798, 0.0793, 0.0819, 0.0849, 0.0853, 0.0828, 0.0813, 0.0805, 0.0818, 0.087, 0.0872, 0.0816, 0.0834, 0.0801, 0.0778, 0.0754, 0.0745, 0.0724, 0.0716, 0.0713, 0.07, 0.0696, 0.0695, 0.0688, 0.0686, 0.0681, 0.0678, 0.0688, 0.0702, 0.0706, 0.0714, 0.0741, 0.0753, 0.078, 0.0768, 0.0743, 0.0734, 0.0738, 0.0739, 0.0718, 0.0732, 0.0711, 0.0697, 0.0714, 0.0704, 0.0693, 0.0694, 0.07, 0.0705, 0.0703, 0.0702, 0.0709, 0.0715, 0.0722, 0.0733, 0.074, 0.076, 0.0766, 0.0808, 0.082, 0.085, 0.088, 0.0858, 0.086, 0.0873, 0.0874, 0.0836, 0.0846, 0.0846, 0.0865, 0.0839, 0.0834, 0.0809, 0.0808, 0.0803, 0.0817, 0.0836, 0.0832, 0.0822, 0.0836, 0.0849, 0.0849, 0.0829, 0.0833, 0.0832, 0.0834, 0.0827, 0.0834, 0.0871, 0.0895, 0.0917, 0.093, 0.0982, 0.1003, 0.0945, 0.0913, 0.0898, 0.0888, 0.0885, 0.0877, 0.0889, 0.0899, 0.0902, 0.0912, 0.0911, 0.0907, 0.0904, 0.0895, 0.0895, 0.0893, 0.0892, 0.0891, 0.0894, 0.0899, 0.0891, 0.0886, 0.0889, 0.0882, 0.0876, 0.0864, 0.0845, 0.0835, 0.081, 0.0783, 0.0786, 0.0783, 0.079, 0.0783, 0.0799, 0.081, 0.0809, 0.08, 0.08, 0.0756, 0.0735, 0.0705, 0.0683, 0.0641, 0.0601, 0.0571, 0.0531, 0.0493, 0.0475, 0.045, 0.0417, 0.0391, 0.0371, 0.0349, 0.0336, 0.0337, 0.0333, 0.0337, 0.0353, 0.0368, 0.0383, 0.0413, 0.0469, 0.0539, 0.0575, 0.0587, 0.0576, 0.0536, 0.0497, 0.0719, 0.0676]
+        },
+        "corpus": "elm",
+        "sector": "neutron_total",
+        "projectile": "neutron",
+        "target": "Ba-0",
+        "notes": ["measured on a natural Ba target; kept as the natural element (composition block gives the isotopes)", "relative error floor 2 % applied at 185 of 253 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "error_model": "per-point = ERR-T (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-T: total}",
+        "error_roles": {
+            "ERR-T": "total"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "10047",
+        "composition": {
+            "kind": "natural",
+            "isotopes": [
+                [130, 56, 0.0011],
+                [132, 56, 0.001],
+                [134, 56, 0.0242],
+                [135, 56, 0.0659],
+                [136, 56, 0.0785],
+                [137, 56, 0.11230000000000001],
+                [138, 56, 0.7170000000000001]
+            ],
+            "fraction_err": null,
+            "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
+            "other_elements": "",
+            "note": ""
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "N,TOT",
+            "quantity": "SIG",
+            "author": "D.G.FOSTER JR",
+            "year": "2019",
+            "institute": "(1USABNW)",
+            "facility": "",
+            "exfor_target": "Ba-0"
+        },
+        "energy_resolution_source": "EN-RSL-FW (full width, halved)",
+        "regions": {
+            "resolved_max_MeV": 0.000669504,
+            "smooth_min_MeV": 3.0,
+            "note": "points below resolved_max_MeV are not written (decision 3); between it and smooth_min_MeV the data are unresolved resonances or fluctuations, to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth. Limit: fluctuation.boundary on the 2025 EXFOR data (notebooks/elm/neutron_total.ipynb, 2026-12-09): below this energy the 5 %-of-E Lorentz average of 11643002 still fluctuates by 26 % (> 25 %) beyond statistics; proposal, for Kyle's review"
+        },
+        "natural_target": true
+    },
+    {
+        "type": "CS",
+        "EXFORAccessionNumber": "11039027",
+        "source": "R.H.Hildebrand, C.E.Leith, Physical Review 80, 842 (1950);  Data taken from the EXFOR database, file EXFOR 11039001 dated 195012, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "MeV",
+        "y_units": "b",
+        "data": {
+            "x": [42.0],
+            "y": [3.57],
+            "y_err": [0.12],
+            "x_err": [0.84],
+            "y_err_stat": [0.12],
+            "systematic_normalization_error": 0.05
+        },
+        "corpus": "elm",
+        "sector": "neutron_total",
+        "projectile": "neutron",
+        "target": "Ba-0",
+        "notes": ["measured on a natural Ba target; kept as the natural element (composition block gives the isotopes)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "error_model": "per-point = ERR-S; normalisation 5 % (default 5 % (none stated)); roles {ERR-S: stat}",
+        "error_roles": {
+            "ERR-S": "stat"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "11039",
+        "composition": {
+            "kind": "natural",
+            "isotopes": [
+                [130, 56, 0.0011],
+                [132, 56, 0.001],
+                [134, 56, 0.0242],
+                [135, 56, 0.0659],
+                [136, 56, 0.0785],
+                [137, 56, 0.11230000000000001],
+                [138, 56, 0.7170000000000001]
+            ],
+            "fraction_err": null,
+            "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
+            "other_elements": "compound or chemical sample ('Powder' in EXFOR SAMPLE); the other elements' contribution as subtracted by the authors",
+            "note": ""
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "N,TOT",
+            "quantity": "SIG",
+            "author": "R.H.Hildebrand",
+            "year": "2019",
+            "institute": "(1USABRK)",
+            "facility": "(CYCLO,1USABRK)",
+            "exfor_target": "Ba-0"
+        },
+        "regions": {
+            "resolved_max_MeV": 0.000669504,
+            "smooth_min_MeV": 3.0,
+            "note": "points below resolved_max_MeV are not written (decision 3); between it and smooth_min_MeV the data are unresolved resonances or fluctuations, to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth. Limit: fluctuation.boundary on the 2025 EXFOR data (notebooks/elm/neutron_total.ipynb, 2026-12-09): below this energy the 5 %-of-E Lorentz average of 11643002 still fluctuates by 26 % (> 25 %) beyond statistics; proposal, for Kyle's review"
+        },
+        "natural_target": true
+    },
+    {
+        "type": "CS",
+        "EXFORAccessionNumber": "11121015",
+        "source": "J.T.Wells, A.B.Tucker, et al., Physical Review 131, 1644 (1963);  Data taken from the EXFOR database, file EXFOR 11121001 dated 1963, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "MeV",
+        "y_units": "b",
+        "data": {
+            "x": [1.208, 1.234, 1.259, 1.284, 1.309, 1.334, 1.359, 1.385, 1.41, 1.435, 1.46, 1.485, 1.511, 1.536, 1.561, 1.586, 1.611, 1.636, 1.662, 1.687, 1.712, 1.737, 1.762, 1.787],
+            "y": [6.91, 7.21, 7.33, 7.33, 7.46, 7.4, 7.47, 7.52, 7.84, 7.72, 7.25, 7.19, 7.15, 7.03, 7.36, 7.49, 7.45, 7.06, 7.18, 7.19, 7.16, 7.39, 7.35, 7.31],
+            "y_err": [0.13820000000000002, 0.1442, 0.1466, 0.1466, 0.1492, 0.14800000000000002, 0.1494, 0.1504, 0.1568, 0.1544, 0.145, 0.1438, 0.14300000000000002, 0.1406, 0.1472, 0.14980000000000002, 0.149, 0.1412, 0.1436, 0.1438, 0.1432, 0.1478, 0.147, 0.1462],
+            "x_err": [0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025],
+            "y_err_stat": [0.0691, 0.0721, 0.0733, 0.0733, 0.0746, 0.07400000000000001, 0.0747, 0.07519999999999999, 0.0784, 0.07719999999999999, 0.0725, 0.0719, 0.07150000000000001, 0.0703, 0.0736, 0.07490000000000001, 0.0745, 0.0706, 0.0718, 0.0719, 0.0716, 0.0739, 0.0735, 0.0731],
+            "systematic_normalization_error": 0.04,
+            "energy_resolution": [0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025],
+            "y_err_before_floor": [0.0691, 0.0721, 0.0733, 0.0733, 0.0746, 0.07400000000000001, 0.0747, 0.07519999999999999, 0.0784, 0.07719999999999999, 0.0725, 0.0719, 0.07150000000000001, 0.0703, 0.0736, 0.07490000000000001, 0.0745, 0.0706, 0.0718, 0.0719, 0.0716, 0.0739, 0.0735, 0.0731]
+        },
+        "corpus": "elm",
+        "sector": "neutron_total",
+        "projectile": "neutron",
+        "target": "Ba-0",
+        "notes": ["measured on a natural Ba target; kept as the natural element (composition block gives the isotopes)", "relative error floor 2 % applied at 24 of 24 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "error_model": "per-point = ERR-S; normalisation 4 % (author: EXFOR constant column(s) ERR-1); roles {ERR-1: norm, ERR-S: stat}; digitised (EXFOR STATUS CURVE or reader column)",
+        "error_roles": {
+            "ERR-1": "norm",
+            "ERR-S": "stat"
+        },
+        "norm_err_source": "author: EXFOR constant column(s) ERR-1",
+        "norm_group": "11121",
+        "composition": {
+            "kind": "natural",
+            "isotopes": [
+                [130, 56, 0.0011],
+                [132, 56, 0.001],
+                [134, 56, 0.0242],
+                [135, 56, 0.0659],
+                [136, 56, 0.0785],
+                [137, 56, 0.11230000000000001],
+                [138, 56, 0.7170000000000001]
+            ],
+            "fraction_err": null,
+            "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
+            "other_elements": "",
+            "note": ""
+        },
+        "digitized": true,
+        "exfor": {
+            "reaction": "N,TOT",
+            "quantity": "SIG",
+            "author": "J.T.Wells",
+            "year": "1963",
+            "institute": "(1USASTF)",
+            "facility": "(VDG,1USASTF) High Voltage Engineering Company 3-MeV Van de Graaff generator.",
+            "exfor_target": "Ba-0"
+        },
+        "energy_resolution_source": "EN-RSL (full width, halved)",
+        "regions": {
+            "resolved_max_MeV": 0.000669504,
+            "smooth_min_MeV": 3.0,
+            "note": "points below resolved_max_MeV are not written (decision 3); between it and smooth_min_MeV the data are unresolved resonances or fluctuations, to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth. Limit: fluctuation.boundary on the 2025 EXFOR data (notebooks/elm/neutron_total.ipynb, 2026-12-09): below this energy the 5 %-of-E Lorentz average of 11643002 still fluctuates by 26 % (> 25 %) beyond statistics; proposal, for Kyle's review"
+        },
+        "natural_target": true
+    },
+    {
+        "type": "CS",
+        "EXFORAccessionNumber": "11320005",
+        "source": "J.P.Conner, Physical Review 109, 1268 (1958);  Data taken from the EXFOR database, file EXFOR 11320001 dated 1958, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "MeV",
+        "y_units": "b",
+        "data": {
+            "x": [13.14, 14.1, 15.6],
+            "y": [5.01, 5.02, 4.97],
+            "y_err": [0.1002, 0.10039999999999999, 0.1],
+            "x_err": [0.025, 0.02, 0.065],
+            "systematic_normalization_error": 0.05,
+            "energy_resolution": [0.025, 0.02, 0.065],
+            "y_err_before_floor": [0.09, 0.07, 0.1]
+        },
+        "corpus": "elm",
+        "sector": "neutron_total",
+        "projectile": "neutron",
+        "target": "Ba-0",
+        "notes": ["measured on a natural Ba target; kept as the natural element (composition block gives the isotopes)", "relative error floor 2 % applied at 2 of 3 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
+        "error_roles": {
+            "DATA-ERR": "total"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "11320",
+        "composition": {
+            "kind": "natural",
+            "isotopes": [
+                [130, 56, 0.0011],
+                [132, 56, 0.001],
+                [134, 56, 0.0242],
+                [135, 56, 0.0659],
+                [136, 56, 0.0785],
+                [137, 56, 0.11230000000000001],
+                [138, 56, 0.7170000000000001]
+            ],
+            "fraction_err": null,
+            "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
+            "other_elements": "",
+            "note": ""
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "N,TOT",
+            "quantity": "SIG",
+            "author": "J.P.Conner",
+            "year": "2019",
+            "institute": "(1USALAS)",
+            "facility": "(CCW,1USALAS)",
+            "exfor_target": "Ba-0"
+        },
+        "energy_resolution_source": "EN-RSL (full width, halved)",
+        "regions": {
+            "resolved_max_MeV": 0.000669504,
+            "smooth_min_MeV": 3.0,
+            "note": "points below resolved_max_MeV are not written (decision 3); between it and smooth_min_MeV the data are unresolved resonances or fluctuations, to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth. Limit: fluctuation.boundary on the 2025 EXFOR data (notebooks/elm/neutron_total.ipynb, 2026-12-09): below this energy the 5 %-of-E Lorentz average of 11643002 still fluctuates by 26 % (> 25 %) beyond statistics; proposal, for Kyle's review"
+        },
+        "natural_target": true
+    },
+    {
+        "type": "CS",
+        "EXFORAccessionNumber": "11621022",
+        "source": "L.D.Vincent, I.L.Morgan, et al., Report other than progress report: WADD-TR-60-217  (1960);  Data taken from the EXFOR database, file EXFOR 11621001 dated 60, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "MeV",
+        "y_units": "b",
+        "data": {
+            "x": [4.1],
+            "y": [4.3],
+            "y_err": [0.1],
+            "x_err": [0.05],
+            "systematic_normalization_error": 0.05,
+            "energy_resolution": [0.05]
+        },
+        "corpus": "elm",
+        "sector": "neutron_total",
+        "projectile": "neutron",
+        "target": "Ba-0",
+        "notes": ["measured on a natural Ba target; kept as the natural element (composition block gives the isotopes)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
+        "error_roles": {
+            "DATA-ERR": "total"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "11621",
+        "composition": {
+            "kind": "natural",
+            "isotopes": [
+                [130, 56, 0.0011],
+                [132, 56, 0.001],
+                [134, 56, 0.0242],
+                [135, 56, 0.0659],
+                [136, 56, 0.0785],
+                [137, 56, 0.11230000000000001],
+                [138, 56, 0.7170000000000001]
+            ],
+            "fraction_err": null,
+            "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
+            "other_elements": "",
+            "note": ""
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "N,TOT",
+            "quantity": "SIG",
+            "author": "L.D.VINCENT",
+            "year": "",
+            "institute": "(1USATNC)",
+            "facility": "",
+            "exfor_target": "Ba-0"
+        },
+        "energy_resolution_source": "EN-RSL (full width, halved)",
+        "regions": {
+            "resolved_max_MeV": 0.000669504,
+            "smooth_min_MeV": 3.0,
+            "note": "points below resolved_max_MeV are not written (decision 3); between it and smooth_min_MeV the data are unresolved resonances or fluctuations, to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth. Limit: fluctuation.boundary on the 2025 EXFOR data (notebooks/elm/neutron_total.ipynb, 2026-12-09): below this energy the 5 %-of-E Lorentz average of 11643002 still fluctuates by 26 % (> 25 %) beyond statistics; proposal, for Kyle's review"
+        },
+        "natural_target": true
+    },
+    {
+        "type": "CS",
+        "EXFORAccessionNumber": "11643002",
+        "source": "L.M.Bollinger, R.T.Carpenter, et al., Progress report: WASH-1013 1 (1958);  Data taken from the EXFOR database, file EXFOR 11643001 dated 5811, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "MeV",
+        "y_units": "b",
+        "data": {
+            "x": [0.0006721, 0.0008411, 0.0008611, 0.0008699, 0.0008789, 0.000929, 0.0009389, 0.001016, 0.001035, 0.001074, 0.001087, 0.001165, 0.001247],
+            "y": [7.46, 6.89, 7.2, 8.74, 11.6, 7.62, 9.19, 7.3, 7.64, 7.05, 6.67, 7.31, 7.48],
+            "y_err": [1.3, 1.2, 0.9, 0.5, 0.6, 0.8, 0.5, 0.8, 0.5, 0.8, 0.9, 0.8, 0.5],
+            "systematic_normalization_error": 0.05
+        },
+        "corpus": "elm",
+        "sector": "neutron_total",
+        "projectile": "neutron",
+        "target": "Ba-0",
+        "notes": ["removed 517 of 723 point(s) without an uncertainty", "measured on a natural Ba target; kept as the natural element (composition block gives the isotopes)", "193 of 206 point(s) below 0.000669504 MeV removed: resolved-resonance region (decision 3; fluctuation.boundary on the 2025 EXFOR data (notebooks/elm/neutron_total.ipynb, 2026-12-09): below this energy the 5 %-of-E Lorentz average of 11643002 still fluctuates by 26 % (> 25 %) beyond statistics; proposal, for Kyle's review)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
+        "error_roles": {
+            "DATA-ERR": "total"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "11643",
+        "composition": {
+            "kind": "natural",
+            "isotopes": [
+                [130, 56, 0.0011],
+                [132, 56, 0.001],
+                [134, 56, 0.0242],
+                [135, 56, 0.0659],
+                [136, 56, 0.0785],
+                [137, 56, 0.11230000000000001],
+                [138, 56, 0.7170000000000001]
+            ],
+            "fraction_err": null,
+            "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
+            "other_elements": "",
+            "note": ""
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "N,TOT",
+            "quantity": "SIG",
+            "author": "L.M.BOLLINGER",
+            "year": "1958",
+            "institute": "(1USAANL)",
+            "facility": "(CHOPF) FAST CHOPPER",
+            "exfor_target": "Ba-0"
+        },
+        "regions": {
+            "resolved_max_MeV": 0.000669504,
+            "smooth_min_MeV": 3.0,
+            "note": "points below resolved_max_MeV are not written (decision 3); between it and smooth_min_MeV the data are unresolved resonances or fluctuations, to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth. Limit: fluctuation.boundary on the 2025 EXFOR data (notebooks/elm/neutron_total.ipynb, 2026-12-09): below this energy the 5 %-of-E Lorentz average of 11643002 still fluctuates by 26 % (> 25 %) beyond statistics; proposal, for Kyle's review"
+        },
+        "natural_target": true
+    },
+    {
+        "type": "CS",
+        "EXFORAccessionNumber": "12524042",
+        "source": "J.H.Coon, E.R.Graves, et al., Physical Review 88, 562 (1952); Report other than progress report: LA-1446  (1952);  Data taken from the EXFOR database, file EXFOR 12524001 dated 1952, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "MeV",
+        "y_units": "b",
+        "data": {
+            "x": [14.12],
+            "y": [5.17],
+            "y_err": [0.1034],
+            "x_err": [0.02],
+            "systematic_normalization_error": 0.05,
+            "energy_resolution": [0.02],
+            "y_err_before_floor": [0.1]
+        },
+        "corpus": "elm",
+        "sector": "neutron_total",
+        "projectile": "neutron",
+        "target": "Ba-0",
+        "notes": ["measured on a natural Ba target; kept as the natural element (composition block gives the isotopes)", "relative error floor 2 % applied at 1 of 1 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
+        "error_roles": {
+            "DATA-ERR": "total"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "12524",
+        "composition": {
+            "kind": "natural",
+            "isotopes": [
+                [130, 56, 0.0011],
+                [132, 56, 0.001],
+                [134, 56, 0.0242],
+                [135, 56, 0.0659],
+                [136, 56, 0.0785],
+                [137, 56, 0.11230000000000001],
+                [138, 56, 0.7170000000000001]
+            ],
+            "fraction_err": null,
+            "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
+            "other_elements": "",
+            "note": ""
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "N,TOT",
+            "quantity": "SIG",
+            "author": "J.H.Coon",
+            "year": "2019",
+            "institute": "(1USALAS)",
+            "facility": "(CCW) Diatomic deuterium ions accelerated to 220 keV",
+            "exfor_target": "Ba-0"
+        },
+        "energy_resolution_source": "EN-RSL (full width, halved)",
+        "regions": {
+            "resolved_max_MeV": 0.000669504,
+            "smooth_min_MeV": 3.0,
+            "note": "points below resolved_max_MeV are not written (decision 3); between it and smooth_min_MeV the data are unresolved resonances or fluctuations, to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth. Limit: fluctuation.boundary on the 2025 EXFOR data (notebooks/elm/neutron_total.ipynb, 2026-12-09): below this energy the 5 %-of-E Lorentz average of 11643002 still fluctuates by 26 % (> 25 %) beyond statistics; proposal, for Kyle's review"
+        },
+        "natural_target": true
+    },
+    {
+        "type": "CS",
+        "EXFORAccessionNumber": "20195016",
+        "source": "G.Deconninck, A.Gonze, et al., Journal de Physique 22, 652 (1961);  Data taken from the EXFOR database, file EXFOR 20195001 dated 1961, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "MeV",
+        "y_units": "b",
+        "data": {
+            "x": [28.4],
+            "y": [4.09],
+            "y_err": [0.4],
+            "x_err": [0.142],
+            "y_err_stat": [0.4],
+            "systematic_normalization_error": 0.05,
+            "energy_resolution": [0.142]
+        },
+        "corpus": "elm",
+        "sector": "neutron_total",
+        "projectile": "neutron",
+        "target": "Ba-0",
+        "notes": ["measured on a natural Ba target; kept as the natural element (composition block gives the isotopes)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "error_model": "per-point = DATA-ERR; normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: stat}",
+        "error_roles": {
+            "DATA-ERR": "stat"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "20195",
+        "composition": {
+            "kind": "natural",
+            "isotopes": [
+                [130, 56, 0.0011],
+                [132, 56, 0.001],
+                [134, 56, 0.0242],
+                [135, 56, 0.0659],
+                [136, 56, 0.0785],
+                [137, 56, 0.11230000000000001],
+                [138, 56, 0.7170000000000001]
+            ],
+            "fraction_err": null,
+            "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
+            "other_elements": "compound or chemical sample ('powder' in EXFOR SAMPLE); the other elements' contribution as subtracted by the authors",
+            "note": ""
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "N,TOT",
+            "quantity": "SIG",
+            "author": "G.Deconninck",
+            "year": "1961",
+            "institute": "(2BLGLVN)",
+            "facility": "(CYCLO,2BLGLVN)",
+            "exfor_target": "Ba-0"
+        },
+        "energy_resolution_source": "EN-RSL (full width, halved)",
+        "regions": {
+            "resolved_max_MeV": 0.000669504,
+            "smooth_min_MeV": 3.0,
+            "note": "points below resolved_max_MeV are not written (decision 3); between it and smooth_min_MeV the data are unresolved resonances or fluctuations, to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth. Limit: fluctuation.boundary on the 2025 EXFOR data (notebooks/elm/neutron_total.ipynb, 2026-12-09): below this energy the 5 %-of-E Lorentz average of 11643002 still fluctuates by 26 % (> 25 %) beyond statistics; proposal, for Kyle's review"
+        },
+        "natural_target": true
+    },
+    {
+        "type": "CS",
+        "EXFORAccessionNumber": "20560004",
+        "source": "R.D.Heuer, Thesis or dissertation: Heuer  (1974);  Data taken from the EXFOR database, file EXFOR 20560001 dated 74, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "MeV",
+        "y_units": "b",
+        "data": {
+            "x": [5.73, 5.84, 5.94, 6.05, 6.15, 6.25, 6.35, 6.45, 6.55, 6.65, 6.75, 6.85, 6.95, 7.05, 7.15, 7.25, 7.39, 7.49, 7.59, 7.69, 7.79, 7.88, 7.99, 8.04, 8.08, 8.18, 8.28, 8.38, 8.47, 8.57, 8.67, 8.77, 8.86, 8.96, 9.06, 9.15, 9.25, 9.34, 9.44, 9.53, 9.63],
+            "y": [4.53, 4.57, 4.52, 4.5, 4.38, 4.52, 4.54, 4.4, 4.57, 4.49, 4.4, 4.31, 4.24, 4.38, 4.22, 4.42, 4.4, 4.56, 4.45, 4.48, 4.55, 4.49, 4.59, 4.57, 4.56, 4.62, 4.66, 4.73, 4.66, 4.7, 4.7, 4.68, 4.73, 4.93, 4.66, 4.72, 4.71, 4.66, 4.76, 4.67, 4.62],
+            "y_err": [0.0906, 0.09140000000000001, 0.16, 0.13, 0.11, 0.12, 0.12, 0.08800000000000001, 0.11, 0.11, 0.11, 0.12, 0.15, 0.11, 0.15, 0.14, 0.14, 0.12, 0.1, 0.1, 0.1, 0.11, 0.1, 0.1, 0.1, 0.11, 0.1, 0.11, 0.11, 0.13, 0.2, 0.19, 0.27, 0.31, 0.28, 0.2, 0.18, 0.15, 0.12, 0.12, 0.12],
+            "systematic_normalization_error": 0.05,
+            "y_err_before_floor": [0.09, 0.09, 0.16, 0.13, 0.11, 0.12, 0.12, 0.08, 0.11, 0.11, 0.11, 0.12, 0.15, 0.11, 0.15, 0.14, 0.14, 0.12, 0.1, 0.1, 0.1, 0.11, 0.1, 0.1, 0.1, 0.11, 0.1, 0.11, 0.11, 0.13, 0.2, 0.19, 0.27, 0.31, 0.28, 0.2, 0.18, 0.15, 0.12, 0.12, 0.12]
+        },
+        "corpus": "elm",
+        "sector": "neutron_total",
+        "projectile": "neutron",
+        "target": "Ba-0",
+        "notes": ["measured on a natural Ba target; kept as the natural element (composition block gives the isotopes)", "relative error floor 2 % applied at 3 of 41 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
+        "error_roles": {
+            "DATA-ERR": "total"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "20560",
+        "composition": {
+            "kind": "natural",
+            "isotopes": [
+                [130, 56, 0.0011],
+                [132, 56, 0.001],
+                [134, 56, 0.0242],
+                [135, 56, 0.0659],
+                [136, 56, 0.0785],
+                [137, 56, 0.11230000000000001],
+                [138, 56, 0.7170000000000001]
+            ],
+            "fraction_err": null,
+            "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
+            "other_elements": "",
+            "note": ""
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "N,TOT",
+            "quantity": "SIG",
+            "author": "R.D.HEUER",
+            "year": "",
+            "institute": "(2GERTHS)",
+            "facility": "",
+            "exfor_target": "Ba-0"
+        },
+        "regions": {
+            "resolved_max_MeV": 0.000669504,
+            "smooth_min_MeV": 3.0,
+            "note": "points below resolved_max_MeV are not written (decision 3); between it and smooth_min_MeV the data are unresolved resonances or fluctuations, to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth. Limit: fluctuation.boundary on the 2025 EXFOR data (notebooks/elm/neutron_total.ipynb, 2026-12-09): below this energy the 5 %-of-E Lorentz average of 11643002 still fluctuates by 26 % (> 25 %) beyond statistics; proposal, for Kyle's review"
+        },
+        "natural_target": true
+    }
+]
