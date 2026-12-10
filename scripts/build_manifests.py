@@ -33,6 +33,24 @@ def sector_stats(corpus: str, sector: str) -> dict:
         "units": sorted({r["y_units"] for r in records}),
     }
 
+    if any("composition" in r for r in records):
+        # D-8: what a calibration's inputs tables need for natural / enriched samples
+        kinds = defaultdict(int)
+        isotopes = set()
+        for r in records:
+            comp = r.get("composition") or {}
+            kinds[comp.get("kind", "none")] += 1
+            for a, z, f in comp.get("isotopes") or []:
+                if f is None or f >= 1e-3:
+                    isotopes.add(f"{z}-{a}")
+        stats["composition_kinds"] = dict(sorted(kinds.items()))
+        stats["isotopes_in_samples"] = sorted(isotopes, key=lambda k: tuple(int(v) for v in k.split("-")))
+    if any("selection" in r for r in records):
+        use = defaultdict(int)
+        for r in records:
+            use[str((r.get("selection") or {}).get("default_use", True))] += 1
+        stats["default_use"] = dict(sorted(use.items()))
+
     if corpus in spec.TABULATED_CORPORA:
         rows = spec.load_sector(corpus, sector)
         in_exfor = [r for r in rows if r.in_exfor]

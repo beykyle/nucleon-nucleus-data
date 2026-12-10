@@ -40,6 +40,7 @@ EXPECTED_TYPES = {
     "proton_ay": {"APower"},
     "proton_reaction": {"CS"},
     "proton_reaction_inverse": {"CS"},
+    "neutron_total_holdout": {"CS"},
     # ELM sectors
     "elastic_diff_xs": {"ECS", "ECS_Rutherford"},
     "elastic_ay": {"APower"},
@@ -55,6 +56,7 @@ EXPECTED_UNITS = {
     "proton_ay": {"no-dim"},
     "proton_reaction": {"b"},
     "proton_reaction_inverse": {"b"},
+    "neutron_total_holdout": {"b"},
     "elastic_diff_xs": {"b/sr", "no-dim"},
     "elastic_ay": {"no-dim"},
     "charge_exchange": {"b/sr"},
@@ -68,6 +70,14 @@ for _s in ("elastic_diff_xs", "proton_reaction"):
 def target_filename(target: tuple[int, int]) -> str:
     """``(48, 20)`` -> ``"Ca_48"``, ``(0, 26)`` -> ``"Fe_0"`` for a natural target."""
     return get_exfor_particle_symbol(*target).replace("-", "_")
+
+
+def parse_target_symbol(symbol: str) -> tuple[int, int]:
+    """``"Ca-48"`` -> ``(48, 20)``, ``"Pb-0"`` -> ``(0, 82)``: the inverse of get_exfor_particle_symbol for nuclei."""
+    import periodictable
+
+    sym, A = symbol.split("-")
+    return int(A), int(periodictable.elements.symbol(sym.capitalize()).number)
 
 
 @dataclass
@@ -147,7 +157,7 @@ def write_sector(
 #: sectors written with each list of numbers (or strings) on one line: the angle-integrated sectors hold up to tens of
 #: thousands of points per record (stage-4 D-5: sigma_tot down to the resolved-resonance limit), where one number per
 #: line would multiply the file size; same JSON, same records
-COMPACT_SECTORS = {"neutron_total", "proton_reaction", "proton_reaction_inverse"}
+COMPACT_SECTORS = {"neutron_total", "proton_reaction", "proton_reaction_inverse", "neutron_total_holdout"}
 
 
 def dumps_compact_arrays(obj) -> str:
