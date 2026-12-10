@@ -56,6 +56,15 @@ class TestUnits:
         with pytest.raises(ValueError, match="not MeV"):
             munge.homogenize_units(m)
 
+    def test_per_nucleon_energies_are_named_not_relabelled(self):
+        # inverse kinematics (exfor_tools returns MEV/A): explicit reason, never treated as MeV
+        m = FakeMeasurement([30, 60], [1.0, 0.5], Einc=43.0, Einc_units="MEV/A")
+        assert "inverse kinematics" in munge.inverse_kinematics_reason(m)
+        with pytest.raises(ValueError, match="inverse kinematics"):
+            munge.homogenize_units(m)
+        assert m.Einc == 43.0 and m.Einc_units == "MEV/A"
+        assert munge.inverse_kinematics_reason(FakeMeasurement([30], [1.0])) is None
+
 
 class TestPolarizationCrossSection:
     def test_dimensioned_ay_is_recognised(self):

@@ -236,8 +236,30 @@ def homogenize_units(measurement) -> None:
         raise ValueError(f"{measurement.subentry}: unknown quantity {quantity!r}")
 
     energy_units = getattr(measurement, "Einc_units", None) or measurement.x_units
+    if energy_units == PER_NUCLEON:
+        raise ValueError(f"{measurement.subentry}: {inverse_kinematics_reason(measurement)}")
     if energy_units != "MeV":
         raise ValueError(f"{measurement.subentry}: energies are in {energy_units!r}, not MeV")
+
+
+#: exfor_tools (>= 5be41a9) returns inverse-kinematics energies per nucleon with this unit, never relabelled MeV
+PER_NUCLEON = "MEV/A"
+
+
+def inverse_kinematics_reason(measurement) -> str | None:
+    """Why an angular measurement in inverse kinematics (energy per nucleon, ``MEV/A``) is not curated, else None.
+
+    The angle-integrated sectors keep such data (``integral_curate``: the equal-velocity proton energy as x, the
+    energy per nucleon kept). An angular distribution would also need its angles moved to the proton-nucleus c.m.
+    frame of the corpus, and EXFOR does not say uniformly whose c.m. angle (the proton's or the beam nucleus's,
+    pi - theta) is tabulated; so it is dropped with this reason rather than relabelled (design issue N10; first
+    case F0818002, 18O(p,p) at 43 MeV/A)."""
+    units = getattr(measurement, "Einc_units", None) or getattr(measurement, "x_units", None)
+    if units != PER_NUCLEON:
+        return None
+    return ("inverse kinematics (beam energy per nucleon, MEV/A): angular data not curated, because the c.m. angle "
+            "convention (proton or beam nucleus) is not uniform in EXFOR; the integral sectors keep such data with "
+            "the equal-velocity proton energy (design issue N10)")
 
 
 def _require(units: str, allowed: dict[str, str], measurement) -> str:
