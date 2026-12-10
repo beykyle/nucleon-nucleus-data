@@ -315,15 +315,15 @@
             "fraction_err": null,
             "other_elements": "",
             "isotope_coded": {
-                "action": "exclude",
-                "source": "Musaelyan 1989: nothing in the total subentries (the elastic subentries 41005032-036 give metal samples of 95.7-99.6 %; transferring them is an inference, not applied)"
+                "action": "isotopic",
+                "source": "assay from sibling subentry 41005033 (EXFOR SAMPLE '(50-SN-118,ENR=0.985) Metal sample of 98.5% enrichment'; same entry, same metal samples: inference, Kyle 12-10)"
             },
-            "kind": "unknown",
+            "kind": "isotopic",
             "isotopes": [
-                [118, 50, null]
+                [118, 50, 0.985]
             ],
-            "source": "Musaelyan 1989: nothing in the total subentries (the elastic subentries 41005032-036 give metal samples of 95.7-99.6 %; transferring them is an inference, not applied)",
-            "note": "isotope-coded, composition not established (exclude): Musaelyan 1989: nothing in the total subentries (the elastic subentries 41005032-036 give metal samples of 95.7-99.6 %; transferring them is an inference, not applied)",
+            "source": "assay from sibling subentry 41005033 (EXFOR SAMPLE '(50-SN-118,ENR=0.985) Metal sample of 98.5% enrichment'; same entry, same metal samples: inference, Kyle 12-10)",
+            "note": "118Sn 0.985 (assay from sibling subentry 41005033 (EXFOR SAMPLE '(50-SN-118,ENR=0.985) Metal sample of 98.5% enrichment'; same entry, same metal samples: inference, Kyle 12-10))",
             "composition_corrected_by_authors": null
         },
         "digitized": false,
@@ -358,25 +358,25 @@
             "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
         "selection": {
-            "default_use": false,
-            "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)"],
-            "flags": ["isotope_coded_no_stated_composition: exclude (Musaelyan 1989: nothing in the total subentries (the elastic subentries 41005032-036 give metal samples of 95.7-99.6 %; transferring them is an inference, not applied)); docs/S4_ISOTOPE_CODED_REPORT.md"],
+            "default_use": true,
+            "reasons": [],
+            "flags": ["isotope_coded_no_stated_composition: isotopic (assay from sibling subentry 41005033 (EXFOR SAMPLE '(50-SN-118,ENR=0.985) Metal sample of 98.5% enrichment'; same entry, same metal samples: inference, Kyle 12-10)); docs/S4_ISOTOPE_CODED_REPORT.md", "assay from sibling subentry 41005033: 118Sn 98.5 % (Kyle 12-10)"],
             "evaluation_sets": {}
         }
     },
     {
         "type": "CS",
         "EXFORAccessionNumber": "41311010",
-        "source": "G.V.Gorlov, N.S.Lebedeva, et al., Yadernaya Fizika 6, 910 (1967); Soviet Journal of Nuclear Physics 6, 663 (1968);  Data taken from the EXFOR database, file EXFOR 41311001 dated 196711, retrieved from the IAEA Nuclear Data Services website.",
+        "source": "G.V.Gorlov, N.S.Lebedeva, et al., Soviet Journal of Nuclear Physics 6, 663 (1968); Yadernaya Fizika 6, 910 (1967);  Data taken from the EXFOR database, file EXFOR 41311001 dated 1968, retrieved from the IAEA Nuclear Data Services website.",
         "x_units": "MeV",
         "y_units": "b",
         "data": {
             "x": [4.0],
             "y": [4.21],
             "y_err": [0.13],
-            "x_err": [0.025],
+            "x_err": [0.05],
             "systematic_normalization_error": 0.05,
-            "energy_resolution": [0.025]
+            "energy_resolution": [0.05]
         },
         "corpus": "elm",
         "sector": "neutron_total",
@@ -398,31 +398,27 @@
             }
         ],
         "composition": {
-            "kind": "unknown",
+            "kind": "enriched",
             "isotopes": [
-                [118, 50, null]
+                [118, 50, 0.73]
             ],
             "fraction_err": null,
-            "source": "none stated",
-            "other_elements": "",
-            "isotope_coded": {
-                "action": "not_reviewed",
-                "source": ""
-            },
-            "note": "EXFOR codes 118Sn and states no composition (natural abundance 0.2422); not in elm_integral.ISOTOPE_CODED: unknown until its paper is read",
+            "source": "EXFOR SAMPLE (ENR= codes)",
+            "other_elements": "compound or chemical sample ('powder' in EXFOR SAMPLE); the other elements' contribution as subtracted by the authors",
+            "note": "118Sn 0.73; 0.27 of the element not itemised",
             "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
             "reaction": "N,TOT",
             "quantity": "SIG",
-            "author": "G.V.GORLOV",
-            "year": "1967",
+            "author": "G.V.Gorlov",
+            "year": "1968",
             "institute": "(4RUSKUR)",
             "facility": "(VDG)",
             "exfor_target": "Sn-118"
         },
-        "energy_resolution_source": "EN-RSL (full width, halved)",
+        "energy_resolution_source": "EN-RSL-HW (half width)",
         "regions": {
             "low_energy_limit_MeV": 0.01,
             "smooth_min_MeV": 3.0,
@@ -444,9 +440,9 @@
             "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
         "selection": {
-            "default_use": false,
-            "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)"],
-            "flags": ["isotope_coded_no_stated_composition: not_reviewed (); docs/S4_ISOTOPE_CODED_REPORT.md"],
+            "default_use": true,
+            "reasons": [],
+            "flags": [],
             "evaluation_sets": {}
         }
     }

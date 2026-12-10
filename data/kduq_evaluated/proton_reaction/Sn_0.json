@@ -63,5 +63,99 @@
             "assigned a default normalisation uncertainty of 5%, none reported",
             "derived from the kduq corpus"
         ]
+    },
+    {
+        "type": "CS",
+        "EXFORAccessionNumber": "O0475005",
+        "source": "V.Meyer, R.M.Eisberg, et al., Physical Review 117, 1334 (1960);  Data taken from the EXFOR database, file EXFOR O0475001 dated 1960, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "MeV",
+        "y_units": "b",
+        "data": {
+            "x": [
+                61.0
+            ],
+            "y": [
+                0.995
+            ],
+            "y_err": [
+                0.07
+            ],
+            "x_err": [
+                4.5
+            ],
+            "systematic_normalization_error": 0.05
+        },
+        "corpus": "kduq_evaluated",
+        "sector": "proton_reaction",
+        "projectile": "proton",
+        "target": "Sn-0",
+        "notes": [
+            "assigned a default normalisation uncertainty of 5%, none reported",
+            "derived from the kduq corpus"
+        ]
+    },
+    {
+        "type": "CS",
+        "EXFORAccessionNumber": "O0732005",
+        "source": "T.J.Gooding, Nuclear Physics 12, 241 (1959); Nucl. Phys. Congress, Paris 1958 , 420 (1958);  Data taken from the EXFOR database, file EXFOR O0732001 dated 1959, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "MeV",
+        "y_units": "b",
+        "data": {
+            "x": [
+                34.0
+            ],
+            "y": [
+                1.93
+            ],
+            "y_err": [
+                0.1
+            ],
+            "x_err": [
+                2.5
+            ],
+            "systematic_normalization_error": 0.05
+        },
+        "corpus": "kduq_evaluated",
+        "sector": "proton_reaction",
+        "projectile": "proton",
+        "target": "Sn-0",
+        "notes": [
+            "assigned a default normalisation uncertainty of 5%, none reported",
+            "derived from the kduq corpus"
+        ]
+    },
+    {
+        "type": "CS",
+        "EXFORAccessionNumber": "O0741015",
+        "source": "B.D.Wilkins, G.Igo, Physical Review 129, 2198 (1963);  Data taken from the EXFOR database, file EXFOR O0741001 dated 1963, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "MeV",
+        "y_units": "b",
+        "data": {
+            "x": [
+                9.99,
+                10.21
+            ],
+            "y": [
+                0.61,
+                0.723
+            ],
+            "y_err": [
+                0.082,
+                0.082
+            ],
+            "x_err": [
+                0.41,
+                0.41
+            ],
+            "systematic_normalization_error": 0.05
+        },
+        "corpus": "kduq_evaluated",
+        "sector": "proton_reaction",
+        "projectile": "proton",
+        "target": "Sn-0",
+        "notes": [
+            "assigned a default normalisation uncertainty of 5%, none reported",
+            "derived from the kduq corpus"
+        ]
     }
 ]

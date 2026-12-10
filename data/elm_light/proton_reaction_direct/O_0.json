@@ -372,6 +372,126 @@
     },
     {
         "type": "CS",
+        "EXFORAccessionNumber": "O0247010",
+        "source": "A.E.Taylor, E.Wood, Nuclear Physics 25, 642 (1961);  Data taken from the EXFOR database, file EXFOR O0247001 dated 61, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "MeV",
+        "y_units": "b",
+        "data": {
+            "x": [
+                138.0
+            ],
+            "y": [
+                0.493
+            ],
+            "y_err": [
+                0.01
+            ],
+            "x_err": [
+                1.0
+            ],
+            "systematic_normalization_error": 0.05,
+            "energy_resolution": [
+                1.0
+            ],
+            "y_measured": [
+                0.493
+            ],
+            "compound_elastic": [
+                0.0
+            ],
+            "ce_fraction": [
+                0.0
+            ],
+            "talys_model": [
+                null
+            ],
+            "ce_fraction_model": [
+                null
+            ],
+            "y_err_before_compound": [
+                0.01
+            ],
+            "compound_uncertainty": 0.3
+        },
+        "corpus": "elm_light",
+        "sector": "proton_reaction_direct",
+        "projectile": "proton",
+        "target": "O-0",
+        "notes": [
+            "measured on a natural O target; kept as the natural element (composition block gives the isotopes)",
+            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
+            "reaction (OM) = measured nonelastic: every point above 50 MeV, compound elastic set to 0 (CE / sigma_R <= 1.3e-5 there in every TALYS run, decision 10) (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
+        ],
+        "error_model": "per-point = ERR-T (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-T: total}",
+        "error_roles": {
+            "ERR-T": "total"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "O0247",
+        "normalization_components": [
+            {
+                "group": "O0247",
+                "fraction": 0.05,
+                "reason": "the set's normalisation",
+                "kind": "scale"
+            }
+        ],
+        "composition": {
+            "fraction_err": null,
+            "other_elements": "",
+            "isotope_coded": {
+                "action": "natural",
+                "source": "no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (Kyle 12-10: 98 % rule accepted, silent C / O recoded as natural, X_0 file, composition weights)"
+            },
+            "kind": "natural",
+            "isotopes": [
+                [
+                    16,
+                    8,
+                    0.9975714963572446
+                ],
+                [
+                    17,
+                    8,
+                    0.0003835005752508629
+                ],
+                [
+                    18,
+                    8,
+                    0.002045003067504601
+                ]
+            ],
+            "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
+            "note": "EXFOR codes 16O; natural sample (no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (Kyle 12-10: 98 % rule accepted, silent C / O recoded as natural, X_0 file, composition weights))",
+            "recoded_from": [
+                16,
+                8
+            ],
+            "composition_corrected_by_authors": null
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG,EXP",
+            "author": "A.E.TAYLOR",
+            "year": "1961",
+            "institute": "(2UK HAR)",
+            "facility": "(SYNCY,2UK HAR)",
+            "exfor_target": "O-16"
+        },
+        "energy_resolution_source": "EN-RSL-FW (full width, halved)",
+        "natural_target": true,
+        "selection": {
+            "default_use": true,
+            "reasons": [],
+            "flags": [
+                "isotope_coded_no_stated_composition: natural (no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (Kyle 12-10: 98 % rule accepted, silent C / O recoded as natural, X_0 file, composition weights)); docs/S4_ISOTOPE_CODED_REPORT.md"
+            ],
+            "evaluation_sets": {}
+        }
+    },
+    {
+        "type": "CS",
         "EXFORAccessionNumber": "O0330002",
         "source": "R.F.Carlson, A.J.Cox, et al., Physical Review, Part C, Nuclear Physics 12, 1167 (1975);  Data taken from the EXFOR database, file EXFOR O0330001 dated 1975, retrieved from the IAEA Nuclear Data Services website.",
         "x_units": "MeV",

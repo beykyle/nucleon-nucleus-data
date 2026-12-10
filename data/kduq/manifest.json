@@ -3,7 +3,7 @@
     "provenance": {
         "exfor_database": "X4-2025-12-31",
         "exfor_tools_version": "1.4.dev5+g5be41a95b",
-        "x4i3_version": "1.2.4"
+        "x4i3_version": "1.2.5"
     },
     "sectors": {
         "neutron_ay": {
@@ -48,7 +48,7 @@
         },
         "neutron_elastic": {
             "coverage": 0.9521,
-            "data_points": 14888,
+            "data_points": 14913,
             "entries": [
                 "10037",
                 "10105",
@@ -153,6 +153,7 @@
                 "21046",
                 "21098",
                 "21110",
+                "21123",
                 "21292",
                 "21337",
                 "21338",
@@ -174,7 +175,7 @@
                 "40793",
                 "41003"
             ],
-            "measurements": 579,
+            "measurements": 583,
             "spec_rows": 608,
             "spec_rows_allowlisted": 29,
             "spec_rows_in_exfor": 606,
@@ -264,7 +265,7 @@
         },
         "neutron_total": {
             "coverage": 0.9559,
-            "data_points": 4497,
+            "data_points": 4536,
             "entries": [
                 "10047",
                 "10277",
@@ -274,6 +275,7 @@
                 "10639",
                 "10669",
                 "10721",
+                "10791",
                 "10846",
                 "10935",
                 "11108",
@@ -302,7 +304,7 @@
                 "22331",
                 "30134"
             ],
-            "measurements": 65,
+            "measurements": 66,
             "spec_rows": 68,
             "spec_rows_allowlisted": 3,
             "spec_rows_in_exfor": 68,
@@ -476,7 +478,7 @@
         },
         "proton_reaction": {
             "coverage": 0.6786,
-            "data_points": 204,
+            "data_points": 228,
             "entries": [
                 "C0067",
                 "C0424",
@@ -491,6 +493,7 @@
                 "D0534",
                 "D0535",
                 "O0081",
+                "O0150",
                 "O0213",
                 "O0325",
                 "O0330",
@@ -498,11 +501,15 @@
                 "O0341",
                 "O0368",
                 "O0369",
+                "O0475",
                 "O0579",
+                "O0732",
+                "O0741",
                 "O1947",
+                "O1948",
                 "T0100"
             ],
-            "measurements": 62,
+            "measurements": 81,
             "spec_rows": 89,
             "spec_rows_allowlisted": 27,
             "spec_rows_in_exfor": 84,

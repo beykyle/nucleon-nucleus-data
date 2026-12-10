@@ -1,0 +1,815 @@
+# record diff git:cc7a731 -> /mnt/home/beyerkyl/nnd-s4-integral: 15603 vs 15770 records
+## removed: 26
+- elm/neutron_total/11327003 (Ca_40, n=154)
+- elm/neutron_total/11386009 (Ni_0, n=7)
+- elm/neutron_total/11452011 (Zr_90, n=124)
+- elm/neutron_total/11575017 (Pb_206, n=132)
+- elm/neutron_total/11732004 (Ni_0, n=2)
+- elm/neutron_total/11788035 (Pb_0, n=5)
+- elm/neutron_total/11876002 (Zr_90, n=195)
+- elm/neutron_total/11876006 (Zr_92, n=82)
+- elm/neutron_total/11876010 (Zr_94, n=180)
+- elm/neutron_total/11876016 (Zr_96, n=206)
+- elm/neutron_total/12227007 (Ni_0, n=23)
+- elm/neutron_total/12227010 (Ni_0, n=16)
+- elm/neutron_total/12853012 (Zr_0, n=8)
+- elm/neutron_total/12955004 (Ca_48, n=250)
+- elm/neutron_total/13605002 (Sn_124, n=2597)
+- elm/neutron_total/13761010 (Pb_0, n=503)
+- elm/neutron_total/14225003 (Zr_0, n=401)
+- elm/neutron_total/20435005 (Ni_64, n=5381)
+- elm/neutron_total/22104002 (Pb_0, n=1)
+- elm/neutron_total/23123002 (Pb_208, n=1)
+- elm/neutron_total/41348002 (Pb_208, n=1)
+- elm/neutron_total/41382008 (Pb_208, n=4)
+- elm/neutron_total/41517003 (Pb_206, n=4)
+- elm/neutron_total/41517005 (Pb_208, n=4)
+- elm_light/elastic_diff_xs/14784003@1.3 (C_12, n=11)
+- elm_light/elastic_diff_xs_direct/14784003@1.3 (C_12, n=11)
+## added: 193
++ elm/neutron_total/11599047 (Pb_0, n=3, use=True)
++ elm/proton_reaction/O0150002 (Ca_40, n=1, use=False)
++ elm/proton_reaction/O0150007 (Sn_120, n=1, use=False)
++ elm/proton_reaction/O0150008 (Pb_208, n=1, use=False)
++ elm/proton_reaction/O0475005 (Sn_0, n=1, use=False)
++ elm/proton_reaction/O0475006 (Pb_0, n=1, use=False)
++ elm/proton_reaction/O0732005 (Sn_0, n=1, use=False)
++ elm/proton_reaction/O0732006 (Pb_0, n=1, use=False)
++ elm/proton_reaction/O0741008 (Ni_0, n=2, use=True)
++ elm/proton_reaction/O0741015 (Sn_0, n=2, use=True)
++ elm/proton_reaction/O0741016 (Zr_0, n=2, use=True)
++ elm/proton_reaction/O0741017 (Mo_0, n=1, use=True)
++ elm/proton_reaction/O0741019 (Pb_0, n=1, use=True)
++ elm/proton_reaction_direct/O0150002 (Ca_40, n=1, use=False)
++ elm/proton_reaction_direct/O0150007 (Sn_120, n=1, use=False)
++ elm/proton_reaction_direct/O0150008 (Pb_208, n=1, use=False)
++ elm/proton_reaction_direct/O0475005 (Sn_0, n=1, use=False)
++ elm/proton_reaction_direct/O0475006 (Pb_0, n=1, use=False)
++ elm/proton_reaction_direct/O0732005 (Sn_0, n=1, use=False)
++ elm/proton_reaction_direct/O0732006 (Pb_0, n=1, use=False)
++ elm/proton_reaction_direct/O0741008 (Ni_0, n=2, use=True)
++ elm/proton_reaction_direct/O0741015 (Sn_0, n=2, use=True)
++ elm/proton_reaction_direct/O0741016 (Zr_0, n=2, use=True)
++ elm/proton_reaction_direct/O0741017 (Mo_0, n=1, use=True)
++ elm/proton_reaction_direct/O0741019 (Pb_0, n=1, use=True)
++ elm_light/elastic_diff_xs/20007002@0.5 (C_12, n=14, use=None)
++ elm_light/elastic_diff_xs/20007003@0.55 (C_12, n=14, use=None)
++ elm_light/elastic_diff_xs/20007004@0.6 (C_12, n=14, use=None)
++ elm_light/elastic_diff_xs/20007005@0.65 (C_12, n=14, use=None)
++ elm_light/elastic_diff_xs/20007006@0.7 (C_12, n=14, use=None)
++ elm_light/elastic_diff_xs/20007007@0.75 (C_12, n=14, use=None)
++ elm_light/elastic_diff_xs/20007008@0.8 (C_12, n=14, use=None)
++ elm_light/elastic_diff_xs/20007009@0.85 (C_12, n=14, use=None)
++ elm_light/elastic_diff_xs/20007010@0.9 (C_12, n=13, use=None)
++ elm_light/elastic_diff_xs/20007011@0.95 (C_12, n=14, use=None)
++ elm_light/elastic_diff_xs/20007012@1 (C_12, n=13, use=None)
++ elm_light/elastic_diff_xs/20007013@1.05 (C_12, n=14, use=None)
++ elm_light/elastic_diff_xs/20007014@1.1 (C_12, n=14, use=None)
++ elm_light/elastic_diff_xs/20007015@1.15 (C_12, n=14, use=None)
++ elm_light/elastic_diff_xs/20007016@1.2 (C_12, n=14, use=None)
++ elm_light/elastic_diff_xs/20007017@1.25 (C_12, n=14, use=None)
++ elm_light/elastic_diff_xs/20007018@1.3 (C_12, n=13, use=None)
++ elm_light/elastic_diff_xs/20007019@1.35 (C_12, n=14, use=None)
++ elm_light/elastic_diff_xs/20007020@1.4 (C_12, n=14, use=None)
++ elm_light/elastic_diff_xs/20007021@1.45 (C_12, n=14, use=None)
++ elm_light/elastic_diff_xs/20007022@1.5 (C_12, n=14, use=None)
++ elm_light/elastic_diff_xs/20007023@1.55 (C_12, n=14, use=None)
++ elm_light/elastic_diff_xs/20007024@1.6 (C_12, n=14, use=None)
++ elm_light/elastic_diff_xs/20007025@1.65 (C_12, n=14, use=None)
++ elm_light/elastic_diff_xs/20007026@1.7 (C_12, n=13, use=None)
++ elm_light/elastic_diff_xs/20007027@1.75 (C_12, n=14, use=None)
++ elm_light/elastic_diff_xs/20007028@1.8 (C_12, n=14, use=None)
++ elm_light/elastic_diff_xs/20007029@1.85 (C_12, n=14, use=None)
++ elm_light/elastic_diff_xs/20007030@1.9 (C_12, n=13, use=None)
++ elm_light/elastic_diff_xs/20007031@1.95 (C_12, n=12, use=None)
++ elm_light/elastic_diff_xs/20007032@2 (C_12, n=14, use=None)
++ elm_light/elastic_diff_xs/21123002@96 (C_12, n=7, use=None)
++ elm_light/elastic_diff_xs/22075177@14.1 (C_12, n=16, use=None)
++ elm_light/elastic_diff_xs/22075202@14.1 (Si_28, n=16, use=None)
++ elm_light/elastic_diff_xs/D0294002@49.5 (Mg_24, n=45, use=None)
++ elm_light/elastic_diff_xs/E0823003@60 (Si_28, n=30, use=None)
++ elm_light/elastic_diff_xs/E0823004@55 (Si_28, n=32, use=None)
++ elm_light/elastic_diff_xs/E0823005@50 (Si_28, n=30, use=None)
++ elm_light/elastic_diff_xs/E0823006@45 (Si_28, n=31, use=None)
++ elm_light/elastic_diff_xs_direct/20007002@0.5 (C_12, n=14, use=None)
++ elm_light/elastic_diff_xs_direct/20007003@0.55 (C_12, n=14, use=None)
++ elm_light/elastic_diff_xs_direct/20007004@0.6 (C_12, n=14, use=None)
++ elm_light/elastic_diff_xs_direct/20007005@0.65 (C_12, n=14, use=None)
++ elm_light/elastic_diff_xs_direct/20007006@0.7 (C_12, n=14, use=None)
++ elm_light/elastic_diff_xs_direct/20007007@0.75 (C_12, n=14, use=None)
++ elm_light/elastic_diff_xs_direct/20007008@0.8 (C_12, n=14, use=None)
++ elm_light/elastic_diff_xs_direct/20007009@0.85 (C_12, n=14, use=None)
++ elm_light/elastic_diff_xs_direct/20007010@0.9 (C_12, n=13, use=None)
++ elm_light/elastic_diff_xs_direct/20007011@0.95 (C_12, n=14, use=None)
++ elm_light/elastic_diff_xs_direct/20007012@1 (C_12, n=13, use=None)
++ elm_light/elastic_diff_xs_direct/20007013@1.05 (C_12, n=14, use=None)
++ elm_light/elastic_diff_xs_direct/20007014@1.1 (C_12, n=14, use=None)
++ elm_light/elastic_diff_xs_direct/20007015@1.15 (C_12, n=14, use=None)
++ elm_light/elastic_diff_xs_direct/20007016@1.2 (C_12, n=14, use=None)
++ elm_light/elastic_diff_xs_direct/20007017@1.25 (C_12, n=14, use=None)
++ elm_light/elastic_diff_xs_direct/20007018@1.3 (C_12, n=13, use=None)
++ elm_light/elastic_diff_xs_direct/20007019@1.35 (C_12, n=14, use=None)
++ elm_light/elastic_diff_xs_direct/20007020@1.4 (C_12, n=14, use=None)
++ elm_light/elastic_diff_xs_direct/20007021@1.45 (C_12, n=14, use=None)
++ elm_light/elastic_diff_xs_direct/20007022@1.5 (C_12, n=14, use=None)
++ elm_light/elastic_diff_xs_direct/20007023@1.55 (C_12, n=14, use=None)
++ elm_light/elastic_diff_xs_direct/20007024@1.6 (C_12, n=14, use=None)
++ elm_light/elastic_diff_xs_direct/20007025@1.65 (C_12, n=14, use=None)
++ elm_light/elastic_diff_xs_direct/20007026@1.7 (C_12, n=13, use=None)
++ elm_light/elastic_diff_xs_direct/20007027@1.75 (C_12, n=14, use=None)
++ elm_light/elastic_diff_xs_direct/20007028@1.8 (C_12, n=14, use=None)
++ elm_light/elastic_diff_xs_direct/20007029@1.85 (C_12, n=14, use=None)
++ elm_light/elastic_diff_xs_direct/20007030@1.9 (C_12, n=13, use=None)
++ elm_light/elastic_diff_xs_direct/20007031@1.95 (C_12, n=12, use=None)
++ elm_light/elastic_diff_xs_direct/20007032@2 (C_12, n=14, use=None)
++ elm_light/elastic_diff_xs_direct/21123002@96 (C_12, n=7, use=None)
++ elm_light/elastic_diff_xs_direct/22075177@14.1 (C_12, n=16, use=None)
++ elm_light/elastic_diff_xs_direct/22075202@14.1 (Si_28, n=16, use=None)
++ elm_light/elastic_diff_xs_direct/D0294002@49.5 (Mg_24, n=45, use=None)
++ elm_light/elastic_diff_xs_direct/E0823003@60 (Si_28, n=30, use=None)
++ elm_light/elastic_diff_xs_direct/E0823004@55 (Si_28, n=32, use=None)
++ elm_light/elastic_diff_xs_direct/E0823005@50 (Si_28, n=30, use=None)
++ elm_light/elastic_diff_xs_direct/E0823006@45 (Si_28, n=31, use=None)
++ elm_light/neutron_total/10791002 (Mg_0, n=3632, use=True)
++ elm_light/neutron_total/10791010 (Mg_0, n=7153, use=True)
++ elm_light/neutron_total/12886002 (S_34, n=1799, use=False)
++ elm_light/neutron_total/20742002 (C_0, n=15970, use=True)
++ elm_light/neutron_total/20742003 (O_0, n=15971, use=True)
++ elm_light/neutron_total/22027002 (Si_0, n=5522, use=False)
++ elm_light/neutron_total/22075221 (C_0, n=1, use=True)
++ elm_light/neutron_total/23755003#2 (C_0, n=2795, use=True)
++ elm_light/neutron_total/23755004#2 (O_0, n=230, use=True)
++ elm_light/neutron_total/23755005#2 (Ne_0, n=493, use=True)
++ elm_light/proton_reaction/O0475002 (C_12, n=1, use=False)
++ elm_light/proton_reaction/O0732002 (C_12, n=1, use=False)
++ elm_light/proton_reaction/O0741003 (C_0, n=2, use=True)
++ elm_light/proton_reaction_direct/O0475002 (C_12, n=1, use=False)
++ elm_light/proton_reaction_direct/O0732002 (C_12, n=1, use=False)
++ elm_light/proton_reaction_direct/O0741003 (C_0, n=2, use=True)
++ kduq/neutron_elastic/21123003@96 (Al_27, n=6, use=None)
++ kduq/neutron_elastic/21123006@96 (Cu_0, n=6, use=None)
++ kduq/neutron_elastic/21123007@96 (Cd_0, n=6, use=None)
++ kduq/neutron_elastic/21123008@96 (Pb_0, n=7, use=None)
++ kduq/neutron_total/10791002 (Mg_0, n=39, use=None)
++ kduq/proton_reaction/O0150002 (Ca_40, n=1, use=None)
++ kduq/proton_reaction/O0150003 (Fe_56, n=1, use=None)
++ kduq/proton_reaction/O0150007 (Sn_120, n=1, use=None)
++ kduq/proton_reaction/O0150008 (Pb_208, n=1, use=None)
++ kduq/proton_reaction/O0475003 (Al_27, n=1, use=None)
++ kduq/proton_reaction/O0475004 (Fe_0, n=1, use=None)
++ kduq/proton_reaction/O0475005 (Sn_0, n=1, use=None)
++ kduq/proton_reaction/O0475006 (Pb_0, n=1, use=None)
++ kduq/proton_reaction/O0732003 (Al_27, n=1, use=None)
++ kduq/proton_reaction/O0732004 (Fe_0, n=1, use=None)
++ kduq/proton_reaction/O0732005 (Sn_0, n=1, use=None)
++ kduq/proton_reaction/O0732006 (Pb_0, n=1, use=None)
++ kduq/proton_reaction/O0741004 (Al_27, n=2, use=None)
++ kduq/proton_reaction/O0741006 (Cu_0, n=2, use=None)
++ kduq/proton_reaction/O0741013 (Fe_0, n=2, use=None)
++ kduq/proton_reaction/O0741015 (Sn_0, n=2, use=None)
++ kduq/proton_reaction/O0741016 (Zr_0, n=2, use=None)
++ kduq/proton_reaction/O0741019 (Pb_0, n=1, use=None)
++ kduq/proton_reaction/O1948003 (Cu_0, n=1, use=None)
++ kduq_evaluated/neutron_elastic/21123003@96 (Al_27, n=6, use=None)
++ kduq_evaluated/neutron_elastic/21123006@96 (Cu_0, n=6, use=None)
++ kduq_evaluated/neutron_elastic/21123007@96 (Cd_0, n=6, use=None)
++ kduq_evaluated/neutron_elastic/21123008@96 (Pb_0, n=7, use=None)
++ kduq_evaluated/neutron_total/10791002 (Mg_0, n=39, use=None)
++ kduq_evaluated/proton_reaction/O0150002 (Ca_40, n=1, use=None)
++ kduq_evaluated/proton_reaction/O0150003 (Fe_56, n=1, use=None)
++ kduq_evaluated/proton_reaction/O0150007 (Sn_120, n=1, use=None)
++ kduq_evaluated/proton_reaction/O0150008 (Pb_208, n=1, use=None)
++ kduq_evaluated/proton_reaction/O0475003 (Al_27, n=1, use=None)
++ kduq_evaluated/proton_reaction/O0475004 (Fe_0, n=1, use=None)
++ kduq_evaluated/proton_reaction/O0475005 (Sn_0, n=1, use=None)
++ kduq_evaluated/proton_reaction/O0475006 (Pb_0, n=1, use=None)
++ kduq_evaluated/proton_reaction/O0732003 (Al_27, n=1, use=None)
++ kduq_evaluated/proton_reaction/O0732004 (Fe_0, n=1, use=None)
++ kduq_evaluated/proton_reaction/O0732005 (Sn_0, n=1, use=None)
++ kduq_evaluated/proton_reaction/O0732006 (Pb_0, n=1, use=None)
++ kduq_evaluated/proton_reaction/O0741004 (Al_27, n=2, use=None)
++ kduq_evaluated/proton_reaction/O0741006 (Cu_0, n=2, use=None)
++ kduq_evaluated/proton_reaction/O0741013 (Fe_0, n=2, use=None)
++ kduq_evaluated/proton_reaction/O0741015 (Sn_0, n=2, use=None)
++ kduq_evaluated/proton_reaction/O0741016 (Zr_0, n=2, use=None)
++ kduq_evaluated/proton_reaction/O0741019 (Pb_0, n=1, use=None)
++ kduq_evaluated/proton_reaction/O1948003 (Cu_0, n=1, use=None)
++ kduq_evaluated_direct/neutron_elastic/21123003@96 (Al_27, n=6, use=None)
++ kduq_evaluated_direct/neutron_elastic/21123006@96 (Cu_0, n=6, use=None)
++ kduq_evaluated_direct/neutron_elastic/21123007@96 (Cd_0, n=6, use=None)
++ kduq_evaluated_direct/neutron_elastic/21123008@96 (Pb_0, n=7, use=None)
++ kduq_evaluated_direct/neutron_total/10791002 (Mg_0, n=39, use=None)
++ kduq_evaluated_direct/proton_reaction/O0150002 (Ca_40, n=1, use=None)
++ kduq_evaluated_direct/proton_reaction/O0150003 (Fe_56, n=1, use=None)
++ kduq_evaluated_direct/proton_reaction/O0150007 (Sn_120, n=1, use=None)
++ kduq_evaluated_direct/proton_reaction/O0150008 (Pb_208, n=1, use=None)
++ kduq_evaluated_direct/proton_reaction/O0475003 (Al_27, n=1, use=None)
++ kduq_evaluated_direct/proton_reaction/O0475004 (Fe_0, n=1, use=None)
++ kduq_evaluated_direct/proton_reaction/O0475005 (Sn_0, n=1, use=None)
++ kduq_evaluated_direct/proton_reaction/O0475006 (Pb_0, n=1, use=None)
++ kduq_evaluated_direct/proton_reaction/O0732003 (Al_27, n=1, use=None)
++ kduq_evaluated_direct/proton_reaction/O0732004 (Fe_0, n=1, use=None)
++ kduq_evaluated_direct/proton_reaction/O0732005 (Sn_0, n=1, use=None)
++ kduq_evaluated_direct/proton_reaction/O0732006 (Pb_0, n=1, use=None)
++ kduq_evaluated_direct/proton_reaction/O0741004 (Al_27, n=2, use=None)
++ kduq_evaluated_direct/proton_reaction/O0741006 (Cu_0, n=2, use=None)
++ kduq_evaluated_direct/proton_reaction/O0741013 (Fe_0, n=2, use=None)
++ kduq_evaluated_direct/proton_reaction/O0741015 (Sn_0, n=2, use=None)
++ kduq_evaluated_direct/proton_reaction/O0741016 (Zr_0, n=2, use=None)
++ kduq_evaluated_direct/proton_reaction/O0741019 (Pb_0, n=1, use=None)
++ kduq_evaluated_direct/proton_reaction/O1948003 (Cu_0, n=1, use=None)
++ test/neutron_elastic/32673002@8.17 (Fe_0, n=11, use=None)
++ test_evaluated/neutron_elastic/32673002@8.17 (Fe_0, n=11, use=None)
+## changed: 592
+~ elm/neutron_total/10007015 (Sm_0): norm_components
+~ elm/neutron_total/10020005 (Pb_0): range None->[0.64, None]
+~ elm/neutron_total/10047021 (Ca_0): file Ca_40->Ca_0; range None->[2.56, None]; norm_components
+~ elm/neutron_total/10047034 (Ni_0): range None->[1.28, None]; norm_components
+~ elm/neutron_total/10047045 (Zr_0): range None->[0.471, None]; norm_components
+~ elm/neutron_total/10047047 (Mo_0): norm_components
+~ elm/neutron_total/10047055 (Sn_0): range None->[0.02, None]; norm_components
+~ elm/neutron_total/10047060 (Ba_0): norm_components
+~ elm/neutron_total/10047066 (Sm_0): norm_components
+~ elm/neutron_total/10047089 (Pb_0): range None->[0.64, None]; norm_components
+~ elm/neutron_total/10047091 (Pb_206): range None->[0.754, None]; norm_components
+~ elm/neutron_total/10047092 (Pb_208): range [1.5, None]->[1.28, None]; norm_components
+~ elm/neutron_total/10047102 (Ca_40): range None->[2.56, None]; norm_components
+~ elm/neutron_total/10047104 (Sr_0): norm_components
+~ elm/neutron_total/10069002 (Pb_0): range None->[0.64, None]; norm_components
+~ elm/neutron_total/10136002 (Ca_40): range None->[2.56, None]; norm_components
+~ elm/neutron_total/10136003 (Ca_40): range None->[2.56, None]; norm_components
+~ elm/neutron_total/10136004 (Ca_40): x n 666->438; y n 666->438; y_err n 666->438; range None->[2.56, None]; norm_components
+~ elm/neutron_total/10136005 (Ca_40): x n 727->436; y n 727->436; y_err n 727->436; range None->[2.56, None]; norm_components
+~ elm/neutron_total/10178002 (Ca_0): file Ca_40->Ca_0; x n 3536->1904; y n 3536->1904; y_err n 3536->1904; range None->[2.56, None]; norm_components
+~ elm/neutron_total/10225007 (Pb_0): range None->[0.64, None]; norm_components
+~ elm/neutron_total/10225008 (Pb_0): range None->[0.64, None]; norm_components
+~ elm/neutron_total/10225015 (Zr_0): range None->[3.26, None]; norm_components
+~ elm/neutron_total/10225016 (Zr_0): range None->[3.26, None]; norm_components
+~ elm/neutron_total/10225017 (Zr_0): range None->[0.471, None]; norm_components
+~ elm/neutron_total/10225018 (Zr_90): range None->[0.64, None]; norm_components
+~ elm/neutron_total/10225019 (Zr_90): range None->[0.64, None]; norm_components
+~ elm/neutron_total/10225020 (Zr_92): norm_components
+~ elm/neutron_total/10225023 (Ni_0): x n 370->308; y n 370->308; y_err n 370->308; range None->[1.28, None]; norm_components
+~ elm/neutron_total/10225024 (Ni_0): range None->[1.28, None]; norm_components
+~ elm/neutron_total/10277002 (Mo_92): norm_components
+~ elm/neutron_total/10277006 (Mo_94): norm_components
+~ elm/neutron_total/10277034 (Mo_0): norm_components
+~ elm/neutron_total/10338003 (Zr_0): range None->[0.471, None]; norm_components
+~ elm/neutron_total/10338004 (Zr_90): range None->[0.64, None]; norm_components
+~ elm/neutron_total/10342002 (Ni_0): x n 3658->1818; y n 3658->1818; y_err n 3658->1818; range None->[1.28, None]; norm_components
+~ elm/neutron_total/10342003 (Ni_0): x n 3658->1818; y n 3658->1818; y_err n 3658->1818; range None->[3.26, None]; norm_components
+~ elm/neutron_total/10377006 (Ca_0): file Ca_40->Ca_0; x n 3501->1192; y n 3501->1192; y_err n 3501->1192; range None->[2.56, None]; norm_components
+~ elm/neutron_total/10416002 (Ni_0): x n 3458->2866; y n 3458->2866; y_err n 3458->2866; range None->[1.28, None]; norm_components
+~ elm/neutron_total/10468002 (Zr_90): range None->[0.64, None]; norm_components
+~ elm/neutron_total/10468005 (Zr_92): norm_components
+~ elm/neutron_total/10524006 (Mo_92): norm_components
+~ elm/neutron_total/10593002 (Ni_0): range None->[1.28, None]; norm_components
+~ elm/neutron_total/10593006 (Ni_0): x n 548->9; y n 548->9; y_err n 548->9; range None->[1.28, None]; norm_components
+~ elm/neutron_total/10639005 (Sn_120): x n 9159->7802; y n 9159->7802; y_err n 9159->7802; range None->[0.04, None]; norm_components
+~ elm/neutron_total/10721002 (Ca_0): file Ca_40->Ca_0; x n 7709->1401; y n 7709->1401; y_err n 7709->1401; range None->[2.56, None]; composition isotopic->natural; norm_components
+~ elm/neutron_total/10817003 (Sn_120): range None->[0.04, None]
+~ elm/neutron_total/10817004 (Sn_122): range None->[0.08, None]
+~ elm/neutron_total/10817005 (Sn_124): range None->[2.56, None]
+~ elm/neutron_total/10817020 (Sn_0): range None->[0.02, None]
+~ elm/neutron_total/10896002 (Pb_206): x n 21940->14035; y n 21940->14035; y_err n 21940->14035; range [0.07, None]->[0.754, None]; norm_components
+~ elm/neutron_total/11039016 (Ca_0): file Ca_40->Ca_0; range None->[2.56, None]
+~ elm/neutron_total/11039018 (Ni_0): range None->[1.28, None]
+~ elm/neutron_total/11039025 (Sn_0): range None->[0.02, None]
+~ elm/neutron_total/11039031 (Pb_0): range None->[0.64, None]
+~ elm/neutron_total/11041007 (Zr_0): range None->[0.471, None]
+~ elm/neutron_total/11041008 (Pb_0): range None->[0.64, None]
+~ elm/neutron_total/11057013 (Ni_0): range None->[1.28, None]
+~ elm/neutron_total/11057015 (Zr_0): range None->[0.471, None]
+~ elm/neutron_total/11057017 (Sn_0): range None->[0.02, None]
+~ elm/neutron_total/11057020 (Pb_0): range None->[0.64, None]
+~ elm/neutron_total/11060010 (Zr_0): range None->[0.471, None]
+~ elm/neutron_total/11060011 (Pb_0): range None->[0.64, None]
+~ elm/neutron_total/11068011 (Zr_0): range None->[0.471, None]
+~ elm/neutron_total/11068012 (Pb_0): range None->[0.64, None]
+~ elm/neutron_total/11081011 (Pb_0): range None->[0.64, None]
+~ elm/neutron_total/11088013 (Pb_0): range None->[0.64, None]
+~ elm/neutron_total/11108014 (Ca_0): file Ca_40->Ca_0; range None->[2.56, None]
+~ elm/neutron_total/11108020 (Ni_0): range None->[1.28, None]
+~ elm/neutron_total/11108025 (Zr_0): range None->[0.471, None]
+~ elm/neutron_total/11108031 (Sn_0): range None->[0.02, None]
+~ elm/neutron_total/11108039 (Pb_0): range None->[0.64, None]
+~ elm/neutron_total/11121015 (Ba_0): norm_components
+~ elm/neutron_total/11136021 (Mo_0): norm_components
+~ elm/neutron_total/11136022 (Sn_0): range None->[0.02, None]; norm_components
+~ elm/neutron_total/11136024 (Pb_0): range None->[0.64, None]; norm_components
+~ elm/neutron_total/11146013 (Sn_0): range None->[0.02, None]
+~ elm/neutron_total/11146014 (Pb_0): range None->[0.64, None]
+~ elm/neutron_total/11155014 (Ni_0): range None->[1.28, None]
+~ elm/neutron_total/11155018 (Zr_0): range None->[0.471, None]
+~ elm/neutron_total/11155024 (Sn_0): range None->[0.02, None]
+~ elm/neutron_total/11155031 (Pb_0): range None->[0.64, None]
+~ elm/neutron_total/11174013 (Sn_0): range None->[0.02, None]
+~ elm/neutron_total/11174014 (Pb_0): range None->[0.64, None]
+~ elm/neutron_total/11175010 (Sn_0): range None->[0.02, None]
+~ elm/neutron_total/11175012 (Pb_0): range None->[0.64, None]
+~ elm/neutron_total/11176008 (Sn_0): range None->[0.02, None]
+~ elm/neutron_total/11176010 (Pb_0): range None->[0.64, None]
+~ elm/neutron_total/11177006 (Sn_0): range None->[0.02, None]
+~ elm/neutron_total/11177007 (Pb_0): range None->[0.64, None]
+~ elm/neutron_total/11178007 (Pb_0): range None->[0.64, None]; norm_components
+~ elm/neutron_total/11220020 (Zr_0): range None->[0.471, None]
+~ elm/neutron_total/11220025 (Sn_0): range None->[0.02, None]
+~ elm/neutron_total/11308010 (Ni_0): range None->[1.28, None]
+~ elm/neutron_total/11308017 (Sn_0): range None->[0.02, None]
+~ elm/neutron_total/11320003 (Ca_0): file Ca_40->Ca_0; range None->[2.56, None]
+~ elm/neutron_total/11320014 (Pb_0): range None->[0.64, None]
+~ elm/neutron_total/11327006 (Pb_0): x n 153->145; y n 153->145; y_err n 153->145; range None->[0.64, None]; norm_components
+~ elm/neutron_total/11377006 (Ca_0): file Ca_40->Ca_0; range None->[2.56, None]; norm_components
+~ elm/neutron_total/11378004 (Ca_0): file Ca_40->Ca_0; range None->[2.56, None]
+~ elm/neutron_total/11452012 (Zr_92): x n 117->10; y n 117->10; y_err n 117->10; norm_components
+~ elm/neutron_total/11452013 (Zr_94): x n 133->24; y n 133->24; y_err n 133->24; norm_components
+~ elm/neutron_total/11472007 (Pb_0): range None->[0.64, None]
+~ elm/neutron_total/11482008 (Pb_0): range None->[0.64, None]
+~ elm/neutron_total/11497016 (Zr_0): range None->[0.471, None]
+~ elm/neutron_total/11497021 (Sn_0): range None->[0.02, None]
+~ elm/neutron_total/11497028 (Pb_0): range None->[0.64, None]; norm_components
+~ elm/neutron_total/11497030 (Pb_206): default_use False->True; range None->[0.754, None]; composition unknown->enriched; norm_components
+~ elm/neutron_total/11505005 (Sn_0): range None->[0.02, None]
+~ elm/neutron_total/11505006 (Pb_0): range None->[0.64, None]
+~ elm/neutron_total/11514005 (Pb_0): range None->[0.64, None]
+~ elm/neutron_total/11522004 (Ca_0): file Ca_40->Ca_0; range None->[2.56, None]; norm_components
+~ elm/neutron_total/11522009 (Pb_0): range None->[0.64, None]; norm_components
+~ elm/neutron_total/11540007 (Sn_0): range None->[0.02, None]; norm_components
+~ elm/neutron_total/11572020 (Ni_0): range None->[1.28, None]
+~ elm/neutron_total/11612003 (Ca_0): file Ca_40->Ca_0; range None->[2.56, None]; norm_components
+~ elm/neutron_total/11617008 (Ca_0): file Ca_40->Ca_0; range None->[2.56, None]
+~ elm/neutron_total/11617028 (Zr_0): range None->[0.471, None]
+~ elm/neutron_total/11618006 (Ca_0): file Ca_40->Ca_0; range None->[2.56, None]; norm_components
+~ elm/neutron_total/11621004 (Ca_0): file Ca_40->Ca_0; range None->[2.56, None]
+~ elm/neutron_total/11733013 (Pb_0): range None->[0.64, None]
+~ elm/neutron_total/11781007 (Mo_0): x n 41->34; y n 41->34; y_err n 41->34; norm_components
+~ elm/neutron_total/11781008 (Mo_0): norm_components
+~ elm/neutron_total/11781013 (Sn_0): range None->[0.02, None]; norm_components
+~ elm/neutron_total/11794004 (Pb_0): range None->[0.64, None]
+~ elm/neutron_total/11794007 (Pb_206): default_use False->True; range None->[0.754, None]; composition unknown->enriched
+~ elm/neutron_total/11904003 (Mo_0): norm_components
+~ elm/neutron_total/12191006 (Pb_206): range None->[0.754, None]; norm_components
+~ elm/neutron_total/12191010 (Pb_208): x n 4->3; y n 4->3; y_err n 4->3; range [1.5, None]->[1.28, None]; norm_components
+~ elm/neutron_total/12200003 (Pb_0): x n 83->78; y n 83->78; y_err n 83->78; range None->[0.64, None]; norm_components
+~ elm/neutron_total/12215003 (Pb_208): range [1.5, None]->[1.28, None]; norm_components
+~ elm/neutron_total/12227004 (Ni_0): x n 15->9; y n 15->9; y_err n 15->9; range None->[1.28, None]; norm_components
+~ elm/neutron_total/12524018 (Ca_0): file Ca_40->Ca_0; range None->[2.56, None]
+~ elm/neutron_total/12524024 (Ni_0): range None->[1.28, None]
+~ elm/neutron_total/12524032 (Zr_0): range None->[0.471, None]
+~ elm/neutron_total/12524038 (Sn_0): range None->[0.02, None]
+~ elm/neutron_total/12524052 (Pb_0): range None->[0.64, None]
+~ elm/neutron_total/12524053 (Pb_206): range None->[0.754, None]
+~ elm/neutron_total/12791002 (Sn_116): norm_components
+~ elm/neutron_total/12791003 (Sn_118): norm_components
+~ elm/neutron_total/12791004 (Sn_120): range None->[0.04, None]; norm_components
+~ elm/neutron_total/12791005 (Sn_122): range None->[0.08, None]; norm_components
+~ elm/neutron_total/12791006 (Sn_124): x n 38->23; y n 38->23; y_err n 38->23; range None->[2.56, None]; norm_components
+~ elm/neutron_total/12839007 (Pb_0): range None->[0.64, None]
+~ elm/neutron_total/12853013 (Zr_0): x n 20->19; y n 20->19; y_err n 20->19; range None->[0.471, None]; norm_components
+~ elm/neutron_total/12853014 (Zr_0): range None->[3.26, None]; norm_components
+~ elm/neutron_total/12853015 (Zr_0): range None->[0.471, None]; norm_components
+~ elm/neutron_total/12853016 (Zr_0): range None->[3.26, None]; norm_components
+~ elm/neutron_total/12853020 (Mo_0): norm_components
+~ elm/neutron_total/12853021 (Mo_0): norm_components
+~ elm/neutron_total/12853022 (Mo_0): norm_components
+~ elm/neutron_total/12853023 (Mo_0): norm_components
+~ elm/neutron_total/12853041 (Sn_0): range None->[0.02, None]; norm_components
+~ elm/neutron_total/12853042 (Sn_0): range None->[0.02, None]; norm_components
+~ elm/neutron_total/12853043 (Sn_0): range None->[0.02, None]; norm_components
+~ elm/neutron_total/12882007 (Ca_0): file Ca_40->Ca_0; range None->[2.56, None]; norm_components
+~ elm/neutron_total/12882010 (Ni_0): range None->[1.28, None]; norm_components
+~ elm/neutron_total/12882012 (Mo_0): norm_components
+~ elm/neutron_total/12882013 (Sn_0): range None->[0.02, None]; norm_components
+~ elm/neutron_total/12882015 (Pb_0): range None->[0.64, None]; norm_components
+~ elm/neutron_total/12916003 (Ca_0): file Ca_40->Ca_0; range None->[2.56, None]
+~ elm/neutron_total/12940004 (Zr_0): x n 5749->581; y n 5749->581; y_err n 5749->581; range None->[0.471, None]; norm_components
+~ elm/neutron_total/12940005 (Zr_0): x n 6897->721; y n 6897->721; y_err n 6897->721; range None->[0.471, None]; norm_components
+~ elm/neutron_total/12940006 (Zr_0): x n 6752->715; y n 6752->715; y_err n 6752->715; range None->[0.471, None]; norm_components
+~ elm/neutron_total/12940007 (Zr_0): x n 5262->625; y n 5262->625; y_err n 5262->625; range None->[0.471, None]; norm_components
+~ elm/neutron_total/12940008 (Zr_0): x n 2840->341; y n 2840->341; y_err n 2840->341; range None->[0.471, None]; norm_components
+~ elm/neutron_total/12940009 (Zr_0): x n 1632->128; y n 1632->128; y_err n 1632->128; range None->[0.471, None]; norm_components
+~ elm/neutron_total/12981002 (Ca_40): range None->[2.56, None]
+~ elm/neutron_total/13148002 (Sn_122): x n 4751->3701; y n 4751->3701; y_err n 4751->3701; range None->[0.08, None]; norm_components
+~ elm/neutron_total/13569010 (Ca_40): range None->[2.56, None]; norm_components
+~ elm/neutron_total/13569012 (Zr_90): range None->[0.64, None]; norm_components
+~ elm/neutron_total/13569014 (Sn_0): range None->[0.02, None]; norm_components
+~ elm/neutron_total/13569018 (Pb_208): range [1.5, None]->[1.28, None]; norm_components
+~ elm/neutron_total/13587003 (Sm_144): x n 256->199; y n 256->199; y_err n 256->199; default_use True->False; range None->[3.0, None]; norm_components
+~ elm/neutron_total/13587007 (Sm_144): x n 2972->2784; y n 2972->2784; y_err n 2972->2784; default_use True->False; range None->[3.0, None]; norm_components
+~ elm/neutron_total/13587008 (Sm_144): x n 7542->7288; y n 7542->7288; y_err n 7542->7288; default_use True->False; range None->[3.0, None]; norm_components
+~ elm/neutron_total/13587009 (Sm_144): x n 8512->8265; y n 8512->8265; y_err n 8512->8265; default_use True->False; range None->[3.0, None]; norm_components
+~ elm/neutron_total/13587010 (Sm_0): norm_components
+~ elm/neutron_total/13732002 (Pb_208): x n 3695->2580; y n 3695->2580; y_err n 3695->2580; range [1.5, None]->[1.28, None]; norm_components
+~ elm/neutron_total/13735002 (Pb_208): x n 13040->9111; y n 13040->9111; y_err n 13040->9111; range [1.5, None]->[1.28, None]; norm_components
+~ elm/neutron_total/13736002 (Zr_90): x n 2823->291; y n 2823->291; y_err n 2823->291; range None->[0.64, None]; norm_components
+~ elm/neutron_total/13736003 (Zr_90): x n 7481->1972; y n 7481->1972; y_err n 7481->1972; range None->[0.64, None]; norm_components
+~ elm/neutron_total/13742002 (Sr_88): x n 1758->203; y n 1758->203; y_err n 1758->203; default_use True->False; range None->[3.0, None]; norm_components
+~ elm/neutron_total/13753014 (Ca_0): file Ca_40->Ca_0; range None->[2.56, None]; norm_components
+~ elm/neutron_total/13753021 (Ni_0): range None->[1.28, None]; norm_components
+~ elm/neutron_total/13753023 (Mo_0): norm_components
+~ elm/neutron_total/13753028 (Pb_0): range None->[0.64, None]; norm_components
+~ elm/neutron_total/13850005 (Ni_0): range None->[1.28, None]
+~ elm/neutron_total/13850010 (Pb_0): range None->[0.64, None]
+~ elm/neutron_total/13852008 (Pb_206): x n 54->50; y n 54->50; y_err n 54->50; range None->[0.754, None]; composition enriched->isotopic; norm_components
+~ elm/neutron_total/14121002 (Sn_116): x n 30->28; y n 30->28; y_err n 30->28; norm_components
+~ elm/neutron_total/14194002 (Sn_0): range None->[0.02, None]; norm_components
+~ elm/neutron_total/14261002 (Sr_86): x n 6625->5113; y n 6625->5113; y_err n 6625->5113; norm_components
+~ elm/neutron_total/14261003 (Sr_86): x n 7431->5523; y n 7431->5523; y_err n 7431->5523; norm_components
+~ elm/neutron_total/14269003 (Ca_48): range None->[3.0, None]
+~ elm/neutron_total/14269004 (Ca_0): file Ca_40->Ca_0; range None->[2.56, None]
+~ elm/neutron_total/14576008 (Zr_0): range None->[0.471, None]; norm_components
+~ elm/neutron_total/14576009 (Zr_0): range None->[0.471, None]; norm_components
+~ elm/neutron_total/14576010 (Zr_0): range None->[0.471, None]; norm_components
+~ elm/neutron_total/14576011 (Zr_0): range None->[0.471, None]; norm_components
+~ elm/neutron_total/14661002 (Sn_0): range None->[0.02, None]; norm_components
+~ elm/neutron_total/14661003 (Sn_124): range None->[2.56, None]; norm_components
+~ elm/neutron_total/14661004 (Sn_112): range None->[3.89, None]; norm_components
+~ elm/neutron_total/14661006 (Ni_64): range None->[3.25, None]; norm_components
+~ elm/neutron_total/14661008 (Ni_0): range None->[1.28, None]; norm_components
+~ elm/neutron_total/14661015 (Pb_0): range None->[0.64, None]; norm_components
+~ elm/neutron_total/20204007 (Pb_0): range None->[0.64, None]
+~ elm/neutron_total/20359007 (Pb_0): range None->[0.64, None]
+~ elm/neutron_total/20418006 (Sm_0): norm_components
+~ elm/neutron_total/20456007 (Mo_0): norm_components
+~ elm/neutron_total/20479004 (Pb_0): range None->[0.64, None]; norm_components
+~ elm/neutron_total/20480013 (Ni_0): x n 273->135; y n 273->135; y_err n 273->135; range None->[1.28, None]; norm_components
+~ elm/neutron_total/20480014 (Ni_0): x n 22->11; y n 22->11; y_err n 22->11; range None->[1.28, None]; norm_components
+~ elm/neutron_total/20480015 (Ni_0): range None->[1.28, None]; norm_components
+~ elm/neutron_total/20664004 (Pb_0): range None->[0.64, None]; norm_components
+~ elm/neutron_total/21040002 (Ca_0): file Ca_40->Ca_0; range None->[2.56, None]; norm_components
+~ elm/neutron_total/21044003 (Ca_0): file Ca_40->Ca_0; range None->[2.56, None]
+~ elm/neutron_total/21063005 (Ca_0): file Ca_40->Ca_0; range None->[2.56, None]
+~ elm/neutron_total/21063006 (Ca_0): file Ca_40->Ca_0; range None->[2.56, None]
+~ elm/neutron_total/21103007 (Pb_0): range None->[0.64, None]
+~ elm/neutron_total/21103009 (Pb_0): range None->[0.64, None]
+~ elm/neutron_total/21257005 (Ca_0): file Ca_40->Ca_0; range None->[2.56, None]
+~ elm/neutron_total/21263008 (Pb_0): range None->[0.64, None]
+~ elm/neutron_total/21378007 (Pb_0): range None->[0.64, None]
+~ elm/neutron_total/21947002#1 (Ni_0): x n 17->4; y n 17->4; y_err n 17->4; range None->[1.28, None]; norm_components
+~ elm/neutron_total/21947002#2 (Ni_0): x n 15->4; y n 15->4; y_err n 15->4; range None->[1.28, None]; norm_components
+~ elm/neutron_total/22117013 (Pb_0): range None->[0.64, None]
+~ elm/neutron_total/30037005 (Ni_0): range None->[1.28, None]
+~ elm/neutron_total/30037009 (Zr_0): range None->[0.471, None]
+~ elm/neutron_total/30037011 (Sn_0): range None->[0.02, None]
+~ elm/neutron_total/30037014 (Pb_0): range None->[0.64, None]
+~ elm/neutron_total/30049003 (Pb_0): range None->[0.64, None]
+~ elm/neutron_total/30113014 (Ca_0): file Ca_40->Ca_0; range None->[2.56, None]
+~ elm/neutron_total/30134003 (Zr_0): range None->[0.471, None]; norm_components
+~ elm/neutron_total/30141005 (Ca_0): file Ca_40->Ca_0; range None->[2.56, None]
+~ elm/neutron_total/30141007 (Ni_0): range None->[1.28, None]
+~ elm/neutron_total/30141015 (Pb_0): range None->[0.64, None]
+~ elm/neutron_total/30201003 (Ca_40): range None->[2.56, None]; norm_components
+~ elm/neutron_total/30764007 (Pb_0): range None->[0.64, None]
+~ elm/neutron_total/31318003 (Pb_0): range None->[0.64, None]
+~ elm/neutron_total/31468006 (Ni_0): range None->[1.28, None]
+~ elm/neutron_total/31807007 (Pb_0): range None->[0.64, None]
+~ elm/neutron_total/32825003 (Pb_0): range None->[0.64, None]; norm_components
+~ elm/neutron_total/40075008#1 (Pb_208): default_use False->True; range [1.5, None]->[1.28, None]; composition unknown->isotopic; norm_components
+~ elm/neutron_total/40082011 (Ni_0): x n 13->9; y n 13->9; y_err n 13->9; range None->[1.28, None]; norm_components
+~ elm/neutron_total/40082015 (Zr_0): x n 9->4; y n 9->4; y_err n 9->4; range None->[0.471, None]; norm_components
+~ elm/neutron_total/40082017 (Mo_0): norm_components
+~ elm/neutron_total/40082020 (Pb_0): range None->[0.64, None]; norm_components
+~ elm/neutron_total/40302009 (Sm_144): range None->[3.0, None]
+~ elm/neutron_total/40307019#1 (Sn_0): range None->[0.02, None]
+~ elm/neutron_total/40307021#1 (Pb_0): range None->[0.64, None]
+~ elm/neutron_total/40559004 (Sn_0): range None->[0.02, None]
+~ elm/neutron_total/40559006 (Ni_0): range None->[1.28, None]
+~ elm/neutron_total/40582002 (Pb_206): range None->[0.754, None]
+~ elm/neutron_total/40617002 (Mo_92): norm_components
+~ elm/neutron_total/40617005 (Zr_90): range None->[0.64, None]; norm_components
+~ elm/neutron_total/40617007 (Zr_92): norm_components
+~ elm/neutron_total/40617008 (Zr_94): norm_components
+~ elm/neutron_total/40709008 (Sn_0): range None->[0.02, None]
+~ elm/neutron_total/40709009 (Pb_0): range None->[0.64, None]
+~ elm/neutron_total/40813018 (Sn_112): range None->[3.89, None]
+~ elm/neutron_total/40813023 (Sn_120): range None->[0.04, None]
+~ elm/neutron_total/40813024 (Sn_122): range None->[0.08, None]
+~ elm/neutron_total/40813025 (Sn_124): range None->[2.56, None]
+~ elm/neutron_total/40813035 (Pb_206): range None->[0.754, None]
+~ elm/neutron_total/40813037 (Pb_208): range [1.5, None]->[1.28, None]
+~ elm/neutron_total/40813042 (Ni_64): range None->[3.25, None]
+~ elm/neutron_total/40813043 (Ni_0): range None->[1.28, None]
+~ elm/neutron_total/40813046 (Sn_0): range None->[0.02, None]
+~ elm/neutron_total/40813050 (Pb_0): range None->[0.64, None]
+~ elm/neutron_total/40932003 (Mo_0): x n 18->17; y n 18->17; y_err n 18->17; norm_components
+~ elm/neutron_total/40935005 (Zr_90): default_use False->True; range None->[0.64, None]; composition unknown->isotopic; norm_components
+~ elm/neutron_total/40935007 (Zr_92): default_use False->True; composition unknown->isotopic; norm_components
+~ elm/neutron_total/40935008 (Zr_94): default_use False->True; composition unknown->isotopic; norm_components
+~ elm/neutron_total/41005027 (Sn_116): default_use False->True; composition unknown->isotopic; norm_components
+~ elm/neutron_total/41005028 (Sn_118): default_use False->True; composition unknown->isotopic; norm_components
+~ elm/neutron_total/41005029 (Sn_120): default_use False->True; range None->[0.04, None]; composition unknown->isotopic; norm_components
+~ elm/neutron_total/41005030 (Sn_122): default_use False->True; range None->[0.08, None]; composition unknown->isotopic; norm_components
+~ elm/neutron_total/41005031 (Sn_124): x n 15->8; y n 15->8; y_err n 15->8; default_use False->True; range None->[2.56, None]; composition unknown->isotopic; norm_components
+~ elm/neutron_total/41307003#1 (Pb_208): default_use False->True; range [1.5, None]->[1.28, None]; composition unknown->isotopic
+~ elm/neutron_total/41307003#2 (Pb_208): default_use False->True; range [1.5, None]->[1.28, None]; composition unknown->isotopic
+~ elm/neutron_total/41311012 (Pb_0): range None->[0.64, None]
+~ elm/neutron_total/41518002 (Pb_0): range None->[0.64, None]; norm_components
+~ elm/neutron_total_holdout/13753029 (Th_232): norm_components
+~ elm/neutron_total_holdout/13753030 (U_238): norm_components
+~ elm/neutron_total_holdout/21103008 (U_0): file U_238->U_0
+~ elm/proton_reaction/C0424002 (Sn_112): composition enriched->isotopic
+~ elm/proton_reaction/D0356003 (Ca_0): file Ca_40->Ca_0
+~ elm/proton_reaction/D0533006 (Ca_0): file Ca_40->Ca_0
+~ elm/proton_reaction/O0340007 (Ca_0): file Ca_40->Ca_0
+~ elm/proton_reaction/O0579006 (Ca_0): file Ca_40->Ca_0
+~ elm/proton_reaction_direct/C0424002 (Sn_112): composition enriched->isotopic
+~ elm/proton_reaction_direct/D0356003 (Ca_0): file Ca_40->Ca_0
+~ elm/proton_reaction_direct/D0533006 (Ca_0): file Ca_40->Ca_0
+~ elm/proton_reaction_direct/O0340007 (Ca_0): file Ca_40->Ca_0
+~ elm/proton_reaction_direct/O0579006 (Ca_0): file Ca_40->Ca_0
+~ elm_light/neutron_total/10012006 (Si_0): file Si_28->Si_0
+~ elm_light/neutron_total/10033002 (C_0): file C_12->C_0; norm_components
+~ elm_light/neutron_total/10037011 (C_0): file C_12->C_0; composition isotopic->natural
+~ elm_light/neutron_total/10047011 (O_0): file O_16->O_0; composition isotopic->natural
+~ elm_light/neutron_total/10047014 (Mg_0): norm_components
+~ elm_light/neutron_total/10047016 (Si_0): file Si_28->Si_0; norm_components
+~ elm_light/neutron_total/10047018 (S_0): file S_32->S_0; norm_components
+~ elm_light/neutron_total/10047101 (C_0): file C_12->C_0
+~ elm_light/neutron_total/10050002 (C_0): file C_12->C_0; norm_components
+~ elm_light/neutron_total/10070002 (Si_0): file Si_28->Si_0; norm_components
+~ elm_light/neutron_total/10122003 (C_0): file C_12->C_0; norm_components
+~ elm_light/neutron_total/10177002 (O_0): file O_16->O_0
+~ elm_light/neutron_total/10225002 (C_0): file C_12->C_0; norm_components
+~ elm_light/neutron_total/10225003 (C_0): file C_12->C_0; norm_components
+~ elm_light/neutron_total/10225004 (C_0): file C_12->C_0; norm_components
+~ elm_light/neutron_total/10230003 (C_0): file C_12->C_0
+~ elm_light/neutron_total/10230005 (O_0): file O_16->O_0
+~ elm_light/neutron_total/10230008 (Si_0): file Si_28->Si_0
+~ elm_light/neutron_total/10338002 (C_0): file C_12->C_0; norm_components
+~ elm_light/neutron_total/10377002 (C_0): file C_12->C_0; norm_components
+~ elm_light/neutron_total/10377003 (O_0): file O_16->O_0
+~ elm_light/neutron_total/10377005 (Si_0): file Si_28->Si_0; norm_components
+~ elm_light/neutron_total/10379004 (C_0): file C_12->C_0
+~ elm_light/neutron_total/10379005 (C_0): file C_12->C_0
+~ elm_light/neutron_total/10379006 (C_0): file C_12->C_0
+~ elm_light/neutron_total/10395002 (C_0): file C_12->C_0; norm_components
+~ elm_light/neutron_total/10474003 (C_0): file C_12->C_0; norm_components
+~ elm_light/neutron_total/10884005 (C_12): norm_components
+~ elm_light/neutron_total/10888004 (C_0): file C_12->C_0
+~ elm_light/neutron_total/10935010 (C_0): file C_12->C_0; norm_components
+~ elm_light/neutron_total/11031003 (C_0): file C_12->C_0
+~ elm_light/neutron_total/11039007 (C_0): file C_12->C_0
+~ elm_light/neutron_total/11039009 (O_0): file O_16->O_0
+~ elm_light/neutron_total/11039014 (S_0): file S_32->S_0
+~ elm_light/neutron_total/11041004 (C_0): file C_12->C_0
+~ elm_light/neutron_total/11048010 (C_0): file C_12->C_0; norm_components
+~ elm_light/neutron_total/11053004 (C_0): file C_12->C_0
+~ elm_light/neutron_total/11053006 (O_0): file O_16->O_0
+~ elm_light/neutron_total/11057005 (C_0): file C_12->C_0
+~ elm_light/neutron_total/11057006 (O_0): file O_16->O_0
+~ elm_light/neutron_total/11059003 (C_0): file C_12->C_0
+~ elm_light/neutron_total/11060004 (C_0): file C_12->C_0
+~ elm_light/neutron_total/11060005 (O_0): file O_16->O_0
+~ elm_light/neutron_total/11060007 (Si_0): file Si_28->Si_0
+~ elm_light/neutron_total/11060008 (S_0): file S_32->S_0
+~ elm_light/neutron_total/11060015 (O_0): file O_16->O_0
+~ elm_light/neutron_total/11068004 (C_0): file C_12->C_0
+~ elm_light/neutron_total/11068007 (Si_0): file Si_28->Si_0
+~ elm_light/neutron_total/11074008 (C_0): file C_12->C_0
+~ elm_light/neutron_total/11074009 (O_0): file O_16->O_0
+~ elm_light/neutron_total/11074012 (S_0): file S_32->S_0
+~ elm_light/neutron_total/11080003 (C_0): file C_12->C_0; norm_components
+~ elm_light/neutron_total/11081005 (C_0): file C_12->C_0
+~ elm_light/neutron_total/11081007 (O_0): file O_16->O_0
+~ elm_light/neutron_total/11081009 (Ar_0): file Ar_40->Ar_0
+~ elm_light/neutron_total/11088004 (C_0): file C_12->C_0
+~ elm_light/neutron_total/11088005 (O_0): file O_16->O_0
+~ elm_light/neutron_total/11088007 (Si_0): file Si_28->Si_0
+~ elm_light/neutron_total/11093006 (C_0): file C_12->C_0
+~ elm_light/neutron_total/11093008 (O_0): file O_16->O_0
+~ elm_light/neutron_total/11106003 (Ne_0): file Ne_20->Ne_0; norm_components
+~ elm_light/neutron_total/11106005 (Ar_0): file Ar_40->Ar_0; norm_components
+~ elm_light/neutron_total/11108007 (C_0): file C_12->C_0
+~ elm_light/neutron_total/11108009 (O_0): file O_16->O_0
+~ elm_light/neutron_total/11108013 (Si_0): file Si_28->Si_0
+~ elm_light/neutron_total/11136009 (Mg_0): norm_components
+~ elm_light/neutron_total/11136011 (Si_0): file Si_28->Si_0; norm_components
+~ elm_light/neutron_total/11136012 (S_0): file S_32->S_0; norm_components
+~ elm_light/neutron_total/11138003 (C_0): file C_12->C_0
+~ elm_light/neutron_total/11138004 (O_0): file O_16->O_0
+~ elm_light/neutron_total/11140003 (C_0): file C_12->C_0; norm_components
+~ elm_light/neutron_total/11141003 (C_0): file C_12->C_0; norm_components
+~ elm_light/neutron_total/11142005 (O_0): file O_16->O_0
+~ elm_light/neutron_total/11146006 (C_0): file C_12->C_0
+~ elm_light/neutron_total/11146008 (O_0): file O_16->O_0
+~ elm_light/neutron_total/11151003 (C_0): file C_12->C_0
+~ elm_light/neutron_total/11151005 (O_0): file O_16->O_0; composition isotopic->natural
+~ elm_light/neutron_total/11155007 (C_0): file C_12->C_0
+~ elm_light/neutron_total/11174007 (C_0): file C_12->C_0
+~ elm_light/neutron_total/11174009 (O_0): file O_16->O_0
+~ elm_light/neutron_total/11175006 (C_0): file C_12->C_0
+~ elm_light/neutron_total/11175007 (O_0): file O_16->O_0
+~ elm_light/neutron_total/11176005 (O_0): file O_16->O_0
+~ elm_light/neutron_total/11176012 (C_0): file C_12->C_0
+~ elm_light/neutron_total/11177003 (C_0): file C_12->C_0
+~ elm_light/neutron_total/11178004 (C_0): file C_12->C_0; norm_components
+~ elm_light/neutron_total/11221003 (C_0): file C_12->C_0
+~ elm_light/neutron_total/11244004 (C_0): file C_12->C_0; norm_components
+~ elm_light/neutron_total/11256010 (C_0): file C_12->C_0
+~ elm_light/neutron_total/11256011 (C_0): file C_12->C_0
+~ elm_light/neutron_total/11256012 (C_0): file C_12->C_0
+~ elm_light/neutron_total/11256017 (O_0): file O_16->O_0
+~ elm_light/neutron_total/11256018 (O_0): file O_16->O_0
+~ elm_light/neutron_total/11265003 (Mg_0): norm_components
+~ elm_light/neutron_total/11284002 (C_0): file C_12->C_0; norm_components
+~ elm_light/neutron_total/11284003 (C_0): file C_12->C_0; norm_components
+~ elm_light/neutron_total/11284004 (C_0): file C_12->C_0; norm_components
+~ elm_light/neutron_total/11284005 (C_0): file C_12->C_0; norm_components
+~ elm_light/neutron_total/11284006 (C_0): file C_12->C_0; norm_components
+~ elm_light/neutron_total/11288002 (C_0): file C_12->C_0; composition isotopic->natural
+~ elm_light/neutron_total/11294004 (Mg_0): norm_components
+~ elm_light/neutron_total/11319003 (C_0): file C_12->C_0; norm_components
+~ elm_light/neutron_total/11320002 (C_0): file C_12->C_0
+~ elm_light/neutron_total/11326002 (C_0): file C_12->C_0; composition isotopic->natural; norm_components
+~ elm_light/neutron_total/11327002 (C_0): file C_12->C_0; composition isotopic->natural; norm_components
+~ elm_light/neutron_total/11338002 (C_0): file C_12->C_0
+~ elm_light/neutron_total/11350010 (O_0): file O_16->O_0
+~ elm_light/neutron_total/11353002 (C_0): file C_12->C_0; norm_components
+~ elm_light/neutron_total/11460002 (Mg_0): norm_components
+~ elm_light/neutron_total/11473002 (Mg_0): norm_components
+~ elm_light/neutron_total/11493003 (Mg_0): norm_components
+~ elm_light/neutron_total/11497004 (Si_0): file Si_28->Si_0
+~ elm_light/neutron_total/11497005 (S_0): file S_32->S_0
+~ elm_light/neutron_total/11502002 (Mg_0): norm_components
+~ elm_light/neutron_total/11522002 (Mg_0): norm_components
+~ elm_light/neutron_total/11523002 (Mg_0): norm_components
+~ elm_light/neutron_total/11572005 (S_0): file S_32->S_0
+~ elm_light/neutron_total/11584002 (S_0): file S_32->S_0; norm_components
+~ elm_light/neutron_total/12069015 (C_0): file C_12->C_0
+~ elm_light/neutron_total/12524007 (C_0): file C_12->C_0; composition isotopic->natural
+~ elm_light/neutron_total/12524009 (O_0): file O_16->O_0; composition isotopic->natural
+~ elm_light/neutron_total/12524014 (Si_0): file Si_28->Si_0
+~ elm_light/neutron_total/12524059 (O_0): file O_16->O_0; composition isotopic->natural
+~ elm_light/neutron_total/12524060 (Si_0): file Si_28->Si_0
+~ elm_light/neutron_total/12524061 (S_0): file S_32->S_0
+~ elm_light/neutron_total/12640003 (C_0): file C_12->C_0; composition isotopic->natural
+~ elm_light/neutron_total/12641004 (C_0): file C_12->C_0
+~ elm_light/neutron_total/12641006 (O_0): file O_16->O_0
+~ elm_light/neutron_total/12644002 (C_0): file C_12->C_0; norm_components
+~ elm_light/neutron_total/12715003 (C_0): file C_12->C_0; norm_components
+~ elm_light/neutron_total/12791007 (C_0): file C_12->C_0; norm_components
+~ elm_light/neutron_total/12839003 (C_0): file C_12->C_0
+~ elm_light/neutron_total/12853002 (C_0): file C_12->C_0; norm_components
+~ elm_light/neutron_total/12882003 (C_0): file C_12->C_0; norm_components
+~ elm_light/neutron_total/12882004 (O_0): file O_16->O_0
+~ elm_light/neutron_total/12882006 (Si_0): file Si_28->Si_0; norm_components
+~ elm_light/neutron_total/12916002 (C_0): file C_12->C_0
+~ elm_light/neutron_total/13038003 (C_0): file C_12->C_0
+~ elm_light/neutron_total/13050006 (S_0): file S_32->S_0
+~ elm_light/neutron_total/13501002 (Ar_0): file Ar_40->Ar_0; norm_components
+~ elm_light/neutron_total/13501003 (Ar_0): file Ar_40->Ar_0; norm_components
+~ elm_light/neutron_total/13569003 (C_0): file C_12->C_0; norm_components
+~ elm_light/neutron_total/13569005 (O_0): file O_16->O_0; norm_components
+~ elm_light/neutron_total/13569009 (Si_0): file Si_28->Si_0; norm_components
+~ elm_light/neutron_total/13753007 (C_0): file C_12->C_0; norm_components
+~ elm_light/neutron_total/13753010 (Mg_0): norm_components
+~ elm_light/neutron_total/13753012 (S_0): file S_32->S_0; norm_components
+~ elm_light/neutron_total/13759004 (C_0): file C_12->C_0; norm_components
+~ elm_light/neutron_total/13761002 (C_0): file C_12->C_0; norm_components
+~ elm_light/neutron_total/13761003 (C_0): file C_12->C_0; norm_components
+~ elm_light/neutron_total/13766002 (Si_0): file Si_28->Si_0; norm_components
+~ elm_light/neutron_total/13766003 (Si_0): file Si_28->Si_0; range None->[3.26, None]; norm_components
+~ elm_light/neutron_total/13773002 (C_0): file C_12->C_0; norm_components
+~ elm_light/neutron_total/13794002 (C_0): file C_12->C_0; norm_components
+~ elm_light/neutron_total/13794005 (S_0): file S_32->S_0; norm_components
+~ elm_light/neutron_total/13850002 (C_0): file C_12->C_0; composition isotopic->natural
+~ elm_light/neutron_total/14031002 (C_0): file C_12->C_0; norm_components
+~ elm_light/neutron_total/14154002 (C_0): file C_12->C_0; norm_components
+~ elm_light/neutron_total/14170002 (Si_0): file Si_28->Si_0; composition isotopic->natural
+~ elm_light/neutron_total/14269002 (C_0): file C_12->C_0
+~ elm_light/neutron_total/14349005 (C_0): file C_12->C_0; norm_components
+~ elm_light/neutron_total/14349006 (C_0): file C_12->C_0; norm_components
+~ elm_light/neutron_total/14349007 (C_0): file C_12->C_0; norm_components
+~ elm_light/neutron_total/14356003 (C_0): file C_12->C_0; norm_components
+~ elm_light/neutron_total/14661009 (O_18): default_use False->True; norm 0.01->0.050990195135927854; norm_components
+~ elm_light/neutron_total/14661010 (O_0): file O_16->O_0; default_use False->True; norm 0.01->0.050990195135927854; norm_components
+~ elm_light/neutron_total/14661014 (C_0): file C_12->C_0; norm_components
+~ elm_light/neutron_total/14785003 (C_0): file C_12->C_0; norm_components
+~ elm_light/neutron_total/20170002 (O_0): file O_16->O_0
+~ elm_light/neutron_total/20171002 (Si_0): file Si_28->Si_0
+~ elm_light/neutron_total/20195006 (S_0): file S_32->S_0
+~ elm_light/neutron_total/20202003 (Ne_0): file Ne_20->Ne_0; norm_components
+~ elm_light/neutron_total/20204002 (C_0): file C_12->C_0
+~ elm_light/neutron_total/20240007 (C_0): file C_12->C_0
+~ elm_light/neutron_total/20261003 (Ne_20): norm_components
+~ elm_light/neutron_total/20288002 (C_0): file C_12->C_0
+~ elm_light/neutron_total/20288003 (O_0): file O_16->O_0
+~ elm_light/neutron_total/20292002 (Si_0): file Si_28->Si_0
+~ elm_light/neutron_total/20292008 (S_0): file S_32->S_0
+~ elm_light/neutron_total/20302002 (C_0): file C_12->C_0; norm_components
+~ elm_light/neutron_total/20302008 (C_0): file C_12->C_0; composition isotopic->natural; norm_components
+~ elm_light/neutron_total/20325002 (C_0): file C_12->C_0
+~ elm_light/neutron_total/20325003 (C_0): file C_12->C_0
+~ elm_light/neutron_total/20325006 (Si_0): file Si_28->Si_0
+~ elm_light/neutron_total/20325007 (Si_0): file Si_28->Si_0
+~ elm_light/neutron_total/20420003 (C_0): file C_12->C_0; norm_components
+~ elm_light/neutron_total/20480004 (C_0): file C_12->C_0; norm_components
+~ elm_light/neutron_total/20480006 (Si_0): file Si_28->Si_0; norm_components
+~ elm_light/neutron_total/20480007 (S_0): file S_32->S_0; norm_components
+~ elm_light/neutron_total/20662003 (Mg_24): norm_components
+~ elm_light/neutron_total/20907006 (C_0): file C_12->C_0
+~ elm_light/neutron_total/20907014 (O_0): file O_16->O_0; composition isotopic->natural
+~ elm_light/neutron_total/20909002 (C_0): file C_12->C_0; composition isotopic->natural; norm_components
+~ elm_light/neutron_total/20910004 (C_0): file C_12->C_0; composition isotopic->natural; norm_components
+~ elm_light/neutron_total/20955024 (Si_0): file Si_28->Si_0; norm_components
+~ elm_light/neutron_total/20973003 (Mg_0): norm_components
+~ elm_light/neutron_total/20973004 (Si_0): file Si_28->Si_0; norm_components
+~ elm_light/neutron_total/20978004 (Si_0): file Si_28->Si_0
+~ elm_light/neutron_total/20978006 (S_0): file S_32->S_0
+~ elm_light/neutron_total/21042005 (Si_0): file Si_28->Si_0; norm_components
+~ elm_light/neutron_total/21044002 (C_0): file C_12->C_0; composition isotopic->natural
+~ elm_light/neutron_total/21096002 (C_0): file C_12->C_0; composition isotopic->natural; norm_components
+~ elm_light/neutron_total/21103002 (C_0): file C_12->C_0; composition isotopic->natural
+~ elm_light/neutron_total/21168003 (S_0): file S_32->S_0; norm_components
+~ elm_light/neutron_total/21171004 (O_18): default_use False->True; composition unknown->isotopic
+~ elm_light/neutron_total/21221003 (S_0): file S_32->S_0
+~ elm_light/neutron_total/21257002 (C_0): file C_12->C_0; composition isotopic->natural
+~ elm_light/neutron_total/21263002 (O_0): file O_16->O_0
+~ elm_light/neutron_total/21263005 (S_0): file S_32->S_0
+~ elm_light/neutron_total/21364004 (C_0): file C_12->C_0; composition isotopic->natural; norm_components
+~ elm_light/neutron_total/21378003 (C_0): file C_12->C_0; composition isotopic->natural
+~ elm_light/neutron_total/21789003 (O_0): file O_16->O_0; composition isotopic->natural
+~ elm_light/neutron_total/21864003 (C_0): file C_12->C_0; composition isotopic->natural; norm_components
+~ elm_light/neutron_total/22072010 (Si_0): file Si_28->Si_0; norm_components
+~ elm_light/neutron_total/22117003 (C_0): file C_12->C_0
+~ elm_light/neutron_total/22117004 (O_0): file O_16->O_0
+~ elm_light/neutron_total/22184003 (C_0): file C_12->C_0; norm_components
+~ elm_light/neutron_total/22559005 (S_0): file S_32->S_0; norm_components
+~ elm_light/neutron_total/22573004 (C_0): file C_12->C_0; composition isotopic->natural
+~ elm_light/neutron_total/30049002 (C_0): file C_12->C_0
+~ elm_light/neutron_total/30050002 (S_0): file S_32->S_0
+~ elm_light/neutron_total/30113004 (C_0): file C_12->C_0; composition isotopic->natural
+~ elm_light/neutron_total/30113009 (Si_0): file Si_28->Si_0
+~ elm_light/neutron_total/30113011 (S_0): file S_32->S_0
+~ elm_light/neutron_total/30141003 (O_0): file O_16->O_0; composition isotopic->natural
+~ elm_light/neutron_total/30141004 (Ar_0): file Ar_40->Ar_0
+~ elm_light/neutron_total/30149002 (Si_0): file Si_28->Si_0
+~ elm_light/neutron_total/30173003 (C_0): file C_12->C_0
+~ elm_light/neutron_total/30297002 (C_0): file C_12->C_0; norm_components
+~ elm_light/neutron_total/30305002 (C_0): file C_12->C_0; composition isotopic->natural; norm_components
+~ elm_light/neutron_total/30410003 (O_0): file O_16->O_0; composition isotopic->natural
+~ elm_light/neutron_total/30764002 (C_0): file C_12->C_0; composition isotopic->natural
+~ elm_light/neutron_total/31457002 (C_0): file C_12->C_0; composition isotopic->natural; norm_components
+~ elm_light/neutron_total/31807002 (C_0): file C_12->C_0; composition isotopic->natural
+~ elm_light/neutron_total/31807004 (S_0): file S_32->S_0
+~ elm_light/neutron_total/31831003 (O_0): file O_16->O_0
+~ elm_light/neutron_total/31847003 (O_0): file O_16->O_0
+~ elm_light/neutron_total/31847005 (Si_0): file Si_28->Si_0
+~ elm_light/neutron_total/32807002 (C_0): file C_12->C_0; norm_components
+~ elm_light/neutron_total/32807003 (C_0): file C_12->C_0; norm_components
+~ elm_light/neutron_total/40082003 (Mg_0): norm_components
+~ elm_light/neutron_total/40082006 (S_0): file S_32->S_0; norm_components
+~ elm_light/neutron_total/40136027 (O_0): file O_16->O_0
+~ elm_light/neutron_total/40482002 (C_0): file C_12->C_0; composition isotopic->natural; norm_components
+~ elm_light/neutron_total/40709003 (C_0): file C_12->C_0
+~ elm_light/neutron_total/41250002 (C_0): file C_12->C_0
+~ elm_light/neutron_total/41250003 (S_0): file S_32->S_0
+~ elm_light/neutron_total/41382006 (C_0): file C_12->C_0; composition isotopic->natural; norm_components
+~ elm_light/proton_reaction/C1211002 (C_0): file C_12->C_0
+~ elm_light/proton_reaction/C1215002 (C_0): file C_12->C_0
+~ elm_light/proton_reaction/C1862002#1 (C_0): file C_12->C_0; composition isotopic->natural
+~ elm_light/proton_reaction/C1862002#2 (C_0): file C_12->C_0; composition isotopic->natural
+~ elm_light/proton_reaction/C1862004 (O_0): file O_16->O_0
+~ elm_light/proton_reaction/C1862005 (Si_0): file Si_28->Si_0
+~ elm_light/proton_reaction/D0356002 (C_0): file C_12->C_0
+~ elm_light/proton_reaction/D0533004 (C_0): file C_12->C_0
+~ elm_light/proton_reaction/D0536002 (C_0): file C_12->C_0
+~ elm_light/proton_reaction/O0213003 (C_0): file C_12->C_0
+~ elm_light/proton_reaction/O0247008 (C_0): file C_12->C_0; composition isotopic->natural
+~ elm_light/proton_reaction/O0247010 (O_0): file O_16->O_0; composition isotopic->natural
+~ elm_light/proton_reaction/O0325004 (C_0): file C_12->C_0
+~ elm_light/proton_reaction/O0325006 (Si_0): file Si_28->Si_0
+~ elm_light/proton_reaction/O0330002 (O_0): file O_16->O_0
+~ elm_light/proton_reaction/O0340003 (C_0): file C_12->C_0; composition isotopic->natural
+~ elm_light/proton_reaction/O0341002 (C_0): file C_12->C_0
+~ elm_light/proton_reaction/O0368002 (C_0): file C_12->C_0; composition isotopic->natural
+~ elm_light/proton_reaction/O0369002 (C_0): file C_12->C_0; composition isotopic->natural
+~ elm_light/proton_reaction/O0579003 (C_0): file C_12->C_0
+~ elm_light/proton_reaction/O0579004 (O_0): file O_16->O_0; composition isotopic->natural
+~ elm_light/proton_reaction/O0579005 (Si_0): file Si_28->Si_0
+~ elm_light/proton_reaction/O1946002 (C_0): file C_12->C_0; composition isotopic->natural
+~ elm_light/proton_reaction/O1947002 (C_0): file C_12->C_0; composition isotopic->natural
+~ elm_light/proton_reaction_direct/C1211002 (C_0): file C_12->C_0
+~ elm_light/proton_reaction_direct/C1215002 (C_0): file C_12->C_0; y max rel 0.000518; y_err max rel 0.00188
+~ elm_light/proton_reaction_direct/C1862002#1 (C_0): file C_12->C_0; y max rel 0.000299; y_err max rel 0.000666; composition isotopic->natural
+~ elm_light/proton_reaction_direct/C1862002#2 (C_0): file C_12->C_0; y max rel 0.000228; y_err max rel 0.00094; composition isotopic->natural
+~ elm_light/proton_reaction_direct/C1862004 (O_0): file O_16->O_0; y max rel 1.94e-05; y_err max rel 2.4e-05
+~ elm_light/proton_reaction_direct/C1862005 (Si_0): file Si_28->Si_0; y max rel 4.07e-05; y_err max rel 5.78e-06
+~ elm_light/proton_reaction_direct/D0356002 (C_0): file C_12->C_0
+~ elm_light/proton_reaction_direct/D0533004 (C_0): file C_12->C_0
+~ elm_light/proton_reaction_direct/D0536002 (C_0): file C_12->C_0; y max rel 0.000208; y_err max rel 4.17e-05
+~ elm_light/proton_reaction_direct/O0213003 (C_0): file C_12->C_0
+~ elm_light/proton_reaction_direct/O0247008 (C_0): file C_12->C_0; composition isotopic->natural
+~ elm_light/proton_reaction_direct/O0247010 (O_0): file O_16->O_0; composition isotopic->natural
+~ elm_light/proton_reaction_direct/O0325004 (C_0): file C_12->C_0; y max rel 0.000148; y_err max rel 0.000276
+~ elm_light/proton_reaction_direct/O0325006 (Si_0): file Si_28->Si_0; y max rel 5.4e-06; y_err max rel 4.84e-08
+~ elm_light/proton_reaction_direct/O0330002 (O_0): file O_16->O_0; y max rel 3.87e-05; y_err max rel 5.13e-05
+~ elm_light/proton_reaction_direct/O0340003 (C_0): file C_12->C_0; composition isotopic->natural
+~ elm_light/proton_reaction_direct/O0341002 (C_0): file C_12->C_0; y max rel 0.00556; y_err max rel 0.00721
+~ elm_light/proton_reaction_direct/O0368002 (C_0): file C_12->C_0; y max rel 0.000161; y_err max rel 0.000164; composition isotopic->natural
+~ elm_light/proton_reaction_direct/O0369002 (C_0): file C_12->C_0; y max rel 1.89e-05; y_err max rel 2.84e-06; composition isotopic->natural
+~ elm_light/proton_reaction_direct/O0579003 (C_0): file C_12->C_0
+~ elm_light/proton_reaction_direct/O0579004 (O_0): file O_16->O_0; composition isotopic->natural
+~ elm_light/proton_reaction_direct/O0579005 (Si_0): file Si_28->Si_0
+~ elm_light/proton_reaction_direct/O1946002 (C_0): file C_12->C_0; y max rel 0.00011; y_err max rel 9.97e-06; composition isotopic->natural
+~ elm_light/proton_reaction_direct/O1947002 (C_0): file C_12->C_0; composition isotopic->natural

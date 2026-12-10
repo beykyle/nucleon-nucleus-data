@@ -11,8 +11,8 @@
                 221.0
             ],
             "y": [
-                1.1730000000935397,
-                1.1870000000935397
+                1.173,
+                1.187
             ],
             "y_err": [
                 0.023,
@@ -28,20 +28,20 @@
                 1.187
             ],
             "compound_elastic": [
-                9.35397e-11,
-                9.35397e-11
+                0.0,
+                0.0
             ],
             "ce_fraction": [
-                7.974398976982097e-11,
-                7.880345408593091e-11
+                0.0,
+                0.0
             ],
             "talys_model": [
-                1.1514000000000002,
-                1.1514000000000002
+                null,
+                null
             ],
             "ce_fraction_model": [
-                8.123996873371546e-11,
-                8.123996873371546e-11
+                null,
+                null
             ],
             "y_err_before_compound": [
                 0.023,
@@ -57,7 +57,7 @@
             "restricted to the tabulated energy range 220.95-221.05 MeV, dropping 6 point(s)",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "derived from the kduq corpus",
-            "reaction (OM) = measured nonelastic + TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)",
+            "reaction (OM) = measured nonelastic: every point above 50 MeV, compound elastic set to 0 (CE / sigma_R <= 1.3e-5 there in every TALYS run, decision 10) (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)",
             "derived from the kduq_evaluated corpus"
         ]
     },
@@ -72,7 +72,7 @@
                 99.1
             ],
             "y": [
-                1.2920000001
+                1.292
             ],
             "y_err": [
                 0.036176
@@ -85,19 +85,182 @@
                 1.292
             ],
             "compound_elastic": [
-                9.999999999999999e-11
+                0.0
             ],
             "ce_fraction": [
-                7.739938080495355e-11
+                0.0
             ],
             "talys_model": [
-                1.3038399999999999
+                null
             ],
             "ce_fraction_model": [
-                7.669652718124923e-11
+                null
             ],
             "y_err_before_compound": [
                 0.036176
+            ],
+            "compound_uncertainty": 0.3
+        },
+        "corpus": "kduq_evaluated_direct",
+        "sector": "proton_reaction",
+        "projectile": "proton",
+        "target": "Sn-0",
+        "notes": [
+            "assigned a default normalisation uncertainty of 5%, none reported",
+            "derived from the kduq corpus",
+            "reaction (OM) = measured nonelastic: every point above 50 MeV, compound elastic set to 0 (CE / sigma_R <= 1.3e-5 there in every TALYS run, decision 10) (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)",
+            "derived from the kduq_evaluated corpus"
+        ]
+    },
+    {
+        "type": "CS",
+        "EXFORAccessionNumber": "O0475005",
+        "source": "V.Meyer, R.M.Eisberg, et al., Physical Review 117, 1334 (1960);  Data taken from the EXFOR database, file EXFOR O0475001 dated 1960, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "MeV",
+        "y_units": "b",
+        "data": {
+            "x": [
+                61.0
+            ],
+            "y": [
+                0.995
+            ],
+            "y_err": [
+                0.07
+            ],
+            "x_err": [
+                4.5
+            ],
+            "systematic_normalization_error": 0.05,
+            "y_measured": [
+                0.995
+            ],
+            "compound_elastic": [
+                0.0
+            ],
+            "ce_fraction": [
+                0.0
+            ],
+            "talys_model": [
+                null
+            ],
+            "ce_fraction_model": [
+                null
+            ],
+            "y_err_before_compound": [
+                0.07
+            ],
+            "compound_uncertainty": 0.3
+        },
+        "corpus": "kduq_evaluated_direct",
+        "sector": "proton_reaction",
+        "projectile": "proton",
+        "target": "Sn-0",
+        "notes": [
+            "assigned a default normalisation uncertainty of 5%, none reported",
+            "derived from the kduq corpus",
+            "reaction (OM) = measured nonelastic: every point above 50 MeV, compound elastic set to 0 (CE / sigma_R <= 1.3e-5 there in every TALYS run, decision 10) (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)",
+            "derived from the kduq_evaluated corpus"
+        ]
+    },
+    {
+        "type": "CS",
+        "EXFORAccessionNumber": "O0732005",
+        "source": "T.J.Gooding, Nuclear Physics 12, 241 (1959); Nucl. Phys. Congress, Paris 1958 , 420 (1958);  Data taken from the EXFOR database, file EXFOR O0732001 dated 1959, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "MeV",
+        "y_units": "b",
+        "data": {
+            "x": [
+                34.0
+            ],
+            "y": [
+                1.930000000100006
+            ],
+            "y_err": [
+                0.1
+            ],
+            "x_err": [
+                2.5
+            ],
+            "systematic_normalization_error": 0.05,
+            "y_measured": [
+                1.93
+            ],
+            "compound_elastic": [
+                1.00006e-10
+            ],
+            "ce_fraction": [
+                5.181658031088083e-11
+            ],
+            "talys_model": [
+                1.53194
+            ],
+            "ce_fraction_model": [
+                6.52806245675418e-11
+            ],
+            "y_err_before_compound": [
+                0.1
+            ],
+            "compound_uncertainty": 0.3
+        },
+        "corpus": "kduq_evaluated_direct",
+        "sector": "proton_reaction",
+        "projectile": "proton",
+        "target": "Sn-0",
+        "notes": [
+            "assigned a default normalisation uncertainty of 5%, none reported",
+            "derived from the kduq corpus",
+            "reaction (OM) = measured nonelastic + TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)",
+            "derived from the kduq_evaluated corpus"
+        ]
+    },
+    {
+        "type": "CS",
+        "EXFORAccessionNumber": "O0741015",
+        "source": "B.D.Wilkins, G.Igo, Physical Review 129, 2198 (1963);  Data taken from the EXFOR database, file EXFOR O0741001 dated 1963, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "MeV",
+        "y_units": "b",
+        "data": {
+            "x": [
+                9.99,
+                10.21
+            ],
+            "y": [
+                0.6100673146,
+                0.7230487792
+            ],
+            "y_err": [
+                0.0820000024866645,
+                0.08200000130577396
+            ],
+            "x_err": [
+                0.41,
+                0.41
+            ],
+            "systematic_normalization_error": 0.05,
+            "y_measured": [
+                0.61,
+                0.723
+            ],
+            "compound_elastic": [
+                6.73146e-05,
+                4.87792e-05
+            ],
+            "ce_fraction": [
+                0.00011035180327868853,
+                6.746777316735823e-05
+            ],
+            "talys_model": [
+                0.593047,
+                0.623127
+            ],
+            "ce_fraction_model": [
+                0.00011350634941244118,
+                7.828131344011734e-05
+            ],
+            "y_err_before_compound": [
+                0.082,
+                0.082
             ],
             "compound_uncertainty": 0.3
         },

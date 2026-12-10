@@ -6,27 +6,17 @@
         "x_units": "MeV",
         "y_units": "b",
         "data": {
-            "x": [
-                28.0
-            ],
-            "y": [
-                0.973
-            ],
-            "y_err": [
-                0.035
-            ],
-            "x_err": [
-                null
-            ],
+            "x": [28.0],
+            "y": [0.973],
+            "y_err": [0.035],
+            "x_err": [null],
             "systematic_normalization_error": 0.05
         },
         "corpus": "kduq",
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "Fe-0",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported"
-        ]
+        "notes": ["assigned a default normalisation uncertainty of 5%, none reported"]
     },
     {
         "type": "CS",
@@ -35,27 +25,17 @@
         "x_units": "MeV",
         "y_units": "b",
         "data": {
-            "x": [
-                15.8
-            ],
-            "y": [
-                0.956
-            ],
-            "y_err": [
-                0.099
-            ],
-            "x_err": [
-                null
-            ],
+            "x": [15.8],
+            "y": [0.956],
+            "y_err": [0.099],
+            "x_err": [null],
             "systematic_normalization_error": 0.05
         },
         "corpus": "kduq",
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "Fe-0",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported"
-        ]
+        "notes": ["assigned a default normalisation uncertainty of 5%, none reported"]
     },
     {
         "type": "CS",
@@ -64,27 +44,17 @@
         "x_units": "MeV",
         "y_units": "b",
         "data": {
-            "x": [
-                179.6
-            ],
-            "y": [
-                0.662
-            ],
-            "y_err": [
-                0.019
-            ],
-            "x_err": [
-                null
-            ],
+            "x": [179.6],
+            "y": [0.662],
+            "y_err": [0.019],
+            "x_err": [null],
             "systematic_normalization_error": 0.05
         },
         "corpus": "kduq",
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "Fe-0",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported"
-        ]
+        "notes": ["assigned a default normalisation uncertainty of 5%, none reported"]
     },
     {
         "type": "CS",
@@ -93,27 +63,17 @@
         "x_units": "MeV",
         "y_units": "b",
         "data": {
-            "x": [
-                8.8
-            ],
-            "y": [
-                0.68
-            ],
-            "y_err": [
-                0.05
-            ],
-            "x_err": [
-                null
-            ],
+            "x": [8.8],
+            "y": [0.68],
+            "y_err": [0.05],
+            "x_err": [null],
             "systematic_normalization_error": 0.05
         },
         "corpus": "kduq",
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "Fe-0",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported"
-        ]
+        "notes": ["assigned a default normalisation uncertainty of 5%, none reported"]
     },
     {
         "type": "CS",
@@ -122,32 +82,17 @@
         "x_units": "MeV",
         "y_units": "b",
         "data": {
-            "x": [
-                230.0,
-                230.0
-            ],
-            "y": [
-                0.683,
-                0.685
-            ],
-            "y_err": [
-                0.012,
-                0.013
-            ],
-            "x_err": [
-                null,
-                null
-            ],
+            "x": [230.0, 230.0],
+            "y": [0.683, 0.685],
+            "y_err": [0.012, 0.013],
+            "x_err": [null, null],
             "systematic_normalization_error": 0.05
         },
         "corpus": "kduq",
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "Fe-0",
-        "notes": [
-            "restricted to the tabulated energy range 229.95-230.05 MeV, dropping 6 point(s)",
-            "assigned a default normalisation uncertainty of 5%, none reported"
-        ]
+        "notes": ["restricted to the tabulated energy range 229.95-230.05 MeV, dropping 6 point(s)", "assigned a default normalisation uncertainty of 5%, none reported"]
     },
     {
         "type": "CS",
@@ -156,26 +101,73 @@
         "x_units": "MeV",
         "y_units": "b",
         "data": {
-            "x": [
-                98.7
-            ],
-            "y": [
-                0.747
-            ],
-            "y_err": [
-                0.020916
-            ],
-            "x_err": [
-                null
-            ],
+            "x": [98.7],
+            "y": [0.747],
+            "y_err": [0.020916],
+            "x_err": [null],
             "systematic_normalization_error": 0.05
         },
         "corpus": "kduq",
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "Fe-0",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported"
-        ]
+        "notes": ["assigned a default normalisation uncertainty of 5%, none reported"]
+    },
+    {
+        "type": "CS",
+        "EXFORAccessionNumber": "O0475004",
+        "source": "V.Meyer, R.M.Eisberg, et al., Physical Review 117, 1334 (1960);  Data taken from the EXFOR database, file EXFOR O0475001 dated 1960, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "MeV",
+        "y_units": "b",
+        "data": {
+            "x": [61.0],
+            "y": [0.617],
+            "y_err": [0.04],
+            "x_err": [4.5],
+            "systematic_normalization_error": 0.05
+        },
+        "corpus": "kduq",
+        "sector": "proton_reaction",
+        "projectile": "proton",
+        "target": "Fe-0",
+        "notes": ["assigned a default normalisation uncertainty of 5%, none reported"]
+    },
+    {
+        "type": "CS",
+        "EXFORAccessionNumber": "O0732004",
+        "source": "T.J.Gooding, Nuclear Physics 12, 241 (1959); Nucl. Phys. Congress, Paris 1958 , 420 (1958);  Data taken from the EXFOR database, file EXFOR O0732001 dated 1959, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "MeV",
+        "y_units": "b",
+        "data": {
+            "x": [34.0],
+            "y": [0.902],
+            "y_err": [0.072],
+            "x_err": [2.5],
+            "systematic_normalization_error": 0.05
+        },
+        "corpus": "kduq",
+        "sector": "proton_reaction",
+        "projectile": "proton",
+        "target": "Fe-0",
+        "notes": ["assigned a default normalisation uncertainty of 5%, none reported"]
+    },
+    {
+        "type": "CS",
+        "EXFORAccessionNumber": "O0741013",
+        "source": "B.D.Wilkins, G.Igo, Physical Review 129, 2198 (1963);  Data taken from the EXFOR database, file EXFOR O0741001 dated 1963, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "MeV",
+        "y_units": "b",
+        "data": {
+            "x": [9.97, 10.2],
+            "y": [0.747, 0.759],
+            "y_err": [0.047, 0.047],
+            "x_err": [0.43, 0.42],
+            "systematic_normalization_error": 0.05
+        },
+        "corpus": "kduq",
+        "sector": "proton_reaction",
+        "projectile": "proton",
+        "target": "Fe-0",
+        "notes": ["assigned a default normalisation uncertainty of 5%, none reported"]
     }
 ]

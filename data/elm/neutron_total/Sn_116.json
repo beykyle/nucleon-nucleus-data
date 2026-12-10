@@ -334,15 +334,15 @@
             "fraction_err": null,
             "other_elements": "",
             "isotope_coded": {
-                "action": "exclude",
-                "source": "Musaelyan 1989: nothing in the total subentries (the elastic subentries 41005032-036 give metal samples of 95.7-99.6 %; transferring them is an inference, not applied)"
+                "action": "isotopic",
+                "source": "assay from sibling subentry 41005032 (EXFOR SAMPLE '(50-SN-116,ENR=0.978) Metal sample of 97.8% enrichment'; same entry, same metal samples: inference, Kyle 12-10)"
             },
-            "kind": "unknown",
+            "kind": "isotopic",
             "isotopes": [
-                [116, 50, null]
+                [116, 50, 0.978]
             ],
-            "source": "Musaelyan 1989: nothing in the total subentries (the elastic subentries 41005032-036 give metal samples of 95.7-99.6 %; transferring them is an inference, not applied)",
-            "note": "isotope-coded, composition not established (exclude): Musaelyan 1989: nothing in the total subentries (the elastic subentries 41005032-036 give metal samples of 95.7-99.6 %; transferring them is an inference, not applied)",
+            "source": "assay from sibling subentry 41005032 (EXFOR SAMPLE '(50-SN-116,ENR=0.978) Metal sample of 97.8% enrichment'; same entry, same metal samples: inference, Kyle 12-10)",
+            "note": "116Sn 0.978 (assay from sibling subentry 41005032 (EXFOR SAMPLE '(50-SN-116,ENR=0.978) Metal sample of 97.8% enrichment'; same entry, same metal samples: inference, Kyle 12-10))",
             "composition_corrected_by_authors": null
         },
         "digitized": false,
@@ -377,9 +377,9 @@
             "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
         "selection": {
-            "default_use": false,
-            "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)"],
-            "flags": ["isotope_coded_no_stated_composition: exclude (Musaelyan 1989: nothing in the total subentries (the elastic subentries 41005032-036 give metal samples of 95.7-99.6 %; transferring them is an inference, not applied)); docs/S4_ISOTOPE_CODED_REPORT.md"],
+            "default_use": true,
+            "reasons": [],
+            "flags": ["isotope_coded_no_stated_composition: isotopic (assay from sibling subentry 41005032 (EXFOR SAMPLE '(50-SN-116,ENR=0.978) Metal sample of 97.8% enrichment'; same entry, same metal samples: inference, Kyle 12-10)); docs/S4_ISOTOPE_CODED_REPORT.md", "assay from sibling subentry 41005032: 116Sn 97.8 % (Kyle 12-10)"],
             "evaluation_sets": {}
         }
     }

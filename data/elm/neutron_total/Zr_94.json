@@ -102,21 +102,22 @@
     {
         "type": "CS",
         "EXFORAccessionNumber": "40617008",
-        "source": "M.V.Pasechnik, M.B.Fedorov, et al., 5.All Union Conf.on Neutron Phys.,Kiev,15-19 Sep 1980 1, 304 (1980);  Data taken from the EXFOR database, file EXFOR 40617001 dated 8009, retrieved from the IAEA Nuclear Data Services website.",
+        "source": "M.V.Pasechnik, M.B.Fedorov, et al., 5.All Union Conf.on Neutron Phys.,Kiev,15-19 Sep 1980 1, 304 (1980); Report other than progress report: INDC(CCP)-169 (1), 304 (1980);  Data taken from the EXFOR database, file EXFOR 40617001 dated 1980, retrieved from the IAEA Nuclear Data Services website.",
         "x_units": "MeV",
         "y_units": "b",
         "data": {
             "x": [0.442, 0.507, 0.572, 0.637],
-            "y": [10.18, 9.72, 10.18, 8.79],
-            "y_err": [2.11, 0.51, 0.24, 0.54],
-            "y_err_stat": [2.11, 0.51, 0.24, 0.54],
-            "systematic_normalization_error": 0.05
+            "y": [12.74, 8.79, 9.52, 8.48],
+            "y_err": [1.7, 0.57, 0.2, 0.1696],
+            "y_err_stat": [1.7, 0.57, 0.2, 0.11],
+            "systematic_normalization_error": 0.05,
+            "y_err_before_floor": [1.7, 0.57, 0.2, 0.11]
         },
         "corpus": "elm",
         "sector": "neutron_total",
         "projectile": "neutron",
         "target": "Zr-94",
-        "notes": ["elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "notes": ["relative error floor 2 % applied at 1 of 4 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
         "error_model": "per-point = ERR-S; normalisation 5 % (default 5 % (none stated)); roles {ERR-S: stat}",
         "error_roles": {
             "ERR-S": "stat"
@@ -164,10 +165,10 @@
         "exfor": {
             "reaction": "N,TOT",
             "quantity": "SIG",
-            "author": "M.V.PASECHNIK",
+            "author": "M.V.Pasechnik",
             "year": "1980",
-            "institute": "(4CCPIJI)",
-            "facility": "(VDG)",
+            "institute": "(4UKRIJD)",
+            "facility": "(VDG,4UKRIJD)",
             "exfor_target": "Zr-94"
         },
         "regions": {

@@ -33,7 +33,6 @@ stage-1 light c149506,D0533006,,Ca-0,0,1,,,,179.6,179.6,0.05,default 5 % (none s
 stage-1 light c149506,D0534002,,Mg-0,0,1,,,,9.15,9.15,0.05,default 5 % (none stated),,,,new,,
 stage-1 light c149506,D0534007,,Zr-0,0,1,,,,9.2,9.2,0.05,default 5 % (none stated),,,,new,,
 stage-1 light c149506,D0536002,C-12,C-0,2,2,22.0,42.0,0.05,22.0,42.0,0.05,default 5 % (none stated),2,0.0,1.0,in both,,
-stage-1 light c149506,F1165002,,Mg-24,0,7,,,,17.5,48.0,0.05,default 5 % (none stated),,,,new,False,composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)
 stage-1 light c149506,O0081002,C-12,C-12,4,4,30.0,60.8,0.05,30.0,60.8,0.05,"author: Menet et al., PRC 4, 1114 (1971), ERR-ANALYS: ERR-1 2 % for the thick targets, 5 % for the thin (which is which not given): 5 %",4,0.0,1.0,in both,,
 stage-1 light c149506,O0081004,,Zr-90,0,4,,,,30.0,60.8,0.05,"author: Menet et al., PRC 4, 1114 (1971), ERR-ANALYS: ERR-1 2 % for the thick targets, 5 % for the thin (which is which not given): 5 %",,,,new,,
 stage-1 light c149506,O0081005,,Sn-120,0,3,,,,30.0,49.5,0.05,"author: Menet et al., PRC 4, 1114 (1971), ERR-ANALYS: ERR-1 2 % for the thick targets, 5 % for the thin (which is which not given): 5 %",,,,new,,
@@ -47,14 +46,14 @@ stage-1 light c149506,O0150008,,Pb-208,0,1,,,,28.5,28.5,0.05,default 5 % (none s
 stage-1 light c149506,O0213003,,C-0,0,2,,,,231.0,231.0,0.05,default 5 % (none stated),,,,new,,
 stage-1 light c149506,O0213009,,Sn-0,0,1,,,,221.0,221.0,0.05,default 5 % (none stated),,,,new,,
 stage-1 light c149506,O0213010,,Pb-0,0,1,,,,226.0,226.0,0.05,default 5 % (none stated),,,,new,,
-stage-1 light c149506,O0247008,C-12,C-12,1,1,137.0,137.0,0.05,137.0,137.0,0.05,default 5 % (none stated),1,0.0,1.0,in both,,
-stage-1 light c149506,O0247010,O-16,O-16,1,1,138.0,138.0,0.05,138.0,138.0,0.05,default 5 % (none stated),1,0.0,1.0,in both,,
+stage-1 light c149506,O0247008,C-12,C-0,1,1,137.0,137.0,0.05,137.0,137.0,0.05,default 5 % (none stated),1,0.0,1.0,in both,,
+stage-1 light c149506,O0247010,O-16,O-0,1,1,138.0,138.0,0.05,138.0,138.0,0.05,default 5 % (none stated),1,0.0,1.0,in both,,
 stage-1 light c149506,O0325004,C-12,C-0,14,14,23.2,47.7,0.05,23.2,47.7,0.01,author: EXFOR constant column(s) ERR-1,14,0.0,0.9232478961566963,in both,,
 stage-1 light c149506,O0325006,Si-28,Si-0,9,9,24.7,47.8,0.05,24.7,47.8,0.01,author: EXFOR constant column(s) ERR-1,9,0.0,0.9409947880491868,in both,,
 stage-1 light c149506,O0330002,O-16,O-0,74,74,18.8,47.7,0.05,18.8,47.7,0.05,default 5 % (none stated),74,0.0,1.0,in both,,
 stage-1 light c149506,O0330003,,Ca-40,0,6,,,,24.9,48.0,0.05,default 5 % (none stated),,,,new,,
 stage-1 light c149506,O0330004,,Pb-208,0,9,,,,21.1,48.0,0.05,default 5 % (none stated),,,,new,,
-stage-1 light c149506,O0340003,C-12,C-12,1,1,99.1,99.1,0.05,99.1,99.1,0.05,default 5 % (none stated),1,0.0,0.9999999999999999,in both,,
+stage-1 light c149506,O0340003,C-12,C-0,1,1,99.1,99.1,0.05,99.1,99.1,0.05,default 5 % (none stated),1,0.0,0.9999999999999999,in both,,
 stage-1 light c149506,O0340005,,Mg-0,0,1,,,,99.4,99.4,0.05,default 5 % (none stated),,,,new,,
 stage-1 light c149506,O0340007,,Ca-0,0,1,,,,99.3,99.3,0.05,default 5 % (none stated),,,,new,,
 stage-1 light c149506,O0340013,,Ni-0,0,1,,,,98.5,98.5,0.05,default 5 % (none stated),,,,new,,
@@ -64,15 +63,15 @@ stage-1 light c149506,O0340023,,Sn-0,0,1,,,,99.1,99.1,0.05,default 5 % (none sta
 stage-1 light c149506,O0340040,,Pb-0,0,1,,,,99.2,99.2,0.05,default 5 % (none stated),,,,new,,
 stage-1 light c149506,O0341002,C-12,C-0,10,10,9.88,19.46,0.044721359549995794,9.88,19.46,0.044721359549995794,"author: Dicello & Igo, PRC 2, 488 (1970): ERR-1 elastic corrections 4 % (absolute) (+) ERR-2 average areal density 2 %",10,0.0,0.963075592203041,in both,,
 stage-1 light c149506,O0341003,,Ca-40,0,17,,,,10.34,21.59,0.044721359549995794,"author: Dicello & Igo, PRC 2, 488 (1970): ERR-1 elastic corrections 4 % (absolute) (+) ERR-2 average areal density 2 %",,,,new,,
-stage-1 light c149506,O0368002,C-12,C-12,1,1,16.48,16.48,0.05,16.48,16.48,0.05,default 5 % (none stated),1,0.0,1.0,in both,,
+stage-1 light c149506,O0368002,C-12,C-0,1,1,16.48,16.48,0.05,16.48,16.48,0.05,default 5 % (none stated),1,0.0,1.0,in both,,
 stage-1 light c149506,O0368003,,Mg-0,0,1,,,,16.47,16.47,0.05,default 5 % (none stated),,,,new,,
 stage-1 light c149506,O0368005,,Ni-0,0,1,,,,16.33,16.33,0.05,default 5 % (none stated),,,,new,,
 stage-1 light c149506,O0368007,,Pb-0,0,1,,,,16.31,16.31,0.05,default 5 % (none stated),,,,new,,
-stage-1 light c149506,O0369002,C-12,C-12,1,1,29.0,29.0,0.05,29.0,29.0,0.05,default 5 % (none stated),1,0.0,1.0000000000000002,in both,,
+stage-1 light c149506,O0369002,C-12,C-0,1,1,29.0,29.0,0.05,29.0,29.0,0.05,default 5 % (none stated),1,0.0,1.0000000000000002,in both,,
 stage-1 light c149506,O0369004,,Ni-0,0,1,,,,29.0,29.0,0.05,default 5 % (none stated),,,,new,,
-stage-1 light c149506,O0475002,,C-12,0,1,,,,61.0,61.0,0.05,default 5 % (none stated),,,,new,False,composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)
-stage-1 light c149506,O0475005,,Sn-0,0,1,,,,61.0,61.0,0.05,default 5 % (none stated),,,,new,,
-stage-1 light c149506,O0475006,,Pb-0,0,1,,,,61.0,61.0,0.05,default 5 % (none stated),,,,new,,
+stage-1 light c149506,O0475002,,C-12,0,1,,,,61.0,61.0,0.05,default 5 % (none stated),,,,new,False,"Meyer (O0475), newly readable with the x4i3 fix: sigma_R ~30 % low for Sn, ~12 % for Pb, C 0.20 b vs 0.29-0.31 b of the other sets (A-K review; Kyle 12-10: set aside); composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)"
+stage-1 light c149506,O0475005,,Sn-0,0,1,,,,61.0,61.0,0.05,default 5 % (none stated),,,,new,False,"Meyer (O0475), newly readable with the x4i3 fix: sigma_R ~30 % low for Sn, ~12 % for Pb, C 0.20 b vs 0.29-0.31 b of the other sets (A-K review; Kyle 12-10: set aside)"
+stage-1 light c149506,O0475006,,Pb-0,0,1,,,,61.0,61.0,0.05,default 5 % (none stated),,,,new,False,"Meyer (O0475), newly readable with the x4i3 fix: sigma_R ~30 % low for Sn, ~12 % for Pb, C 0.20 b vs 0.29-0.31 b of the other sets (A-K review; Kyle 12-10: set aside)"
 stage-1 light c149506,O0579003,C-12,C-0,1,1,65.5,65.5,0.05,65.5,65.5,0.05,default 5 % (none stated),1,0.0,1.0,in both,,
 stage-1 light c149506,O0579004,O-16,O-0,1,1,65.5,65.5,0.05,65.5,65.5,0.05,default 5 % (none stated),1,0.0,1.0,in both,,
 stage-1 light c149506,O0579005,Si-28,Si-0,1,1,65.5,65.5,0.05,65.5,65.5,0.05,default 5 % (none stated),1,2.220446049250313e-16,1.0,in both,,
@@ -83,10 +82,10 @@ stage-1 light c149506,O0579011,,Sn-118,0,1,,,,65.5,65.5,0.05,default 5 % (none s
 stage-1 light c149506,O0579012,,Sn-120,0,1,,,,65.5,65.5,0.05,default 5 % (none stated),,,,new,,
 stage-1 light c149506,O0579013,,Sn-124,0,1,,,,65.5,65.5,0.05,default 5 % (none stated),,,,new,,
 stage-1 light c149506,O0579014,,Pb-208,0,1,,,,65.5,65.5,0.05,default 5 % (none stated),,,,new,,
-stage-1 light c149506,O0732002,,C-12,0,1,,,,34.0,34.0,0.05,default 5 % (none stated),,,,new,False,composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)
-stage-1 light c149506,O0732005,,Sn-0,0,1,,,,34.0,34.0,0.05,default 5 % (none stated),,,,new,,
-stage-1 light c149506,O0732006,,Pb-0,0,1,,,,34.0,34.0,0.05,default 5 % (none stated),,,,new,,
-stage-1 light c149506,O0741003,,C-12,0,2,,,,9.94,10.16,0.05,default 5 % (none stated),,,,new,False,composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)
+stage-1 light c149506,O0732002,,C-12,0,1,,,,34.0,34.0,0.05,default 5 % (none stated),,,,new,False,"Gooding (O0732), newly readable with the x4i3 fix: sigma_R(Sn) > sigma_R(Pb), unphysical (A-K review; Kyle 12-10: set aside); composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)"
+stage-1 light c149506,O0732005,,Sn-0,0,1,,,,34.0,34.0,0.05,default 5 % (none stated),,,,new,False,"Gooding (O0732), newly readable with the x4i3 fix: sigma_R(Sn) > sigma_R(Pb), unphysical (A-K review; Kyle 12-10: set aside)"
+stage-1 light c149506,O0732006,,Pb-0,0,1,,,,34.0,34.0,0.05,default 5 % (none stated),,,,new,False,"Gooding (O0732), newly readable with the x4i3 fix: sigma_R(Sn) > sigma_R(Pb), unphysical (A-K review; Kyle 12-10: set aside)"
+stage-1 light c149506,O0741003,,C-0,0,2,,,,9.94,10.16,0.05,default 5 % (none stated),,,,new,,
 stage-1 light c149506,O0741008,,Ni-0,0,2,,,,9.92,10.14,0.05,default 5 % (none stated),,,,new,,
 stage-1 light c149506,O0741015,,Sn-0,0,2,,,,9.99,10.21,0.05,default 5 % (none stated),,,,new,,
 stage-1 light c149506,O0741016,,Zr-0,0,2,,,,10.03,10.25,0.05,default 5 % (none stated),,,,new,,
@@ -96,6 +95,6 @@ stage-1 light c149506,O0743002,C-12,C-12,1,1,60.0,60.0,0.05,60.0,60.0,0.05,defau
 stage-1 light c149506,O0743009,,Zr-90,0,1,,,,60.0,60.0,0.05,default 5 % (none stated),,,,new,,
 stage-1 light c149506,O0743010,,Sn-120,0,1,,,,60.0,60.0,0.05,default 5 % (none stated),,,,new,,
 stage-1 light c149506,O0743011,,Pb-208,0,1,,,,60.0,60.0,0.05,default 5 % (none stated),,,,new,,
-stage-1 light c149506,O1946002,C-12,C-12,2,2,25.0,54.0,0.05,25.0,54.0,0.05,default 5 % (none stated),2,0.0,1.0,in both,,
-stage-1 light c149506,O1947002,C-12,C-12,1,1,134.0,134.0,0.05,134.0,134.0,0.05,default 5 % (none stated),1,0.0,1.0,in both,,
+stage-1 light c149506,O1946002,C-12,C-0,2,2,25.0,54.0,0.05,25.0,54.0,0.05,default 5 % (none stated),2,0.0,1.0,in both,,
+stage-1 light c149506,O1947002,C-12,C-0,1,1,134.0,134.0,0.05,134.0,134.0,0.05,default 5 % (none stated),1,0.0,1.0,in both,,
 stage-1 light c149506,O1947006,,Pb-0,0,1,,,,134.0,134.0,0.05,default 5 % (none stated),,,,new,,

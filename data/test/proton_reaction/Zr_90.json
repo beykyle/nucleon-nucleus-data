@@ -6,46 +6,16 @@
         "x_units": "MeV",
         "y_units": "b",
         "data": {
-            "x": [
-                81.0,
-                100.0,
-                119.0,
-                141.0,
-                158.0,
-                180.0
-            ],
-            "y": [
-                1.22,
-                1.08,
-                1.09,
-                0.997,
-                0.961,
-                0.934
-            ],
-            "y_err": [
-                0.06,
-                0.06,
-                0.05,
-                0.034,
-                0.027,
-                0.02
-            ],
-            "x_err": [
-                0.15,
-                0.15,
-                0.15,
-                0.15,
-                0.15,
-                0.15
-            ],
+            "x": [81.0, 100.0, 119.0, 141.0, 158.0, 180.0],
+            "y": [1.22, 1.08, 1.09, 0.997, 0.961, 0.934],
+            "y_err": [0.06, 0.06, 0.05, 0.034, 0.027, 0.02],
+            "x_err": [0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
             "systematic_normalization_error": 0.05
         },
         "corpus": "test",
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "Zr-90",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported"
-        ]
+        "notes": ["assigned a default normalisation uncertainty of 5%, none reported"]
     }
 ]

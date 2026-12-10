@@ -511,11 +511,6 @@
    "quantity TRN: not the measured cross section (only SIG and SIG,,EXP are taken)"
   ],
   [
-   "23755008#2",
-   "U_0",
-   "quantity SIG,TTA: not the measured cross section (only SIG and SIG,,EXP are taken)"
-  ],
-  [
    "30168002",
    "U-OXI",
    "compound/chemical target code U-OXI (e.g. SiO2), not the element"
@@ -596,6 +591,11 @@
    "quantity TRN: not the measured cross section (only SIG and SIG,,EXP are taken)"
   ],
   [
+   "40729055",
+   "U_238",
+   "quantity TRN: not the measured cross section (only SIG and SIG,,EXP are taken)"
+  ],
+  [
    "40839008",
    "U_238",
    "quantity SIG,SPA: spectrum-averaged (SPA)"
@@ -663,7 +663,7 @@
   [
    "41151002",
    "Th_232",
-   "index row with no x4i3 data set under this (subentry, pointer) (design issue X10)"
+   "quantity TRN: not the measured cross section (only SIG and SIG,,EXP are taken)"
   ],
   [
    "41151004",
@@ -870,6 +870,7 @@
   "22554005 (U_238): 3 point(s) in 10-300 MeV, fewer than 20 (not dense)",
   "22554006 (Th_232): 2 point(s) in 10-300 MeV, fewer than 20 (not dense)",
   "22573002 (U_238): 1 point(s) in 10-300 MeV, fewer than 20 (not dense)",
+  "23755008#2 (U_238): median local ratio to 14825005 1.0347 over 23 common energies, outside +-3 %",
   "30305004 (U_238): 4 point(s) in 10-300 MeV, fewer than 20 (not dense)",
   "31457003 (U_238): 0 point(s) in 10-300 MeV, fewer than 20 (not dense)",
   "32825004 (U_238): 1 point(s) in 10-300 MeV, fewer than 20 (not dense)",

@@ -87,8 +87,8 @@
             "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
         "selection": {
-            "default_use": true,
-            "reasons": [],
+            "default_use": false,
+            "reasons": ["34S Carlton 1984 (ORELA) covers 0.48-1.54 MeV only, below the light calibration windows (A-K review: out of default training unless the light windows reach below 1.5 MeV)"],
             "flags": [],
             "evaluation_sets": {}
         }

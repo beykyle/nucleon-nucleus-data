@@ -1,28 +1,28 @@
 # ELM-light curation report (scripts/curate_elm_light.py)
 
-EXFOR X4-2025-12-31; exfor_tools 1.3.dev11+gc623ddd6d (from external/exfor_tools/src)
+EXFOR X4-2025-12-31; exfor_tools 1.4.dev5+g5be41a95b (from external/exfor_tools/src)
 
 ## records / points per target
 
 | target | nn | pp | nAy | pAy | pn | σtot | σR |
 |---|---|---|---|---|---|---|---|
-| C_12 | 750/8355 | 297/5717 | 151/1211 | 89/2329 | — | 120/41660 | 16/60 |
+| C_12 | 782/8794 | 297/5717 | 151/1211 | 89/2329 | — | — | — |
 | C_14 | — | 1/21 | — | 15/210 | 8/85 | — | — |
-| O_16 | 115/2050 | 223/2515 | 14/161 | 29/763 | — | 51/11277 | 4/103 |
-| O_18 | 43/484 | 14/236 | — | — | — | 4/528 | — |
-| Ne_20 | 2/37 | 22/455 | — | 3/53 | — | 1/99 | 1/5 |
-| Mg_24 | 2/21 | 119/1928 | 1/10 | 114/1613 | — | 1/1600 | 1/7 |
+| O_16 | 115/2050 | 223/2515 | 14/161 | 29/763 | — | — | — |
+| O_18 | 43/484 | 14/236 | — | — | — | — | — |
+| Ne_20 | 2/37 | 22/455 | — | 3/53 | — | — | — |
+| Mg_24 | 2/21 | 120/1973 | 1/10 | 114/1613 | — | — | — |
 | Mg_26 | 1/23 | 101/613 | — | 1/25 | 2/41 | — | — |
-| Si_28 | 2586/21505 | 284/2960 | 5/85 | 69/1393 | — | 33/40395 | 3/60 |
+| Si_28 | 2587/21521 | 288/3083 | 5/85 | 69/1393 | — | — | — |
 | Si_30 | — | 1/28 | — | 1/28 | 1/13 | — | — |
-| S_32 | 53/912 | 16/204 | 4/75 | 3/55 | — | 30/5242 | — |
+| S_32 | 53/912 | 16/204 | 4/75 | 3/55 | — | — | — |
 | S_34 | 2/76 | 11/108 | — | — | 1/17 | — | — |
-| Ar_40 | 2/40 | 8/418 | — | 6/110 | 2/29 | 4/12078 | 1/5 |
+| Ar_40 | 2/40 | 8/418 | — | 6/110 | 2/29 | — | — |
 
 elm_light/elastic_diff_xs
   targets                12
-  measurements           4653
-  data points            48706
+  measurements           4691
+  data points            49329
   excluded
     dXS/dA O0553: ratio to Rutherford does not go to 1 at low angle
     dXS/dRuth E0120: no uncertainties
@@ -35,10 +35,12 @@ elm_light/elastic_diff_xs
     dXS/dA 13720 (C_12): supplement rule preference:DATA-ERR -> ['DATA-ERR']
     dXS/dA 20559 (C_12): supplement rule preference:DATA-ERR -> ['DATA-ERR']
     dXS/dA 20710 (C_12): supplement rule preference:DATA-ERR -> ['DATA-ERR']
+    dXS/dA 21123 (C_12): supplement rule preference:ERR-S -> ['ERR-S']
     dXS/dA 22077 (C_12): supplement rule preference:DATA-ERR -> ['DATA-ERR']
     dXS/dA 22098 (C_12): supplement rule preference:ERR-T -> ['ERR-T']
     dXS/dA 22544 (C_12): supplement rule preference:ERR-T -> ['ERR-T']
     dXS/dA 22847 (C_12): supplement rule preference:ERR-T -> ['ERR-T']
+    dXS/dA 23030 (C_12): supplement rule preference:ERR-T -> ['ERR-T']
     dXS/dA 30593 (C_12): supplement rule preference:DATA-ERR -> ['DATA-ERR']
     dXS/dA 32001 (C_12): supplement rule preference:ERR-T -> ['ERR-T']
     dXS/dA 32516 (C_12): supplement rule preference:ERR-T -> ['ERR-T']
@@ -48,9 +50,9 @@ elm_light/elastic_diff_xs
     dXS/dA 20955 (O_16): supplement rule preference:ERR-T -> ['ERR-T']
     dXS/dA 22113 (O_16): supplement rule preference:ERR-T -> ['ERR-T']
     dXS/dA 22121 (O_16): supplement rule preference:ERR-S -> ['ERR-S']
+    dXS/dA 23030 (O_16): supplement rule preference:ERR-T -> ['ERR-T']
     dXS/dA 32602 (O_16): supplement rule preference:ERR-T -> ['ERR-T']
     dXS/dA 20907 (O_18): supplement rule preference:ERR-T -> ['ERR-T']
-    dXS/dA 20261 (Ne_20): supplement rule preference:DATA-ERR -> ['DATA-ERR']
     dXS/dA 21773 (Mg_24): supplement rule preference:ERR-T -> ['ERR-T']
     dXS/dA 30463 (Mg_24): supplement rule preference:ERR-T -> ['ERR-T']
     dXS/dA 14345 (Si_28): supplement rule preference:ERR-T -> ['ERR-T']
@@ -71,6 +73,7 @@ elm_light/elastic_diff_xs
     dXS/dA 12871 (C_0): supplement rule quadrature:DATA-ERRn -> ['DATA-ERR1', 'DATA-ERR2']
     dXS/dA 12928 (C_0): supplement rule preference:ERR-T -> ['ERR-T']
     dXS/dA 12935 (C_0): supplement rule preference:ERR-T -> ['ERR-T']
+    dXS/dA 20007 (C_0): supplement rule preference:ERR-T -> ['ERR-T']
     dXS/dA 20220 (C_0): supplement rule preference:ERR-T -> ['ERR-T']
     dXS/dA 20240 (C_0): supplement rule preference:ERR-S -> ['ERR-S']
     dXS/dA 20286 (C_0): supplement rule preference:ERR-T -> ['ERR-T']
@@ -139,13 +142,16 @@ elm_light/elastic_diff_xs
     dXS/dRuth D0323 (O_16): supplement rule preference:ERR-T -> ['ERR-T']
     dXS/dRuth O0434 (O_16): supplement rule preference:DATA-ERR -> ['DATA-ERR']
     dXS/dRuth O0445 (O_16): supplement rule preference:ERR-T -> ['ERR-T']
+    dXS/dA E1976 (O_18): supplement rule preference:DATA-ERR -> ['DATA-ERR']
     dXS/dA O1198 (O_18): supplement rule preference:ERR-S -> ['ERR-S']
     dXS/dA O1199 (O_18): supplement rule preference:DATA-ERR -> ['DATA-ERR']
     dXS/dA O1198 (Ne_20): supplement rule preference:ERR-S -> ['ERR-S']
+    dXS/dA T0066 (Ne_20): supplement rule preference:DATA-ERR -> ['DATA-ERR']
     dXS/dRuth D0329 (Ne_20): supplement rule preference:ERR-DIG -> ['ERR-DIG']
     dXS/dA C0075 (Mg_24): supplement rule preference:ERR-T -> ['ERR-T']
     dXS/dA C0618 (Mg_24): supplement rule quadrature:DATA-ERRn -> ['DATA-ERR1', 'DATA-ERR2']
     dXS/dA C0828 (Mg_24): supplement rule preference:ERR-T -> ['ERR-T']
+    dXS/dA D0294 (Mg_24): supplement rule preference:ERR-T -> ['ERR-T']
     dXS/dA F1277 (Mg_24): supplement rule preference:DATA-ERR -> ['DATA-ERR']
     dXS/dA O1090 (Mg_24): supplement rule preference:ERR-DIG -> ['ERR-DIG']
     dXS/dA O1199 (Mg_24): supplement rule preference:DATA-ERR -> ['DATA-ERR']
@@ -176,23 +182,20 @@ elm_light/elastic_diff_xs
     neutron dXS/dA 11300 (C_12): parse failed
     neutron dXS/dA 14189 (C_12): parse failed
     neutron dXS/dA 14452 (C_12): parse failed
-    neutron dXS/dA 21123 (C_12): parse failed
     neutron dXS/dA 21519 (C_12): parse failed
     neutron dXS/dA 22167 (C_12): parse failed
-    neutron dXS/dA 23030 (C_12): parse failed
     neutron dXS/dA 30684 (C_12): parse failed
     neutron dXS/dA 12962 (O_16): parse failed
     neutron dXS/dA 13979 (O_16): parse failed
     neutron dXS/dA 14189 (O_16): parse failed
-    neutron dXS/dA 23030 (O_16): parse failed
     neutron dXS/dA 11075 (O_18): parse failed
     neutron dXS/dA 14119 (O_18): parse failed
+    neutron dXS/dA 20261 (Ne_20): parse failed
     neutron dXS/dA 10415 (C_0): parse failed
     neutron dXS/dA 10509 (C_0): parse failed
     neutron dXS/dA 11215 (C_0): parse failed
     neutron dXS/dA 11224 (C_0): parse failed
     neutron dXS/dA 11313 (C_0): parse failed
-    neutron dXS/dA 20007 (C_0): parse failed
     neutron dXS/dA 21664 (C_0): parse failed
     neutron dXS/dA 10415 (O_0): parse failed
     neutron dXS/dA 20202 (Ne_0): parse failed
@@ -231,11 +234,6 @@ elm_light/elastic_diff_xs
     20163005: one or more uncertainties below the dXS/dA floor 1e-09
     20907009: one or more uncertainties below the dXS/dA floor 1e-09
     20907023: one or more uncertainties below the dXS/dA floor 1e-09
-    20261002: one or more uncertainties below the dXS/dA floor 1e-09
-    20261002: one or more uncertainties below the dXS/dA floor 1e-09
-    20261002: one or more uncertainties below the dXS/dA floor 1e-09
-    20261002: one or more uncertainties below the dXS/dA floor 1e-09
-    20261002: one or more uncertainties below the dXS/dA floor 1e-09
     20599015: one or more uncertainties below the dXS/dA floor 1e-09
     21773022: one or more uncertainties below the dXS/dA floor 1e-09
     22701008: one or more uncertainties below the dXS/dA floor 1e-09
@@ -295,11 +293,12 @@ elm_light/elastic_diff_xs
     proton dXS/dRuth D0125 (C_12): parse failed
     proton dXS/dA C1876 (C_14): parse failed
     proton dXS/dA C0899 (O_16): parse failed
+    proton dXS/dA C2618 (O_16): parse failed
     proton dXS/dA D8062 (O_16): parse failed
     proton dXS/dA E1940 (O_16): parse failed
     proton dXS/dA O0473 (O_16): parse failed
     proton dXS/dRuth D0078 (O_16): parse failed
-    proton dXS/dA F0818 (O_18): parse failed
+    proton dXS/dA C1918 (O_18): parse failed
     proton dXS/dA E2218 (Ne_20): parse failed
     proton dXS/dRuth C0626 (Ne_20): parse failed
     proton dXS/dA C1332 (Mg_24): parse failed
@@ -310,6 +309,7 @@ elm_light/elastic_diff_xs
     proton dXS/dA E2277 (Mg_26): parse failed
     proton dXS/dA C1426 (Si_28): parse failed
     proton dXS/dA C2056 (Si_28): parse failed
+    proton dXS/dA C2095 (Si_28): parse failed
     proton dXS/dA D0192 (Si_28): parse failed
     proton dXS/dRuth D0369 (Si_28): parse failed
     proton dXS/dA D5100 (Si_30): parse failed
@@ -318,6 +318,7 @@ elm_light/elastic_diff_xs
     proton dXS/dA E2218 (S_32): parse failed
     proton dXS/dA F0877 (S_32): parse failed
     proton dXS/dRuth C0857 (S_32): parse failed
+    proton dXS/dA C2707 (S_34): parse failed
     proton dXS/dA C0859 (Ar_40): parse failed
     proton dXS/dA E2218 (Ar_40): parse failed
     proton dXS/dRuth C0859 (Ar_40): parse failed
@@ -345,6 +346,7 @@ elm_light/elastic_diff_xs
     C2713004: one or more uncertainties below the dXS/dRuth floor 1e-09
     O1198006: one or more uncertainties below the dXS/dRuth floor 1e-09
     O0445004: one or more uncertainties below the dXS/dRuth floor 1e-09
+    F0818002: inverse kinematics (beam energy per nucleon, MEV/A): angular data not curated, because the c.m. angle convention (proton or beam nucleus) is not uniform in EXFOR; the integral sectors keep such data with the equal-velocity proton energy (design issue N10)
     O2048002: one or more uncertainties below the dXS/dRuth floor 1e-09
     O2048002: one or more uncertainties below the dXS/dRuth floor 1e-09
     O2048002: one or more uncertainties below the dXS/dRuth floor 1e-09
@@ -452,7 +454,9 @@ elm_light/elastic_diff_xs
     22544002 (C_12 10.5): same data as 20559003 (12C, 10-11 MeV), at every energy
     22544002 (C_12 11.0): same data as 20559003 (12C, 10-11 MeV), at every energy
     22847002 (C_12 96.0): dropped for now: C_12 n elastic_diff_xs: errors below the authors' own EXFOR error at 22 of 22 angles
+    23030002 (C_12 94.8): only 1 distinct angles
     10859002 (O_16 10.207): O_16 n elastic_diff_xs 10.207 MeV: within 3 % of 22113003 at 10.159 MeV, which is kept
+    23030005 (O_16 94.8): only 1 distinct angles
     21629002 (Si_28 21.0): Yamanouti & Tanaka, NEANDC(J)-51/U (1977), 28Si(n,n) 21 MeV: paper not available to check the 1.78 MeV 2+ separation
     21729003 (Si_28 0.986): dropped for now: Si_28 n elastic_diff_xs: 5 of 5 points carry only the EXFOR reader (digitisation) error
     21729003 (Si_28 1.19): dropped for now: Si_28 n elastic_diff_xs: 5 of 5 points carry only the EXFOR reader (digitisation) error
@@ -527,6 +531,7 @@ elm_light/elastic_diff_xs
     21729006 (S_32 2.85): dropped for now: S_32 n elastic_diff_xs: 11 of 11 points carry only the EXFOR reader (digitisation) error
     22121004 (Ar_40 7.75): 40Ar(n,n) 7.8 MeV, private communication (Hammer 1989; the cited PRC 39, 1774 has no argon): resolution about 800 keV, the 1.46 MeV 2+ separation not stated
     13510002 (C_12 65.0): Hjort et al., PRC 50, 275 (1994), 12C 65 MeV: resolution 2.7 MeV does not resolve the 4.44 MeV state; subtracted with (p,p') strengths and DWUCK4 (up to 10 % at some points)
+    14784003 (C_12 1.3): C_12 n elastic_diff_xs 1.3 MeV: near duplicate of 20007017 at 1.25 MeV (newly readable with the x4i3 fix, 14 angles vs 11), which is kept
     14784003 (C_12 4.0): C_12 n elastic_diff_xs 4.0 MeV: within 3 % of 40221005 at 4.0 MeV, which is kept
     22480002 (C_12 55.0): Baba et al., JNST 39 Suppl. 2, 204 (2002); Ibaraki et al., NIM A 446, 536 (2000), TIARA 55-75 MeV: energy resolution not enough to separate elastic from inelastic; corrected with factors from the LA150 evaluation (as Hjort) (12C)
     22480002 (C_12 65.0): Baba et al., JNST 39 Suppl. 2, 204 (2002); Ibaraki et al., NIM A 446, 536 (2000), TIARA 55-75 MeV: energy resolution not enough to separate elastic from inelastic; corrected with factors from the LA150 evaluation (as Hjort) (12C)
@@ -644,6 +649,98 @@ elm_light/elastic_diff_xs
     O0492002 (O_16 3.0): dropped for now: O_16 p elastic_diff_xs: 26 of 26 points carry only the EXFOR reader (digitisation) error
     O0492002 (O_16 3.4): dropped for now: O_16 p elastic_diff_xs: 26 of 26 points carry only the EXFOR reader (digitisation) error
     O0492002 (O_16 3.8): dropped for now: O_16 p elastic_diff_xs: 26 of 26 points carry only the EXFOR reader (digitisation) error
+    T0066002 (O_16 11.2587): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2588): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2589): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2592): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2593): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2594): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2597): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2598): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2601): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2603): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2604): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2605): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2609): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.261): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2611): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2612): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2614): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2615): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2616): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2617): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2618): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2619): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.262): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2621): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2622): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2623): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2624): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2625): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2626): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2627): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2628): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2629): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.263): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2631): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2633): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2634): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2636): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2637): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2638): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2639): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.264): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2641): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2642): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2643): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2644): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2645): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2646): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2647): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2648): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2649): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.265): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2651): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2652): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2653): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2655): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2656): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2657): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2658): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2659): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.266): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2661): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2663): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2664): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2665): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2666): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2667): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2668): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2669): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.267): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2671): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2672): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2673): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2674): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2675): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2676): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2677): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2678): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2679): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.268): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2681): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2682): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2683): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2684): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2685): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2686): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2687): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2688): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2689): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.269): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2691): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2693): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
+    T0066002 (O_16 11.2694): Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor
     C0828002 (O_16 17.5): same data as C0618002 (16O, 17.5 MeV)
     O0445002 (O_16 6.87): same data as E2035009-E2035021 (16O, 10.2-15.6 MeV), at every energy
     O0445002 (O_16 7.13): same data as E2035009-E2035021 (16O, 10.2-15.6 MeV), at every energy
@@ -710,6 +807,7 @@ elm_light/elastic_diff_xs
     F1135004 (Mg_26 5.94): dropped for now: Mg_26 p elastic_diff_xs: 18 of 18 points carry only the EXFOR reader (digitisation) error
     F1135004 (Mg_26 6.03): dropped for now: Mg_26 p elastic_diff_xs: 13 of 13 points carry only the EXFOR reader (digitisation) error
     C0796002 (Si_28 180.0): 28Si(p,p) 180 MeV, the same data as C0152002 (Chen et al., PRC 41, 2514 (1990), compiled twice)
+    E0823002 (Si_28 65.0): Si_28 p elastic_diff_xs 65 MeV: near duplicate of E0166008 (31 angles vs 22; median |ratio - 1| 1.7 %), which is kept (E0823 newly readable with the x4i3 fix)
     F0877003 (Si_28 5.93): dropped for now: Si_28 p elastic_diff_xs: 11 of 11 points carry only the EXFOR reader (digitisation) error
     O0032054 (Si_28 65.0): same data as E0166008 (28Si, 65 MeV)
     C0828016 (Si_28 17.5): same data as C0618008 (28Si, 17.5 MeV)
@@ -746,7 +844,7 @@ elm_light/elastic_diff_xs
     O0889003 (Ar_40 1.893): only 3 distinct angles
     O0889003 (Ar_40 1.895): only 3 distinct angles
     O0434006 (Ar_40 21.13): dropped for now: Ar_40 p elastic_diff_xs: errors below the authors' own EXFOR error at 39 of 39 angles
-  dropped as too sparse to constrain an optical potential (< 5 angles): 63832 measurements of 152 subentries
+  dropped as too sparse to constrain an optical potential (< 5 angles): 64675 measurements of 167 subentries
     10012002: 254
     10012003: 254
     10331002: 6
@@ -818,10 +916,21 @@ elm_light/elastic_diff_xs
     D0329002: 1412
     D0511002: 2
     D0655005: 70
+    D0888004: 48
     D0890002: 22
     D0934002: 7
     D4396006: 124
     E1831002: 55
+    E1976002: 134
+    E1976003: 200
+    E1976004: 30
+    E1976005: 31
+    E1976006: 24
+    E1976007: 21
+    E1976008: 27
+    E1976009: 31
+    E1976010: 28
+    E1976011: 29
     E2209002: 10
     F0059002: 15
     F0202002: 37
@@ -898,6 +1007,10 @@ elm_light/elastic_diff_xs
     O2264015: 103
     O2575002: 36
     S0240002: 48
+    T0066002: 8
+    T0066004: 80
+    T0066008: 112
+    T0066012: 40
     T0090003: 120
 
 elm_light/elastic_ay
@@ -929,6 +1042,7 @@ elm_light/elastic_ay
     Ay O0484 (O_16): supplement rule preference:DATA-ERR -> ['DATA-ERR']
     Ay O0495 (O_16): supplement rule preference:ERR-T -> ['ERR-T']
     Ay F0819 (O_18): supplement rule preference:ERR-S -> ['ERR-S']
+    Ay T0066 (Ne_20): supplement rule preference:DATA-ERR -> ['DATA-ERR']
     Ay C0084 (Si_28): supplement rule quadrature:DATA-ERRn -> ['DATA-ERR1', 'DATA-ERR2']
     Ay O0434 (Ar_40): supplement rule preference:DATA-ERR -> ['DATA-ERR']
     Ay O0396 (Si_0): supplement rule preference:DATA-ERR -> ['DATA-ERR']
@@ -945,6 +1059,7 @@ elm_light/elastic_ay
     40043007: one or more uncertainties below the Ay floor 0.001
     proton Ay E1406 (C_12): parse failed
     proton Ay O0473 (C_12): parse failed
+    proton Ay C2618 (O_16): parse failed
     proton Ay O0473 (O_16): parse failed
     proton Ay C1332 (Mg_24): parse failed
     proton Ay E0796 (Mg_24): parse failed
@@ -968,6 +1083,11 @@ elm_light/elastic_ay
     O0484002: one or more uncertainties below the Ay floor 0.001
     F0819004: one or more uncertainties below the Ay floor 0.001
     C1426005: one or more uncertainties below the Ay floor 0.001
+    E0823007: one or more uncertainties below the Ay floor 0.001
+    E0823008: one or more uncertainties below the Ay floor 0.001
+    E0823009: one or more uncertainties below the Ay floor 0.001
+    E0823010: one or more uncertainties below the Ay floor 0.001
+    E0823011: one or more uncertainties below the Ay floor 0.001
     E1677009: one or more uncertainties below the Ay floor 0.001
     E1677010: one or more uncertainties below the Ay floor 0.001
     E1677011: one or more uncertainties below the Ay floor 0.001
@@ -1046,13 +1166,119 @@ elm_light/elastic_ay
     O0492003 (O_16 8.5): dropped for now: O_16 p elastic_ay: 3 of 14 points carry only the EXFOR reader (digitisation) error
     O0492003 (O_16 9.5): dropped for now: O_16 p elastic_ay: 4 of 11 points carry only the EXFOR reader (digitisation) error
     O0492003 (O_16 10.74): dropped for now: O_16 p elastic_ay: 1 of 11 points carry only the EXFOR reader (digitisation) error
+    T0066003 (O_16 11.2586): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2587): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2588): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2589): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.259): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2591): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2592): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2593): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2594): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2595): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2596): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2597): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2598): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2599): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.26): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2601): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2602): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2603): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2604): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2605): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2606): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2607): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2608): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2609): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.261): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2611): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2613): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2614): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2615): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2616): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2617): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2618): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2619): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.262): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2621): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2622): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2623): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2624): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2625): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2626): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2627): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2628): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2629): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.263): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2631): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2632): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2633): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2634): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2635): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2636): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2637): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2638): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2639): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.264): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2641): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2642): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2643): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2644): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2645): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2646): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2647): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2648): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2649): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.265): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2651): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2652): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2653): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2654): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2655): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2656): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2657): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2658): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2659): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.266): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2661): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2662): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2663): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2664): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2665): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2666): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2667): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2668): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2669): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.267): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2671): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2672): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2673): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2674): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2675): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2676): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2677): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2678): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2679): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.268): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2681): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2682): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2683): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2684): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2685): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2686): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2687): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2688): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2689): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.269): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2691): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
+    T0066003 (O_16 11.2692): Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)
     O0032003 (Ne_20 65.0): same data as E0166004 (20Ne, 65 MeV)
     E0926013 (Mg_24 65.0): Mg_24 p elastic_ay 65.0 MeV: within 3 % of E0166007 at 65.0 MeV, which is kept
     O0032053 (Mg_24 65.0): same data as E0166006 (24Mg, 65 MeV)
     C0796003 (Si_28 180.0): 28Si Ay 180 MeV, the same data as C0152004 (Chen et al., PRC 41, 2514 (1990), compiled twice)
     O0032054 (Si_28 65.0): same data as E0166008 (28Si, 65 MeV)
     O0032055 (Ar_40 65.0): same data as E0166010 (40Ar, 65 MeV)
-  dropped as too sparse to constrain an optical potential (< 5 angles): 1254 measurements of 43 subentries
+  dropped as too sparse to constrain an optical potential (< 5 angles): 1546 measurements of 48 subentries
     10248002: 19
     10337002: 7
     10808002: 53
@@ -1072,6 +1298,7 @@ elm_light/elastic_ay
     30212003: 19
     C2713003: 35
     D0349002: 11
+    D0888002: 58
     D5104002: 8
     E0243003: 10
     F0961002: 46
@@ -1096,6 +1323,10 @@ elm_light/elastic_ay
     O0495002: 7
     O0495003: 7
     O1367003: 56
+    T0066003: 1
+    T0066005: 88
+    T0066009: 109
+    T0066013: 36
 
 elm_light/charge_exchange
   targets                6
@@ -1126,226 +1357,9 @@ elm_light/charge_exchange
   dropped as too sparse to constrain an optical potential (< 5 angles): 1 measurements of 1 subentries
     C0807002: 1
 
-elm_light/neutron_total
-  targets                8
-  measurements           244
-  data points            112879
-  repaired
-    22184003: 179 of 1652 points above 5 MeV removed
-    14203002: 121 of 7347 points <= 0 removed
-    14203003: 8 of 7679 points <= 0 removed
-  dropped
-    10403004 (C_12): incident energy column in '', not an energy
-    10194005 (C_0): incident energy column in '', not an energy
-    10196002 (C_0): incident energy column in '', not an energy
-    11206003 (C_0): incident energy column in '', not an energy
-    13026004 (C_0): incident energy column in '', not an energy
-    23532002 (C_0): incident energy column in 'MILLI-EV', not an energy
-    10195002 (C_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    10410006 (Ar_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    10618008 (S_34): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    10992002 (O_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    11020003 (C_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    11145005 (Si_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    11145006 (S_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    11150005 (O_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    11150006 (Ar_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    11197008 (C_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    11197009 (O_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    11215008 (C_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    11260004 (C_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    11260005 (O_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    11260011 (S_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    11261005 (O_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    11261010 (S_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    11265002 (C_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    11279002 (C_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    11279003 (O_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    11282002 (C_12): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    11294002 (C_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    11294003 (O_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    11294005 (Si_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    11294006 (S_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    11316006 (C_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    11317002 (C_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    11344002 (C_0): not retrieved: retrieval failed: XS: AttributeError: 'NoneType' object has no attribute 'total_len'
-    11352002 (C_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    11359002 (C_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    11361002 (C_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    11363003 (C_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    11363004 (C_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    11363005 (C_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    11363006 (C_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    11363007 (C_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    11363008 (C_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    11379002 (O_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    11392002 (O_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    11428002 (O_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    11432006 (O_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    11452007 (Mg_26): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    11473004 (Si_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    11534003 (Si_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    11534004 (S_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    11547002 (Si_0): not retrieved: retrieval failed: XS: AttributeError: 'NoneType' object has no attribute 'total_len'
-    11560003 (C_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    11563002 (Ar_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    11576002 (Si_0): not retrieved: retrieval failed: XS: AttributeError: 'NoneType' object has no attribute 'total_len'
-    11595002 (Si_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    12683002 (S_34): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    13041005 (C_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    13041009 (Si_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    13582010 (Mg_24): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    13759004 (C_0): not retrieved: retrieval failed: XS: AttributeError: 'NoneType' object has no attribute 'total_len'
-    13759002 (Si_0): not retrieved: retrieval failed: XS: AttributeError: 'NoneType' object has no attribute 'total_len'
-    13759003 (Si_0): not retrieved: retrieval failed: XS: AttributeError: 'NoneType' object has no attribute 'total_len'
-    13766002 (Si_0): not retrieved: retrieval failed: XS: AttributeError: 'NoneType' object has no attribute 'total_len'
-    13766003 (Si_0): not retrieved: retrieval failed: XS: AttributeError: 'NoneType' object has no attribute 'total_len'
-    13773002 (C_0): not retrieved: retrieval failed: XS: AttributeError: 'NoneType' object has no attribute 'total_len'
-    13873002 (S_0): not retrieved: retrieval failed: XS: AttributeError: 'NoneType' object has no attribute 'total_len'
-    13873003 (S_0): not retrieved: retrieval failed: XS: AttributeError: 'NoneType' object has no attribute 'total_len'
-    13873004 (S_0): not retrieved: retrieval failed: XS: AttributeError: 'NoneType' object has no attribute 'total_len'
-    14181002 (C_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    14232002 (C_12): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    14232003 (C_12): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    14689002 (C_12): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    14689009 (S_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    14689010 (S_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    14806002 (Si_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    20010002 (C_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    20010003 (O_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    20010005 (S_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    20012002 (Si_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    20202003 (Ne_0): not retrieved: uncertainty unresolved (unrecognised): no preferred uncertainty column among ['ERR-1']
-    20261003 (Ne_20): not retrieved: uncertainty unresolved (unrecognised): no preferred uncertainty column among ['ERR-1']
-    20311002 (C_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    20909003 (C_12): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    20955024 (Si_0): not retrieved: uncertainty unresolved (unrecognised): no preferred uncertainty column among ['ERR-1']
-    21144002 (C_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    21149004 (C_12): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    21149005 (C_12): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    21149002 (C_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    21149003 (C_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    21251003 (C_12): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    21251004 (O_16): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    21251007 (O_16): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    22007002 (Si_0): not retrieved: uncertainty unresolved (unrecognised): no preferred uncertainty column among ['TEMP-ERR']
-    22007003 (Si_0): not retrieved: uncertainty unresolved (unrecognised): no preferred uncertainty column among ['TEMP-ERR']
-    22610002 (C_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    22610003 (Si_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    22628002 (C_12): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    22628004 (Si_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    22628005 (S_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    30343004 (S_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    10017003: no data in the tabulated energy range 0.1-200.0 MeV
-    10017004: no data in the tabulated energy range 0.1-200.0 MeV
-    10082003: no data in the tabulated energy range 0.1-200.0 MeV
-    10943004: no data in the tabulated energy range 0.1-200.0 MeV
-    10992004: one or more data points carry no uncertainty
-    11026004: no data in the tabulated energy range 0.1-200.0 MeV
-    11026005: no data in the tabulated energy range 0.1-200.0 MeV
-    11026012: no data in the tabulated energy range 0.1-200.0 MeV
-    11026013: no data in the tabulated energy range 0.1-200.0 MeV
-    11059003: one or more data points carry no uncertainty
-    11060004: one or more data points carry no uncertainty
-    11060005: one or more data points carry no uncertainty
-    11060015: one or more data points carry no uncertainty
-    11060007: one or more data points carry no uncertainty
-    11060008: one or more data points carry no uncertainty
-    11087007: no data in the tabulated energy range 0.1-200.0 MeV
-    11106003: one or more data points carry no uncertainty
-    11106005: one or more data points carry no uncertainty
-    11112005: no data in the tabulated energy range 0.1-200.0 MeV
-    11175006: no data in the tabulated energy range 0.1-200.0 MeV
-    11175007: no data in the tabulated energy range 0.1-200.0 MeV
-    11176012: no data in the tabulated energy range 0.1-200.0 MeV
-    11176005: no data in the tabulated energy range 0.1-200.0 MeV
-    11244004: one or more data points carry no uncertainty
-    11284004: one or more data points carry no uncertainty
-    11381003: one or more data points carry no uncertainty
-    11382002: one or more data points carry no uncertainty
-    11419003: one or more data points carry no uncertainty
-    11432003: no data in the tabulated energy range 0.1-200.0 MeV
-    11432006: no data in the tabulated energy range 0.1-200.0 MeV
-    11432002: no data in the tabulated energy range 0.1-200.0 MeV
-    11499003: one or more data points carry no uncertainty
-    11558002: one or more data points carry no uncertainty
-    11575005: no data in the tabulated energy range 0.1-200.0 MeV
-    12589004: no data in the tabulated energy range 0.1-200.0 MeV
-    12661003: no data in the tabulated energy range 0.1-200.0 MeV
-    12839003: one or more data points carry no uncertainty
-    13568005: no data in the tabulated energy range 0.1-200.0 MeV
-    13568006: no data in the tabulated energy range 0.1-200.0 MeV
-    13568008: no data in the tabulated energy range 0.1-200.0 MeV
-    13733003: no data in the tabulated energy range 0.1-200.0 MeV
-    13733004: no data in the tabulated energy range 0.1-200.0 MeV
-    13761002: no data in the tabulated energy range 0.1-200.0 MeV
-    13761003: no data in the tabulated energy range 0.1-200.0 MeV
-    14031002: one or more data points carry no uncertainty
-    14170002: one or more data points carry no uncertainty
-    14225002: no data in the tabulated energy range 0.1-200.0 MeV
-    14824002: no data in the tabulated energy range 0.1-200.0 MeV
-    20420003: no data in the tabulated energy range 0.1-200.0 MeV
-    20420004: no data in the tabulated energy range 0.1-200.0 MeV
-    20603004: no data in the tabulated energy range 0.1-200.0 MeV
-    20793003: no data in the tabulated energy range 0.1-200.0 MeV
-    20857018: no data in the tabulated energy range 0.1-200.0 MeV
-    20857019: no data in the tabulated energy range 0.1-200.0 MeV
-    20910004: one or more data points carry no uncertainty
-    21016002: no data in the tabulated energy range 0.1-200.0 MeV
-    21016004: no data in the tabulated energy range 0.1-200.0 MeV
-    21227005: no data in the tabulated energy range 0.1-200.0 MeV
-    21227008: no data in the tabulated energy range 0.1-200.0 MeV
-    21285002: no data in the tabulated energy range 0.1-200.0 MeV
-    21285003: no data in the tabulated energy range 0.1-200.0 MeV
-    21353003: no data in the tabulated energy range 0.1-200.0 MeV
-    21353004: no data in the tabulated energy range 0.1-200.0 MeV
-    21680004: no data in the tabulated energy range 0.1-200.0 MeV
-    21680005: no data in the tabulated energy range 0.1-200.0 MeV
-    21864003: no data in the tabulated energy range 0.1-200.0 MeV
-    22217004: no data in the tabulated energy range 0.1-200.0 MeV
-    22217006: no data in the tabulated energy range 0.1-200.0 MeV
-    22217005: no data in the tabulated energy range 0.1-200.0 MeV
-    23198003: no data in the tabulated energy range 0.1-200.0 MeV
-    23198004: no data in the tabulated energy range 0.1-200.0 MeV
-    23721002: no data in the tabulated energy range 0.1-200.0 MeV
-    23721002: no data in the tabulated energy range 0.1-200.0 MeV
-    23721003: no data in the tabulated energy range 0.1-200.0 MeV
-    23721004: no data in the tabulated energy range 0.1-200.0 MeV
-    23721005: no data in the tabulated energy range 0.1-200.0 MeV
-    30466002: no data in the tabulated energy range 0.1-200.0 MeV
-    30469002: no data in the tabulated energy range 0.1-200.0 MeV
-    30747002: no data in the tabulated energy range 0.1-200.0 MeV
-    40615002: no data in the tabulated energy range 0.1-200.0 MeV
-    40615005: no data in the tabulated energy range 0.1-200.0 MeV
-    40729002: no data in the tabulated energy range 0.1-200.0 MeV
-    40810003: no data in the tabulated energy range 0.1-200.0 MeV
-    40980002: no data in the tabulated energy range 0.1-200.0 MeV
-    41208003: no data in the tabulated energy range 0.1-200.0 MeV
-    41261006: no data in the tabulated energy range 0.1-200.0 MeV
-    41261007: no data in the tabulated energy range 0.1-200.0 MeV
-    41382006: no data in the tabulated energy range 0.1-200.0 MeV
-    41382007: no data in the tabulated energy range 0.1-200.0 MeV
-    41422002: no data in the tabulated energy range 0.1-200.0 MeV
-
-elm_light/proton_reaction
-  targets                6
-  measurements           26
-  data points            240
-  dropped
-    E2041002 (Si_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    E2041002 (Si_0): not retrieved: uncertainty unresolved (no-uncertainty): subentry reports no uncertainty on the observable
-    A0057002: no data in the tabulated energy range 0.1-200.0 MeV
-    C1219007: no data in the tabulated energy range 0.1-200.0 MeV
-    C1232003: no data in the tabulated energy range 0.1-200.0 MeV
-    C1862002: one or more data points carry no uncertainty
-    C1862002: one or more data points carry no uncertainty
-    C2651003: no data in the tabulated energy range 0.1-200.0 MeV
-    O0213003: no data in the tabulated energy range 0.1-200.0 MeV
-    O0837005: no data in the tabulated energy range 0.1-200.0 MeV
-
 ## same target/projectile/sector/energy, different EXFOR entries
 
-  (8470 further pairs judged distinct: elm_light.near_duplicates)
+  (9192 further pairs judged distinct: elm_light.near_duplicates)
 
 ## (p,n) records whose final state is not tabulated within 50 keV of the IAS
 
@@ -1358,4 +1372,4 @@ elm_light/proton_reaction
 
   none
 
-5442 records; 0 likely-duplicate pairs to review
+5210 records; 0 likely-duplicate pairs to review

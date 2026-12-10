@@ -67,7 +67,7 @@
                 1.249000000167564,
                 1.316000000100087,
                 1.2140000001,
-                1.1140000001
+                1.114
             ],
             "y_err": [
                 0.045,
@@ -92,25 +92,25 @@
                 1.67564e-10,
                 1.00087e-10,
                 9.999999999999999e-11,
-                9.999999999999999e-11
+                0.0
             ],
             "ce_fraction": [
                 1.3415852682145716e-10,
                 7.605395136778116e-11,
                 8.237232289950576e-11,
-                8.97666068222621e-11
+                0.0
             ],
             "talys_model": [
                 1.3538,
                 1.34917,
                 1.30942,
-                1.25179
+                null
             ],
             "ce_fraction_model": [
                 1.2377308317329e-10,
                 7.4184128019449e-11,
                 7.636969039727512e-11,
-                7.988560381533643e-11
+                null
             ],
             "y_err_before_compound": [
                 0.045,
@@ -127,7 +127,7 @@
         "notes": [
             "assigned a default normalisation uncertainty of 5%, none reported",
             "derived from the kduq corpus",
-            "reaction (OM) = measured nonelastic + TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)",
+            "reaction (OM) = measured nonelastic + TALYS compound elastic; compound elastic set to 0 above 50 MeV (1 point(s); CE / sigma_R <= 1.3e-5 there in every TALYS run, decision 10) (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)",
             "derived from the kduq_evaluated corpus"
         ]
     }

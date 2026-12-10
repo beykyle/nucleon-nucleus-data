@@ -3,7 +3,7 @@
     "provenance": {
         "exfor_database": "X4-2025-12-31",
         "exfor_tools_version": "1.4.dev5+g5be41a95b",
-        "x4i3_version": "1.2.4"
+        "x4i3_version": "1.2.5"
     },
     "sectors": {
         "neutron_ay": {
@@ -32,7 +32,7 @@
         },
         "neutron_elastic": {
             "coverage": 0.9796,
-            "data_points": 4335,
+            "data_points": 4346,
             "entries": [
                 "13878",
                 "13894",
@@ -52,9 +52,10 @@
                 "22987",
                 "23059",
                 "23156",
-                "31687"
+                "31687",
+                "32673"
             ],
-            "measurements": 192,
+            "measurements": 193,
             "spec_rows": 196,
             "spec_rows_allowlisted": 4,
             "spec_rows_in_exfor": 196,

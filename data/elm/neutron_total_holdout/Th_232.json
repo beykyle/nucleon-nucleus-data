@@ -101,7 +101,7 @@
         "projectile": "neutron",
         "target": "Th-232",
         "notes": ["measured on a natural Th target; kept as the natural element (composition block gives the isotopes)", "agrees with the reference 14825002: median local ratio 0.9941 over 248 common energies (+-2 % windows, overlap only)", "restricted to 10-300 MeV: Kyle: start at about 10-20 MeV. The fluctuation analysis (notebooks/elm/neutron_total_holdout.ipynb) gives a residual fluctuation of the 5 %-of-E Lorentz average <= 0.4 % in every dense 232Th/238U set from about 2 MeV up, so fluctuations do not force a later start; the lowest start in Kyle's window keeps the most data. The 10-20 MeV window itself rests on model scope (deformation / coupled channels, fission), not on fluctuations", "relative error floor 2 % applied at 340 of 340 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = ERR-S; energy-dependent drift above 100 MeV (linear to 9 % at 300 MeV) carried only as the correlated zero-mean shape component lanl_analog/high_energy_drift (not in y_err); normalisation 5 % (default 5 % (none stated)); roles {ERR-S: stat}",
+        "error_model": "per-point = ERR-S; energy-dependent drift above 100 MeV (linear to 5 % at 300 MeV) carried only as the correlated zero-mean shape component lanl_analog/high_energy_drift (not in y_err); normalisation 5 % (default 5 % (none stated)); roles {ERR-S: stat}",
         "error_roles": {
             "ERR-S": "stat"
         },
@@ -116,13 +116,13 @@
             },
             {
                 "group": "lanl_analog/high_energy_drift",
-                "fraction": 0.09,
-                "reason": "high-energy drift between Pruitt 2020 and the LANSCE analog family (Finlay 1993 / Abfalterer 2001): 1-3 / 4-5 / 6-9 / 7-10 % in 100-150 / 150-200 / 200-250 / 250-300 MeV (corpus comparison; Pruitt et al. p. 6: in 'one or both approaches'); zero-mean shape mode, 0 at 100 MeV, linear to 9 % at 300 MeV (Kyle 12-10)",
+                "fraction": 0.05,
+                "reason": "high-energy drift between Pruitt 2020 and the LANSCE analog family (Finlay 1993 / Abfalterer 2001): 1-3 / 4-5 / 6-9 / 7-10 % in 100-150 / 150-200 / 200-250 / 250-300 MeV (corpus comparison; Pruitt et al. p. 6: in 'one or both approaches'); zero-mean shape mode, 0 at 100 MeV, linear to 5 % at 300 MeV (Kyle 12-10)",
                 "kind": "shape",
                 "form": "linear above E0",
                 "E0_MeV": 100.0,
                 "E1_MeV": 300.0,
-                "fraction_at_E1": 0.09,
+                "fraction_at_E1": 0.05,
                 "zero_mean": true
             }
         ],

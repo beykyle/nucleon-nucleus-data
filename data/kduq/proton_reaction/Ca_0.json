@@ -6,27 +6,17 @@
         "x_units": "MeV",
         "y_units": "b",
         "data": {
-            "x": [
-                179.6
-            ],
-            "y": [
-                0.524
-            ],
-            "y_err": [
-                0.014
-            ],
-            "x_err": [
-                null
-            ],
+            "x": [179.6],
+            "y": [0.524],
+            "y_err": [0.014],
+            "x_err": [null],
             "systematic_normalization_error": 0.05
         },
         "corpus": "kduq",
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "Ca-0",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported"
-        ]
+        "notes": ["assigned a default normalisation uncertainty of 5%, none reported"]
     },
     {
         "type": "CS",
@@ -35,26 +25,16 @@
         "x_units": "MeV",
         "y_units": "b",
         "data": {
-            "x": [
-                99.3
-            ],
-            "y": [
-                0.58
-            ],
-            "y_err": [
-                0.01624
-            ],
-            "x_err": [
-                null
-            ],
+            "x": [99.3],
+            "y": [0.58],
+            "y_err": [0.01624],
+            "x_err": [null],
             "systematic_normalization_error": 0.05
         },
         "corpus": "kduq",
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "Ca-0",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported"
-        ]
+        "notes": ["assigned a default normalisation uncertainty of 5%, none reported"]
     }
 ]

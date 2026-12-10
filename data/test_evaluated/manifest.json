@@ -3,7 +3,7 @@
     "provenance": {
         "exfor_database": "X4-2025-12-31",
         "exfor_tools_version": "1.4.dev5+g5be41a95b",
-        "x4i3_version": "1.2.4"
+        "x4i3_version": "1.2.5"
     },
     "sectors": {
         "neutron_ay": {
@@ -27,7 +27,7 @@
             ]
         },
         "neutron_elastic": {
-            "data_points": 4319,
+            "data_points": 4330,
             "entries": [
                 "13878",
                 "13894",
@@ -47,9 +47,10 @@
                 "22987",
                 "23059",
                 "23156",
-                "31687"
+                "31687",
+                "32673"
             ],
-            "measurements": 191,
+            "measurements": 192,
             "targets": [
                 "Al-27",
                 "Ar-0",

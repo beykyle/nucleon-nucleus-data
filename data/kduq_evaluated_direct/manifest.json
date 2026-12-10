@@ -3,7 +3,7 @@
     "provenance": {
         "exfor_database": "X4-2025-12-31",
         "exfor_tools_version": "1.4.dev5+g5be41a95b",
-        "x4i3_version": "1.2.4"
+        "x4i3_version": "1.2.5"
     },
     "sectors": {
         "neutron_ay": {
@@ -43,7 +43,7 @@
             ]
         },
         "neutron_elastic": {
-            "data_points": 14888,
+            "data_points": 14913,
             "entries": [
                 "10037",
                 "10105",
@@ -148,6 +148,7 @@
                 "21046",
                 "21098",
                 "21110",
+                "21123",
                 "21292",
                 "21337",
                 "21338",
@@ -169,7 +170,7 @@
                 "40793",
                 "41003"
             ],
-            "measurements": 579,
+            "measurements": 583,
             "targets": [
                 "Ag-0",
                 "Ag-107",
@@ -255,7 +256,7 @@
             ]
         },
         "neutron_total": {
-            "data_points": 4497,
+            "data_points": 4536,
             "entries": [
                 "10047",
                 "10277",
@@ -265,6 +266,7 @@
                 "10639",
                 "10669",
                 "10721",
+                "10791",
                 "10846",
                 "10935",
                 "11108",
@@ -293,7 +295,7 @@
                 "22331",
                 "30134"
             ],
-            "measurements": 65,
+            "measurements": 66,
             "targets": [
                 "Al-27",
                 "Au-197",
@@ -448,7 +450,7 @@
             ]
         },
         "proton_reaction": {
-            "data_points": 204,
+            "data_points": 228,
             "entries": [
                 "C0067",
                 "C0424",
@@ -463,6 +465,7 @@
                 "D0534",
                 "D0535",
                 "O0081",
+                "O0150",
                 "O0213",
                 "O0325",
                 "O0330",
@@ -470,11 +473,15 @@
                 "O0341",
                 "O0368",
                 "O0369",
+                "O0475",
                 "O0579",
+                "O0732",
+                "O0741",
                 "O1947",
+                "O1948",
                 "T0100"
             ],
-            "measurements": 62,
+            "measurements": 81,
             "targets": [
                 "Al-27",
                 "Ca-0",

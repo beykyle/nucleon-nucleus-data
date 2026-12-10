@@ -202,7 +202,7 @@
     {
         "type": "CS",
         "EXFORAccessionNumber": "40617002",
-        "source": "M.V.Pasechnik, M.B.Fedorov, et al., 5.All Union Conf.on Neutron Phys.,Kiev,15-19 Sep 1980 1, 304 (1980);  Data taken from the EXFOR database, file EXFOR 40617001 dated 8009, retrieved from the IAEA Nuclear Data Services website.",
+        "source": "M.V.Pasechnik, M.B.Fedorov, et al., 5.All Union Conf.on Neutron Phys.,Kiev,15-19 Sep 1980 1, 304 (1980); Report other than progress report: INDC(CCP)-169 (1), 304 (1980);  Data taken from the EXFOR database, file EXFOR 40617001 dated 1980, retrieved from the IAEA Nuclear Data Services website.",
         "x_units": "MeV",
         "y_units": "b",
         "data": {
@@ -246,28 +246,24 @@
             }
         ],
         "composition": {
-            "kind": "unknown",
+            "kind": "isotopic",
             "isotopes": [
-                [92, 42, null]
+                [92, 42, 0.922]
             ],
             "fraction_err": null,
-            "source": "none stated",
+            "source": "EXFOR SAMPLE (ENR= codes)",
             "other_elements": "",
-            "isotope_coded": {
-                "action": "not_reviewed",
-                "source": ""
-            },
-            "note": "EXFOR codes 92Mo and states no composition (natural abundance 0.1465); not in elm_integral.ISOTOPE_CODED: unknown until its paper is read",
+            "note": "92Mo 0.922; 0.078 of the element not itemised",
             "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
             "reaction": "N,TOT",
             "quantity": "SIG",
-            "author": "M.V.PASECHNIK",
+            "author": "M.V.Pasechnik",
             "year": "1980",
-            "institute": "(4CCPIJI)",
-            "facility": "(VDG)",
+            "institute": "(4UKRIJD)",
+            "facility": "(VDG,4UKRIJD)",
             "exfor_target": "Mo-92"
         },
         "regions": {
@@ -291,9 +287,9 @@
             "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
         "selection": {
-            "default_use": false,
-            "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)"],
-            "flags": ["isotope_coded_no_stated_composition: not_reviewed (); docs/S4_ISOTOPE_CODED_REPORT.md"],
+            "default_use": true,
+            "reasons": [],
+            "flags": [],
             "evaluation_sets": {}
         }
     }

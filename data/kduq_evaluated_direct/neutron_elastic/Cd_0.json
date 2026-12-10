@@ -4179,5 +4179,101 @@
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)",
             "derived from the kduq_evaluated corpus"
         ]
+    },
+    {
+        "type": "ECS",
+        "energy": 96.0,
+        "energy_err": 2.5,
+        "energy_units": "MeV",
+        "EXFORAccessionNumber": "21123007",
+        "source": "G.L.Salmon, Nuclear Physics 21, 15 (1960);  Data taken from the EXFOR database, file EXFOR 21123001 dated 196011, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "CM-degrees",
+        "y_units": "b/sr",
+        "data": {
+            "x": [
+                1.01,
+                3.03,
+                5.04,
+                7.57,
+                10.09,
+                12.61
+            ],
+            "y": [
+                33.59999999999206,
+                27.999999999992056,
+                20.899999999992055,
+                10.999999999992054,
+                4.149999999992056,
+                1.159999999992055
+            ],
+            "y_err": [
+                0.9,
+                0.6,
+                0.5,
+                0.4,
+                0.15,
+                0.11
+            ],
+            "systematic_normalization_error": 0.05,
+            "y_measured": [
+                33.6,
+                28.0,
+                20.9,
+                11.0,
+                4.15,
+                1.16
+            ],
+            "compound_elastic": [
+                7.944989999999999e-12,
+                7.944989999999999e-12,
+                7.944989999999999e-12,
+                7.944989999999999e-12,
+                7.944989999999999e-12,
+                7.944989999999999e-12
+            ],
+            "ce_fraction": [
+                2.3645803571428565e-13,
+                2.837496428571428e-13,
+                3.8014306220095693e-13,
+                7.22271818181818e-13,
+                1.9144554216867467e-12,
+                6.849129310344827e-12
+            ],
+            "talys_model": [
+                31.2254,
+                28.786673600240174,
+                22.08618731800888,
+                12.677102997305278,
+                5.313885961852641,
+                1.7017888578867337
+            ],
+            "ce_fraction_model": [
+                2.544399751484368e-13,
+                2.7599541754396074e-13,
+                3.59726642068354e-13,
+                6.267196852221548e-13,
+                1.4951374675775026e-12,
+                4.668610893284386e-12
+            ],
+            "y_err_before_compound": [
+                0.9,
+                0.6,
+                0.5,
+                0.4,
+                0.15,
+                0.11
+            ],
+            "compound_uncertainty": 0.3
+        },
+        "corpus": "kduq_evaluated_direct",
+        "sector": "neutron_elastic",
+        "projectile": "neutron",
+        "target": "Cd-0",
+        "notes": [
+            "assigned a default normalisation uncertainty of 5%, none reported",
+            "derived from the kduq corpus",
+            "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)",
+            "derived from the kduq_evaluated corpus"
+        ]
     }
 ]

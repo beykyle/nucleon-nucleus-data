@@ -584,8 +584,10 @@
         },
         "natural_target": true,
         "selection": {
-            "default_use": true,
-            "reasons": [],
+            "default_use": false,
+            "reasons": [
+                "Meyer (O0475), newly readable with the x4i3 fix: sigma_R ~30 % low for Sn, ~12 % for Pb, C 0.20 b vs 0.29-0.31 b of the other sets (A-K review; Kyle 12-10: set aside)"
+            ],
             "flags": [],
             "evaluation_sets": {}
         }
@@ -698,8 +700,10 @@
         },
         "natural_target": true,
         "selection": {
-            "default_use": true,
-            "reasons": [],
+            "default_use": false,
+            "reasons": [
+                "Gooding (O0732), newly readable with the x4i3 fix: sigma_R(Sn) > sigma_R(Pb), unphysical (A-K review; Kyle 12-10: set aside)"
+            ],
             "flags": [],
             "evaluation_sets": {}
         }
@@ -811,7 +815,9 @@
         "selection": {
             "default_use": true,
             "reasons": [],
-            "flags": [],
+            "flags": [
+                "newly readable with the x4i3 fix (Wilkins & Igo 1963, 10 MeV): reviewed 12-10; Ni agrees with D0314006 within 2-7 %, others without a neighbour; errors 6-14 % (Pb 68 %)"
+            ],
             "evaluation_sets": {}
         }
     },

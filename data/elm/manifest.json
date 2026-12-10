@@ -363,15 +363,15 @@
         "neutron_total": {
             "composition_kinds": {
                 "compound": 1,
-                "enriched": 9,
-                "isotopic": 55,
-                "natural": 226,
-                "unknown": 20
+                "enriched": 10,
+                "isotopic": 63,
+                "natural": 227,
+                "unknown": 12
             },
-            "data_points": 166303,
+            "data_points": 171393,
             "default_use": {
-                "False": 24,
-                "True": 286,
+                "False": 16,
+                "True": 296,
                 "holdout_only": 1
             },
             "entries": [
@@ -435,6 +435,7 @@
                 "11781",
                 "11794",
                 "11904",
+                "12191",
                 "12200",
                 "12215",
                 "12227",
@@ -565,7 +566,7 @@
                 "82-207",
                 "82-208"
             ],
-            "measurements": 311,
+            "measurements": 313,
             "targets": [
                 "Ba-0",
                 "Ca-0",
@@ -647,8 +648,8 @@
             },
             "data_points": 170,
             "default_use": {
-                "False": 3,
-                "True": 62
+                "False": 7,
+                "True": 58
             },
             "entries": [
                 "C0424",
@@ -753,8 +754,8 @@
             },
             "data_points": 170,
             "default_use": {
-                "False": 3,
-                "True": 62
+                "False": 7,
+                "True": 58
             },
             "entries": [
                 "C0424",

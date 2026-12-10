@@ -61,7 +61,7 @@
                 98.8
             ],
             "y": [
-                1.0770000000998814
+                1.077
             ],
             "y_err": [
                 0.030156
@@ -74,19 +74,80 @@
                 1.077
             ],
             "compound_elastic": [
-                9.98814e-11
+                0.0
             ],
             "ce_fraction": [
-                9.274038997214485e-11
+                0.0
             ],
             "talys_model": [
-                1.0964800000000001
+                null
             ],
             "ce_fraction_model": [
-                9.109276958996059e-11
+                null
             ],
             "y_err_before_compound": [
                 0.030156
+            ],
+            "compound_uncertainty": 0.3
+        },
+        "corpus": "kduq_evaluated_direct",
+        "sector": "proton_reaction",
+        "projectile": "proton",
+        "target": "Zr-0",
+        "notes": [
+            "assigned a default normalisation uncertainty of 5%, none reported",
+            "derived from the kduq corpus",
+            "reaction (OM) = measured nonelastic: every point above 50 MeV, compound elastic set to 0 (CE / sigma_R <= 1.3e-5 there in every TALYS run, decision 10) (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)",
+            "derived from the kduq_evaluated corpus"
+        ]
+    },
+    {
+        "type": "CS",
+        "EXFORAccessionNumber": "O0741016",
+        "source": "B.D.Wilkins, G.Igo, Physical Review 129, 2198 (1963);  Data taken from the EXFOR database, file EXFOR O0741001 dated 1963, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "MeV",
+        "y_units": "b",
+        "data": {
+            "x": [
+                10.03,
+                10.25
+            ],
+            "y": [
+                0.79606745,
+                0.8023961900000001
+            ],
+            "y_err": [
+                0.08300510124356952,
+                0.08500303968321633
+            ],
+            "x_err": [
+                0.37,
+                0.37
+            ],
+            "systematic_normalization_error": 0.05,
+            "y_measured": [
+                0.793,
+                0.8
+            ],
+            "compound_elastic": [
+                0.00306745,
+                0.00239619
+            ],
+            "ce_fraction": [
+                0.003868158890290038,
+                0.0029952374999999997
+            ],
+            "talys_model": [
+                0.7677889999999999,
+                0.787452
+            ],
+            "ce_fraction_model": [
+                0.0039951731530407444,
+                0.003042966428429923
+            ],
+            "y_err_before_compound": [
+                0.083,
+                0.085
             ],
             "compound_uncertainty": 0.3
         },

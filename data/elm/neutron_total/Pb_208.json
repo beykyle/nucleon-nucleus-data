@@ -81,7 +81,7 @@
                 "guard_MeV": 0.32,
                 "default_use_from_MeV": 1.28,
                 "default_use_reason": "E_low = 1.28 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.64 MeV (one factor-2 bin below), used by default from E_low",
-                "source": "diagnostics_s4/averaging/REPORT.md rev 2 (reviewed, re-checked 12-10), E_low table at f = 0.05, k = 5, X = 5 %; read +-1 factor-2 bin"
+                "source": "diagnostics_s4/averaging/REPORT.md rev 2 (reviewed, re-checked 12-10), E_low table at f = 0.05, k = 5, X = 5 %; read +-1 factor-2 bin; refreshed 12-10 at the rebuilt head for 206Pb and natZr (elm_integral, last section)"
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
@@ -94,6 +94,106 @@
             "default_use": true,
             "reasons": ["low-energy default limit 1.28 MeV (E_low = 1.28 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.64 MeV (one factor-2 bin below), used by default from E_low)"],
             "flags": [],
+            "evaluation_sets": {},
+            "default_use_e_range_MeV": [1.28, null]
+        }
+    },
+    {
+        "type": "CS",
+        "EXFORAccessionNumber": "12191010",
+        "source": "R.B.Day, J.S.Levin, Private communication: Day  (1965); Progress report: WASH-1033 29(1) (1961);  Data taken from the EXFOR database, file EXFOR 12191001 dated 196507, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "MeV",
+        "y_units": "b",
+        "data": {
+            "x": [1.0, 2.5, 4.1],
+            "y": [4.478, 6.876, 7.703],
+            "y_err": [0.08956, 0.13752, 0.15406],
+            "y_err_stat": [0.04478, 0.06876, 0.07703],
+            "systematic_normalization_error": 0.030000000000000002,
+            "y_err_before_floor": [0.04478, 0.06876, 0.07703]
+        },
+        "corpus": "elm",
+        "sector": "neutron_total",
+        "projectile": "neutron",
+        "target": "Pb-208",
+        "notes": ["1 of 4 point(s) below 0.64 MeV removed: E_low = 1.28 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.64 MeV (one factor-2 bin below), used by default from E_low", "relative error floor 2 % applied at 3 of 3 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "error_model": "per-point = ERR-S; normalisation 3 % (author: EXFOR constant column(s) ERR-SYS); roles {ERR-S: stat, ERR-SYS: norm}",
+        "error_roles": {
+            "ERR-S": "stat",
+            "ERR-SYS": "norm"
+        },
+        "norm_err_source": "author: EXFOR constant column(s) ERR-SYS",
+        "norm_group": "12191",
+        "normalization_components": [
+            {
+                "group": "12191",
+                "fraction": 0.030000000000000002,
+                "reason": "the set's normalisation",
+                "kind": "scale"
+            },
+            {
+                "group": "12191010/self_shielding",
+                "reason": "resonance-region self-shielding: tau(E) s(E) (thickness not stated: tau = ln 2 assumed)",
+                "fraction": 0.027725887222397813,
+                "kind": "shape",
+                "form": "tabulated",
+                "E_MeV": [1.118033988749895, 2.729575167846423],
+                "fraction_profile": [0.027725887222397813, 0.016635532333438688],
+                "zero_mean": true,
+                "thickness_atoms_per_b": null,
+                "tau_assumed": 0.6931471805599453,
+                "sign": "transmission data are biased low by the shielding; carried as a zero-mean 1-sigma mode of this size",
+                "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; elm_integral section F"
+            }
+        ],
+        "composition": {
+            "fraction_err": null,
+            "other_elements": "",
+            "isotope_coded": {
+                "action": "exclude",
+                "source": "Day & Levin 1965, private communication: nothing stated"
+            },
+            "kind": "unknown",
+            "isotopes": [
+                [208, 82, null]
+            ],
+            "source": "Day & Levin 1965, private communication: nothing stated",
+            "note": "isotope-coded, composition not established (exclude): Day & Levin 1965, private communication: nothing stated",
+            "composition_corrected_by_authors": null
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "N,TOT",
+            "quantity": "SIG",
+            "author": "R.B.Day",
+            "year": "1965",
+            "institute": "(1USALAS)",
+            "facility": "(ACCEL,1USALAS)",
+            "exfor_target": "Pb-208"
+        },
+        "regions": {
+            "low_energy_limit_MeV": 0.64,
+            "smooth_min_MeV": 3.0,
+            "limit_reason": "E_low = 1.28 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.64 MeV (one factor-2 bin below), used by default from E_low",
+            "limit_details": {
+                "floor_MeV": 0.01,
+                "E_low_MeV": 1.28,
+                "guard_MeV": 0.32,
+                "default_use_from_MeV": 1.28,
+                "default_use_reason": "E_low = 1.28 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.64 MeV (one factor-2 bin below), used by default from E_low",
+                "source": "diagnostics_s4/averaging/REPORT.md rev 2 (reviewed, re-checked 12-10), E_low table at f = 0.05, k = 5, X = 5 %; read +-1 factor-2 bin; refreshed 12-10 at the rebuilt head for 206Pb and natZr (elm_integral, last section)"
+            },
+            "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "sample_thickness": {
+            "atoms_per_b": null,
+            "all_atoms_per_b": [],
+            "source": "not stated in EXFOR SAMPLE (atoms/b)"
+        },
+        "selection": {
+            "default_use": false,
+            "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)", "low-energy default limit 1.28 MeV (E_low = 1.28 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.64 MeV (one factor-2 bin below), used by default from E_low)"],
+            "flags": ["isotope_coded_no_stated_composition: exclude (Day & Levin 1965, private communication: nothing stated); docs/S4_ISOTOPE_CODED_REPORT.md"],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [1.28, null]
         }
@@ -180,7 +280,7 @@
                 "guard_MeV": 0.32,
                 "default_use_from_MeV": 1.28,
                 "default_use_reason": "E_low = 1.28 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.64 MeV (one factor-2 bin below), used by default from E_low",
-                "source": "diagnostics_s4/averaging/REPORT.md rev 2 (reviewed, re-checked 12-10), E_low table at f = 0.05, k = 5, X = 5 %; read +-1 factor-2 bin"
+                "source": "diagnostics_s4/averaging/REPORT.md rev 2 (reviewed, re-checked 12-10), E_low table at f = 0.05, k = 5, X = 5 %; read +-1 factor-2 bin; refreshed 12-10 at the rebuilt head for 206Pb and natZr (elm_integral, last section)"
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
@@ -217,7 +317,7 @@
         "projectile": "neutron",
         "target": "Pb-208",
         "notes": ["70 of 474 point(s) above 300 MeV removed", "relative error floor 2 % applied at 404 of 404 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = DATA-ERR; energy-dependent drift above 100 MeV (linear to 9 % at 300 MeV) carried only as the correlated zero-mean shape component lanl_analog/high_energy_drift (not in y_err); normalisation 0.51 % (author: Finlay et al., PRC 47, 237 (1993): ERR-ANALYS normalisation < 0.5 % (+) 0.1 % unfolding (compensating-sample method, p. 238: agreement with the enriched sample 'to better than three significant figures'); method: R208 + natural Pb measured against the matched R206 compensator (Table I thicknesses)); roles {DATA-ERR: stat}",
+        "error_model": "per-point = DATA-ERR; energy-dependent drift above 100 MeV (linear to 5 % at 300 MeV) carried only as the correlated zero-mean shape component lanl_analog/high_energy_drift (not in y_err); normalisation 0.51 % (author: Finlay et al., PRC 47, 237 (1993): ERR-ANALYS normalisation < 0.5 % (+) 0.1 % unfolding (compensating-sample method, p. 238: agreement with the enriched sample 'to better than three significant figures'); method: R208 + natural Pb measured against the matched R206 compensator (Table I thicknesses)); roles {DATA-ERR: stat}",
         "error_roles": {
             "DATA-ERR": "stat"
         },
@@ -232,13 +332,13 @@
             },
             {
                 "group": "lanl_analog/high_energy_drift",
-                "fraction": 0.09,
-                "reason": "high-energy drift between Pruitt 2020 and the LANSCE analog family (Finlay 1993 / Abfalterer 2001): 1-3 / 4-5 / 6-9 / 7-10 % in 100-150 / 150-200 / 200-250 / 250-300 MeV (corpus comparison; Pruitt et al. p. 6: in 'one or both approaches'); zero-mean shape mode, 0 at 100 MeV, linear to 9 % at 300 MeV (Kyle 12-10)",
+                "fraction": 0.05,
+                "reason": "high-energy drift between Pruitt 2020 and the LANSCE analog family (Finlay 1993 / Abfalterer 2001): 1-3 / 4-5 / 6-9 / 7-10 % in 100-150 / 150-200 / 200-250 / 250-300 MeV (corpus comparison; Pruitt et al. p. 6: in 'one or both approaches'); zero-mean shape mode, 0 at 100 MeV, linear to 5 % at 300 MeV (Kyle 12-10)",
                 "kind": "shape",
                 "form": "linear above E0",
                 "E0_MeV": 100.0,
                 "E1_MeV": 300.0,
-                "fraction_at_E1": 0.09,
+                "fraction_at_E1": 0.05,
                 "zero_mean": true
             }
         ],
@@ -281,7 +381,7 @@
                 "guard_MeV": 0.32,
                 "default_use_from_MeV": 1.28,
                 "default_use_reason": "E_low = 1.28 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.64 MeV (one factor-2 bin below), used by default from E_low",
-                "source": "diagnostics_s4/averaging/REPORT.md rev 2 (reviewed, re-checked 12-10), E_low table at f = 0.05, k = 5, X = 5 %; read +-1 factor-2 bin"
+                "source": "diagnostics_s4/averaging/REPORT.md rev 2 (reviewed, re-checked 12-10), E_low table at f = 0.05, k = 5, X = 5 %; read +-1 factor-2 bin; refreshed 12-10 at the rebuilt head for 206Pb and natZr (elm_integral, last section)"
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
@@ -386,7 +486,7 @@
                 "guard_MeV": 0.32,
                 "default_use_from_MeV": 1.28,
                 "default_use_reason": "E_low = 1.28 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.64 MeV (one factor-2 bin below), used by default from E_low",
-                "source": "diagnostics_s4/averaging/REPORT.md rev 2 (reviewed, re-checked 12-10), E_low table at f = 0.05, k = 5, X = 5 %; read +-1 factor-2 bin"
+                "source": "diagnostics_s4/averaging/REPORT.md rev 2 (reviewed, re-checked 12-10), E_low table at f = 0.05, k = 5, X = 5 %; read +-1 factor-2 bin; refreshed 12-10 at the rebuilt head for 206Pb and natZr (elm_integral, last section)"
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
@@ -406,7 +506,7 @@
     {
         "type": "CS",
         "EXFORAccessionNumber": "13735002",
-        "source": "R.F.Carlton, R.R.Winters, et al., Bulletin of the American Physical Society 36, 1349(J10-10) (1991);  Data taken from the EXFOR database, file EXFOR 13735001 dated 199104, retrieved from the IAEA Nuclear Data Services website.",
+        "source": "R.F.Carlton, R.R.Winters, et al., Bulletin of the American Physical Society 36, 1349(J1010) (1991);  Data taken from the EXFOR database, file EXFOR 13735001 dated 199104, retrieved from the IAEA Nuclear Data Services website.",
         "x_units": "MeV",
         "y_units": "b",
         "data": {
@@ -466,10 +566,10 @@
         "exfor": {
             "reaction": "N,TOT",
             "quantity": "SIG",
-            "author": "R.F.CARLTON",
+            "author": "R.F.Carlton",
             "year": "1991",
             "institute": "(1USAORL,1USAMTS,1USADNS,2AUSTHV)",
-            "facility": "(LINAC) ORELA",
+            "facility": "(LINAC,1USAORL) ORELA",
             "exfor_target": "Pb-208"
         },
         "regions": {
@@ -482,7 +582,7 @@
                 "guard_MeV": 0.32,
                 "default_use_from_MeV": 1.28,
                 "default_use_reason": "E_low = 1.28 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.64 MeV (one factor-2 bin below), used by default from E_low",
-                "source": "diagnostics_s4/averaging/REPORT.md rev 2 (reviewed, re-checked 12-10), E_low table at f = 0.05, k = 5, X = 5 %; read +-1 factor-2 bin"
+                "source": "diagnostics_s4/averaging/REPORT.md rev 2 (reviewed, re-checked 12-10), E_low table at f = 0.05, k = 5, X = 5 %; read +-1 factor-2 bin; refreshed 12-10 at the rebuilt head for 206Pb and natZr (elm_integral, last section)"
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
@@ -502,7 +602,7 @@
     {
         "type": "CS",
         "EXFORAccessionNumber": "40075008",
-        "source": "V.M.Morozov, Yu.G.Zubov, et al., Report other than progress report: YFI-14 8 (1972); Neutron Physics Conf., Kiev 1971 1, 267 (1972); Report other than progress report: INDC(CCP)-456 267 (1972); JETP Letters 14, 91 (1971); Zhurnal Eksper. i Teoret. Fiz., Pisma v Redakt. 14, 137 (1971);  Data taken from the EXFOR database, file EXFOR 40075001 dated 1972, retrieved from the IAEA Nuclear Data Services website.",
+        "source": "V.M.Morozov, Yu.G.Zubov, et al., Report other than progress report: YFI-14 8 (1972); Yadernaya Fizika 17, 734 (1973); Soviet Journal of Nuclear Physics 17, 381 (1973); Neutron Physics Conf., Kiev 1971 1, 267 (1972); Report other than progress report: INDC(CCP)-456 267 (1972); JETP Letters 14, 91 (1971); Zhurnal Eksper. i Teoret. Fiz., Pisma v Redakt. 14, 137 (1971);  Data taken from the EXFOR database, file EXFOR 40075001 dated 1972, retrieved from the IAEA Nuclear Data Services website.",
         "x_units": "MeV",
         "y_units": "b",
         "data": {
@@ -586,7 +686,7 @@
                 "guard_MeV": 0.32,
                 "default_use_from_MeV": 1.28,
                 "default_use_reason": "E_low = 1.28 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.64 MeV (one factor-2 bin below), used by default from E_low",
-                "source": "diagnostics_s4/averaging/REPORT.md rev 2 (reviewed, re-checked 12-10), E_low table at f = 0.05, k = 5, X = 5 %; read +-1 factor-2 bin"
+                "source": "diagnostics_s4/averaging/REPORT.md rev 2 (reviewed, re-checked 12-10), E_low table at f = 0.05, k = 5, X = 5 %; read +-1 factor-2 bin; refreshed 12-10 at the rebuilt head for 206Pb and natZr (elm_integral, last section)"
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
@@ -667,7 +767,7 @@
                 "guard_MeV": 0.32,
                 "default_use_from_MeV": 1.28,
                 "default_use_reason": "E_low = 1.28 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.64 MeV (one factor-2 bin below), used by default from E_low",
-                "source": "diagnostics_s4/averaging/REPORT.md rev 2 (reviewed, re-checked 12-10), E_low table at f = 0.05, k = 5, X = 5 %; read +-1 factor-2 bin"
+                "source": "diagnostics_s4/averaging/REPORT.md rev 2 (reviewed, re-checked 12-10), E_low table at f = 0.05, k = 5, X = 5 %; read +-1 factor-2 bin; refreshed 12-10 at the rebuilt head for 206Pb and natZr (elm_integral, last section)"
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
@@ -687,7 +787,7 @@
     {
         "type": "CS",
         "EXFORAccessionNumber": "41307003",
-        "source": "V.M.Morozov, Yu.G.Zubov, et al., Yadernaya Fizika 21, 945 (1975); Soviet Journal of Nuclear Physics 21, 485 (1975); Yadernaya Fizika 17, 734 (1973);  Data taken from the EXFOR database, file EXFOR 41307001 dated 197505, retrieved from the IAEA Nuclear Data Services website.",
+        "source": "V.M.Morozov, Yu.G.Zubov, et al., Soviet Journal of Nuclear Physics 21, 485 (1975); Yadernaya Fizika 21, 945 (1975);  Data taken from the EXFOR database, file EXFOR 41307001 dated 1975, retrieved from the IAEA Nuclear Data Services website.",
         "x_units": "MeV",
         "y_units": "b",
         "data": {
@@ -695,7 +795,6 @@
             "y": [7.78],
             "y_err": [0.15560000000000002],
             "x_err": [0.2],
-            "y_err_stat": [0.06],
             "systematic_normalization_error": 0.05,
             "energy_resolution": [0.2],
             "y_err_before_floor": [0.06]
@@ -706,9 +805,9 @@
         "target": "Pb-208",
         "notes": ["relative error floor 2 % applied at 1 of 1 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
         "pointer": "1",
-        "error_model": "per-point = ERR-S; normalisation 5 % (default 5 % (none stated)); roles {ERR-S: stat}",
+        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
         "error_roles": {
-            "ERR-S": "stat"
+            "DATA-ERR": "total"
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "41307",
@@ -739,7 +838,7 @@
         "exfor": {
             "reaction": "N,TOT",
             "quantity": "SIG",
-            "author": "V.M.MOROZOV",
+            "author": "V.M.Morozov",
             "year": "1975",
             "institute": "(4RUSKUR)",
             "facility": "(VDG)",
@@ -756,7 +855,7 @@
                 "guard_MeV": 0.32,
                 "default_use_from_MeV": 1.28,
                 "default_use_reason": "E_low = 1.28 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.64 MeV (one factor-2 bin below), used by default from E_low",
-                "source": "diagnostics_s4/averaging/REPORT.md rev 2 (reviewed, re-checked 12-10), E_low table at f = 0.05, k = 5, X = 5 %; read +-1 factor-2 bin"
+                "source": "diagnostics_s4/averaging/REPORT.md rev 2 (reviewed, re-checked 12-10), E_low table at f = 0.05, k = 5, X = 5 %; read +-1 factor-2 bin; refreshed 12-10 at the rebuilt head for 206Pb and natZr (elm_integral, last section)"
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
@@ -776,7 +875,7 @@
     {
         "type": "CS",
         "EXFORAccessionNumber": "41307003",
-        "source": "V.M.Morozov, Yu.G.Zubov, et al., Yadernaya Fizika 21, 945 (1975); Soviet Journal of Nuclear Physics 21, 485 (1975); Yadernaya Fizika 17, 734 (1973);  Data taken from the EXFOR database, file EXFOR 41307001 dated 197505, retrieved from the IAEA Nuclear Data Services website.",
+        "source": "V.M.Morozov, Yu.G.Zubov, et al., Soviet Journal of Nuclear Physics 21, 485 (1975); Yadernaya Fizika 21, 945 (1975);  Data taken from the EXFOR database, file EXFOR 41307001 dated 1975, retrieved from the IAEA Nuclear Data Services website.",
         "x_units": "MeV",
         "y_units": "b",
         "data": {
@@ -784,7 +883,6 @@
             "y": [7.38],
             "y_err": [0.1476],
             "x_err": [0.2],
-            "y_err_stat": [0.045],
             "systematic_normalization_error": 0.05,
             "energy_resolution": [0.2],
             "y_err_before_floor": [0.045]
@@ -795,9 +893,9 @@
         "target": "Pb-208",
         "notes": ["relative error floor 2 % applied at 1 of 1 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
         "pointer": "2",
-        "error_model": "per-point = ERR-S; normalisation 5 % (default 5 % (none stated)); roles {ERR-S: stat}",
+        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
         "error_roles": {
-            "ERR-S": "stat"
+            "DATA-ERR": "total"
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "41307",
@@ -828,7 +926,7 @@
         "exfor": {
             "reaction": "N,TOT",
             "quantity": "SIG",
-            "author": "V.M.MOROZOV",
+            "author": "V.M.Morozov",
             "year": "1975",
             "institute": "(4RUSKUR)",
             "facility": "(VDG)",
@@ -845,7 +943,7 @@
                 "guard_MeV": 0.32,
                 "default_use_from_MeV": 1.28,
                 "default_use_reason": "E_low = 1.28 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.64 MeV (one factor-2 bin below), used by default from E_low",
-                "source": "diagnostics_s4/averaging/REPORT.md rev 2 (reviewed, re-checked 12-10), E_low table at f = 0.05, k = 5, X = 5 %; read +-1 factor-2 bin"
+                "source": "diagnostics_s4/averaging/REPORT.md rev 2 (reviewed, re-checked 12-10), E_low table at f = 0.05, k = 5, X = 5 %; read +-1 factor-2 bin; refreshed 12-10 at the rebuilt head for 206Pb and natZr (elm_integral, last section)"
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },

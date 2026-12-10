@@ -3722,6 +3722,102 @@
     },
     {
         "type": "ECS",
+        "energy": 96.0,
+        "energy_err": 2.5,
+        "energy_units": "MeV",
+        "EXFORAccessionNumber": "21123003",
+        "source": "G.L.Salmon, Nuclear Physics 21, 15 (1960);  Data taken from the EXFOR database, file EXFOR 21123001 dated 196011, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "CM-degrees",
+        "y_units": "b/sr",
+        "data": {
+            "x": [
+                2.07,
+                3.11,
+                5.19,
+                10.37,
+                12.96,
+                15.55
+            ],
+            "y": [
+                3.849999999994252,
+                3.9199999999942516,
+                3.2799999999942515,
+                1.7899999999942517,
+                1.1899999999942517,
+                0.6299999999942517
+            ],
+            "y_err": [
+                0.19,
+                0.11,
+                0.09,
+                0.04,
+                0.04,
+                0.04
+            ],
+            "systematic_normalization_error": 0.05,
+            "y_measured": [
+                3.85,
+                3.92,
+                3.28,
+                1.79,
+                1.19,
+                0.63
+            ],
+            "compound_elastic": [
+                5.74832e-12,
+                5.74832e-12,
+                5.74832e-12,
+                5.74832e-12,
+                5.74832e-12,
+                5.74832e-12
+            ],
+            "ce_fraction": [
+                1.4930701298701297e-12,
+                1.4664081632653062e-12,
+                1.7525365853658538e-12,
+                3.2113519553072623e-12,
+                4.8305210084033614e-12,
+                9.12431746031746e-12
+            ],
+            "talys_model": [
+                4.289171106323796,
+                4.1368066951426785,
+                3.679004476513157,
+                2.099443961016434,
+                1.3716996239064791,
+                0.7938062177372738
+            ],
+            "ce_fraction_model": [
+                1.3401936778705072e-12,
+                1.3895548967152646e-12,
+                1.5624661608044778e-12,
+                2.7380202123694616e-12,
+                4.190655082072045e-12,
+                7.2414650724019935e-12
+            ],
+            "y_err_before_compound": [
+                0.19,
+                0.11,
+                0.09,
+                0.04,
+                0.04,
+                0.04
+            ],
+            "compound_uncertainty": 0.3
+        },
+        "corpus": "kduq_evaluated_direct",
+        "sector": "neutron_elastic",
+        "projectile": "neutron",
+        "target": "Al-27",
+        "notes": [
+            "assigned a default normalisation uncertainty of 5%, none reported",
+            "derived from the kduq corpus",
+            "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)",
+            "derived from the kduq_evaluated corpus"
+        ]
+    },
+    {
+        "type": "ECS",
         "energy": 136.0,
         "energy_err": 2.0,
         "energy_units": "MeV",
