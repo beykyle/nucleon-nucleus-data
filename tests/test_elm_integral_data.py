@@ -143,3 +143,44 @@ def test_pn_high_energy_records_match_exfor():
         if ex is not None:
             col = next(i for i, l in enumerate(labels) if l in ("E-EXC", "E-LVL"))
             assert any(abs(r[col] - ex) < 1e-6 for r in ds.data), sub
+
+
+def test_16o_28si_evaluation_sets_and_pruitt_water_components():
+    """Kyle 12-10: 16O / 28Si evaluation labels as for 12C; Pruitt water samples carry the entry and water terms."""
+    for spec_ in D.EVAL_SETS.values():
+        stem = {(16, 8): "O_16", (28, 14): "Si_28"}[spec_["target"]]
+        recs = {r["EXFORAccessionNumber"]: r for p, r in records(("neutron_total",), ("elm_light",)) if p.stem == stem}
+        for sub in spec_["members"]:
+            assert recs[sub]["selection"]["evaluation_sets"][spec_["name"]]["status"] == "member", sub
+        for sub in spec_["set_aside"]:
+            assert recs[sub]["selection"]["evaluation_sets"][spec_["name"]]["status"] == "set_aside", sub
+        for sub, note in spec_["flags"].items():
+            assert note in recs[sub]["selection"]["flags"]
+    for p, r in records(("neutron_total",)):
+        comps = r["normalization_components"]
+        assert r["data"]["systematic_normalization_error"] == pytest.approx(
+            float(np.sqrt(sum(c["fraction"] ** 2 for c in comps))))
+        if r["EXFORAccessionNumber"] in D.NORM_COMPONENTS:
+            assert [c["group"] for c in comps] == ["14661", "14661/water"]
+            assert comps[1]["fraction"] == D.WATER_TERM and r["selection"]["default_use"] is True
+        elif r["EXFORAccessionNumber"].startswith("14661"):  # water term pending Kyle: entry term only
+            assert [c["group"] for c in comps] == ["14661"]
+
+
+def test_pruitt_energy_systematic_and_run_configuration():
+    """Pruitt 2020 (12-10): energy-dependent systematic above 100 MeV in y_err_sys_point; run configuration metadata."""
+    e0, e1, f1, _ = D.ENERGY_SYSTEMATIC["14661"]
+    seen = 0
+    for p, r in records(("neutron_total",)):
+        if not r["EXFORAccessionNumber"].startswith("14661"):
+            continue
+        seen += 1
+        x, y = np.asarray(r["data"]["x"]), np.abs(np.asarray(r["data"]["y"]))
+        sp, ey = np.asarray(r["data"]["y_err_sys_point"], float), np.asarray(r["data"]["y_err"], float)
+        hi = x >= e1 - 5
+        want = f1 * np.clip((x - e0) / (e1 - e0), 0, None) * y
+        assert np.all(sp[hi] >= want[hi] * (1 - 1e-9)) and np.all(ey >= want * (1 - 1e-9))
+        assert r["energy_dependent_systematic"]["fraction_at_E1"] == f1
+        if r["EXFORAccessionNumber"] in D.RUN_CONFIGURATION:
+            assert r["run_configuration"]["group"] == D.RUN_CONFIGURATION[r["EXFORAccessionNumber"]]["group"]
+    assert seen >= 8

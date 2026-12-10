@@ -382,3 +382,11 @@ def test_orela_208pb_assumed_enrichment(lead):
             assert p["selection"]["default_use"] is True
             assert any(f.startswith("assumed_enrichment") for f in p["selection"]["flags"])
             assert "composition" in p["norm_err_source"]
+
+
+def test_rapaport_enrichment_from_the_paper():
+    """Kyle 12-10: Rapaport 10817002-005 enrichment > 90 % (NPA 341, 56, p. 57); no longer unknown."""
+    for k in (2, 3, 4, 5):
+        sub = f"108170{k:02d}"
+        assert sub not in D.ENRICHMENT_NOT_FOUND
+        assert D.COMPOSITION_OVERRIDES[sub]["lower_bound"] == 0.90

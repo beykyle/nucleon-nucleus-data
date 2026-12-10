@@ -745,3 +745,97 @@ PN_HIGH_ENERGY_NOT_IAS = {
 DEFAULT_USE_E_RANGE["10896002"] = ((0.07, None), (
     "Horen et al. 206Pb, EXFOR METHOD: no compensation sample below 70 keV (88.38 % 206Pb there, not the > 99.5 % "
     "effective composition of COMPOSITION_OVERRIDES): not used below 0.07 MeV by default"))
+
+#: Rapaport et al., NPA 341, 56 (1980), p. 57 (read 12-10): 'The scattering samples [footnote: Loaned by the Isotope
+#: Division, ORNL] were all cylindrical in shape ... and had an enrichment greater than 90 %'; the total cross sections
+#: used the same cylindrical samples (transmission, p. 57). Lower bound 90 %: isotopic by decision 7
+for _k, _t in ((2, 118), (3, 120), (4, 122), (5, 124)):
+    ENRICHMENT_NOT_FOUND.pop(f"108170{_k:02d}", None)
+    COMPOSITION_OVERRIDES[f"108170{_k:02d}"] = {
+        "kind": "isotopic", "isotopes": [[_t, 50, None]], "lower_bound": 0.90,
+        "source": "paper (Rapaport et al. 1980, p. 57)",
+        "note": (f"Rapaport et al., NPA 341, 56 (1980), p. 57: samples (ORNL Isotope Division) 'had an enrichment "
+                 f"greater than 90 %'; {_t}Sn at >= 90 %, the rest not itemised")}
+
+# -- 16O and 28Si sigma_tot evaluation sets (accepted by Kyle 12-10; docs/elm_integral/eval_16o_28si.md) ----------
+#: target key -> {name, target, members {subentry: (range or None, note)}, set_aside {subentry: (range, reason)},
+#: flags {subentry: note}}. Labels only, as for 12C: default_use is not changed. Offsets: median local ratio to
+#: Finlay over common energies (eval_16o_28si.md); members outside about +-3 % are flagged, not dropped.
+EVAL_SETS: dict[str, dict] = {
+    "16O": {"name": "16O-sigtot-evaluation-2026-12-10", "target": (16, 8),
+            "members": {"13569005": (None, "Finlay et al. 1993 (LANSCE/WNR): reference"),
+                        "12882004": (None, "Larson et al. 1980 (ORELA): +1.5 % vs Finlay"),
+                        "10377003": (None, "Perey et al. 1972 (ORELA): +0.9 %"),
+                        "10177002": ((0.0, 20.0), "Schrack et al. 1972 (NBS), <= 20 MeV: +1.3 %")},
+            "set_aside": {"11256017": (None, "Fossan et al. 1961: -5.0 % vs Finlay"),
+                          "11256018": (None, "Fossan et al. 1961: -4.8 % vs Finlay")},
+            "flags": {}},
+    "28Si": {"name": "28Si-sigtot-evaluation-2026-12-10", "target": (28, 14),
+             "members": {"13569009": (None, "Finlay et al. 1993 (LANSCE/WNR): reference"),
+                         "12882006": (None, "Larson et al. 1980 (ORELA): +1.4 % vs Finlay"),
+                         "10070002": (None, "Schwartz et al. 1971 (NBS): +0.6 %"),
+                         "22072010": (None, "Weigmann et al. 1987 (Geel): -1.4 %"),
+                         "13766002": (None, "Harvey et al. 1977 (ORELA): -0.1 %"),
+                         "13766003": (None, "Harvey et al. 1977 (ORELA): +3.4 %")},
+             "set_aside": {},
+             "flags": {"13766003": "member outside +-3 % of Finlay: median local ratio 1.034 over 1234 common energies "
+                                   "(5-20 MeV 1.034; eval_16o_28si.md); flagged, not dropped (Kyle 12-10)"}},
+}
+
+#: Pruitt water samples (Kyle 12-10): two normalisation contributions carried separately
+#: (payload["normalization_components"]): the Pruitt entry term (group "14661", 1 %, shared by every Pruitt target)
+#: and a water-sample term (group "14661/water", shared by the 16O and 18O water results). Sizing: 14661010 against the
+#: accepted 16O members over common energies: 0.9524 vs Finlay, members 1.000 (Finlay), 1.0148, 1.0087, 1.0129 (mean
+#: 1.0091): Pruitt / members = 0.944, a -5.6 % offset; the water term is 5.6 % (Pruitt et al. 2020 attribute the O
+#: from H2O - H to the water subtraction; Kyle's notes 12-09). 14661009 (18O from water) has no independent 18O
+#: reference: the same water term is used
+WATER_TERM = 0.056
+NORM_COMPONENTS: dict[str, list[tuple[str, float, str]]] = {
+    sub: [("14661", 0.01, "Pruitt et al. 2020 entry normalisation (AUTHOR_NORM), shared by every Pruitt target"),
+          ("14661/water", WATER_TERM, "water-sample (H2O - H subtraction) term: -5.6 % offset of 14661010 against the "
+                                      "accepted 16O members over common energies (elm_integral note)")]
+    for sub in ("14661010", "14661009")}
+
+# -- Pruitt et al., PRC 102, 034601 (2020), read 12-10 (local papers collection) ------------------------------------
+#: water term citation: they subtracted literature hydrogen (Clement 1972, Abfalterer 2001); their D - H difference is
+#: 2-3 % off Abfalterer's (p. 6, Fig. 8), attributed to ~1 % normalisation errors in H, D, O and/or C. The H2O areal
+#: density 0.1107(3) mol/cm2 (0.3 %, Table I, literature density at 25 C) is inside the 1 % entry term
+WATER_TERM_SOURCE = ("Pruitt et al. 2020, p. 6 and Fig. 8 (D - H 2-3 % off Abfalterer; literature H subtracted); size "
+                     "5.6 % from the overlapping-range offset of 14661010 against the accepted 16O members")
+NORM_COMPONENTS = {k: [v[0], (v[1][0], v[1][1], v[1][2] + "; " + WATER_TERM_SOURCE)] for k, v in NORM_COMPONENTS.items()}
+
+#: entry -> (E0, E1, fraction at E1, source): an energy-dependent systematic, zero below E0 and linear in E to the
+#: fraction at E1, added in quadrature to y_err and carried in y_err_sys_point (fully correlated within the set; B2
+#: may model it as a shape term). Pruitt state up to ~5 % deviation from Finlay/Abfalterer at 300 MeV (high
+#: instantaneous flux). Own comparison (median local ratio, common energies; checkpoint-c data), relative to the
+#: 5-50 MeV level: natC vs Abfalterer 13753007 0.994 -> 0.972 / 0.945 / 0.897 / 0.905 in 100-150 / 150-200 / 200-250 /
+#: 250-300 MeV; natSn vs Finlay 13569014 0.987 -> 0.973 / 0.942 / 0.911 / 0.891; natPb vs 13753028 0.991 -> 0.968 /
+#: 0.945 / 0.918 / 0.908; natNi vs 13753021 1.005 -> 0.984 / 0.955 / 0.938 / 0.921: deficits 1-3, 4-5, 6-9, 7-10 %.
+#: The comparison sizes it better than the paper: 0 at 100 MeV rising linearly to 9 % at 300 MeV
+ENERGY_SYSTEMATIC: dict[str, tuple[float, float, float, str]] = {
+    "14661": (100.0, 300.0, 0.09, "Pruitt et al. 2020 above 100 MeV: high-flux / DAQ systematic (paper: up to ~5 % at "
+                                  "300 MeV vs Finlay/Abfalterer); sized from the corpus comparison (elm_integral note): "
+                                  "0 at 100 MeV, linear to 9 % at 300 MeV"),
+}
+
+#: subentry -> run configuration (Pruitt p. 3-4): Sn and O samples in one configuration (flight path 2554 cm, dead
+#: time 228.1 ns), Ni and Rh in another (2709 cm, 159.7 ns); C and Pb not stated. Metadata for B2 correlations
+_SN_O = {"group": "14661/sn_o", "flight_path_cm": 2554, "dead_time_ns": 228.1,
+         "source": "Pruitt et al. 2020, p. 3-4: 'Sn and O run configuration'"}
+_NI_RH = {"group": "14661/ni_rh", "flight_path_cm": 2709, "dead_time_ns": 159.7,
+          "source": "Pruitt et al. 2020, p. 3-4: 'Ni and Rh run configuration'"}
+RUN_CONFIGURATION: dict[str, dict] = {
+    **{s: _SN_O for s in ("14661002", "14661003", "14661004", "14661009", "14661010", "14661011", "14661012",
+                          "14661013")},
+    **{s: _NI_RH for s in ("14661005", "14661006", "14661007", "14661008")},
+}
+
+#: Kyle's rule (12-10): the water term is the paper's 2-3 % (p. 6, Fig. 8) only if 14661010 sits about 2-3 % from the
+#: 16O members; the overlapping-range offset is -5.6 % (clearly larger), so no water term is applied and the case is
+#: reported for Kyle (no ad-hoc inflation). The two Pruitt water records carry the entry term only, and a flag.
+WATER_TERM = None
+NORM_COMPONENTS = {}
+for _k in ("14661010", "14661009"):
+    FLAGGED[_k] = ("Pruitt water sample: 14661010 is -5.6 % from the accepted 16O members over common energies "
+                   "(0.9524 vs Finlay; members mean 1.0091), more than the paper's 2-3 % H-subtraction systematic "
+                   "(p. 6, Fig. 8): water term not applied, pending Kyle (no ad-hoc inflation)")

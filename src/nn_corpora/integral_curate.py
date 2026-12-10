@@ -91,6 +91,8 @@ class IntegralSet:
     file_target: tuple[int, int] | None = None
     natural_target: bool = False
     notes: list = field(default_factory=list)
+    #: [(group, fraction, reason)]: normalisation contributions; groups shared across records are correlated
+    norm_components: list = field(default_factory=list)
 
     @property
     def key(self) -> str:
@@ -770,9 +772,15 @@ def _classify(s: IntegralSet) -> str | None:
                 lab for lab, _, _ in s.columns if s.roles.get(lab) in ("norm", "norm_component"))
     if norm is None:
         norm, src = D.DEFAULT_NORM, f"default {100 * D.DEFAULT_NORM:g} % (none stated)"
+    s.norm_components = [(norm_group(s), norm, "the set's normalisation")]
+    if s.subentry in D.NORM_COMPONENTS:  # Kyle 12-10: separate, correlatable contributions (Pruitt water samples)
+        s.norm_components = list(D.NORM_COMPONENTS[s.subentry])
+        norm = float(np.sqrt(sum(f * f for _, f, _ in s.norm_components)))
+        src = "components: " + "; ".join(f"{g} {100 * f:g} % ({w})" for g, f, w in s.norm_components)
     if s.subentry in D.COMPOSITION_NORM:  # assumed enrichment (Kyle 12-10): a scale-type composition systematic
         frac, why = D.COMPOSITION_NORM[s.subentry]
         norm, src = float(np.hypot(norm, frac)), f"{src} (+) {100 * frac:g} % composition: {why}"
+        s.norm_components = [(norm_group(s), float(np.hypot(s.norm_components[0][1], frac)), src)]
     s.norm_err, s.norm_err_source = norm, src
     if s.subentry in D.NORM_IN_POINT_ERROR:
         before = s.y_err.copy()
@@ -787,6 +795,15 @@ def _classify(s: IntegralSet) -> str | None:
         frac, why = D.ADDED_ERRORS[s.subentry]
         s.y_err = np.hypot(s.y_err, frac * np.abs(s.y))
         parts.append(f"{100 * frac:.3g} % added in quadrature per point: {why}")
+    if s.entry in D.ENERGY_SYSTEMATIC:  # Pruitt above 100 MeV (12-10): energy-dependent, correlated within the set
+        e0, e1, f1, why = D.ENERGY_SYSTEMATIC[s.entry]
+        frac = f1 * np.clip((s.x - e0) / (e1 - e0), 0.0, None)
+        if np.any(frac > 0):
+            sys_e = frac * np.abs(s.y)
+            s.y_err = np.hypot(s.y_err, sys_e)
+            s.y_err_sys_point = sys_e if s.y_err_sys_point is None else np.hypot(s.y_err_sys_point, sys_e)
+            parts.append(f"energy-dependent systematic above {e0:g} MeV, linear to {100 * f1:g} % at {e1:g} MeV, in "
+                         f"quadrature (also in y_err_sys_point): {why}")
     roles = ", ".join(f"{lab}: {r}" for lab, r in s.roles.items())
     s.error_model = (f"{'; '.join(parts)}; normalisation {100 * norm:.3g} % ({src}); roles {{{roles}}}"
                      + ("; digitised (EXFOR STATUS CURVE or reader column)" if s.digitized else ""))
@@ -1271,7 +1288,16 @@ def _record(s: IntegralSet, limits: dict | None = None) -> serialize.Record:
     payload["error_roles"] = dict(s.roles)
     payload["norm_err_source"] = s.norm_err_source
     payload["norm_group"] = norm_group(s)
+    payload["normalization_components"] = [{"group": g, "fraction": float(f), "reason": w}
+                                           for g, f, w in (s.norm_components or [(norm_group(s), s.norm_err, "")])]
     payload["composition"] = s.composition
+    if s.subentry in D.RUN_CONFIGURATION:
+        payload["run_configuration"] = dict(D.RUN_CONFIGURATION[s.subentry])
+    if s.entry in D.ENERGY_SYSTEMATIC:
+        e0, e1, f1, why = D.ENERGY_SYSTEMATIC[s.entry]
+        payload["energy_dependent_systematic"] = {"form": "linear above E0", "E0_MeV": e0, "E1_MeV": e1,
+                                                  "fraction_at_E1": f1, "correlated": "within the set",
+                                                  "reason": why}
     payload["digitized"] = bool(s.digitized)
     payload["exfor"] = {"reaction": s.reaction, "quantity": ",".join(s.quantity), "author": s.author,
                         "year": s.year, "institute": s.institute, "facility": s.facility,
@@ -1348,6 +1374,17 @@ def eval_12c_status(payload: dict) -> dict:
     return {"status": "not_selected", "e_range_MeV": None, "reason": "not in the accepted 12C evaluation set"}
 
 
+def _eval_status(payload: dict, spec_: dict) -> dict:
+    sub = payload["EXFORAccessionNumber"]
+    if sub in spec_["members"]:
+        rng, note = spec_["members"][sub]
+        return {"status": "member", "e_range_MeV": list(rng) if rng else None, "reason": note}
+    if sub in spec_["set_aside"]:
+        rng, why = spec_["set_aside"][sub]
+        return {"status": "set_aside", "e_range_MeV": list(rng) if rng else None, "reason": why}
+    return {"status": "not_selected", "e_range_MeV": None, "reason": f"not in {spec_['name']}"}
+
+
 def apply_selection(records) -> list[str]:
     """``payload["selection"]``: default_use (with reasons), review flags, evaluation-set membership. Returns lines
     for the curation log."""
@@ -1397,6 +1434,13 @@ def apply_selection(records) -> list[str]:
                 sel["flags"].append(D.FLAGGED[k])
                 log.append(f"flag {key} ({p['target']}): {D.FLAGGED[k]}")
                 break
+        for spec_ in D.EVAL_SETS.values():  # 16O, 28Si (Kyle 12-10): labels as for 12C
+            if p["sector"] == "neutron_total" and tuple(r.target) == spec_["target"]:
+                sel["evaluation_sets"][spec_["name"]] = st = _eval_status(p, spec_)
+                if sub in spec_["flags"]:
+                    sel["flags"].append(spec_["flags"][sub])
+                if st["status"] != "not_selected":
+                    log.append(f"{spec_['name']} {key} ({p['exfor']['author']} {p['exfor']['year']}): {st['status']}")
         if p["sector"] == "neutron_total" and tuple(r.target) == D.C12:
             st = eval_12c_status(p)
             sel["evaluation_sets"][D.EVAL_12C] = st
