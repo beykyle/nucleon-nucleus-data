@@ -50,7 +50,11 @@ jobs:
       - name: Test
         run: uv run pytest tests/ -q -m "not slow"
 
-      - name: Check the corpus tables still parse from the supplement
+      - name: Check the corpus tables still parse from the supplement (local copy only)
         run: |
+          if [ ! -f supplement_experimentalCorpora.pdf ]; then
+            echo "supplement_experimentalCorpora.pdf is not distributed (see README); skipping the re-extraction check"
+            exit 0
+          fi
           uv run python scripts/extract_corpus_tables.py --outdir /tmp/spec-check
           diff -r spec /tmp/spec-check --exclude=known_missing.csv
