@@ -1,5 +1,10 @@
 # Stage-4 D-5 integral curation: handover (2026-12-10)
 
+**Update (second agent, 12-10, checkpoint c):** review-B items 1–14 done and Kyle's 12-10 decisions applied (see the
+new section of `docs/S4_SELECTION.md`); D-6 inventory recorded (`elm_integral.PN_HIGH_ENERGY`, design §10 X11 for the
+x4i3 row-collapse bug); D-2 implemented (`nn_corpora.split`, `scripts/make_split.py`, `docs/split/split_manifest.json`).
+D-7 not started. The text below is the first agent's note; its to-do list is done.
+
 For a fresh agent continuing the work on this branch (`s4-integral-curation`, worktree `~/nnd-s4-integral`, pushed at
 bd8bc15 before this note). Read first: the brief in `elm/calibrations/consolidation/08_S4_DATA_PLAN.md`,
 `docs/ELM_INTEGRAL_CURATION_DESIGN.md` (sections 11–12), `docs/S4_SELECTION.md`, and the reviews
@@ -98,3 +103,22 @@ Add a test for each fix, then rerun `run_all.slurm`, commit in logical pieces, a
 - duplicates resolved; Mishra set aside;
 - natural elements with A = 0 excluded until the rxmc composite target exists;
 - the Hansen error treatment.
+
+## Checkpoint (c) state (second agent, 12-10)
+
+- **Done:** review-B items 1–14 with tests; Kyle's 12-10 decisions (composition, Hansen errors from the paper, unfolded
+  sets, heavy low-energy limits at the calibration's averaging width I = 0.5 MeV, ORELA 208Pb assumed ≥ 99 %, paper
+  enrichments); coordinator 12-10 floor 10 keV (provisional). Summary table: `docs/S4_SELECTION.md`, last section.
+- **D-6:** `elm_integral.PN_HIGH_ENERGY` (IAS-resolved (p,n) at 134–200 MeV: 48Ca, 90Zr, 208Pb candidates; 88Sr,
+  124Sn, 144Sm hold-out; Flanders Sn sets need the thesis) and `PN_HIGH_ENERGY_NOT_IAS`. Elastic (p,p) σ and A_y at
+  200–318 MeV exist for 40,48Ca, 88Sr, 90Zr, 116–124Sn, 206,208Pb (RCNP 295 MeV, TRIUMF/IUCF 200 MeV, LAMPF 318 MeV);
+  (n,n) to 225 MeV on Ca and Pb (13946). Not added: D-7 after the model checks.
+- **x4i3 bug (design §10 X11):** multi-line data rows are read one column late (`line[0:67]`); every BrokenNumberError
+  entry of the raw-file search parses with lines cut to 66 columns. Proposal for nnd's raw reader, not applied.
+- **D-2:** `nn_corpora.split` + `scripts/make_split.py` → `docs/split/split_manifest.json` (seed `s4-2026-12`,
+  fraction 0.2 of each stratum's points, max 0.4; strata A tier × energy band; whole norm groups per sector).
+- **Also 12-10:** Rapaport enrichments (> 90 %); 16O / 28Si evaluation sets (`EVAL_SETS`, table
+  `docs/elm_integral/eval_16o_28si.md`); Pruitt water terms as separate `normalization_components`.
+- **Next:** Kyle's I(E) decision (energy-dependent averaging width, low-energy Sn); D-7 (merge nnd main 33dad7c,
+  apply `ANGULAR_SELECTION`, `ANGULAR_ERRORS`, `PN_HIGH_ENERGY` after the D-6 model checks, split manifest into the
+  snapshot), then stop for review before publishing a snapshot.
