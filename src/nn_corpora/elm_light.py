@@ -78,6 +78,10 @@ MANUAL_DROPS: dict[str, str] = {
     "22480003": "Baba et al., JNST 39 Suppl. 2, 204 (2002); Ibaraki et al., NIM A 446, 536 (2000), TIARA 55-75 MeV: energy resolution not enough to separate elastic from inelastic; corrected with factors from the LA150 evaluation (as Hjort) (natural Si)",
     "22480007": "Baba et al., JNST 39 Suppl. 2, 204 (2002); Ibaraki et al., NIM A 446, 536 (2000), TIARA 55-75 MeV: energy resolution not enough to separate elastic from inelastic; corrected with factors from the LA150 evaluation (as Hjort) (12C 75 MeV)",
     # ELM-light review before sampling (2026-11-11; Kyle: drop)
+    # newly readable with the x4i3 fix (12-10): not optical-model data
+    "T0066002": "Wilkerson et al., NP A549, 223 (1992): 16O(p,p) excitation-function scan 11.259-11.269 MeV across the "
+                "isospin-forbidden T = 3/2 resonance (91 energies); a narrow-resonance study, below the light floor",
+    "T0066003": "Wilkerson et al. (as T0066002): Ay scan across the T = 3/2 resonance (105 energies; errors reader-only)",
     "O2096002": "Greenlees & Souch, PPS A 69, 686 (1956), Mg(p,p) 9.63 MeV coded as 24Mg: a 'piece of pure Mg foil', "
                 "i.e. natural Mg (79 % 24Mg, excluded); digitised from a figure (CAJAD), ~300x below Rutherford at 7 deg",
     "13946002": "Osborne, Brady & Romero, PRC 70, 054613 (2004), 12C 65-185 MeV: resolution 2.5-4.5 MeV does not resolve "
@@ -124,6 +128,11 @@ MANUAL_DROPS: dict[str, str] = {
 #: within max(0.1 MeV, 0.5 %), >= 5 common angles agreeing to a median 3 %; 61 pairs) loses one record: the one with
 #: fewer angles, on a tie the one with the larger median relative error (before the 2 % floor).
 MANUAL_RECORD_DROPS: dict[tuple[str, float], str] = {
+    # newly readable with the x4i3 fix (12-10): the same rule (fewer angles dropped)
+    ("14784003", 1.3): "C_12 n elastic_diff_xs 1.3 MeV: near duplicate of 20007017 at 1.25 MeV (newly readable with the "
+                       "x4i3 fix, 14 angles vs 11), which is kept",
+    ("E0823002", 65.0): "Si_28 p elastic_diff_xs 65 MeV: near duplicate of E0166008 (31 angles vs 22; median |ratio - 1| "
+                        "1.7 %), which is kept (E0823 newly readable with the x4i3 fix)",
     ("10027002", 5.04): "C_12 n elastic_diff_xs 5.04 MeV: within 3 % of 10174002 at 5.05 MeV, which is kept",
     ("10037030", 5.59): "C_12 n elastic_diff_xs 5.59 MeV: within 3 % of 10174002 at 5.57 MeV, which is kept",
     ("10859002", 10.207): "O_16 n elastic_diff_xs 10.207 MeV: within 3 % of 22113003 at 10.159 MeV, which is kept",
