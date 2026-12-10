@@ -1326,3 +1326,25 @@ SET_ASIDE["12886002"] = ("34S Carlton 1984 (ORELA) covers 0.48-1.54 MeV only, be
 if SILENT_CO_AS_NATURAL:
     _ic("natural", "22075221", "Takahashi 1987 (OKTAVIAN), single 14.1 MeV point, composition not stated: silent "
                                "carbon sample, natural (Kyle 12-10: silent C / O recoded as natural)")
+#: newly readable sigma_R (x4i3 fix), reviewed: Wilkins & Igo 1963 (O0741, 10 MeV, LRL): Ni 0.666 / 0.700 b vs
+#: D0314006 0.655 b at 10.2 MeV; Zr 0.79 b vs D0534007 0.88 b at 9.2 MeV (steep near the barrier); Sn, Mo, Pb have no
+#: neighbour within 10 %; errors 6-14 % (Pb 68 %): kept, flagged. Its carbon (O0741003, coded 12C, silent): natural.
+#: Turner 1964 (O0150, 28.5 MeV) agrees with its neighbours (40Ca +4 %, 120Sn -1 %, 208Pb +3 %) but states no
+#: composition: stays excluded (unknown) until the paper gives the enrichment
+if SILENT_CO_AS_NATURAL:
+    _ic("natural", "O0741003", "Wilkins & Igo, PR 129, 2198 (1963): carbon coded 12C, composition not stated: silent "
+                               "carbon sample, natural (Kyle 12-10)")
+for _s in ("O0741008", "O0741015", "O0741016", "O0741017", "O0741019"):
+    FLAGGED[_s] = ("newly readable with the x4i3 fix (Wilkins & Igo 1963, 10 MeV): reviewed 12-10; Ni agrees with "
+                   "D0314006 within 2-7 %, others without a neighbour; errors 6-14 % (Pb 68 %)")
+
+# -- E_low table refresh at the rebuilt head (12-10; build/s4/scripts_e/averaging, f = 0.05, k = 5, X = 5 %) -----------
+#: recomputed on the rebuilt corpus: unchanged for 208Pb 1.28, natPb 0.64, 40Ca 2.56, natCa 2.56 (now its own group),
+#: 90Zr 0.64, natNi 1.28, 64Ni 3.25, 112Sn 3.89, 120Sn 0.04, 122Sn 0.08, natSn 0.02; 48Ca, 88Sr, 144Sm none. Lowered
+#: (reproducing the 8e71a8e template-swap values): 206Pb 1.28 -> 0.754, natZr 0.64 -> 0.471, both at the start of the
+#: written data. Caveat: points are written only down to E_low / 2, so a refresh cannot walk below the current table's
+#: half (124Sn: Carlton 13605002 at 0.16-0.32 MeV is no longer written; the walk gives 3.89 at the Pruitt start, the
+#: table keeps 2.56). A full refresh needs a build that writes every point to the floor.
+E_LOW_TABLE[(206, 82)] = (0.754, 0.18, "refreshed 12-10 (rebuilt head): 0.754 at the written-data start (was 1.28)")
+E_LOW_TABLE[(0, 40)] = (0.471, 0.017, "refreshed 12-10 (rebuilt head): 0.471 at the written-data start (was 0.64)")
+E_LOW_TABLE_SOURCE += "; refreshed 12-10 at the rebuilt head for 206Pb and natZr (elm_integral, last section)"
