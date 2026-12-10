@@ -85,8 +85,9 @@ writes `data/elm_light/<sector>/` through the author-error and ELM evaluations (
   parses those do not cover; ELM's entry exclusions except the heavy-target "duplicate of X" ones; `finalize`.
   Natural C, O, Ne, Si, S, Ar are munged as 12C, 16O, 20Ne, 28Si, 32S, 40Ar and flagged `natural_target`; so are
   natural samples EXFOR codes as the isotope (item 5 above).
-- σ_tot and σ_R: every EXFOR (n,tot) / (p,non) SIG subentry on the targets becomes a spec row over 0.1–200 MeV and
-  goes through the tabulated-corpus machinery (`corpus.curate`, as `curate_elm_integral.py`), no thinning. EXFOR
+- σ_tot and σ_R (superseded in stage 4 by the from-scratch integral curation, `notebooks/elm/neutron_total.ipynb` and
+  `proton_reaction.ipynb`; this paragraph describes the stage-1 corpus): every EXFOR (n,tot) / (p,non) SIG subentry
+  on the targets became a spec row over 0.1–200 MeV and went through the tabulated-corpus machinery, no thinning. EXFOR
   codes no light-target σ_R as (p,R). Dropped: subentries without an uncertainty (~60, mostly old natC/natO
   transmission), and 6 whose incident column is not an energy (beam momentum, meV, none).
 - Duplicates: the 17 `MANUAL_DROPS` of curate_light.py all still match; 4 added after this review (identical values:

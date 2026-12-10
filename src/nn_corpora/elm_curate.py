@@ -23,6 +23,12 @@ from exfor_tools.reaction import Reaction
 from . import author_errors, elm, errors, munge, retrieve, serialize, spec
 from .kinematics import lab_to_cm_angle_elastic
 
+# the angle-integrated sectors (sigma_tot, sigma_R, sigma_R in inverse kinematics): nn_corpora.integral_curate
+from .integral_curate import (  # noqa: F401,E402
+    IntegralResult, apply_exclusions, assign_composition, average_pointers, classify_errors, curate_sector,
+    query_integral, query_inverse, to_records,
+)
+
 #: ELM sector -> (quantities, process, output directory name).
 ELM_SECTORS = {
     "elastic_diff_xs": (("dXS/dA", "dXS/dRuth"), "el"),
@@ -395,6 +401,9 @@ def _munge_one(measurement, sector, target, projectile_name, quantity,
     if munge.is_too_sparse(measurement, min_points):
         return (f"only {measurement.rows} scattering angle(s); too sparse to constrain "
                 "an optical potential")
+    why = munge.inverse_kinematics_reason(measurement)
+    if why is not None:
+        return why
 
     projectile = spec.PROJECTILES[projectile_name]
     munge.to_cm_degrees(measurement, target, projectile)

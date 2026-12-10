@@ -1,70 +1,171 @@
-"""scripts/curate_elm_integral.py: the ELM-only additions to the angle-integrated sectors, and what they wrote."""
-import importlib.util
-import json
-from pathlib import Path
+"""The from-scratch integral curation (nn_corpora.integral_curate, decisions in nn_corpora.elm_integral).
+
+Every expected number is read from the EXFOR database in the test (x4i3 tables, BIB text) or comes from a mock; no
+EXFOR value is copied into this file. Marked slow: they query the database.
+"""
+import re
 
 import numpy as np
+import pytest
 
-from nn_corpora import spec
+from nn_corpora import elm_integral as D
+from nn_corpora import errors, integral_curate as ic, x4text
 
-ROOT = Path(__file__).resolve().parents[1]
-spec_ = importlib.util.spec_from_file_location("curate_elm_integral", ROOT / "scripts" / "curate_elm_integral.py")
-cei = importlib.util.module_from_spec(spec_)
-spec_.loader.exec_module(cei)
-
-#: Carlson et al., PRC 49, 3090 (1994), EXFOR C0462004: 48Ca(p,non) sigma (MeV, mb, mb)
-C0462004 = np.array([
-    (23.0, 1062.0, 42.0), (25.3, 1058.0, 47.0), (30.3, 999.0, 55.0), (35.1, 971.0, 32.0),
-    (39.9, 951.0, 31.0), (45.3, 908.0, 34.0), (48.0, 883.0, 20.0),
-])
+pytestmark = pytest.mark.slow
 
 
-def test_added_rows_are_elm_targets_and_not_in_the_supplements():
-    targets = set(spec.elm_targets())
-    for sector, rows in cei.ELM_ADDED_ROWS.items():
-        listed = {r.subentry for src in cei.SOURCES for r in spec.load_sector(src, sector)}
-        for r in rows:
-            assert r.sector == sector and r.corpus == "elm"
-            assert r.target in targets, r
-            assert r.subentry not in listed, f"{r.subentry} is already in a supplement table"
-            assert (r.energy_mev, r.energy_hi_mev) == cei.E_RANGE
+def _raw(entry, subentry, pointer=""):
+    for k, ds in errors.entry_data_sets(entry).items():
+        if k[1] == subentry and k[2].strip() == pointer:
+            return ds
+    raise KeyError(subentry)
 
 
-def test_carlson_48ca_added_and_42_44ca_not():
-    subs = {r.subentry: r for r in cei.elm_rows("proton_reaction")}
-    assert subs["C0462004"].target == (48, 20)
-    # 42Ca and 44Ca: same entry, excluded by beta2 (not ELM targets)
-    assert "C0462002" not in subs and "C0462003" not in subs
-    assert (42, 20) not in spec.elm_targets() and (44, 20) not in spec.elm_targets()
-    # the spec tables of the published corpora are unchanged: no 48Ca proton reaction set
-    for src in cei.SOURCES:
-        assert all(r.target != (48, 20) for r in spec.load_sector(src, "proton_reaction"))
+def _col(ds, label, scale=1.0):
+    i = list(ds.labels).index(label)
+    return np.array([np.nan if r[i] is None else r[i] * scale for r in ds.data], float)
 
 
-def _record(sector: str) -> dict:
-    recs = json.loads((spec.DATA_DIR / "elm" / sector / "Ca_48.json").read_text())
-    (rec,) = [r for r in recs if r["EXFORAccessionNumber"] == "C0462004"]
-    return rec
+_UNIT = {"B": 1.0, "MB": 1e-3}
 
 
-def test_carlson_48ca_record():
-    rec = _record("proton_reaction")
-    d = rec["data"]
-    assert rec["target"] == "Ca-48" and rec["projectile"] == "proton" and rec["y_units"] == "b"
-    np.testing.assert_allclose(d["x"], C0462004[:, 0])
-    np.testing.assert_allclose(d["y"], C0462004[:, 1] / 1000)
-    # EXFOR DATA-ERR (2.3-5.5 %) is above the 2 % floor everywhere: errors as published
-    np.testing.assert_allclose(d["y_err"], C0462004[:, 2] / 1000)
-    assert "y_err_before_floor" not in d
-    # no normalisation stated apart from the per-point total: the default, as for Carlson's O0330 and C0424
-    assert d["systematic_normalization_error"] == 0.05
+@pytest.fixture(scope="module")
+def sigtot():
+    return ic.curate_sector("neutron_total", targets=[(40, 20), (48, 20), (0, 20), (12, 6), (0, 6), (0, 14),
+                                                      (28, 14), (120, 50)])
 
 
-def test_carlson_48ca_direct_copy():
-    rec, meas = _record("proton_reaction_direct"), _record("proton_reaction")
-    d = rec["data"]
-    np.testing.assert_allclose(d["y_measured"], meas["data"]["y"])
-    np.testing.assert_allclose(np.asarray(d["y"]) - np.asarray(d["y_measured"]), d["compound_elastic"],
-                               rtol=0, atol=1e-12)
-    # 23-48 MeV: compound elastic is negligible (TALYS 7629373: < 1e-7 of sigma_R)
-    assert max(d["ce_fraction_model"]) < 1e-6
+@pytest.fixture(scope="module")
+def sigr():
+    return ic.curate_sector("proton_reaction", targets=[(48, 20), (40, 20), (208, 82)])
+
+
+@pytest.fixture(scope="module")
+def inverse():
+    return ic.curate_sector("proton_reaction_inverse")
+
+
+def _rec(result, sub, pointer=None):
+    out = [r.payload for r in result.records if r.payload["EXFORAccessionNumber"] == sub
+           and (pointer is None or r.payload.get("pointer", "") == pointer)]
+    assert out, f"{sub} not curated"
+    return out
+
+
+def test_values_are_exfor_values(sigr):
+    (p,) = _rec(sigr, "C0462004")
+    ds = _raw("C0462", "C0462004")
+    u = _UNIT[str(ds.units[list(ds.labels).index("DATA")]).upper()]
+    np.testing.assert_allclose(p["data"]["y"], _col(ds, "DATA", u))
+    np.testing.assert_allclose(p["data"]["x"], _col(ds, "EN"))
+    assert p["target"] == "Ca-48" and p["corpus"] == "elm" and p["sector"] == "proton_reaction"
+
+
+def test_finlay_normalisation_is_read_from_err_analys(sigtot):
+    for sub in ("13569010", "13569003"):
+        (p,) = _rec(sigtot, sub)
+        text = " ".join(x4text.bib_lines(x4text.subentries("13569")[sub]).get("ERR-ANALYS", []))
+        stated = float(re.search(r"<\s*([\d.]+)\s*%", text).group(1)) / 100
+        assert p["data"]["systematic_normalization_error"] == pytest.approx(stated)
+        assert p["norm_group"].startswith("13569/")
+        assert p["error_roles"] == {"DATA-ERR": "stat"}
+
+
+def test_withheld_finlay_sets_are_excluded():
+    r = ic.IntegralResult("neutron_total")
+    r.sets = [ic.IntegralSet("neutron_total", "13569", "13569006", "", (19, 9), "N,TOT", ("SIG",))]
+    ic.apply_exclusions(r)
+    assert not r.sets and "withheld" in r.excluded[0]
+
+
+def test_sio2_is_not_natural_silicon(sigtot):
+    assert all(rec.payload["EXFORAccessionNumber"] != "10377008" for rec in sigtot.records)
+    why = {k: w for k, _, w in sigtot.screened}.get("10377008", "") + " ".join(sigtot.excluded)
+    assert "compound" in why or "10377008" in why
+
+
+def test_shane_pointers_are_averaged(sigtot):
+    (p,) = _rec(sigtot, "14269002")
+    a, b = _raw("14269", "14269002", "1"), _raw("14269", "14269002", "2")
+    ya, yb = _col(a, "DATA"), _col(b, "DATA")
+    ea, eb = _col(a, "ERR-S"), _col(b, "ERR-S")
+    ok = np.isfinite(ya) & np.isfinite(yb)
+    mean = (ya / ea ** 2 + yb / eb ** 2) / (1 / ea ** 2 + 1 / eb ** 2)
+    np.testing.assert_allclose(np.sort(p["data"]["y"]), np.sort(mean[ok]), rtol=1e-12)
+    np.testing.assert_allclose(np.sort(p["data"]["y_err_sys_point"]), np.sort(0.5 * np.abs(ya - yb)[ok]), rtol=1e-9)
+    assert "pointer" not in p
+
+
+def test_shane_48ca_enrichment_from_enr_codes(sigtot):
+    (p,) = _rec(sigtot, "14269003")
+    c = p["composition"]
+    sample = x4text.bib_fields(x4text.subentries("14269")["14269003"])["SAMPLE"]
+    enr = {int(a): float(f) for a, f in re.findall(r"20-CA-(\d+),ENR=([\d.]+)", sample)}
+    assert {a: f for a, _, f in c["isotopes"]} == enr
+    assert c["kind"] == ("isotopic" if enr[48] >= D.ISOTOPIC_MIN else "enriched")
+    assert p["data"]["systematic_normalization_error"] == D.AUTHOR_NORM["14269003"][0]
+
+
+def test_natural_calcium_is_kept_as_natural(sigtot):
+    (p,) = _rec(sigtot, "14269004")
+    assert p["target"] == "Ca-0" and p["natural_target"] and p["composition"]["kind"] == "natural"
+    assert sum(f for _, _, f in p["composition"]["isotopes"]) == pytest.approx(1.0)
+
+
+def test_light_natural_carbon_keyed_by_dominant_isotope(sigtot):
+    for p in _rec(sigtot, "13569003"):
+        assert p["target"] == "C-12" and p["natural_target"] and p["corpus"] == "elm_light"
+        assert p["composition"]["kind"] == "natural"
+
+
+def test_harper_errors_from_the_paper_and_digitised(sigtot):
+    (p,) = _rec(sigtot, "12791004")
+    rel = np.asarray(p["data"]["y_err"]) / np.asarray(p["data"]["y"])
+    assert p["digitized"] is True
+    stated = [frac for _, frac in D.PAPER_ERRORS["12791004"][0]]
+    assert np.all((rel >= min(stated) - 1e-12) & (rel <= max(max(stated), 0.02) + 1e-12))
+
+
+def test_every_record_is_well_formed(sigtot, sigr, inverse):
+    for res in (sigtot, sigr, inverse):
+        for r in res.records:
+            p = r.payload
+            assert p["error_model"] and p["norm_err_source"] and p["norm_group"]
+            d = p["data"]
+            assert len(d["x"]) == len(d["y"]) == len(d["y_err"]) > 0
+            assert np.all(np.asarray(d["y_err"]) > 0) and np.all(np.asarray(d["y"]) > 0)
+            assert np.all(np.diff(d["x"]) >= 0)
+            assert max(d.get("energy_per_nucleon", d["x"])) <= D.E_MAX
+            assert 0 < d["systematic_normalization_error"] < 0.5
+
+
+def test_inverse_kinematics_energies(inverse):
+    (p,) = _rec(inverse, "E2794002")
+    en = _col(_raw("E2794", "E2794002"), "EN")
+    keep = en <= D.E_MAX
+    np.testing.assert_allclose(p["data"]["energy_per_nucleon"], en[keep])
+    np.testing.assert_allclose(p["data"]["x"], ic.equivalent_proton_energy(en[keep], 17, 9))
+    assert p["inverse_kinematics"] and p["nucleus"] == "F-17" and p["measured_quantity"] == "sigma_R"
+    assert p["corpus"] == "elm_light" and p["sector"] == "proton_reaction_inverse"
+    assert np.all(np.asarray(p["data"]["x"]) > en[keep])  # m_p > M/A for 17F
+
+
+def test_inverse_scope(inverse):
+    entries = {r.payload["EXFORAccessionNumber"][:5] for r in inverse.records}
+    assert entries <= set(D.INVERSE_ENTRIES)
+    assert {"O1011", "E2616"} <= entries
+    xe = [r.payload for r in inverse.records if r.payload["nucleus"] == "Xe-136"]
+    assert xe and xe[0]["corpus"] == "elm"
+    assert all(why for _, _, why in inverse.screened)
+
+
+def test_equivalent_energy_is_equal_velocity():
+    # mock beam: 1H on a proton at rest has, by symmetry, the proton's energy (to the electron mass)
+    t = np.array([50.0, 200.0])
+    np.testing.assert_allclose(ic.equivalent_proton_energy(t, 1, 1), t, rtol=1e-6)
+
+
+def test_quantity_screen_reasons():
+    assert ic._quantity_reason(("SIG",)) is None and ic._quantity_reason(("SIG", "EXP")) is None
+    assert "average" in ic._quantity_reason(("SIG", "AV"))
+    assert "partial" in ic._quantity_reason(("PAR", "SIG"))

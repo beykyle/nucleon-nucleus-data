@@ -162,7 +162,7 @@ def test_records_round_trip_through_exfor_tools(records):
 
 
 def test_neutron_total_is_downsampled(records):
-    """At most one datum per MeV, per the supplement (ELM keeps every point: scripts/curate_elm_integral.py)."""
+    """At most one datum per MeV, per the supplement (ELM keeps every point: nn_corpora.integral_curate)."""
     for path, record in records:
         if record["sector"] != "neutron_total" or record["corpus"] in spec.ELM_CORPORA:
             continue

@@ -315,7 +315,7 @@ ELM_LIGHT_EX_IAS: dict[tuple[int, int], float] = {
 }
 ELM_LIGHT_ELASTIC_EINC_RANGE = ELM_ELASTIC_EINC_RANGE
 ELM_LIGHT_PN_EINC_RANGE = ELM_PN_EINC_RANGE
-ELM_LIGHT_INTEGRAL_EINC_RANGE = (0.1, 200.0)  # sigma_tot and sigma_R, as ELM's curate_elm_integral E_RANGE
+ELM_LIGHT_INTEGRAL_EINC_RANGE = (0.1, 200.0)  # survey only (scripts/survey_elm_light.py); curation: elm_integral.E_MAX
 
 
 def elm_light_pn_targets() -> list[tuple[int, int]]:

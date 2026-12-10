@@ -291,7 +291,8 @@ python scripts/extract_corpus_tables.py     # PDF -> spec/*.csv
 uv run pytest --nbmake notebooks/           # execute every notebook, rewriting data/
 #   or, without the plots, per tabulated corpus: uv run python scripts/curate_corpus.py kduq
 python scripts/refresh_known_missing.py     # regenerate the allowlist after review
-uv run python scripts/curate_elm_integral.py  # ELM neutron total and proton reaction (--sector for one)
+#   ELM / ELM-light neutron total, proton reaction (+ inverse kinematics): notebooks/elm/{neutron_total,proton_reaction,
+#   proton_reaction_inverse}.ipynb (scripts/make_integral_notebooks.py), then scripts/elm_integral_agreement.py
 uv run python scripts/talys_compound.py build   # optional: TALYS (submodule, ~9 GB) for the compound elastic
 #   or point NN_TALYS_DIR at an existing TALYS build (e.g. another worktree's external/talys)
 uv run python scripts/talys_compound.py run --sector elastic_diff_xs   # and --sector proton_reaction

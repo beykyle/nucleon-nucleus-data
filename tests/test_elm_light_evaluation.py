@@ -5,7 +5,7 @@ from collections import Counter
 import numpy as np
 import pytest
 
-from nn_corpora import elm_evaluation, elm_light, spec
+from nn_corpora import elm_evaluation, elm_integral, elm_light, spec
 
 LIGHT = spec.DATA_DIR / "elm_light"
 SYMBOL = {6: "C", 8: "O", 10: "Ne", 12: "Mg", 14: "Si", 16: "S", 18: "Ar"}
@@ -147,7 +147,7 @@ def test_every_drop_key_still_matches():
 
 def test_point_energy_cuts_applied():
     for path, rec in _records():
-        cut = elm_light.POINT_ENERGY_MAX.get(rec["EXFORAccessionNumber"])
+        cut = elm_integral.POINT_ENERGY_MAX.get(rec["EXFORAccessionNumber"])
         if cut and "energy" not in rec:
             assert max(rec["data"]["x"]) <= cut[0], path
 

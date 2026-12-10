@@ -129,16 +129,44 @@ def write_sector(
     for record in records:
         by_target.setdefault(record.target, []).append(record.payload)
 
+    compact = sector in COMPACT_SECTORS
     for target, payloads in sorted(by_target.items()):
         payloads.sort(key=lambda p: (p.get("energy", 0.0), p["EXFORAccessionNumber"]))
         path = out / f"{target_filename(target)}.json"
-        path.write_text(json.dumps(payloads, indent=4) + "\n")
+        path.write_text((dumps_compact_arrays(payloads) if compact else json.dumps(payloads, indent=4)) + "\n")
 
     if bibtex:
         entries = [b for _, b in sorted(bibtex.items()) if b]
         (out / f"{sector}.bib").write_text("\n".join(entries) + "\n")
 
     return out
+
+
+#: sectors written with each list of numbers (or strings) on one line: the angle-integrated sectors hold up to tens of
+#: thousands of points per record (stage-4 D-5: sigma_tot down to the resolved-resonance limit), where one number per
+#: line would multiply the file size; same JSON, same records
+COMPACT_SECTORS = {"neutron_total", "proton_reaction", "proton_reaction_inverse"}
+
+
+def dumps_compact_arrays(obj) -> str:
+    """JSON indented like ``json.dumps(obj, indent=4)``, except that lists of scalars stay on one line."""
+    placeholders: dict[str, str] = {}
+
+    def walk(o):
+        if isinstance(o, dict):
+            return {k: walk(v) for k, v in o.items()}
+        if isinstance(o, list):
+            if all(v is None or isinstance(v, (int, float, str, bool)) for v in o) and len(o) > 0:
+                key = f"@@ARRAY{len(placeholders)}@@"
+                placeholders[key] = json.dumps(o, separators=(", ", ": "))
+                return key
+            return [walk(v) for v in o]
+        return o
+
+    text = json.dumps(walk(obj), indent=4)
+    for key, val in placeholders.items():
+        text = text.replace(f'"{key}"', val, 1)
+    return text
 
 
 def write_manifest(

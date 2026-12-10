@@ -52,14 +52,18 @@ total uncertainty for entry 10817 (§4.2).
   subentries rest on reader errors alone and are removed (F1407013, O1823002, F0930002; AUTHOR_UNCERTAINTIES.md §6).
   Guzhovskii et al.'s Sn(p,p) at 6.5–7.5 MeV (F1127) is removed too: EXFOR tabulates its σ/σ_Ruth per mille as
   NO-DIM (§6, `DROP_MISCOMPILED`).
-- **Angle-integrated sectors:** [scripts/curate_elm_integral.py](../scripts/curate_elm_integral.py) curates the
-  test and kduq spec subentries for ELM targets: σ_tot 14269, 14661, 10721, 13569, 10338, 10468, 13736, 12215 and
-  13735; σ_R D0356, O0341, O0330, O0150, O0579, C1217, O0081 and C0424. Since 2026-12-08 it also curates
-  ELM-only additions that neither table lists (`ELM_ADDED_ROWS`): σ_R C0462004 (48Ca, section 5).
-  - The energy window is 0.1–200 MeV. Below 0.1 MeV the data are resolved resonances: 90Zr transmission (13736003)
-    reaches zero at 13 keV.
-  - There is no thinning to one point per MeV. How to energy-average the resonance region (Lorentz smoothing) is
-    the calibration's choice.
+- **Angle-integrated sectors** (since stage 4, D-5): curated from scratch from an EXFOR query over every ELM and
+  ELM-light target and natural element, in `notebooks/elm/{neutron_total,proton_reaction,proton_reaction_inverse}.ipynb`
+  (`nn_corpora.integral_curate`; decisions with reasons in `nn_corpora.elm_integral`; design
+  [ELM_INTEGRAL_CURATION_DESIGN.md](ELM_INTEGRAL_CURATION_DESIGN.md); agreement with the kduq/test tables and the
+  earlier corpora in [elm_integral_agreement.md](elm_integral_agreement.md)). This replaced
+  `scripts/curate_elm_integral.py` (the supplement tables' subentries plus the hand-added `ELM_ADDED_ROWS`).
+  - Energies to 300 MeV (calibration windows stay at 200 MeV until the D-6 checks); down to each target's
+    resolved-resonance limit (`elm_integral.RESOLVED_MAX_MEV`, from `nn_corpora.fluctuation.boundary`), with no
+    thinning. The residual fluctuation of the energy-averaged data is an uncertainty the calibration computes
+    (`nn_corpora.fluctuation`), not a reason to drop data.
+  - Every error column is classified (stat, sys_point, total, norm, ...); records carry `error_model`,
+    `norm_err_source`, `norm_group`, `composition` (natural targets are kept, D-8) and `digitized`.
   - Only isotopic measurements are kept. Shane et al.'s σ_tot labelled 40Ca (14269004) is a natural-Ca sample and
     is removed from ELM (`EXCLUDED_SUBENTRIES`). Finlay et al.'s enriched 40Ca (13569010) covers the same energies.
   - Errors: the authors' normalisations where stated (Finlay 3 % and 0.5 %, Auce 2–4 %, Dicello & Igo 4.5 %,
@@ -271,10 +275,12 @@ of `elastic_ay`, as for every Ay set).
 1.062–0.883 b), attenuation technique at the Manitoba cyclotron, target enriched to 90.81 % 48Ca. Added to
 `proton_reaction` and `proton_reaction_direct` (PI, 2026-12-08). It is the corpus's first σ_R on 48Ca.
 
-**Why it was missing.** 48Ca is an ELM target (β2 0.107 < 0.16), but `curate_elm_integral.py` took σ_R subentries
+**Why it was missing.** (Superseded in stage 4: the from-scratch curation, `notebooks/elm/proton_reaction.ipynb`,
+finds C0462004 through the EXFOR query; `ELM_ADDED_ROWS` and the script below were removed.) 48Ca is an ELM target
+(β2 0.107 < 0.16), but `curate_elm_integral.py` took σ_R subentries
 only from the test and kduq spec tables, and neither lists a 48Ca set. Those tables reproduce the published corpora,
 so they are not changed: the subentry is an explicit ELM-only addition, `ELM_ADDED_ROWS` in
-[scripts/curate_elm_integral.py](../scripts/curate_elm_integral.py), which rejects a row whose target is not an ELM
+`scripts/curate_elm_integral.py` (removed), which rejected a row whose target is not an ELM
 target. The same entry's 42Ca (C0462002) and 44Ca (C0462003) are not ELM targets (β2 0.245 and 0.251) and are not
 added.
 

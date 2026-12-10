@@ -1,8 +1,8 @@
 """The ELM-light corpus: curation decisions for the light targets (even-even 12 <= A <= 40 except 40Ca).
 
 ELM-light is curated the way the ELM corpus is (:mod:`nn_corpora.elm_curate`): an EXFOR query for elastic nucleon
-scattering, analysing powers and (p,n) to the isobaric analog state, plus an EXFOR query for the angle-integrated
-sigma_tot (n,tot) and sigma_R (p,non), then the author-error and ELM evaluations (``serialize.write_sector``) and TALYS
+scattering, analysing powers and (p,n) to the isobaric analog state (the angle-integrated sectors: nn_corpora.
+integral_curate, since stage 4), then the author-error and ELM evaluations (``serialize.write_sector``) and TALYS
 compound elastic (``scripts/talys_compound.py``). Targets, natural-target mapping and IAS energies are in ``spec``
 (``ELM_LIGHT_*``); the decisions specific to the light targets are collected here, with their reasons.
 
@@ -385,12 +385,6 @@ VALUE_KEYED_DROPS: dict[tuple[str, float, float], str] = {
                                "not the analysing power; data set 2, the Ay itself, is kept",
 }
 
-#: subentry -> (E_max MeV, reason): sigma_tot/sigma_R points above E_max removed (code review, 2026-11-10)
-POINT_ENERGY_MAX: dict[str, tuple[float, str]] = {
-    "22184003": (5.0, "Moxon et al. (natC sigma_tot): EXFOR STATUS 'the cross section above 5 MeV are not thought to "
-                      "be meaningful' (background, gamma flash); 1.5-3x the other 12C sets above 5 MeV"),
-}
-
 #: angular records need this many distinct angles (spec.ELM_MIN_NUM_PTS counts points, which repeats can inflate:
 #: C1177003, a 14.02 MeV 12C Ay resonance scan grouped into 21 'angular distributions' of 4-6 angles each)
 MIN_DISTINCT_ANGLES = spec.ELM_MIN_NUM_PTS
@@ -478,40 +472,6 @@ def _reader_key(r):
         if key in READER_ONLY_DROPS or key in BELOW_AUTHOR_DROPS:
             return key
     return None
-
-
-def cut_point_energies(records, result) -> None:
-    """Trim sigma_tot / sigma_R records to POINT_ENERGY_MAX (before the evaluation floor is applied)."""
-    for r in records:
-        sub = r.payload["EXFORAccessionNumber"]
-        if sub not in POINT_ENERGY_MAX:
-            continue
-        emax, why = POINT_ENERGY_MAX[sub]
-        d = r.payload["data"]
-        keep = np.asarray(d["x"], dtype=float) <= emax
-        n = len(keep)
-        for k, v in list(d.items()):
-            if isinstance(v, list) and len(v) == n:
-                d[k] = [x for x, ok in zip(v, keep) if ok]
-        r.payload.setdefault("notes", []).append(f"points above {emax:g} MeV removed ({int((~keep).sum())} of {n}): {why}")
-        result.repaired.append(f"{sub}: {int((~keep).sum())} of {n} points above {emax:g} MeV removed")
-
-
-def drop_nonpositive_points(records, result) -> None:
-    """Remove sigma_tot / sigma_R points <= 0 (transmission data at deep resonance minima, e.g. Larson natSi 14203002
-    below 3.7 MeV; a cross section is positive, and the likelihoods work in log space)."""
-    for r in records:
-        d = r.payload["data"]
-        keep = np.asarray(d["y"], dtype=float) > 0
-        if keep.all():
-            continue
-        n = len(keep)
-        for k, v in list(d.items()):
-            if isinstance(v, list) and len(v) == n:
-                d[k] = [x for x, ok in zip(v, keep) if ok]
-        x = np.asarray(r.payload["data"]["x"], dtype=float)
-        r.payload.setdefault("notes", []).append(f"{n - int(keep.sum())} of {n} points <= 0 removed")
-        result.repaired.append(f"{r.payload['EXFORAccessionNumber']}: {n - int(keep.sum())} of {n} points <= 0 removed")
 
 
 def drop_pn_not_ias(records, result) -> list:
@@ -605,60 +565,6 @@ def apply_manual_drops(records, result) -> list:
         else:
             keep.append(r)
     return keep
-
-
-# ---------------------------------------------------------------------------
-# Angle-integrated sectors: spec rows from an EXFOR query
-# ---------------------------------------------------------------------------
-
-#: sector -> (projectile name, x4i3 reaction product code)
-INTEGRAL_SECTORS = {"neutron_total": ("neutron", "TOT"), "proton_reaction": ("proton", "NON")}
-
-
-ENERGY_UNITS = {"EV", "KEV", "MEV", "GEV"}
-#: subentries integral_rows passed over, with the reason (for the curation report)
-SKIPPED_ROWS: list[str] = []
-
-
-def integral_rows(sector: str, targets, e_range=spec.ELM_LIGHT_INTEGRAL_EINC_RANGE) -> list[spec.SpecRow]:
-    """``spec.SpecRow`` s for every EXFOR subentry of sigma_tot (n,tot) or sigma_R (p,non) on ``targets``, as if
-    tabulated over ``e_range``, so the tabulated-corpus machinery (``corpus.curate``: uncertainty-column rules,
-    overrides, energy window, munging) curates them. Only the measured cross section is taken (SIG or SIG,,EXP; not
-    CALC, ratios or averages)."""
-    from exfor_tools.reaction import Reaction, query_for_reaction
-
-    proj_name, product = INTEGRAL_SECTORS[sector]
-    projectile = spec.PROJECTILES[proj_name]
-    process = spec.SECTORS[sector][1]
-    rows, seen = [], set()
-    for target in targets:
-        for entry in query_for_reaction(Reaction(target=target, projectile=projectile, process=process), "XS"):
-            try:
-                data_sets = errors.entry_data_sets(entry)
-            except errors.EntryUnavailable:
-                continue
-            for (_, sub, ptr), ds in data_sets.items():
-                rx = ds.reaction[0]
-                if not hasattr(rx, "targ") or (sub, ptr.strip()) in seen:
-                    continue
-                A, Z = rx.targ.getA(), rx.targ.getZ()
-                t = (0, Z) if A == -3000 else (A, Z)
-                quantity = list(getattr(rx, "quantity", None) or [])
-                if (t != tuple(target) or quantity[:1] != ["SIG"] or set(quantity[1:]) - {"EXP"}
-                        or [str(p).upper() for p in (getattr(rx, "products", None) or [])] != [product]
-                        or str(getattr(rx, "proj", "")).lower() != proj_name[0]):
-                    continue
-                seen.add((sub, ptr.strip()))
-                units = dict(zip(ds.labels, ds.units))
-                en = next((units[k] for k in ds.labels if k.startswith("EN")
-                           and not k.startswith(("EN-RSL", "EN-ERR", "EN-RES", "+EN-ERR", "-EN-ERR"))), "")
-                if en.upper() not in ENERGY_UNITS:  # e.g. beam momentum (GEV/C): not an incident energy
-                    SKIPPED_ROWS.append(f"{sub} ({label(t)}): incident energy column in {en!r}, not an energy")
-                    continue
-                rows.append(spec.SpecRow(corpus=CORPUS, sector=sector, projectile=proj_name, target_A=t[0],
-                                         target_Z=t[1], target_label=label(t), energy_mev=e_range[0],
-                                         energy_hi_mev=e_range[1], subentry=sub, pointer=ptr.strip(), pdf_page=None))
-    return rows
 
 
 # ---------------------------------------------------------------------------

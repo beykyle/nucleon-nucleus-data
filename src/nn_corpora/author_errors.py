@@ -619,6 +619,10 @@ def correct(payload: dict, corpus: str) -> dict | None:
     if drop_reason(sub, corpus):
         return None
     if "deg" not in str(payload.get("x_units", "")).lower():  # energy distributions: sections 3e and 4 only
+        if "error_model" in payload:
+            # classified column by column by the integral curation (integral_curate.classify_errors, which holds
+            # the rules of NORM / SYS_COLUMN for these sets): applying them again would count them twice
+            return payload
         return _correct_integral(payload, sub, entry)
     data = payload["data"]
     x = np.asarray(data["x"], dtype=float)

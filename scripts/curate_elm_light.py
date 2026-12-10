@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Curate the ELM-light corpus (data/elm_light; docs/ELM_LIGHT_DATA.md).
 
-Sectors, as the ELM corpus (notebooks/elm, scripts/curate_elm_integral.py):
+Sectors, as the ELM corpus (notebooks/elm):
 
     elastic_diff_xs   (n,n) dsigma/dOmega and (p,p) ratio to Rutherford, 0-200 MeV, >= 5 angles
     elastic_ay        n and p analysing powers, 0-200 MeV, >= 5 angles
     charge_exchange   (p,n) to the isobaric analog state, 5-200 MeV, IAS +- 0.3 MeV (spec.ELM_LIGHT_EX_IAS)
-    neutron_total     sigma_tot (n,tot), 0.1-200 MeV, every point (no thinning)
-    proton_reaction   sigma_R (p,non), 0.1-200 MeV
+
+The angle-integrated sectors (neutron_total, proton_reaction, proton_reaction_inverse) of ELM and ELM-light are
+curated together since stage 4 (D-5): notebooks/elm/{neutron_total,proton_reaction,proton_reaction_inverse}.ipynb
+(nn_corpora.integral_curate, decisions in nn_corpora.elm_integral).
 
 on spec.ELM_LIGHT_TARGETS, plus natural C, O, Ne, Si, S and Ar as their dominant isotope (>= 90 %; spec.ELM_LIGHT_NATURAL; other
 natural targets are not used). Decisions: nn_corpora.elm_light. Records pass through the author-error and ELM
@@ -29,10 +31,10 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
-from nn_corpora import author_errors, corpus, elm_curate, elm_evaluation, elm_light, serialize, spec  # noqa: E402
+from nn_corpora import author_errors, elm_curate, elm_evaluation, elm_light, serialize, spec  # noqa: E402
 from nn_corpora.elm_light import CORPUS, label  # noqa: E402
 
-SECTORS = ("elastic_diff_xs", "elastic_ay", "charge_exchange", "neutron_total", "proton_reaction")
+SECTORS = ("elastic_diff_xs", "elastic_ay", "charge_exchange")
 REPORT = REPO_ROOT / "docs" / "elm_light_curation_report.txt"
 QUERY_TARGETS = list(spec.ELM_LIGHT_TARGETS) + list(spec.ELM_LIGHT_NATURAL)
 
@@ -84,48 +86,6 @@ def curate_pn():
     return result
 
 
-def curate_integral(sector: str, vocal: bool = False):
-    rows = elm_light.integral_rows(sector, QUERY_TARGETS)
-    load, thin = corpus.load_sector, corpus.NEUTRON_TOTAL_POINTS_PER_MEV
-    corpus.NEUTRON_TOTAL_POINTS_PER_MEV = 1e9  # keep every point, as ELM (curate_elm_integral.py)
-    corpus.load_sector = lambda c, s, _rows=rows: _rows
-    try:
-        res = corpus.curate(CORPUS, sector, vocal=vocal)
-    finally:
-        corpus.load_sector, corpus.NEUTRON_TOTAL_POINTS_PER_MEV = load, thin
-    out = elm_curate.ElmSectorResult(sector=sector)
-    out.dropped += elm_light.SKIPPED_ROWS
-    elm_light.SKIPPED_ROWS.clear()
-    for o in res.data.unresolved:
-        out.dropped.append(f"{o.row.subentry} ({o.row.target_label}): not retrieved: {o.reason}")
-    for _, sub, why in res.dropped:
-        out.dropped.append(f"{sub}: {why}")
-    natural = []
-    for r in res.records:
-        t = tuple(r.target)
-        if t[0] == 0:
-            if t not in spec.ELM_LIGHT_NATURAL:
-                out.dropped.append(f"{r.payload['EXFORAccessionNumber']}: natural {r.payload['target']}, not "
-                                   ">= 90 % one isotope (spec.ELM_LIGHT_NATURAL)")
-                continue
-            iso = spec.ELM_LIGHT_NATURAL[t][0]
-            r.target = iso
-            r.payload["target"] = serialize.get_exfor_particle_symbol(*iso)
-            natural.append(r)
-        elif t not in spec.ELM_LIGHT_TARGETS:
-            out.dropped.append(f"{r.payload['EXFORAccessionNumber']}: EXFOR target {r.payload['target']} is not an "
-                               "ELM-light target")
-            continue
-        out.records.append(r)
-    elm_light.mark_natural(natural)
-    elm_light.cut_point_energies(out.records, out)
-    elm_light.drop_nonpositive_points(out.records, out)
-    out.data = {tuple(r.target): None for r in out.records}
-    out.bibtex = {e: x.bibtex() for e, x in res.data.entries.items() if res.data.measurements.get(e)}
-    out.records = elm_light.apply_manual_drops(out.records, out)
-    return out
-
-
 def _exfor_tools_version() -> str:
     import exfor_tools
     return exfor_tools.__version__
@@ -172,8 +132,6 @@ def unused_drop_keys(results) -> list[str]:
     for (t, entry), _ in elm_light.EXCLUDED_PN_BY_TARGET.items():
         if f"{entry} ({label(t)})" not in text:
             out.append(f"EXCLUDED_PN_BY_TARGET {label(t)} {entry}")
-    out += [f"POINT_ENERGY_MAX {k}" for k in elm_light.POINT_ENERGY_MAX if f"{k}: " not in "\n".join(
-        s for res in results.values() for s in res.repaired)]
     return out
 
 
@@ -266,10 +224,8 @@ def main() -> None:
         print(f"curating {sector} ...", flush=True)
         if sector in ("elastic_diff_xs", "elastic_ay"):
             results[sector] = curate_elastic(sector)
-        elif sector == "charge_exchange":
-            results[sector] = curate_pn()
         else:
-            results[sector] = curate_integral(sector)
+            results[sector] = curate_pn()
         res = results[sector]
         # the evaluations write_sector applies (both idempotent), applied here so the report counts what is written
         n0 = len(res.records)

@@ -40,9 +40,8 @@ _RES = ("in the isolated-resonance region and {r} the TALYS (KD03 + compound) el
 EXCLUDED_SUBENTRIES: dict[str, str] = {
     "12217002": ("Fowler, PR 147, 870 (1966), 208Pb(n,n) 0.7-1.8 MeV: all in the isolated-resonance region, 1.33x the "
                  "TALYS (KD03 + compound) elastic (median over its energies, up to 2.7x); removed (2026-10-14)"),
-    "14269004": ("Shane et al., NIM A 614, 468 (2010), sigma_tot labelled 40Ca is a natural-Ca sample (~97 % 40Ca); the "
-                 "isotopic calibrations use Finlay et al. (13569010, enriched 40Ca) over the same energies; removed "
-                 "(2026-10-14)"),
+    # 14269004 (Shane, natural Ca coded 40Ca) was removed here on 2026-10-14; since stage 4 (D-8) the integral
+    # curation recodes it as natural Ca with its composition (integral_curate.composition), and it is kept
 }
 #: (subentry, energy MeV) -> reason: single measurements removed from the ELM calibrations
 EXCLUDED_RECORDS: dict[tuple[str, float], str] = {
