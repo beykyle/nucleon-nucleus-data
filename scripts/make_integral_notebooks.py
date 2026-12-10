@@ -23,7 +23,7 @@ from scratch from an EXFOR query (stage-4 item D-5; design `docs/ELM_INTEGRAL_CU
 `src/nn_corpora/elm_integral.py`, each with its reason; this notebook applies them in order and shows every one.
 
 Energies: up to 300 MeV (calibration windows stay at 200 MeV until the D-6 checks); down to a per-target low-energy
-limit (section below: a 1 eV floor, the level spacing D0 and the evaluated resolved range, then the data). Above it
+limit (section below: a global floor (10 keV provisional, `elm_integral.RAISE_E_FLOOR_TO_10KEV`; else 1 eV), the level spacing D0 and the evaluated resolved range, then the data). Above it
 the resonances are smoothed by the calibration's Lorentz average and their residual fluctuation is an uncertainty
 (`nn_corpora.fluctuation`), not a reason to drop data.""",
     "proton_reaction": """# ELM and ELM-light: proton reaction cross sections
@@ -89,13 +89,17 @@ def cells(sector: str) -> list:
             code("ic.assign_composition(result)\nprint(Counter(s.composition['kind'] for s in result.sets))\n"
                  "print('\\n'.join(result.flagged) or 'no flags')")]
     if sector == "neutron_total":
-        out += [md("## Low-energy limits (decision 3; review default b)\n\nPer file target: no point below "
-                   "1 eV (thermal / solid-state data are not optical-model observables); above that, the lower of "
+        out += [md("## Low-energy limits (decision 3; review defaults b and B6)\n\nPer file target: no point below "
+                   "the global floor `elm_integral.E_FLOOR_MEV` (10 keV provisional, pending Kyle; 1 eV with "
+                   "`RAISE_E_FLOOR_TO_10KEV = False`); above that, the lower of "
                    "(a) the energy where a 5 %-of-E average covers 5 s-wave spacings D0 (RIPL-3) and (b) the top of "
-                   "the ENDF/B-VIII.1 resolved-resonance range (both from TALYS, `external/resonance_limits.csv`); 12C "
-                   "is smooth potential scattering below 2 MeV and keeps the 1 eV floor only; then "
+                   "the ENDF/B-VIII.1 resolved-resonance range (both from TALYS, `external/resonance_limits.csv`; for a "
+                   "light target an LRU = 0 range below 20 MeV counts as structure: 18O 3.15 MeV); manual limits in "
+                   "`RESOLVED_MAX_MEV` (16O 4.5 MeV); 12C is smooth potential scattering below 2.08 MeV, keeps the "
+                   "floor and loses the 2.08-4.5 MeV resonance band (`EXCLUDED_BANDS_MEV`); then "
                    "`fluctuation.boundary` on the data above, if higher. Points below the limit are not written. "
-                   "Each record keeps the limit and its reason in `regions`."),
+                   "Each record keeps the limit and its reason in `regions`. Light calibration windows start at "
+                   "10-14 MeV, so the light limits are bookkeeping."),
                 code("for line in ic.compute_low_energy_limits(result):\n    print(line)")]
     out += [md("## Records\n\nUnits b, lab MeV" + (" (equal-velocity proton energy)" if inverse else "")
                + ", sorted, energy window, point cuts" + (", regions" if sector == "neutron_total" else "")

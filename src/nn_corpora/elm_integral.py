@@ -395,11 +395,10 @@ ANGULAR_SELECTION: tuple[tuple[str, str, float | None, str, str], ...] = (
     ("charge_exchange", "T0112003", 27.0, "add_holdout",
      "Hansen et al., PRC 28, 1934 (1983), 197Au(p,n)197Hg IAS at 27 MeV (PAR,DA; LEVEL-PROP IAS-NUMB=0: the analog "
      "state peak, not total (p,n)); odd-A; hold-out only. CAJaD scan of a figure: DATA-ERR only at the 4 back "
-     "angles, the 11 forward points carry the stated reader uncertainty (15 %) alone"),
+     "angles."),
     ("charge_exchange", "T0112004", 27.0, "add_holdout",
      "Hansen et al. (1983), 209Bi(p,n)209Po IAS at 27 MeV (PAR,DA; IAS-NUMB=0); odd-A; hold-out only. CAJaD scan: "
-     "+-DATA-ERR only at the 4 back angles, the 12 forward points carry the stated reader uncertainty (14-19 %) "
-     "alone"),
+     "+-DATA-ERR only at the 4 back angles."),
 )
 #: Hansen T0112 subentries not used: deformed targets (Kyle 12-09)
 ANGULAR_NOT_USED = {"T0112002": "181Ta: deformed", "T0112005": "232Th: deformed", "T0112006": "238U: deformed",
@@ -483,6 +482,10 @@ ENRICHMENT_NOT_FOUND: dict[str, str] = {
 #: no point below this energy (MeV) for any target: thermal / cold / solid-state data (Bragg edges, chemical binding)
 #: are not optical-model observables
 E_FLOOR_MEV = 1.0e-6
+#: provisional global floor (coordinator 12-10, pending Kyle): 10 keV instead of 1 eV. One line: set to False for 1 eV
+RAISE_E_FLOOR_TO_10KEV = True
+if RAISE_E_FLOOR_TO_10KEV:
+    E_FLOOR_MEV = 1.0e-2
 #: the averaging width (I = AVERAGING_FRACTION * E) must cover at least this many s-wave spacings D0: below
 #: E = LEVEL_SPACINGS * D0 / AVERAGING_FRACTION the energy average does not smooth the resonances (lower end of the
 #: review's 5-10)
@@ -497,13 +500,248 @@ SMOOTH_POTENTIAL: dict[tuple[int, int], str] = {
     (12, 6): "12C: smooth potential scattering below the first resonance (2.08 MeV); keV data kept (review default b)",
 }
 
+
+# ---------------------------------------------------------------------------
+# Review B (CURATION_REVIEW_B_20261210) fixes and the defaults pending Kyle (each a one-line switch)
+# ---------------------------------------------------------------------------
+
+#: item 1: an "enriched" sample (coded isotope below ISOTOPIC_MIN) is not the pure isotope: excluded by default until
+#: the composite-target model exists (D-8); the composition block keeps the stated fractions
+EXCLUDE_ENRICHED_BELOW_ISOTOPIC = True
+
+#: item 2: composition.weights for the calibration (library default min_fraction = 0, partial listings raise):
+#: isotopes below 1 % of the sample left out with the amount recorded (pending Kyle), and a partial listing's
+#: remainder filled with the unlisted isotopes in natural proportions, recorded (composition.Weights.filled)
+CALIBRATION_MIN_FRACTION = 0.01
+CALIBRATION_REMAINDER = "natural"
+
+#: item 7 (pending Kyle): natural Ca is 96.94 % 40Ca, above the >= 90 % dominant-isotope rule; written as 40Ca with
+#: natural_target and its composition block (bias <= 0.2-0.6 %, review B). A separate switch from the light rule:
+#: Ca is in the heavy corpus. False: natural Ca is written as Ca_0 and excluded with the other natural elements.
+NATURAL_CA_AS_40CA = True
+NATURAL_CA_AS_ISOTOPE = {(0, 20): ((40, 20), 0.96941)}
+
+
+def natural_as_isotope() -> dict:
+    """(0, Z) -> ((A, Z), abundance): natural elements written under their dominant isotope."""
+    return {**LIGHT_NATURAL_AS_ISOTOPE, **(NATURAL_CA_AS_ISOTOPE if NATURAL_CA_AS_40CA else {})}
+
+
+#: items 3, 4, 8: compositions read by hand from the entries' own text
+COMPOSITION_OVERRIDES["10896002"] = {
+    "kind": "isotopic", "isotopes": [[206, 82, None]], "lower_bound": 0.995,
+    "note": ("Horen, Harvey & Hill (ORELA, run 8951), EXFOR METHOD: 'Composite sample used to correct for 207Pb and "
+             "208Pb in 206Pb sample. Effective purity of sample is >99.5% 206Pb' (the SAMPLE ENR codes, 88.38 % 206Pb "
+             "and a 92.4 % 207Pb compensating sample, are two samples, not one composition: they summed to 1.81). "
+             "'Below energy of 70 keV, no compensation sample is used': those points are not used by default "
+             "(DEFAULT_USE_E_RANGE; review B item 3)"),
+}
+COMPOSITION_OVERRIDES["40617008"] = {
+    "kind": "isotopic",
+    "isotopes": [[90, 40, 0.0429], [91, 40, 0.0134], [92, 40, 0.0190], [94, 40, 0.922], [96, 40, 0.0027]],
+    "other_elements": "ZrO2 oxide; the oxygen contribution as subtracted by the authors (water-layer transmission)",
+    "note": ("Pasechnik et al. 94Zr, EXFOR SAMPLE text: Zr-90 4.29 %, Zr-91 1.34 %, Zr-92 1.90 %, Zr-94 92.2 %, Zr-96 "
+             "0.27 %. EXFOR's code (40-ZR-100,ENR=0.922) names the wrong isotope (EXFOR error, design section 10 N11; "
+             "review B item 4): recoded to 94Zr at 92.2 % from the listing"),
+}
 COMPOSITION_OVERRIDES["13569018"] = {
     "kind": "isotopic",
     "isotopes": [[208, 82, 1.0]],
-    "note": ("Finlay et al. 208Pb: EXFOR SAMPLE lists two samples, radiogenic R206 and 'R208 + natural Pb' (per-isotope "
-             "thicknesses 206Pb 0.10612, 207Pb 0.01024, 208Pb 0.29552 atoms/b: 71.8 % 208Pb), and codes the result as "
-             "82-PB-208: read as sigma(208Pb) unfolded by the authors from the two samples [inference; flagged]. "
-             "Not natural Pb (review bug 1)"),
+    "note": ("Finlay et al. 208Pb: EXFOR SAMPLE gives a radiogenic R206 sample and an 'R208 + natural Pb' sample with "
+             "matched 206Pb and 207Pb thicknesses (R206: 0.10592, 0.01026; R208 + natural Pb: 0.10612, 0.01024 "
+             "atoms/b) and 208Pb 0.00357 vs 0.29552 atoms/b: the difference of the two transmissions is 208Pb alone "
+             "(0.292 atoms/b), the compensating-sample method of 10896002. Coded 82-PB-208. Not natural Pb (review A "
+             "bug 1; review B item 8)"),
 }
-FLAGGED["13569018"] = ("208Pb from an R208 + natural-Pb sample (71.8 % 208Pb by the stated thicknesses), coded 208Pb: "
-                       "read as unfolded by the authors (inference; COMPOSITION_OVERRIDES)")
+FLAGGED["13569018"] = ("208Pb by the difference of matched R206 and R208 + natural-Pb samples (COMPOSITION_OVERRIDES); "
+                       "DATA-ERR is 0.008-0.03 % of the value, implausibly small for a difference measurement "
+                       "(review B item 8): the 0.5 % normalisation and the evaluation's statistical floor dominate")
+
+#: item 9: subentry -> ((E_min, E_max) MeV with None open, reason): points outside the range are written but not used
+#: by default (selection.default_use_e_range_MeV); a point-range selection, applied by the reader
+DEFAULT_USE_E_RANGE: dict[str, tuple[tuple[float | None, float | None], str]] = {
+    "14349007": ((0.8, None), "Rapp et al. 2012 (RPI) thick sample: biased low below about 0.8 MeV (thick-sample "
+                              "bias in the resonance region, review B); not used there by default"),
+}
+
+#: item 6: light resonance limits (bookkeeping: the light calibration windows start at 10-14 MeV, so none of these
+#: changes a calibration). ENDF/B-VIII.1 light evaluations often give the low-energy range as LRU = 0 (no resonance
+#: parameters, the cross section tabulated): read as "structure present" up to its top for a light target when the
+#: top is below LRU0_MAX_MEV (18O: 3.15 MeV); a larger top is the whole evaluation (16O: 150 MeV), not a limit.
+LRU0_AS_STRUCTURE = True
+LRU0_MAX_MEV = 20.0
+RESOLVED_MAX_MEV[(16, 8)] = (4.5, "16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at "
+                                  "0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. "
+                                  "Bookkeeping: the light calibration windows start at 10-14 MeV")
+#: (A, Z) -> (E_lo, E_hi, reason): a band of points not written inside a range the low-energy limit keeps
+EXCLUDED_BANDS_MEV: dict[tuple[int, int], tuple[float, float, str]] = {
+    (12, 6): (2.08, 4.5, "12C: resonances from the 2.08 MeV resonance to about 4.5 MeV (the 5 %-of-E average "
+                         "fluctuates 4-16 %, review B); smooth potential scattering below 2.08 MeV is kept. "
+                         "Bookkeeping: the light calibration windows start at 10-14 MeV"),
+}
+SMOOTH_POTENTIAL[(12, 6)] = ("12C: smooth potential scattering below the first resonance (2.08 MeV); keV data kept "
+                             "(review A default b), the 2.08-4.5 MeV resonances excluded (EXCLUDED_BANDS_MEV)")
+
+#: item 10: 12C evaluation set. Larson 1980 is a member below 70 MeV and set aside above (EVAL_12C_SET_ASIDE keeps the
+#: range); Kellie vs Perey + Clement is an explicit alternative group
+EVAL_12C_MEMBERS["12882003"] = ((0.0, 70.0), "Larson et al. 1980 (ORELA), below 70 MeV (set aside above)")
+EVAL_12C_ALTERNATIVES: dict[str, dict] = {
+    "kellie_or_perey_clement": {
+        "options": {"kellie": ("10888004",), "perey_clement": ("10377002", "10122003")},
+        "note": "Kellie 1979 (NBS) or Perey 1972 (ORELA) + Clement 1970 (RPI): use one of the two (light audit 12-09)"},
+}
+#: the cyclotron rule catches sets before this year: the audit's "40-190 MeV cyclotron points" are the pre-1980
+#: cyclotron / synchrocyclotron data (coordinator 12-10). Not caught: Franz 1988 22117003 (SIN, 160-300 MeV, mostly
+#: above 190 MeV), Gordon 1983 12839003 (Crocker, 23-46 MeV), Zanelli 1986 12916002 (one point, 50 MeV)
+EVAL_12C_CYCLOTRON_BEFORE = 1980
+EVAL_12C_RULES["cyclotron_40_190"] = (
+    "pre-1980 40-190 MeV cyclotron / synchrocyclotron points (sparse sets, <= 30 points, first energy >= 20 MeV, "
+    "reaching into 40-190 MeV): -2 to -8 % vs LANSCE (Bubb 1974 +4-5 %)")
+
+#: item 13, Kyle 12-10: Hansen T0112003/004 hold-out errors, applied at D-7 (integral_curate.reader_point_errors).
+#: The authors' uncertainties restored from the paper (Hansen et al., PRC 28, 1934 (1983), p. 1935: 'The errors in the
+#: extracted peak areas were estimated to be less than 10% at forward angles, but remained large (30-35%) for spectra
+#: at angles beyond 90 deg'; error bars of Figs. 8 (Au) and 9 (Bi)): 10 % below 90 deg, EXFOR's DATA-ERR (scanned
+#: from the figure bars) where given, else 35 % beyond 90 deg. The CAJaD reader uncertainty (15 %; 14-19 %) is used
+#: only where neither gives one (no point at present); the 1.9 deg angle-reader error (a property of the scan, which the
+#: paper cannot give) enters as |dsigma/dtheta| x 1.9 deg; normalisation 10 % (no statement in the paper; pending Kyle)
+_HANSEN_PAPER = ("Hansen et al., PRC 28, 1934 (1983), p. 1935 (peak-area errors < 10 % forward, 30-35 % beyond 90 deg) "
+                 "and the error bars of Fig. 8 (Au) / Fig. 9 (Bi)")
+ANGULAR_ERRORS: dict[str, dict] = {
+    "T0112003": {"author_forward": 0.10, "author_back": 0.35, "back_from_deg": 90.0, "reader": 0.15,
+                 "angle_err_deg": 1.9, "norm": 0.10,
+                 "source": _HANSEN_PAPER + "; EXFOR ERR-ANALYS: angle reader 1.9 deg, reader 15 %"},
+    "T0112004": {"author_forward": 0.10, "author_back": 0.35, "back_from_deg": 90.0, "reader": 0.19,
+                 "angle_err_deg": 1.9, "norm": 0.10,
+                 "source": _HANSEN_PAPER + "; EXFOR ERR-ANALYS: angle reader 1.9 deg, reader 14-19 % (upper end)"},
+}
+_HANSEN_ERR = ("Errors (Kyle 12-10): the authors' (paper p. 1935 and Fig. {fig} bars: 10 % below 90 deg, DATA-ERR or "
+               "35 % beyond), in quadrature with dsigma/dtheta x 1.9 deg (angle reader); 10 % normalisation "
+               "(ANGULAR_ERRORS)")
+ANGULAR_SELECTION = tuple(
+    (sec, sub, e, act, why + " " + _HANSEN_ERR.format(fig="8" if sub == "T0112003"
+                                                                                       else "9"))
+    if sub in ANGULAR_ERRORS else (sec, sub, e, act, why)
+    for sec, sub, e, act, why in ANGULAR_SELECTION)
+
+#: paper enrichments (Kyle approved 12-10; papers in the local, git-ignored nucleon_nucleus_data/papers collection,
+#: read with pdftotext; the sample analyses quoted). These replace the ENRICHMENT_NOT_FOUND entries they resolve.
+_GUENTHER = ("P. Guenther, A. Smith, J. Whalen, PRC 12, 1797 (1975), p. 1797: 'fabricated out of isotopically "
+             "separated material enriched to greater than 95 at.%. The mass assay is given in Table I' and 'cross "
+             "sections are reported as barns per atom of the respective samples assuming 100% isotopic enrichment'; "
+             "Table I (p. 1798), at.% of 90/91/92/94/96Zr: ")
+COMPOSITION_OVERRIDES.update({
+    "10468002": {"kind": "isotopic", "source": "paper (Guenther et al. 1975, Table I)",
+                 "isotopes": [[90, 40, 0.9772], [91, 40, 0.0107], [92, 40, 0.0051], [94, 40, 0.0056], [96, 40, 0.0015]],
+                 "note": _GUENTHER + "90Zr sample 97.72, 1.07, 0.51, 0.56, 0.15"},
+    "10468005": {"kind": "isotopic", "source": "paper (Guenther et al. 1975, Table I)",
+                 "isotopes": [[90, 40, 0.0254], [91, 40, 0.0104], [92, 40, 0.9513], [94, 40, 0.0111], [96, 40, 0.0018]],
+                 "note": _GUENTHER + "92Zr sample 2.54, 1.04, 95.13, 1.11, 0.18"},
+    "10639005": {"kind": "isotopic", "source": "paper (Carlton et al. 1976, pp. 1439-1440)",
+                 "isotopes": [[120, 50, 0.984]],
+                 "note": ("R.F. Carlton, S. Raman, J.A. Harvey, G.G. Slaughter, PRC 14, 1439 (1976), abstract p. 1439: "
+                          "'performed upon 98.4% enriched samples of 120Sn'; p. 1440: 'a highly enriched sample (98.4% "
+                          "120Sn)'. The other 1.6 % not itemised")},
+    "12215003": {"kind": "isotopic", "source": "paper (Fowler 1962, footnote 10, p. 2192)",
+                 "isotopes": [[208, 82, 0.9975], [207, 82, 0.0005], [206, 82, 0.002]],
+                 "fraction_err": [0.0005, None, None],
+                 "note": ("J.L. Fowler et al., PR 127, 2192 (1962), footnote 10 (p. 2192): 'The Isotopes Division of "
+                          "Oak Ridge National Laboratory ... gave the following analysis for the sample: Pb208 "
+                          "(99.75%+-0.05%), Pb207 (0.05%), Pb206 (0.2%)' (checked on the page image)")},
+})
+for _k in ("10468002", "10468005", "10639005", "12215003"):
+    ENRICHMENT_NOT_FOUND.pop(_k, None)
+ENRICHMENT_NOT_FOUND["13569012"] = (
+    "Finlay et al., PRC 47, 237 (1993), read 12-10: 'three isotopically enriched samples of Ca, Zr, and Pb' (abstract, "
+    "p. 237); Table I gives the ZrO2 sample's thickness but no isotopic composition, and the Zr result was "
+    "renormalised by -2.5 % to ENDF/B-VI (p. 241). No enrichment number: still unknown (open question for Kyle)")
+ENRICHMENT_NOT_FOUND["13735002"] = "ORELA 208Pb (Carlton 1991, BAPS abstract): no composition; no paper available"
+ENRICHMENT_NOT_FOUND["13732002"] = "ORELA 208Pb (Harvey 1999, private communication): no composition; no paper"
+for _k in (2, 3, 4, 5):
+    ENRICHMENT_NOT_FOUND[f"108170{_k:02d}"] = ("Rapaport et al., NPA 341, 56 (1980) Sn isotopes: no composition in "
+                                              "EXFOR; Kyle is fetching the paper (12-10)")
+
+
+# -- Kyle 12-10 decisions (replace the provisional defaults above where they differ) ------------------------------
+
+#: (1) composition: every sample with a known isotopic mixture is used with its composition weights (composite target,
+#: rxmc, required for every record with more than one isotope); only unknown compositions stay excluded
+EXCLUDE_NATURAL_ELEMENT = False
+EXCLUDE_ENRICHED_BELOW_ISOTOPIC = False
+#: (4) heavy low-energy limits: the level-spacing criterion with the calibration's averaging width (I = 0.5 MeV below
+#: 5 MeV in the stage-1 heavy likelihood), not 5 % of E; ENDF resolved-range top and fluctuation.boundary are flags
+HEAVY_LIMIT_FROM_CALIBRATION_AVERAGING = True
+HEAVY_AVERAGING_WIDTH_MEV = 0.5
+
+#: (3) unfolded / compensating-sample sets (Kyle 12-10): the unfolding uncertainty in the systematics. Finlay et al.,
+#: PRC 47, 237 (1993), p. 238: 'The compensator method worked to better than three significant figures in the sense
+#: that it yielded the same cross sections as the isotopically enriched sample' (Table I gives the thicknesses without
+#: uncertainties): 0.1 % added in quadrature to the stated 0.5 % normalisation
+AUTHOR_NORM["13569018"] = (float(np.hypot(0.005, 0.001)), (
+    "Finlay et al., PRC 47, 237 (1993): ERR-ANALYS normalisation < 0.5 % (+) 0.1 % unfolding (compensating-sample "
+    "method, p. 238: agreement with the enriched sample 'to better than three significant figures'); method: R208 + "
+    "natural Pb measured against the matched R206 compensator (Table I thicknesses)"))
+
+#: (5) Kyle 12-10: the ORELA 208Pb sets without a stated composition are ORNL isotope-program samples: assumed
+#: >= 99 % 208Pb, used, flagged, with a composition systematic for <= 1 % of other Pb isotopes. Size from the corpus:
+#: median local ratio natPb / 208Pb of the dense sets (checkpoint-b data) is 1.002, 0.998, 1.000, 0.996, 0.980 in 1-3,
+#: 3-10, 10-30, 30-100, 100-300 MeV (16-84 % of pairs within 0.92-1.03); natPb is 47.6 % other isotopes, so they
+#: differ from 208Pb by (r - 1) / 0.476 <= 1 % (median, below 100 MeV; <= 7 % for the 84th percentile), and 1 % of
+#: them shifts sigma_tot by <= 0.07 %: 0.1 % taken, added in quadrature to the normalisation
+_ORELA_208 = ("ORNL isotope-program 208Pb sample, enrichment not stated: assumed >= 99 % 208Pb (Kyle 12-10); "
+              "composition systematic 0.1 % in the normalisation (COMPOSITION_NORM)")
+for _k, _who in (("13735002", "Carlton 1991, BAPS abstract"), ("13732002", "Harvey 1999, private communication")):
+    ENRICHMENT_NOT_FOUND.pop(_k, None)
+    COMPOSITION_OVERRIDES[_k] = {"kind": "isotopic", "isotopes": [[208, 82, None]], "lower_bound": 0.99,
+                                 "assumed_enrichment": True, "source": f"assumed (Kyle 12-10; {_who})",
+                                 "note": _ORELA_208}
+    FLAGGED[_k] = "assumed_enrichment: " + _ORELA_208
+COMPOSITION_NORM: dict[str, tuple[float, str]] = {
+    k: (0.001, "<= 1 % other Pb isotopes (natPb / 208Pb corpus ratio, elm_integral note)")
+    for k in ("13735002", "13732002")}
+
+# -- D-6 (12-10): high-energy (p,n) to the IAS for the isovector volume term; recorded for D-7, applied after the D-6
+#    model checks (relativistic kinematics, partial waves / solver convergence to 300 MeV, DWBA adequacy, E - E_F forms)
+
+#: (sector, subentry, energy MeV, action, E-EXC of the IAS row(s) in MeV or None, reason). Actions: "add_candidate"
+#: (training candidate, once the model checks pass), "add_holdout", "needs_paper" (IAS row not identified from EXFOR).
+#: Inventory: EXFOR index (P,N) on Z = 20-83 with E >= 60 MeV, 2026-12-10; IAS-resolved partial DA only.
+PN_HIGH_ENERGY: tuple[tuple[str, str, float, str, float | None, str], ...] = (
+    ("charge_exchange", "C0134002", 134.0, "add_candidate", 6.67,
+     "48Ca(p,n)48Sc IAS (E-EXC 6.67) at 134 MeV, 4 angles 0.2-18.7 deg; Anderson et al., PRC 31, 1147 (1985); table "
+     "from the author (IUCF), ERR-S statistical plus ERR-SYS/ERR-1..5 systematics. Companion of C0134004 (160 MeV, "
+     "already in the corpus)"),
+    ("charge_exchange", "C0136002", 134.0, "add_candidate", 15.1,
+     "208Pb(p,n)208Bi IAS (E-EXC 15.1) at 134 MeV, 4 angles 0.3-11.5 deg; Anderson et al., PRC 40, 1985 (1989) "
+     "(IUCF); ERR-S statistical, ERR-1 13 % estimated systematic (normalisation)"),
+    ("charge_exchange", "T0162002", 200.0, "add_candidate", 5.1,
+     "90Zr(p,n)90Nb IAS rows (E-EXC 5.1) at 200 MeV, 4 forward angles; Gaarde et al., NPA 369, 258 (1981) (IUCF); "
+     "CAJaD scan of Fig. 3, ERR-T scanned, angle reader 0.2 deg: digitised, flag"),
+    ("charge_exchange", "T0162003", 200.0, "add_candidate", 15.6,
+     "208Pb(p,n)208Bi IAS rows (E-EXC 15.6) at 200 MeV, 6 forward angles; Gaarde et al., NPA 369, 258 (1981); scan "
+     "of Fig. 4, ERR-T scanned, angle reader 0.15 deg: digitised, flag"),
+    ("charge_exchange", "C0132010", 135.0, "add_holdout", 11.9,
+     "124Sn(p,n)124Sb IAS (E-EXC 11.9) at 135 MeV, 2 angles (0.3, 5.7 deg); Anderson et al., PRC 43, 1630 (1991); "
+     "DATA-ERR 'no details given', ERR-1 12 %: too few points to train, hold-out"),
+    ("charge_exchange", "C0132009", 135.0, "add_holdout", 7.25,
+     "88Sr(p,n)88Y IAS (E-EXC 7.25) at 135 MeV, 3 angles from 0.2 deg; Anderson et al. (1991); ERR-1 12 %"),
+    ("charge_exchange", "C0132011", 135.0, "add_holdout", 8.9,
+     "144Sm(p,n)144Eu IAS (E-EXC 8.9) at 135 MeV, 4 angles from 0.1 deg; Anderson et al. (1991); ERR-1 12 %"),
+    *(("charge_exchange", f"C08300{k:02d}", 134.0, "needs_paper", None,
+       f"{t}(p,n) at 134 MeV (Flanders thesis / BAPS 17, 787 (1986)): 2-3 angles (0.3-8 deg) for 12-15 states; the "
+       "IAS row is not identified in EXFOR (no LEVEL-PROP); read the thesis before use")
+      for k, t in ((3, "116Sn"), (4, "120Sn"), (5, "124Sn"))),
+)
+#: high-energy (p,n) on ELM targets in EXFOR that is NOT the IAS (recorded so it is not searched for again)
+PN_HIGH_ENERGY_NOT_IAS = {
+    "E1664005": "90Zr(p,n) at 295 MeV (Wakasa et al., PRC 55, 2909 (1997)): the 2.3 MeV 1+ (GT) state; no IAS row",
+    "C0134004-C0134018": "48Ca(p,n) at 134/160 MeV other states (C0134004 = IAS at 160 MeV is in the corpus)",
+    "C1612002/003": "48Ca(p,n) at 160 MeV, E-LVL 2.51 and 16.8 MeV (GT), Goodman et al., PRL 45, 699 (1980)",
+}
+
+#: 10896002 (Horen et al., ORELA 206Pb): EXFOR METHOD 'Below energy of 70 keV, no compensation sample is used', so
+#: below 70 keV the sample is the 88.38 % 206Pb cylinder, not the > 99.5 % effective composition; with the 10 keV
+#: floor and the heavy limits at the floor these points are now written: not used by default
+DEFAULT_USE_E_RANGE["10896002"] = ((0.07, None), (
+    "Horen et al. 206Pb, EXFOR METHOD: no compensation sample below 70 keV (88.38 % 206Pb there, not the > 99.5 % "
+    "effective composition of COMPOSITION_OVERRIDES): not used below 0.07 MeV by default"))

@@ -32,7 +32,7 @@ _UNIT = {"B": 1.0, "MB": 1e-3}
 @pytest.fixture(scope="module")
 def sigtot():
     return ic.curate_sector("neutron_total", targets=[(40, 20), (48, 20), (0, 20), (12, 6), (0, 6), (0, 14),
-                                                      (28, 14), (120, 50)])
+                                                      (28, 14), (120, 50), (94, 40), (90, 40)])
 
 
 @pytest.fixture(scope="module")
@@ -111,10 +111,13 @@ def test_shane_48ca_enrichment_from_enr_codes(sigtot):
     assert p["data"]["systematic_normalization_error"] == D.AUTHOR_NORM["14269003"][0]
 
 
-def test_natural_calcium_is_kept_as_natural(sigtot):
+def test_natural_calcium_as_40ca_with_its_composition(sigtot):
+    """review B item 7 (switch NATURAL_CA_AS_40CA): natural Ca written next to 40Ca, full natural composition, used."""
     (p,) = _rec(sigtot, "14269004")
-    assert p["target"] == "Ca-0" and p["natural_target"] and p["composition"]["kind"] == "natural"
+    want = "Ca-40" if D.NATURAL_CA_AS_40CA else "Ca-0"
+    assert p["target"] == want and p["natural_target"] and p["composition"]["kind"] == "natural"
     assert sum(f for _, _, f in p["composition"]["isotopes"]) == pytest.approx(1.0)
+    assert p["selection"]["default_use"] is True  # Kyle 12-10: known mixtures are used with their weights
 
 
 def test_light_natural_carbon_keyed_by_dominant_isotope(sigtot):
@@ -210,7 +213,17 @@ def test_raw_file_search_reads_reaction_not_monitor():
     """bug 3: REACTION fields of unindexed subentries are found; MONITOR (C(n,tot) as flux monitor) is not."""
     raw = ic.raw_reactions()
     assert any(p == "N" and proc == "TOT" for _, _, p, proc in raw.get("22451032", []))
-    assert not any(proc == "TOT" for _, _, _, proc in raw.get("12742002", []))
+    # review B item 5: the MONITOR naming C(n,tot) is in 12742001
+    assert any(l.startswith("MONITOR") and "(N,TOT)" in l for l in x4text.subentries("12742")["12742001"])
+    assert not any(proc == "TOT" for _, _, _, proc in raw.get("12742001", []))
+
+
+def test_raw_file_search_sees_pointered_reaction():
+    """review B item 5: 'REACTION  1(...)' (pointer in column 11) is a REACTION field: Junghans 23755003-005."""
+    assert any(l.startswith("REACTION  1(") for l in x4text.subentries("23755")["23755003"])
+    raw = ic.raw_reactions()
+    for sub, Z in (("23755003", 6), ("23755004", 8), ("23755005", 10)):
+        assert (0, Z, "N", "TOT") in raw.get(sub, []), sub
 
 
 def test_inverse_duplicates_dropped(inverse):
@@ -236,6 +249,15 @@ def test_year_from_reference():
         first = re.search(r",(\d{4,8})\)", ref).group(1)
         want = first[:4] if len(first) in (6, 8) or first[:2] in ("19", "20") else "19" + first[:2]
         assert ic._year(ref) == want
+
+
+def test_year_old_formats():
+    """review B item 11: YYMMDD, 2-digit years, and EXP-YEAR when no reference is dated (read from EXFOR)."""
+    for entry, want in (("13050", "1955"), ("22117", "1988"), ("11048", "1951")):
+        ref = x4text.bib_fields(x4text.subentries(entry)[entry + "001"])["REFERENCE"]
+        assert ic._year(ref) == want, (entry, ref)
+    common = x4text.bib_fields(x4text.subentries("30037")["30037001"])
+    assert ic._year(common.get("REFERENCE", ""), common["EXP-YEAR"]) == "1955"
 
 
 def test_roles_do_not_depend_on_column_order():
@@ -273,3 +295,90 @@ def test_low_energy_limits(sigtot, lead):
     pb = [r.payload for r in lead.records if r.payload["target"] == "Pb-208"]
     det = pb[0]["regions"]["limit_details"]
     assert det.get("endf_resolved_top_MeV") or det.get("D0_eV")
+
+
+def test_composition_overrides_from_exfor_text(sigtot, lead):
+    """review B items 3, 4: 10896002 effective >99.5 % 206Pb (METHOD); 40617008 recoded from Zr-100 to 94Zr."""
+    (p,) = _rec(lead, "10896002")
+    method = " ".join(x4text.bib_fields(x4text.subentries("10896")["10896002"])["METHOD"].split())
+    assert "99.5% 206Pb" in method
+    assert p["composition"]["kind"] == "isotopic" and p["composition"]["lower_bound"] == 0.995
+    (z,) = _rec(sigtot, "40617008")
+    sample = x4text.bib_fields(x4text.subentries("40617")["40617008"])["SAMPLE"]
+    assert "ZR-100" in sample.upper()  # the EXFOR coding error this override repairs
+    stated = {int(a): float(f) / 100 for a, f in re.findall(r"Zr-(\d+) content is\s+([\d.]+)", sample)}
+    assert {a: pytest.approx(f) for a, _, f in z["composition"]["isotopes"]} == stated
+    assert z["target"] == "Zr-94"
+
+
+def test_paper_enrichments(sigtot, lead):
+    """Kyle 12-10: Guenther 1975 Table I (10468002), Fowler 1962 footnote 10 (12215003): no longer unknown."""
+    (g,) = _rec(sigtot, "10468002")
+    assert g["composition"]["kind"] == "isotopic" and "Table I" in g["composition"]["note"]
+    assert sum(f for *_, f in g["composition"]["isotopes"]) == pytest.approx(1.0, abs=2e-4)
+    assert g["selection"]["default_use"] is True
+    for sub in ("10468002", "10468005", "10639005", "12215003"):
+        assert sub not in D.ENRICHMENT_NOT_FOUND
+    fowler = [r.payload for r in lead.records if r.payload["EXFORAccessionNumber"] == "12215003"]
+    for p in fowler:
+        assert dict((a, f) for a, _, f in p["composition"]["isotopes"])[208] == 0.9975
+
+
+def test_enriched_samples_used_with_weights(lead):
+    """review B item 1 superseded by Kyle 12-10: 10047092 (70 % 208Pb) keeps its composition and is used."""
+    (p,) = _rec(lead, "10047092")
+    assert p["composition"]["kind"] == "enriched"
+    assert p["selection"]["default_use"] is (not D.EXCLUDE_ENRICHED_BELOW_ISOTOPIC)
+
+
+def test_rapp_point_range(sigtot):
+    """review B item 9: Rapp 14349007 not used below 0.8 MeV by default (a point range, kept in the record)."""
+    (p,) = _rec(sigtot, "14349007")
+    assert p["selection"]["default_use_e_range_MeV"] == [0.8, None]
+    assert min(p["data"]["x"]) < 0.8  # the points are kept
+
+
+def test_12c_resonance_band_and_light_limits(sigtot):
+    """review B item 6: 12C 2.08-4.5 MeV not written; 16O manual 4.5 MeV; 18O from the ENDF LRU = 0 top."""
+    lo, hi, _ = D.EXCLUDED_BANDS_MEV[(12, 6)]
+    for r in sigtot.records:
+        if r.payload["target"] == "C-12":
+            x = np.asarray(r.payload["data"]["x"])
+            assert not ((x >= lo) & (x < hi)).any()
+            assert r.payload["regions"]["excluded_band_MeV"] == [lo, hi]
+    assert ic.low_energy_limit((16, 8), [])[0] == 4.5
+    v, why, det = ic.low_energy_limit((18, 8), [])
+    row = ic.resonance_table()[(18, 8)]
+    assert row["range1_LRU"] == "0" and v == pytest.approx(float(row["range1_EH_eV"]) * 1e-6) and "LRU = 0" in why
+
+
+def test_heavy_limits_use_the_calibration_averaging_width():
+    """Kyle 12-10: heavy targets cut only where I = 0.5 MeV covers fewer than 5 D0; ENDF top recorded as a flag."""
+    for t in ((208, 82), (40, 20), (90, 40), (120, 50)):
+        v, why, det = ic.low_energy_limit(t, [])
+        d0 = float(ic.resonance_table()[t]["D0_eV"]) * 1e-6
+        assert D.HEAVY_AVERAGING_WIDTH_MEV >= D.LEVEL_SPACINGS * d0
+        assert v == D.E_FLOOR_MEV and det["endf_resolved_top_MeV"] > v
+
+
+def test_hansen_errors_from_the_paper():
+    """review B item 13 / Kyle 12-10: authors' 10 % forward, DATA-ERR or 35 % beyond 90 deg, angle reader 1.9 deg."""
+    for sub in ("T0112003", "T0112004"):
+        e = ic.reader_point_errors(sub)
+        ds = _raw("T0112", sub)
+        np.testing.assert_allclose(e["y"], _col(ds, "DATA"))
+        fwd = (e["angle_deg"] < 90) & ~np.isfinite(e["data_err_rel"])
+        assert fwd.sum() >= 10 and np.all(e["author_rel"][fwd] == 0.10) and np.all(e["reader_rel"] == 0)
+        assert np.all(e["y_err"] / e["y"] >= e["author_rel"] - 1e-12)
+        i = int(np.argmin(e["angle_deg"]))  # the steep forward rise: the angle term is large there
+        assert e["angle_rel"][i] > 0.1 and e["norm"] == 0.10
+
+
+def test_orela_208pb_assumed_enrichment(lead):
+    """Kyle 12-10: 13735002 / 13732002 assumed >= 99 % 208Pb, used, flagged, 0.1 % composition systematic."""
+    for sub in ("13735002", "13732002"):
+        for p in _rec(lead, sub):
+            assert p["composition"]["assumed_enrichment"] and p["composition"]["lower_bound"] == 0.99
+            assert p["selection"]["default_use"] is True
+            assert any(f.startswith("assumed_enrichment") for f in p["selection"]["flags"])
+            assert "composition" in p["norm_err_source"]

@@ -129,7 +129,11 @@ def test_integral_normalisations_and_systematics():
         sub, d = rec["EXFORAccessionNumber"], rec["data"]
         for key in (sub, sub[:5]):
             if key in author_errors.NORM:
-                assert d["systematic_normalization_error"] == pytest.approx(author_errors.NORM[key][0]), sub
+                # the integral curation's own value where it adds to the authors' (13569018: + 0.1 % unfolding)
+                from nn_corpora import elm_integral as D
+
+                want = D.AUTHOR_NORM[sub][0] if sub in D.AUTHOR_NORM else author_errors.NORM[key][0]
+                assert d["systematic_normalization_error"] == pytest.approx(want), sub
                 seen.add(key)
                 break
         if sub[:5] in author_errors.SYS_COLUMN:

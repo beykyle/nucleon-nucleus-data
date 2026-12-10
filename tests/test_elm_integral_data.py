@@ -48,8 +48,24 @@ def test_12c_evaluation_set():
     for sub in D.EVAL_12C_MEMBERS:
         assert recs[sub]["selection"]["evaluation_sets"][D.EVAL_12C]["status"] == "member", sub
     for sub, (rng, _) in D.EVAL_12C_SET_ASIDE.items():
-        st = recs[sub]["selection"]["evaluation_sets"][D.EVAL_12C]["status"]
-        assert st == ("set_aside" if rng is None else "member_outside_range_set_aside"), sub
+        st = recs[sub]["selection"]["evaluation_sets"][D.EVAL_12C]
+        if sub in D.EVAL_12C_MEMBERS:  # review B item 10: a member with a set-aside range (Larson 1980 above 70 MeV)
+            assert st["status"] == "member" and st["set_aside_e_range_MeV"] == list(rng), sub
+        else:
+            assert st["status"] == "set_aside", sub
+    # no non-member status starts with "member"; the Kellie / Perey + Clement alternatives are labelled
+    for r in recs.values():
+        st = r["selection"]["evaluation_sets"][D.EVAL_12C]
+        assert st["status"] in ("member", "set_aside", "not_selected")
+    for group, alt in D.EVAL_12C_ALTERNATIVES.items():
+        for option, subs in alt["options"].items():
+            for sub in subs:
+                st = recs[sub]["selection"]["evaluation_sets"][D.EVAL_12C]
+                assert (st["alternative_group"], st["alternative"]) == (group, option)
+    # the cyclotron rule is the pre-1980 data (coordinator 12-10): Franz 1988, Gordon 1983 not caught
+    for sub in ("22117003", "12839003"):
+        assert recs[sub]["selection"]["evaluation_sets"][D.EVAL_12C]["status"] == "not_selected", sub
+    assert recs["22117003"]["exfor"]["year"] == "1988"
     rules = [r for r in recs.values()
              if r["selection"]["evaluation_sets"][D.EVAL_12C]["reason"] in D.EVAL_12C_RULES.values()]
     assert len(rules) >= 5  # the single-point 14 MeV and 40-190 MeV cyclotron groups are found
@@ -69,6 +85,8 @@ def test_actinide_holdout():
         x = np.asarray(r["data"]["x"])
         assert x.min() >= D.HOLDOUT_E_MIN and x.max() <= D.E_MAX
         assert r["selection"]["default_use"] == "holdout_only"
+        # review B item 12: the neutron_total region keys
+        assert {"low_energy_limit_MeV", "smooth_min_MeV", "limit_reason", "limit_details"} <= set(r["regions"])
     assert not set(D.HOLDOUT_EXCLUDED) & subs
     # never in the training sectors
     for _, r in records(("neutron_total",), ("elm",)):
@@ -92,3 +110,36 @@ def test_angular_selection_keys_match_records():
             continue
         assert any(s == sector and r == sub and (energy is None or abs(e - energy) < 1e-6)
                    for s, r, e in have), (sector, sub, energy)
+
+
+def test_known_compositions_are_used_and_weights_resolve():
+    """Kyle 12-10: every known mixture default_use True; only unknown compositions excluded. Every used record's
+    weights resolve with the calibration settings (partial listings filled, recorded; never > 1)."""
+    from nn_corpora import composition as C
+
+    for path, r in records(("neutron_total", "proton_reaction")):
+        kind = r["composition"]["kind"]
+        if kind == "unknown":
+            assert r["selection"]["default_use"] is False
+            continue
+        if r["selection"]["default_use"] is True:
+            w = C.weights(r, min_fraction=D.CALIBRATION_MIN_FRACTION, remainder=D.CALIBRATION_REMAINDER)
+            assert sum(f for *_, f in w.isotopes) == pytest.approx(1.0), (path, r["EXFORAccessionNumber"])
+        if kind in ("natural", "enriched"):  # never excluded for their composition
+            assert not any(x.startswith(("natural element", "enriched <")) for x in r["selection"]["reasons"]), \
+                (path, r["EXFORAccessionNumber"])
+
+
+def test_pn_high_energy_records_match_exfor():
+    """D-6: every recorded high-energy (p,n) subentry exists; the IAS E-EXC is a value of its table."""
+    from nn_corpora import errors
+
+    for sector, sub, energy, action, ex, why in D.PN_HIGH_ENERGY:
+        assert why and action in ("add_candidate", "add_holdout", "needs_paper")
+        (ds,) = [v for k, v in errors.entry_data_sets(sub[:5]).items() if k[1] == sub]
+        labels = list(ds.labels)
+        en = labels.index("EN")
+        assert all(abs(r[en] - energy) < 1 for r in ds.data), sub
+        if ex is not None:
+            col = next(i for i, l in enumerate(labels) if l in ("E-EXC", "E-LVL"))
+            assert any(abs(r[col] - ex) < 1e-6 for r in ds.data), sub

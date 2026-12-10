@@ -70,3 +70,24 @@ or restore the authors' errors from PRC 28, 1934.
 
 Angular data in inverse kinematics (F0818002, 18O(p,p) at 43 MeV/A): dropped by the angular route
 (`DROP_INVERSE_KINEMATICS_ANGULAR = True`, open question 4).
+
+## Review B fixes and Kyle's 12-10 decisions (applied in this branch)
+
+These supersede rows above where they differ. Switches in `elm_integral` (each one line).
+
+| what | where | effect |
+|---|---|---|
+| composition (Kyle 12-10) | `EXCLUDE_NATURAL_ELEMENT = False`, `EXCLUDE_ENRICHED_BELOW_ISOTOPIC = False` | every known mixture (natural, enriched, natCa, natC/natO) `default_use: true` with its composition weights; only `unknown` excluded. Composite-target support (rxmc) is required for every record with more than one isotope (D-7, B2) |
+| `composition.weights` (review B 2) | library `min_fraction = 0`, `remainder="error"`; calibration `CALIBRATION_MIN_FRACTION = 0.01`, `CALIBRATION_REMAINDER = "natural"` | sums > 1 raise; partial listings raise or are filled with the unlisted isotopes in natural proportions, recorded (`filled`, `filled_fraction`); rounding within 0.2 % noted |
+| natural Ca (review B 7) | `NATURAL_CA_AS_40CA = True` | natCa written next to 40Ca (`natural_target`, natural composition); False writes `Ca_0` |
+| 10896002, 40617008, 13569018 (review B 3, 4, 8) | `COMPOSITION_OVERRIDES` | >99.5 % 206Pb (METHOD); 94Zr 92.2 % (EXFOR codes Zr-100: design §10 N11); 208Pb by matched compensating samples, +0.1 % unfolding in the normalisation (Finlay p. 238) |
+| paper enrichments (Kyle 12-10) | `COMPOSITION_OVERRIDES` | Guenther 10468002/005 (Table I), Carlton 10639005 (98.4 %), Fowler 12215003 (99.75 %); Finlay 13569012 still unknown (no number in the paper); Rapaport 10817002–005 unknown until the paper is read |
+| ORELA 208Pb 13735002, 13732002 (Kyle 12-10) | `COMPOSITION_OVERRIDES`, `COMPOSITION_NORM`, `FLAGGED` | assumed ≥ 99 % 208Pb, used, flagged `assumed_enrichment`, 0.1 % composition systematic (natPb/208Pb corpus ratio) |
+| global floor (pending Kyle) | `RAISE_E_FLOOR_TO_10KEV = True` | 10 keV instead of 1 eV |
+| heavy low-energy limits (Kyle 12-10) | `HEAVY_LIMIT_FROM_CALIBRATION_AVERAGING`, `HEAVY_AVERAGING_WIDTH_MEV = 0.5` | cut only where I = 0.5 MeV covers fewer than 5 D0 (no heavy target): the floor; ENDF resolved top and `fluctuation.boundary` kept as flags in `regions.limit_details` |
+| light limits (review B 6) | `RESOLVED_MAX_MEV[16O] = 4.5`, `LRU0_AS_STRUCTURE` (18O 3.15 MeV), `EXCLUDED_BANDS_MEV[12C] = 2.08–4.5` | bookkeeping: light windows start at 10–14 MeV |
+| Rapp 14349007 (review B 9) | `DEFAULT_USE_E_RANGE` | `selection.default_use_e_range_MeV = [0.8, null]`: a point range for the reader |
+| 12C evaluation labels (review B 10) | `EVAL_12C_MEMBERS`, `EVAL_12C_ALTERNATIVES`, `EVAL_12C_CYCLOTRON_BEFORE = 1980` | Larson 1980 member below 70 MeV with `set_aside_e_range_MeV`; Kellie vs Perey + Clement labelled; the cyclotron rule is pre-1980 (Franz 1988, Gordon 1983, Zanelli 1986 not caught) |
+| raw-file search (review B 5), year parser (11), hold-out regions (12) | `integral_curate` | pointered REACTION seen (Junghans 23755003–005 found; x4i3 cannot read them, design §10 X11); YYMMDD, 2-digit years, EXP-YEAR; hold-out regions use the neutron_total keys |
+| Hansen T0112003/004 (review B 13, Kyle 12-10) | `ANGULAR_ERRORS`, `integral_curate.reader_point_errors` | authors' errors (PRC 28, 1934, p. 1935; Figs. 8, 9): 10 % below 90°, DATA-ERR or 35 % beyond, + dσ/dθ × 1.9°; 10 % normalisation; applied at D-7 |
+| high-energy (p,n) IAS (D-6) | `PN_HIGH_ENERGY` | candidates for D-7 after the D-6 model checks (see the D-6 note in the handover) |

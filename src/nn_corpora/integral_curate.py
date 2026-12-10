@@ -193,7 +193,7 @@ def raw_reactions() -> dict[str, list[tuple[int, int, str, str]]]:
             if line.startswith("SUBENT"):
                 sub = line[14:22].strip()
                 continue
-            key = line[:11].strip()
+            key = line[:10].strip()  # columns 1-10; column 11 is the pointer (review B item 5)
             if key:
                 in_rx = key == "REACTION"
             if not in_rx or sub is None or line.startswith(("ENDBIB", "NOCOMMON", "COMMON", "DATA")):
@@ -319,15 +319,17 @@ def _first_author(text: str) -> str:
     return m.group(1).strip() if m else ""
 
 
-def _year(reference: str) -> str:
-    """Year of the first reference: EXFOR dates are YYYYMMDD, YYYYMM or (old) YYMM, closing a reference code."""
-    m = re.search(r",(\d{8}|\d{6}|\d{4})\)", reference or "")
-    if not m:
-        return ""
-    d = m.group(1)
-    if len(d) in (6, 8) or d[:2] in ("19", "20"):  # a bare 4-digit year (2024) is not YYMM
-        return d[:4]
-    return "19" + d[:2]
+def _year(reference: str, exp_year: str = "") -> str:
+    """Year of the first reference. EXFOR dates closing a reference code: YYYYMMDD, YYYYMM, a bare YYYY, and in old
+    entries YYMMDD, YYMM or YY (review B item 11: 551207, 88, 65). Without a dated reference, the EXP-YEAR field."""
+    m = re.search(r",(\d{8}|\d{6}|\d{4}|\d{2})\)", reference or "")
+    if m:
+        d = m.group(1)
+        if len(d) == 8 or (len(d) in (4, 6) and d[:2] in ("19", "20")):  # YYYYMMDD, YYYYMM, YYYY
+            return d[:4]
+        return "19" + d[:2]  # YYMMDD, YYMM, YY: two-digit years are pre-2000 EXFOR codes
+    m = re.search(r"(19|20)\d\d", exp_year or "")
+    return m.group(0) if m else ""
 
 
 def _energy_columns(ds, x_mev: np.ndarray):
@@ -450,7 +452,7 @@ def read_set(sector: str, entry: str, subentry: str, pointer: str, nucleus, reac
     s.err_analys = x4text.err_analys(subentry)
     s.err_analys_text = bib["err_analys_text"]
     s.author = _first_author(bib["common"].get("AUTHOR", ""))
-    s.year = _year(bib["common"].get("REFERENCE", ""))
+    s.year = _year(bib["common"].get("REFERENCE", ""), bib["common"].get("EXP-YEAR", ""))
     s.institute = bib["common"].get("INSTITUTE", "")
     s.facility = bib["common"].get("FACILITY", "")
     s.citation = _citation(entry)
@@ -768,6 +770,9 @@ def _classify(s: IntegralSet) -> str | None:
                 lab for lab, _, _ in s.columns if s.roles.get(lab) in ("norm", "norm_component"))
     if norm is None:
         norm, src = D.DEFAULT_NORM, f"default {100 * D.DEFAULT_NORM:g} % (none stated)"
+    if s.subentry in D.COMPOSITION_NORM:  # assumed enrichment (Kyle 12-10): a scale-type composition systematic
+        frac, why = D.COMPOSITION_NORM[s.subentry]
+        norm, src = float(np.hypot(norm, frac)), f"{src} (+) {100 * frac:g} % composition: {why}"
     s.norm_err, s.norm_err_source = norm, src
     if s.subentry in D.NORM_IN_POINT_ERROR:
         before = s.y_err.copy()
@@ -920,10 +925,14 @@ def composition(s: IntegralSet) -> dict:
     other = ("compound or chemical sample ('" + compound.group(0) + "' in EXFOR SAMPLE); the other elements' "
              "contribution as subtracted by the authors") if compound else ""
     if override is not None:
-        block = {"kind": override["kind"], "fraction_err": None, "source": "EXFOR SAMPLE (read by hand)",
+        block = {"kind": override["kind"], "fraction_err": override.get("fraction_err"),
                  "other_elements": override.get("other_elements", other), "note": override.get("note", "")}
         block["isotopes"] = natural_abundances(Z) if override.get("element_natural") else override["isotopes"]
-        block["source"] = "EXFOR SAMPLE, read by hand (elm_integral.COMPOSITION_OVERRIDES)"
+        for k in ("lower_bound", "assumed_enrichment"):
+            if k in override:
+                block[k] = override[k]
+        block["source"] = override.get("source", "EXFOR SAMPLE / METHOD text, read by hand "
+                                                 "(elm_integral.COMPOSITION_OVERRIDES)")
         return block
     if A == 0:
         return {"kind": "natural", "isotopes": natural_abundances(Z), "fraction_err": None,
@@ -996,8 +1005,8 @@ def assign_composition(result: IntegralResult) -> None:
         natural = s.composition["kind"] == "natural" or (s.composition["kind"] == "compound" and A == 0)
         if s.kinematics == "inverse":
             s.file_target = s.nucleus
-        elif natural and (0, Z) in D.LIGHT_NATURAL_AS_ISOTOPE:
-            s.file_target, s.natural_target = D.LIGHT_NATURAL_AS_ISOTOPE[(0, Z)][0], True
+        elif natural and (0, Z) in D.natural_as_isotope():
+            s.file_target, s.natural_target = D.natural_as_isotope()[(0, Z)][0], True
         elif natural:
             s.file_target, s.natural_target = (0, Z), True
         else:
@@ -1055,7 +1064,7 @@ def resonance_table() -> dict[tuple[int, int], dict]:
 
 def low_energy_limit(target: tuple[int, int], sets) -> tuple[float, str, dict]:
     """(limit MeV, reason, details) below which a target's sigma_tot points are not written (review default b):
-    the 1 eV floor; then, unless the target is a smooth-potential case (12C), the lower of (a) the energy where the
+    the floor (elm_integral.E_FLOOR_MEV: 1 eV, or 10 keV with RAISE_E_FLOOR_TO_10KEV); then, unless the target is a smooth-potential case (12C), the lower of (a) the energy where the
     averaging width AVERAGING_FRACTION * E covers LEVEL_SPACINGS s-wave spacings D0 (RIPL-3) and (b) the top of the
     evaluated resolved-resonance range (ENDF/B-VIII.1, LRU = 1), whichever exist; then fluctuation.boundary on the data
     above that, if it is higher. A natural target uses its most abundant isotope. Manual overrides:
@@ -1075,6 +1084,8 @@ def low_energy_limit(target: tuple[int, int], sets) -> tuple[float, str, dict]:
             A = max(natural_abundances(Z), key=lambda r: r[2])[0]
             det["isotope_used"] = f"{A}{_symbol(Z)} (most abundant)"
         row = resonance_table().get((A, Z), {})
+        if D.corpus_of((A, Z)) == "elm" and D.HEAVY_LIMIT_FROM_CALIBRATION_AVERAGING:
+            return _heavy_limit(t, (A, Z), row, sets, det)
         cands = []
         if row.get("D0_eV"):
             e_d0 = D.LEVEL_SPACINGS * float(row["D0_eV"]) * 1e-6 / D.AVERAGING_FRACTION
@@ -1085,10 +1096,18 @@ def low_energy_limit(target: tuple[int, int], sets) -> tuple[float, str, dict]:
             e_rr = float(row["range1_EH_eV"]) * 1e-6
             det["endf_resolved_top_MeV"] = e_rr
             cands.append((e_rr, f"top of the ENDF/B-VIII.1 resolved-resonance range ({e_rr:.4g} MeV)"))
+        elif (row.get("range1_LRU") == "0" and row.get("range1_EH_eV") and D.LRU0_AS_STRUCTURE
+              and D.corpus_of(t if t[0] else (A, Z)) == "elm_light"):
+            # review B item 6: a light evaluation's LRU = 0 range (no parameters, tabulated structure)
+            e0 = float(row["range1_EH_eV"]) * 1e-6
+            det["endf_lru0_top_MeV"] = e0
+            if e0 <= D.LRU0_MAX_MEV:
+                cands.append((e0, f"top of the ENDF/B-VIII.1 LRU = 0 range ({e0:.4g} MeV): structure present, "
+                                  "light target (review B)"))
         if cands:
             base, why = min(cands)
         else:
-            base, why = D.E_FLOOR_MEV, "no D0 and no evaluated resolved range: the 1 eV floor"
+            base, why = D.E_FLOOR_MEV, f"no D0 and no evaluated resolved range: the {D.E_FLOOR_MEV * 1e6:g} eV floor"
         base = max(base, D.E_FLOOR_MEV)
     above = []
     for s in sets:
@@ -1099,6 +1118,38 @@ def low_energy_limit(target: tuple[int, int], sets) -> tuple[float, str, dict]:
     det.update(base_MeV=base, boundary_MeV=b)
     if b is not None and b > base:
         return b, f"fluctuation.boundary above {base:.4g} MeV ({why}): {bwhy}", det
+    return base, why, det
+
+
+def _heavy_limit(t, iso, row, sets, det) -> tuple[float, str, dict]:
+    """Heavy targets (Kyle 12-10): the level-spacing criterion with the calibration's own averaging width
+    (elm_integral.HEAVY_AVERAGING_WIDTH_MEV, I = 0.5 MeV): points are cut only where that width covers fewer than
+    LEVEL_SPACINGS s-wave spacings D0 (none of the heavy targets: D0 <= 90 keV), never below the global floor. The
+    ENDF resolved-range top and fluctuation.boundary are recorded as region flags in limit_details, not cuts."""
+    from . import fluctuation
+
+    width = D.HEAVY_AVERAGING_WIDTH_MEV
+    det["calibration_averaging_width_MeV"] = width
+    base, why = D.E_FLOOR_MEV, (f"global floor {D.E_FLOOR_MEV * 1e3:g} keV: the calibration's averaging width "
+                                f"I = {width:g} MeV covers >= {D.LEVEL_SPACINGS:g} D0")
+    if row.get("D0_eV"):
+        d0 = float(row["D0_eV"]) * 1e-6
+        det.update(D0_eV=float(row["D0_eV"]), spacings_in_width=width / d0)
+        why += f" (D0 = {d0 * 1e3:.4g} keV, RIPL-3: {width / d0:.1f} spacings)"
+        if width < D.LEVEL_SPACINGS * d0:  # the width does not average the resonances: the 5 %-of-E energy
+            base = max(D.E_FLOOR_MEV, D.LEVEL_SPACINGS * d0 / D.AVERAGING_FRACTION)
+            why = (f"I = {width:g} MeV covers fewer than {D.LEVEL_SPACINGS:g} D0 (D0 = {d0 * 1e3:.4g} keV): the "
+                   f"{D.AVERAGING_FRACTION:.0%}-of-E criterion")
+    else:
+        why += " (no RIPL-3 D0)"
+    if row.get("range1_LRU") == "1" and row.get("range1_EH_eV"):
+        det["endf_resolved_top_MeV"] = float(row["range1_EH_eV"]) * 1e-6  # flag only
+    above = [(s.key, s.x[s.x >= base], s.y[s.x >= base], s.y_err[s.x >= base]) for s in sets
+             if (s.x >= base).sum() >= 30]
+    b, bwhy = fluctuation.boundary(above) if above else (None, "no dense set above the limit")
+    det.update(base_MeV=base, boundary_MeV=b, boundary_reason=bwhy, flags_not_cuts=(
+        "endf_resolved_top_MeV and boundary_MeV are region flags (Kyle 12-10): the calibration's averaging handles "
+        "the region below them, with the residual fluctuation as an uncertainty"))
     return base, why, det
 
 
@@ -1160,6 +1211,15 @@ def _window(s: IntegralSet, result: IntegralResult) -> str | None:
         if low.any():
             s.notes.append(f"{int(low.sum())} of {s.n} point(s) below {limit:.4g} MeV removed: {why}")
             s.select(~low)
+        band = D.EXCLUDED_BANDS_MEV.get(tuple(s.file_target))
+        if band is not None:  # review B item 6: resonances between smooth regions (12C 2.08-4.5 MeV)
+            lo, hi, bwhy = band
+            inb = (s.x >= lo) & (s.x < hi)
+            if inb.all():
+                return f"every point in the excluded band {lo:g}-{hi:g} MeV ({bwhy})"
+            if inb.any():
+                s.notes.append(f"{int(inb.sum())} of {s.n} point(s) in {lo:g}-{hi:g} MeV removed: {bwhy}")
+                s.select(~inb)
     order = np.argsort(s.x, kind="stable")
     if np.any(np.diff(s.x) < 0):
         for attr in ("x", "x_err", "y", "energy_resolution", "bin_width", "y_err", "y_err_stat", "y_err_sys_point"):
@@ -1226,6 +1286,9 @@ def _record(s: IntegralSet, limits: dict | None = None) -> serialize.Record:
         smooth = D.SMOOTH_MIN_MEV.get(t, D.SMOOTH_MIN_DEFAULT[corpus])
         payload["regions"] = {"low_energy_limit_MeV": lim, "smooth_min_MeV": smooth, "limit_reason": why,
                               "limit_details": det,
+                              **({"excluded_band_MeV": list(D.EXCLUDED_BANDS_MEV[t][:2]),
+                                  "excluded_band_reason": D.EXCLUDED_BANDS_MEV[t][2]}
+                                 if t in D.EXCLUDED_BANDS_MEV else {}),
                               "note": ("points below low_energy_limit_MeV are not written (decision 3, review default b); "
                                        "between it and smooth_min_MeV the data are resonances or fluctuations to be "
                                        "energy-averaged with the residual fluctuation as an uncertainty "
@@ -1254,24 +1317,33 @@ def _in_range(x, rng):
 
 
 def eval_12c_status(payload: dict) -> dict:
-    """Membership of a 12C sigma_tot record in the accepted 12C evaluation set (elm_integral.EVAL_12C_*)."""
+    """Membership of a 12C sigma_tot record in the accepted 12C evaluation set (elm_integral.EVAL_12C_*).
+
+    status: "member" (with e_range_MeV, optional set_aside_e_range_MeV and the alternative group it belongs to),
+    "set_aside" or "not_selected" (review B item 10: no status of a non-member starts with "member")."""
     sub = payload["EXFORAccessionNumber"]
     x = payload["data"]["x"]
     if sub in D.EVAL_12C_MEMBERS:
         rng, note = D.EVAL_12C_MEMBERS[sub]
-        return {"status": "member", "e_range_MeV": list(rng) if rng else None, "reason": note}
+        out = {"status": "member", "e_range_MeV": list(rng) if rng else None, "reason": note}
+        if sub in D.EVAL_12C_SET_ASIDE and D.EVAL_12C_SET_ASIDE[sub][0] is not None:
+            srng, why = D.EVAL_12C_SET_ASIDE[sub]
+            out.update(set_aside_e_range_MeV=list(srng), set_aside_reason=why)
+        for group, alt in D.EVAL_12C_ALTERNATIVES.items():
+            for option, subs in alt["options"].items():
+                if sub in subs:
+                    out.update(alternative_group=group, alternative=option, alternative_note=alt["note"])
+        return out
     if sub in D.EVAL_12C_SET_ASIDE:
         rng, why = D.EVAL_12C_SET_ASIDE[sub]
-        if rng is None:
-            return {"status": "set_aside", "e_range_MeV": None, "reason": why}
-        return {"status": "member_outside_range_set_aside", "set_aside_e_range_MeV": list(rng), "reason": why}
+        return {"status": "set_aside", "e_range_MeV": list(rng) if rng else None, "reason": why}
     year = int(payload["exfor"].get("year") or 0)
     old = year == 0 or year < 1970
     if old and len(x) <= 3 and _in_range(x, (13.5, 15.0)):
         return {"status": "set_aside", "e_range_MeV": None, "reason": D.EVAL_12C_RULES["single_point_14MeV"]}
     fac = (payload["exfor"].get("facility") or "").upper()
-    if (year == 0 or year < 1990) and len(x) <= 30 and min(x) >= 20.0 and max(x) >= 40.0 and min(x) <= 190.0 \
-            and ("CYCLO" in fac or "SYNCY" in fac or not fac):
+    if (year == 0 or year < D.EVAL_12C_CYCLOTRON_BEFORE) and len(x) <= 30 and min(x) >= 20.0 and max(x) >= 40.0 \
+            and min(x) <= 190.0 and ("CYCLO" in fac or "SYNCY" in fac or not fac):
         return {"status": "set_aside", "e_range_MeV": None, "reason": D.EVAL_12C_RULES["cyclotron_40_190"]}
     return {"status": "not_selected", "e_range_MeV": None, "reason": "not in the accepted 12C evaluation set"}
 
@@ -1294,10 +1366,28 @@ def apply_selection(records) -> list[str]:
         if p["composition"]["kind"] == "unknown" and D.EXCLUDE_UNKNOWN_COMPOSITION:
             sel["default_use"] = False
             sel["reasons"].append("composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)")
+        if p["composition"]["kind"] == "enriched" and D.EXCLUDE_ENRICHED_BELOW_ISOTOPIC:
+            sel["default_use"] = False if sel["default_use"] is True else sel["default_use"]
+            sel["reasons"].append(f"enriched < {D.ISOTOPIC_MIN:.0%}; composite model needed (review B item 1; "
+                                  "elm_integral.EXCLUDE_ENRICHED_BELOW_ISOTOPIC)")
+            log.append(f"enriched < {D.ISOTOPIC_MIN:.0%} {key} ({p['target']}): {p['composition'].get('note', '')}; "
+                       "not used by default")
         if p["target"].endswith("-0") and D.EXCLUDE_NATURAL_ELEMENT:
             sel["default_use"] = False if sel["default_use"] is True else sel["default_use"]
             sel["reasons"].append("natural element: needs a composite-target model (D-8, "
                                   "docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists")
+        if sub in D.DEFAULT_USE_E_RANGE:  # review B item 9: a point range, applied by the reader
+            (lo, hi), why = D.DEFAULT_USE_E_RANGE[sub]
+            sel["default_use_e_range_MeV"] = [lo, hi]
+            sel["reasons"].append(why)
+            x = np.asarray(p["data"]["x"])
+            out = np.zeros(x.size, bool)
+            if lo is not None:
+                out |= x < lo
+            if hi is not None:
+                out |= x > hi
+            log.append(f"point range {key} ({p['target']}): default use only in [{lo}, {hi}] MeV ({int(out.sum())} of "
+                       f"{x.size} points outside): {why}")
         if sub in D.SET_ASIDE:
             sel["default_use"] = False
             sel["reasons"].append(D.SET_ASIDE[sub])
@@ -1385,11 +1475,51 @@ def curate_holdout() -> IntegralResult:
         keep.append(s)
     result.sets = keep
     to_records(result)
-    for r in result.records:
-        r.payload["regions"] = {"resolved_max_MeV": 0.0, "smooth_min_MeV": D.HOLDOUT_E_MIN,
-                                "note": "hold-out window starts at " + str(D.HOLDOUT_E_MIN) + " MeV"}
+    for r in result.records:  # the neutron_total keys (review B item 12)
+        r.payload["regions"] = {"low_energy_limit_MeV": D.HOLDOUT_E_MIN, "smooth_min_MeV": D.HOLDOUT_E_MIN,
+                                "limit_reason": D.HOLDOUT_E_MIN_REASON,
+                                "limit_details": {"holdout_e_min_MeV": D.HOLDOUT_E_MIN, "floor_MeV": D.E_FLOOR_MEV},
+                                "note": f"hold-out window starts at {D.HOLDOUT_E_MIN:g} MeV"}
     result.flagged += apply_selection(result.records)
     return result
+
+
+# ---------------------------------------------------------------------------
+# 9. Errors of scanned angular hold-out sets (review B item 13; applied at D-7)
+# ---------------------------------------------------------------------------
+
+
+def reader_point_errors(subentry: str) -> dict:
+    """Per-point errors of a figure scan in elm_integral.ANGULAR_ERRORS (Hansen T0112003/004), from the EXFOR table:
+    the authors' uncertainty (DATA-ERR where tabulated, the larger of -/+; else the paper's forward / backward
+    statement), the reader uncertainty only where there is none, in quadrature with the angle-reader error propagated
+    through the angular distribution (|dsigma/dtheta| x angle_err_deg, central differences on the tabulated points);
+    plus the stated normalisation. Values are EXFOR's (mb/sr, deg c.m.)."""
+    cfg = D.ANGULAR_ERRORS[subentry]
+    ds = _data_set(subentry[:5], subentry, "")
+    labels, units = list(ds.labels), list(ds.units)
+
+    def col(lab):
+        i = labels.index(lab)
+        return np.array([np.nan if r[i] is None else float(r[i]) for r in ds.data])
+
+    ang, y = col("ANG-CM"), col("DATA")
+    assert units[labels.index("DATA")].upper() == "MB/SR" and units[labels.index("ANG-CM")].upper() == "ADEG"
+    errs = [col(lab) / 100.0 for lab in labels if lab.lstrip("+-") == "DATA-ERR"]
+    assert all(units[labels.index(lab)].upper() == "PER-CENT" for lab in labels if lab.lstrip("+-") == "DATA-ERR")
+    data_err = np.fmax.reduce(np.vstack(errs), axis=0) if errs else np.full(y.size, np.nan)
+    order = np.argsort(ang)
+    slope = np.empty_like(y)
+    slope[order] = np.gradient(y[order], ang[order])
+    angle_rel = np.abs(slope) * cfg["angle_err_deg"] / y
+    # the authors' uncertainty (Kyle 12-10): DATA-ERR where tabulated, else the paper's forward / backward statement;
+    # the reader uncertainty only where neither applies
+    author = np.where(np.isfinite(data_err), data_err,
+                      np.where(ang < cfg["back_from_deg"], cfg["author_forward"], cfg["author_back"]))
+    reader = np.where(np.isfinite(author), 0.0, cfg["reader"])
+    rel = np.sqrt(np.nan_to_num(author) ** 2 + reader ** 2 + angle_rel ** 2)
+    return {"angle_deg": ang, "y": y, "y_err": rel * y, "author_rel": author, "reader_rel": reader,
+            "angle_rel": angle_rel, "data_err_rel": data_err, "norm": cfg["norm"], "source": cfg["source"]}
 
 
 # ---------------------------------------------------------------------------
