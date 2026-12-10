@@ -52,17 +52,76 @@ def test_strata_and_single_group_stays_in_training():
     assert g["why"] == "only free group of its stratum"
 
 
-def test_per_group_hash_draw_is_stable_under_adding_groups():
-    """Review 12-10: a group's role does not depend on the other groups (per-group seeded hash)."""
-    from nn_corpora import split
+def _strat_rec(sub, sector="neutron_total", AZ=(208, 82), n=50, e=(1.0, 9.0)):
+    return (sector, "elm", AZ, {"EXFORAccessionNumber": sub, "norm_group": sub[:5],
+                                "data": {"x": list(np.linspace(*e, n))}, "selection": {}})
 
-    def rec(sub, n=50):
-        return ("neutron_total", "elm", (208, 82), {"EXFORAccessionNumber": sub, "norm_group": sub[:5],
-                                                     "data": {"x": list(np.linspace(1, 9, n))}, "selection": {}})
-    base = [rec(f"{10000 + i}002") for i in range(40)]
+
+def _check_boundary_move(m1, m2, stratum, seed=split.SEED):
+    """Groups outside ``stratum`` keep their roles; inside it, the hold-out sets before / after are the drawn prefixes
+    of one hash ranking: every group that changed role lies between the two boundaries (no reshuffle)."""
+    g1, g2 = m1["groups"], m2["groups"]
+    common = set(g1) & set(g2)
+    for k in common:
+        if g1[k]["stratum"] != stratum:
+            assert g1[k]["split"] == g2[k]["split"], k
+    rank = sorted((k for k in common if g1[k]["stratum"] == stratum), key=lambda k: split._u(seed, k))
+    moved = [i for i, k in enumerate(rank) if g1[k]["split"] != g2[k]["split"]]
+    if moved:
+        # changed groups are consecutive in the ranking among the groups that are not skipped as too large
+        fits = [k for k in rank if "max_fraction" not in g1[k]["why"] + g2[k]["why"]]
+        idx = [fits.index(rank[i]) for i in moved if rank[i] in fits]
+        assert idx == list(range(idx[0], idx[0] + len(idx))) if idx else True
+        # and all move the same way (the boundary moved one direction)
+        assert len({g2[rank[i]]["split"] for i in moved}) == 1
+    return len(moved)
+
+
+def test_stratified_hash_draw_moves_only_its_own_stratum_boundary():
+    """v4 (Kyle 12-10): adding or removing a group moves only the boundary inside its own stratum."""
+    assert split.DRAW == "stratified_hash"
+    rng = np.random.default_rng(7)
+    base = [_strat_rec(f"{10000 + i}002", n=int(rng.integers(5, 150))) for i in range(40)]
+    base += [_strat_rec(f"{30000 + i}002", sector="elastic_diff_xs", AZ=(40, 20), n=int(rng.integers(5, 40)),
+                        e=(45.0, 45.0)) for i in range(25)]
+    base += [_strat_rec(f"{40000 + i}002", AZ=(12, 6), n=int(rng.integers(5, 150))) for i in range(12)]
     m1 = split.assign(base, anchors=set())
-    m2 = split.assign(base + [rec(f"{20000 + i}002") for i in range(15)], anchors=set())
-    assert split.DRAW == "per_group_hash" and m1["version"] == 3
+    assert m1["version"] == 4 and m1["draw"] == "stratified_hash"
+    s_nt = ["neutron_total", "heavy", "0-10"]
+    # point share in each stratum near the target (capped points)
+    for st in (s_nt, ["elastic_diff_xs", "Ca", "30-80"], ["neutron_total", "12C", "0-10"]):
+        gs = [v for v in m1["groups"].values() if v["stratum"] == st]
+        tot = sum(min(v["n_points"], split.POINT_CAP) for v in gs)
+        held = sum(min(v["n_points"], split.POINT_CAP) for v in gs if v["split"] == "holdout")
+        assert 0.2 * tot <= held <= 0.4 * tot, (st, held, tot)
+    moved_total = 0
+    for i in range(30):  # add one group at a time, and remove one at a time
+        extra = _strat_rec(f"{20000 + i}002", n=int(rng.integers(5, 150)))
+        moved_total += _check_boundary_move(m1, split.assign(base + [extra], anchors=set()), s_nt)
+        drop = base[:i] + base[i + 1:]
+        st = m1["groups"][base[i][3]["norm_group"]]["stratum"]
+        _check_boundary_move(m1, split.assign(drop, anchors=set()), st)
+    # the 12C and Ca strata never moved when heavy groups were added (checked above); the heavy boundary did sometimes
+    assert moved_total > 0
+
+
+def test_stratified_hash_draw_is_the_v2_fill_ranked_by_the_same_hash(monkeypatch):
+    """v2 ("sequential") sorted by the hex digest, v4 by u (its first 60 bits): the same order, the same roles."""
+    rng = np.random.default_rng(3)
+    recs = [_strat_rec(f"{10000 + i}002", n=int(rng.integers(5, 150))) for i in range(60)]
+    m4 = split.assign(recs, anchors=set())
+    monkeypatch.setattr(split, "DRAW", "sequential")
+    m2 = split.assign(recs, anchors=set())
+    assert {k: v["split"] for k, v in m4["groups"].items()} == {k: v["split"] for k, v in m2["groups"].items()}
+
+
+def test_per_group_hash_draw_is_stable_under_adding_groups(monkeypatch):
+    """v3 (review 12-10, kept as a switch): a group's role does not depend on the other groups."""
+    monkeypatch.setattr(split, "DRAW", "per_group_hash")
+    base = [_strat_rec(f"{10000 + i}002") for i in range(40)]
+    m1 = split.assign(base, anchors=set())
+    m2 = split.assign(base + [_strat_rec(f"{20000 + i}002") for i in range(15)], anchors=set())
+    assert m1["version"] == 3
     roles1 = {k: v["split"] for k, v in m1["groups"].items()}
     assert all(m2["groups"][k]["split"] == r for k, r in roles1.items())
     assert 0 < sum(r == "holdout" for r in roles1.values()) < 40

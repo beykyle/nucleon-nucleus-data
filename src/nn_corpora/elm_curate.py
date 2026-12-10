@@ -21,7 +21,6 @@ from exfor_tools import curate as exfor_curate
 from exfor_tools.reaction import Reaction
 
 from . import author_errors, elm, errors, munge, retrieve, serialize, spec
-from .kinematics import lab_to_cm_angle_elastic
 
 # the angle-integrated sectors (sigma_tot, sigma_R, sigma_R in inverse kinematics): nn_corpora.integral_curate
 from .integral_curate import (  # noqa: F401,E402
@@ -431,7 +430,7 @@ def _munge_one(measurement, sector, target, projectile_name, quantity,
         return why
 
     projectile = spec.PROJECTILES[projectile_name]
-    munge.to_cm_degrees(measurement, target, projectile)
+    munge.to_cm_degrees(measurement, target, projectile, **channel_kwargs(sector, target, measurement))
 
     # ELM stores charged-projectile elastic data as a ratio to Rutherford, matching the
     # other corpora in this repo; the ELM notebooks keep absolute cross sections where
@@ -460,14 +459,26 @@ def _munge_one(measurement, sector, target, projectile_name, quantity,
     return None
 
 
-def convert_lab_angles(entry, target: tuple[int, int], projectile: tuple[int, int]) -> None:
-    """Convert an entry's lab-frame angles to the CM frame.
+def channel_kwargs(sector: str, target: tuple[int, int], measurement) -> dict:
+    """Final-state arguments of ``munge.to_cm_degrees``: elastic ({}), or for ``charge_exchange`` (p,n) to the analog
+    state, the neutron, the residual (A, Z + 1) and the state's excitation energy (the measurement's own Ex, else
+    ``spec.ELM_EX_IAS`` / ``spec.ELM_LIGHT_EX_IAS``)."""
+    if sector != "charge_exchange":
+        return {}
+    A, Z = target
+    ex = getattr(measurement, "Ex", None)
+    if ex is None or not np.isfinite(float(ex)) or float(ex) <= 0:
+        ex = {**spec.ELM_LIGHT_EX_IAS, **spec.ELM_EX_IAS}.get(tuple(target), 0.0)
+    return {"ejectile": (1, 0), "residual": (A, Z + 1), "Ex": float(ex)}
+
+
+def convert_lab_angles(entry, target: tuple[int, int], projectile: tuple[int, int],
+                       sector: str = "elastic_diff_xs") -> None:
+    """Put an entry's measurements in the CM frame (``munge.to_cm_degrees``: angles, and the solid-angle Jacobian for
+    lab-frame cross sections); ``sector="charge_exchange"`` for (p,n) to the analog state.
 
     Kept for entries curated by hand in the notebooks; :func:`finalize` does the same
     for everything else.
     """
     for measurement in entry.measurements:
-        if measurement.x_units == "LAB-degrees":
-            measurement.x = lab_to_cm_angle_elastic(measurement.x, target, projectile)
-            measurement.x_units = "CM-degrees"
-            munge.note(measurement, "converted scattering angles from the lab to the CM frame")
+        munge.to_cm_degrees(measurement, target, projectile, **channel_kwargs(sector, target, measurement))

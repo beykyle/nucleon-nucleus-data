@@ -125,3 +125,79 @@ def test_lab_to_cm_is_monotonic_and_bounded():
 def test_lab_to_cm_equal_masses_rejected():
     with pytest.raises(ValueError):
         kin.lab_to_cm_angle_elastic([30.0], (1, 1), (1, 1))
+
+
+# --- lab <-> CM frame transformation and the solid-angle Jacobian (lab-frame fix, 12-10) ---------------------------
+
+def _boost_cos_lab(theta_cm_deg, target, projectile, Elab, ejectile=None, residual=None, Ex=0.0):
+    """Independent four-vector boost of the ejectile from the CM to the lab frame: cos(theta_lab)."""
+    ma, mb = kin.nuclear_mass(*projectile), kin.nuclear_mass(*target)
+    mc = ma if ejectile is None else kin.nuclear_mass(*ejectile)
+    md = (mb if residual is None else kin.nuclear_mass(*residual)) + Ex
+    s = (ma + mb) ** 2 + 2 * mb * Elab
+    pz_lab, E_lab = np.sqrt(Elab * (Elab + 2 * ma)), Elab + ma + mb
+    beta = pz_lab / E_lab
+    gamma = 1 / np.sqrt(1 - beta**2)
+    p = np.sqrt((s - (mc + md) ** 2) * (s - (mc - md) ** 2)) / (2 * np.sqrt(s))
+    E = np.sqrt(p**2 + mc**2)
+    th = np.deg2rad(theta_cm_deg)
+    pz = gamma * (p * np.cos(th) + beta * E)
+    pt = p * np.sin(th)
+    return pz / np.hypot(pz, pt)
+
+
+CHANNELS = [((12, 6), (1, 1), 65.0, {}), ((12, 6), (1, 0), 14.1, {}), ((208, 82), (1, 1), 45.0, {}),
+            ((0, 14), (1, 0), 8.0, {}), ((48, 20), (1, 1), 35.0, dict(ejectile=(1, 0), residual=(48, 21), Ex=6.6775)),
+            ((208, 82), (1, 1), 25.0, dict(ejectile=(1, 0), residual=(208, 83), Ex=15.164))]
+
+
+@pytest.mark.parametrize("target,projectile,Elab,kw", CHANNELS)
+def test_frame_transform_against_a_four_vector_boost(target, projectile, Elab, kw):
+    ft = kin.frame_transform(target, projectile, Elab, **kw)
+    cm = np.array([1.0, 15.0, 45.0, 90.0, 135.0, 175.0])
+    lab = kin.cm_to_lab_angle(cm, ft)
+    np.testing.assert_allclose(np.cos(np.deg2rad(lab)), _boost_cos_lab(cm, target, projectile, Elab, **kw),
+                               atol=1e-12)
+    np.testing.assert_allclose(kin.lab_to_cm_angle(lab, ft), cm, atol=1e-9)
+    h = 1e-5  # J = d cos(theta_lab) / d cos(theta_cm), numerically from the boost
+    num = ((_boost_cos_lab(cm + h, target, projectile, Elab, **kw) - _boost_cos_lab(cm - h, target, projectile,
+                                                                                   Elab, **kw))
+           / (np.cos(np.deg2rad(cm + h)) - np.cos(np.deg2rad(cm - h))))
+    np.testing.assert_allclose(kin.dOmega_lab_dOmega_cm(cm, ft), num, rtol=1e-6)
+
+
+def test_jacobian_nonrelativistic_limit_and_size():
+    """Low energy: gamma -> 1, rho -> m_p / m_t, J -> |1 + g cos| / (1 + g^2 + 2 g cos)^1.5 (labframe REPORT)."""
+    ft = kin.frame_transform((12, 6), (1, 1), 0.01)
+    g = kin.nuclear_mass(1, 1) / kin.nuclear_mass(12, 6)
+    assert ft.gamma == pytest.approx(1, abs=1e-5) and ft.rho == pytest.approx(g, rel=1e-4)
+    c = np.cos(np.deg2rad([0.0, 90.0, 180.0]))
+    np.testing.assert_allclose(kin.dOmega_lab_dOmega_cm([0.0, 90.0, 180.0], ft),
+                               np.abs(1 + g * c) / (1 + g * g + 2 * g * c) ** 1.5, rtol=1e-4)
+    np.testing.assert_allclose(1 / kin.dOmega_lab_dOmega_cm([0.0, 180.0], ft) - 1, [0.175, -0.161], atol=2e-3)
+    # the old elastic angle map is the same nonrelativistic limit
+    np.testing.assert_allclose(kin.lab_to_cm_angle([30.0, 120.0], ft),
+                               kin.lab_to_cm_angle_elastic([30.0, 120.0], (12, 6), (1, 1)), atol=1e-3)
+
+
+def _jitr_jacobian():
+    """jitr's lab <-> CM solid-angle Jacobian, if the installed jitr provides one (PR lab-cm-jacobian)."""
+    k = pytest.importorskip("jitr.utils.kinematics")
+    for name in ("lab_to_cm_jacobian", "cm_to_lab_jacobian", "dOmega_lab_dOmega_cm", "solid_angle_jacobian",
+                 "jacobian_lab_to_cm", "lab_cm_jacobian"):
+        if hasattr(k, name):
+            return name, getattr(k, name)
+    pytest.skip("installed jitr has no lab <-> CM Jacobian yet")
+
+
+def test_jacobian_matches_jitr():
+    """Cross-check against jitr (classical frame transformation, elastic): agreement in the nonrelativistic limit."""
+    name, f = _jitr_jacobian()
+    target, projectile, E = (40, 20), (1, 1), 0.5
+    mt, mp = kin.nuclear_mass(*target), kin.nuclear_mass(*projectile)
+    cm = np.array([10.0, 45.0, 90.0, 135.0, 170.0])
+    ours = kin.dOmega_lab_dOmega_cm(cm, kin.frame_transform(target, projectile, E))
+    theirs = np.asarray(f(cm, mp, mt, mp, mt, E, 0.0), dtype=float)
+    if "cm_to_lab" not in name and not np.allclose(theirs, ours, rtol=1e-3):
+        theirs = 1 / theirs  # the other convention, dOmega_cm / dOmega_lab
+    np.testing.assert_allclose(theirs, ours, rtol=1e-3)

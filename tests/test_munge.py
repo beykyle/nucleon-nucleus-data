@@ -13,7 +13,7 @@ class FakeMeasurement:
     """A stand-in for exfor_tools' Distribution, carrying only what munging touches."""
 
     def __init__(self, x, y, err=None, *, quantity="dXS/dA", x_units="CM-degrees",
-                 y_units="barns/ster", Einc=65.0, Einc_units="MeV"):
+                 y_units="barns/ster", Einc=65.0, Einc_units="MeV", y_frame="CM", y_label="DATA-CM"):
         self.subentry = "X0000002"
         self.quantity = quantity
         self.x = np.asarray(x, dtype=float)
@@ -28,6 +28,7 @@ class FakeMeasurement:
         self.y_units = y_units
         self.Einc = Einc
         self.Einc_units = Einc_units
+        self.y_frame, self.y_label = y_frame, y_label
         self.notes = []
 
 
@@ -89,6 +90,59 @@ class TestFrames:
         assert m.x_units == "CM-degrees"
         assert np.all(m.x > [30, 60])       # CM angle exceeds lab angle
         assert any("CM frame" in n for n in m.notes)
+
+    def test_lab_values_get_the_jacobian_before_the_ratio(self):
+        """Lab-frame fix (12-10): DATA (lab) with lab angles -> y and errors times dOmega_lab/dOmega_cm at theta_cm."""
+        lab = np.array([20.0, 60.0, 120.0, 160.0])
+        m = FakeMeasurement(lab, [4.0, 3.0, 2.0, 1.0], err=[0.4, 0.3, 0.2, 0.1], x_units="LAB-degrees",
+                            y_frame="LAB", y_label="DATA")
+        munge.to_cm_degrees(m, (12, 6), (1, 1))
+        ft = kin.frame_transform((12, 6), (1, 1), 65.0)
+        J = kin.dOmega_lab_dOmega_cm(m.x, ft)
+        np.testing.assert_allclose(m.x, kin.lab_to_cm_angle(lab, ft))
+        np.testing.assert_allclose(m.y, [4.0, 3.0, 2.0, 1.0] * J)
+        np.testing.assert_allclose(m.statistical_err, [0.4, 0.3, 0.2, 0.1] * J)
+        assert J[0] < 0.9 and J[-1] > 1.1  # 12C: forward lab values too high, backward too low
+        assert m.y_frame == "CM" and any("Jacobian" in n for n in m.notes)
+        y = m.y.copy()
+        munge.to_cm_degrees(m, (12, 6), (1, 1))  # idempotent
+        np.testing.assert_array_equal(m.y, y)
+        munge.to_ratio_to_rutherford(m, (12, 6), (1, 1))  # ratio of the CM cross section
+        sig = kin.rutherford_xs_b_per_sr(m.x, kin.elastic_kinematics((12, 6), (1, 1), 65.0))
+        np.testing.assert_allclose(m.y, y / sig)
+
+    def test_cm_values_with_lab_angles_only_move_the_angles(self):
+        m = FakeMeasurement([30.0, 60.0], [1.0, 0.5], x_units="LAB-degrees")
+        munge.to_cm_degrees(m, (12, 6), (1, 0))
+        np.testing.assert_array_equal(m.y, [1.0, 0.5])
+        assert not any("Jacobian" in n for n in m.notes)
+
+    def test_ratios_and_ay_are_frame_invariant(self):
+        for q, u in (("dXS/dRuth", "no-dim"), ("Ay", "no-dim")):
+            m = FakeMeasurement([30.0, 60.0], [0.9, 0.4], quantity=q, y_units=u, x_units="LAB-degrees",
+                                y_frame="LAB", y_label="DATA")
+            munge.to_cm_degrees(m, (12, 6), (1, 1))
+            np.testing.assert_array_equal(m.y, [0.9, 0.4])
+            assert m.x_units == "CM-degrees"
+
+    def test_data_with_cm_angles_taken_as_cm_and_noted(self, monkeypatch):
+        from nn_corpora import frames
+
+        m = FakeMeasurement([30.0, 60.0], [1.0, 0.5], y_frame="LAB", y_label="DATA")
+        munge.to_cm_degrees(m, (12, 6), (1, 0))
+        np.testing.assert_array_equal(m.y, [1.0, 0.5])
+        assert any("inconsistent coding" in n for n in m.notes)
+        monkeypatch.setitem(frames.VALUE_FRAME, "X0000002", ("LAB", "the paper"))
+        m = FakeMeasurement([30.0, 60.0], [1.0, 0.5], y_frame="LAB", y_label="DATA")
+        munge.to_cm_degrees(m, (12, 6), (1, 0))
+        ft = kin.frame_transform((12, 6), (1, 0), 65.0)
+        np.testing.assert_allclose(m.y, [1.0, 0.5] * kin.dOmega_lab_dOmega_cm([30.0, 60.0], ft))
+        assert any("per the paper" in n for n in m.notes)
+
+    def test_unknown_value_frame_is_rejected(self):
+        m = FakeMeasurement([30.0], [1.0], x_units="LAB-degrees", y_frame=None, y_label=None)
+        with pytest.raises(ValueError, match="frame of the values"):
+            munge.to_cm_degrees(m, (12, 6), (1, 0))
 
     def test_unknown_angle_units_are_rejected(self):
         m = FakeMeasurement([30], [1.0], x_units="cos(theta)")

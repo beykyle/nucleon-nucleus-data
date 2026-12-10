@@ -149,3 +149,80 @@ def lab_to_cm_angle_elastic(
         )
     lab = np.deg2rad(np.asarray(angles_lab_deg, dtype=float))
     return np.rad2deg(lab + np.arcsin(tau * np.sin(lab)))
+
+
+# ---------------------------------------------------------------------------
+# Lab <-> CM frame transformation of a two-body reaction a + b -> c + d, and the solid-angle Jacobian
+# (stage-4 lab-frame fix, 12-10). Relativistic two-body kinematics with the same nuclear masses as above: the CM
+# momentum of the incoming channel equals ``semi_relativistic_kinematics(...).k * HBARC`` (Ingemarsson's k is the
+# exact CM momentum), so the angles and the Jacobian are consistent with the CM energies and wavenumbers the models
+# use. In the nonrelativistic limit gamma -> 1 and rho -> sqrt(m_a m_c / (m_b m_d) E_cm / (E_cm + Q)) (m_a / m_b for
+# elastic scattering): the classical formulas (``lab_to_cm_angle_elastic``, jitr's ``lab_to_cm_frame``).
+# ---------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class FrameTransform:
+    """Boost from the CM to the lab frame for the ejectile of a two-body reaction.
+
+    ``gamma``: Lorentz factor of the CM frame in the lab; ``rho``: beta_cm / beta*_c, the CM-frame velocity over the
+    ejectile's velocity in the CM frame. ``tan theta_lab = sin theta_cm / (gamma (cos theta_cm + rho))``.
+    """
+
+    gamma: float
+    rho: float
+
+
+def frame_transform(target: tuple[int, int], projectile: tuple[int, int], Elab: float,
+                    ejectile: tuple[int, int] | None = None, residual: tuple[int, int] | None = None,
+                    Ex: float = 0.0) -> FrameTransform:
+    """CM -> lab transformation for ``projectile + target -> ejectile + residual(Ex)`` at lab kinetic energy ``Elab``
+    (MeV). Elastic scattering by default; for (p,n) to the isobaric analog state pass ``ejectile=(1, 0)``,
+    ``residual=(A, Z + 1)`` and the state's excitation energy ``Ex``, which enter through the final-state masses
+    (the Q value)."""
+    ma, mb = nuclear_mass(*projectile), nuclear_mass(*target)
+    mc = ma if ejectile is None else nuclear_mass(*ejectile)
+    md = (mb if residual is None else nuclear_mass(*residual)) + Ex
+    s = (ma + mb) ** 2 + 2.0 * mb * Elab
+    p_lab = np.sqrt(Elab * (Elab + 2.0 * ma))
+    E_tot = Elab + ma + mb
+    beta_cm, gamma = p_lab / E_tot, E_tot / np.sqrt(s)
+    pf2 = (s - (mc + md) ** 2) * (s - (mc - md) ** 2) / (4.0 * s)
+    if pf2 <= 0:
+        raise ValueError(f"channel closed at Elab = {Elab} MeV")
+    pf = np.sqrt(pf2)
+    rho = beta_cm / (pf / np.sqrt(pf2 + mc * mc))
+    return FrameTransform(float(gamma), float(rho))
+
+
+def _check_rho(ft: FrameTransform) -> None:
+    if ft.rho >= 1.0:
+        raise ValueError(f"rho = {ft.rho:.3f} >= 1: the lab -> CM angle map is not single valued")
+
+
+def cm_to_lab_angle(angles_cm_deg, ft: FrameTransform) -> np.ndarray:
+    """Lab angles (degrees) of the ejectile at CM angles ``angles_cm_deg``."""
+    th = np.deg2rad(np.asarray(angles_cm_deg, dtype=float))
+    return np.rad2deg(np.arctan2(np.sin(th), ft.gamma * (np.cos(th) + ft.rho)))
+
+
+def lab_to_cm_angle(angles_lab_deg, ft: FrameTransform) -> np.ndarray:
+    """CM angles (degrees) at lab angles ``angles_lab_deg`` (rho < 1: single valued). With
+    ``tan x = gamma tan theta_lab`` the relation is the classical one, ``theta_cm = x + arcsin(rho sin x)``."""
+    _check_rho(ft)
+    lab = np.deg2rad(np.asarray(angles_lab_deg, dtype=float))
+    x = np.arctan2(ft.gamma * np.sin(lab), np.cos(lab))
+    return np.rad2deg(x + np.arcsin(ft.rho * np.sin(x)))
+
+
+def dOmega_lab_dOmega_cm(angles_cm_deg, ft: FrameTransform) -> np.ndarray:
+    """Solid-angle Jacobian J = dOmega_lab / dOmega_cm at CM angles ``angles_cm_deg``:
+
+        J = gamma (1 + rho cos theta) / (sin^2 theta + gamma^2 (cos theta + rho)^2)^(3/2)
+
+    (nonrelativistic: |1 + rho cos| / (1 + rho^2 + 2 rho cos)^(3/2)). A lab-frame cross section becomes a CM one as
+    ``sigma_cm(theta_cm) = sigma_lab(theta_lab) * J(theta_cm)``."""
+    _check_rho(ft)
+    th = np.deg2rad(np.asarray(angles_cm_deg, dtype=float))
+    c, s = np.cos(th), np.sin(th)
+    return ft.gamma * (1.0 + ft.rho * c) / (s * s + ft.gamma ** 2 * (c + ft.rho) ** 2) ** 1.5

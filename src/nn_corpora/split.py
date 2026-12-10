@@ -17,8 +17,11 @@ Rules (``assign``):
 - the draw counts capped points (``min(points, POINT_CAP)`` per group) so one dense TOF set does not decide a
   stratum: in each stratum, free groups in seeded-hash order go to hold-out until the hold-out share of the capped
   points reaches ``fraction``; a group that would take it above ``max_fraction``, or the only free group, stays in
-  training. v3 (review 12-10, ``DRAW = "per_group_hash"``): each free group independently by its own seeded hash
-  (hold-out iff u(group) < fraction), so adding or removing groups does not move unrelated ones.
+  training. v4 (Kyle 12-10, ``DRAW = "stratified_hash"``, the default): the free groups of a stratum are ranked by
+  their own seeded hash u(group) and taken in that order (the v2 fill, ranked by the same hash); the hold-out set of a
+  stratum depends only on that stratum's groups, so adding or removing a group moves only the boundary inside its own
+  stratum (tests/test_split.py). v3 (``"per_group_hash"``): each free group independently (hold-out iff u(group) <
+  fraction), point shares not targeted. v2 (``"sequential"``): same fill as v4.
 """
 from __future__ import annotations
 
@@ -38,10 +41,12 @@ E_BANDS = ((0.0, 10.0), (10.0, 30.0), (30.0, 80.0), (80.0, 1e9))
 FRACTION = 0.2
 MAX_FRACTION = 0.4
 SEED = "s4-2026-12"
-#: "per_group_hash" (review 12-10): each free group goes to hold-out iff its own seeded hash u(group) < fraction (and
-#: it is not the only free group of its stratum and does not exceed max_fraction of the stratum's capped points): a
-#: group's role does not depend on which other groups exist. "sequential": the v2 cumulative fill in hash order
-DRAW = "per_group_hash"
+#: "stratified_hash" (v4, Kyle 12-10): in each stratum, free groups ranked by u(group) go to hold-out until the
+#: stratum's capped hold-out share reaches ``fraction`` (a group that would take it above ``max_fraction`` is skipped);
+#: roles depend only on the groups of the same stratum. "per_group_hash" (v3): hold-out iff u(group) < fraction.
+#: "sequential" (v2): the same fill as v4 (v2 ordered by the hex digest, the same order as u up to 60-bit ties).
+DRAW = "stratified_hash"
+VERSIONS = {"sequential": 2, "per_group_hash": 3, "stratified_hash": 4}
 
 
 def _u(seed: str, key: str) -> float:
@@ -152,10 +157,12 @@ def assign(records, fraction: float = FRACTION, max_fraction: float = MAX_FRACTI
                                         f"stratum {label}: per-group hash draw" if _u(seed, k) >= fraction else
                                         f"stratum {label}: would exceed max_fraction")
             free = []
-        for k in sorted(free, key=lambda k: _hash(seed, k)):
+        rank = (lambda k: (_u(seed, k), _hash(seed, k))) if DRAW == "stratified_hash" else (lambda k: _hash(seed, k))
+        draw = "stratified seeded-hash draw" if DRAW == "stratified_hash" else "seeded draw"
+        for k in sorted(free, key=rank):
             n = cap[k]
             if len(free) > 1 and held < fraction * total and held + n <= max_fraction * total:
-                groups[k]["split"], groups[k]["why"] = "holdout", f"stratum {label}: seeded draw"
+                groups[k]["split"], groups[k]["why"] = "holdout", f"stratum {label}: {draw}"
                 held += n
             else:
                 groups[k]["split"] = "train"
@@ -173,7 +180,7 @@ def assign(records, fraction: float = FRACTION, max_fraction: float = MAX_FRACTI
             c["groups"] += 1
             c["records"] += nrec
             c["points"] += npts
-    return {"version": 3 if DRAW == "per_group_hash" else 2, "draw": DRAW, "seed": seed, "fraction": fraction, "max_fraction": max_fraction, "point_cap": POINT_CAP,
+    return {"version": VERSIONS[DRAW], "draw": DRAW, "seed": seed, "fraction": fraction, "max_fraction": max_fraction, "point_cap": POINT_CAP,
             "anchor_entries": sorted(ANCHOR_ENTRIES), "anchor_subentries": sorted(anchors),
             "rules": __doc__.split("Rules (``assign``):")[1].strip(),
             "a_tiers": [list(t) for t in A_TIERS], "e_bands_MeV": [list(b) for b in E_BANDS],

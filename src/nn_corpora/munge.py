@@ -65,21 +65,50 @@ def note(measurement, text: str) -> None:
     measurement.notes.append(text)
 
 
-def to_cm_degrees(measurement, target: tuple[int, int], projectile: tuple[int, int]) -> None:
-    """Put a differential measurement's angles in the CM frame, in degrees."""
-    if measurement.x_units == CM_DEGREES:
-        return
-    if measurement.x_units != LAB_DEGREES:
+def to_cm_degrees(measurement, target: tuple[int, int], projectile: tuple[int, int],
+                  ejectile: tuple[int, int] | None = None, residual: tuple[int, int] | None = None,
+                  Ex: float = 0.0) -> None:
+    """Put a differential measurement in the CM frame: angles in CM degrees and, for absolute cross sections given in
+    the laboratory frame (``frames.value_frame``), values and uncertainties multiplied by the solid-angle Jacobian
+    J = dOmega_lab / dOmega_cm at the CM angle (lab-frame fix, Kyle 12-10). Ratios to Rutherford and analysing powers
+    are frame invariant. Relativistic two-body kinematics (``kinematics.frame_transform``); elastic scattering unless
+    ``ejectile`` / ``residual`` / ``Ex`` give another channel ((p,n) to the analog state). Runs before the ratio to
+    Rutherford and before any compound-elastic subtraction; idempotent (sets ``y_frame = "CM"``)."""
+    from . import frames
+
+    if measurement.x_units not in (CM_DEGREES, LAB_DEGREES):
         raise ValueError(
             f"{measurement.subentry}: cannot interpret angle units {measurement.x_units!r}"
         )
-
-    measurement.x = kin.lab_to_cm_angle_elastic(measurement.x, target, projectile)
-    measurement.x_units = CM_DEGREES
-    note(measurement, "converted scattering angles from the lab to the CM frame")
-
-    if not np.all(np.diff(measurement.x) >= 0):
-        raise ValueError(f"{measurement.subentry}: CM angles are not monotonic")
+    frame, why = frames.value_frame(measurement)
+    lab_angles, lab_values = measurement.x_units == LAB_DEGREES, frame == "LAB"
+    if not (lab_angles or lab_values):
+        if "inconsistent" in why:
+            note(measurement, why)
+        if frame == "CM":
+            measurement.y_frame, measurement.y_label = "CM", None
+        return
+    ft = kin.frame_transform(target, projectile, float(measurement.Einc), ejectile, residual, float(Ex))
+    channel = "" if ejectile is None else f", Ex = {float(Ex):g} MeV"
+    if lab_angles:
+        measurement.x = kin.lab_to_cm_angle(measurement.x, ft)
+        measurement.x_units = CM_DEGREES
+        note(measurement, "converted scattering angles from the lab to the CM frame (relativistic two-body "
+                          f"kinematics{channel})")
+        if not np.all(np.diff(measurement.x) >= 0):
+            raise ValueError(f"{measurement.subentry}: CM angles are not monotonic")
+    if lab_values:
+        if not np.allclose(getattr(measurement, "systematic_offset_err", 0.0), 0.0):
+            raise NotImplementedError(f"{measurement.subentry}: an absolute offset uncertainty in the lab frame is "
+                                      "not a constant in the CM frame")
+        J = kin.dOmega_lab_dOmega_cm(measurement.x, ft)
+        measurement.y = measurement.y * J
+        measurement.statistical_err = measurement.statistical_err * J
+        note(measurement, f"lab-frame cross sections and uncertainties multiplied by the solid-angle Jacobian "
+                          f"dOmega_lab/dOmega_cm (relativistic two-body kinematics{channel}; J = {J.min():.4f} to "
+                          f"{J.max():.4f}): {why}")
+    if frame != "invariant":
+        measurement.y_frame, measurement.y_label = "CM", None
 
 
 def to_ratio_to_rutherford(
