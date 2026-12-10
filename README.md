@@ -36,6 +36,9 @@ publication taking precedence. Each evaluated copy is its static corpus with tha
 applied, so a user can choose either. See
 [docs/AUTHOR_UNCERTAINTIES.md](docs/AUTHOR_UNCERTAINTIES.md).
 
+**Snapshots.** Calibrations pin their data with a content-hashed, read-only export of `data/` at a commit, and read
+it back with `nn_corpora.read`: [docs/SNAPSHOTS.md](docs/SNAPSHOTS.md).
+
 **Adding a corpus.** A new corpus is a table of EXFOR subentries and energies, curated by the
 same pipeline as KDUQ, CHUQ and Test, with an optional evaluated copy:
 [docs/ADDING_A_CORPUS.md](docs/ADDING_A_CORPUS.md).
@@ -222,6 +225,10 @@ uv sync --extra dev                       # environment, incl. the pinned exfor_
 source scripts/setup_exfor_db.sh 2025     # or 2024; exports X43I_DATAPATH
 uv run pytest tests/ -q                   # unit and data-integrity tests
 ```
+
+To only read corpora and snapshots (`nn_corpora.read`, `nn_corpora.snapshot`, `nnd-snapshot`), the core install
+needs numpy and periodictable alone, no submodule: `pip install "nn-corpora @ git+<repo-url>"`. Curation needs
+the `curate` extra (exfor_tools, x4i3, pandas, matplotlib), which `--extra dev` includes.
 
 Finally, run the notebooks to reproduce the data:
 ```bash
