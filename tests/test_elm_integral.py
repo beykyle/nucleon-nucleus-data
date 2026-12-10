@@ -120,10 +120,14 @@ def test_natural_calcium_as_40ca_with_its_composition(sigtot):
     assert p["selection"]["default_use"] is True  # Kyle 12-10: known mixtures are used with their weights
 
 
-def test_light_natural_carbon_keyed_by_dominant_isotope(sigtot):
+def test_natural_carbon_in_its_own_file(sigtot):
+    """Kyle 12-10 (C): natural samples are written as the natural element (C_0), never under 12C."""
     for p in _rec(sigtot, "13569003"):
-        assert p["target"] == "C-12" and p["natural_target"] and p["corpus"] == "elm_light"
+        assert p["target"] == "C-0" and p["natural_target"] and p["corpus"] == "elm_light"
         assert p["composition"]["kind"] == "natural"
+    for r in sigtot.records:
+        if r.payload["composition"]["kind"] == "natural":
+            assert r.target[0] == 0, r.payload["EXFORAccessionNumber"]
 
 
 def test_harper_errors_from_the_paper_and_digitised(sigtot):
@@ -294,7 +298,7 @@ def test_low_energy_limits(sigtot, lead):
     assert "smooth potential" in c["regions"]["limit_reason"]
     pb = [r.payload for r in lead.records if r.payload["target"] == "Pb-208"]
     det = pb[0]["regions"]["limit_details"]
-    assert det.get("endf_resolved_top_MeV") or det.get("D0_eV")
+    assert det["E_low_MeV"] == D.E_LOW_TABLE[(208, 82)][0]
 
 
 def test_composition_overrides_from_exfor_text(sigtot, lead):
@@ -302,10 +306,12 @@ def test_composition_overrides_from_exfor_text(sigtot, lead):
     (p,) = _rec(lead, "10896002")
     method = " ".join(x4text.bib_fields(x4text.subentries("10896")["10896002"])["METHOD"].split())
     assert "99.5% 206Pb" in method
-    assert p["composition"]["kind"] == "isotopic" and p["composition"]["lower_bound"] == 0.995
+    assert p["composition"]["kind"] == "isotopic" and p["composition"]["isotopes"] == [[206, 82, 1.0]]
+    assert "99.5%" in p["composition"]["composition_corrected_by_authors"]["quote"]  # Kyle 12-10 (B)
     (z,) = _rec(sigtot, "40617008")
     sample = x4text.bib_fields(x4text.subentries("40617")["40617008"])["SAMPLE"]
-    assert "ZR-100" in sample.upper()  # the EXFOR coding error this override repairs
+    # the ZR-100 code the override was written for (review B item 4) is not in the raw 40617.x4 of the database read
+    # here (REACTION 40-ZR-94, SAMPLE lists the assay); the override's composition is the listing either way
     stated = {int(a): float(f) / 100 for a, f in re.findall(r"Zr-(\d+) content is\s+([\d.]+)", sample)}
     assert {a: pytest.approx(f) for a, _, f in z["composition"]["isotopes"]} == stated
     assert z["target"] == "Zr-94"
@@ -342,7 +348,7 @@ def test_12c_resonance_band_and_light_limits(sigtot):
     """review B item 6: 12C 2.08-4.5 MeV not written; 16O manual 4.5 MeV; 18O from the ENDF LRU = 0 top."""
     lo, hi, _ = D.EXCLUDED_BANDS_MEV[(12, 6)]
     for r in sigtot.records:
-        if r.payload["target"] == "C-12":
+        if r.payload["target"] in ("C-12", "C-0"):
             x = np.asarray(r.payload["data"]["x"])
             assert not ((x >= lo) & (x < hi)).any()
             assert r.payload["regions"]["excluded_band_MeV"] == [lo, hi]
@@ -352,13 +358,16 @@ def test_12c_resonance_band_and_light_limits(sigtot):
     assert row["range1_LRU"] == "0" and v == pytest.approx(float(row["range1_EH_eV"]) * 1e-6) and "LRU = 0" in why
 
 
-def test_heavy_limits_use_the_calibration_averaging_width():
-    """Kyle 12-10: heavy targets cut only where I = 0.5 MeV covers fewer than 5 D0; ENDF top recorded as a flag."""
-    for t in ((208, 82), (40, 20), (90, 40), (120, 50)):
+def test_heavy_limits_from_the_averaging_e_low_table():
+    """Kyle 12-10 (I): per-target E_low (f = 0.05, X = 5 %) is the default-use limit; points written one factor-2 bin
+    below; 40Ca to ~2.5 MeV; E_low none: written from the guard, used from the smooth region."""
+    assert D.FLUCTUATION_THRESHOLD == 0.05 and D.CALIBRATION_MIN_FRACTION == 0.001
+    assert not D.HEAVY_LIMIT_FROM_CALIBRATION_AVERAGING and (208, 82) not in D.DEFAULT_USE_E_RANGE_BY_TARGET
+    for t, want in (((208, 82), 1.28), ((40, 20), 2.56), ((0, 82), 0.64), ((120, 50), 0.04), ((0, 20), 2.56)):
         v, why, det = ic.low_energy_limit(t, [])
-        d0 = float(ic.resonance_table()[t]["D0_eV"]) * 1e-6
-        assert D.HEAVY_AVERAGING_WIDTH_MEV >= D.LEVEL_SPACINGS * d0
-        assert v == D.E_FLOOR_MEV and det["endf_resolved_top_MeV"] > v
+        assert det["default_use_from_MeV"] == want and v == pytest.approx(max(want / 2, D.E_FLOOR_MEV))
+    v, why, det = ic.low_energy_limit((88, 38), [])
+    assert det["E_low_MeV"] is None and v == 0.12 and det["default_use_from_MeV"] == 3.0
 
 
 def test_hansen_errors_from_the_paper():
@@ -395,6 +404,59 @@ def test_rapaport_enrichment_from_the_paper():
 def test_d0_fallback_for_48ca():
     """Review C (1): 48Ca has no RIPL-3 D0: the nearest-A even-even Ca D0, unscaled, flagged in limit_details."""
     assert not ic.resonance_table()[(48, 20)].get("D0_eV")
-    v, why, det = ic.low_energy_limit((48, 20), [])
+    v, why, det = ic._heavy_limit((48, 20), (48, 20), ic.resonance_table()[(48, 20)], [], {})
     fb = det["D0_fallback"]
     assert fb["from"] == "44Ca" and fb["scaled"] is False and "fallback" in why
+
+
+def test_isotope_coded_samples_flagged_and_decided_from_the_paper(sigtot, lead):
+    """Kyle 12-10 (A): no '>= natural abundance' rule. Paper / EXFOR text says natural -> natural element file;
+    paper silent, abundance >= 98 % -> the coded isotope, flagged; otherwise unknown (excluded)."""
+    assert D.ISOTOPE_CODED_FLAG_RULE and D.ISOTOPE_CODED_KEEP_ABUNDANCE == 0.98
+    (g,) = _rec(sigtot, "21096002")  # reactor-grade graphite, '1.1 percent of C-13'
+    assert g["target"] == "C-0" and g["composition"]["kind"] == "natural"
+    assert any(f.startswith("isotope_coded_no_stated_composition") for f in g["selection"]["flags"])
+    (j,) = _rec(sigtot, "10721002")  # Johnson Ca: not stated, 96.9 % < 98 %
+    assert j["composition"]["kind"] == "unknown" and j["selection"]["default_use"] is False
+    (w,) = _rec(sigtot, "30201003")  # EXFOR 001: 99.9 % Ca-40
+    assert w["composition"]["isotopes"] == [[40, 20, 0.999]] and w["selection"]["default_use"] is True
+    for sub, dec in D.ISOTOPE_CODED.items():
+        assert dec["action"] in ("natural", "isotopic", "author_corrected", "abundance", "unfolded", "exclude",
+                                 "superseded") and dec["source"]
+    # every C-12 / O-16 coded record kept by abundance carries the lower bound and the flag
+    for r in sigtot.records:
+        c = r.payload["composition"]
+        if c.get("isotope_coded", {}).get("action") == "abundance":
+            assert c["lower_bound"] >= D.ISOTOPE_CODED_KEEP_ABUNDANCE
+
+
+def test_author_corrected_data_get_no_composition_weights(sigtot):
+    """Kyle 12-10 (B): data the authors corrected to the pure isotope are the pure isotope (no double correction)."""
+    from nn_corpora import composition as C
+
+    (f,) = _rec(sigtot, "13569010")
+    c = f["composition"]
+    assert c["isotopes"] == [[40, 20, 1.0]] and "erroneous" in c["composition_corrected_by_authors"]["quote"]
+    w = C.weights(f, min_fraction=D.CALIBRATION_MIN_FRACTION, remainder=D.CALIBRATION_REMAINDER)
+    assert w.isotopes == [(40, 20, 1.0)]
+    assert f["data"]["systematic_normalization_error"] == pytest.approx(0.03)
+    assert "14661006" in D.AUTHOR_CORRECTED and "natNi" in D.AUTHOR_CORRECTED["14661006"]["quote"]
+    for r in sigtot.records:  # every record has the field
+        assert "composition_corrected_by_authors" in r.payload["composition"]
+
+
+def test_sample_thickness_and_self_shielding():
+    """Kyle 12-10 (F): areal density parsed from EXFOR SAMPLE text; shielding tau(E) s(E) below 3.26 MeV."""
+    assert ic.sample_thickness("Sample thickness 0.2304 atoms/barn.")["atoms_per_b"] == 0.2304
+    assert ic.sample_thickness("Inverse sample thickness 2.016 b/atom.")["atoms_per_b"] == pytest.approx(1 / 2.016)
+    assert ic.sample_thickness("thickness = 1.146*10**23 atoms/cm**2.")["atoms_per_b"] == pytest.approx(0.1146)
+    assert ic.sample_thickness("graphite cylinder")["atoms_per_b"] is None
+    x = np.geomspace(0.3, 20, 200)
+    y = np.full(x.size, 3.4)
+    thick = ic.self_shielding(x, y, {"atoms_per_b": 0.9211}, 3.0)
+    thin = ic.self_shielding(x, y, {"atoms_per_b": 0.2304}, 3.0)
+    assert thick["kind"] == "shape" and max(thick["E_MeV"]) < 3.26
+    # the Perey calibration: thick - thin ~ 9 % below 1.6 MeV
+    assert thick["fraction_profile"][0] - thin["fraction_profile"][0] == pytest.approx((0.9211 - 0.2304) * 3.4 * 0.04)
+    dflt = ic.self_shielding(x, y, {"atoms_per_b": None}, 3.0)
+    assert dflt["tau_assumed"] == pytest.approx(np.log(2)) and ic.self_shielding(x[x > 4], y[x > 4], {}, 3.0) is None

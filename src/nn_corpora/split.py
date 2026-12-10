@@ -74,7 +74,8 @@ def _hash(seed: str, key: str) -> str:
 #: capped points per group in the draw (review C: the point-weighted draw was dominated by dense ORELA sets)
 POINT_CAP = 100
 #: entries pinned to training (review C): 14269 Shane (the only 48Ca sigma_tot above 10 MeV; 40Ca above 80 MeV)
-ANCHOR_ENTRIES = {"14269"}
+#: 14269 (only 48Ca sigma_tot > 10 MeV); 13735 (ORELA 208Pb, Carlton: Kyle 12-10 (I), pinned to training as an anchor)
+ANCHOR_ENTRIES = {"14269", "13735"}
 
 
 def anchor_subentries() -> set[str]:

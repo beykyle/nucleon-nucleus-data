@@ -897,3 +897,312 @@ AUTHOR_NORM["13569012"] = (0.03, "Finlay et al., PRC 47, 237 (1993), p. 241: ren
 #: (8) the >= natural-abundance rule's caveat (review C)
 FLAGGED["13569010"] = ("Finlay 40Ca: EXFOR/paper 'corrected for uncertain isotopic composition' (+2 % renormalisation "
                        "to ORNL data): read under the >= natural-abundance rule as 40Ca; the correction is the authors'")
+
+
+# =====================================================================================================================
+# Kyle 12-10 (late) decisions A-K (08_S4_DATA_PLAN.md, "Kyle 12-10 (late)"; docs/S4_ISOTOPE_CODED_REPORT.md).
+# Each a one-line switch where sensible; they replace the provisional defaults above where they differ.
+# =====================================================================================================================
+
+# -- A. isotope-coded samples without a stated composition ------------------------------------------------------------
+#: drop the ">= natural abundance" rule (an isotope-coded sample without a stated composition was read as at least
+#: natural abundance): every such record is FLAGGED and decided from its paper (ISOTOPE_CODED). False restores the old
+#: rule
+ISOTOPE_CODED_FLAG_RULE = True
+#: proposed threshold: a coded isotope whose natural abundance is at least this is kept as that isotope when the paper
+#: is silent or unavailable. Justification: if the sample was natural after all, the bias is at most
+#: (1 - a) * max_i |sigma_i / sigma_A - 1|; isotopes of one element differ in sigma_tot by <= ~10 % (A^(2/3) scaling
+#: and low-energy structure), so a >= 0.98 bounds the bias by 0.2 %, below the smallest stated normalisation (0.5 %).
+#: It keeps 12C (98.94 %), 16O (99.76 %), 232Th, 238U; it does not keep 40Ca (96.94 %), 20Ne (90.48 %), 28Si (92.23 %)
+ISOTOPE_CODED_KEEP_ABUNDANCE = 0.98
+#: subentry -> decision from the paper / EXFOR text (docs/S4_ISOTOPE_CODED_REPORT.md has the quotes and pages).
+#: action: "natural" (recoded as the natural element, X_0 file, composition weights), "isotopic" (stated composition,
+#: weights), "author_corrected" (the authors' pure-isotope values, see B), "abundance" (paper silent or unavailable,
+#: abundance >= ISOTOPE_CODED_KEEP_ABUNDANCE: kept as the coded isotope, flagged), "unfolded" (an isotope cross
+#: section unfolded by the authors from natural and enriched samples), "exclude" (unknown: not used), "superseded".
+_GRAPHITE = "EXFOR SAMPLE: {} (a natural chemical form: inference that the isotopic composition is natural)"
+ISOTOPE_CODED: dict[str, dict] = {}
+
+
+def _ic(action: str, subs, source: str, **kw) -> None:
+    for s in subs.split():
+        ISOTOPE_CODED[s] = {"action": action, "source": source, **kw}
+
+
+# natural by the paper
+_ic("natural", "11326002", "Huddleston et al., PR 117, 1055 (1960), p. 1055: pile-grade graphite")
+_ic("natural", "12524007 12524009 12524059", "Coon et al., PR 88, 562 (1952), p. 563: graphite, O2 gas and H2O samples")
+_ic("natural", "12640003", "Sleator, PR 72, 207 (1947), p. 211: National Carbon graphite")
+_ic("natural", "13850002", "Carpenter, PR 114, 510 (1959), p. 513: bulk high-purity elements")
+_ic("natural", "10047011", "Foster & Glasgow, PRC 3, 576 (1971), p. 581: O from B2O3 glass")
+_ic("natural", "14170002", "Mishra et al., PRC 44, 2419 (1991), p. 2420: 'The sample used was natural silicon'")
+_ic("natural", "C1862002", "Slaus et al., PRC 12, 1093 (1975), p. 1093: 'natural targets'")
+# natural by the EXFOR sample text (chemical form; papers unavailable)
+for _s, _t in (("20302008", "reactor-grade graphite, 9.984 atoms/b"), ("20909002", "reactor-grade graphite"),
+               ("21044002", "reactor-quality graphite cylinders"),
+               ("21096002", "reactor-grade graphite, 'about 1.1 percent of C-13 in the graphite'"),
+               ("21364004", "graphite in brass cylinders"), ("21864003", "reactor-grade graphite"),
+               ("30113004", "solid graphite"), ("30305002", "graphite cylinder"), ("31457002", "nuclear-grade graphite"),
+               ("31807002", "element, 2.25 g/cm3 (graphite)"), ("22573004", "REACTION coded 6-C-12 = 6-C-0"),
+               ("11151005", "water"), ("21789003", "light and heavy water"), ("20907014", "H2-O16 / D2-O16 water"),
+               ("O0579004", "62.0 mg/cm2 SiO2")):
+    _ic("natural", _s, _GRAPHITE.format(_t))
+# paper silent or unavailable, abundance >= ISOTOPE_CODED_KEEP_ABUNDANCE (12C 98.94 %, 16O 99.76 %)
+_ic("abundance", "10037011 11288002 11327002 20910004 21103002 21257002 21378003 30764002 40482002 41382006 "
+                 "30141003 30410003 O0247008 O0247010 O0340003 O0368002 O0369002 O1946002 O1947002",
+    "no composition in EXFOR or the paper (or the paper unavailable): kept as the coded isotope by natural abundance "
+    ">= 98 % (inference: carbon / oxygen samples of natural composition)")
+_ic("abundance", "10047094", "Foster & Glasgow, PRC 3, 576 (1971), p. 586: elements > 99.0 % one isotope labelled by "
+                             "that isotope: natural Th (232Th 99.98 %), mononuclidic")
+_ic("abundance", "13753030", "Abfalterer et al., PRC 63, 044608 (2001), Table I: '826.30-g depleted uranium sample' "
+                             "(no assay; depleted U is >= 99.27 % 238U)")
+_ic("unfolded", "20261003", "EXFOR SAMPLE: 20Ne cross section derived from a natural-neon measurement and a 98.1 % "
+                            "22Ne-enriched sample (Sikkema 1958); the unfolding uncertainty is not stated")
+# heavy: stated in EXFOR text the parser missed, or in the paper
+_ic("isotopic", "30201003", "EXFOR 30201001 SAMPLE: '99.9 % Ca-40' (paper Z. Phys. 200, 487 unavailable)",
+    isotopes=[[40, 20, 0.999]])
+_ic("isotopic", "O0341003", "Dicello et al., PRC 2, 488 (1970), p. 490: foils from ORNL, 99.97 % 40Ca",
+    isotopes=[[40, 20, 0.9997]])
+_ic("isotopic", "11794007", "Haas & Okhuysen, PR 132, 1211 (1963), p. 1212: radiogenic lead, assay 204 0.08 %, 206 "
+                            "88.25 %, 207 8.78 %, 208 2.92 %; the total cross section is for the radiolead sample",
+    isotopes=[[204, 82, 0.0008], [206, 82, 0.8825], [207, 82, 0.0878], [208, 82, 0.0292]])
+_ic("isotopic", "11497030", "Carlson & Barschall, PR 158, 1142 (1967), p. 1143: radiogenic lead, 88 % 206Pb (remainder "
+                            "not itemised; filled in natural proportions by the calibration config)",
+    isotopes=[[206, 82, 0.88]])
+_ic("isotopic", "41517003", "EXFOR SAMPLE: 110.2 g, Pb-206 91.2 %, Pb-207 6.0 %, Pb-208 2.8 % (thesis unavailable)",
+    isotopes=[[206, 82, 0.912], [207, 82, 0.060], [208, 82, 0.028]])
+_ic("isotopic", "23123002", "EXFOR SAMPLE: '98.3 % enrichment, 99.98 % purity' (ISINN-8 unavailable)",
+    isotopes=[[208, 82, 0.983]])
+_ic("isotopic", "40075008", "EXFOR SAMPLE: 'Pb-208 98 % purity'", isotopes=[[208, 82, 0.98]])
+_ic("isotopic", "41307003", "EXFOR SAMPLE: 'Pb-208 content is 98 %'", isotopes=[[208, 82, 0.98]])
+_ic("isotopic", "40935005", "EXFOR SAMPLE: ZrO2, Zr-90 97.20 % (full assay)", isotopes=[[90, 40, 0.972], [91, 40, 0.0075], [92, 40, 0.0079], [94, 40, 0.0096], [96, 40, 0.003]])
+_ic("isotopic", "40935007", "EXFOR SAMPLE: ZrO2, Zr-92 92.00 % (full assay)", isotopes=[[90, 40, 0.0446], [91, 40, 0.0147], [92, 40, 0.92], [94, 40, 0.0182], [96, 40, 0.0025]])
+_ic("isotopic", "40935008", "EXFOR SAMPLE: ZrO2, Zr-94 92.20 % (full assay)", isotopes=[[90, 40, 0.0429], [91, 40, 0.0147], [92, 40, 0.019], [94, 40, 0.922], [96, 40, 0.0027]])
+_ic("superseded", "41382008", "superseded by 41517005 (EXFOR: 'new correction was'; same ORNL sample): set aside")
+_ic("exclude", "20435005", "EXFOR 20435001: 'unbroadened cross section' calculated from resonance parameters, not a "
+                           "measured average; sample composition not stated")
+_ic("exclude", "10721002", "Johnson (ORNL), report, not available; EXFOR states no composition; title 'Total neutron "
+                           "cross section of calcium' (inference: natural Ca, 96.9 % 40Ca, below the 98 % threshold). "
+                           "Proposal for Kyle: recode as natural Ca (Ca_0, weights) if the title inference is accepted")
+_ic("exclude", "12524053", "Coon et al. 1952, Table I: 'Pb 206 Cast' (lead of atomic weight 206, radiogenic; no assay)")
+_ic("exclude", "10277002 10277006 10524006", "Lambropoulos 1973 / Smith 1975 (ANL, Mo oxides): composition not stated "
+                                             "in EXFOR; NPA papers (Elsevier) unavailable; ANL-NDM-7 (OSTI) may give it")
+_ic("exclude", "12191006 12191010", "Day & Levin 1965, private communication: nothing stated")
+_ic("exclude", "40302009", "Dyumin 1973: oxides converted to fluorides, no enrichment stated")
+_ic("exclude", "14121002", "Koehler 1997: 'isotopically enriched samples', percentage not stated")
+_ic("exclude", "41005027 41005028 41005029 41005030 41005031",
+    "Musaelyan 1989: nothing in the total subentries (the elastic subentries 41005032-036 give metal samples of "
+    "95.7-99.6 %; transferring them is an inference, not applied)")
+_ic("exclude", "14261003", "Harvey 1998 (86Sr), private communication: thickness only")
+_ic("exclude", "11452011 11452012 11452013", "Newson et al., Ann. Phys. 8, 211 (1959) (Elsevier, unavailable)")
+_ic("exclude", "11876002 11876006 11876010 11876016", "Good & Kim, PR 165, 1329 (1968), p. 1330: separated-isotope "
+                                                      "oxides, enrichment not stated")
+_ic("exclude", "11370002 11382002 20907022", "18O: composition not stated (BAPS abstract / NP 64, 343 unavailable / "
+                                             "Helv. Phys. Acta; D2-18O vessels without assay)")
+_ic("author_corrected", "21171004", "EXFOR 21171001: gas 46.6 % 18O, 53.4 % 16O, 'CORRECTED FOR OTHER' isotopes",
+    quote="CORRECTED FOR OTHER (isotopes) (EXFOR 21171001)", systematic=None)
+_ic("author_corrected", "41517005", "EXFOR SAMPLE: 231.6 g, Pb-206 1.08 %, Pb-207 1.79 %, Pb-208 97.2 %; 'Correction "
+                                    "for contribution' of the other isotopes", quote="Correction for contribution "
+                                    "(of other Pb isotopes) (EXFOR 41517005)", systematic=None,
+    measured=[[206, 82, 0.0108], [207, 82, 0.0179], [208, 82, 0.972]])
+
+# -- B. no double correction ------------------------------------------------------------------------------------------
+#: subentry -> {"quote", "source", "systematic" (fraction or None), "measured" (the sample's assay, metadata)}: data the
+#: authors already corrected to the pure isotope. They are the pure isotope (composition isotopes [[A, Z, 1.0]]), never
+#: composition-weighted; composition.composition_corrected_by_authors carries the quote, the stated correction
+#: systematic goes into the normalisation. Audit of every enriched / weighted record: docs/S4_ISOTOPE_CODED_REPORT.md
+AUTHOR_CORRECTED: dict[str, dict] = {
+    "14661006": {"quote": "the cross section for 64Ni was corrected for the isotopic enrichment of our sample (92.2%) "
+                          "using our measured natNi cross section",
+                 "source": "Pruitt et al., PRC 102, 034601 (2020), p. 6", "systematic": None,
+                 "measured": [[64, 28, 0.922]]},
+    "13569010": {"quote": "the mass numbers written on the container were clearly erroneous. We renormalized our "
+                          "transmission measurements upward by 2% to two compatible Ca measurements below 80 MeV from "
+                          "Oak Ridge",
+                 "source": "Finlay et al., PRC 47, 237 (1993), p. 243 (EXFOR: 'corrected for uncertain isotopic "
+                           "composition')",
+                 "systematic": None, "measured": None,
+                 "note": "the renormalised cases carry 3 % normalisation (AUTHOR_NORM, p. 241); inference: the ORNL "
+                         "reference may be natural Ca (96.9 % 40Ca)"},
+}
+for _k, _v in ISOTOPE_CODED.items():
+    if _v["action"] == "author_corrected":
+        AUTHOR_CORRECTED[_k] = {"quote": _v["quote"], "source": _v["source"], "systematic": _v.get("systematic"),
+                                "measured": _v.get("measured")}
+AUTHOR_NORM["13569010"] = (0.03, "Finlay et al., PRC 47, 237 (1993), p. 241/243: renormalised cases (Ca +2 % to ORNL, "
+                                 "Zr, N) carry a 3 % normalisation uncertainty; Ca composition corrected by the authors")
+FLAGGED["13569010"] = ("Finlay 40Ca: container labels 'clearly erroneous' (p. 243), renormalised +2 % to ORNL Ca by "
+                       "the authors: the authors' 40Ca values, no composition weights (B), 3 % normalisation")
+
+# -- C. natural samples in X_0 files ----------------------------------------------------------------------------------
+#: natural samples are written to their own X_0 files (EXFOR A = 0, as in every corpus), never under the dominant isotope; the >= 90 %
+#: light rule and natural Ca -> 40Ca are retired. False restores the dominant-isotope files
+NATURAL_IN_OWN_FILE = True
+if NATURAL_IN_OWN_FILE:
+    LIGHT_NATURAL_AS_ISOTOPE = {}
+    NATURAL_CA_AS_40CA = False
+    #: mononuclidic exception: natural Th is 99.98 % 232Th (the hold-out keeps it as 232Th); natural U goes to U_0
+    HOLDOUT_NATURAL_AS_ISOTOPE = {(0, 90): (232, 90)}
+#: per-target settings keyed by an isotope that also hold for the natural element's file (light structure bands)
+for _iso in ((12, 6), (16, 8)):
+    _nat = (0, _iso[1])
+    for _m in (SMOOTH_POTENTIAL, EXCLUDED_BANDS_MEV, RESOLVED_MAX_MEV, SMOOTH_MIN_MEV):
+        if _iso in _m and _nat not in _m:
+            _m[_nat] = _m[_iso]
+
+
+def same_element_targets(target: tuple[int, int]) -> set[tuple[int, int]]:
+    """The isotope's file and the natural element's file: the evaluation sets cover both (natural C holds most of the
+    12C evaluation set: Abfalterer, Finlay, Pruitt measured natural carbon)."""
+    return {tuple(target), (0, target[1])}
+
+
+# -- D. Pruitt water samples in training --------------------------------------------------------------------------------
+PRUITT_WATER_HOLDOUT = False
+for _k in ("14661010", "14661009"):
+    SET_ASIDE.pop(_k, None)
+WATER_TERM = 0.05
+NORM_COMPONENTS = {
+    sub: [("14661", 0.01, "Pruitt et al. 2020 entry normalisation (AUTHOR_NORM), shared by every Pruitt target"),
+          ("14661/water", WATER_TERM, "water-sample (H2O - H subtraction) term, Kyle 12-10: 5 %, shared by the 16O and "
+                                      "18O water results; " + WATER_TERM_SOURCE.replace("size 5.6 %", "observed")
+                                      + " (-5.6 %)")]
+    for sub in ("14661010", "14661009")}
+for _k in ("14661010", "14661009"):
+    FLAGGED[_k] = ("Pruitt water sample (Kyle 12-10): in training with a 1 % entry term (14661) and a 5 % water term "
+                   "(14661/water, shared by 16O and 18O); 14661010 is -5.6 % from the accepted 16O members")
+
+# -- E. high-energy drift: symmetric zero-mean shape modes --------------------------------------------------------------
+#: Pruitt vs the LANSCE analog family differ by 7-10 % at 250-300 MeV; which family drifts is open (independent data:
+#: docs/S4_ISOTOPE_CODED_REPORT.md, section E). Until decided: one zero-mean shape mode per Pruitt run configuration and
+#: one shared by Finlay 13569 + Abfalterer 13753, each with a 1-sigma width at 300 MeV covering the whole observed
+#: difference (either family alone can carry it). normalization_components only (kind "shape"), never in y_err
+HIGH_E_DRIFT_FRACTION = 0.09
+PRUITT_HIGH_E_FRACTION = HIGH_E_DRIFT_FRACTION
+_DRIFT = ("high-energy drift between Pruitt 2020 and the LANSCE analog family (Finlay 1993 / Abfalterer 2001): 1-3 / "
+          "4-5 / 6-9 / 7-10 % in 100-150 / 150-200 / 200-250 / 250-300 MeV (corpus comparison; Pruitt et al. p. 6: in "
+          "'one or both approaches'); zero-mean shape mode, 0 at 100 MeV, linear to {} % at 300 MeV (Kyle 12-10)")
+ENERGY_SYSTEMATIC = {
+    "14661": (100.0, 300.0, HIGH_E_DRIFT_FRACTION, _DRIFT.format(f"{100 * HIGH_E_DRIFT_FRACTION:g}")),
+    "13569": (100.0, 300.0, HIGH_E_DRIFT_FRACTION, _DRIFT.format(f"{100 * HIGH_E_DRIFT_FRACTION:g}")),
+    "13753": (100.0, 300.0, HIGH_E_DRIFT_FRACTION, _DRIFT.format(f"{100 * HIGH_E_DRIFT_FRACTION:g}")),
+}
+ENERGY_SYSTEMATIC_AS_SHAPE_ONLY = True
+#: entry -> shape-mode group (the Pruitt entries use their run configuration, RUN_CONFIGURATION)
+DRIFT_GROUP = {"13569": "lanl_analog/high_energy_drift", "13753": "lanl_analog/high_energy_drift"}
+
+# -- H. per-set low-energy systematics (averaging REPORT, set-to-set disagreements) ------------------------------------
+#: subentry -> (E_max MeV, fraction, reason): a set-specific systematic below E_max, a zero-mean shape component
+#: (kind "shape", form "step below E_max"), so B2 can let the two sets disagree there without moving the rest
+LOW_E_SET_SYSTEMATIC: dict[str, tuple[float, float, str]] = {
+    "13732002": (1.5, 0.10, "Harvey 1999 (ORELA, 208Pb) is ~10 % above Carlton 13735002 at 0.6-1.1 MeV (averaging "
+                            "REPORT): different detectors (NE110 vs 6Li glass), similar thickness (0.169 vs 0.186 "
+                            "atoms/b): a detector / background systematic, not self-shielding"),
+    "10721002": (2.5, 0.08, "Johnson 1973 (ORNL, Ca) is 6-11 % above Perey / Schwartz at 0.6-2.5 MeV (averaging REPORT); "
+                            "cause not identified"),
+}
+FLAGGED["13732002"] = ("assumed_enrichment: " + _ORELA_208 + "; low-energy detector / background systematic 10 % below "
+                       "1.5 MeV vs Carlton 13735002 (LOW_E_SET_SYSTEMATIC)")
+
+# -- I. approved defaults ------------------------------------------------------------------------------------------------
+CALIBRATION_MIN_FRACTION = 0.001
+#: fluctuation threshold X (averaging REPORT): 5 %; 40Ca allowed to about 2.5 MeV (Kyle)
+FLUCTUATION_THRESHOLD = 0.05
+#: per-target lowest usable energy (MeV) at f = 0.05, k = 5, X = 5 % (diagnostics_s4/averaging/REPORT.md, E_low
+#: table, rev 2): the default-use limit. Each value is uncertain by one factor-2 bin: points are WRITTEN down to
+#: E_low / 2 and used by default from E_low (selection.default_use_e_range_MeV). None: no usable low-energy average
+#: (written from the I <= 0.3 E guard, used from the smooth region)
+E_LOW_TABLE: dict[tuple[int, int], tuple[float | None, float, str]] = {
+    # target: (E_low, guard (I <= 0.3 E from), note)
+    (208, 82): (1.28, 0.32, ""), (206, 82): (1.28, 0.18, ""), (0, 82): (0.64, 0.17, ""),
+    (40, 20): (2.56, 0.36, "Kyle 12-10: 40Ca allowed to ~2.5 MeV (5.12 at X = 5 %, 2.56-5.12 MeV bin 5.4 +- 0.4 %)"),
+    (0, 20): (2.56, 0.36, "natural Ca: the 40Ca value (the diagnostic pooled natural Ca with 40Ca)"),
+    (48, 20): (None, 1.84, "Harvey 12955 (0.2-0.58 MeV) lies below the guard"),
+    (90, 40): (0.64, 0.038, ""), (0, 40): (0.64, 0.017, ""),
+    (0, 28): (1.28, 0.10, "natural Ni (58Ni D0)"), (58, 28): (1.28, 0.10, "natural Ni value"),
+    (64, 28): (3.25, 0.20, "data start of the diagnostic's sets"),
+    (88, 38): (None, 0.12, "Koehler 13742 ends at 0.17 MeV"),
+    (112, 50): (3.89, 0.01, "data start"), (120, 50): (0.04, 0.015, ""), (122, 50): (0.08, 0.027, ""),
+    (124, 50): (2.56, 0.028, "Pruitt only; Carlton 0.16-0.32 MeV fluctuates 9.2 %; gap 0.32-2.56 MeV"),
+    (0, 50): (0.02, 0.010, ""),
+    (144, 62): (None, 0.013, "top bin fails at 21 %: the Macklin sets need curation (G)"),
+}
+E_LOW_TABLE_SOURCE = ("diagnostics_s4/averaging/REPORT.md rev 2 (reviewed, re-checked 12-10), E_low table at f = 0.05, "
+                      "k = 5, X = 5 %; read +-1 factor-2 bin")
+#: the I = 0.5 MeV heavy rule and the review-C interim 208Pb range are replaced by the E_low table (I(E) = f E)
+HEAVY_LIMIT_FROM_CALIBRATION_AVERAGING = False
+DEFAULT_USE_E_RANGE_BY_TARGET.pop((208, 82), None)
+
+# -- F. resonance-region self-shielding ---------------------------------------------------------------------------------
+#: a transmission sample of optical depth tau = n sigma_bar (n atoms/b) measures sigma_eff = -ln<T>/n below <sigma>
+#: where sigma fluctuates within the resolution: the bias is delta(E) = tau(E) * s(E). s(E), the bias per unit optical
+#: depth, from the thin/thick pair Perey natNi 10342002 (0.2304 atoms/b) / 10342003 (0.9211 atoms/b), I = 0.05 E
+#: averages (build/s4/scripts_d/ss_cal2.py): thick/thin - 1 = -7.7 / -7.9 / -9.1 / -5.3 / -1.4 % in 0.20-0.41 / 0.41-0.81
+#: / 0.81-1.63 / 1.63-3.26 / 3.26-6.51 MeV, Delta tau = 3.4 / 2.4 / 2.2 / 2.2 / 2.5: s = 0.023 / 0.034 / 0.041 / 0.024 /
+#: 0.006. The 5 %-of-E fluctuation does NOT predict s (kappa = s / (phi_I^2 / 2) runs 6 -> 550 from 0.2 to 3 MeV): the
+#: shielding comes from structure inside the resolution, so s is taken from the pair, as an envelope: 0.04 below
+#: 1.63 MeV, 0.024 to 3.26 MeV, zero above (the 3-26 MeV residual 0.5-1 % is within the two samples' normalisations).
+#: The natZr thickness series (Salah 12940004-009, 0.001-0.007 atoms/b, tau <= 0.1) shows no thickness trend beyond
+#: its +-10-30 % set-to-set scatter at 20-450 keV, consistent with delta <= 0.4 %. Unstated thickness: tau = ln 2
+#: (the common "about 50 % transmission" choice; flagged). Carried as a shape component per set
+#: (group <subentry>/self_shielding, form "tabulated"), training and hold-out; capped at SELF_SHIELDING_CAP
+SELF_SHIELDING = True
+SELF_SHIELDING_S: tuple[tuple[float, float], ...] = ((1.63, 0.04), (3.26, 0.024))  # (E_max MeV, s) steps
+SELF_SHIELDING_DEFAULT_TAU = float(np.log(2.0))
+SELF_SHIELDING_CAP = 0.30
+SELF_SHIELDING_SOURCE = ("thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series "
+                         "Salah 12940004-009 as a check; elm_integral section F")
+#: prefer thin samples in training: of an entry's sigma_tot sets on one target with stated thickness, a set whose
+#: shielding at 1 MeV exceeds that of the entry's thinnest by more than this is not used by default below 3.26 MeV
+THIN_PREFERRED_MIN_EXCESS = 0.01
+
+#: (C) natural hold-out elements written to their own X_0 file; value: the isotope whose reference set they are
+#: compared with (natural U is 99.27 % 238U)
+HOLDOUT_NATURAL_OWN_FILE: dict[tuple[int, int], tuple[int, int]] = {(0, 92): (238, 92)} if NATURAL_IN_OWN_FILE else {}
+
+# -- B audit additions (papers / EXFOR read 12-10; docs/S4_ISOTOPE_CODED_REPORT.md section B) ------------------------
+_DICELLO = ("Dicello & Igo, PR 157, 1001 (1967), p. 1013: '(sigma_R)corr, which is the value of (sigma_R)av corrected for "
+            "isotope impurities in the targets' (EXFOR C1217001: 'Data corrected for samples impurities')")
+_CARLSON95 = ("Carlson et al., Can. J. Phys. 73, 512 (1995) (paper not obtained): EXFOR C0424001 CORRECTION 'Corrected "
+              "for ... isotopic impurities'")
+for _k in ("C1217014", "C1217016", "C1217017", "C1217018", "C1217020", "C1217022"):
+    AUTHOR_CORRECTED[_k] = {"quote": "(sigma_R)corr ... corrected for isotope impurities in the targets",
+                            "source": _DICELLO, "systematic": None, "measured": None}
+for _k in ("C0424002", "C0424004", "C0424005", "C0424006", "C0424007", "C0424008"):
+    AUTHOR_CORRECTED[_k] = {"quote": "Corrected for ... isotopic impurities", "source": _CARLSON95,
+                            "systematic": None, "measured": None}
+AUTHOR_CORRECTED.update({
+    "13569018": {"quote": "the R206 sample was the proper 'sample-out' compensator to obtain a true measure of "
+                          "sigma_T(208Pb)", "source": "Finlay et al., PRC 47, 237 (1993), p. 240",
+                 "systematic": 0.001, "measured": None,
+                 "note": "compensator 'better than three significant figures' (p. 238): 0.1 %, already in AUTHOR_NORM"},
+    "10896002": {"quote": "an effectively pure sample of 206Pb (i.e., >99.5%)", "source": "Horen et al., PRC 20, 478 "
+                          "(1979), p. 479 (EXFOR METHOD: compensation sample above 70 keV only)",
+                 "systematic": None, "measured": None,
+                 "note": "below 70 keV uncompensated (88.38 % 206Pb): not used there (DEFAULT_USE_E_RANGE)"},
+    "13852008": {"quote": "Corrected for contributions of other isotopes in samples", "source": "Hicks et al., PRC 49, "
+                          "103 (1994); EXFOR 13852001 CORRECTION (the paper describes the unfolding for the scattering "
+                          "yields; that it covers sigma_tot is an inference)", "systematic": None,
+                 "measured": [[206, 82, 0.886], [207, 82, 0.085], [208, 82, 0.029]]},
+    "10884005": {"quote": "Corrected for minor isotopic impurities in sample", "source": "Auchampaugh et al. 1979, "
+                          "EXFOR 10884005 CORRECTION", "systematic": None, "measured": [[12, 6, 0.9995]]},
+    "41348002": {"quote": "For known impurities (-(1-3)mb)", "source": "Enik et al. 1995, EXFOR 41348002 CORRECTION",
+                 "systematic": None, "measured": [[208, 82, 0.983]]},
+})
+
+# -- G. 88Sr and 144Sm (Kyle 12-10: drop if not usable) ----------------------------------------------------------------
+SET_ASIDE.update({
+    "13742002": ("88Sr Koehler 2000 (ORELA): ends at 0.171 MeV, in resolved resonances (D0 = 23.7 keV: I = 0.05 E covers "
+                 "5 D0 only above ~2.4 MeV); no usable average (averaging REPORT, E_low none). 88Sr is served by the "
+                 "natural Sr sets (Sr_0, 82.6 % 88Sr) with composition weights (G)"),
+    "13587003": ("144Sm Macklin 1993 thick reprocessed Sm2O3 sample: the oxygen (1.5 O / Sm) appears not subtracted "
+                 "(inference: 16O 434 keV resonance at full size in the companion runs; +4.6-6.2 b over the thin run "
+                 "13587007 ~ 1.5 sigma(16O)); not usable without an oxygen subtraction (G; Kyle 12-10: drop)"),
+    "13587008": ("144Sm Macklin 1993 thick Sm2O3 run: 4.6-6.2 b above 13587007 at 20-190 keV (ratio 0.94 -> 0.57), the "
+                 "16O resonances at 0.434, 1.0, 1.31 MeV present: oxygen not subtracted (inference); EXFOR 96.47 % vs the "
+                 "paper's compensated 99.61 % (G; Kyle 12-10: drop)"),
+    "13587009": ("144Sm Macklin 1993 thick Sm2O3 run: as 13587008, and 13 b at 10-23 MeV against 5.1 b at 14.2 MeV "
+                 "(40302009): unreliable above ~3 MeV (G; Kyle 12-10: drop)"),
+    "13587007": ("144Sm Macklin 1993 thin capture disk (0.00161 atoms/b): per-point errors ~100 %, below 0.2 MeV only, in "
+                 "resolved resonances (averaging REPORT: E_low none) (G; Kyle 12-10: drop)"),
+})

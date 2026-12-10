@@ -35,6 +35,7 @@ import numpy as np
 
 from . import elm_integral as D
 from . import errors, serialize, spec, x4text
+from .fluctuation import log_bins
 
 M_PROTON = 938.27208816  # MeV (CODATA 2018)
 U_MEV = 931.49410242  # MeV per u
@@ -799,17 +800,28 @@ def _classify(s: IntegralSet) -> str | None:
         e0, e1, f1, why = D.ENERGY_SYSTEMATIC[s.entry]
         frac = f1 * np.clip((s.x - e0) / (e1 - e0), 0.0, None)
         if np.any(frac > 0) and D.ENERGY_SYSTEMATIC_AS_SHAPE_ONLY:  # review C: a shape component only
-            rc = D.RUN_CONFIGURATION.get(s.subentry, {}).get("group", f"{s.entry}/config_not_stated")
-            s.norm_components.append((f"{rc}/high_energy_drift", f1, why, {
-                "kind": "shape", "form": "linear above E0", "E0_MeV": e0, "E1_MeV": e1, "fraction_at_E1": f1}))
+            if s.entry in D.DRIFT_GROUP:  # Kyle 12-10 (E): one mode shared by the LANSCE analog family
+                grp = D.DRIFT_GROUP[s.entry]
+            else:
+                grp = D.RUN_CONFIGURATION.get(s.subentry, {}).get("group", f"{s.entry}/config_not_stated")
+                grp += "/high_energy_drift"
+            s.norm_components.append((grp, f1, why, {
+                "kind": "shape", "form": "linear above E0", "E0_MeV": e0, "E1_MeV": e1, "fraction_at_E1": f1,
+                "zero_mean": True}))
             parts.append(f"energy-dependent drift above {e0:g} MeV (linear to {100 * f1:g} % at {e1:g} MeV) carried "
-                         f"only as the correlated shape component {rc}/high_energy_drift (not in y_err)")
+                         f"only as the correlated zero-mean shape component {grp} (not in y_err)")
         elif np.any(frac > 0):
             sys_e = frac * np.abs(s.y)
             s.y_err = np.hypot(s.y_err, sys_e)
             s.y_err_sys_point = sys_e if s.y_err_sys_point is None else np.hypot(s.y_err_sys_point, sys_e)
             parts.append(f"energy-dependent systematic above {e0:g} MeV, linear to {100 * f1:g} % at {e1:g} MeV, in "
                          f"quadrature (also in y_err_sys_point): {why}")
+    if s.subentry in D.LOW_E_SET_SYSTEMATIC and np.any(s.x < D.LOW_E_SET_SYSTEMATIC[s.subentry][0]):  # (H)
+        emax, f, why = D.LOW_E_SET_SYSTEMATIC[s.subentry]
+        s.norm_components.append((f"{s.subentry}/low_energy", f, why, {
+            "kind": "shape", "form": "step below E_max", "E_max_MeV": emax, "zero_mean": True}))
+        parts.append(f"set-specific low-energy systematic {100 * f:g} % below {emax:g} MeV as a zero-mean shape "
+                     f"component {s.subentry}/low_energy (not in y_err)")
     roles = ", ".join(f"{lab}: {r}" for lab, r in s.roles.items())
     s.error_model = (f"{'; '.join(parts)}; normalisation {100 * norm:.3g} % ({src}); roles {{{roles}}}"
                      + ("; digitised (EXFOR STATUS CURVE or reader column)" if s.digitized else ""))
@@ -942,11 +954,62 @@ def composition(s: IntegralSet) -> dict:
         return {"kind": "isotopic", "isotopes": [[A, Z, 1.0]], "fraction_err": None,
                 "source": "inverse kinematics: a separated secondary beam of one nucleus", "other_elements": "",
                 "note": "the target is hydrogen (CH2 or H2): the authors' carbon subtraction, if any, as published"}
+    block = _composition(s)
+    block.setdefault("composition_corrected_by_authors", None)
+    corr = D.AUTHOR_CORRECTED.get(s.subentry)
+    if corr is not None:  # Kyle 12-10 (B): the authors' pure-isotope values, never composition-weighted
+        block["measured_sample_isotopes"] = corr.get("measured") or block.get("isotopes")
+        block.update(kind="isotopic", isotopes=[[A, Z, 1.0]], fraction_err=None,
+                     composition_corrected_by_authors={k: corr[k] for k in ("quote", "source", "systematic")},
+                     note=(f"corrected to pure {A}{_symbol(Z)} by the authors ({corr['source']}): no composition "
+                           "weights (elm_integral.AUTHOR_CORRECTED)" + (f"; {corr['note']}" if corr.get("note") else "")))
+        block.pop("lower_bound", None)
+        if "isotope_coded" in block:
+            block["isotope_coded"] = {"action": "author_corrected", "source": corr["source"]}
+    return block
+
+
+def _isotope_coded(s: IntegralSet, other: str) -> dict | None:
+    """Kyle 12-10 (A): the paper / EXFOR-text decision for an isotope-coded sample (elm_integral.ISOTOPE_CODED)."""
+    A, Z = s.nucleus
+    dec = D.ISOTOPE_CODED.get(s.subentry)
+    if dec is None:
+        return None
+    act, src = dec["action"], dec["source"]
+    base = {"fraction_err": None, "other_elements": other, "isotope_coded": {"action": act, "source": src}}
+    if act == "natural":
+        return {**base, "kind": "natural", "isotopes": natural_abundances(Z), "source": natural_source(Z),
+                "note": f"EXFOR codes {A}{_symbol(Z)}; natural sample ({src})", "recoded_from": [A, Z]}
+    if act == "isotopic":
+        iso = dec["isotopes"]
+        if iso == "exfor_listing":
+            iso = isotope_listing(s.sample, Z, A)
+        mine = sum(f for a, _, f in iso if a == A)
+        return {**base, "kind": "isotopic" if mine >= D.ISOTOPIC_MIN else "enriched", "isotopes": iso,
+                "source": src, "note": f"{A}{_symbol(Z)} {mine:.4g} ({src})"}
+    if act in ("abundance", "unfolded", "author_corrected"):
+        nat = {a: f for a, _, f in natural_abundances(Z)}.get(A, 0.0)
+        out = {**base, "kind": "isotopic", "isotopes": [[A, Z, None]], "source": src,
+               "note": f"isotope-coded, composition not stated; kept as {A}{_symbol(Z)}: {src}"}
+        if act == "abundance":
+            out["lower_bound"] = nat
+            out["note"] += (f" (natural abundance {nat:.4g} >= {D.ISOTOPE_CODED_KEEP_ABUNDANCE:.0%}, "
+                            "ISOTOPE_CODED_KEEP_ABUNDANCE)")
+        return out
+    return {**base, "kind": "unknown", "isotopes": [[A, Z, None]], "source": src,
+            "note": f"isotope-coded, composition not established ({act}): {src}"}
+
+
+def _composition(s: IntegralSet) -> dict:
+    A, Z = s.nucleus
     override = D.COMPOSITION_OVERRIDES.get(s.subentry)
     text = s.sample
     compound = _COMPOUND.search(text)
     other = ("compound or chemical sample ('" + compound.group(0) + "' in EXFOR SAMPLE); the other elements' "
              "contribution as subtracted by the authors") if compound else ""
+    coded = _isotope_coded(s, other) if override is None and A != 0 else None
+    if coded is not None:
+        return coded
     if override is not None:
         block = {"kind": override["kind"], "fraction_err": override.get("fraction_err"),
                  "other_elements": override.get("other_elements", other), "note": override.get("note", "")}
@@ -1007,6 +1070,11 @@ def composition(s: IntegralSet) -> dict:
                 "other_elements": other, "note": f"EXFOR codes the sample as {A}{_symbol(Z)}; SAMPLE says natural",
                 "recoded_from": [A, Z]}
     nat = {a: f for a, _, f in natural_abundances(Z)}.get(A, 0.0)
+    if D.ISOTOPE_CODED_FLAG_RULE:  # Kyle 12-10 (A): no ">= natural abundance" rule; decided per record from its paper
+        return {"kind": "unknown", "isotopes": [[A, Z, None]], "fraction_err": None, "source": "none stated",
+                "other_elements": other, "isotope_coded": {"action": "not_reviewed", "source": ""},
+                "note": (f"EXFOR codes {A}{_symbol(Z)} and states no composition (natural abundance {nat:.4g}); not in "
+                         "elm_integral.ISOTOPE_CODED: unknown until its paper is read")}
     if nat >= D.ISOTOPIC_MIN:
         return {"kind": "isotopic", "isotopes": [[A, Z, None]], "fraction_err": None,
                 "source": f"none stated; natural abundance of {A}{_symbol(Z)} is {nat:.4g} ({natural_source(Z)})",
@@ -1019,6 +1087,73 @@ def composition(s: IntegralSet) -> dict:
                 "other_elements": other, "note": "enriched sample, enrichment not stated in EXFOR"}
     return {"kind": "unknown", "isotopes": [[A, Z, None]], "fraction_err": None, "source": "none stated",
             "other_elements": other, "note": "isotopic code, no enrichment or composition stated in EXFOR"}
+
+
+
+# ---------------------------------------------------------------------------
+# Sample thickness and resonance-region self-shielding (Kyle 12-10, F)
+# ---------------------------------------------------------------------------
+
+_NUM = r"(\d+(?:\.\d*)?|\.\d+)"
+_THICK_N = re.compile(_NUM + r"\s*(?:\+-?\s*[\d.]+\s*)?(?:atoms?|nuclei|nucleii|at\.?)\s*/\s*(?:b\b|barn)", re.I)
+_THICK_INV = re.compile(_NUM + r"\s*(?:\+-?\s*[\d.]+\s*)?b(?:arns?)?\s*/\s*(atoms?|at\b|molecules?)", re.I)
+_THICK_CM2 = re.compile(_NUM + r"\s*[x*]\s*10\s*\*\*\s*\(?(\d+)\)?\s*(?:atoms?|nuclei|nucleii)\s*/\s*"
+                        r"(?:sq\.?\s*cm|cm\s*\*?\*?\s*2)", re.I)
+
+
+def sample_thickness(text: str) -> dict:
+    """Areal density (atoms/b) stated in an EXFOR SAMPLE text: "x atoms/b", "inverse thickness x b/atom", "x*10**N
+    atoms/cm2". Several samples: all values, the largest used for the shielding estimate. {"atoms_per_b": None,
+    "source": "not stated"} otherwise (g/cm2 and lengths are not converted)."""
+    vals = []
+    for m in _THICK_N.finditer(text):
+        vals.append(float(m.group(1)))
+    for m in _THICK_INV.finditer(text):
+        v = float(m.group(1))
+        if v > 0:
+            vals.append(1.0 / v)
+    for m in _THICK_CM2.finditer(text):
+        vals.append(float(m.group(1)) * 10.0 ** (int(m.group(2)) - 24))
+    vals = [v for v in vals if 0 < v < 100]
+    if not vals:
+        return {"atoms_per_b": None, "all_atoms_per_b": [], "source": "not stated in EXFOR SAMPLE (atoms/b)"}
+    return {"atoms_per_b": max(vals), "all_atoms_per_b": vals, "source": "EXFOR SAMPLE text"
+            + (" (several samples: the largest)" if len(vals) > 1 else "")}
+
+
+def _shielding_s(E: np.ndarray) -> np.ndarray:
+    out = np.zeros_like(E, dtype=float)
+    lo = 0.0
+    for emax, sv in D.SELF_SHIELDING_S:
+        out[(E >= lo) & (E < emax)] = sv
+        lo = emax
+    return out
+
+
+def self_shielding(x, y, thickness: dict, e_max: float) -> dict | None:
+    """The shape component of the resonance-region self-shielding (elm_integral section F), or None above it."""
+    x, y = np.asarray(x, float), np.asarray(y, float)
+    m = (x < min(e_max, D.SELF_SHIELDING_S[-1][0])) & np.isfinite(y)
+    if not m.any():
+        return None
+    edges = log_bins(max(x[m].min(), 1e-6), x[m].max() * (1 + 1e-9), 1.25)
+    E, frac = [], []
+    n = thickness.get("atoms_per_b")
+    for lo, hi in zip(edges[:-1], edges[1:]):
+        k = m & (x >= lo) & (x < hi)
+        if not k.any():
+            continue
+        e = float(np.sqrt(lo * hi))
+        tau = n * float(np.median(y[k])) if n else D.SELF_SHIELDING_DEFAULT_TAU
+        E.append(e)
+        frac.append(float(min(D.SELF_SHIELDING_CAP, tau * _shielding_s(np.array([e]))[0])))
+    if not frac or max(frac) <= 0:
+        return None
+    return {"fraction": max(frac), "kind": "shape", "form": "tabulated", "E_MeV": E, "fraction_profile": frac,
+            "zero_mean": True, "thickness_atoms_per_b": n,
+            "tau_assumed": None if n else D.SELF_SHIELDING_DEFAULT_TAU,
+            "sign": "transmission data are biased low by the shielding; carried as a zero-mean 1-sigma mode of this size",
+            "source": D.SELF_SHIELDING_SOURCE}
 
 
 def assign_composition(result: IntegralResult) -> None:
@@ -1043,6 +1178,10 @@ def assign_composition(result: IntegralResult) -> None:
         if "recoded_from" in s.composition:
             result.repaired.append(f"{s.key}: EXFOR codes {A}{_symbol(Z)}, SAMPLE says natural: recoded as natural "
                                    f"{_symbol(Z)} (file {_label(s.file_target)})")
+        if "isotope_coded" in s.composition:  # Kyle 12-10 (A): every isotope-coded record without a stated composition
+            ic_ = s.composition["isotope_coded"]
+            result.flagged.append(f"{s.key} ({_label(s.nucleus)}): isotope-coded, no composition in EXFOR: "
+                                  f"{ic_['action']} ({ic_['source']})")
         if s.composition["kind"] == "unknown":
             result.flagged.append(f"{s.key} ({_label(s.nucleus)}): composition unknown "
                                   f"({s.composition['note']}); kept, excluded by default (decision 7)")
@@ -1101,6 +1240,21 @@ def low_energy_limit(target: tuple[int, int], sets) -> tuple[float, str, dict]:
     if t in D.RESOLVED_MAX_MEV:
         v, why = D.RESOLVED_MAX_MEV[t]
         return max(v, D.E_FLOOR_MEV), f"manual: {why}", {**det, "manual_MeV": v}
+    if t in D.E_LOW_TABLE:  # Kyle 12-10 (I): the averaging diagnostic's per-target limits, +-1 factor-2 bin
+        e_low, guard, note = D.E_LOW_TABLE[t]
+        smooth = D.SMOOTH_MIN_MEV.get(t, D.SMOOTH_MIN_DEFAULT[D.corpus_of(t if t[0] else (1, t[1]))])
+        if e_low is None:
+            cut, use = max(guard, D.E_FLOOR_MEV), smooth
+            why = (f"no usable low-energy average at f = {D.AVERAGING_FRACTION:g} ({note}): written from the "
+                   f"I <= 0.3 E guard {guard:g} MeV, used by default from the smooth region {smooth:g} MeV")
+        else:
+            cut, use = max(e_low / 2, D.E_FLOOR_MEV), e_low
+            why = (f"E_low = {e_low:g} MeV (f = {D.AVERAGING_FRACTION:g}, X = {D.FLUCTUATION_THRESHOLD:.0%}"
+                   + (f"; {note}" if note else "") + f"): written from E_low / 2 = {cut:.4g} MeV (one factor-2 bin "
+                   "below), used by default from E_low")
+        det.update(E_low_MeV=e_low, guard_MeV=guard, default_use_from_MeV=use, default_use_reason=why,
+                   source=D.E_LOW_TABLE_SOURCE)
+        return cut, why, det
     if t in D.SMOOTH_POTENTIAL:
         base, why = D.E_FLOOR_MEV, D.SMOOTH_POTENTIAL[t]
     else:
@@ -1139,8 +1293,13 @@ def low_energy_limit(target: tuple[int, int], sets) -> tuple[float, str, dict]:
         m = s.x >= base
         if m.sum() >= 30:
             above.append((s.key, s.x[m], s.y[m], s.y_err[m]))
-    b, bwhy = fluctuation.boundary(above) if above else (None, "no dense set above the limit")
-    det.update(base_MeV=base, boundary_MeV=b)
+    thr = D.FLUCTUATION_THRESHOLD if D.corpus_of(t if t[0] else (1, t[1])) == "elm" else 0.25
+    b, bwhy = fluctuation.boundary(above, threshold=thr) if above else (None, "no dense set above the limit")
+    det.update(base_MeV=base, boundary_MeV=b, fluctuation_threshold=thr)
+    if b is not None and b > base and thr == D.FLUCTUATION_THRESHOLD:  # heavy, not in E_LOW_TABLE (Kyle 12-10, I)
+        use = f"fluctuation above X = {thr:.0%} up to {b:.4g} MeV: {bwhy}"
+        det.update(default_use_from_MeV=b, default_use_reason=use)
+        return base, f"{why}; used by default from {b:.4g} MeV ({use})", det
     if b is not None and b > base:
         return b, f"fluctuation.boundary above {base:.4g} MeV ({why}): {bwhy}", det
     return base, why, det
@@ -1340,6 +1499,15 @@ def _record(s: IntegralSet, limits: dict | None = None) -> serialize.Record:
                                        "between it and smooth_min_MeV the data are resonances or fluctuations to be "
                                        "energy-averaged with the residual fluctuation as an uncertainty "
                                        "(nn_corpora.fluctuation); above, smooth")}
+    if sector in ("neutron_total", D.HOLDOUT_SECTOR):  # Kyle 12-10 (F): thickness metadata and self-shielding
+        th = sample_thickness(s.sample)
+        payload["sample_thickness"] = th
+        smooth = (payload.get("regions") or {}).get("smooth_min_MeV", 3.0)
+        ss = self_shielding(s.x, s.y, th, smooth) if D.SELF_SHIELDING else None
+        if ss is not None:
+            payload["normalization_components"].append({"group": f"{s.subentry}/self_shielding", "reason": (
+                "resonance-region self-shielding: tau(E) s(E)" + ("" if th["atoms_per_b"] else
+                                                                   " (thickness not stated: tau = ln 2 assumed)")), **ss})
     if s.natural_target:
         payload["natural_target"] = True
     if s.kinematics == "inverse":
@@ -1406,15 +1574,54 @@ def _eval_status(payload: dict, spec_: dict) -> dict:
     return {"status": "not_selected", "e_range_MeV": None, "reason": f"not in {spec_['name']}"}
 
 
+def _ss_at_1mev(p: dict) -> float | None:
+    for c in p.get("normalization_components", []):
+        if c["group"].endswith("/self_shielding") and c.get("thickness_atoms_per_b"):
+            E, f = np.asarray(c["E_MeV"]), np.asarray(c["fraction_profile"])
+            return float(np.interp(np.log(1.0), np.log(E), f)) if E.size else None
+    return None
+
+
+def _thicker_samples(records) -> dict[str, str]:
+    """subentry -> reason, for sigma_tot sets of one entry and target with stated thickness whose self-shielding at
+    1 MeV exceeds the entry's thinnest set by more than elm_integral.THIN_PREFERRED_MIN_EXCESS (Kyle 12-10, F)."""
+    groups: dict = {}
+    for r in records:
+        p = r.payload
+        if p["sector"] != "neutron_total":
+            continue
+        v = _ss_at_1mev(p)
+        if v is not None:
+            groups.setdefault((p["EXFORAccessionNumber"][:5], tuple(r.target)), []).append((v, p))
+    out = {}
+    for (entry, t), rows in groups.items():
+        if len(rows) < 2:
+            continue
+        vmin, pmin = min(rows, key=lambda vp: vp[0])
+        for v, p in rows:
+            if v - vmin > D.THIN_PREFERRED_MIN_EXCESS:
+                out[p["EXFORAccessionNumber"]] = (
+                    f"thicker sample of entry {entry} ({p['sample_thickness']['atoms_per_b']:.4g} atoms/b; "
+                    f"self-shielding {100 * v:.1f} % at 1 MeV vs {100 * vmin:.1f} % for the thinner "
+                    f"{pmin['EXFORAccessionNumber']}): thin samples preferred in the resonance region (Kyle 12-10)")
+    return out
+
+
 def apply_selection(records) -> list[str]:
     """``payload["selection"]``: default_use (with reasons), review flags, evaluation-set membership. Returns lines
     for the curation log."""
     log = []
+    thick = _thicker_samples(records)
     for r in records:
         p = r.payload
         sub = p["EXFORAccessionNumber"]
         key = sub + (f"#{p['pointer']}" if p.get("pointer") else "")
         sel = {"default_use": True, "reasons": [], "flags": [], "evaluation_sets": {}}
+        if sub in thick:  # Kyle 12-10 (F): prefer thin samples in training
+            emax = D.SELF_SHIELDING_S[-1][0]
+            sel["default_use_e_range_MeV"] = [emax, None]
+            sel["reasons"].append(thick[sub])
+            log.append(f"thick sample {key} ({p['target']}): not used below {emax:g} MeV by default: {thick[sub]}")
         if p["sector"] == D.HOLDOUT_SECTOR:
             sel["default_use"] = "holdout_only"
             sel["reasons"].append("deformed actinide: hold-out / extrapolation only, never training (Kyle 12-09)")
@@ -1436,6 +1643,8 @@ def apply_selection(records) -> list[str]:
                                   "docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists")
         if sub in D.DEFAULT_USE_E_RANGE:  # review B item 9: a point range, applied by the reader
             (lo, hi), why = D.DEFAULT_USE_E_RANGE[sub]
+            prev = sel.get("default_use_e_range_MeV") or [None, None]
+            lo = max(v for v in (lo, prev[0]) if v is not None) if (lo, prev[0]) != (None, None) else None
             sel["default_use_e_range_MeV"] = [lo, hi]
             sel["reasons"].append(why)
             x = np.asarray(p["data"]["x"])
@@ -1463,19 +1672,35 @@ def apply_selection(records) -> list[str]:
             sel["default_use"] = False
             sel["reasons"].append(D.SET_ASIDE[sub])
             log.append(f"set aside {key} ({p['target']}): {D.SET_ASIDE[sub]}")
+        ic_ = p["composition"].get("isotope_coded")
+        if ic_ is not None:  # Kyle 12-10 (A): flag every isotope-coded record without a stated composition
+            sel["flags"].append(f"isotope_coded_no_stated_composition: {ic_['action']} ({ic_['source']}); "
+                                "docs/S4_ISOTOPE_CODED_REPORT.md")
+            if ic_["action"] == "superseded":
+                sel["default_use"] = False
+                sel["reasons"].append(f"superseded: {ic_['source']}")
+        corr = p["composition"].get("composition_corrected_by_authors")
+        if corr:
+            sel["flags"].append(f"composition_corrected_by_authors: {corr['source']}: '{corr['quote']}'")
+        det = (p.get("regions") or {}).get("limit_details") or {}
+        if det.get("default_use_from_MeV") is not None and p["sector"] == "neutron_total":  # Kyle 12-10 (I)
+            lo = det["default_use_from_MeV"]
+            old = sel.get("default_use_e_range_MeV") or [None, None]
+            sel["default_use_e_range_MeV"] = [max(lo, old[0]) if old[0] is not None else lo, old[1]]
+            sel["reasons"].append(f"low-energy default limit {lo:g} MeV ({det.get('default_use_reason', '')})")
         for k in (key, sub):
             if k in D.FLAGGED:
                 sel["flags"].append(D.FLAGGED[k])
                 log.append(f"flag {key} ({p['target']}): {D.FLAGGED[k]}")
                 break
         for spec_ in D.EVAL_SETS.values():  # 16O, 28Si (Kyle 12-10): labels as for 12C
-            if p["sector"] == "neutron_total" and tuple(r.target) == spec_["target"]:
+            if p["sector"] == "neutron_total" and tuple(r.target) in D.same_element_targets(spec_["target"]):
                 sel["evaluation_sets"][spec_["name"]] = st = _eval_status(p, spec_)
                 if sub in spec_["flags"]:
                     sel["flags"].append(spec_["flags"][sub])
                 if st["status"] != "not_selected":
                     log.append(f"{spec_['name']} {key} ({p['exfor']['author']} {p['exfor']['year']}): {st['status']}")
-        if p["sector"] == "neutron_total" and tuple(r.target) == D.C12:
+        if p["sector"] == "neutron_total" and tuple(r.target) in D.same_element_targets(D.C12):
             st = eval_12c_status(p)
             sel["evaluation_sets"][D.EVAL_12C] = st
             if st["status"] != "not_selected":
@@ -1495,7 +1720,7 @@ def curate_holdout() -> IntegralResult:
     from . import integral_report as R
 
     result = IntegralResult(D.HOLDOUT_SECTOR)
-    targets = list(D.HOLDOUT_TARGETS) + list(D.HOLDOUT_NATURAL_AS_ISOTOPE)
+    targets = list(D.HOLDOUT_TARGETS) + list(D.HOLDOUT_NATURAL_AS_ISOTOPE) + list(D.HOLDOUT_NATURAL_OWN_FILE)
     query_integral("neutron_total", targets, result)
     apply_exclusions(result)
     classify_errors(result)
@@ -1511,6 +1736,8 @@ def curate_holdout() -> IntegralResult:
             frac = {a: f for a, _, f in s.composition["isotopes"]}.get(A, 0.0)
             s.notes.append(f"measured on a natural {_symbol(s.nucleus[1])} target; treated as {A}"
                            f"{_symbol(s.nucleus[1])} ({frac:.2%} abundant; composition block gives the isotopes)")
+        elif s.nucleus in D.HOLDOUT_NATURAL_OWN_FILE:  # Kyle 12-10 (C): natural U in U_0
+            s.file_target, s.natural_target = s.nucleus, True
         else:
             s.file_target = s.nucleus
     keep = []
@@ -1523,6 +1750,7 @@ def curate_holdout() -> IntegralResult:
     for s in result.sets:
         m = (s.x >= D.HOLDOUT_E_MIN) & (s.x <= D.E_MAX)
         t = tuple(s.file_target)
+        t = D.HOLDOUT_NATURAL_OWN_FILE.get(t, t)  # the reference of a natural element: its dominant isotope's
         if s.subentry in D.HOLDOUT_EXCLUDED:
             result.excluded.append(f"{s.key} ({_label(t)}): {D.HOLDOUT_EXCLUDED[s.subentry]}")
             continue

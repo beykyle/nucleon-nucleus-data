@@ -46,7 +46,7 @@ def test_flagged_keys_match_records_and_carry_the_flag():
 
 def test_12c_evaluation_set():
     recs = {r["EXFORAccessionNumber"]: r for p, r in records(("neutron_total",), ("elm_light",))
-            if p.stem == "C_12"}
+            if p.stem in ("C_12", "C_0")}
     for sub in D.EVAL_12C_MEMBERS:
         assert recs[sub]["selection"]["evaluation_sets"][D.EVAL_12C]["status"] == "member", sub
     for sub, (rng, _) in D.EVAL_12C_SET_ASIDE.items():
@@ -73,13 +73,13 @@ def test_12c_evaluation_set():
     assert len(rules) >= 5  # the single-point 14 MeV and 40-190 MeV cyclotron groups are found
     # no record is both a member and set aside, and none outside 12C carries the set
     for p, r in records(("neutron_total",)):
-        if p.stem != "C_12":
+        if p.stem not in ("C_12", "C_0"):
             assert D.EVAL_12C not in r["selection"]["evaluation_sets"]
 
 
 def test_actinide_holdout():
     recs = list(records((D.HOLDOUT_SECTOR,), ("elm",)))
-    assert {p.stem for p, _ in recs} == {"Th_232", "U_238"}
+    assert {p.stem for p, _ in recs} <= {"Th_232", "U_238", "U_0"} and {"Th_232", "U_238"} <= {p.stem for p, _ in recs}
     subs = {r["EXFORAccessionNumber"] for _, r in recs}
     assert set(D.HOLDOUT_REFERENCE.values()) <= subs and {"13753029", "13753030"} <= subs
     assert not {s for s in subs if s.startswith("14825") and s not in D.HOLDOUT_REFERENCE.values()}  # no Np, 235U
@@ -150,8 +150,8 @@ def test_pn_high_energy_records_match_exfor():
 def test_16o_28si_evaluation_sets_and_pruitt_water_components():
     """Kyle 12-10: 16O / 28Si evaluation labels as for 12C; Pruitt water samples carry the entry and water terms."""
     for spec_ in D.EVAL_SETS.values():
-        stem = {(16, 8): "O_16", (28, 14): "Si_28"}[spec_["target"]]
-        recs = {r["EXFORAccessionNumber"]: r for p, r in records(("neutron_total",), ("elm_light",)) if p.stem == stem}
+        stem = {(16, 8): ("O_16", "O_0"), (28, 14): ("Si_28", "Si_0")}[spec_["target"]]
+        recs = {r["EXFORAccessionNumber"]: r for p, r in records(("neutron_total",), ("elm_light",)) if p.stem in stem}
         for sub in spec_["members"]:
             assert recs[sub]["selection"]["evaluation_sets"][spec_["name"]]["status"] == "member", sub
         for sub in spec_["set_aside"]:
@@ -165,7 +165,7 @@ def test_16o_28si_evaluation_sets_and_pruitt_water_components():
         if r["EXFORAccessionNumber"] in D.NORM_COMPONENTS:
             assert [c["group"] for c in comps] == ["14661", "14661/water"]
             assert comps[1]["fraction"] == D.WATER_TERM and r["selection"]["default_use"] is True
-        elif r["EXFORAccessionNumber"].startswith("14661"):  # water term pending Kyle: entry term only
+        elif r["EXFORAccessionNumber"].startswith("14661"):  # the other Pruitt targets: entry term only
             assert [c["group"] for c in comps] == ["14661"]
 
 
@@ -179,7 +179,8 @@ def test_pruitt_energy_systematic_and_run_configuration():
         if not r["EXFORAccessionNumber"].startswith("14661"):
             continue
         seen += 1
-        shape = [c for c in r["normalization_components"] if c["kind"] == "shape"]
+        shape = [c for c in r["normalization_components"] if c["group"].endswith("high_energy_drift")]
+        assert len(shape) == 1 and shape[0]["kind"] == "shape" and shape[0]["zero_mean"]
         assert len(shape) == 1 and shape[0]["fraction_at_E1"] == f1 and shape[0]["group"].endswith("/high_energy_drift")
         rc = r.get("run_configuration", {}).get("group", "14661/config_not_stated")
         assert shape[0]["group"] == f"{rc}/high_energy_drift"
@@ -188,9 +189,10 @@ def test_pruitt_energy_systematic_and_run_configuration():
 
 
 def test_review_c_interim_switches():
-    """Review C: 208Pb below 1.5 MeV not used by default; Pruitt water samples set aside; Harvey 13766 groups per
-    subentry; Finlay 13569012 hold-out shape-only at 3 %; 13569010 caveat flagged."""
-    (lo, hi), _ = D.DEFAULT_USE_E_RANGE_BY_TARGET[(208, 82)]
+    """Review C: 208Pb low energies not used by default (now the E_low table, 1.28 MeV); Pruitt water samples in
+    training (Kyle 12-10, D); Harvey 13766 groups per subentry; Finlay 13569012 hold-out shape-only at 3 %; 13569010
+    caveat flagged."""
+    lo = D.E_LOW_TABLE[(208, 82)][0]
     for p, r in records(("neutron_total",), ("elm",)):
         sub = r["EXFORAccessionNumber"]
         if p.stem == "Pb_208":
@@ -222,3 +224,42 @@ def test_c0136002_missing_stat_errors_rule():
     assert blank == list(angles) and "median" in rule and flag
     rel = [r[ie] / r[iy] for r in ds.data if r[ie]]
     assert len(rel) >= 2 and np.median(rel) > 0
+
+
+def test_kyle_1210_late_decisions_in_the_written_data():
+    """Kyle 12-10 (late): natural targets in X_0 files (C); Pruitt water in training with the 5 % water group (D);
+    zero-mean drift modes for Pruitt run configurations and the LANSCE analog family (E); thickness metadata and
+    thin-sample preference (F); the per-set low-energy systematic of Harvey 13732002 (H)."""
+    for path, r in records(("neutron_total", "proton_reaction", D.HOLDOUT_SECTOR)):
+        if r["target"].endswith("-0"):
+            assert path.stem.endswith("_0"), path
+        if r["composition"]["kind"] == "natural" and r["target"] not in ("Th-232",):
+            assert r["target"].endswith("-0"), (path, r["EXFORAccessionNumber"])
+    groups = {}
+    for path, r in records(("neutron_total", D.HOLDOUT_SECTOR)):
+        sub = r["EXFORAccessionNumber"]
+        assert "sample_thickness" in r and "source" in r["sample_thickness"], (path, sub)
+        for c in r["normalization_components"]:
+            if c["kind"] == "shape":
+                assert c.get("zero_mean") is True, (sub, c["group"])
+                groups.setdefault(c["group"], set()).add(sub[:5])
+        if sub in ("14661010", "14661009"):
+            assert r["selection"]["default_use"] is True
+            assert {c["group"]: c["fraction"] for c in r["normalization_components"] if c["kind"] == "scale"} == {
+                "14661": 0.01, "14661/water": 0.05}
+        if sub == "10342003":  # Perey thick natNi: not used in the resonance region
+            assert r["selection"]["default_use_e_range_MeV"][0] == D.SELF_SHIELDING_S[-1][0]
+        if sub == "13732002":
+            assert any(c["group"] == "13732002/low_energy" for c in r["normalization_components"])
+        assert all("high_energy_drift" not in x for x in r["error_model"].split(";") if "in y_err" in x
+                   and "not in y_err" not in x)
+    assert groups.get("lanl_analog/high_energy_drift") == {"13569", "13753"}
+    assert {g for g in groups if g.startswith("14661/")} >= {"14661/sn_o/high_energy_drift",
+                                                             "14661/ni_rh/high_energy_drift"}
+
+
+def test_resonance_table_from_ripl3_nook():
+    """Kyle 12-10 (J): D0 from RIPL-3 resonances0.dat at the pinned Nook commit; TALYS value kept for comparison."""
+    text = (spec.REPO_ROOT / D.RESONANCE_TABLE).read_text().splitlines()
+    assert "beykyle/nook commit 7a911c52ab" in text[0] and "resonances0.dat" in text[0]
+    assert text[1].split(",")[:5] == ["Z", "A", "D0_eV", "dD0_eV", "D0_talys_eV"]

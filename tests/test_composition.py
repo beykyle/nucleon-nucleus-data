@@ -25,11 +25,11 @@ def test_natural_weights_sum_to_one_and_threshold_is_recorded():
     assert w.isotopes[0][2] == pytest.approx(0.6 / 0.95) and "min_fraction" in w.note
 
 
-def test_library_default_keeps_every_isotope_and_calibration_default_is_one_percent():
+def test_library_default_keeps_every_isotope_and_calibration_default_is_0p1_percent():
     import inspect
 
     assert inspect.signature(C.weights).parameters["min_fraction"].default == 0.0
-    assert D.CALIBRATION_MIN_FRACTION == 0.01
+    assert D.CALIBRATION_MIN_FRACTION == 0.001  # Kyle 12-10 (I)
 
 
 def test_partial_listing_is_not_renormalised():
