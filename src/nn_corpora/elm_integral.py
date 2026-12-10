@@ -55,6 +55,12 @@ QUANTITY_REASONS = {
     "FCT": "multiplied by a factor (FCT)",
 }
 
+#: subentry -> reason: a quantity code outside ACCEPTED_QUANTITIES taken on an explicit decision
+QUANTITY_EXCEPTIONS: dict[str, str] = {
+    "E2616005": ("136Xe + p at 168 MeV/u (Sun et al., RIKEN), coded SIG,DERIV: sigma_R derived by the authors from "
+                 "their measured isotope-production cross sections; included by Kyle's decision 1 (12-09)"),
+}
+
 #: the (beam nucleus) entries of the inverse-kinematics sector (decision 1): de Vismes (GANIL), RIKEN B/Be/C/Li/Ne/F
 #: and 136Xe. Other inverse-kinematics data (TCC charge-changing, WID, D0643/E2012 at 800-900 MeV/u) are screened.
 INVERSE_ENTRIES: dict[str, str] = {

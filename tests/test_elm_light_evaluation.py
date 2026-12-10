@@ -10,13 +10,17 @@ from nn_corpora import elm_evaluation, elm_integral, elm_light, spec
 LIGHT = spec.DATA_DIR / "elm_light"
 SYMBOL = {6: "C", 8: "O", 10: "Ne", 12: "Mg", 14: "Si", 16: "S", 18: "Ar"}
 STEMS = {f"{SYMBOL[Z]}_{A}": (A, Z) for A, Z in spec.ELM_LIGHT_TARGETS}
+#: natural elements below the >= 90 % rule are kept with A = 0 since stage 4 (D-8: integral sectors, Mg_0)
+STEMS.update({f"{SYMBOL[Z]}_0": (0, Z) for Z in SYMBOL})
+#: rare-isotope beams on hydrogen (sector proton_reaction_inverse) are not ELM-light targets
+INVERSE = "proton_reaction_inverse"
 
 pytestmark = pytest.mark.skipif(not LIGHT.is_dir(), reason="data/elm_light not built")
 
 
 def _records(direct=False):
     for path in sorted(LIGHT.glob("*/*.json")):
-        if path.parent.name.endswith("_direct") != direct:
+        if path.parent.name == INVERSE or path.parent.name.endswith("_direct") != direct:
             continue
         for rec in json.loads(path.read_text()):
             yield path, rec
@@ -45,7 +49,8 @@ def test_drop_tables_have_reasons():
 # --- data ------------------------------------------------------------------------------------------------------------
 def test_files_are_light_targets():
     for path in LIGHT.glob("*/*.json"):
-        assert path.stem in STEMS, path
+        if path.parent.name != INVERSE:
+            assert path.stem in STEMS, path
 
 
 def test_records_carry_the_evaluation():
@@ -64,7 +69,7 @@ def test_natural_targets_only_where_one_isotope_dominates():
     dominant = {iso for iso, _ in spec.ELM_LIGHT_NATURAL.values()}
     for path, rec in _records():
         if rec.get("natural_target"):
-            assert STEMS[path.stem] in dominant, (path, rec["EXFORAccessionNumber"])
+            assert STEMS[path.stem] in dominant or STEMS[path.stem][0] == 0, (path, rec["EXFORAccessionNumber"])
             assert any("measured on a natural" in n for n in rec["notes"])
 
 
@@ -118,7 +123,12 @@ def test_direct_copies_mirror_the_curated_sectors():
         d = rec["data"]
         for k in ("y_measured", "compound_elastic", "ce_fraction_model", "y_err_before_compound"):
             assert len(d[k]) == len(d["x"]), (path, k)
-        assert np.all(np.isfinite(d["ce_fraction_model"])), (path, rec["EXFORAccessionNumber"])
+        # TALYS runs only at <= 50 MeV for sigma_R (decision 10); above, CE = 0 and the model fields are null
+        x = np.asarray(d["x"], dtype=float)
+        low = x <= 50.0 if path.parent.name == "proton_reaction_direct" else np.ones(x.size, bool)
+        f = np.array([np.nan if v is None else v for v in d["ce_fraction_model"]], dtype=float)
+        assert np.all(np.isfinite(f[low])), (path, rec["EXFORAccessionNumber"])
+        assert np.all(np.asarray(d["compound_elastic"], dtype=float)[~low] == 0.0), (path, rec["EXFORAccessionNumber"])
 
 
 def test_records_unique():

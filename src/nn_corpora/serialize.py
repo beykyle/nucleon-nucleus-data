@@ -39,6 +39,7 @@ EXPECTED_TYPES = {
     "proton_elastic": {"ECS_Rutherford"},
     "proton_ay": {"APower"},
     "proton_reaction": {"CS"},
+    "proton_reaction_inverse": {"CS"},
     # ELM sectors
     "elastic_diff_xs": {"ECS", "ECS_Rutherford"},
     "elastic_ay": {"APower"},
@@ -53,6 +54,7 @@ EXPECTED_UNITS = {
     "proton_elastic": {"no-dim"},
     "proton_ay": {"no-dim"},
     "proton_reaction": {"b"},
+    "proton_reaction_inverse": {"b"},
     "elastic_diff_xs": {"b/sr", "no-dim"},
     "elastic_ay": {"no-dim"},
     "charge_exchange": {"b/sr"},

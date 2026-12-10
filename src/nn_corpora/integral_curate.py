@@ -342,6 +342,8 @@ def read_set(sector: str, entry: str, subentry: str, pointer: str, nucleus, reac
         return None
     q = _quantity(member)
     why = _quantity_reason(q)
+    if why is not None and subentry in D.QUANTITY_EXCEPTIONS:
+        why = None
     if why is not None:
         result.screened.append((key, tlabel, why))
         return None
@@ -384,6 +386,8 @@ def read_set(sector: str, entry: str, subentry: str, pointer: str, nucleus, reac
     s.institute = bib["common"].get("INSTITUTE", "")
     s.facility = bib["common"].get("FACILITY", "")
     s.citation = _citation(entry)
+    if subentry in D.QUANTITY_EXCEPTIONS:
+        s.notes.append(f"quantity {','.join(q)} taken: {D.QUANTITY_EXCEPTIONS[subentry]}")
     return s
 
 
@@ -745,7 +749,8 @@ _ISO_PCT = re.compile(r"\b(\d{1,3})\s*-?\s*([A-Z][a-z]?)\s*(?:\(|:|=|to|is)?\s*(
                       r"percent)", re.I)
 _ENRICH_PCT = re.compile(r"enrich\w*\s*(?:to|in|of)?\s*(?:\w+\s+)?(\d+(?:\.\d+)?)\s*(?:%|per\s*-?\s*cent|percent)", re.I)
 _NATURAL = re.compile(r"natur|NAT=|radiogenic", re.I)
-_ENRICHED = re.compile(r"enrich|ENR=|isotopic(?:ally)?", re.I)
+#: not plain "isotopic": "natural isotopic composition" (22072001) is a natural sample
+_ENRICHED = re.compile(r"enrich|ENR=|isotopically (?:pure|separated|enriched)|separated isotope", re.I)
 _COMPOUND = re.compile(r"oxide|\b[A-Z][a-z]?\d?O\d\b|\bO2\b|H2O|water|D2O|CO2|carbonate|teflon|nitride|fluoride|"
                        r"chloride|zircaloy|alloy|compound|powder", re.I)
 NATURAL_SOURCE = None  # filled lazily: periodictable version and table
@@ -855,6 +860,12 @@ def assign_composition(result: IntegralResult) -> None:
             s.file_target, s.natural_target = (0, Z), True
         else:
             s.file_target = s.nucleus
+        if s.natural_target:
+            el = _symbol(Z)
+            iso = s.file_target
+            s.notes.append(f"measured on a natural {el} target" + (
+                f"; treated as {iso[0]}{el} (natural abundance >= 90 %; composition block gives the isotopes)"
+                if iso[0] else "; kept as the natural element (composition block gives the isotopes)"))
         if "recoded_from" in s.composition:
             result.repaired.append(f"{s.key}: EXFOR codes {A}{_symbol(Z)}, SAMPLE says natural: recoded as natural "
                                    f"{_symbol(Z)} (file {_label(s.file_target)})")
