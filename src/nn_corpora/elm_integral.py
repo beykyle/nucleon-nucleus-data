@@ -1268,6 +1268,8 @@ if NEWLY_READABLE_REVIEWED:
 # -- thin-preferred rule (fixed): stated thickness, used siblings only, energy overlap ----------------------------------
 #: a set is "thicker" when its STATED areal density exceeds that of a used, overlapping sibling by more than this ratio
 THIN_PREFERRED_MIN_RATIO = 1.10
+#: ... and the extra shielding at 1 MeV, (n - n_thin) x sigma(thin sibling, overlap) x s(1 MeV), exceeds
+#: THIN_PREFERRED_MIN_EXCESS (1 %): sigma only sizes the effect of the stated thickness difference
 #: thickness read by hand where the SAMPLE text misleads the parser (subentry -> sample_thickness block)
 THICKNESS_OVERRIDE: dict[str, dict] = {
     "20302008": {"atoms_per_b": round(1.0 / 9.984, 5), "all_atoms_per_b": [round(1.0 / 9.984, 5)],

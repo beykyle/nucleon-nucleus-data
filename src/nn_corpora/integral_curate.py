@@ -1613,15 +1613,26 @@ def _thicker_samples(records) -> dict[str, str]:
             continue
         groups.setdefault((p["EXFORAccessionNumber"][:5], tuple(r.target)), []).append((n, span, p))
     out = {}
+    s1 = float(_shielding_s(np.array([1.0]))[0])
     for (entry, t), rows in groups.items():
         for n, (a, b), p in rows:
-            thinner = [(n2, q) for n2, (a2, b2), q in rows
-                       if q is not p and n > D.THIN_PREFERRED_MIN_RATIO * n2 and min(b, b2) > max(a, a2)]
+            thinner = []
+            for n2, (a2, b2), q in rows:
+                lo, hi = max(a, a2), min(b, b2)
+                if q is p or n <= D.THIN_PREFERRED_MIN_RATIO * n2 or hi <= lo:
+                    continue
+                xq, yq = np.asarray(q["data"]["x"], float), np.asarray(q["data"]["y"], float)
+                k = (xq >= lo) & (xq <= hi)
+                sig = float(np.median(yq[k])) if k.any() else float(np.median(yq))
+                excess = (n - n2) * sig * s1  # extra shielding at 1 MeV from the stated thicknesses
+                if excess > D.THIN_PREFERRED_MIN_EXCESS:
+                    thinner.append((n2, q, excess))
             if thinner:
-                n2, q = min(thinner, key=lambda v: v[0])
+                n2, q, excess = min(thinner, key=lambda v: v[0])
                 out[p["EXFORAccessionNumber"]] = (
                     f"thicker sample of entry {entry} (stated {n:.4g} atoms/b vs {n2:.4g} for the used, overlapping "
-                    f"{q['EXFORAccessionNumber']}): thin samples preferred in the resonance region (Kyle 12-10)")
+                    f"{q['EXFORAccessionNumber']}; extra shielding ~{100 * excess:.1f} % at 1 MeV): thin samples "
+                    "preferred in the resonance region (Kyle 12-10)")
     return out
 
 

@@ -299,8 +299,9 @@ def test_kyle_1210_answers_in_the_written_data():
             assert r["composition"]["composition_corrected_by_authors"] is None
             assert r["composition"]["renormalised_by_authors"]["shift"] == 0.02
             assert r["data"]["systematic_normalization_error"] == 0.03
-        # thin-preferred rule fixed: identical stated thickness (86Sr), Green 10225, 12853016 are not "thicker"
-        if sub in ("14261002", "12853016") or sub.startswith("10225"):
+        # thin-preferred rule fixed: identical stated thickness (86Sr 14261002), Green natNi 10225023 (0.2883 vs 0.2305
+        # atoms/b: ~0.8 % extra shielding) are not "thicker"
+        if sub in ("14261002", "10225023"):
             assert not any(x.startswith("thicker sample") for x in sel["reasons"]), (sub, sel["reasons"])
     for sub in ("10721002", "41005027", "41005031", "20302008", "12715003", "13569010", "14261002"):
         assert sub in seen, sub

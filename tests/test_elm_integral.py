@@ -477,7 +477,7 @@ def test_thickness_overrides_and_thin_preferred_rule():
         def __init__(self, sub, n, x, use=True, rng=None):
             self.target = (86, 38)
             self.payload = {"sector": "neutron_total", "EXFORAccessionNumber": sub, "target": "Sr-86",
-                            "data": {"x": list(x)}, "sample_thickness": {"atoms_per_b": n},
+                            "data": {"x": list(x), "y": [7.0] * len(x)}, "sample_thickness": {"atoms_per_b": n},
                             "selection": {"default_use": use, "default_use_e_range_MeV": rng, "reasons": []}}
 
     x1, x2 = np.linspace(0.1, 2.0, 20), np.linspace(2.5, 3.2, 10)
@@ -488,7 +488,11 @@ def test_thickness_overrides_and_thin_preferred_rule():
     # no energy overlap in the resonance region: no preference
     assert ic._thicker_samples([R("10000002", 0.9, x1), R("10000003", 0.2, x2)]) == {}
     # used, overlapping, thinner: the thick one loses the resonance region
-    out = ic._thicker_samples([R("10000002", 0.9, x1), R("10000003", 0.2, x1)])
+    rows = [R("10000002", 0.9, x1), R("10000003", 0.2, x1), R("10000004", 0.25, x1)]
+    for r in rows:
+        r.payload["data"]["y"] = [3.5] * 20
+    out = ic._thicker_samples(rows)
+    # 0.9 vs 0.2 atoms/b at 3.5 b: 0.7 * 3.5 * 0.04 = 9.8 % extra shielding: thicker; 0.25 vs 0.2: 0.7 % < 1 %: kept
     assert list(out) == ["10000002"] and "stated 0.9" in out["10000002"]
 
 
