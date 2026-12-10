@@ -64,6 +64,9 @@ class ElmSectorResult:
             if items:
                 lines.append(f"  {label}")
                 lines.extend(f"    {i}" for i in items)
+        if UNPARSEABLE_ENTRIES:
+            lines.append("  left out of the query: exfor_tools cannot parse (UNPARSEABLE_ENTRIES)")
+            lines.extend(f"    {k}: {v}" for k, v in sorted(UNPARSEABLE_ENTRIES.items()))
         return "\n".join(lines)
 
 
@@ -81,13 +84,36 @@ def query_elastic(projectile: tuple[int, int], quantities: tuple[str, ...],
         "filter_kwargs": {"min_num_pts": min_num_pts, "allow_cos": True,
                           "filter_lab_angle": False},
     }
-    return {
-        target: exfor_curate.MultiQuantityReactionData(
-            Reaction(target=target, projectile=projectile, process="el"),
-            quantities=list(quantities), settings=settings, vocal=vocal,
-        )
-        for target in targets
-    }
+    return {target: _query_screened(Reaction(target=target, projectile=projectile, process="el"),
+                                    list(quantities), settings, vocal) for target in targets}
+
+
+#: entry -> error: entries exfor_tools cannot parse at all (its query raises for the whole reaction). With the fixed
+#: x4i3 index (Kyle's fork, item K) entries that x4i3 used to reject reach exfor_tools; one that still fails there is
+#: left out of the query (exfor_tools' ``disclude``) and listed here, instead of failing the sector
+UNPARSEABLE_ENTRIES: dict[str, str] = {}
+
+
+def _query_screened(reaction, quantities, settings, vocal):
+    """MultiQuantityReactionData, retried without any entry whose parse raises (recorded in UNPARSEABLE_ENTRIES)."""
+    import re
+
+    disclude = set(settings.get("disclude", ()))
+    while True:
+        try:
+            out = exfor_curate.MultiQuantityReactionData(reaction, quantities=quantities,
+                                                         settings={**settings, "disclude": sorted(disclude)},
+                                                         vocal=vocal)
+            for entries in out.data.values():  # ExforEntry (reattempt_parse) does not take disclude
+                entries.settings.pop("disclude", None)
+            out.settings = dict(settings)
+            return out
+        except Exception as e:  # noqa: BLE001 - exfor_tools re-raises "Error while parsing Entry: <entry>"
+            m = re.search(r"Error while parsing Entry: (\w+)", str(e))
+            if m is None or m.group(1) in disclude:
+                raise
+            disclude.add(m.group(1))
+            UNPARSEABLE_ENTRIES[m.group(1)] = f"{type(e.__cause__ or e).__name__}: {e.__cause__ or e}"
 
 
 def query_pn(targets, einc_range, ias_window: float, vocal: bool = False, ex_ias: dict | None = None) -> dict:
@@ -108,10 +134,9 @@ def query_pn(targets, einc_range, ias_window: float, vocal: bool = False, ex_ias
             "filter_kwargs": {"min_num_pts": 1, "allow_cos": True,
                               "filter_lab_angle": False},
         }
-        data[(A, Z)] = exfor_curate.MultiQuantityReactionData(
+        data[(A, Z)] = _query_screened(
             Reaction(target=(A, Z), projectile=(1, 1), product=(1, 0), residual=(A, Z + 1)),
-            quantities=["dXS/dA"], settings=settings, vocal=vocal,
-        )
+            ["dXS/dA"], settings, vocal)
     return data
 
 
