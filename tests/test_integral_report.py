@@ -51,3 +51,9 @@ def test_single_point_sets_can_be_duplicates():
     c = rec("C0000002", [40.0], [0.80])
     dup = R.duplicates([a, b, c])
     assert [(d["a"], d["b"]) for d in dup] == [("A0000002", "B0000002")]
+
+
+def test_one_point_inside_a_dense_set_is_not_a_duplicate():
+    x = np.linspace(5, 50, 20)
+    dense, single = rec("A0000002", x, 3 / np.sqrt(x)), rec("B0000002", [x[3]], [3 / np.sqrt(x[3])])
+    assert R.duplicates([dense, single]) == []

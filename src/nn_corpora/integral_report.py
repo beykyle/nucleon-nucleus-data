@@ -262,8 +262,9 @@ def duplicates(records: list[dict], min_matched: int = 3) -> list[dict]:
         for i, a in enumerate(ps):
             for b in ps[i + 1:]:
                 ia, ib = matched(a, b)
-                # single- and two-point sets (E2174002 = E2350003, review bug 4) need fewer common energies
-                need = max(1, min(min_matched, len(a["data"]["x"]), len(b["data"]["x"])))
+                # two sets of one or two points each (E2174002 = E2350003, review bug 4) need one common energy
+                few = len(a["data"]["x"]) <= 2 and len(b["data"]["x"]) <= 2
+                need = 1 if few else min_matched
                 if ia.size < need:
                     continue
                 same = np.abs(_arr(a, "y")[ia] / _arr(b, "y")[ib] - 1) <= IDENTICAL_RTOL

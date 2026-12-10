@@ -35,7 +35,7 @@ def test_every_record_has_a_selection_block():
 
 def test_flagged_keys_match_records_and_carry_the_flag():
     seen = {}
-    for _, r in records(("neutron_total",)):
+    for _, r in records():
         seen[r["EXFORAccessionNumber"]] = r
     for key, why in D.FLAGGED.items():
         assert key in seen, key

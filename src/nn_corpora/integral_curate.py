@@ -1334,6 +1334,7 @@ def curate_holdout() -> IntegralResult:
     for s in result.sets:
         s.sector = D.HOLDOUT_SECTOR
     assign_composition(result)
+    result.repaired = [r for r in result.repaired if "recoded as natural" not in r]  # written as the isotope below
     for s in result.sets:  # natural Th / U written as the isotope (>= 99 %)
         if s.nucleus in D.HOLDOUT_NATURAL_AS_ISOTOPE:
             s.file_target, s.natural_target = D.HOLDOUT_NATURAL_AS_ISOTOPE[s.nucleus], True

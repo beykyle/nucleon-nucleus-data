@@ -132,6 +132,12 @@ def test_cross_sections_are_positive(records):
             # a compound-elastic-corrected record may go negative where TALYS's CE exceeds the measurement (low
             # energy, resonances); it carries its ce_fraction for calibrations to cut on, and the measurement stays
             y = np.asarray(record["data"].get("y_measured", record["data"]["y"]))
+            if record.get("corpus") in ("elm", "elm_light") and record.get("sector", "").startswith(
+                    ("neutron_total", "proton_reaction")):
+                # the ELM integral curation keeps sigma_tot points <= 0 (transmission at resonance minima): dropping
+                # them biases energy averages upward (review of checkpoint a, 12-09); they must be finite
+                assert np.all(np.isfinite(y)), f"{path.name} {record['EXFORAccessionNumber']}"
+                continue
             assert np.all(y > 0), \
                 f"{path.name} {record['EXFORAccessionNumber']}: non-positive cross section"
 
