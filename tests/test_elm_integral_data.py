@@ -337,7 +337,11 @@ def test_review_1210_rebuild_in_the_written_data():
         for s in ("elastic_diff_xs", "elastic_diff_xs_direct"):
             for path in sorted((spec.DATA_DIR / c / s).glob("*.json")):
                 for r in json.loads(path.read_text()):
-                    if r["EXFORAccessionNumber"] in elm_light.LAB_FRAME_HOLDOUT:
+                    sub = r["EXFORAccessionNumber"]
+                    if sub in elm_light.LAB_FRAME_HOLDOUT:
                         assert r["selection"]["default_use"] is False
                         n += 1
-    assert n >= 36
+                    if sub.startswith("20007") or sub == "22075177":  # returned after the lab-frame fix (12-10)
+                        assert r.get("selection", {}).get("default_use", True) is not False, sub
+                        assert any("Jacobian" in x for x in r["notes"]), sub
+    assert n >= 5

@@ -620,13 +620,19 @@ def near_duplicates(records) -> list[tuple[str, str]]:
     return rows
 
 
-#: review of the x4i3-fix rebuild (12-10): newly readable angular sets in the LAB frame are held out of training
-#: (selection.default_use False) until the lab-frame handling is verified; angles and frames are not changed here
+#: review of the x4i3-fix rebuild (12-10): newly readable angular sets in the LAB frame were held out of training until
+#: the lab-frame handling was verified. After the Jacobian fix (12-10, build/s4/scripts_f/labholdout_check.py: log ratio
+#: to default-use sets of the same target at the same energy) Kyle's rule "if sane, return them to default use":
+#: 20007002-032 (12C n 0.5-2 MeV; vs 10394002 / 14784003 / 11214010 / 11269002 the cos-theta slope of the log ratio
+#: falls from ~+0.25 to ~+0.1, scatter from ~15 % to ~6 %) and 22075177 (12C n 14.1 MeV; median slope +0.33 -> +0.16)
+#: are returned. Still held out (not frame related, or not checkable):
 LAB_FRAME_HOLDOUT: dict[str, str] = {
-    **{f"20007{k:03d}": "12C n elastic 0.5-2 MeV, lab frame (newly readable with the x4i3 fix)" for k in range(2, 33)},
-    "22075177": "12C n elastic 14.1 MeV, lab frame (newly readable with the x4i3 fix)",
-    "22075202": "28Si n elastic 14.1 MeV, lab frame (newly readable with the x4i3 fix)",
-    **{f"E0823{k:03d}": "28Si p elastic 45-60 MeV, lab frame (newly readable with the x4i3 fix)" for k in range(3, 7)},
+    "22075202": ("28Si n elastic 14.1 MeV (newly readable with the x4i3 fix): after the lab-frame fix it still "
+                 "scatters by ~50 % (log ratio sd 0.55) and sits 20-35 % below the other 14 MeV 28Si sets; set quality, "
+                 "not the frame"),
+    **{f"E0823{k:03d}": ("28Si p elastic 45-60 MeV, lab frame (newly readable with the x4i3 fix): frame now handled, "
+                         "but no other 28Si(p,p) set within 3 % in energy to check it against")
+       for k in range(3, 7)},
 }
 
 
@@ -637,4 +643,4 @@ def mark_lab_frame_holdout(records) -> None:
         why = LAB_FRAME_HOLDOUT.get(p.get("EXFORAccessionNumber"))
         if why:
             p["selection"] = {"default_use": False, "reasons": [
-                f"{why}: held out until the lab-frame handling is verified (review 12-10)"], "flags": []}
+                f"{why} (review 12-10)"], "flags": []}
