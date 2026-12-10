@@ -33,6 +33,9 @@ dev = [
 
 [tool.uv.sources]
 exfor-tools = { path = "external/exfor_tools", editable = true }
+# Kyle's x4i3 fork (12-10): exfor_section.py multi-line rows read [0:66] (upstream [0:67] shifts every row of a
+# multi-line DATA / COMMON table one column; design section 10 X11), branch fix-multiline-row-columns
+x4i3 = { git = "https://github.com/beykyle/x4i3", rev = "a7cd216e50a3465b7b116590976c2109b158b4a8" }
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/nn_corpora"]
