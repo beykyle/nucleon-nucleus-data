@@ -5,6 +5,7 @@
  "max_fraction": 0.4,
  "point_cap": 100,
  "anchor_entries": [
+  "13735",
   "14269"
  ],
  "anchor_subentries": [
@@ -86,26 +87,26 @@
  "counts": {
   "elm/neutron_total": {
    "train": {
-    "groups": 99,
-    "records": 214,
-    "points": 179749
+    "groups": 91,
+    "records": 199,
+    "points": 89161
    },
    "holdout": {
     "groups": 38,
     "records": 88,
-    "points": 57605
+    "points": 50042
    }
   },
   "elm_light/neutron_total": {
    "train": {
-    "groups": 115,
-    "records": 168,
-    "points": 63081
+    "groups": 120,
+    "records": 180,
+    "points": 100891
    },
    "holdout": {
     "groups": 49,
-    "records": 94,
-    "points": 11293
+    "records": 91,
+    "points": 24429
    }
   },
   "elm_light/elastic_diff_xs": {
@@ -189,9 +190,9 @@
   },
   "elm/proton_reaction": {
    "train": {
-    "groups": 14,
-    "records": 40,
-    "points": 132
+    "groups": 17,
+    "records": 49,
+    "points": 144
    },
    "holdout": {
     "groups": 6,
@@ -225,44 +226,39 @@
   "elm/neutron_total/10277002",
   "elm/neutron_total/10277006",
   "elm/neutron_total/10524006",
-  "elm/neutron_total/11452011",
+  "elm/neutron_total/10721002",
   "elm/neutron_total/11452012",
   "elm/neutron_total/11452013",
-  "elm/neutron_total/11497030",
-  "elm/neutron_total/11794007",
-  "elm/neutron_total/11876002",
-  "elm/neutron_total/11876006",
-  "elm/neutron_total/11876010",
-  "elm/neutron_total/11876016",
-  "elm/neutron_total/12191006",
-  "elm/neutron_total/12191010",
   "elm/neutron_total/12524053",
+  "elm/neutron_total/13587003",
+  "elm/neutron_total/13587007",
+  "elm/neutron_total/13587008",
+  "elm/neutron_total/13587009",
+  "elm/neutron_total/13742002",
   "elm/neutron_total/14121002",
   "elm/neutron_total/14261003",
-  "elm/neutron_total/20435005",
-  "elm/neutron_total/23123002",
-  "elm/neutron_total/40075008#1",
   "elm/neutron_total/40302009",
-  "elm/neutron_total/40935005",
-  "elm/neutron_total/40935007",
-  "elm/neutron_total/40935008",
+  "elm/neutron_total/40617002",
+  "elm/neutron_total/40617005",
+  "elm/neutron_total/40617007",
   "elm/neutron_total/41005027",
   "elm/neutron_total/41005028",
   "elm/neutron_total/41005029",
   "elm/neutron_total/41005030",
   "elm/neutron_total/41005031",
-  "elm/neutron_total/41307003#1",
-  "elm/neutron_total/41307003#2",
-  "elm/neutron_total/41382008",
-  "elm/neutron_total/41517003",
-  "elm/neutron_total/41517005",
+  "elm/neutron_total/41311010",
+  "elm/proton_reaction/O0150002",
+  "elm/proton_reaction/O0150007",
+  "elm/proton_reaction/O0150008",
   "elm_light/neutron_total/11370002",
   "elm_light/neutron_total/11382002",
   "elm_light/neutron_total/14170002",
-  "elm_light/neutron_total/14661009",
-  "elm_light/neutron_total/14661010",
   "elm_light/neutron_total/20907022",
-  "elm_light/neutron_total/21171004"
+  "elm_light/neutron_total/22075221",
+  "elm_light/proton_reaction/F1165002",
+  "elm_light/proton_reaction/O0475002",
+  "elm_light/proton_reaction/O0732002",
+  "elm_light/proton_reaction/O0741003"
  ],
  "groups": {
   "10007": {
@@ -293,7 +289,7 @@
    "n_points": 311,
    "anchor": false,
    "targets": [
-    "28-14"
+    "0-14"
    ],
    "records": [
     "elm_light/neutron_total/10012006"
@@ -375,7 +371,7 @@
    "n_points": 2701,
    "anchor": false,
    "targets": [
-    "12-6"
+    "0-6"
    ],
    "records": [
     "elm_light/neutron_total/10033002"
@@ -412,22 +408,23 @@
    "anchor": false,
    "targets": [
     "0-12",
+    "0-14",
+    "0-16",
+    "0-20",
     "0-28",
     "0-38",
     "0-40",
     "0-42",
     "0-50",
     "0-56",
+    "0-6",
     "0-62",
+    "0-8",
     "0-82",
-    "12-6",
-    "16-8",
     "206-82",
     "208-82",
     "232-90",
     "238-92",
-    "28-14",
-    "32-16",
     "40-20"
    ],
    "records": [
@@ -463,15 +460,15 @@
    "n_points": 456,
    "anchor": false,
    "targets": [
-    "12-6"
+    "0-6"
    ],
    "records": [
     "elm_light/neutron_total/10050002"
    ]
   },
   "10069": {
-   "split": "train",
-   "why": "stratum neutron_total/heavy/0-10: hold-out share reached",
+   "split": "holdout",
+   "why": "stratum neutron_total/heavy/0-10: seeded draw",
    "stratum": [
     "neutron_total",
     "heavy",
@@ -497,7 +494,7 @@
    "n_points": 1535,
    "anchor": true,
    "targets": [
-    "28-14"
+    "0-14"
    ],
    "records": [
     "elm_light/neutron_total/10070002"
@@ -514,7 +511,7 @@
    "n_points": 1343,
    "anchor": true,
    "targets": [
-    "12-6"
+    "0-6"
    ],
    "records": [
     "elm_light/neutron_total/10122003"
@@ -528,7 +525,7 @@
     "Ca",
     "0-10"
    ],
-   "n_points": 1578,
+   "n_points": 1059,
    "anchor": false,
    "targets": [
     "40-20"
@@ -599,7 +596,7 @@
    "n_points": 720,
    "anchor": true,
    "targets": [
-    "16-8"
+    "0-8"
    ],
    "records": [
     "elm_light/neutron_total/10177002"
@@ -613,10 +610,10 @@
     "Ca",
     "0-10"
    ],
-   "n_points": 3536,
+   "n_points": 1904,
    "anchor": false,
    "targets": [
-    "40-20"
+    "0-20"
    ],
    "records": [
     "elm/neutron_total/10178002"
@@ -647,13 +644,13 @@
     "Zr-Sn",
     "0-10"
    ],
-   "n_points": 3874,
+   "n_points": 3812,
    "anchor": false,
    "targets": [
     "0-28",
     "0-40",
+    "0-6",
     "0-82",
-    "12-6",
     "90-40",
     "92-40"
    ],
@@ -685,9 +682,9 @@
    "anchor": false,
    "targets": [
     "0-12",
-    "12-6",
-    "16-8",
-    "28-14"
+    "0-14",
+    "0-6",
+    "0-8"
    ],
    "records": [
     "elm_light/neutron_total/10230003",
@@ -1098,7 +1095,7 @@
    "anchor": false,
    "targets": [
     "0-40",
-    "12-6",
+    "0-6",
     "90-40"
    ],
    "records": [
@@ -1115,7 +1112,7 @@
     "Ni-Sr",
     "0-10"
    ],
-   "n_points": 7316,
+   "n_points": 3636,
    "anchor": false,
    "targets": [
     "0-28"
@@ -1130,16 +1127,16 @@
    "why": "anchor (pinned to training)",
    "stratum": [
     "neutron_total",
-    "Ca",
+    "12C",
     "0-10"
    ],
-   "n_points": 8418,
+   "n_points": 6109,
    "anchor": true,
    "targets": [
-    "12-6",
-    "16-8",
-    "28-14",
-    "40-20"
+    "0-14",
+    "0-20",
+    "0-6",
+    "0-8"
    ],
    "records": [
     "elm/neutron_total/10377006",
@@ -1159,7 +1156,7 @@
    "n_points": 17,
    "anchor": false,
    "targets": [
-    "12-6"
+    "0-6"
    ],
    "records": [
     "elm_light/neutron_total/10379004",
@@ -1297,7 +1294,7 @@
    "n_points": 95,
    "anchor": false,
    "targets": [
-    "12-6"
+    "0-6"
    ],
    "records": [
     "elm_light/neutron_total/10395002"
@@ -1311,7 +1308,7 @@
     "Ni-Sr",
     "0-10"
    ],
-   "n_points": 3458,
+   "n_points": 2866,
    "anchor": false,
    "targets": [
     "0-28"
@@ -1395,6 +1392,7 @@
    "n_points": 483,
    "anchor": false,
    "targets": [
+    "0-6",
     "12-6"
    ],
    "records": [
@@ -3996,14 +3994,14 @@
    ]
   },
   "10593": {
-   "split": "train",
-   "why": "stratum neutron_total/Ni-Sr/0-10: hold-out share reached",
+   "split": "holdout",
+   "why": "stratum neutron_total/Ni-Sr/0-10: seeded draw",
    "stratum": [
     "neutron_total",
     "Ni-Sr",
     "0-10"
    ],
-   "n_points": 670,
+   "n_points": 131,
    "anchor": false,
    "targets": [
     "0-28"
@@ -4111,14 +4109,14 @@
    ]
   },
   "10639": {
-   "split": "train",
-   "why": "stratum neutron_total/Zr-Sn/0-10: hold-out share reached",
+   "split": "holdout",
+   "why": "stratum neutron_total/Zr-Sn/0-10: seeded draw",
    "stratum": [
     "neutron_total",
     "Zr-Sn",
     "0-10"
    ],
-   "n_points": 9159,
+   "n_points": 7802,
    "anchor": false,
    "targets": [
     "120-50"
@@ -4147,23 +4145,6 @@
     "elm_light/elastic_diff_xs/10697003@26",
     "elm_light/elastic_diff_xs/10697004@20",
     "elm_light/elastic_diff_xs/10697004@26"
-   ]
-  },
-  "10721": {
-   "split": "train",
-   "why": "stratum neutron_total/Ca/0-10: hold-out share reached",
-   "stratum": [
-    "neutron_total",
-    "Ca",
-    "0-10"
-   ],
-   "n_points": 7709,
-   "anchor": false,
-   "targets": [
-    "40-20"
-   ],
-   "records": [
-    "elm/neutron_total/10721002"
    ]
   },
   "10729": {
@@ -4208,6 +4189,24 @@
     "elm/elastic_diff_xs/10770004@2.52",
     "elm/elastic_diff_xs/10770014@2.75",
     "elm/elastic_diff_xs/10770016@2.75"
+   ]
+  },
+  "10791": {
+   "split": "holdout",
+   "why": "stratum neutron_total/light/0-10: seeded draw",
+   "stratum": [
+    "neutron_total",
+    "light",
+    "0-10"
+   ],
+   "n_points": 10785,
+   "anchor": false,
+   "targets": [
+    "0-12"
+   ],
+   "records": [
+    "elm_light/neutron_total/10791002",
+    "elm_light/neutron_total/10791010"
    ]
   },
   "10808": {
@@ -4358,7 +4357,7 @@
    "n_points": 280,
    "anchor": true,
    "targets": [
-    "12-6"
+    "0-6"
    ],
    "records": [
     "elm_light/neutron_total/10888004"
@@ -4372,7 +4371,7 @@
     "heavy",
     "0-10"
    ],
-   "n_points": 21940,
+   "n_points": 11009,
    "anchor": false,
    "targets": [
     "206-82"
@@ -4392,7 +4391,7 @@
    "n_points": 33,
    "anchor": false,
    "targets": [
-    "12-6"
+    "0-6"
    ],
    "records": [
     "elm_light/neutron_total/10935010"
@@ -4428,7 +4427,7 @@
    "n_points": 5,
    "anchor": false,
    "targets": [
-    "12-6"
+    "0-6"
    ],
    "records": [
     "elm_light/neutron_total/11031003"
@@ -4446,16 +4445,16 @@
    "anchor": false,
    "targets": [
     "0-12",
+    "0-16",
+    "0-20",
     "0-28",
     "0-38",
     "0-42",
     "0-50",
     "0-56",
-    "0-82",
-    "12-6",
-    "16-8",
-    "32-16",
-    "40-20"
+    "0-6",
+    "0-8",
+    "0-82"
    ],
    "records": [
     "elm/neutron_total/11039016",
@@ -4483,8 +4482,8 @@
    "anchor": false,
    "targets": [
     "0-40",
-    "0-82",
-    "12-6"
+    "0-6",
+    "0-82"
    ],
    "records": [
     "elm/neutron_total/11041007",
@@ -4503,7 +4502,7 @@
    "n_points": 47,
    "anchor": false,
    "targets": [
-    "12-6"
+    "0-6"
    ],
    "records": [
     "elm_light/neutron_total/11048010"
@@ -4520,8 +4519,8 @@
    "n_points": 2,
    "anchor": false,
    "targets": [
-    "12-6",
-    "16-8"
+    "0-6",
+    "0-8"
    ],
    "records": [
     "elm_light/neutron_total/11053004",
@@ -4544,9 +4543,9 @@
     "0-40",
     "0-42",
     "0-50",
-    "0-82",
-    "12-6",
-    "16-8"
+    "0-6",
+    "0-8",
+    "0-82"
    ],
    "records": [
     "elm/neutron_total/11057013",
@@ -4570,7 +4569,7 @@
    "n_points": 1,
    "anchor": false,
    "targets": [
-    "12-6"
+    "0-6"
    ],
    "records": [
     "elm_light/neutron_total/11059003"
@@ -4587,12 +4586,12 @@
    "n_points": 48,
    "anchor": false,
    "targets": [
+    "0-14",
+    "0-16",
     "0-40",
-    "0-82",
-    "12-6",
-    "16-8",
-    "28-14",
-    "32-16"
+    "0-6",
+    "0-8",
+    "0-82"
    ],
    "records": [
     "elm/neutron_total/11060010",
@@ -4615,10 +4614,10 @@
    "n_points": 6,
    "anchor": false,
    "targets": [
+    "0-14",
     "0-40",
-    "0-82",
-    "12-6",
-    "28-14"
+    "0-6",
+    "0-82"
    ],
    "records": [
     "elm/neutron_total/11068011",
@@ -4639,9 +4638,9 @@
    "anchor": false,
    "targets": [
     "0-12",
-    "12-6",
-    "16-8",
-    "32-16"
+    "0-16",
+    "0-6",
+    "0-8"
    ],
    "records": [
     "elm_light/neutron_total/11074008",
@@ -4661,27 +4660,27 @@
    "n_points": 1,
    "anchor": false,
    "targets": [
-    "12-6"
+    "0-6"
    ],
    "records": [
     "elm_light/neutron_total/11080003"
    ]
   },
   "11081": {
-   "split": "holdout",
-   "why": "stratum neutron_total/heavy/30-80: seeded draw",
+   "split": "train",
+   "why": "stratum neutron_total/light/30-80: hold-out share reached",
    "stratum": [
     "neutron_total",
-    "heavy",
+    "light",
     "30-80"
    ],
    "n_points": 8,
    "anchor": false,
    "targets": [
-    "0-82",
-    "12-6",
-    "16-8",
-    "40-18"
+    "0-18",
+    "0-6",
+    "0-8",
+    "0-82"
    ],
    "records": [
     "elm/neutron_total/11081011",
@@ -4701,10 +4700,10 @@
    "n_points": 32,
    "anchor": false,
    "targets": [
-    "0-82",
-    "12-6",
-    "16-8",
-    "28-14"
+    "0-14",
+    "0-6",
+    "0-8",
+    "0-82"
    ],
    "records": [
     "elm/neutron_total/11088013",
@@ -4724,8 +4723,8 @@
    "n_points": 188,
    "anchor": false,
    "targets": [
-    "12-6",
-    "16-8"
+    "0-6",
+    "0-8"
    ],
    "records": [
     "elm_light/neutron_total/11093006",
@@ -4733,18 +4732,18 @@
    ]
   },
   "11106": {
-   "split": "holdout",
-   "why": "stratum neutron_total/Ca/0-10: seeded draw",
+   "split": "train",
+   "why": "stratum neutron_total/light/0-10: hold-out share reached",
    "stratum": [
     "neutron_total",
-    "Ca",
+    "light",
     "0-10"
    ],
    "n_points": 25,
    "anchor": false,
    "targets": [
-    "20-10",
-    "40-18"
+    "0-10",
+    "0-18"
    ],
    "records": [
     "elm_light/neutron_total/11106003",
@@ -4763,15 +4762,15 @@
    "anchor": false,
    "targets": [
     "0-12",
+    "0-14",
+    "0-20",
     "0-28",
     "0-40",
     "0-42",
     "0-50",
-    "0-82",
-    "12-6",
-    "16-8",
-    "28-14",
-    "40-20"
+    "0-6",
+    "0-8",
+    "0-82"
    ],
    "records": [
     "elm/neutron_total/11108014",
@@ -4836,11 +4835,11 @@
    "anchor": false,
    "targets": [
     "0-12",
+    "0-14",
+    "0-16",
     "0-42",
     "0-50",
-    "0-82",
-    "28-14",
-    "32-16"
+    "0-82"
    ],
    "records": [
     "elm/neutron_total/11136021",
@@ -4862,8 +4861,8 @@
    "n_points": 2,
    "anchor": false,
    "targets": [
-    "12-6",
-    "16-8"
+    "0-6",
+    "0-8"
    ],
    "records": [
     "elm_light/neutron_total/11138003",
@@ -4881,7 +4880,7 @@
    "n_points": 12,
    "anchor": false,
    "targets": [
-    "12-6"
+    "0-6"
    ],
    "records": [
     "elm_light/neutron_total/11140003"
@@ -4898,7 +4897,7 @@
    "n_points": 4,
    "anchor": false,
    "targets": [
-    "12-6"
+    "0-6"
    ],
    "records": [
     "elm_light/neutron_total/11141003"
@@ -4915,7 +4914,7 @@
    "n_points": 4,
    "anchor": false,
    "targets": [
-    "16-8"
+    "0-8"
    ],
    "records": [
     "elm_light/neutron_total/11142005"
@@ -4934,9 +4933,9 @@
    "targets": [
     "0-12",
     "0-50",
-    "0-82",
-    "12-6",
-    "16-8"
+    "0-6",
+    "0-8",
+    "0-82"
    ],
    "records": [
     "elm/neutron_total/11146013",
@@ -4957,8 +4956,8 @@
    "n_points": 14,
    "anchor": false,
    "targets": [
-    "12-6",
-    "16-8"
+    "0-6",
+    "0-8"
    ],
    "records": [
     "elm_light/neutron_total/11151003",
@@ -4981,8 +4980,8 @@
     "0-40",
     "0-42",
     "0-50",
-    "0-82",
-    "12-6"
+    "0-6",
+    "0-82"
    ],
    "records": [
     "elm/neutron_total/11155014",
@@ -5006,9 +5005,9 @@
    "anchor": false,
    "targets": [
     "0-50",
-    "0-82",
-    "12-6",
-    "16-8"
+    "0-6",
+    "0-8",
+    "0-82"
    ],
    "records": [
     "elm/neutron_total/11174013",
@@ -5029,9 +5028,9 @@
    "anchor": false,
    "targets": [
     "0-50",
-    "0-82",
-    "12-6",
-    "16-8"
+    "0-6",
+    "0-8",
+    "0-82"
    ],
    "records": [
     "elm/neutron_total/11175010",
@@ -5052,9 +5051,9 @@
    "anchor": false,
    "targets": [
     "0-50",
-    "0-82",
-    "12-6",
-    "16-8"
+    "0-6",
+    "0-8",
+    "0-82"
    ],
    "records": [
     "elm/neutron_total/11176008",
@@ -5075,8 +5074,8 @@
    "anchor": false,
    "targets": [
     "0-50",
-    "0-82",
-    "12-6"
+    "0-6",
+    "0-82"
    ],
    "records": [
     "elm/neutron_total/11177006",
@@ -5095,8 +5094,8 @@
    "n_points": 2,
    "anchor": false,
    "targets": [
-    "0-82",
-    "12-6"
+    "0-6",
+    "0-82"
    ],
    "records": [
     "elm/neutron_total/11178007",
@@ -5177,7 +5176,7 @@
    "n_points": 35,
    "anchor": false,
    "targets": [
-    "12-6"
+    "0-6"
    ],
    "records": [
     "elm_light/neutron_total/11221003"
@@ -5211,7 +5210,7 @@
    "n_points": 2,
    "anchor": false,
    "targets": [
-    "12-6"
+    "0-6"
    ],
    "records": [
     "elm_light/neutron_total/11244004"
@@ -5228,8 +5227,8 @@
    "n_points": 986,
    "anchor": false,
    "targets": [
-    "12-6",
-    "16-8"
+    "0-6",
+    "0-8"
    ],
    "records": [
     "elm_light/neutron_total/11256010",
@@ -5303,7 +5302,7 @@
    "n_points": 812,
    "anchor": false,
    "targets": [
-    "12-6"
+    "0-6"
    ],
    "records": [
     "elm_light/neutron_total/11284002",
@@ -5438,6 +5437,7 @@
    "n_points": 111,
    "anchor": false,
    "targets": [
+    "0-6",
     "12-6"
    ],
    "records": [
@@ -5466,11 +5466,11 @@
    "n_points": 24,
    "anchor": false,
    "targets": [
+    "0-20",
     "0-56",
+    "0-6",
     "0-62",
-    "0-82",
-    "12-6",
-    "40-20"
+    "0-82"
    ],
    "records": [
     "elm/neutron_total/11320003",
@@ -5542,7 +5542,7 @@
    "n_points": 660,
    "anchor": false,
    "targets": [
-    "12-6"
+    "0-6"
    ],
    "records": [
     "elm_light/neutron_total/11326002"
@@ -5550,21 +5550,19 @@
   },
   "11327": {
    "split": "train",
-   "why": "stratum neutron_total/Ca/0-10: hold-out share reached",
+   "why": "stratum neutron_total/heavy/0-10: hold-out share reached",
    "stratum": [
     "neutron_total",
-    "Ca",
+    "heavy",
     "0-10"
    ],
-   "n_points": 410,
+   "n_points": 248,
    "anchor": false,
    "targets": [
     "0-82",
-    "12-6",
-    "40-20"
+    "12-6"
    ],
    "records": [
-    "elm/neutron_total/11327003",
     "elm/neutron_total/11327006",
     "elm_light/neutron_total/11327002"
    ]
@@ -5580,7 +5578,7 @@
    "n_points": 27,
    "anchor": false,
    "targets": [
-    "12-6"
+    "0-6"
    ],
    "records": [
     "elm_light/neutron_total/11338002"
@@ -5614,6 +5612,7 @@
    "n_points": 89,
    "anchor": false,
    "targets": [
+    "0-8",
     "16-8"
    ],
    "records": [
@@ -5637,7 +5636,7 @@
    "n_points": 730,
    "anchor": false,
    "targets": [
-    "12-6"
+    "0-6"
    ],
    "records": [
     "elm_light/neutron_total/11353002"
@@ -5673,7 +5672,7 @@
    "n_points": 5,
    "anchor": false,
    "targets": [
-    "40-20"
+    "0-20"
    ],
    "records": [
     "elm/neutron_total/11377006"
@@ -5690,7 +5689,7 @@
    "n_points": 4,
    "anchor": false,
    "targets": [
-    "40-20"
+    "0-20"
    ],
    "records": [
     "elm/neutron_total/11378004"
@@ -5711,23 +5710,6 @@
    ],
    "records": [
     "elm_light/elastic_diff_xs/11383002@14.1"
-   ]
-  },
-  "11386": {
-   "split": "train",
-   "why": "stratum neutron_total/Ni-Sr/0-10: hold-out share reached",
-   "stratum": [
-    "neutron_total",
-    "Ni-Sr",
-    "0-10"
-   ],
-   "n_points": 7,
-   "anchor": false,
-   "targets": [
-    "0-28"
-   ],
-   "records": [
-    "elm/neutron_total/11386009"
    ]
   },
   "11388": {
@@ -5984,20 +5966,22 @@
     "light",
     "0-10"
    ],
-   "n_points": 1756,
+   "n_points": 1920,
    "anchor": false,
    "targets": [
     "0-12",
+    "0-14",
+    "0-16",
     "0-40",
     "0-50",
     "0-82",
-    "28-14",
-    "32-16"
+    "206-82"
    ],
    "records": [
     "elm/neutron_total/11497016",
     "elm/neutron_total/11497021",
     "elm/neutron_total/11497028",
+    "elm/neutron_total/11497030",
     "elm_light/neutron_total/11497002",
     "elm_light/neutron_total/11497004",
     "elm_light/neutron_total/11497005"
@@ -6085,8 +6069,8 @@
    "anchor": false,
    "targets": [
     "0-12",
-    "0-82",
-    "40-20"
+    "0-20",
+    "0-82"
    ],
    "records": [
     "elm/neutron_total/11522004",
@@ -6182,8 +6166,8 @@
    ]
   },
   "11572": {
-   "split": "train",
-   "why": "stratum neutron_total/Ni-Sr/0-10: hold-out share reached",
+   "split": "holdout",
+   "why": "stratum neutron_total/Ni-Sr/0-10: seeded draw",
    "stratum": [
     "neutron_total",
     "Ni-Sr",
@@ -6192,29 +6176,12 @@
    "n_points": 2,
    "anchor": false,
    "targets": [
-    "0-28",
-    "32-16"
+    "0-16",
+    "0-28"
    ],
    "records": [
     "elm/neutron_total/11572020",
     "elm_light/neutron_total/11572005"
-   ]
-  },
-  "11575": {
-   "split": "holdout",
-   "why": "stratum neutron_total/heavy/0-10: seeded draw",
-   "stratum": [
-    "neutron_total",
-    "heavy",
-    "0-10"
-   ],
-   "n_points": 132,
-   "anchor": false,
-   "targets": [
-    "206-82"
-   ],
-   "records": [
-    "elm/neutron_total/11575017"
    ]
   },
   "11579": {
@@ -6248,10 +6215,27 @@
    "n_points": 100,
    "anchor": false,
    "targets": [
-    "32-16"
+    "0-16"
    ],
    "records": [
     "elm_light/neutron_total/11584002"
+   ]
+  },
+  "11599": {
+   "split": "holdout",
+   "why": "stratum neutron_total/heavy/0-10: seeded draw",
+   "stratum": [
+    "neutron_total",
+    "heavy",
+    "0-10"
+   ],
+   "n_points": 3,
+   "anchor": false,
+   "targets": [
+    "0-82"
+   ],
+   "records": [
+    "elm/neutron_total/11599047"
    ]
   },
   "11611": {
@@ -6282,7 +6266,7 @@
    "n_points": 7,
    "anchor": false,
    "targets": [
-    "40-20"
+    "0-20"
    ],
    "records": [
     "elm/neutron_total/11612003"
@@ -6299,10 +6283,10 @@
    "n_points": 4,
    "anchor": false,
    "targets": [
+    "0-20",
     "0-38",
     "0-40",
-    "0-42",
-    "40-20"
+    "0-42"
    ],
    "records": [
     "elm/neutron_total/11617008",
@@ -6322,15 +6306,15 @@
    "n_points": 208,
    "anchor": false,
    "targets": [
-    "40-20"
+    "0-20"
    ],
    "records": [
     "elm/neutron_total/11618006"
    ]
   },
   "11621": {
-   "split": "train",
-   "why": "stratum neutron_total/heavy/0-10: hold-out share reached",
+   "split": "holdout",
+   "why": "stratum neutron_total/heavy/0-10: seeded draw",
    "stratum": [
     "neutron_total",
     "heavy",
@@ -6339,9 +6323,9 @@
    "n_points": 3,
    "anchor": false,
    "targets": [
+    "0-20",
     "0-42",
-    "0-56",
-    "40-20"
+    "0-56"
    ],
    "records": [
     "elm/neutron_total/11621004",
@@ -6364,23 +6348,6 @@
    ],
    "records": [
     "elm/elastic_diff_xs/11637079@1"
-   ]
-  },
-  "11732": {
-   "split": "train",
-   "why": "stratum neutron_total/Ni-Sr/0-10: hold-out share reached",
-   "stratum": [
-    "neutron_total",
-    "Ni-Sr",
-    "0-10"
-   ],
-   "n_points": 2,
-   "anchor": false,
-   "targets": [
-    "0-28"
-   ],
-   "records": [
-    "elm/neutron_total/11732004"
    ]
   },
   "11733": {
@@ -6410,7 +6377,7 @@
     "Zr-Sn",
     "0-10"
    ],
-   "n_points": 92,
+   "n_points": 85,
    "anchor": false,
    "targets": [
     "0-42",
@@ -6422,23 +6389,6 @@
     "elm/neutron_total/11781013"
    ]
   },
-  "11788": {
-   "split": "holdout",
-   "why": "stratum neutron_total/heavy/0-10: seeded draw",
-   "stratum": [
-    "neutron_total",
-    "heavy",
-    "0-10"
-   ],
-   "n_points": 5,
-   "anchor": false,
-   "targets": [
-    "0-82"
-   ],
-   "records": [
-    "elm/neutron_total/11788035"
-   ]
-  },
   "11794": {
    "split": "train",
    "why": "stratum neutron_total/heavy/10-30: hold-out share reached",
@@ -6447,13 +6397,15 @@
     "heavy",
     "10-30"
    ],
-   "n_points": 1,
+   "n_points": 2,
    "anchor": false,
    "targets": [
-    "0-82"
+    "0-82",
+    "206-82"
    ],
    "records": [
-    "elm/neutron_total/11794004"
+    "elm/neutron_total/11794004",
+    "elm/neutron_total/11794007"
    ]
   },
   "11904": {
@@ -6484,6 +6436,7 @@
    "n_points": 20,
    "anchor": false,
    "targets": [
+    "0-6",
     "12-6"
    ],
    "records": [
@@ -6522,7 +6475,7 @@
     "heavy",
     "0-10"
    ],
-   "n_points": 83,
+   "n_points": 78,
    "anchor": false,
    "targets": [
     "0-82"
@@ -6549,22 +6502,20 @@
    ]
   },
   "12227": {
-   "split": "train",
-   "why": "stratum neutron_total/Ni-Sr/0-10: hold-out share reached",
+   "split": "holdout",
+   "why": "stratum neutron_total/Ni-Sr/0-10: seeded draw",
    "stratum": [
     "neutron_total",
     "Ni-Sr",
     "0-10"
    ],
-   "n_points": 54,
+   "n_points": 9,
    "anchor": false,
    "targets": [
     "0-28"
    ],
    "records": [
-    "elm/neutron_total/12227004",
-    "elm/neutron_total/12227007",
-    "elm/neutron_total/12227010"
+    "elm/neutron_total/12227004"
    ]
   },
   "12524": {
@@ -6579,18 +6530,18 @@
    "anchor": false,
    "targets": [
     "0-12",
+    "0-14",
+    "0-16",
+    "0-20",
     "0-28",
     "0-38",
     "0-40",
     "0-42",
     "0-50",
     "0-56",
-    "0-82",
-    "12-6",
-    "16-8",
-    "28-14",
-    "32-16",
-    "40-20"
+    "0-6",
+    "0-8",
+    "0-82"
    ],
    "records": [
     "elm/neutron_total/12524018",
@@ -6621,7 +6572,7 @@
    "n_points": 10,
    "anchor": false,
    "targets": [
-    "12-6"
+    "0-6"
    ],
    "records": [
     "elm_light/neutron_total/12640003"
@@ -6638,8 +6589,8 @@
    "n_points": 3,
    "anchor": false,
    "targets": [
-    "12-6",
-    "16-8"
+    "0-6",
+    "0-8"
    ],
    "records": [
     "elm_light/neutron_total/12641004",
@@ -6657,7 +6608,7 @@
    "n_points": 6,
    "anchor": false,
    "targets": [
-    "12-6"
+    "0-6"
    ],
    "records": [
     "elm_light/neutron_total/12644002"
@@ -6726,7 +6677,7 @@
    "n_points": 3,
    "anchor": false,
    "targets": [
-    "12-6"
+    "0-6"
    ],
    "records": [
     "elm_light/neutron_total/12715003"
@@ -6823,12 +6774,12 @@
     "Zr-Sn",
     "0-10"
    ],
-   "n_points": 235,
+   "n_points": 220,
    "anchor": false,
    "targets": [
+    "0-6",
     "116-50",
     "118-50",
-    "12-6",
     "120-50",
     "122-50",
     "124-50"
@@ -6870,8 +6821,8 @@
    "n_points": 15,
    "anchor": false,
    "targets": [
-    "0-82",
-    "12-6"
+    "0-6",
+    "0-82"
    ],
    "records": [
     "elm/neutron_total/12839007",
@@ -6904,16 +6855,15 @@
     "Zr-Sn",
     "0-10"
    ],
-   "n_points": 443,
+   "n_points": 432,
    "anchor": true,
    "targets": [
     "0-40",
     "0-42",
     "0-50",
-    "12-6"
+    "0-6"
    ],
    "records": [
-    "elm/neutron_total/12853012",
     "elm/neutron_total/12853013",
     "elm/neutron_total/12853014",
     "elm/neutron_total/12853015",
@@ -6995,14 +6945,14 @@
    "n_points": 4257,
    "anchor": true,
    "targets": [
+    "0-14",
+    "0-20",
     "0-28",
     "0-42",
     "0-50",
-    "0-82",
-    "12-6",
-    "16-8",
-    "28-14",
-    "40-20"
+    "0-6",
+    "0-8",
+    "0-82"
    ],
    "records": [
     "elm/neutron_total/12882007",
@@ -7013,6 +6963,23 @@
     "elm_light/neutron_total/12882003",
     "elm_light/neutron_total/12882004",
     "elm_light/neutron_total/12882006"
+   ]
+  },
+  "12886": {
+   "split": "holdout",
+   "why": "stratum neutron_total/light/0-10: seeded draw",
+   "stratum": [
+    "neutron_total",
+    "light",
+    "0-10"
+   ],
+   "n_points": 1799,
+   "anchor": false,
+   "targets": [
+    "34-16"
+   ],
+   "records": [
+    "elm_light/neutron_total/12886002"
    ]
   },
   "12890": {
@@ -7080,8 +7047,8 @@
    "n_points": 4,
    "anchor": false,
    "targets": [
-    "12-6",
-    "40-20"
+    "0-20",
+    "0-6"
    ],
    "records": [
     "elm/neutron_total/12916003",
@@ -7154,7 +7121,7 @@
     "Zr-Sn",
     "0-10"
    ],
-   "n_points": 29132,
+   "n_points": 1063,
    "anchor": false,
    "targets": [
     "0-40"
@@ -7186,23 +7153,6 @@
     "elm_light/elastic_diff_xs/12944002@22",
     "elm_light/elastic_diff_xs/12944002@24",
     "elm_light/elastic_diff_xs/12944002@26"
-   ]
-  },
-  "12955": {
-   "split": "train",
-   "why": "stratum neutron_total/Ca/0-10: hold-out share reached",
-   "stratum": [
-    "neutron_total",
-    "Ca",
-    "0-10"
-   ],
-   "n_points": 250,
-   "anchor": false,
-   "targets": [
-    "48-20"
-   ],
-   "records": [
-    "elm/neutron_total/12955004"
    ]
   },
   "12962": {
@@ -7373,7 +7323,7 @@
    "n_points": 7,
    "anchor": false,
    "targets": [
-    "12-6"
+    "0-6"
    ],
    "records": [
     "elm_light/neutron_total/13038003"
@@ -7390,7 +7340,7 @@
    "n_points": 1,
    "anchor": false,
    "targets": [
-    "32-16"
+    "0-16"
    ],
    "records": [
     "elm_light/neutron_total/13050006"
@@ -7449,7 +7399,7 @@
     "Zr-Sn",
     "0-10"
    ],
-   "n_points": 4751,
+   "n_points": 3701,
    "anchor": false,
    "targets": [
     "122-50"
@@ -7533,16 +7483,16 @@
   },
   "13501": {
    "split": "train",
-   "why": "stratum neutron_total/Ca/0-10: hold-out share reached",
+   "why": "stratum neutron_total/light/0-10: hold-out share reached",
    "stratum": [
     "neutron_total",
-    "Ca",
+    "light",
     "0-10"
    ],
    "n_points": 4045,
    "anchor": false,
    "targets": [
-    "40-18"
+    "0-18"
    ],
    "records": [
     "elm_light/neutron_total/13501002",
@@ -7638,7 +7588,7 @@
    "n_points": 404,
    "anchor": true,
    "targets": [
-    "12-6"
+    "0-6"
    ],
    "records": [
     "elm_light/neutron_total/13569003"
@@ -7672,7 +7622,7 @@
    "n_points": 404,
    "anchor": true,
    "targets": [
-    "16-8"
+    "0-8"
    ],
    "records": [
     "elm_light/neutron_total/13569005"
@@ -7706,7 +7656,7 @@
    "n_points": 404,
    "anchor": true,
    "targets": [
-    "28-14"
+    "0-14"
    ],
    "records": [
     "elm_light/neutron_total/13569009"
@@ -7754,35 +7704,13 @@
     "heavy",
     "0-10"
    ],
-   "n_points": 19538,
+   "n_points": 256,
    "anchor": false,
    "targets": [
-    "0-62",
-    "144-62"
+    "0-62"
    ],
    "records": [
-    "elm/neutron_total/13587003",
-    "elm/neutron_total/13587007",
-    "elm/neutron_total/13587008",
-    "elm/neutron_total/13587009",
     "elm/neutron_total/13587010"
-   ]
-  },
-  "13605": {
-   "split": "holdout",
-   "why": "stratum neutron_total/Zr-Sn/0-10: seeded draw",
-   "stratum": [
-    "neutron_total",
-    "Zr-Sn",
-    "0-10"
-   ],
-   "n_points": 2597,
-   "anchor": false,
-   "targets": [
-    "124-50"
-   ],
-   "records": [
-    "elm/neutron_total/13605002"
    ]
   },
   "13635": {
@@ -7865,7 +7793,7 @@
     "heavy",
     "0-10"
    ],
-   "n_points": 3695,
+   "n_points": 2580,
    "anchor": false,
    "targets": [
     "208-82"
@@ -7875,15 +7803,15 @@
    ]
   },
   "13735": {
-   "split": "holdout",
-   "why": "stratum neutron_total/heavy/0-10: seeded draw",
+   "split": "train",
+   "why": "anchor (pinned to training)",
    "stratum": [
     "neutron_total",
     "heavy",
     "0-10"
    ],
-   "n_points": 13040,
-   "anchor": false,
+   "n_points": 9111,
+   "anchor": true,
    "targets": [
     "208-82"
    ],
@@ -7899,7 +7827,7 @@
     "Zr-Sn",
     "0-10"
    ],
-   "n_points": 10304,
+   "n_points": 2263,
    "anchor": false,
    "targets": [
     "90-40"
@@ -7907,23 +7835,6 @@
    "records": [
     "elm/neutron_total/13736002",
     "elm/neutron_total/13736003"
-   ]
-  },
-  "13742": {
-   "split": "holdout",
-   "why": "stratum neutron_total/Ni-Sr/0-10: seeded draw",
-   "stratum": [
-    "neutron_total",
-    "Ni-Sr",
-    "0-10"
-   ],
-   "n_points": 1758,
-   "anchor": false,
-   "targets": [
-    "88-38"
-   ],
-   "records": [
-    "elm/neutron_total/13742002"
    ]
   },
   "13753": {
@@ -7938,14 +7849,14 @@
    "anchor": true,
    "targets": [
     "0-12",
+    "0-16",
+    "0-20",
     "0-28",
     "0-42",
+    "0-6",
     "0-82",
-    "12-6",
     "232-90",
-    "238-92",
-    "32-16",
-    "40-20"
+    "238-92"
    ],
    "records": [
     "elm/neutron_total/13753014",
@@ -7960,8 +7871,8 @@
    ]
   },
   "13759": {
-   "split": "train",
-   "why": "stratum neutron_total/12C/0-10: hold-out share reached",
+   "split": "holdout",
+   "why": "stratum neutron_total/12C/0-10: seeded draw",
    "stratum": [
     "neutron_total",
     "12C",
@@ -7970,7 +7881,7 @@
    "n_points": 661,
    "anchor": false,
    "targets": [
-    "12-6"
+    "0-6"
    ],
    "records": [
     "elm_light/neutron_total/13759004"
@@ -7978,20 +7889,18 @@
   },
   "13761": {
    "split": "train",
-   "why": "stratum neutron_total/heavy/0-10: hold-out share reached",
+   "why": "stratum neutron_total/12C/0-10: hold-out share reached",
    "stratum": [
     "neutron_total",
-    "heavy",
+    "12C",
     "0-10"
    ],
-   "n_points": 575,
+   "n_points": 72,
    "anchor": false,
    "targets": [
-    "0-82",
-    "12-6"
+    "0-6"
    ],
    "records": [
-    "elm/neutron_total/13761010",
     "elm_light/neutron_total/13761002",
     "elm_light/neutron_total/13761003"
    ]
@@ -8007,7 +7916,7 @@
    "n_points": 3104,
    "anchor": true,
    "targets": [
-    "28-14"
+    "0-14"
    ],
    "records": [
     "elm_light/neutron_total/13766002"
@@ -8024,7 +7933,7 @@
    "n_points": 3452,
    "anchor": true,
    "targets": [
-    "28-14"
+    "0-14"
    ],
    "records": [
     "elm_light/neutron_total/13766003"
@@ -8041,7 +7950,7 @@
    "n_points": 1444,
    "anchor": false,
    "targets": [
-    "12-6"
+    "0-6"
    ],
    "records": [
     "elm_light/neutron_total/13773002"
@@ -8058,8 +7967,8 @@
    "n_points": 2809,
    "anchor": false,
    "targets": [
-    "12-6",
-    "32-16"
+    "0-16",
+    "0-6"
    ],
    "records": [
     "elm_light/neutron_total/13794002",
@@ -8078,8 +7987,8 @@
    "anchor": false,
    "targets": [
     "0-28",
-    "0-82",
-    "12-6"
+    "0-6",
+    "0-82"
    ],
    "records": [
     "elm/neutron_total/13850005",
@@ -8095,7 +8004,7 @@
     "heavy",
     "0-10"
    ],
-   "n_points": 112,
+   "n_points": 103,
    "anchor": false,
    "targets": [
     "206-82"
@@ -8169,7 +8078,7 @@
    "n_points": 15,
    "anchor": false,
    "targets": [
-    "12-6"
+    "0-6"
    ],
    "records": [
     "elm_light/neutron_total/14031002"
@@ -8255,7 +8164,7 @@
    "n_points": 19,
    "anchor": false,
    "targets": [
-    "12-6"
+    "0-6"
    ],
    "records": [
     "elm_light/neutron_total/14154002"
@@ -8278,23 +8187,6 @@
     "elm/neutron_total/14194002"
    ]
   },
-  "14225": {
-   "split": "train",
-   "why": "stratum neutron_total/Zr-Sn/0-10: hold-out share reached",
-   "stratum": [
-    "neutron_total",
-    "Zr-Sn",
-    "0-10"
-   ],
-   "n_points": 401,
-   "anchor": false,
-   "targets": [
-    "0-40"
-   ],
-   "records": [
-    "elm/neutron_total/14225003"
-   ]
-  },
   "14261": {
    "split": "train",
    "why": "stratum neutron_total/Ni-Sr/0-10: hold-out share reached",
@@ -8303,7 +8195,7 @@
     "Ni-Sr",
     "0-10"
    ],
-   "n_points": 6625,
+   "n_points": 5113,
    "anchor": false,
    "targets": [
     "86-38"
@@ -8323,8 +8215,8 @@
    "n_points": 180,
    "anchor": true,
    "targets": [
-    "12-6",
-    "40-20",
+    "0-20",
+    "0-6",
     "48-20"
    ],
    "records": [
@@ -8397,7 +8289,7 @@
    "n_points": 13782,
    "anchor": true,
    "targets": [
-    "12-6"
+    "0-6"
    ],
    "records": [
     "elm_light/neutron_total/14349005",
@@ -8416,7 +8308,7 @@
    "n_points": 49,
    "anchor": false,
    "targets": [
-    "12-6"
+    "0-6"
    ],
    "records": [
     "elm_light/neutron_total/14356003"
@@ -8470,15 +8362,17 @@
     "Zr-Sn",
     "0-10"
    ],
-   "n_points": 3289,
+   "n_points": 4156,
    "anchor": true,
    "targets": [
     "0-28",
     "0-50",
+    "0-6",
+    "0-8",
     "0-82",
     "112-50",
-    "12-6",
     "124-50",
+    "18-8",
     "64-28"
    ],
    "records": [
@@ -8488,6 +8382,8 @@
     "elm/neutron_total/14661006",
     "elm/neutron_total/14661008",
     "elm/neutron_total/14661015",
+    "elm_light/neutron_total/14661009",
+    "elm_light/neutron_total/14661010",
     "elm_light/neutron_total/14661014"
    ]
   },
@@ -8595,7 +8491,7 @@
    "n_points": 1,
    "anchor": false,
    "targets": [
-    "12-6"
+    "0-6"
    ],
    "records": [
     "elm_light/neutron_total/14785003"
@@ -8700,7 +8596,7 @@
    "n_points": 36,
    "anchor": false,
    "targets": [
-    "16-8"
+    "0-8"
    ],
    "records": [
     "elm_light/neutron_total/20170002"
@@ -8717,7 +8613,7 @@
    "n_points": 63,
    "anchor": false,
    "targets": [
-    "28-14"
+    "0-14"
    ],
    "records": [
     "elm_light/neutron_total/20171002"
@@ -8735,9 +8631,9 @@
    "anchor": false,
    "targets": [
     "0-12",
+    "0-16",
     "0-42",
-    "0-56",
-    "32-16"
+    "0-56"
    ],
    "records": [
     "elm/neutron_total/20195014",
@@ -8757,7 +8653,7 @@
    "n_points": 49,
    "anchor": false,
    "targets": [
-    "20-10"
+    "0-10"
    ],
    "records": [
     "elm_light/neutron_total/20202003"
@@ -8775,8 +8671,8 @@
    "anchor": false,
    "targets": [
     "0-12",
-    "0-82",
-    "12-6"
+    "0-6",
+    "0-82"
    ],
    "records": [
     "elm/neutron_total/20204007",
@@ -8831,7 +8727,7 @@
    "n_points": 44,
    "anchor": false,
    "targets": [
-    "12-6"
+    "0-6"
    ],
    "records": [
     "elm_light/neutron_total/20240007"
@@ -8899,8 +8795,8 @@
    "n_points": 68,
    "anchor": false,
    "targets": [
-    "12-6",
-    "16-8"
+    "0-6",
+    "0-8"
    ],
    "records": [
     "elm_light/neutron_total/20288002",
@@ -8918,8 +8814,8 @@
    "n_points": 118,
    "anchor": false,
    "targets": [
-    "28-14",
-    "32-16"
+    "0-14",
+    "0-16"
    ],
    "records": [
     "elm_light/neutron_total/20292002",
@@ -8937,7 +8833,7 @@
    "n_points": 48,
    "anchor": false,
    "targets": [
-    "12-6"
+    "0-6"
    ],
    "records": [
     "elm_light/neutron_total/20302002",
@@ -8955,8 +8851,8 @@
    "n_points": 54,
    "anchor": false,
    "targets": [
-    "12-6",
-    "28-14"
+    "0-14",
+    "0-6"
    ],
    "records": [
     "elm_light/neutron_total/20325002",
@@ -9104,7 +9000,7 @@
    "n_points": 1,
    "anchor": false,
    "targets": [
-    "12-6"
+    "0-6"
    ],
    "records": [
     "elm_light/neutron_total/20420003"
@@ -9128,8 +9024,8 @@
    ]
   },
   "20479": {
-   "split": "train",
-   "why": "stratum neutron_total/heavy/0-10: hold-out share reached",
+   "split": "holdout",
+   "why": "stratum neutron_total/heavy/0-10: seeded draw",
    "stratum": [
     "neutron_total",
     "heavy",
@@ -9152,13 +9048,13 @@
     "light",
     "0-10"
    ],
-   "n_points": 1762,
+   "n_points": 1613,
    "anchor": false,
    "targets": [
+    "0-14",
+    "0-16",
     "0-28",
-    "12-6",
-    "28-14",
-    "32-16"
+    "0-6"
    ],
    "records": [
     "elm/neutron_total/20480013",
@@ -9415,6 +9311,25 @@
     "elm/neutron_total/20664004"
    ]
   },
+  "20742": {
+   "split": "train",
+   "why": "stratum neutron_total/12C/0-10: hold-out share reached",
+   "stratum": [
+    "neutron_total",
+    "12C",
+    "0-10"
+   ],
+   "n_points": 31941,
+   "anchor": false,
+   "targets": [
+    "0-6",
+    "0-8"
+   ],
+   "records": [
+    "elm_light/neutron_total/20742002",
+    "elm_light/neutron_total/20742003"
+   ]
+  },
   "20751": {
    "split": "train",
    "why": "stratum elastic_ay/light/0-10: hold-out share reached",
@@ -9505,8 +9420,8 @@
    "n_points": 2,
    "anchor": false,
    "targets": [
-    "12-6",
-    "16-8"
+    "0-6",
+    "0-8"
    ],
    "records": [
     "elm_light/neutron_total/20907006",
@@ -9524,7 +9439,7 @@
    "n_points": 614,
    "anchor": false,
    "targets": [
-    "12-6"
+    "0-6"
    ],
    "records": [
     "elm_light/neutron_total/20909002"
@@ -9558,7 +9473,7 @@
    "n_points": 2387,
    "anchor": false,
    "targets": [
-    "28-14"
+    "0-14"
    ],
    "records": [
     "elm_light/neutron_total/20955024"
@@ -9601,7 +9516,7 @@
    "anchor": false,
    "targets": [
     "0-12",
-    "28-14"
+    "0-14"
    ],
    "records": [
     "elm_light/neutron_total/20973003",
@@ -9619,8 +9534,8 @@
    "n_points": 268,
    "anchor": false,
    "targets": [
-    "28-14",
-    "32-16"
+    "0-14",
+    "0-16"
    ],
    "records": [
     "elm_light/neutron_total/20978004",
@@ -9687,7 +9602,7 @@
    "n_points": 282,
    "anchor": false,
    "targets": [
-    "40-20"
+    "0-20"
    ],
    "records": [
     "elm/neutron_total/21040002"
@@ -9704,7 +9619,7 @@
    "n_points": 98,
    "anchor": false,
    "targets": [
-    "28-14"
+    "0-14"
    ],
    "records": [
     "elm_light/neutron_total/21042005"
@@ -9741,8 +9656,8 @@
    "n_points": 156,
    "anchor": false,
    "targets": [
-    "12-6",
-    "40-20"
+    "0-20",
+    "0-6"
    ],
    "records": [
     "elm/neutron_total/21044003",
@@ -9796,7 +9711,7 @@
    "n_points": 65,
    "anchor": false,
    "targets": [
-    "40-20"
+    "0-20"
    ],
    "records": [
     "elm/neutron_total/21063005",
@@ -9814,7 +9729,7 @@
    "n_points": 43,
    "anchor": false,
    "targets": [
-    "12-6"
+    "0-6"
    ],
    "records": [
     "elm_light/neutron_total/21096002"
@@ -9849,8 +9764,8 @@
    "anchor": true,
    "targets": [
     "0-82",
-    "12-6",
-    "238-92"
+    "0-92",
+    "12-6"
    ],
    "records": [
     "elm/neutron_total/21103007",
@@ -9887,15 +9802,32 @@
    "n_points": 58,
    "anchor": false,
    "targets": [
-    "32-16"
+    "0-16"
    ],
    "records": [
     "elm_light/neutron_total/21168003"
    ]
   },
+  "21171": {
+   "split": "train",
+   "why": "stratum neutron_total/light/0-10: hold-out share reached",
+   "stratum": [
+    "neutron_total",
+    "light",
+    "0-10"
+   ],
+   "n_points": 32,
+   "anchor": false,
+   "targets": [
+    "18-8"
+   ],
+   "records": [
+    "elm_light/neutron_total/21171004"
+   ]
+  },
   "21221": {
-   "split": "holdout",
-   "why": "stratum neutron_total/light/0-10: seeded draw",
+   "split": "train",
+   "why": "stratum neutron_total/light/0-10: hold-out share reached",
    "stratum": [
     "neutron_total",
     "light",
@@ -9904,7 +9836,7 @@
    "n_points": 77,
    "anchor": false,
    "targets": [
-    "32-16"
+    "0-16"
    ],
    "records": [
     "elm_light/neutron_total/21221003"
@@ -9938,8 +9870,8 @@
    "n_points": 2,
    "anchor": false,
    "targets": [
-    "12-6",
-    "40-20"
+    "0-20",
+    "12-6"
    ],
    "records": [
     "elm/neutron_total/21257005",
@@ -9957,9 +9889,9 @@
    "n_points": 3,
    "anchor": false,
    "targets": [
-    "0-82",
-    "16-8",
-    "32-16"
+    "0-16",
+    "0-8",
+    "0-82"
    ],
    "records": [
     "elm/neutron_total/21263008",
@@ -9978,7 +9910,7 @@
    "n_points": 5,
    "anchor": false,
    "targets": [
-    "12-6"
+    "0-6"
    ],
    "records": [
     "elm_light/neutron_total/21364004"
@@ -10005,7 +9937,7 @@
   },
   "21378": {
    "split": "train",
-   "why": "stratum neutron_total/heavy/30-80: hold-out share reached",
+   "why": "only free group of its stratum",
    "stratum": [
     "neutron_total",
     "heavy",
@@ -10216,7 +10148,7 @@
    "n_points": 5,
    "anchor": false,
    "targets": [
-    "16-8"
+    "0-8"
    ],
    "records": [
     "elm_light/neutron_total/21789003"
@@ -10233,7 +10165,7 @@
    "n_points": 1,
    "anchor": false,
    "targets": [
-    "12-6"
+    "0-6"
    ],
    "records": [
     "elm_light/neutron_total/21864003"
@@ -10247,7 +10179,7 @@
     "Ni-Sr",
     "0-10"
    ],
-   "n_points": 32,
+   "n_points": 8,
    "anchor": false,
    "targets": [
     "0-28"
@@ -10277,6 +10209,23 @@
     "elm_light/elastic_diff_xs/21984054@18.2",
     "elm_light/elastic_diff_xs/21984089@14.2",
     "elm_light/elastic_diff_xs/21984119@14.2"
+   ]
+  },
+  "22027": {
+   "split": "train",
+   "why": "stratum neutron_total/light/0-10: hold-out share reached",
+   "stratum": [
+    "neutron_total",
+    "light",
+    "0-10"
+   ],
+   "n_points": 5522,
+   "anchor": false,
+   "targets": [
+    "0-14"
+   ],
+   "records": [
+    "elm_light/neutron_total/22027002"
    ]
   },
   "22048": {
@@ -10311,7 +10260,7 @@
    "n_points": 5148,
    "anchor": true,
    "targets": [
-    "28-14"
+    "0-14"
    ],
    "records": [
     "elm_light/neutron_total/22072010"
@@ -10353,23 +10302,6 @@
     "elm/elastic_diff_xs/22083005@18"
    ]
   },
-  "22104": {
-   "split": "train",
-   "why": "stratum neutron_total/heavy/0-10: hold-out share reached",
-   "stratum": [
-    "neutron_total",
-    "heavy",
-    "0-10"
-   ],
-   "n_points": 1,
-   "anchor": false,
-   "targets": [
-    "0-82"
-   ],
-   "records": [
-    "elm/neutron_total/22104002"
-   ]
-  },
   "22113": {
    "split": "train",
    "why": "stratum elastic_diff_xs/light/10-30: hold-out share reached",
@@ -10408,9 +10340,9 @@
    "n_points": 24,
    "anchor": false,
    "targets": [
-    "0-82",
-    "12-6",
-    "16-8"
+    "0-6",
+    "0-8",
+    "0-82"
    ],
    "records": [
     "elm/neutron_total/22117013",
@@ -10505,7 +10437,7 @@
    "n_points": 3353,
    "anchor": false,
    "targets": [
-    "12-6"
+    "0-6"
    ],
    "records": [
     "elm_light/neutron_total/22184003"
@@ -10577,7 +10509,7 @@
    "n_points": 21,
    "anchor": false,
    "targets": [
-    "32-16"
+    "0-16"
    ],
    "records": [
     "elm_light/neutron_total/22559005"
@@ -10594,7 +10526,7 @@
    "n_points": 1,
    "anchor": false,
    "targets": [
-    "12-6"
+    "0-6"
    ],
    "records": [
     "elm_light/neutron_total/22573004"
@@ -11133,8 +11065,8 @@
    "n_points": 49,
    "anchor": false,
    "targets": [
-    "0-82",
-    "12-6"
+    "0-6",
+    "0-82"
    ],
    "records": [
     "elm/neutron_total/30049003",
@@ -11152,7 +11084,7 @@
    "n_points": 24,
    "anchor": false,
    "targets": [
-    "32-16"
+    "0-16"
    ],
    "records": [
     "elm_light/neutron_total/30050002"
@@ -11170,10 +11102,10 @@
    "anchor": false,
    "targets": [
     "0-12",
-    "12-6",
-    "28-14",
-    "32-16",
-    "40-20"
+    "0-14",
+    "0-16",
+    "0-20",
+    "0-6"
    ],
    "records": [
     "elm/neutron_total/30113014",
@@ -11201,21 +11133,21 @@
    ]
   },
   "30141": {
-   "split": "holdout",
-   "why": "stratum neutron_total/Ca/10-30: seeded draw",
+   "split": "train",
+   "why": "stratum neutron_total/light/10-30: hold-out share reached",
    "stratum": [
     "neutron_total",
-    "Ca",
+    "light",
     "10-30"
    ],
    "n_points": 5,
    "anchor": false,
    "targets": [
+    "0-18",
+    "0-20",
     "0-28",
     "0-82",
-    "16-8",
-    "40-18",
-    "40-20"
+    "16-8"
    ],
    "records": [
     "elm/neutron_total/30141005",
@@ -11236,7 +11168,7 @@
    "n_points": 1,
    "anchor": false,
    "targets": [
-    "28-14"
+    "0-14"
    ],
    "records": [
     "elm_light/neutron_total/30149002"
@@ -11253,7 +11185,7 @@
    "n_points": 21,
    "anchor": false,
    "targets": [
-    "12-6"
+    "0-6"
    ],
    "records": [
     "elm_light/neutron_total/30173003"
@@ -11288,7 +11220,7 @@
    "n_points": 17,
    "anchor": false,
    "targets": [
-    "12-6"
+    "0-6"
    ],
    "records": [
     "elm_light/neutron_total/30297002"
@@ -11305,7 +11237,7 @@
    "n_points": 10,
    "anchor": false,
    "targets": [
-    "12-6"
+    "0-6"
    ],
    "records": [
     "elm_light/neutron_total/30305002"
@@ -11487,7 +11419,7 @@
    "n_points": 2,
    "anchor": false,
    "targets": [
-    "12-6"
+    "0-6"
    ],
    "records": [
     "elm_light/neutron_total/31457002"
@@ -11521,9 +11453,9 @@
    "n_points": 3,
    "anchor": false,
    "targets": [
-    "0-82",
-    "12-6",
-    "32-16"
+    "0-16",
+    "0-6",
+    "0-82"
    ],
    "records": [
     "elm/neutron_total/31807007",
@@ -11542,7 +11474,7 @@
    "n_points": 4,
    "anchor": false,
    "targets": [
-    "16-8"
+    "0-8"
    ],
    "records": [
     "elm_light/neutron_total/31831003"
@@ -11559,8 +11491,8 @@
    "n_points": 2,
    "anchor": false,
    "targets": [
-    "16-8",
-    "28-14"
+    "0-14",
+    "0-8"
    ],
    "records": [
     "elm_light/neutron_total/31847003",
@@ -11653,7 +11585,7 @@
    "n_points": 396,
    "anchor": false,
    "targets": [
-    "12-6"
+    "0-6"
    ],
    "records": [
     "elm_light/neutron_total/32807002",
@@ -11705,13 +11637,14 @@
     "heavy",
     "0-10"
    ],
-   "n_points": 17,
+   "n_points": 18,
    "anchor": false,
    "targets": [
     "208-82"
    ],
    "records": [
-    "elm/elastic_ay/40075005@1.8"
+    "elm/elastic_ay/40075005@1.8",
+    "elm/neutron_total/40075008#1"
    ]
   },
   "40082": {
@@ -11722,15 +11655,15 @@
     "light",
     "0-10"
    ],
-   "n_points": 56,
+   "n_points": 45,
    "anchor": false,
    "targets": [
     "0-12",
+    "0-16",
     "0-28",
     "0-40",
     "0-42",
-    "0-82",
-    "32-16"
+    "0-82"
    ],
    "records": [
     "elm/neutron_total/40082011",
@@ -11752,7 +11685,7 @@
    "n_points": 1,
    "anchor": false,
    "targets": [
-    "16-8"
+    "0-8"
    ],
    "records": [
     "elm_light/neutron_total/40136027"
@@ -11921,18 +11854,12 @@
     "Zr-Sn",
     "0-10"
    ],
-   "n_points": 66,
+   "n_points": 4,
    "anchor": false,
    "targets": [
-    "90-40",
-    "92-40",
-    "92-42",
     "94-40"
    ],
    "records": [
-    "elm/neutron_total/40617002",
-    "elm/neutron_total/40617005",
-    "elm/neutron_total/40617007",
     "elm/neutron_total/40617008"
    ]
   },
@@ -12015,8 +11942,8 @@
    "targets": [
     "0-12",
     "0-50",
-    "0-82",
-    "12-6"
+    "0-6",
+    "0-82"
    ],
    "records": [
     "elm/neutron_total/40709008",
@@ -12110,13 +12037,34 @@
     "Zr-Sn",
     "0-10"
    ],
-   "n_points": 18,
+   "n_points": 17,
    "anchor": false,
    "targets": [
     "0-42"
    ],
    "records": [
     "elm/neutron_total/40932003"
+   ]
+  },
+  "40935": {
+   "split": "train",
+   "why": "stratum neutron_total/Zr-Sn/0-10: hold-out share reached",
+   "stratum": [
+    "neutron_total",
+    "Zr-Sn",
+    "0-10"
+   ],
+   "n_points": 165,
+   "anchor": false,
+   "targets": [
+    "90-40",
+    "92-40",
+    "94-40"
+   ],
+   "records": [
+    "elm/neutron_total/40935005",
+    "elm/neutron_total/40935007",
+    "elm/neutron_total/40935008"
    ]
   },
   "41005": {
@@ -12202,12 +12150,30 @@
    "n_points": 2,
    "anchor": false,
    "targets": [
-    "12-6",
-    "32-16"
+    "0-16",
+    "0-6"
    ],
    "records": [
     "elm_light/neutron_total/41250002",
     "elm_light/neutron_total/41250003"
+   ]
+  },
+  "41307": {
+   "split": "train",
+   "why": "stratum neutron_total/heavy/0-10: hold-out share reached",
+   "stratum": [
+    "neutron_total",
+    "heavy",
+    "0-10"
+   ],
+   "n_points": 2,
+   "anchor": false,
+   "targets": [
+    "208-82"
+   ],
+   "records": [
+    "elm/neutron_total/41307003#1",
+    "elm/neutron_total/41307003#2"
    ]
   },
   "41311": {
@@ -12218,32 +12184,13 @@
     "heavy",
     "0-10"
    ],
-   "n_points": 2,
-   "anchor": false,
-   "targets": [
-    "0-82",
-    "118-50"
-   ],
-   "records": [
-    "elm/neutron_total/41311010",
-    "elm/neutron_total/41311012"
-   ]
-  },
-  "41348": {
-   "split": "holdout",
-   "why": "stratum neutron_total/heavy/0-10: seeded draw",
-   "stratum": [
-    "neutron_total",
-    "heavy",
-    "0-10"
-   ],
    "n_points": 1,
    "anchor": false,
    "targets": [
-    "208-82"
+    "0-82"
    ],
    "records": [
-    "elm/neutron_total/41348002"
+    "elm/neutron_total/41311012"
    ]
   },
   "41382": {
@@ -13369,8 +13316,8 @@
    "n_points": 8,
    "anchor": false,
    "targets": [
-    "0-82",
-    "12-6"
+    "0-6",
+    "0-82"
    ],
    "records": [
     "elm/proton_reaction/C1211006",
@@ -13422,7 +13369,7 @@
    "n_points": 10,
    "anchor": false,
    "targets": [
-    "12-6"
+    "0-6"
    ],
    "records": [
     "elm_light/proton_reaction/C1215002"
@@ -13448,7 +13395,7 @@
   },
   "C1217": {
    "split": "train",
-   "why": "only free group of its stratum",
+   "why": "stratum proton_reaction/Zr-Sn/10-30: would exceed max_fraction",
    "stratum": [
     "proton_reaction",
     "Zr-Sn",
@@ -13507,9 +13454,9 @@
    "n_points": 117,
    "anchor": false,
    "targets": [
-    "12-6",
-    "16-8",
-    "28-14"
+    "0-14",
+    "0-6",
+    "0-8"
    ],
    "records": [
     "elm_light/proton_reaction/C1862002#1",
@@ -13841,9 +13788,9 @@
    "n_points": 24,
    "anchor": false,
    "targets": [
-    "12-6",
+    "0-20",
+    "0-6",
     "208-82",
-    "40-20",
     "90-40"
    ],
    "records": [
@@ -13956,8 +13903,8 @@
    "n_points": 2,
    "anchor": false,
    "targets": [
-    "12-6",
-    "40-20"
+    "0-20",
+    "0-6"
    ],
    "records": [
     "elm/proton_reaction/D0533006",
@@ -13994,7 +13941,7 @@
    "n_points": 2,
    "anchor": false,
    "targets": [
-    "12-6"
+    "0-6"
    ],
    "records": [
     "elm_light/proton_reaction/D0536002"
@@ -15530,8 +15477,8 @@
    "anchor": false,
    "targets": [
     "0-50",
-    "0-82",
-    "12-6"
+    "0-6",
+    "0-82"
    ],
    "records": [
     "elm/proton_reaction/O0213009",
@@ -15860,8 +15807,8 @@
    "n_points": 23,
    "anchor": false,
    "targets": [
-    "12-6",
-    "28-14"
+    "0-14",
+    "0-6"
    ],
    "records": [
     "elm_light/proton_reaction/O0325004",
@@ -15900,7 +15847,7 @@
    "n_points": 89,
    "anchor": false,
    "targets": [
-    "16-8",
+    "0-8",
     "208-82",
     "40-20"
    ],
@@ -15939,13 +15886,13 @@
    "anchor": false,
    "targets": [
     "0-12",
+    "0-20",
     "0-28",
     "0-40",
     "0-42",
     "0-50",
     "0-82",
-    "12-6",
-    "40-20"
+    "12-6"
    ],
    "records": [
     "elm/proton_reaction/O0340007",
@@ -15969,7 +15916,7 @@
    "n_points": 27,
    "anchor": false,
    "targets": [
-    "12-6",
+    "0-6",
     "40-20"
    ],
    "records": [
@@ -16239,6 +16186,25 @@
     "elm/elastic_diff_xs/O0471008@12.52"
    ]
   },
+  "O0475": {
+   "split": "train",
+   "why": "stratum proton_reaction/heavy/30-80: would exceed max_fraction",
+   "stratum": [
+    "proton_reaction",
+    "heavy",
+    "30-80"
+   ],
+   "n_points": 2,
+   "anchor": false,
+   "targets": [
+    "0-50",
+    "0-82"
+   ],
+   "records": [
+    "elm/proton_reaction/O0475005",
+    "elm/proton_reaction/O0475006"
+   ]
+  },
   "O0480": {
    "split": "train",
    "why": "stratum elastic_ay/12C/30-80: hold-out share reached",
@@ -16478,16 +16444,16 @@
    "n_points": 10,
    "anchor": false,
    "targets": [
+    "0-14",
+    "0-20",
+    "0-6",
+    "0-8",
     "112-50",
     "116-50",
     "118-50",
-    "12-6",
     "120-50",
     "124-50",
-    "16-8",
-    "208-82",
-    "28-14",
-    "40-20"
+    "208-82"
    ],
    "records": [
     "elm/proton_reaction/O0579006",
@@ -16500,6 +16466,50 @@
     "elm_light/proton_reaction/O0579003",
     "elm_light/proton_reaction/O0579004",
     "elm_light/proton_reaction/O0579005"
+   ]
+  },
+  "O0732": {
+   "split": "train",
+   "why": "stratum proton_reaction/heavy/30-80: would exceed max_fraction",
+   "stratum": [
+    "proton_reaction",
+    "heavy",
+    "30-80"
+   ],
+   "n_points": 2,
+   "anchor": false,
+   "targets": [
+    "0-50",
+    "0-82"
+   ],
+   "records": [
+    "elm/proton_reaction/O0732005",
+    "elm/proton_reaction/O0732006"
+   ]
+  },
+  "O0741": {
+   "split": "train",
+   "why": "stratum proton_reaction/Zr-Sn/10-30: would exceed max_fraction",
+   "stratum": [
+    "proton_reaction",
+    "Zr-Sn",
+    "10-30"
+   ],
+   "n_points": 8,
+   "anchor": false,
+   "targets": [
+    "0-28",
+    "0-40",
+    "0-42",
+    "0-50",
+    "0-82"
+   ],
+   "records": [
+    "elm/proton_reaction/O0741008",
+    "elm/proton_reaction/O0741015",
+    "elm/proton_reaction/O0741016",
+    "elm/proton_reaction/O0741017",
+    "elm/proton_reaction/O0741019"
    ]
   },
   "O0743": {

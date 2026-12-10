@@ -20,7 +20,7 @@
         "projectile": "neutron",
         "target": "Sn-112",
         "notes": ["9 of 500 point(s) above 300 MeV removed", "relative error floor 2 % applied at 491 of 491 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = ERR-S; energy-dependent drift above 100 MeV (linear to 9 % at 300 MeV) carried only as the correlated shape component 14661/sn_o/high_energy_drift (not in y_err); normalisation 1 % (author: Pruitt et al., PRC 102, 034601 (2020), read by Kyle 12-09: overall normalisation about 1 % (DAQ effects a few tenths of a per cent; long and short natC samples agree within 1 %); the EXFOR ERR-SYS of the solid samples is the thickness term only and is not the normalisation); roles {ERR-S: stat, ERR-SYS: norm_component}",
+        "error_model": "per-point = ERR-S; energy-dependent drift above 100 MeV (linear to 9 % at 300 MeV) carried only as the correlated zero-mean shape component 14661/sn_o/high_energy_drift (not in y_err); normalisation 1 % (author: Pruitt et al., PRC 102, 034601 (2020), read by Kyle 12-09: overall normalisation about 1 % (DAQ effects a few tenths of a per cent; long and short natC samples agree within 1 %); the EXFOR ERR-SYS of the solid samples is the thickness term only and is not the normalisation); roles {ERR-S: stat, ERR-SYS: norm_component}",
         "error_roles": {
             "ERR-S": "stat",
             "ERR-SYS": "norm_component"
@@ -37,12 +37,13 @@
             {
                 "group": "14661/sn_o/high_energy_drift",
                 "fraction": 0.09,
-                "reason": "Pruitt et al. 2020 above 100 MeV: high-flux / DAQ systematic (paper: up to ~5 % at 300 MeV vs Finlay/Abfalterer); sized from the corpus comparison (elm_integral note): 0 at 100 MeV, linear to 9 % at 300 MeV",
+                "reason": "high-energy drift between Pruitt 2020 and the LANSCE analog family (Finlay 1993 / Abfalterer 2001): 1-3 / 4-5 / 6-9 / 7-10 % in 100-150 / 150-200 / 200-250 / 250-300 MeV (corpus comparison; Pruitt et al. p. 6: in 'one or both approaches'); zero-mean shape mode, 0 at 100 MeV, linear to 9 % at 300 MeV (Kyle 12-10)",
                 "kind": "shape",
                 "form": "linear above E0",
                 "E0_MeV": 100.0,
                 "E1_MeV": 300.0,
-                "fraction_at_E1": 0.09
+                "fraction_at_E1": 0.09,
+                "zero_mean": true
             }
         ],
         "composition": {
@@ -53,7 +54,8 @@
             "fraction_err": null,
             "source": "EXFOR SAMPLE (ENR= codes)",
             "other_elements": "",
-            "note": "112Sn 0.999; 0.001 of the element not itemised"
+            "note": "112Sn 0.999; 0.001 of the element not itemised",
+            "composition_corrected_by_authors": null
         },
         "run_configuration": {
             "group": "14661/sn_o",
@@ -73,27 +75,30 @@
         },
         "energy_resolution_source": "EN-RSL (full width, halved)",
         "regions": {
-            "low_energy_limit_MeV": 0.01,
+            "low_energy_limit_MeV": 1.945,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "global floor 10 keV: the calibration's averaging width I = 0.5 MeV covers >= 5 D0 (D0 = 0.158 keV, RIPL-3: 3164.6 spacings)",
+            "limit_reason": "E_low = 3.89 MeV (f = 0.05, X = 5%; data start): written from E_low / 2 = 1.945 MeV (one factor-2 bin below), used by default from E_low",
             "limit_details": {
                 "floor_MeV": 0.01,
-                "calibration_averaging_width_MeV": 0.5,
-                "D0_eV": 158.0,
-                "spacings_in_width": 3164.556962025317,
-                "endf_resolved_top_MeV": 0.0015,
-                "base_MeV": 0.01,
-                "boundary_MeV": null,
-                "boundary_reason": "no bin above 25% after averaging",
-                "flags_not_cuts": "endf_resolved_top_MeV and boundary_MeV are region flags (Kyle 12-10): the calibration's averaging handles the region below them, with the residual fluctuation as an uncertainty"
+                "E_low_MeV": 3.89,
+                "guard_MeV": 0.01,
+                "default_use_from_MeV": 3.89,
+                "default_use_reason": "E_low = 3.89 MeV (f = 0.05, X = 5%; data start): written from E_low / 2 = 1.945 MeV (one factor-2 bin below), used by default from E_low",
+                "source": "diagnostics_s4/averaging/REPORT.md rev 2 (reviewed, re-checked 12-10), E_low table at f = 0.05, k = 5, X = 5 %; read +-1 factor-2 bin"
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
+        "sample_thickness": {
+            "atoms_per_b": null,
+            "all_atoms_per_b": [],
+            "source": "not stated in EXFOR SAMPLE (atoms/b)"
+        },
         "selection": {
             "default_use": true,
-            "reasons": [],
+            "reasons": ["low-energy default limit 3.89 MeV (E_low = 3.89 MeV (f = 0.05, X = 5%; data start): written from E_low / 2 = 1.945 MeV (one factor-2 bin below), used by default from E_low)"],
             "flags": [],
-            "evaluation_sets": {}
+            "evaluation_sets": {},
+            "default_use_e_range_MeV": [3.89, null]
         }
     },
     {
@@ -138,7 +143,8 @@
             "fraction_err": null,
             "source": "EXFOR SAMPLE text",
             "other_elements": "",
-            "note": "112Sn 0.662; the remainder not itemised"
+            "note": "112Sn 0.662; the remainder not itemised",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -151,27 +157,30 @@
             "exfor_target": "Sn-112"
         },
         "regions": {
-            "low_energy_limit_MeV": 0.01,
+            "low_energy_limit_MeV": 1.945,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "global floor 10 keV: the calibration's averaging width I = 0.5 MeV covers >= 5 D0 (D0 = 0.158 keV, RIPL-3: 3164.6 spacings)",
+            "limit_reason": "E_low = 3.89 MeV (f = 0.05, X = 5%; data start): written from E_low / 2 = 1.945 MeV (one factor-2 bin below), used by default from E_low",
             "limit_details": {
                 "floor_MeV": 0.01,
-                "calibration_averaging_width_MeV": 0.5,
-                "D0_eV": 158.0,
-                "spacings_in_width": 3164.556962025317,
-                "endf_resolved_top_MeV": 0.0015,
-                "base_MeV": 0.01,
-                "boundary_MeV": null,
-                "boundary_reason": "no bin above 25% after averaging",
-                "flags_not_cuts": "endf_resolved_top_MeV and boundary_MeV are region flags (Kyle 12-10): the calibration's averaging handles the region below them, with the residual fluctuation as an uncertainty"
+                "E_low_MeV": 3.89,
+                "guard_MeV": 0.01,
+                "default_use_from_MeV": 3.89,
+                "default_use_reason": "E_low = 3.89 MeV (f = 0.05, X = 5%; data start): written from E_low / 2 = 1.945 MeV (one factor-2 bin below), used by default from E_low",
+                "source": "diagnostics_s4/averaging/REPORT.md rev 2 (reviewed, re-checked 12-10), E_low table at f = 0.05, k = 5, X = 5 %; read +-1 factor-2 bin"
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
+        "sample_thickness": {
+            "atoms_per_b": null,
+            "all_atoms_per_b": [],
+            "source": "not stated in EXFOR SAMPLE (atoms/b)"
+        },
         "selection": {
             "default_use": true,
-            "reasons": [],
+            "reasons": ["low-energy default limit 3.89 MeV (E_low = 3.89 MeV (f = 0.05, X = 5%; data start): written from E_low / 2 = 1.945 MeV (one factor-2 bin below), used by default from E_low)"],
             "flags": [],
-            "evaluation_sets": {}
+            "evaluation_sets": {},
+            "default_use_e_range_MeV": [3.89, null]
         }
     }
 ]

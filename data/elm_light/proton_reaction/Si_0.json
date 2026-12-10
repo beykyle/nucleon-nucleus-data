@@ -15,8 +15,8 @@
         "corpus": "elm_light",
         "sector": "proton_reaction",
         "projectile": "proton",
-        "target": "Si-28",
-        "notes": ["measured on a natural Si target; treated as 28Si (natural abundance >= 90 %; composition block gives the isotopes)", "relative error floor 2 % applied at 49 of 50 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "target": "Si-0",
+        "notes": ["measured on a natural Si target; kept as the natural element (composition block gives the isotopes)", "relative error floor 2 % applied at 49 of 50 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
         "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}; digitised (EXFOR STATUS CURVE or reader column)",
         "error_roles": {
             "DATA-ERR": "total"
@@ -41,7 +41,8 @@
             "fraction_err": null,
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
             "other_elements": "",
-            "note": ""
+            "note": "",
+            "composition_corrected_by_authors": null
         },
         "digitized": true,
         "exfor": {
@@ -78,8 +79,8 @@
         "corpus": "elm_light",
         "sector": "proton_reaction",
         "projectile": "proton",
-        "target": "Si-28",
-        "notes": ["measured on a natural Si target; treated as 28Si (natural abundance >= 90 %; composition block gives the isotopes)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "target": "Si-0",
+        "notes": ["measured on a natural Si target; kept as the natural element (composition block gives the isotopes)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
         "error_model": "per-point = ERR-T (total); constant component(s) ERR-1 (1 %) removed in quadrature into the normalisation; normalisation 1 % (author: EXFOR constant column(s) ERR-1); roles {ERR-1: norm_component, ERR-T: total}",
         "error_roles": {
             "ERR-1": "norm_component",
@@ -105,7 +106,8 @@
             "fraction_err": null,
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
             "other_elements": "",
-            "note": ""
+            "note": "",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -142,8 +144,8 @@
         "corpus": "elm_light",
         "sector": "proton_reaction",
         "projectile": "proton",
-        "target": "Si-28",
-        "notes": ["measured on a natural Si target; treated as 28Si (natural abundance >= 90 %; composition block gives the isotopes)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "target": "Si-0",
+        "notes": ["measured on a natural Si target; kept as the natural element (composition block gives the isotopes)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
         "error_model": "per-point = ERR-T (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-T: total}",
         "error_roles": {
             "ERR-T": "total"
@@ -169,7 +171,8 @@
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
             "other_elements": "",
             "note": "EXFOR codes the sample as 28Si; SAMPLE says natural",
-            "recoded_from": [28, 14]
+            "recoded_from": [28, 14],
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {

@@ -139,7 +139,7 @@ def eval_12c_section(out_dir: Path) -> list[str]:
 
     from nn_corpora import elm_integral as D
 
-    recs = [p for p in R.load_corpus(ROOT / "data", "elm_light", "neutron_total") if p["target"] == "C-12"]
+    recs = [p for p in R.load_corpus(ROOT / "data", "elm_light", "neutron_total") if p["target"] in ("C-12", "C-0")]  # natural C in C_0 (Kyle 12-10, C)
     ref = next(p for p in recs if p["EXFORAccessionNumber"] == "13753007")
     rows = []
     for p in recs:

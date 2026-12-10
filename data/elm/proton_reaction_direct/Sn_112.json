@@ -141,18 +141,30 @@
             }
         ],
         "composition": {
-            "kind": "enriched",
+            "kind": "isotopic",
             "isotopes": [
                 [
                     112,
                     50,
-                    0.8004000000000001
+                    1.0
                 ]
             ],
             "fraction_err": null,
             "source": "EXFOR SAMPLE text",
             "other_elements": "",
-            "note": "112Sn 0.8004; the remainder not itemised"
+            "note": "corrected to pure 112Sn by the authors (Carlson et al., Can. J. Phys. 73, 512 (1995) (paper not obtained): EXFOR C0424001 CORRECTION 'Corrected for ... isotopic impurities'): no composition weights (elm_integral.AUTHOR_CORRECTED)",
+            "composition_corrected_by_authors": {
+                "quote": "Corrected for ... isotopic impurities",
+                "source": "Carlson et al., Can. J. Phys. 73, 512 (1995) (paper not obtained): EXFOR C0424001 CORRECTION 'Corrected for ... isotopic impurities'",
+                "systematic": null
+            },
+            "measured_sample_isotopes": [
+                [
+                    112,
+                    50,
+                    0.8004000000000001
+                ]
+            ]
         },
         "digitized": false,
         "exfor": {
@@ -168,7 +180,9 @@
         "selection": {
             "default_use": true,
             "reasons": [],
-            "flags": [],
+            "flags": [
+                "composition_corrected_by_authors: Carlson et al., Can. J. Phys. 73, 512 (1995) (paper not obtained): EXFOR C0424001 CORRECTION 'Corrected for ... isotopic impurities': 'Corrected for ... isotopic impurities'"
+            ],
             "evaluation_sets": {}
         }
     },
@@ -246,7 +260,8 @@
             "fraction_err": null,
             "source": "EXFOR SAMPLE text",
             "other_elements": "",
-            "note": "112Sn 0.8004; the remainder not itemised"
+            "note": "112Sn 0.8004; the remainder not itemised",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {

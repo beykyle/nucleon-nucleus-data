@@ -41,7 +41,8 @@
             "fraction_err": null,
             "source": "EXFOR SAMPLE text",
             "other_elements": "",
-            "note": "238U 1; the remainder not itemised"
+            "note": "238U 1; the remainder not itemised",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -54,6 +55,11 @@
             "exfor_target": "U-238"
         },
         "energy_resolution_source": "EN-RSL-FW (full width, halved)",
+        "sample_thickness": {
+            "atoms_per_b": null,
+            "all_atoms_per_b": [],
+            "source": "not stated in EXFOR SAMPLE (atoms/b)"
+        },
         "regions": {
             "low_energy_limit_MeV": 10.0,
             "smooth_min_MeV": 10.0,
@@ -112,7 +118,8 @@
             "fraction_err": null,
             "source": "EXFOR SAMPLE text",
             "other_elements": "",
-            "note": "238U 0.9975; the remainder not itemised"
+            "note": "238U 0.9975; the remainder not itemised",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -123,6 +130,11 @@
             "institute": "(1USARPI)",
             "facility": "(LINAC,1USARPI) RPI electron linac",
             "exfor_target": "U-238"
+        },
+        "sample_thickness": {
+            "atoms_per_b": 0.121,
+            "all_atoms_per_b": [0.121],
+            "source": "EXFOR SAMPLE text"
         },
         "regions": {
             "low_energy_limit_MeV": 10.0,
@@ -182,7 +194,8 @@
             "fraction_err": null,
             "source": "EXFOR SAMPLE text (isotopic composition listed)",
             "other_elements": "",
-            "note": "238U 0.998; the listing with the largest 238U fraction"
+            "note": "238U 0.998; the listing with the largest 238U fraction",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -193,6 +206,11 @@
             "institute": "(1USANBS)",
             "facility": "(LINAC,1USANBS)",
             "exfor_target": "U-238"
+        },
+        "sample_thickness": {
+            "atoms_per_b": 0.2138,
+            "all_atoms_per_b": [0.2138],
+            "source": "EXFOR SAMPLE text"
         },
         "regions": {
             "low_energy_limit_MeV": 10.0,
@@ -230,7 +248,7 @@
         "projectile": "neutron",
         "target": "U-238",
         "notes": ["agrees with the reference 14825005: median local ratio 1.0023 over 248 common energies (+-2 % windows, overlap only)", "restricted to 10-300 MeV: Kyle: start at about 10-20 MeV. The fluctuation analysis (notebooks/elm/neutron_total_holdout.ipynb) gives a residual fluctuation of the 5 %-of-E Lorentz average <= 0.4 % in every dense 232Th/238U set from about 2 MeV up, so fluctuations do not force a later start; the lowest start in Kyle's window keeps the most data. The 10-20 MeV window itself rests on model scope (deformation / coupled channels, fission), not on fluctuations", "relative error floor 2 % applied at 340 of 340 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = ERR-S; normalisation 5 % (default 5 % (none stated)); roles {ERR-S: stat}",
+        "error_model": "per-point = ERR-S; energy-dependent drift above 100 MeV (linear to 9 % at 300 MeV) carried only as the correlated zero-mean shape component lanl_analog/high_energy_drift (not in y_err); normalisation 5 % (default 5 % (none stated)); roles {ERR-S: stat}",
         "error_roles": {
             "ERR-S": "stat"
         },
@@ -242,18 +260,34 @@
                 "fraction": 0.05,
                 "reason": "the set's normalisation",
                 "kind": "scale"
+            },
+            {
+                "group": "lanl_analog/high_energy_drift",
+                "fraction": 0.09,
+                "reason": "high-energy drift between Pruitt 2020 and the LANSCE analog family (Finlay 1993 / Abfalterer 2001): 1-3 / 4-5 / 6-9 / 7-10 % in 100-150 / 150-200 / 200-250 / 250-300 MeV (corpus comparison; Pruitt et al. p. 6: in 'one or both approaches'); zero-mean shape mode, 0 at 100 MeV, linear to 9 % at 300 MeV (Kyle 12-10)",
+                "kind": "shape",
+                "form": "linear above E0",
+                "E0_MeV": 100.0,
+                "E1_MeV": 300.0,
+                "fraction_at_E1": 0.09,
+                "zero_mean": true
             }
         ],
         "composition": {
+            "fraction_err": null,
+            "other_elements": "",
+            "isotope_coded": {
+                "action": "abundance",
+                "source": "Abfalterer et al., PRC 63, 044608 (2001), Table I: '826.30-g depleted uranium sample' (no assay; depleted U is >= 99.27 % 238U)"
+            },
             "kind": "isotopic",
             "isotopes": [
                 [238, 92, null]
             ],
-            "fraction_err": null,
-            "source": "none stated; natural abundance of 238U is 0.9927 (CIAAW representative isotopic composition of U (atom fractions 234: 0.000054, 235: 0.007204, 238: 0.992742; transcribed by hand; periodictable 2.1.0 has none))",
-            "other_elements": "",
+            "source": "Abfalterer et al., PRC 63, 044608 (2001), Table I: '826.30-g depleted uranium sample' (no assay; depleted U is >= 99.27 % 238U)",
+            "note": "isotope-coded, composition not stated; kept as 238U: Abfalterer et al., PRC 63, 044608 (2001), Table I: '826.30-g depleted uranium sample' (no assay; depleted U is >= 99.27 % 238U) (natural abundance 0.9927 >= 98%, ISOTOPE_CODED_KEEP_ABUNDANCE)",
             "lower_bound": 0.992742,
-            "note": "EXFOR codes 238U and states no composition; natural or enriched, the sample is at least 99.3% 238U, so isotopic by the >= 90% rule (decision 7)"
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -264,6 +298,11 @@
             "institute": "(1USALAS,1USALRL,1USAOHO)",
             "facility": "(MESON,1USALAS) LANSCE facility at WNR.",
             "exfor_target": "U-238"
+        },
+        "sample_thickness": {
+            "atoms_per_b": 0.4807692307692307,
+            "all_atoms_per_b": [0.4807692307692307],
+            "source": "EXFOR SAMPLE text"
         },
         "regions": {
             "low_energy_limit_MeV": 10.0,
@@ -278,7 +317,7 @@
         "selection": {
             "default_use": "holdout_only",
             "reasons": ["deformed actinide: hold-out / extrapolation only, never training (Kyle 12-09)"],
-            "flags": [],
+            "flags": ["isotope_coded_no_stated_composition: abundance (Abfalterer et al., PRC 63, 044608 (2001), Table I: '826.30-g depleted uranium sample' (no assay; depleted U is >= 99.27 % 238U)); docs/S4_ISOTOPE_CODED_REPORT.md"],
             "evaluation_sets": {}
         }
     },
@@ -324,7 +363,8 @@
             "fraction_err": null,
             "source": "EXFOR SAMPLE (ENR= codes)",
             "other_elements": "",
-            "note": "238U 0.998"
+            "note": "238U 0.998",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -336,81 +376,11 @@
             "facility": "(LINAC,1USALAS) The Weapons Neutron Research Facility of the Los Alamos Neutron Science Center.",
             "exfor_target": "U-238"
         },
-        "regions": {
-            "low_energy_limit_MeV": 10.0,
-            "smooth_min_MeV": 10.0,
-            "limit_reason": "Kyle: start at about 10-20 MeV. The fluctuation analysis (notebooks/elm/neutron_total_holdout.ipynb) gives a residual fluctuation of the 5 %-of-E Lorentz average <= 0.4 % in every dense 232Th/238U set from about 2 MeV up, so fluctuations do not force a later start; the lowest start in Kyle's window keeps the most data. The 10-20 MeV window itself rests on model scope (deformation / coupled channels, fission), not on fluctuations",
-            "limit_details": {
-                "holdout_e_min_MeV": 10.0,
-                "floor_MeV": 0.01
-            },
-            "note": "hold-out window starts at 10 MeV"
+        "sample_thickness": {
+            "atoms_per_b": 0.2128,
+            "all_atoms_per_b": [0.2128],
+            "source": "EXFOR SAMPLE text"
         },
-        "selection": {
-            "default_use": "holdout_only",
-            "reasons": ["deformed actinide: hold-out / extrapolation only, never training (Kyle 12-09)"],
-            "flags": [],
-            "evaluation_sets": {}
-        }
-    },
-    {
-        "type": "CS",
-        "EXFORAccessionNumber": "21103008",
-        "source": "P.H.Bowen, J.P.Scanlon, et al., Nuclear Physics 22, 640 (1961);  Data taken from the EXFOR database, file EXFOR 21103001 dated 196102, retrieved from the IAEA Nuclear Data Services website.",
-        "x_units": "MeV",
-        "y_units": "b",
-        "data": {
-            "x": [15.8, 16.13, 16.46, 16.8, 17.15, 17.52, 17.9, 18.29, 18.69, 19.11, 19.55, 20.0, 20.46, 20.93, 21.41, 21.91, 22.43, 22.96, 23.51, 24.09, 24.69, 25.31, 25.94, 26.6, 27.29, 28.03, 28.8, 29.59, 30.4, 31.24, 32.12, 33.05, 34.03, 35.08, 36.2, 37.32, 38.48, 39.75, 41.1, 42.53, 44.0, 45.5, 47.1, 48.8, 50.6, 52.5, 54.5, 56.6, 58.8, 61.1, 63.5, 66.1, 68.9, 72.0, 75.3, 78.9, 82.8, 86.9, 91.3, 96.0, 101.0, 106.0, 111.5, 117.5],
-            "y": [5.83, 6.3, 6.24, 6.24, 6.49, 5.84, 6.54, 6.03, 6.44, 6.14, 6.37, 6.33, 6.59, 6.41, 6.22, 6.48, 6.37, 6.57, 6.11, 5.83, 6.32, 5.9, 5.99, 5.97, 5.79, 5.71, 5.96, 5.77, 5.68, 5.71, 5.46, 5.51, 5.48, 5.2, 5.26, 5.1, 4.88, 4.9, 5.01, 4.84, 4.82, 4.79, 4.65, 4.76, 4.82, 4.68, 4.78, 4.68, 4.69, 4.8, 4.86, 5.04, 5.03, 5.1, 5.12, 5.07, 5.22, 5.19, 5.19, 5.2, 5.08, 4.92, 4.84, 4.61],
-            "y_err": [0.24, 0.23, 0.24, 0.23, 0.24, 0.22, 0.25, 0.22, 0.22, 0.22, 0.26, 0.22, 0.21, 0.2, 0.19, 0.18, 0.18, 0.17, 0.17, 0.17, 0.16, 0.16, 0.15, 0.15, 0.15, 0.14, 0.14, 0.13, 0.13, 0.12, 0.12, 0.12, 0.13, 0.11, 0.1052, 0.102, 0.0976, 0.098, 0.1002, 0.0968, 0.09640000000000001, 0.0958, 0.09300000000000001, 0.09519999999999999, 0.09640000000000001, 0.0936, 0.0956, 0.63, 0.61, 0.59, 0.57, 0.56, 0.64, 0.53, 0.51, 0.51, 0.55, 0.49, 0.49, 0.49, 0.49, 0.51, 0.54, 0.66],
-            "x_err": [0.165, 0.165, 0.17, 0.175, 0.18, 0.185, 0.195, 0.2, 0.21, 0.215, 0.22, 0.23, 0.235, 0.24, 0.25, 0.255, 0.26, 0.27, 0.285, 0.295, 0.305, 0.315, 0.325, 0.34, 0.36, 0.38, 0.39, 0.4, 0.415, 0.43, 0.45, 0.48, 0.505, 0.535, 0.56, 0.575, 0.605, 0.645, 0.69, 0.725, 0.75, 0.8, 0.85, 0.9, 0.95, 1.0, 1.05, 1.1, 1.15, 1.2, 1.25, 1.35, 1.5, 1.6, 1.75, 1.9, 2.0, 2.15, 2.3, 2.4, 2.5, 2.65, 2.85, 3.0],
-            "systematic_normalization_error": 0.01,
-            "energy_resolution": [0.165, 0.165, 0.17, 0.175, 0.18, 0.185, 0.195, 0.2, 0.21, 0.215, 0.22, 0.23, 0.235, 0.24, 0.25, 0.255, 0.26, 0.27, 0.285, 0.295, 0.305, 0.315, 0.325, 0.34, 0.36, 0.38, 0.39, 0.4, 0.415, 0.43, 0.45, 0.48, 0.505, 0.535, 0.56, 0.575, 0.605, 0.645, 0.69, 0.725, 0.75, 0.8, 0.85, 0.9, 0.95, 1.0, 1.05, 1.1, 1.15, 1.2, 1.25, 1.35, 1.5, 1.6, 1.75, 1.9, 2.0, 2.15, 2.3, 2.4, 2.5, 2.65, 2.85, 3.0],
-            "y_err_before_floor": [0.24, 0.23, 0.24, 0.23, 0.24, 0.22, 0.25, 0.22, 0.22, 0.22, 0.26, 0.22, 0.21, 0.2, 0.19, 0.18, 0.18, 0.17, 0.17, 0.17, 0.16, 0.16, 0.15, 0.15, 0.15, 0.14, 0.14, 0.13, 0.13, 0.12, 0.12, 0.12, 0.13, 0.11, 0.104, 0.101, 0.096, 0.09, 0.088, 0.083, 0.082, 0.079, 0.074, 0.073, 0.069, 0.068, 0.065, 0.63, 0.61, 0.59, 0.57, 0.56, 0.64, 0.53, 0.51, 0.51, 0.55, 0.49, 0.49, 0.49, 0.49, 0.51, 0.54, 0.66]
-        },
-        "corpus": "elm",
-        "sector": "neutron_total_holdout",
-        "projectile": "neutron",
-        "target": "U-238",
-        "notes": ["measured on a natural U target; treated as 238U (99.27% abundant; composition block gives the isotopes)", "agrees with the reference 14825005: median local ratio 0.9932 over 46 common energies (+-2 % windows, overlap only)", "restricted to 10-300 MeV: Kyle: start at about 10-20 MeV. The fluctuation analysis (notebooks/elm/neutron_total_holdout.ipynb) gives a residual fluctuation of the 5 %-of-E Lorentz average <= 0.4 % in every dense 232Th/238U set from about 2 MeV up, so fluctuations do not force a later start; the lowest start in Kyle's window keeps the most data. The 10-20 MeV window itself rests on model scope (deformation / coupled channels, fission), not on fluctuations", "relative error floor 2 % applied at 13 of 64 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = DATA-ERR (total); normalisation 1 % (author: Bowen et al., NP 22, 640 (1961), EXFOR ERR-ANALYS: systematic errors 'less than 1% for the other cross section' (than hydrogen)); roles {DATA-ERR: total}",
-        "error_roles": {
-            "DATA-ERR": "total"
-        },
-        "norm_err_source": "author: Bowen et al., NP 22, 640 (1961), EXFOR ERR-ANALYS: systematic errors 'less than 1% for the other cross section' (than hydrogen)",
-        "norm_group": "21103",
-        "normalization_components": [
-            {
-                "group": "21103",
-                "fraction": 0.01,
-                "reason": "the set's normalisation",
-                "kind": "scale"
-            }
-        ],
-        "composition": {
-            "kind": "natural",
-            "isotopes": [
-                [234, 92, 5.4e-05],
-                [235, 92, 0.007204],
-                [238, 92, 0.992742]
-            ],
-            "fraction_err": null,
-            "source": "CIAAW representative isotopic composition of U (atom fractions 234: 0.000054, 235: 0.007204, 238: 0.992742; transcribed by hand; periodictable 2.1.0 has none)",
-            "other_elements": "",
-            "note": ""
-        },
-        "digitized": false,
-        "exfor": {
-            "reaction": "N,TOT",
-            "quantity": "SIG",
-            "author": "P.H.Bowen",
-            "year": "1961",
-            "institute": "(2UK HAR) P.Bowen, J.Scanlon, G.Stafford, J.Thresher. (2UK OXF) P.E.Hodgson.",
-            "facility": "(CYCLO,2UK HAR) Harwell Cyclotron.",
-            "exfor_target": "U-0"
-        },
-        "energy_resolution_source": "EN-RSL-FW (full width, halved)",
-        "natural_target": true,
         "regions": {
             "low_energy_limit_MeV": 10.0,
             "smooth_min_MeV": 10.0,

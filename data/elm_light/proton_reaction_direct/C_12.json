@@ -1,1281 +1,6 @@
 [
     {
         "type": "CS",
-        "EXFORAccessionNumber": "C1211002",
-        "source": "R.Goloskie, K.Strauch, Nuclear Physics 29, 474 (1962);  Data taken from the EXFOR database, file EXFOR C1211001 dated 1962, retrieved from the IAEA Nuclear Data Services website.",
-        "x_units": "MeV",
-        "y_units": "b",
-        "data": {
-            "x": [
-                77.0,
-                95.0,
-                113.0,
-                133.0
-            ],
-            "y": [
-                0.2187,
-                0.2325,
-                0.2194,
-                0.2231
-            ],
-            "y_err": [
-                0.0077,
-                0.0073,
-                0.0072,
-                0.0063
-            ],
-            "x_err": [
-                2.5,
-                2.5,
-                2.5,
-                2.5
-            ],
-            "systematic_normalization_error": 0.05,
-            "energy_resolution": [
-                2.5,
-                2.5,
-                2.5,
-                2.5
-            ],
-            "y_measured": [
-                0.2187,
-                0.2325,
-                0.2194,
-                0.2231
-            ],
-            "compound_elastic": [
-                0.0,
-                0.0,
-                0.0,
-                0.0
-            ],
-            "ce_fraction": [
-                0.0,
-                0.0,
-                0.0,
-                0.0
-            ],
-            "talys_model": [
-                null,
-                null,
-                null,
-                null
-            ],
-            "ce_fraction_model": [
-                null,
-                null,
-                null,
-                null
-            ],
-            "y_err_before_compound": [
-                0.0077,
-                0.0073,
-                0.0072,
-                0.0063
-            ],
-            "compound_uncertainty": 0.3
-        },
-        "corpus": "elm_light",
-        "sector": "proton_reaction_direct",
-        "projectile": "proton",
-        "target": "C-12",
-        "notes": [
-            "measured on a natural C target; treated as 12C (natural abundance >= 90 %; composition block gives the isotopes)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
-            "reaction (OM) = measured nonelastic: every point above 50 MeV, compound elastic set to 0 (CE / sigma_R <= 1.3e-5 there in every TALYS run, decision 10) (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
-        ],
-        "error_model": "per-point = ERR-T (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-T: total}",
-        "error_roles": {
-            "ERR-T": "total"
-        },
-        "norm_err_source": "default 5 % (none stated)",
-        "norm_group": "C1211",
-        "normalization_components": [
-            {
-                "group": "C1211",
-                "fraction": 0.05,
-                "reason": "the set's normalisation",
-                "kind": "scale"
-            }
-        ],
-        "composition": {
-            "kind": "natural",
-            "isotopes": [
-                [
-                    12,
-                    6,
-                    0.9894
-                ],
-                [
-                    13,
-                    6,
-                    0.010599999999999998
-                ]
-            ],
-            "fraction_err": null,
-            "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
-            "other_elements": "",
-            "note": ""
-        },
-        "digitized": false,
-        "exfor": {
-            "reaction": "P,NON",
-            "quantity": "SIG",
-            "author": "R.Goloskie",
-            "year": "1962",
-            "institute": "(1USAHRV)",
-            "facility": "(CYCLO,1USAHRV)",
-            "exfor_target": "C-0"
-        },
-        "energy_resolution_source": "EN-RSL (full width, halved)",
-        "natural_target": true,
-        "selection": {
-            "default_use": true,
-            "reasons": [],
-            "flags": [],
-            "evaluation_sets": {}
-        }
-    },
-    {
-        "type": "CS",
-        "EXFORAccessionNumber": "C1215002",
-        "source": "M.Q.Makino, C.N.Waddell, et al., Nuclear Physics 68, 378 (1965);  Data taken from the EXFOR database, file EXFOR C1215001 dated 1965, retrieved from the IAEA Nuclear Data Services website.",
-        "x_units": "MeV",
-        "y_units": "b",
-        "data": {
-            "x": [
-                16.2,
-                17.3,
-                18.6,
-                19.9,
-                21.1,
-                21.8,
-                23.8,
-                25.3,
-                26.4,
-                28.0
-            ],
-            "y": [
-                0.4593945,
-                0.4550509,
-                0.4360051,
-                0.4525757,
-                0.4593168,
-                0.45065146,
-                0.44095744,
-                0.41979973000000004,
-                0.3807786,
-                0.39774127000000004
-            ],
-            "y_err": [
-                0.018269189821185285,
-                0.01846781311289726,
-                0.017930628665523696,
-                0.01755336414320913,
-                0.01733569429245913,
-                0.021198668854714536,
-                0.018088510116143455,
-                0.019034164424175833,
-                0.01801929120738105,
-                0.013010491224744784
-            ],
-            "x_err": [
-                0.55,
-                0.55,
-                0.5,
-                0.5,
-                0.45,
-                0.45,
-                0.4,
-                0.4,
-                0.4,
-                0.75
-            ],
-            "systematic_normalization_error": 0.05,
-            "energy_resolution": [
-                0.55,
-                0.55,
-                0.5,
-                0.5,
-                0.45,
-                0.45,
-                0.4,
-                0.4,
-                0.4,
-                0.75
-            ],
-            "y_measured": [
-                0.43,
-                0.431,
-                0.417,
-                0.438,
-                0.448,
-                0.441,
-                0.435,
-                0.41600000000000004,
-                0.378,
-                0.396
-            ],
-            "compound_elastic": [
-                0.0293945,
-                0.0240509,
-                0.0190051,
-                0.014575699999999999,
-                0.0113168,
-                0.00965146,
-                0.0059574400000000005,
-                0.00379973,
-                0.0027786,
-                0.00174127
-            ],
-            "ce_fraction": [
-                0.06835930232558139,
-                0.055802552204176334,
-                0.0455757793764988,
-                0.03327785388127854,
-                0.025260714285714286,
-                0.021885396825396825,
-                0.013695264367816094,
-                0.009133966346153845,
-                0.00735079365079365,
-                0.004397146464646465
-            ],
-            "talys_model": [
-                0.6327269999999999,
-                0.623236,
-                0.611429,
-                0.599269,
-                0.5879880000000001,
-                0.581457,
-                0.563239,
-                0.550134,
-                0.540858,
-                0.527868
-            ],
-            "ce_fraction_model": [
-                0.046456844737145724,
-                0.038590357424795746,
-                0.03108308568942592,
-                0.02432246620465934,
-                0.01924665129220324,
-                0.016598751068436703,
-                0.010577108474377662,
-                0.006906917223803655,
-                0.005137392809203155,
-                0.0032986845196147523
-            ],
-            "y_err_before_compound": [
-                0.016,
-                0.017,
-                0.017,
-                0.017,
-                0.017,
-                0.021,
-                0.018000000000000002,
-                0.019,
-                0.018000000000000002,
-                0.013000000000000001
-            ],
-            "compound_uncertainty": 0.3
-        },
-        "corpus": "elm_light",
-        "sector": "proton_reaction_direct",
-        "projectile": "proton",
-        "target": "C-12",
-        "notes": [
-            "measured on a natural C target; treated as 12C (natural abundance >= 90 %; composition block gives the isotopes)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
-            "reaction (OM) = measured nonelastic + TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
-        ],
-        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
-        "error_roles": {
-            "DATA-ERR": "total"
-        },
-        "norm_err_source": "default 5 % (none stated)",
-        "norm_group": "C1215",
-        "normalization_components": [
-            {
-                "group": "C1215",
-                "fraction": 0.05,
-                "reason": "the set's normalisation",
-                "kind": "scale"
-            }
-        ],
-        "composition": {
-            "kind": "natural",
-            "isotopes": [
-                [
-                    12,
-                    6,
-                    0.9894
-                ],
-                [
-                    13,
-                    6,
-                    0.010599999999999998
-                ]
-            ],
-            "fraction_err": null,
-            "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
-            "other_elements": "",
-            "note": ""
-        },
-        "digitized": false,
-        "exfor": {
-            "reaction": "P,NON",
-            "quantity": "SIG",
-            "author": "M.Q.Makino",
-            "year": "1965",
-            "institute": "(1USAUSC) (1USAUSA) Univ. California, Santa Barbara",
-            "facility": "(CYCLO,1USAUSC)",
-            "exfor_target": "C-0"
-        },
-        "energy_resolution_source": "EN-RSL (full width, halved)",
-        "natural_target": true,
-        "selection": {
-            "default_use": true,
-            "reasons": [],
-            "flags": [],
-            "evaluation_sets": {}
-        }
-    },
-    {
-        "type": "CS",
-        "EXFORAccessionNumber": "C1862002",
-        "source": "I.Slaus, D.J.Margaziotis, et al., Physical Review, Part C, Nuclear Physics 12, 1093 (1975);  Data taken from the EXFOR database, file EXFOR C1862001 dated 1975, retrieved from the IAEA Nuclear Data Services website.",
-        "x_units": "MeV",
-        "y_units": "b",
-        "data": {
-            "x": [
-                21.7,
-                21.9,
-                22.1,
-                22.3,
-                22.4,
-                22.7,
-                22.8,
-                23.0,
-                23.1,
-                23.2,
-                23.3,
-                23.3,
-                23.5,
-                23.6,
-                23.8,
-                23.9,
-                24.0,
-                24.4,
-                25.0,
-                27.5
-            ],
-            "y": [
-                0.45818936571428576,
-                0.458742605,
-                0.4704439008333333,
-                0.45906420249999996,
-                0.4220743533333334,
-                0.4327048058333334,
-                0.44291495666666664,
-                0.45913525833333335,
-                0.45134540916666666,
-                0.45465556,
-                0.47608920666666665,
-                0.46238920666666666,
-                0.45965649999999997,
-                0.4523901466666667,
-                0.43445744,
-                0.4325088244444445,
-                0.3991602088888889,
-                0.41476574666666666,
-                0.39587216000000003,
-                0.38426186933333334
-            ],
-            "y_err": [
-                0.013139328745441303,
-                0.01350054261971504,
-                0.012205379666584939,
-                0.012376031530603442,
-                0.011973024672054928,
-                0.01233019610442766,
-                0.01241760242853543,
-                0.0114141377831839,
-                0.011403294194850783,
-                0.01267297058081585,
-                0.011383690062745207,
-                0.012664848970463249,
-                0.011563380790344146,
-                0.012443911565819487,
-                0.012825139306137146,
-                0.01192798473038819,
-                0.012614809424637661,
-                0.011996647908319058,
-                0.01107441292330677,
-                0.010618032655030621
-            ],
-            "systematic_normalization_error": 0.05,
-            "y_measured": [
-                0.44830000000000003,
-                0.44930000000000003,
-                0.4614,
-                0.45039999999999997,
-                0.4136,
-                0.4248,
-                0.4352,
-                0.45180000000000003,
-                0.4442,
-                0.4477,
-                0.4693,
-                0.4556,
-                0.4532,
-                0.44610000000000005,
-                0.4285,
-                0.4267,
-                0.3935,
-                0.4097,
-                0.3916,
-                0.3822
-            ],
-            "compound_elastic": [
-                0.009889365714285718,
-                0.009442605000000003,
-                0.009043900833333332,
-                0.008664202499999999,
-                0.008474353333333337,
-                0.007904805833333334,
-                0.007714956666666665,
-                0.007335258333333332,
-                0.007145409166666663,
-                0.00695556,
-                0.006789206666666665,
-                0.006789206666666665,
-                0.0064565,
-                0.006290146666666665,
-                0.0059574400000000005,
-                0.005808824444444448,
-                0.0056602088888888895,
-                0.005065746666666668,
-                0.0042721600000000005,
-                0.0020618693333333323
-            ],
-            "ce_fraction": [
-                0.022059704916987992,
-                0.021016258624527048,
-                0.019600998771853777,
-                0.019236684058614565,
-                0.02048924887169569,
-                0.01860829998430634,
-                0.017727382046568624,
-                0.016235631547882542,
-                0.01608601793486417,
-                0.015536207281661829,
-                0.014466666666666664,
-                0.014901682762657298,
-                0.01424646954986761,
-                0.014100306358813415,
-                0.013903010501750293,
-                0.013613368747233297,
-                0.014384266553720175,
-                0.012364526889594015,
-                0.010909499489274771,
-                0.0053947392290249405
-            ],
-            "talys_model": [
-                0.58239,
-                0.58053,
-                0.578688,
-                0.576858,
-                0.575943,
-                0.573198,
-                0.572283,
-                0.570453,
-                0.569538,
-                0.5686230000000001,
-                0.5677256666666667,
-                0.5677256666666667,
-                0.5659310000000001,
-                0.5650336666666667,
-                0.563239,
-                0.5623584444444445,
-                0.5614778888888888,
-                0.5579556666666666,
-                0.552714,
-                0.5319142666666666
-            ],
-            "ce_fraction_model": [
-                0.016980658517978878,
-                0.016265490155547523,
-                0.01562828472913441,
-                0.015019645215980362,
-                0.014713875042032523,
-                0.01379070728323081,
-                0.013481016676481156,
-                0.012858655022119846,
-                0.012545974397962319,
-                0.012232287473422636,
-                0.01195860441985771,
-                0.01195860441985771,
-                0.011408634621535133,
-                0.011132339606902478,
-                0.010577108474377662,
-                0.010329398450098856,
-                0.010080911467573376,
-                0.009079120384116544,
-                0.007729422449946989,
-                0.0038763189155545602
-            ],
-            "y_err_before_compound": [
-                0.0128,
-                0.0132,
-                0.0119,
-                0.0121,
-                0.0117,
-                0.0121,
-                0.012199999999999999,
-                0.0112,
-                0.0112,
-                0.0125,
-                0.0112,
-                0.0125,
-                0.0114,
-                0.0123,
-                0.0127,
-                0.011800000000000001,
-                0.0125,
-                0.0119,
-                0.011,
-                0.0106
-            ],
-            "compound_uncertainty": 0.3
-        },
-        "corpus": "elm_light",
-        "sector": "proton_reaction_direct",
-        "projectile": "proton",
-        "target": "C-12",
-        "notes": [
-            "removed 20 row(s) with a blank value",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
-            "reaction (OM) = measured nonelastic + TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
-        ],
-        "pointer": "1",
-        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}; digitised (EXFOR STATUS CURVE or reader column)",
-        "error_roles": {
-            "DATA-ERR": "total"
-        },
-        "norm_err_source": "default 5 % (none stated)",
-        "norm_group": "C1862",
-        "normalization_components": [
-            {
-                "group": "C1862",
-                "fraction": 0.05,
-                "reason": "the set's normalisation",
-                "kind": "scale"
-            }
-        ],
-        "composition": {
-            "kind": "isotopic",
-            "isotopes": [
-                [
-                    12,
-                    6,
-                    null
-                ]
-            ],
-            "fraction_err": null,
-            "source": "none stated; natural abundance of 12C is 0.9894 (IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes))",
-            "other_elements": "",
-            "lower_bound": 0.9894,
-            "note": "EXFOR codes 12C and states no composition; natural or enriched, the sample is at least 98.9% 12C, so isotopic by the >= 90% rule (decision 7)"
-        },
-        "digitized": true,
-        "exfor": {
-            "reaction": "P,NON",
-            "quantity": "SIG",
-            "author": "I.Slaus",
-            "year": "1975",
-            "institute": "(3CRORBZ,1USACST,1USARDL,1CANMNA,1USACLA)",
-            "facility": "(CYCLO,1USACLA) Experiment performed at the UCLA 50 MeV Cyclotron Laboratory",
-            "exfor_target": "C-12"
-        },
-        "selection": {
-            "default_use": true,
-            "reasons": [],
-            "flags": [],
-            "evaluation_sets": {}
-        }
-    },
-    {
-        "type": "CS",
-        "EXFORAccessionNumber": "C1862002",
-        "source": "I.Slaus, D.J.Margaziotis, et al., Physical Review, Part C, Nuclear Physics 12, 1093 (1975);  Data taken from the EXFOR database, file EXFOR C1862001 dated 1975, retrieved from the IAEA Nuclear Data Services website.",
-        "x_units": "MeV",
-        "y_units": "b",
-        "data": {
-            "x": [
-                22.1,
-                23.1,
-                24.2,
-                24.7,
-                25.1,
-                25.6,
-                26.2,
-                26.7,
-                27.2,
-                28.2,
-                29.2,
-                30.2,
-                30.8,
-                31.2,
-                31.8,
-                32.3,
-                32.8,
-                33.3,
-                34.3,
-                35.2
-            ],
-            "y": [
-                0.4688439008333334,
-                0.4611454091666667,
-                0.4364629777777778,
-                0.4315199,
-                0.4239146833333333,
-                0.43061489500000005,
-                0.43115298,
-                0.421683128,
-                0.41945734133333334,
-                0.407052702,
-                0.39852698750000004,
-                0.4143063666,
-                0.3988530084,
-                0.39247071610000006,
-                0.4007771974,
-                0.39829926515,
-                0.3873213329,
-                0.38326089799999996,
-                0.377263358,
-                0.365599669
-            ],
-            "y_err": [
-                0.009587893867032795,
-                0.009329604412530982,
-                0.008770827883275585,
-                0.008649760507719276,
-                0.008486257815081097,
-                0.008606838433332663,
-                0.008609698262961136,
-                0.008417746344705011,
-                0.00837143590374828,
-                0.00812314545918466,
-                0.007954521409190127,
-                0.008272469947798154,
-                0.007965204074506965,
-                0.007838582997443604,
-                0.008005872851567843,
-                0.0079574097489133,
-                0.007739032299140249,
-                0.0076587653223594955,
-                0.007540413925591536,
-                0.0073082454866992864
-            ],
-            "systematic_normalization_error": 0.05,
-            "y_err_before_floor": [
-                0.0064,
-                0.0068,
-                0.0074,
-                0.007,
-                0.0070999999999999995,
-                0.006500000000000001,
-                0.0073,
-                0.0067,
-                0.007,
-                0.006500000000000001,
-                0.0063,
-                0.0067,
-                0.007200000000000001,
-                0.005900000000000001,
-                0.0063,
-                0.005900000000000001,
-                0.007,
-                0.0066,
-                0.0063,
-                0.0060999999999999995
-            ],
-            "y_measured": [
-                0.45980000000000004,
-                0.454,
-                0.43110000000000004,
-                0.4269,
-                0.4198,
-                0.42710000000000004,
-                0.4282,
-                0.41910000000000003,
-                0.4172,
-                0.4054,
-                0.39730000000000004,
-                0.4134,
-                0.3981,
-                0.39180000000000004,
-                0.4002,
-                0.39780000000000004,
-                0.38689999999999997,
-                0.38289999999999996,
-                0.377,
-                0.3654
-            ],
-            "compound_elastic": [
-                0.009043900833333332,
-                0.007145409166666663,
-                0.005362977777777779,
-                0.004619900000000001,
-                0.004114683333333332,
-                0.0035148949999999992,
-                0.002952980000000001,
-                0.0025831279999999996,
-                0.0022573413333333327,
-                0.0016527020000000003,
-                0.0012269875000000003,
-                0.0009063666000000001,
-                0.0007530083999999998,
-                0.0006707161000000002,
-                0.0005771973999999998,
-                0.0004992651500000004,
-                0.0004213329000000005,
-                0.0003608980000000003,
-                0.00026335800000000016,
-                0.000199669
-            ],
-            "ce_fraction": [
-                0.019669205814122077,
-                0.015738786710719523,
-                0.012440217531379678,
-                0.010821972358866247,
-                0.009801532475782117,
-                0.008229676890657922,
-                0.006896263428304532,
-                0.006163512288236696,
-                0.005410693512304249,
-                0.004076719289590529,
-                0.0030883148754090113,
-                0.002192468795355588,
-                0.0018915056518462692,
-                0.0017118838693210823,
-                0.0014422723638180905,
-                0.0012550657365510316,
-                0.0010889968984233666,
-                0.0009425385218072612,
-                0.0006985623342175071,
-                0.00054643951833607
-            ],
-            "talys_model": [
-                0.578688,
-                0.569538,
-                0.5597167777777778,
-                0.555314,
-                0.5518540000000001,
-                0.54759375,
-                0.542526,
-                0.5384187999999999,
-                0.5343534666666667,
-                0.5263028000000001,
-                0.5185160000000001,
-                0.5109539999999999,
-                0.506514,
-                0.503614,
-                0.49935399999999996,
-                0.495804,
-                0.492254,
-                0.48880150000000006,
-                0.4820265,
-                0.476089
-            ],
-            "ce_fraction_model": [
-                0.01562828472913441,
-                0.012545974397962319,
-                0.009581591959901945,
-                0.008319437291334273,
-                0.007456108560114327,
-                0.006418800433715686,
-                0.005443020242347834,
-                0.004797618508120445,
-                0.004224434712503657,
-                0.0031402113004148943,
-                0.0023663445293877145,
-                0.0017738712291126017,
-                0.001486648740212511,
-                0.0013318059069048918,
-                0.0011558882075641725,
-                0.0010069808835749619,
-                0.0008559258025328397,
-                0.0007383324314675798,
-                0.0005463558538794032,
-                0.0004193942729195592
-            ],
-            "y_err_before_compound": [
-                0.009196000000000001,
-                0.009080000000000001,
-                0.008622000000000001,
-                0.008538,
-                0.008396,
-                0.008542000000000001,
-                0.008564,
-                0.008382,
-                0.008344,
-                0.008108,
-                0.007946000000000002,
-                0.008268,
-                0.007962,
-                0.007836000000000001,
-                0.008004,
-                0.007956000000000001,
-                0.007737999999999999,
-                0.007657999999999999,
-                0.00754,
-                0.007308
-            ],
-            "compound_uncertainty": 0.3
-        },
-        "corpus": "elm_light",
-        "sector": "proton_reaction_direct",
-        "projectile": "proton",
-        "target": "C-12",
-        "notes": [
-            "removed 20 row(s) with a blank value",
-            "relative error floor 2 % applied at 20 of 20 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
-            "reaction (OM) = measured nonelastic + TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
-        ],
-        "pointer": "2",
-        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}; digitised (EXFOR STATUS CURVE or reader column)",
-        "error_roles": {
-            "DATA-ERR": "total"
-        },
-        "norm_err_source": "default 5 % (none stated)",
-        "norm_group": "C1862",
-        "normalization_components": [
-            {
-                "group": "C1862",
-                "fraction": 0.05,
-                "reason": "the set's normalisation",
-                "kind": "scale"
-            }
-        ],
-        "composition": {
-            "kind": "isotopic",
-            "isotopes": [
-                [
-                    12,
-                    6,
-                    null
-                ]
-            ],
-            "fraction_err": null,
-            "source": "none stated; natural abundance of 12C is 0.9894 (IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes))",
-            "other_elements": "",
-            "lower_bound": 0.9894,
-            "note": "EXFOR codes 12C and states no composition; natural or enriched, the sample is at least 98.9% 12C, so isotopic by the >= 90% rule (decision 7)"
-        },
-        "digitized": true,
-        "exfor": {
-            "reaction": "P,NON",
-            "quantity": "SIG",
-            "author": "I.Slaus",
-            "year": "1975",
-            "institute": "(3CRORBZ,1USACST,1USARDL,1CANMNA,1USACLA)",
-            "facility": "(CYCLO,1USACLA) Experiment performed at the UCLA 50 MeV Cyclotron Laboratory",
-            "exfor_target": "C-12"
-        },
-        "selection": {
-            "default_use": true,
-            "reasons": [],
-            "flags": [],
-            "evaluation_sets": {}
-        }
-    },
-    {
-        "type": "CS",
-        "EXFORAccessionNumber": "D0356002",
-        "source": "A.Auce, A.Ingemarsson, et al., Physical Review, Part C, Nuclear Physics 71, 064606 (2005); Conf.on Nucl.Data for Sci.and Techn., Santa Fe 2004 1, 846 (2004);  Data taken from the EXFOR database, file EXFOR D0356001 dated 2005, retrieved from the IAEA Nuclear Data Services website.",
-        "x_units": "MeV",
-        "y_units": "b",
-        "data": {
-            "x": [
-                81.0,
-                100.0,
-                119.0,
-                141.0,
-                158.0,
-                180.0
-            ],
-            "y": [
-                0.279,
-                0.275,
-                0.23700000000000002,
-                0.222,
-                0.212,
-                0.211
-            ],
-            "y_err": [
-                0.01,
-                0.021,
-                0.007,
-                0.005,
-                0.00424,
-                0.00422
-            ],
-            "x_err": [
-                0.15,
-                0.15,
-                0.15,
-                0.15,
-                0.15,
-                0.15
-            ],
-            "y_err_stat": [
-                0.01,
-                0.021,
-                0.007,
-                0.005,
-                0.004,
-                0.003
-            ],
-            "systematic_normalization_error": 0.01,
-            "energy_resolution": [
-                0.15,
-                0.15,
-                0.15,
-                0.15,
-                0.15,
-                0.15
-            ],
-            "y_err_before_floor": [
-                0.01,
-                0.021,
-                0.007,
-                0.005,
-                0.004,
-                0.003
-            ],
-            "y_measured": [
-                0.279,
-                0.275,
-                0.23700000000000002,
-                0.222,
-                0.212,
-                0.211
-            ],
-            "compound_elastic": [
-                0.0,
-                0.0,
-                0.0,
-                0.0,
-                0.0,
-                0.0
-            ],
-            "ce_fraction": [
-                0.0,
-                0.0,
-                0.0,
-                0.0,
-                0.0,
-                0.0
-            ],
-            "talys_model": [
-                null,
-                null,
-                null,
-                null,
-                null,
-                null
-            ],
-            "ce_fraction_model": [
-                null,
-                null,
-                null,
-                null,
-                null,
-                null
-            ],
-            "y_err_before_compound": [
-                0.01,
-                0.021,
-                0.007,
-                0.005,
-                0.00424,
-                0.00422
-            ],
-            "compound_uncertainty": 0.3
-        },
-        "corpus": "elm_light",
-        "sector": "proton_reaction_direct",
-        "projectile": "proton",
-        "target": "C-12",
-        "notes": [
-            "measured on a natural C target; treated as 12C (natural abundance >= 90 %; composition block gives the isotopes)",
-            "relative error floor 2 % applied at 2 of 6 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
-            "reaction (OM) = measured nonelastic: every point above 50 MeV, compound elastic set to 0 (CE / sigma_R <= 1.3e-5 there in every TALYS run, decision 10) (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
-        ],
-        "error_model": "per-point = ERR-S; normalisation 1 % (author: EXFOR constant column(s) ERR-SYS); roles {ERR-SYS: norm, ERR-S: stat}",
-        "error_roles": {
-            "ERR-SYS": "norm",
-            "ERR-S": "stat"
-        },
-        "norm_err_source": "author: EXFOR constant column(s) ERR-SYS",
-        "norm_group": "D0356",
-        "normalization_components": [
-            {
-                "group": "D0356",
-                "fraction": 0.01,
-                "reason": "the set's normalisation",
-                "kind": "scale"
-            }
-        ],
-        "composition": {
-            "kind": "natural",
-            "isotopes": [
-                [
-                    12,
-                    6,
-                    0.9894
-                ],
-                [
-                    13,
-                    6,
-                    0.010599999999999998
-                ]
-            ],
-            "fraction_err": null,
-            "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
-            "other_elements": "",
-            "note": "EXFOR codes the sample as 12C; SAMPLE says natural",
-            "recoded_from": [
-                12,
-                6
-            ]
-        },
-        "digitized": false,
-        "exfor": {
-            "reaction": "P,NON",
-            "quantity": "SIG",
-            "author": "A.Auce",
-            "year": "2005",
-            "institute": "(2SWDUPP,1USARDL,3SAFSTL,3SAFITH)",
-            "facility": "(CYCLO,3SAFITH) iThemba Separated Sector Cyclotron. A series of target-in and target-out measurements, was performed for each target.",
-            "exfor_target": "C-12"
-        },
-        "energy_resolution_source": "EN-RSL-FW (full width, halved)",
-        "natural_target": true,
-        "selection": {
-            "default_use": true,
-            "reasons": [],
-            "flags": [],
-            "evaluation_sets": {}
-        }
-    },
-    {
-        "type": "CS",
-        "EXFORAccessionNumber": "D0533004",
-        "source": "A.Johansson, U.Svanberg, et al., Arkiv foer Fysik 19, 527 (1961);  Data taken from the EXFOR database, file EXFOR D0533001 dated 1961, retrieved from the IAEA Nuclear Data Services website.",
-        "x_units": "MeV",
-        "y_units": "b",
-        "data": {
-            "x": [
-                179.6
-            ],
-            "y": [
-                0.21230000000000002
-            ],
-            "y_err": [
-                0.0048
-            ],
-            "systematic_normalization_error": 0.05,
-            "y_measured": [
-                0.21230000000000002
-            ],
-            "compound_elastic": [
-                0.0
-            ],
-            "ce_fraction": [
-                0.0
-            ],
-            "talys_model": [
-                null
-            ],
-            "ce_fraction_model": [
-                null
-            ],
-            "y_err_before_compound": [
-                0.0048
-            ],
-            "compound_uncertainty": 0.3
-        },
-        "corpus": "elm_light",
-        "sector": "proton_reaction_direct",
-        "projectile": "proton",
-        "target": "C-12",
-        "notes": [
-            "measured on a natural C target; treated as 12C (natural abundance >= 90 %; composition block gives the isotopes)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
-            "reaction (OM) = measured nonelastic: every point above 50 MeV, compound elastic set to 0 (CE / sigma_R <= 1.3e-5 there in every TALYS run, decision 10) (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
-        ],
-        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
-        "error_roles": {
-            "DATA-ERR": "total"
-        },
-        "norm_err_source": "default 5 % (none stated)",
-        "norm_group": "D0533",
-        "normalization_components": [
-            {
-                "group": "D0533",
-                "fraction": 0.05,
-                "reason": "the set's normalisation",
-                "kind": "scale"
-            }
-        ],
-        "composition": {
-            "kind": "natural",
-            "isotopes": [
-                [
-                    12,
-                    6,
-                    0.9894
-                ],
-                [
-                    13,
-                    6,
-                    0.010599999999999998
-                ]
-            ],
-            "fraction_err": null,
-            "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
-            "other_elements": "",
-            "note": ""
-        },
-        "digitized": false,
-        "exfor": {
-            "reaction": "P,NON",
-            "quantity": "SIG",
-            "author": "A.Johansson",
-            "year": "1961",
-            "institute": "(2SWDUPP) The Gustaf Werner Institute for Nuclear Chemistry, University of Uppsala.",
-            "facility": "(CYCLO,2SWDUPP) A series of runs was always begun by adjusting the cyclotron magnetic field to such a value that the extracted protons were of the correct energy.",
-            "exfor_target": "C-0"
-        },
-        "natural_target": true,
-        "selection": {
-            "default_use": true,
-            "reasons": [],
-            "flags": [],
-            "evaluation_sets": {}
-        }
-    },
-    {
-        "type": "CS",
-        "EXFORAccessionNumber": "D0536002",
-        "source": "R.A.Giles, E.J.Burge, Nuclear Physics 50, 327 (1964); Thesis or dissertation: Giles  (1962);  Data taken from the EXFOR database, file EXFOR D0536001 dated 1964, retrieved from the IAEA Nuclear Data Services website.",
-        "x_units": "MeV",
-        "y_units": "b",
-        "data": {
-            "x": [
-                22.0,
-                42.0
-            ],
-            "y": [
-                0.42923374999999997,
-                0.4050192944
-            ],
-            "y_err": [
-                0.04209125315924468,
-                0.03800000044085063
-            ],
-            "systematic_normalization_error": 0.05,
-            "y_measured": [
-                0.42,
-                0.405
-            ],
-            "compound_elastic": [
-                0.00923375,
-                1.92944e-05
-            ],
-            "ce_fraction": [
-                0.02198511904761905,
-                4.764049382716049e-05
-            ],
-            "talys_model": [
-                0.579603,
-                0.43573500000000004
-            ],
-            "ce_fraction_model": [
-                0.015931163227243476,
-                4.4280124387529115e-05
-            ],
-            "y_err_before_compound": [
-                0.042,
-                0.038
-            ],
-            "compound_uncertainty": 0.3
-        },
-        "corpus": "elm_light",
-        "sector": "proton_reaction_direct",
-        "projectile": "proton",
-        "target": "C-12",
-        "notes": [
-            "measured on a natural C target; treated as 12C (natural abundance >= 90 %; composition block gives the isotopes)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
-            "reaction (OM) = measured nonelastic + TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
-        ],
-        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
-        "error_roles": {
-            "DATA-ERR": "total"
-        },
-        "norm_err_source": "default 5 % (none stated)",
-        "norm_group": "D0536",
-        "normalization_components": [
-            {
-                "group": "D0536",
-                "fraction": 0.05,
-                "reason": "the set's normalisation",
-                "kind": "scale"
-            }
-        ],
-        "composition": {
-            "kind": "natural",
-            "isotopes": [
-                [
-                    12,
-                    6,
-                    0.9894
-                ],
-                [
-                    13,
-                    6,
-                    0.010599999999999998
-                ]
-            ],
-            "fraction_err": null,
-            "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
-            "other_elements": "",
-            "note": ""
-        },
-        "digitized": false,
-        "exfor": {
-            "reaction": "P,NON",
-            "quantity": "SIG",
-            "author": "R.A.Giles",
-            "year": "1964",
-            "institute": "(2UK KCL)",
-            "facility": "(LINAC,2UK KCL) proton linear accelerator at the National Institute for Research in Nuclear Science, Chilton.",
-            "exfor_target": "C-0"
-        },
-        "natural_target": true,
-        "selection": {
-            "default_use": true,
-            "reasons": [],
-            "flags": [],
-            "evaluation_sets": {}
-        }
-    },
-    {
-        "type": "CS",
         "EXFORAccessionNumber": "O0081002",
         "source": "J.J.H.Menet, E.E.Gross, et al., Physical Review, Part C, Nuclear Physics 4, 1114 (1971);  Data taken from the EXFOR database, file EXFOR O0081001 dated 1971, retrieved from the IAEA Nuclear Data Services website.",
         "x_units": "MeV",
@@ -1373,7 +98,8 @@
             "source": "EXFOR O0081001: 'All the targets were isotopically enriched to at least 90%' (Menet et al., PRC 4, 1114 (1971))",
             "other_elements": "",
             "lower_bound": 0.9,
-            "note": "12C at least 90% (elm_integral.ENRICHMENT)"
+            "note": "12C at least 90% (elm_integral.ENRICHMENT)",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -1385,117 +111,6 @@
             "facility": "(CYCLO,1USAORL)",
             "exfor_target": "C-12"
         },
-        "selection": {
-            "default_use": true,
-            "reasons": [],
-            "flags": [],
-            "evaluation_sets": {}
-        }
-    },
-    {
-        "type": "CS",
-        "EXFORAccessionNumber": "O0213003",
-        "source": "P.U.Renberg, D.F.Measday, et al., Nuclear Physics, Section A 183, 81 (1972);  Data taken from the EXFOR database, file EXFOR O0213001 dated 72, retrieved from the IAEA Nuclear Data Services website.",
-        "x_units": "MeV",
-        "y_units": "b",
-        "data": {
-            "x": [
-                231.0,
-                231.0
-            ],
-            "y": [
-                0.2152,
-                0.218
-            ],
-            "y_err": [
-                0.0054,
-                0.0054
-            ],
-            "systematic_normalization_error": 0.05,
-            "y_measured": [
-                0.2152,
-                0.218
-            ],
-            "compound_elastic": [
-                0.0,
-                0.0
-            ],
-            "ce_fraction": [
-                0.0,
-                0.0
-            ],
-            "talys_model": [
-                null,
-                null
-            ],
-            "ce_fraction_model": [
-                null,
-                null
-            ],
-            "y_err_before_compound": [
-                0.0054,
-                0.0054
-            ],
-            "compound_uncertainty": 0.3
-        },
-        "corpus": "elm_light",
-        "sector": "proton_reaction_direct",
-        "projectile": "proton",
-        "target": "C-12",
-        "notes": [
-            "measured on a natural C target; treated as 12C (natural abundance >= 90 %; composition block gives the isotopes)",
-            "6 of 8 point(s) above 300 MeV removed",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
-            "reaction (OM) = measured nonelastic: every point above 50 MeV, compound elastic set to 0 (CE / sigma_R <= 1.3e-5 there in every TALYS run, decision 10) (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
-        ],
-        "error_model": "per-point = ERR-T (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-T: total}",
-        "error_roles": {
-            "ERR-T": "total"
-        },
-        "norm_err_source": "default 5 % (none stated)",
-        "norm_group": "O0213",
-        "normalization_components": [
-            {
-                "group": "O0213",
-                "fraction": 0.05,
-                "reason": "the set's normalisation",
-                "kind": "scale"
-            }
-        ],
-        "composition": {
-            "kind": "natural",
-            "isotopes": [
-                [
-                    12,
-                    6,
-                    0.9894
-                ],
-                [
-                    13,
-                    6,
-                    0.010599999999999998
-                ]
-            ],
-            "fraction_err": null,
-            "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
-            "other_elements": "",
-            "note": "EXFOR codes the sample as 12C; SAMPLE says natural",
-            "recoded_from": [
-                12,
-                6
-            ]
-        },
-        "digitized": false,
-        "exfor": {
-            "reaction": "P,NON",
-            "quantity": "SIG,EXP",
-            "author": "P.U.RENBERG",
-            "year": "1972",
-            "institute": "(2ZZZCER) (2SWTZUR).Swiss Institute of Nuclear Research,Zurich. (2FR GRE). Grenoble University.",
-            "facility": "(SYNCY,2ZZZCER).The Cern 600 MeV Synchrocyclotron.",
-            "exfor_target": "C-12"
-        },
-        "natural_target": true,
         "selection": {
             "default_use": true,
             "reasons": [],
@@ -1573,6 +188,12 @@
             }
         ],
         "composition": {
+            "fraction_err": null,
+            "other_elements": "",
+            "isotope_coded": {
+                "action": "abundance",
+                "source": "no composition in EXFOR or the paper (or the paper unavailable): kept as the coded isotope by natural abundance >= 98 % (inference: carbon / oxygen samples of natural composition)"
+            },
             "kind": "isotopic",
             "isotopes": [
                 [
@@ -1581,11 +202,10 @@
                     null
                 ]
             ],
-            "fraction_err": null,
-            "source": "none stated; natural abundance of 12C is 0.9894 (IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes))",
-            "other_elements": "",
+            "source": "no composition in EXFOR or the paper (or the paper unavailable): kept as the coded isotope by natural abundance >= 98 % (inference: carbon / oxygen samples of natural composition)",
+            "note": "isotope-coded, composition not stated; kept as 12C: no composition in EXFOR or the paper (or the paper unavailable): kept as the coded isotope by natural abundance >= 98 % (inference: carbon / oxygen samples of natural composition) (natural abundance 0.9894 >= 98%, ISOTOPE_CODED_KEEP_ABUNDANCE)",
             "lower_bound": 0.9894,
-            "note": "EXFOR codes 12C and states no composition; natural or enriched, the sample is at least 98.9% 12C, so isotopic by the >= 90% rule (decision 7)"
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -1601,272 +221,9 @@
         "selection": {
             "default_use": true,
             "reasons": [],
-            "flags": [],
-            "evaluation_sets": {}
-        }
-    },
-    {
-        "type": "CS",
-        "EXFORAccessionNumber": "O0325004",
-        "source": "W.F.Mcgill, R.E.Carlson, et al., Physical Review, Part C, Nuclear Physics 10, 2237 (1974);  Data taken from the EXFOR database, file EXFOR O0325001 dated 1974, retrieved from the IAEA Nuclear Data Services website.",
-        "x_units": "MeV",
-        "y_units": "b",
-        "data": {
-            "x": [
-                23.2,
-                24.7,
-                26.1,
-                27.9,
-                29.8,
-                31.0,
-                33.0,
-                34.4,
-                35.2,
-                39.5,
-                43.0,
-                44.6,
-                46.1,
-                47.7
+            "flags": [
+                "isotope_coded_no_stated_composition: abundance (no composition in EXFOR or the paper (or the paper unavailable): kept as the coded isotope by natural abundance >= 98 % (inference: carbon / oxygen samples of natural composition)); docs/S4_ISOTOPE_CODED_REPORT.md"
             ],
-            "y": [
-                0.45895556000000004,
-                0.4366199,
-                0.43504017,
-                0.40680124,
-                0.41401266000000003,
-                0.39970188900000003,
-                0.38139016,
-                0.378253604,
-                0.365199669,
-                0.3610454107,
-                0.3560137932,
-                0.35100833375,
-                0.34400526646,
-                0.34100323824
-            ],
-            "y_err": [
-                0.012366235617285642,
-                0.011280891491407052,
-                0.01015723569809232,
-                0.010241557591420555,
-                0.010199774175186624,
-                0.010253011183801024,
-                0.008154606074747205,
-                0.008168071274725353,
-                0.011431582921619407,
-                0.0072200128526098,
-                0.008265979501711396,
-                0.007188873781798162,
-                0.007222631272341409,
-                0.006820000069190459
-            ],
-            "x_err": [
-                1.0,
-                1.0,
-                1.0,
-                1.0,
-                1.0,
-                1.0,
-                1.0,
-                1.0,
-                1.0,
-                1.0,
-                1.0,
-                1.0,
-                1.0,
-                1.0
-            ],
-            "systematic_normalization_error": 0.01,
-            "energy_resolution": [
-                0.075,
-                0.075,
-                0.075,
-                0.075,
-                0.075,
-                0.075,
-                0.075,
-                0.075,
-                0.075,
-                0.075,
-                0.075,
-                0.075,
-                0.075,
-                0.075
-            ],
-            "y_err_before_floor": [
-                0.012188912995013132,
-                0.011195427638102978,
-                0.010116204821967574,
-                0.010227291919173912,
-                0.010195248893479746,
-                0.010250848745347868,
-                0.008153766001057427,
-                0.008167716939267669,
-                0.011431425982789723,
-                0.007139180625253853,
-                0.008265978465977274,
-                0.007188873347055156,
-                0.007222631099537065,
-                0.006113256088207004
-            ],
-            "y_measured": [
-                0.452,
-                0.432,
-                0.432,
-                0.405,
-                0.41300000000000003,
-                0.399,
-                0.381,
-                0.378,
-                0.365,
-                0.361,
-                0.356,
-                0.35100000000000003,
-                0.34400000000000003,
-                0.341
-            ],
-            "compound_elastic": [
-                0.00695556,
-                0.004619900000000001,
-                0.00304017,
-                0.00180124,
-                0.0010126599999999999,
-                0.000701889,
-                0.00039016,
-                0.000253604,
-                0.000199669,
-                4.5410699999999995e-05,
-                1.37932e-05,
-                8.33375e-06,
-                5.26646e-06,
-                3.23824e-06
-            ],
-            "ce_fraction": [
-                0.015388407079646019,
-                0.010694212962962964,
-                0.0070374305555555555,
-                0.004447506172839506,
-                0.002451961259079903,
-                0.0017591203007518796,
-                0.0010240419947506563,
-                0.0006709100529100529,
-                0.0005470383561643836,
-                0.00012579141274238225,
-                3.874494382022472e-05,
-                2.374287749287749e-05,
-                1.5309476744186045e-05,
-                9.496304985337243e-06
-            ],
-            "talys_model": [
-                0.5686230000000001,
-                0.555314,
-                0.5433600000000001,
-                0.5286620000000001,
-                0.513938,
-                0.505034,
-                0.490834,
-                0.48134899999999997,
-                0.476089,
-                0.44970499999999997,
-                0.43041,
-                0.422186,
-                0.414795,
-                0.407237
-            ],
-            "ce_fraction_model": [
-                0.012232287473422636,
-                0.008319437291334273,
-                0.005595130300353356,
-                0.0034071675285910464,
-                0.001970393315925267,
-                0.0013897856381946563,
-                0.0007948919593997156,
-                0.0005268609678216845,
-                0.0004193942729195592,
-                0.00010097886392190436,
-                3.204665319114333e-05,
-                1.9739522390605086e-05,
-                1.2696536843501006e-05,
-                7.95173326588694e-06
-            ],
-            "y_err_before_compound": [
-                0.012188912995013132,
-                0.011195427638102978,
-                0.010116204821967574,
-                0.010227291919173912,
-                0.010195248893479746,
-                0.010250848745347868,
-                0.008153766001057427,
-                0.008167716939267669,
-                0.011431425982789723,
-                0.00722,
-                0.008265978465977274,
-                0.007188873347055156,
-                0.007222631099537065,
-                0.0068200000000000005
-            ],
-            "compound_uncertainty": 0.3
-        },
-        "corpus": "elm_light",
-        "sector": "proton_reaction_direct",
-        "projectile": "proton",
-        "target": "C-12",
-        "notes": [
-            "measured on a natural C target; treated as 12C (natural abundance >= 90 %; composition block gives the isotopes)",
-            "relative error floor 2 % applied at 2 of 14 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
-            "reaction (OM) = measured nonelastic + TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
-        ],
-        "error_model": "per-point = ERR-T (total); constant component(s) ERR-1 (1 %) removed in quadrature into the normalisation; normalisation 1 % (author: EXFOR constant column(s) ERR-1); roles {ERR-1: norm_component, ERR-T: total}",
-        "error_roles": {
-            "ERR-1": "norm_component",
-            "ERR-T": "total"
-        },
-        "norm_err_source": "author: EXFOR constant column(s) ERR-1",
-        "norm_group": "O0325",
-        "normalization_components": [
-            {
-                "group": "O0325",
-                "fraction": 0.01,
-                "reason": "the set's normalisation",
-                "kind": "scale"
-            }
-        ],
-        "composition": {
-            "kind": "natural",
-            "isotopes": [
-                [
-                    12,
-                    6,
-                    0.9894
-                ],
-                [
-                    13,
-                    6,
-                    0.010599999999999998
-                ]
-            ],
-            "fraction_err": null,
-            "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
-            "other_elements": "",
-            "note": ""
-        },
-        "digitized": false,
-        "exfor": {
-            "reaction": "P,NON",
-            "quantity": "SIG",
-            "author": "W.F.McGill",
-            "year": "1974",
-            "institute": "(1USACLA,1USACST,1USALOY,1USARDL)",
-            "facility": "(CYCLO,1USACLA)",
-            "exfor_target": "C-0"
-        },
-        "energy_resolution_source": "EN-RSL-FW (full width, halved)",
-        "natural_target": true,
-        "selection": {
-            "default_use": true,
-            "reasons": [],
-            "flags": [],
             "evaluation_sets": {}
         }
     },
@@ -1931,6 +288,12 @@
             }
         ],
         "composition": {
+            "fraction_err": null,
+            "other_elements": "",
+            "isotope_coded": {
+                "action": "abundance",
+                "source": "no composition in EXFOR or the paper (or the paper unavailable): kept as the coded isotope by natural abundance >= 98 % (inference: carbon / oxygen samples of natural composition)"
+            },
             "kind": "isotopic",
             "isotopes": [
                 [
@@ -1939,11 +302,10 @@
                     null
                 ]
             ],
-            "fraction_err": null,
-            "source": "none stated; natural abundance of 12C is 0.9894 (IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes))",
-            "other_elements": "",
+            "source": "no composition in EXFOR or the paper (or the paper unavailable): kept as the coded isotope by natural abundance >= 98 % (inference: carbon / oxygen samples of natural composition)",
+            "note": "isotope-coded, composition not stated; kept as 12C: no composition in EXFOR or the paper (or the paper unavailable): kept as the coded isotope by natural abundance >= 98 % (inference: carbon / oxygen samples of natural composition) (natural abundance 0.9894 >= 98%, ISOTOPE_CODED_KEEP_ABUNDANCE)",
             "lower_bound": 0.9894,
-            "note": "EXFOR codes 12C and states no composition; natural or enriched, the sample is at least 98.9% 12C, so isotopic by the >= 90% rule (decision 7)"
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -1958,202 +320,9 @@
         "selection": {
             "default_use": true,
             "reasons": [],
-            "flags": [],
-            "evaluation_sets": {}
-        }
-    },
-    {
-        "type": "CS",
-        "EXFORAccessionNumber": "O0341002",
-        "source": "J.F.Dicello, G.Igo, Physical Review, Part C, Nuclear Physics 2, 488 (1970);  Data taken from the EXFOR database, file EXFOR O0341001 dated 70, retrieved from the IAEA Nuclear Data Services website.",
-        "x_units": "MeV",
-        "y_units": "b",
-        "data": {
-            "x": [
-                9.88,
-                10.2,
-                10.4,
-                10.72,
-                13.51,
-                13.77,
-                14.54,
-                14.79,
-                17.41,
-                19.46
+            "flags": [
+                "isotope_coded_no_stated_composition: abundance (no composition in EXFOR or the paper (or the paper unavailable): kept as the coded isotope by natural abundance >= 98 % (inference: carbon / oxygen samples of natural composition)); docs/S4_ISOTOPE_CODED_REPORT.md"
             ],
-            "y": [
-                0.533813,
-                0.49535700000000005,
-                0.7336940000000001,
-                0.596283,
-                0.31980400000000003,
-                0.48418700000000003,
-                0.4075202,
-                0.3132363,
-                0.3665605,
-                0.417252
-            ],
-            "y_err": [
-                0.11171231985421304,
-                0.10793707199294413,
-                0.10557516198064772,
-                0.10261057512756666,
-                0.05096732695992601,
-                0.0509401981465522,
-                0.04715765624714188,
-                0.04541500498064599,
-                0.020921767239468564,
-                0.018506481982267727
-            ],
-            "x_err": [
-                0.05,
-                0.05,
-                0.05,
-                0.05,
-                0.05,
-                0.05,
-                0.05,
-                0.05,
-                0.05,
-                0.05
-            ],
-            "systematic_normalization_error": 0.044721359549995794,
-            "y_measured": [
-                0.195,
-                0.181,
-                0.434,
-                0.318,
-                0.20700000000000002,
-                0.38,
-                0.324,
-                0.23500000000000001,
-                0.343,
-                0.401
-            ],
-            "compound_elastic": [
-                0.338813,
-                0.31435700000000005,
-                0.299694,
-                0.278283,
-                0.112804,
-                0.104187,
-                0.0835202,
-                0.0782363,
-                0.0235605,
-                0.016252
-            ],
-            "ce_fraction": [
-                1.7375025641025639,
-                1.7367790055248622,
-                0.6905391705069125,
-                0.8751037735849057,
-                0.5449468599033817,
-                0.2741763157894737,
-                0.2577783950617284,
-                0.33292042553191487,
-                0.06868950437317785,
-                0.040528678304239396
-            ],
-            "talys_model": [
-                0.69098,
-                0.686367,
-                0.6836599999999999,
-                0.679601,
-                0.6538390000000001,
-                0.651857,
-                0.6459940000000001,
-                0.6440670000000001,
-                0.622259,
-                0.603405
-            ],
-            "ce_fraction_model": [
-                0.4903369127905293,
-                0.4580013316491033,
-                0.4383670245443642,
-                0.4094799742790255,
-                0.1725256523394903,
-                0.15983106724327575,
-                0.1292894361247937,
-                0.12147230024205555,
-                0.037862851320752296,
-                0.026933817253751626
-            ],
-            "y_err_before_compound": [
-                0.04634824700029118,
-                0.052503165618846256,
-                0.05534103721471075,
-                0.05965904457833699,
-                0.03811091182325608,
-                0.04022387350815434,
-                0.03995044930911291,
-                0.038879814814373796,
-                0.019691663210607682,
-                0.017852686072409384
-            ],
-            "compound_uncertainty": 0.3
-        },
-        "corpus": "elm_light",
-        "sector": "proton_reaction_direct",
-        "projectile": "proton",
-        "target": "C-12",
-        "notes": [
-            "measured on a natural C target; treated as 12C (natural abundance >= 90 %; composition block gives the isotopes)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
-            "reaction (OM) = measured nonelastic + TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
-        ],
-        "error_model": "per-point = ERR-T (total); constant component(s) ERR-1 (4 %) removed in quadrature into the normalisation; normalisation 4.47 % (author: Dicello & Igo, PRC 2, 488 (1970): ERR-1 elastic corrections 4 % (absolute) (+) ERR-2 average areal density 2 %); roles {ERR-1: norm_component, ERR-T: total}",
-        "error_roles": {
-            "ERR-1": "norm_component",
-            "ERR-T": "total"
-        },
-        "norm_err_source": "author: Dicello & Igo, PRC 2, 488 (1970): ERR-1 elastic corrections 4 % (absolute) (+) ERR-2 average areal density 2 %",
-        "norm_group": "O0341",
-        "normalization_components": [
-            {
-                "group": "O0341",
-                "fraction": 0.044721359549995794,
-                "reason": "the set's normalisation",
-                "kind": "scale"
-            }
-        ],
-        "composition": {
-            "kind": "natural",
-            "isotopes": [
-                [
-                    12,
-                    6,
-                    0.9894
-                ],
-                [
-                    13,
-                    6,
-                    0.010599999999999998
-                ]
-            ],
-            "fraction_err": null,
-            "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
-            "other_elements": "",
-            "note": "EXFOR codes the sample as 12C; SAMPLE says natural",
-            "recoded_from": [
-                12,
-                6
-            ]
-        },
-        "digitized": false,
-        "exfor": {
-            "reaction": "P,NON",
-            "quantity": "SIG,EXP",
-            "author": "J.F.DICELLO",
-            "year": "1970",
-            "institute": "(1USALAS)",
-            "facility": "(CYCLO,1USALAS)",
-            "exfor_target": "C-12"
-        },
-        "natural_target": true,
-        "selection": {
-            "default_use": true,
-            "reasons": [],
-            "flags": [],
             "evaluation_sets": {}
         }
     },
@@ -2217,6 +386,12 @@
             }
         ],
         "composition": {
+            "fraction_err": null,
+            "other_elements": "",
+            "isotope_coded": {
+                "action": "abundance",
+                "source": "no composition in EXFOR or the paper (or the paper unavailable): kept as the coded isotope by natural abundance >= 98 % (inference: carbon / oxygen samples of natural composition)"
+            },
             "kind": "isotopic",
             "isotopes": [
                 [
@@ -2225,11 +400,10 @@
                     null
                 ]
             ],
-            "fraction_err": null,
-            "source": "none stated; natural abundance of 12C is 0.9894 (IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes))",
-            "other_elements": "",
+            "source": "no composition in EXFOR or the paper (or the paper unavailable): kept as the coded isotope by natural abundance >= 98 % (inference: carbon / oxygen samples of natural composition)",
+            "note": "isotope-coded, composition not stated; kept as 12C: no composition in EXFOR or the paper (or the paper unavailable): kept as the coded isotope by natural abundance >= 98 % (inference: carbon / oxygen samples of natural composition) (natural abundance 0.9894 >= 98%, ISOTOPE_CODED_KEEP_ABUNDANCE)",
             "lower_bound": 0.9894,
-            "note": "EXFOR codes 12C and states no composition; natural or enriched, the sample is at least 98.9% 12C, so isotopic by the >= 90% rule (decision 7)"
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -2244,7 +418,9 @@
         "selection": {
             "default_use": true,
             "reasons": [],
-            "flags": [],
+            "flags": [
+                "isotope_coded_no_stated_composition: abundance (no composition in EXFOR or the paper (or the paper unavailable): kept as the coded isotope by natural abundance >= 98 % (inference: carbon / oxygen samples of natural composition)); docs/S4_ISOTOPE_CODED_REPORT.md"
+            ],
             "evaluation_sets": {}
         }
     },
@@ -2308,6 +484,12 @@
             }
         ],
         "composition": {
+            "fraction_err": null,
+            "other_elements": "",
+            "isotope_coded": {
+                "action": "abundance",
+                "source": "no composition in EXFOR or the paper (or the paper unavailable): kept as the coded isotope by natural abundance >= 98 % (inference: carbon / oxygen samples of natural composition)"
+            },
             "kind": "isotopic",
             "isotopes": [
                 [
@@ -2316,11 +498,10 @@
                     null
                 ]
             ],
-            "fraction_err": null,
-            "source": "none stated; natural abundance of 12C is 0.9894 (IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes))",
-            "other_elements": "",
+            "source": "no composition in EXFOR or the paper (or the paper unavailable): kept as the coded isotope by natural abundance >= 98 % (inference: carbon / oxygen samples of natural composition)",
+            "note": "isotope-coded, composition not stated; kept as 12C: no composition in EXFOR or the paper (or the paper unavailable): kept as the coded isotope by natural abundance >= 98 % (inference: carbon / oxygen samples of natural composition) (natural abundance 0.9894 >= 98%, ISOTOPE_CODED_KEEP_ABUNDANCE)",
             "lower_bound": 0.9894,
-            "note": "EXFOR codes 12C and states no composition; natural or enriched, the sample is at least 98.9% 12C, so isotopic by the >= 90% rule (decision 7)"
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -2335,32 +516,37 @@
         "selection": {
             "default_use": true,
             "reasons": [],
-            "flags": [],
+            "flags": [
+                "isotope_coded_no_stated_composition: abundance (no composition in EXFOR or the paper (or the paper unavailable): kept as the coded isotope by natural abundance >= 98 % (inference: carbon / oxygen samples of natural composition)); docs/S4_ISOTOPE_CODED_REPORT.md"
+            ],
             "evaluation_sets": {}
         }
     },
     {
         "type": "CS",
-        "EXFORAccessionNumber": "O0579003",
-        "source": "A.Ingemarsson, J.Nyberg, et al., Nuclear Physics, Section A 653, 341 (1999);  Data taken from the EXFOR database, file EXFOR O0579001 dated 1999, retrieved from the IAEA Nuclear Data Services website.",
+        "EXFORAccessionNumber": "O0475002",
+        "source": "V.Meyer, R.M.Eisberg, et al., Physical Review 117, 1334 (1960);  Data taken from the EXFOR database, file EXFOR O0475001 dated 1960, retrieved from the IAEA Nuclear Data Services website.",
         "x_units": "MeV",
         "y_units": "b",
         "data": {
             "x": [
-                65.5
+                61.0
             ],
             "y": [
-                0.2955
+                0.2
             ],
             "y_err": [
-                0.0077
+                0.013000000000000001
             ],
             "x_err": [
-                0.15
+                4.5
+            ],
+            "y_err_stat": [
+                0.013000000000000001
             ],
             "systematic_normalization_error": 0.05,
             "y_measured": [
-                0.2955
+                0.2
             ],
             "compound_elastic": [
                 0.0
@@ -2375,7 +561,7 @@
                 null
             ],
             "y_err_before_compound": [
-                0.0077
+                0.013000000000000001
             ],
             "compound_uncertainty": 0.3
         },
@@ -2384,62 +570,277 @@
         "projectile": "proton",
         "target": "C-12",
         "notes": [
-            "measured on a natural C target; treated as 12C (natural abundance >= 90 %; composition block gives the isotopes)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
             "reaction (OM) = measured nonelastic: every point above 50 MeV, compound elastic set to 0 (CE / sigma_R <= 1.3e-5 there in every TALYS run, decision 10) (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
-        "error_model": "per-point = ERR-T (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-T: total}",
+        "error_model": "per-point = ERR-S; normalisation 5 % (default 5 % (none stated)); roles {ERR-S: stat}",
         "error_roles": {
-            "ERR-T": "total"
+            "ERR-S": "stat"
         },
         "norm_err_source": "default 5 % (none stated)",
-        "norm_group": "O0579",
+        "norm_group": "O0475",
         "normalization_components": [
             {
-                "group": "O0579",
+                "group": "O0475",
                 "fraction": 0.05,
                 "reason": "the set's normalisation",
                 "kind": "scale"
             }
         ],
         "composition": {
-            "kind": "natural",
+            "kind": "unknown",
             "isotopes": [
                 [
                     12,
                     6,
-                    0.9894
-                ],
-                [
-                    13,
-                    6,
-                    0.010599999999999998
+                    null
                 ]
             ],
             "fraction_err": null,
-            "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
+            "source": "none stated",
             "other_elements": "",
-            "note": "EXFOR codes the sample as 12C; SAMPLE says natural",
-            "recoded_from": [
-                12,
-                6
-            ]
+            "isotope_coded": {
+                "action": "not_reviewed",
+                "source": ""
+            },
+            "note": "EXFOR codes 12C and states no composition (natural abundance 0.9894); not in elm_integral.ISOTOPE_CODED: unknown until its paper is read",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
             "reaction": "P,NON",
             "quantity": "SIG",
-            "author": "A.INGEMARSSON",
-            "year": "1999",
-            "institute": "(2SWDUPP) (1USAUSA) University of Redlands. (1USAOSU) (2JPNHIR) Hiroshima University of Economics.",
-            "facility": "(CYCLO,2SWDUPP) Sector-Focused Cyclotron.",
+            "author": "V.MEYER",
+            "year": "1960",
+            "institute": "(1USAMIN)",
+            "facility": "(CYCLO,1USAMIN)",
             "exfor_target": "C-12"
         },
-        "natural_target": true,
         "selection": {
-            "default_use": true,
-            "reasons": [],
-            "flags": [],
+            "default_use": false,
+            "reasons": [
+                "composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)"
+            ],
+            "flags": [
+                "isotope_coded_no_stated_composition: not_reviewed (); docs/S4_ISOTOPE_CODED_REPORT.md"
+            ],
+            "evaluation_sets": {}
+        }
+    },
+    {
+        "type": "CS",
+        "EXFORAccessionNumber": "O0732002",
+        "source": "T.J.Gooding, Nuclear Physics 12, 241 (1959); Nucl. Phys. Congress, Paris 1958 , 420 (1958);  Data taken from the EXFOR database, file EXFOR O0732001 dated 1959, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "MeV",
+        "y_units": "b",
+        "data": {
+            "x": [
+                34.0
+            ],
+            "y": [
+                0.44529262000000003
+            ],
+            "y_err": [
+                0.020000192658616966
+            ],
+            "x_err": [
+                2.5
+            ],
+            "y_err_stat": [
+                0.02
+            ],
+            "systematic_normalization_error": 0.05,
+            "y_measured": [
+                0.445
+            ],
+            "compound_elastic": [
+                0.0002926199999999999
+            ],
+            "ce_fraction": [
+                0.0006575730337078649
+            ],
+            "talys_model": [
+                0.48405899999999996
+            ],
+            "ce_fraction_model": [
+                0.0006045130862146968
+            ],
+            "y_err_before_compound": [
+                0.02
+            ],
+            "compound_uncertainty": 0.3
+        },
+        "corpus": "elm_light",
+        "sector": "proton_reaction_direct",
+        "projectile": "proton",
+        "target": "C-12",
+        "notes": [
+            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
+            "reaction (OM) = measured nonelastic + TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
+        ],
+        "error_model": "per-point = DATA-ERR; normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: stat}",
+        "error_roles": {
+            "DATA-ERR": "stat"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "O0732",
+        "normalization_components": [
+            {
+                "group": "O0732",
+                "fraction": 0.05,
+                "reason": "the set's normalisation",
+                "kind": "scale"
+            }
+        ],
+        "composition": {
+            "kind": "unknown",
+            "isotopes": [
+                [
+                    12,
+                    6,
+                    null
+                ]
+            ],
+            "fraction_err": null,
+            "source": "none stated",
+            "other_elements": "",
+            "isotope_coded": {
+                "action": "not_reviewed",
+                "source": ""
+            },
+            "note": "EXFOR codes 12C and states no composition (natural abundance 0.9894); not in elm_integral.ISOTOPE_CODED: unknown until its paper is read",
+            "composition_corrected_by_authors": null
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG",
+            "author": "T.J.Gooding",
+            "year": "1959",
+            "institute": "(1USAMIN)",
+            "facility": "(LINAC,1USAMIN)",
+            "exfor_target": "C-12"
+        },
+        "selection": {
+            "default_use": false,
+            "reasons": [
+                "composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)"
+            ],
+            "flags": [
+                "isotope_coded_no_stated_composition: not_reviewed (); docs/S4_ISOTOPE_CODED_REPORT.md"
+            ],
+            "evaluation_sets": {}
+        }
+    },
+    {
+        "type": "CS",
+        "EXFORAccessionNumber": "O0741003",
+        "source": "B.D.Wilkins, G.Igo, Physical Review 129, 2198 (1963);  Data taken from the EXFOR database, file EXFOR O0741001 dated 1963, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "MeV",
+        "y_units": "b",
+        "data": {
+            "x": [
+                9.94,
+                10.16
+            ],
+            "y": [
+                0.5632275000000001,
+                0.6494139999999999
+            ],
+            "y_err": [
+                0.10205254508370923,
+                0.09710122690079667
+            ],
+            "x_err": [
+                0.46,
+                0.46
+            ],
+            "systematic_normalization_error": 0.05,
+            "y_measured": [
+                0.229,
+                0.332
+            ],
+            "compound_elastic": [
+                0.33422750000000007,
+                0.317414
+            ],
+            "ce_fraction": [
+                1.4595087336244543,
+                0.9560662650602408
+            ],
+            "talys_model": [
+                0.6901150625,
+                0.686943625
+            ],
+            "ce_fraction_model": [
+                0.48430691947112814,
+                0.46206702915395714
+            ],
+            "y_err_before_compound": [
+                0.019,
+                0.019
+            ],
+            "compound_uncertainty": 0.3
+        },
+        "corpus": "elm_light",
+        "sector": "proton_reaction_direct",
+        "projectile": "proton",
+        "target": "C-12",
+        "notes": [
+            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
+            "reaction (OM) = measured nonelastic + TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
+        ],
+        "error_model": "per-point = ERR-T (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-T: total}",
+        "error_roles": {
+            "ERR-T": "total"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "O0741",
+        "normalization_components": [
+            {
+                "group": "O0741",
+                "fraction": 0.05,
+                "reason": "the set's normalisation",
+                "kind": "scale"
+            }
+        ],
+        "composition": {
+            "kind": "unknown",
+            "isotopes": [
+                [
+                    12,
+                    6,
+                    null
+                ]
+            ],
+            "fraction_err": null,
+            "source": "none stated",
+            "other_elements": "",
+            "isotope_coded": {
+                "action": "not_reviewed",
+                "source": ""
+            },
+            "note": "EXFOR codes 12C and states no composition (natural abundance 0.9894); not in elm_integral.ISOTOPE_CODED: unknown until its paper is read",
+            "composition_corrected_by_authors": null
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG",
+            "author": "B.D.WILKINS",
+            "year": "1963",
+            "institute": "(1USALRL)",
+            "facility": "(CYCLO,1USALRL) A 60-In.Cyclotron.",
+            "exfor_target": "C-12"
+        },
+        "selection": {
+            "default_use": false,
+            "reasons": [
+                "composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)"
+            ],
+            "flags": [
+                "isotope_coded_no_stated_composition: not_reviewed (); docs/S4_ISOTOPE_CODED_REPORT.md"
+            ],
             "evaluation_sets": {}
         }
     },
@@ -2515,7 +916,8 @@
             "source": "EXFOR O0743001: 'All Targets were Enriched To at Least 90%'",
             "other_elements": "",
             "lower_bound": 0.9,
-            "note": "12C at least 90% (elm_integral.ENRICHMENT)"
+            "note": "12C at least 90% (elm_integral.ENRICHMENT)",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -2607,6 +1009,12 @@
             }
         ],
         "composition": {
+            "fraction_err": null,
+            "other_elements": "",
+            "isotope_coded": {
+                "action": "abundance",
+                "source": "no composition in EXFOR or the paper (or the paper unavailable): kept as the coded isotope by natural abundance >= 98 % (inference: carbon / oxygen samples of natural composition)"
+            },
             "kind": "isotopic",
             "isotopes": [
                 [
@@ -2615,11 +1023,10 @@
                     null
                 ]
             ],
-            "fraction_err": null,
-            "source": "none stated; natural abundance of 12C is 0.9894 (IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes))",
-            "other_elements": "",
+            "source": "no composition in EXFOR or the paper (or the paper unavailable): kept as the coded isotope by natural abundance >= 98 % (inference: carbon / oxygen samples of natural composition)",
+            "note": "isotope-coded, composition not stated; kept as 12C: no composition in EXFOR or the paper (or the paper unavailable): kept as the coded isotope by natural abundance >= 98 % (inference: carbon / oxygen samples of natural composition) (natural abundance 0.9894 >= 98%, ISOTOPE_CODED_KEEP_ABUNDANCE)",
             "lower_bound": 0.9894,
-            "note": "EXFOR codes 12C and states no composition; natural or enriched, the sample is at least 98.9% 12C, so isotopic by the >= 90% rule (decision 7)"
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -2634,7 +1041,9 @@
         "selection": {
             "default_use": true,
             "reasons": [],
-            "flags": [],
+            "flags": [
+                "isotope_coded_no_stated_composition: abundance (no composition in EXFOR or the paper (or the paper unavailable): kept as the coded isotope by natural abundance >= 98 % (inference: carbon / oxygen samples of natural composition)); docs/S4_ISOTOPE_CODED_REPORT.md"
+            ],
             "evaluation_sets": {}
         }
     },
@@ -2704,6 +1113,12 @@
             }
         ],
         "composition": {
+            "fraction_err": null,
+            "other_elements": "",
+            "isotope_coded": {
+                "action": "abundance",
+                "source": "no composition in EXFOR or the paper (or the paper unavailable): kept as the coded isotope by natural abundance >= 98 % (inference: carbon / oxygen samples of natural composition)"
+            },
             "kind": "isotopic",
             "isotopes": [
                 [
@@ -2712,11 +1127,10 @@
                     null
                 ]
             ],
-            "fraction_err": null,
-            "source": "none stated; natural abundance of 12C is 0.9894 (IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes))",
-            "other_elements": "",
+            "source": "no composition in EXFOR or the paper (or the paper unavailable): kept as the coded isotope by natural abundance >= 98 % (inference: carbon / oxygen samples of natural composition)",
+            "note": "isotope-coded, composition not stated; kept as 12C: no composition in EXFOR or the paper (or the paper unavailable): kept as the coded isotope by natural abundance >= 98 % (inference: carbon / oxygen samples of natural composition) (natural abundance 0.9894 >= 98%, ISOTOPE_CODED_KEEP_ABUNDANCE)",
             "lower_bound": 0.9894,
-            "note": "EXFOR codes 12C and states no composition; natural or enriched, the sample is at least 98.9% 12C, so isotopic by the >= 90% rule (decision 7)"
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -2731,7 +1145,9 @@
         "selection": {
             "default_use": true,
             "reasons": [],
-            "flags": [],
+            "flags": [
+                "isotope_coded_no_stated_composition: abundance (no composition in EXFOR or the paper (or the paper unavailable): kept as the coded isotope by natural abundance >= 98 % (inference: carbon / oxygen samples of natural composition)); docs/S4_ISOTOPE_CODED_REPORT.md"
+            ],
             "evaluation_sets": {}
         }
     }

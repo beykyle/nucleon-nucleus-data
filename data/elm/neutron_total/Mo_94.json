@@ -30,17 +30,36 @@
                 "fraction": 0.05,
                 "reason": "the set's normalisation",
                 "kind": "scale"
+            },
+            {
+                "group": "10277006/self_shielding",
+                "reason": "resonance-region self-shielding: tau(E) s(E)",
+                "fraction": 0.040188256000000006,
+                "kind": "shape",
+                "form": "tabulated",
+                "E_MeV": [0.11348044985811434, 0.14185056232264293, 0.17731320290330366, 0.22164150362912957, 0.27705187953641197, 0.34631484942051494, 0.4328935617756437, 0.5411169522195546, 0.6763961902744432, 0.845495237843054, 1.0568690473038176, 1.3210863091297718, 1.651357886412215],
+                "fraction_profile": [0.037391200000000006, 0.034892059600000004, 0.0360526436, 0.03742907680000001, 0.040188256000000006, 0.03962398880000001, 0.03889898800000001, 0.037629144, 0.034365912, 0.032724584, 0.030381321200000002, 0.0282519652, 0.01687877616],
+                "zero_mean": true,
+                "thickness_atoms_per_b": 0.12140000000000001,
+                "tau_assumed": null,
+                "sign": "transmission data are biased low by the shielding; carried as a zero-mean 1-sigma mode of this size",
+                "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; elm_integral section F"
             }
         ],
         "composition": {
+            "fraction_err": null,
+            "other_elements": "",
+            "isotope_coded": {
+                "action": "exclude",
+                "source": "Lambropoulos 1973 / Smith 1975 (ANL, Mo oxides): composition not stated in EXFOR; NPA papers (Elsevier) unavailable; ANL-NDM-7 (OSTI) may give it"
+            },
             "kind": "unknown",
             "isotopes": [
                 [94, 42, null]
             ],
-            "fraction_err": null,
-            "source": "none stated",
-            "other_elements": "",
-            "note": "isotopic code, no enrichment or composition stated in EXFOR"
+            "source": "Lambropoulos 1973 / Smith 1975 (ANL, Mo oxides): composition not stated in EXFOR; NPA papers (Elsevier) unavailable; ANL-NDM-7 (OSTI) may give it",
+            "note": "isotope-coded, composition not established (exclude): Lambropoulos 1973 / Smith 1975 (ANL, Mo oxides): composition not stated in EXFOR; NPA papers (Elsevier) unavailable; ANL-NDM-7 (OSTI) may give it",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -53,26 +72,29 @@
             "exfor_target": "Mo-94"
         },
         "regions": {
-            "low_energy_limit_MeV": 0.01,
+            "low_energy_limit_MeV": 0.02,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "global floor 10 keV: the calibration's averaging width I = 0.5 MeV covers >= 5 D0 (D0 = 1.32 keV, RIPL-3: 378.8 spacings)",
+            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.02 MeV)",
             "limit_details": {
                 "floor_MeV": 0.01,
-                "calibration_averaging_width_MeV": 0.5,
                 "D0_eV": 1320.0,
-                "spacings_in_width": 378.7878787878788,
+                "level_spacing_MeV": 0.13199999999999998,
                 "endf_resolved_top_MeV": 0.02,
-                "base_MeV": 0.01,
+                "base_MeV": 0.02,
                 "boundary_MeV": null,
-                "boundary_reason": "no bin above 25% after averaging",
-                "flags_not_cuts": "endf_resolved_top_MeV and boundary_MeV are region flags (Kyle 12-10): the calibration's averaging handles the region below them, with the residual fluctuation as an uncertainty"
+                "fluctuation_threshold": 0.05
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "sample_thickness": {
+            "atoms_per_b": 0.12140000000000001,
+            "all_atoms_per_b": [0.12140000000000001],
+            "source": "EXFOR SAMPLE text"
         },
         "selection": {
             "default_use": false,
             "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)"],
-            "flags": [],
+            "flags": ["isotope_coded_no_stated_composition: exclude (Lambropoulos 1973 / Smith 1975 (ANL, Mo oxides): composition not stated in EXFOR; NPA papers (Elsevier) unavailable; ANL-NDM-7 (OSTI) may give it); docs/S4_ISOTOPE_CODED_REPORT.md"],
             "evaluation_sets": {}
         }
     }

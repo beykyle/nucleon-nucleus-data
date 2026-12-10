@@ -49,7 +49,7 @@
             "3 of 4 point(s) above 300 MeV removed",
             "relative error floor 2 % applied at 1 of 1 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
-            "reaction (OM) = measured nonelastic: every point above 50 MeV, compound elastic set to 0 (CE / sigma_R <= 1.3e-5 there in every TALYS run, decision 10) (TALYS not run, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
+            "reaction (OM) = measured nonelastic: every point above 50 MeV, compound elastic set to 0 (CE / sigma_R <= 1.3e-5 there in every TALYS run, decision 10) (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
         "error_model": "per-point = ERR-T (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-T: total}",
         "error_roles": {
@@ -122,7 +122,8 @@
             "fraction_err": null,
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
             "other_elements": "",
-            "note": ""
+            "note": "",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -188,7 +189,7 @@
         "notes": [
             "measured on a natural Sn target; kept as the natural element (composition block gives the isotopes)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
-            "reaction (OM) = measured nonelastic: every point above 50 MeV, compound elastic set to 0 (CE / sigma_R <= 1.3e-5 there in every TALYS run, decision 10) (TALYS not run, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
+            "reaction (OM) = measured nonelastic: every point above 50 MeV, compound elastic set to 0 (CE / sigma_R <= 1.3e-5 there in every TALYS run, decision 10) (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
         "error_model": "per-point = ERR-T (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-T: total, ERR-1: component}",
         "error_roles": {
@@ -262,7 +263,8 @@
             "fraction_err": null,
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
             "other_elements": "",
-            "note": ""
+            "note": "",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -272,6 +274,445 @@
             "year": "1966",
             "institute": "(1CANMCG)",
             "facility": "(SYNCY,1CANMCG)",
+            "exfor_target": "Sn-0"
+        },
+        "natural_target": true,
+        "selection": {
+            "default_use": true,
+            "reasons": [],
+            "flags": [],
+            "evaluation_sets": {}
+        }
+    },
+    {
+        "type": "CS",
+        "EXFORAccessionNumber": "O0475005",
+        "source": "V.Meyer, R.M.Eisberg, et al., Physical Review 117, 1334 (1960);  Data taken from the EXFOR database, file EXFOR O0475001 dated 1960, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "MeV",
+        "y_units": "b",
+        "data": {
+            "x": [
+                61.0
+            ],
+            "y": [
+                0.995
+            ],
+            "y_err": [
+                0.07
+            ],
+            "x_err": [
+                4.5
+            ],
+            "y_err_stat": [
+                0.07
+            ],
+            "systematic_normalization_error": 0.05,
+            "y_measured": [
+                0.995
+            ],
+            "compound_elastic": [
+                0.0
+            ],
+            "ce_fraction": [
+                0.0
+            ],
+            "talys_model": [
+                null
+            ],
+            "ce_fraction_model": [
+                null
+            ],
+            "y_err_before_compound": [
+                0.07
+            ],
+            "compound_uncertainty": 0.3
+        },
+        "corpus": "elm",
+        "sector": "proton_reaction_direct",
+        "projectile": "proton",
+        "target": "Sn-0",
+        "notes": [
+            "measured on a natural Sn target; kept as the natural element (composition block gives the isotopes)",
+            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
+            "reaction (OM) = measured nonelastic: every point above 50 MeV, compound elastic set to 0 (CE / sigma_R <= 1.3e-5 there in every TALYS run, decision 10) (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
+        ],
+        "error_model": "per-point = ERR-S; normalisation 5 % (default 5 % (none stated)); roles {ERR-S: stat}",
+        "error_roles": {
+            "ERR-S": "stat"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "O0475",
+        "normalization_components": [
+            {
+                "group": "O0475",
+                "fraction": 0.05,
+                "reason": "the set's normalisation",
+                "kind": "scale"
+            }
+        ],
+        "composition": {
+            "kind": "natural",
+            "isotopes": [
+                [
+                    112,
+                    50,
+                    0.0097
+                ],
+                [
+                    114,
+                    50,
+                    0.0066
+                ],
+                [
+                    115,
+                    50,
+                    0.0034
+                ],
+                [
+                    116,
+                    50,
+                    0.1454
+                ],
+                [
+                    117,
+                    50,
+                    0.0768
+                ],
+                [
+                    118,
+                    50,
+                    0.2422
+                ],
+                [
+                    119,
+                    50,
+                    0.0859
+                ],
+                [
+                    120,
+                    50,
+                    0.3258
+                ],
+                [
+                    122,
+                    50,
+                    0.0463
+                ],
+                [
+                    124,
+                    50,
+                    0.0579
+                ]
+            ],
+            "fraction_err": null,
+            "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
+            "other_elements": "",
+            "note": "",
+            "composition_corrected_by_authors": null
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG",
+            "author": "V.MEYER",
+            "year": "1960",
+            "institute": "(1USAMIN)",
+            "facility": "(CYCLO,1USAMIN)",
+            "exfor_target": "Sn-0"
+        },
+        "natural_target": true,
+        "selection": {
+            "default_use": true,
+            "reasons": [],
+            "flags": [],
+            "evaluation_sets": {}
+        }
+    },
+    {
+        "type": "CS",
+        "EXFORAccessionNumber": "O0732005",
+        "source": "T.J.Gooding, Nuclear Physics 12, 241 (1959); Nucl. Phys. Congress, Paris 1958 , 420 (1958);  Data taken from the EXFOR database, file EXFOR O0732001 dated 1959, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "MeV",
+        "y_units": "b",
+        "data": {
+            "x": [
+                34.0
+            ],
+            "y": [
+                1.930000000100006
+            ],
+            "y_err": [
+                0.1
+            ],
+            "x_err": [
+                2.5
+            ],
+            "y_err_stat": [
+                0.1
+            ],
+            "systematic_normalization_error": 0.05,
+            "y_measured": [
+                1.93
+            ],
+            "compound_elastic": [
+                1.00006e-10
+            ],
+            "ce_fraction": [
+                5.181658031088083e-11
+            ],
+            "talys_model": [
+                1.53194
+            ],
+            "ce_fraction_model": [
+                6.52806245675418e-11
+            ],
+            "y_err_before_compound": [
+                0.1
+            ],
+            "compound_uncertainty": 0.3
+        },
+        "corpus": "elm",
+        "sector": "proton_reaction_direct",
+        "projectile": "proton",
+        "target": "Sn-0",
+        "notes": [
+            "measured on a natural Sn target; kept as the natural element (composition block gives the isotopes)",
+            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
+            "reaction (OM) = measured nonelastic + TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
+        ],
+        "error_model": "per-point = DATA-ERR; normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: stat}",
+        "error_roles": {
+            "DATA-ERR": "stat"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "O0732",
+        "normalization_components": [
+            {
+                "group": "O0732",
+                "fraction": 0.05,
+                "reason": "the set's normalisation",
+                "kind": "scale"
+            }
+        ],
+        "composition": {
+            "kind": "natural",
+            "isotopes": [
+                [
+                    112,
+                    50,
+                    0.0097
+                ],
+                [
+                    114,
+                    50,
+                    0.0066
+                ],
+                [
+                    115,
+                    50,
+                    0.0034
+                ],
+                [
+                    116,
+                    50,
+                    0.1454
+                ],
+                [
+                    117,
+                    50,
+                    0.0768
+                ],
+                [
+                    118,
+                    50,
+                    0.2422
+                ],
+                [
+                    119,
+                    50,
+                    0.0859
+                ],
+                [
+                    120,
+                    50,
+                    0.3258
+                ],
+                [
+                    122,
+                    50,
+                    0.0463
+                ],
+                [
+                    124,
+                    50,
+                    0.0579
+                ]
+            ],
+            "fraction_err": null,
+            "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
+            "other_elements": "",
+            "note": "",
+            "composition_corrected_by_authors": null
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG",
+            "author": "T.J.Gooding",
+            "year": "1959",
+            "institute": "(1USAMIN)",
+            "facility": "(LINAC,1USAMIN)",
+            "exfor_target": "Sn-0"
+        },
+        "natural_target": true,
+        "selection": {
+            "default_use": true,
+            "reasons": [],
+            "flags": [],
+            "evaluation_sets": {}
+        }
+    },
+    {
+        "type": "CS",
+        "EXFORAccessionNumber": "O0741015",
+        "source": "B.D.Wilkins, G.Igo, Physical Review 129, 2198 (1963);  Data taken from the EXFOR database, file EXFOR O0741001 dated 1963, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "MeV",
+        "y_units": "b",
+        "data": {
+            "x": [
+                9.99,
+                10.21
+            ],
+            "y": [
+                0.6100673146,
+                0.7230487792
+            ],
+            "y_err": [
+                0.0820000024866645,
+                0.08200000130577396
+            ],
+            "x_err": [
+                0.41,
+                0.41
+            ],
+            "systematic_normalization_error": 0.05,
+            "y_measured": [
+                0.61,
+                0.723
+            ],
+            "compound_elastic": [
+                6.73146e-05,
+                4.87792e-05
+            ],
+            "ce_fraction": [
+                0.00011035180327868853,
+                6.746777316735823e-05
+            ],
+            "talys_model": [
+                0.593047,
+                0.623127
+            ],
+            "ce_fraction_model": [
+                0.00011350634941244118,
+                7.828131344011734e-05
+            ],
+            "y_err_before_compound": [
+                0.082,
+                0.082
+            ],
+            "compound_uncertainty": 0.3
+        },
+        "corpus": "elm",
+        "sector": "proton_reaction_direct",
+        "projectile": "proton",
+        "target": "Sn-0",
+        "notes": [
+            "measured on a natural Sn target; kept as the natural element (composition block gives the isotopes)",
+            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
+            "reaction (OM) = measured nonelastic + TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
+        ],
+        "error_model": "per-point = ERR-T (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-T: total}",
+        "error_roles": {
+            "ERR-T": "total"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "O0741",
+        "normalization_components": [
+            {
+                "group": "O0741",
+                "fraction": 0.05,
+                "reason": "the set's normalisation",
+                "kind": "scale"
+            }
+        ],
+        "composition": {
+            "kind": "natural",
+            "isotopes": [
+                [
+                    112,
+                    50,
+                    0.0097
+                ],
+                [
+                    114,
+                    50,
+                    0.0066
+                ],
+                [
+                    115,
+                    50,
+                    0.0034
+                ],
+                [
+                    116,
+                    50,
+                    0.1454
+                ],
+                [
+                    117,
+                    50,
+                    0.0768
+                ],
+                [
+                    118,
+                    50,
+                    0.2422
+                ],
+                [
+                    119,
+                    50,
+                    0.0859
+                ],
+                [
+                    120,
+                    50,
+                    0.3258
+                ],
+                [
+                    122,
+                    50,
+                    0.0463
+                ],
+                [
+                    124,
+                    50,
+                    0.0579
+                ]
+            ],
+            "fraction_err": null,
+            "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
+            "other_elements": "",
+            "note": "",
+            "composition_corrected_by_authors": null
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG",
+            "author": "B.D.WILKINS",
+            "year": "1963",
+            "institute": "(1USALRL)",
+            "facility": "(CYCLO,1USALRL) A 60-In.Cyclotron.",
             "exfor_target": "Sn-0"
         },
         "natural_target": true,

@@ -1,33 +1,33 @@
 table,subentry,table_target,unmatched,status,new_target,table_points,new_points,matched,median_abs_rel_diff,max_abs_rel_diff,median_err_ratio,table_norm,new_norm,new_norm_source,unmatched_why,note
 kduq,13753010,natMg,0,in both,Mg-0,205,404,205,0.0,0.0,1.0,0.05,0.05,default 5 % (none stated),,
-kduq,10791002,natMg,,"ONLY IN TABLE: screened: not in the x4i3 index and its .x4 file does not parse (BrokenNumberError: 'Badly formatted number: ""\'.\'""'); found by the raw-file search (design section 9 step 5), to report to x4i3 / the NRDC",,,,,,,,,,,,
-kduq,10377005,natSi,2,in both,Si-28,48,1041,46,0.0,0.0,1.0,0.05,0.05,default 5 % (none stated),"2 below the new first energy 1.751 MeV (low-energy limit 1.75 MeV), 0 above 48.49 MeV, 0 inside","target Si-0 in the table corpus, Si-28 here"
-kduq,12882006,natSi,0,in both,Si-28,77,685,77,0.0,0.0,1.0,0.05,0.05,default 5 % (none stated),,"target Si-0 in the table corpus, Si-28 here"
-kduq,13569009,natSi,0,in both,Si-28,205,404,205,0.0,0.0,1.0,0.05,0.005,author: EXFOR ERR-ANALYS (13569009): 'NORMALIZATION UNCERTAINTY IS <0.5%',,"target Si-0 in the table corpus, Si-28 here"
-kduq,10047018,natS,0,in both,S-32,13,244,13,0.0,0.0,1.0,0.05,0.05,default 5 % (none stated),,"target S-0 in the table corpus, S-32 here"
+kduq,10791002,natMg,1,in both,Mg-0,39,3632,38,0.0,0.0,1.0,0.05,0.03,author: EXFOR constant column(s) ERR-SYS,"1 below the new first energy 0.5203 MeV (low-energy limit 0.52 MeV), 0 above 39.81 MeV, 0 inside",
+kduq,10377005,natSi,2,in both,Si-0,48,1041,46,0.0,0.0,1.0,0.05,0.05,default 5 % (none stated),"2 below the new first energy 1.751 MeV (low-energy limit 1.75 MeV), 0 above 48.49 MeV, 0 inside",
+kduq,12882006,natSi,0,in both,Si-0,77,685,77,0.0,0.0,1.0,0.05,0.05,default 5 % (none stated),,
+kduq,13569009,natSi,0,in both,Si-0,205,404,205,0.0,0.0,1.0,0.05,0.005,author: EXFOR ERR-ANALYS (13569009): 'NORMALIZATION UNCERTAINTY IS <0.5%',,
+kduq,10047018,natS,0,in both,S-0,13,244,13,0.0,0.0,1.0,0.05,0.05,default 5 % (none stated),,
 kduq,11540002,natS,,ONLY IN TABLE: dropped: 11540002 (S_0): every point below the low-energy limit 1.566 MeV (top of the ENDF/B-VIII.1 resolved-resonance range (1.566 MeV)),,,,,,,,,,,,
-kduq,13753012,natS,0,in both,S-32,205,404,205,0.0,0.0,1.0,0.05,0.05,default 5 % (none stated),,"target S-0 in the table corpus, S-32 here"
-kduq,10721002,40Ca,0,in both,Ca-40,7,7709,7,0.0,0.0,1.0,0.05,0.05,default 5 % (none stated),,
-kduq,13569010,40Ca,0,in both,Ca-40,205,404,205,0.0,0.0,1.0,0.05,0.03,author: EXFOR ERR-ANALYS (13569010): 'NORMALIZATION UNCERTAINTY IS <3%',,
+kduq,13753012,natS,0,in both,S-0,205,404,205,0.0,0.0,1.0,0.05,0.05,default 5 % (none stated),,
+kduq,10721002,40Ca,2,in both,Ca-40,7,1401,5,0.0,0.0,1.0,0.05,0.05,default 5 % (none stated),"2 below the new first energy 1.28 MeV (low-energy limit 1.28 MeV), 0 above 6.395 MeV, 0 inside",
+kduq,13569010,40Ca,0,in both,Ca-40,205,404,205,0.0,0.0,1.0,0.05,0.03,"author: Finlay et al., PRC 47, 237 (1993), p. 241/243: renormalised cases (Ca +2 % to ORNL, Zr, N) carry a 3 % normalisation uncertainty; Ca composition corrected by the authors",,
 kduq,10338004,90Zr,0,in both,Zr-90,2,18,2,0.0,0.0,1.0,0.05,0.05,default 5 % (none stated),,
 kduq,10468002,90Zr,0,in both,Zr-90,5,129,5,0.0,0.0,0.8821634062140391,0.05,0.03,"author: Guenther et al., EXFOR DATA-ERR: 'statistical error (2 to 5%), systematic uncertainties (<3%)'",,
 kduq,13569012,90Zr,0,in both,Zr-90,205,404,205,0.0,0.0,1.0,0.05,0.03,"author: Finlay et al., PRC 47, 237 (1993), p. 241: renormalised cases (Ca, Zr, N) carry a 3 % normalisation uncertainty",,
-kduq,13736003,90Zr,0,in both,Zr-90,2,7481,2,0.0,0.0,1.0,0.05,0.05,default 5 % (none stated),,
+kduq,13736003,90Zr,0,in both,Zr-90,2,1972,2,0.0,0.0,1.0,0.05,0.05,default 5 % (none stated),,
 kduq,10047047,natMo,0,in both,Mo-0,13,247,13,0.0,0.0,1.0,0.05,0.05,default 5 % (none stated),,
 kduq,10277034,natMo,0,in both,Mo-0,2,462,2,0.0,0.0,1.0,0.05,0.05,default 5 % (none stated),,
 kduq,12853021,natMo,0,in both,Mo-0,2,20,2,0.0,0.0,1.0,0.05,0.05,default 5 % (none stated),,
 kduq,12853022,natMo,0,in both,Mo-0,18,68,18,0.0,0.0,1.0,0.05,0.05,default 5 % (none stated),,
 kduq,12853023,natMo,0,in both,Mo-0,4,24,4,0.0,0.0,1.0,0.05,0.05,default 5 % (none stated),,
 kduq,13753023,natMo,0,in both,Mo-0,205,404,205,0.0,0.0,1.0,0.05,0.05,default 5 % (none stated),,
-kduq,10639005,natSn,1,in both,Sn-120,2,9159,1,0.0,0.0,1.0,0.05,0.05,default 5 % (none stated),"1 below the new first energy 0.01001 MeV (low-energy limit 0.01 MeV), 0 above 0.1201 MeV, 0 inside",
+kduq,10639005,natSn,1,in both,Sn-120,2,7802,1,0.0,0.0,1.0,0.05,0.05,default 5 % (none stated),"1 below the new first energy 0.02002 MeV (low-energy limit 0.02 MeV), 0 above 0.1201 MeV, 0 inside",
 kduq,12853042,natSn,0,in both,Sn-0,2,20,2,0.0,0.0,1.0,0.05,0.05,default 5 % (none stated),,
 kduq,13569014,natSn,0,in both,Sn-0,205,404,205,0.0,0.0,1.0,0.05,0.005,author: EXFOR ERR-ANALYS (13569014): 'NORMALIZATION UNCERTAINTY IS <0.5%',,
 kduq,10047089,208Pb,0,in both,Pb-0,12,231,12,0.0,0.0,1.0,0.05,0.05,default 5 % (none stated),,
 kduq,12215003,208Pb,0,in both,Pb-208,2,536,2,0.0,0.0,1.0,0.05,0.05,default 5 % (none stated),,
-kduq,13735002,208Pb,0,in both,Pb-208,1,13040,1,0.0,0.0,1.0,0.05,0.05000999900019995,"default 5 % (none stated) (+) 0.1 % composition: <= 1 % other Pb isotopes (natPb / 208Pb corpus ratio, elm_integral note)",,
+kduq,13735002,208Pb,0,in both,Pb-208,1,9111,1,0.0,0.0,1.0,0.05,0.05000999900019995,"default 5 % (none stated) (+) 0.1 % composition: <= 1 % other Pb isotopes (natPb / 208Pb corpus ratio, elm_integral note)",,
 kduq,13569018,208Pb,0,in both,Pb-208,205,404,205,0.0,0.0,1.0,0.05,0.005099019513592785,"author: Finlay et al., PRC 47, 237 (1993): ERR-ANALYS normalisation < 0.5 % (+) 0.1 % unfolding (compensating-sample method, p. 238: agreement with the enriched sample 'to better than three significant figures'); method: R208 + natural Pb measured against the matched R206 compensator (Table I thicknesses)",,
-test,31807004,natS,0,in both,S-32,1,1,1,0.0,0.0,1.0,0.05,0.05,default 5 % (none stated),,"target S-0 in the table corpus, S-32 here"
-test,14269004,40Ca,0,in both,Ca-40,69,69,69,0.0,0.0,1.0,0.05,0.05,default 5 % (none stated),,
+test,31807004,natS,0,in both,S-0,1,1,1,0.0,0.0,1.0,0.05,0.05,default 5 % (none stated),,
+test,14269004,40Ca,0,in both,Ca-0,69,69,69,0.0,0.0,1.0,0.05,0.05,default 5 % (none stated),,"target Ca-40 in the table corpus, Ca-0 here"
 test,14269003,48Ca,0,in both,Ca-48,69,69,69,0.0,0.0,1.0,0.05,0.015,"author: Shane et al., NIM A 614, 468 (2010), EXFOR DATA-ERR: 'counting statistics and systematic uncertainty due to oxidation of sample (up to 1.5%)'",,
 test,14661008,natNi,0,in both,Ni-0,113,489,113,0.0,0.0,1.0,0.05,0.01,"author: Pruitt et al., PRC 102, 034601 (2020), read by Kyle 12-09: overall normalisation about 1 % (DAQ effects a few tenths of a per cent; long and short natC samples agree within 1 %); the EXFOR ERR-SYS of the solid samples is the thickness term only and is not the normalisation",,
 test,14661006,64Ni,0,in both,Ni-64,113,489,113,0.0,0.0,1.0,0.05,0.01,"author: Pruitt et al., PRC 102, 034601 (2020), read by Kyle 12-09: overall normalisation about 1 % (DAQ effects a few tenths of a per cent; long and short natC samples agree within 1 %); the EXFOR ERR-SYS of the solid samples is the thickness term only and is not the normalisation",,

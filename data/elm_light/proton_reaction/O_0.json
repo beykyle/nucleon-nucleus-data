@@ -1,0 +1,198 @@
+[
+    {
+        "type": "CS",
+        "EXFORAccessionNumber": "C1862004",
+        "source": "I.Slaus, D.J.Margaziotis, et al., Physical Review, Part C, Nuclear Physics 12, 1093 (1975);  Data taken from the EXFOR database, file EXFOR C1862001 dated 1975, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "MeV",
+        "y_units": "b",
+        "data": {
+            "x": [20.9, 22.0, 22.8, 24.0, 24.7, 24.8, 26.1, 27.5, 27.6, 28.6, 29.8, 30.7, 31.0, 32.2, 33.6, 33.7, 34.8, 34.9, 36.2, 36.4, 37.2, 37.8, 38.4, 39.6, 39.7, 43.1, 43.2],
+            "y": [0.5246000000000001, 0.5357999999999999, 0.5369, 0.5426000000000001, 0.5505, 0.5454, 0.5207999999999999, 0.5217, 0.5045000000000001, 0.5045000000000001, 0.5058, 0.4897, 0.4942, 0.4897, 0.4829, 0.4697, 0.4778, 0.4747, 0.4649, 0.45580000000000004, 0.4567, 0.4537, 0.4475, 0.45780000000000004, 0.44860000000000005, 0.4357, 0.4327],
+            "y_err": [0.013000000000000001, 0.0123, 0.0123, 0.0125, 0.01101, 0.011, 0.013800000000000002, 0.010434, 0.0125, 0.010090000000000002, 0.010116, 0.0099, 0.009884, 0.009794, 0.009658, 0.0106, 0.009556, 0.010400000000000001, 0.009297999999999999, 0.0099, 0.009134, 0.0103, 0.00895, 0.009156000000000001, 0.008972, 0.008714, 0.008654],
+            "systematic_normalization_error": 0.05,
+            "y_err_before_floor": [0.013000000000000001, 0.0123, 0.0123, 0.0125, 0.008199999999999999, 0.011, 0.013800000000000002, 0.0078, 0.0125, 0.0075, 0.008400000000000001, 0.0099, 0.008400000000000001, 0.0078, 0.0076, 0.0106, 0.0075, 0.010400000000000001, 0.0073, 0.0099, 0.0070999999999999995, 0.0103, 0.0076, 0.0086, 0.0067, 0.0073, 0.0086]
+        },
+        "corpus": "elm_light",
+        "sector": "proton_reaction",
+        "projectile": "proton",
+        "target": "O-0",
+        "notes": ["measured on a natural O target; kept as the natural element (composition block gives the isotopes)", "relative error floor 2 % applied at 15 of 27 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}; digitised (EXFOR STATUS CURVE or reader column)",
+        "error_roles": {
+            "DATA-ERR": "total"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "C1862",
+        "normalization_components": [
+            {
+                "group": "C1862",
+                "fraction": 0.05,
+                "reason": "the set's normalisation",
+                "kind": "scale"
+            }
+        ],
+        "composition": {
+            "kind": "natural",
+            "isotopes": [
+                [16, 8, 0.9975714963572446],
+                [17, 8, 0.0003835005752508629],
+                [18, 8, 0.002045003067504601]
+            ],
+            "fraction_err": null,
+            "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
+            "other_elements": "compound or chemical sample ('SiO2' in EXFOR SAMPLE); the other elements' contribution as subtracted by the authors",
+            "note": "EXFOR codes the sample as 16O; SAMPLE says natural",
+            "recoded_from": [16, 8],
+            "composition_corrected_by_authors": null
+        },
+        "digitized": true,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG",
+            "author": "I.Slaus",
+            "year": "1975",
+            "institute": "(3CRORBZ,1USACST,1USARDL,1CANMNA,1USACLA)",
+            "facility": "(CYCLO,1USACLA) Experiment performed at the UCLA 50 MeV Cyclotron Laboratory",
+            "exfor_target": "O-16"
+        },
+        "natural_target": true,
+        "selection": {
+            "default_use": true,
+            "reasons": [],
+            "flags": [],
+            "evaluation_sets": {}
+        }
+    },
+    {
+        "type": "CS",
+        "EXFORAccessionNumber": "O0330002",
+        "source": "R.F.Carlson, A.J.Cox, et al., Physical Review, Part C, Nuclear Physics 12, 1167 (1975);  Data taken from the EXFOR database, file EXFOR O0330001 dated 1975, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "MeV",
+        "y_units": "b",
+        "data": {
+            "x": [18.8, 19.9, 20.9, 22.0, 22.8, 22.8, 23.9, 24.1, 24.7, 24.7, 24.8, 24.8, 25.6, 26.6, 27.5, 27.6, 27.6, 28.2, 28.6, 29.0, 29.5, 29.7, 29.7, 29.8, 30.2, 30.4, 30.6, 30.6, 31.0, 31.1, 31.4, 31.8, 32.2, 32.6, 32.9, 33.0, 33.4, 33.8, 34.0, 34.2, 34.2, 34.2, 34.6, 34.8, 34.9, 35.0, 35.4, 35.8, 35.9, 36.2, 36.6, 36.8, 36.9, 37.0, 37.4, 37.8, 37.8, 38.2, 38.6, 38.7, 39.0, 39.4, 39.4, 39.6, 39.8, 39.8, 40.2, 43.1, 43.1, 43.2, 46.1, 46.1, 46.3, 47.7],
+            "y": [0.531, 0.529, 0.524, 0.535, 0.524, 0.547, 0.53, 0.553, 0.548, 0.55, 0.552, 0.536, 0.524, 0.517, 0.521, 0.503, 0.505, 0.506, 0.508, 0.499, 0.507, 0.509, 0.503, 0.507, 0.499, 0.492, 0.487, 0.498, 0.49, 0.49, 0.491, 0.49, 0.49, 0.487, 0.483, 0.48, 0.486, 0.47900000000000004, 0.461, 0.462, 0.47500000000000003, 0.481, 0.494, 0.481, 0.468, 0.47700000000000004, 0.464, 0.462, 0.466, 0.47100000000000003, 0.459, 0.445, 0.452, 0.451, 0.461, 0.451, 0.461, 0.445, 0.453, 0.446, 0.441, 0.45, 0.443, 0.464, 0.451, 0.446, 0.453, 0.426, 0.444, 0.432, 0.432, 0.418, 0.418, 0.418],
+            "y_err": [0.018000000000000002, 0.017, 0.016, 0.015, 0.015, 0.015, 0.015, 0.014, 0.017, 0.021, 0.015, 0.015, 0.018000000000000002, 0.014, 0.021, 0.014, 0.018000000000000002, 0.021, 0.021, 0.02, 0.02, 0.019, 0.019, 0.02, 0.02, 0.012, 0.014, 0.019, 0.019, 0.013000000000000001, 0.019, 0.018000000000000002, 0.018000000000000002, 0.018000000000000002, 0.013000000000000001, 0.018000000000000002, 0.018000000000000002, 0.017, 0.012, 0.012, 0.017, 0.016, 0.017, 0.013000000000000001, 0.012, 0.017, 0.017, 0.017, 0.012, 0.017, 0.017, 0.012, 0.013000000000000001, 0.015, 0.015, 0.015, 0.011, 0.014, 0.015, 0.011, 0.015, 0.014, 0.015, 0.011, 0.012, 0.015, 0.015, 0.013000000000000001, 0.013000000000000001, 0.012, 0.012, 0.012, 0.013000000000000001, 0.012],
+            "x_err": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1],
+            "systematic_normalization_error": 0.05
+        },
+        "corpus": "elm_light",
+        "sector": "proton_reaction",
+        "projectile": "proton",
+        "target": "O-0",
+        "notes": ["measured on a natural O target; kept as the natural element (composition block gives the isotopes)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
+        "error_roles": {
+            "DATA-ERR": "total"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "O0330",
+        "normalization_components": [
+            {
+                "group": "O0330",
+                "fraction": 0.05,
+                "reason": "the set's normalisation",
+                "kind": "scale"
+            }
+        ],
+        "composition": {
+            "kind": "natural",
+            "isotopes": [
+                [16, 8, 0.9975714963572446],
+                [17, 8, 0.0003835005752508629],
+                [18, 8, 0.002045003067504601]
+            ],
+            "fraction_err": null,
+            "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
+            "other_elements": "",
+            "note": "EXFOR codes the sample as 16O; SAMPLE says natural",
+            "recoded_from": [16, 8],
+            "composition_corrected_by_authors": null
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG",
+            "author": "R.F.Carlson",
+            "year": "1975",
+            "institute": "(1USARDL,1CANMNA,1USACST,1USARDL)",
+            "facility": "(CYCLO,1CANMNA)",
+            "exfor_target": "O-16"
+        },
+        "natural_target": true,
+        "selection": {
+            "default_use": true,
+            "reasons": [],
+            "flags": [],
+            "evaluation_sets": {}
+        }
+    },
+    {
+        "type": "CS",
+        "EXFORAccessionNumber": "O0579004",
+        "source": "A.Ingemarsson, J.Nyberg, et al., Nuclear Physics, Section A 653, 341 (1999);  Data taken from the EXFOR database, file EXFOR O0579001 dated 1999, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "MeV",
+        "y_units": "b",
+        "data": {
+            "x": [65.5],
+            "y": [0.365],
+            "y_err": [0.015],
+            "x_err": [0.15],
+            "systematic_normalization_error": 0.05
+        },
+        "corpus": "elm_light",
+        "sector": "proton_reaction",
+        "projectile": "proton",
+        "target": "O-0",
+        "notes": ["measured on a natural O target; kept as the natural element (composition block gives the isotopes)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "error_model": "per-point = ERR-T (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-T: total}",
+        "error_roles": {
+            "ERR-T": "total"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "O0579",
+        "normalization_components": [
+            {
+                "group": "O0579",
+                "fraction": 0.05,
+                "reason": "the set's normalisation",
+                "kind": "scale"
+            }
+        ],
+        "composition": {
+            "fraction_err": null,
+            "other_elements": "",
+            "isotope_coded": {
+                "action": "natural",
+                "source": "EXFOR SAMPLE: 62.0 mg/cm2 SiO2 (a natural chemical form: inference that the isotopic composition is natural)"
+            },
+            "kind": "natural",
+            "isotopes": [
+                [16, 8, 0.9975714963572446],
+                [17, 8, 0.0003835005752508629],
+                [18, 8, 0.002045003067504601]
+            ],
+            "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
+            "note": "EXFOR codes 16O; natural sample (EXFOR SAMPLE: 62.0 mg/cm2 SiO2 (a natural chemical form: inference that the isotopic composition is natural))",
+            "recoded_from": [16, 8],
+            "composition_corrected_by_authors": null
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG",
+            "author": "A.INGEMARSSON",
+            "year": "1999",
+            "institute": "(2SWDUPP) (1USAUSA) University of Redlands. (1USAOSU) (2JPNHIR) Hiroshima University of Economics.",
+            "facility": "(CYCLO,2SWDUPP) Sector-Focused Cyclotron.",
+            "exfor_target": "O-16"
+        },
+        "natural_target": true,
+        "selection": {
+            "default_use": true,
+            "reasons": [],
+            "flags": ["isotope_coded_no_stated_composition: natural (EXFOR SAMPLE: 62.0 mg/cm2 SiO2 (a natural chemical form: inference that the isotopic composition is natural)); docs/S4_ISOTOPE_CODED_REPORT.md"],
+            "evaluation_sets": {}
+        }
+    }
+]

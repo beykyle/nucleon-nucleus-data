@@ -110,3 +110,18 @@ These supersede rows above where they differ. Switches in `elm_integral` (each o
 | Finlay 13569012 | `HOLDOUT_SHAPE_ONLY`, `AUTHOR_NORM` 3 % | `default_use: holdout_only`, `shape_only: true` |
 | Finlay 13569010 | `FLAGGED` | caveat: "corrected for uncertain isotopic composition" (+2 %), read under the ≥ natural rule |
 | D-2 split v2 | `nn_corpora.split` | anchors pinned to training (14269, Finlay 40Ca, 12C/16O/28Si members); capped points (100 per group) in the draw; one group key across corpora and sectors |
+
+## Kyle 12-10 (late) decisions A–K (each a switch in `elm_integral`, last section; details and audit in `docs/S4_ISOTOPE_CODED_REPORT.md`)
+
+| what | where | effect |
+|---|---|---|
+| A. isotope-coded samples, no stated composition | `ISOTOPE_CODED_FLAG_RULE`, `ISOTOPE_CODED`, `ISOTOPE_CODED_KEEP_ABUNDANCE = 0.98` | the ≥ natural-abundance rule is gone; every such record is flagged (`isotope_coded_no_stated_composition`) and decided per record from its paper / EXFOR text: natural → X_0; stated assay → weights; paper silent and abundance ≥ 98 % → coded isotope (12C, 16O, 232Th, depleted U); otherwise unknown (excluded). Records not in the table: unknown |
+| B. no double correction | `AUTHOR_CORRECTED`; `composition.composition_corrected_by_authors` (every record) | Pruitt 64Ni 14661006, Finlay 40Ca 13569010 (3 % normalisation), Laptev 208Pb 41517005, Schellenberg 18O 21171004 (and the audit's additions): pure isotope, never weighted; the measured assay kept as `measured_sample_isotopes` |
+| C. natural samples in X_0 files | `NATURAL_IN_OWN_FILE`, existing `X_0` naming (EXFOR A = 0) | ELM / ELM-light integral sectors write C_0, O_0, Ca_0, Pb_0, ... (as every other corpus); natural Ca no longer 40Ca; 12C / 16O / 28Si evaluation labels cover both files; natural U hold-out → U_0 (Th mononuclidic → 232Th) |
+| D. Pruitt water 14661010 / 009 | `PRUITT_WATER_HOLDOUT = False`, `NORM_COMPONENTS` | training; scale components `14661` 1 % + `14661/water` 5 % |
+| E. high-energy drift | `ENERGY_SYSTEMATIC`, `DRIFT_GROUP`, `HIGH_E_DRIFT_FRACTION = 0.09` | zero-mean shape modes (0 at 100 MeV → 9 % at 300 MeV): one per Pruitt run configuration and one shared by Finlay 13569 + Abfalterer 13753 (`lanl_analog/high_energy_drift`); never in y_err |
+| F. self-shielding | `SELF_SHIELDING*`, `integral_curate.sample_thickness`, `self_shielding` | `sample_thickness` (atoms/b or "not stated") on every σ_tot record; shape component `<sub>/self_shielding` = τ(E)·s(E) below 3.26 MeV (s from Perey natNi thin/thick; τ = ln 2 if unstated); thicker samples of an entry not used below 3.26 MeV (`THIN_PREFERRED_MIN_EXCESS`) |
+| H. per-set low-E systematics | `LOW_E_SET_SYSTEMATIC` | Harvey 13732002 10 % below 1.5 MeV, Johnson 10721002 8 % below 2.5 MeV (zero-mean shape, step) |
+| I. defaults | `CALIBRATION_MIN_FRACTION = 0.001`, `FLUCTUATION_THRESHOLD = 0.05`, `E_LOW_TABLE`, `split.ANCHOR_ENTRIES` += 13735 | per-target E_low (averaging REPORT, f = 0.05) is `default_use_from_MeV`; points written from E_low / 2 (±1 factor-2 bin); 40Ca 2.56 MeV; targets without a value: 5 D0 / f, ENDF top, then fluctuation above 5 % as the default-use limit |
+| J. RIPL-3 D0 | `scripts/make_resonance_limits.py`, `external/resonance_limits.csv` | D0 from Nook 7a911c5 `data/ripl3/resonances/resonances0.dat` (md5 in the header); the TALYS value kept as `D0_talys_eV`; only difference 115Sn (TALYS 46 eV, none in RIPL-3) |
+| K. x4i3 | — | waiting for Kyle's fork; nothing patched |

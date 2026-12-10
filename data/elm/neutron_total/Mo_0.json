@@ -31,6 +31,20 @@
                 "fraction": 0.05,
                 "reason": "the set's normalisation",
                 "kind": "scale"
+            },
+            {
+                "group": "10047047/self_shielding",
+                "reason": "resonance-region self-shielding: tau(E) s(E) (thickness not stated: tau = ln 2 assumed)",
+                "fraction": 0.016635532333438688,
+                "kind": "shape",
+                "form": "tabulated",
+                "E_MeV": [2.518930576653513, 3.148663220816892],
+                "fraction_profile": [0.016635532333438688, 0.016635532333438688],
+                "zero_mean": true,
+                "thickness_atoms_per_b": null,
+                "tau_assumed": 0.6931471805599453,
+                "sign": "transmission data are biased low by the shielding; carried as a zero-mean 1-sigma mode of this size",
+                "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; elm_integral section F"
             }
         ],
         "composition": {
@@ -47,7 +61,8 @@
             "fraction_err": null,
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
             "other_elements": "",
-            "note": ""
+            "note": "",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -61,22 +76,25 @@
         },
         "energy_resolution_source": "EN-RSL-FW (full width, halved)",
         "regions": {
-            "low_energy_limit_MeV": 0.01,
+            "low_energy_limit_MeV": 0.032,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "global floor 10 keV: the calibration's averaging width I = 0.5 MeV covers >= 5 D0 (D0 = 1 keV, RIPL-3: 500.0 spacings)",
+            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.032 MeV)",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "isotope_used": "98Mo (most abundant)",
-                "calibration_averaging_width_MeV": 0.5,
                 "D0_eV": 1000.0,
-                "spacings_in_width": 500.0,
+                "level_spacing_MeV": 0.09999999999999999,
                 "endf_resolved_top_MeV": 0.032,
-                "base_MeV": 0.01,
+                "base_MeV": 0.032,
                 "boundary_MeV": null,
-                "boundary_reason": "no bin above 25% after averaging",
-                "flags_not_cuts": "endf_resolved_top_MeV and boundary_MeV are region flags (Kyle 12-10): the calibration's averaging handles the region below them, with the residual fluctuation as an uncertainty"
+                "fluctuation_threshold": 0.05
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "sample_thickness": {
+            "atoms_per_b": null,
+            "all_atoms_per_b": [],
+            "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
         "natural_target": true,
         "selection": {
@@ -119,6 +137,20 @@
                 "fraction": 0.05,
                 "reason": "the set's normalisation",
                 "kind": "scale"
+            },
+            {
+                "group": "10277034/self_shielding",
+                "reason": "resonance-region self-shielding: tau(E) s(E) (thickness not stated: tau = ln 2 assumed)",
+                "fraction": 0.027725887222397813,
+                "kind": "shape",
+                "form": "tabulated",
+                "E_MeV": [0.11497861540303918, 0.14372326925379897, 0.17965408656724874, 0.22456760820906094, 0.2807095102613262, 0.35088688782665767, 0.4386086097833221, 0.5482607622291527, 0.6853259527864408, 0.856657440983051, 1.0708218012288138, 1.3385272515360171, 1.6731590644200214],
+                "fraction_profile": [0.027725887222397813, 0.027725887222397813, 0.027725887222397813, 0.027725887222397813, 0.027725887222397813, 0.027725887222397813, 0.027725887222397813, 0.027725887222397813, 0.027725887222397813, 0.027725887222397813, 0.027725887222397813, 0.027725887222397813, 0.016635532333438688],
+                "zero_mean": true,
+                "thickness_atoms_per_b": null,
+                "tau_assumed": 0.6931471805599453,
+                "sign": "transmission data are biased low by the shielding; carried as a zero-mean 1-sigma mode of this size",
+                "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; elm_integral section F"
             }
         ],
         "composition": {
@@ -135,7 +167,8 @@
             "fraction_err": null,
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
             "other_elements": "",
-            "note": ""
+            "note": "",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -149,22 +182,25 @@
         },
         "energy_resolution_source": "EN-RSL (full width, halved)",
         "regions": {
-            "low_energy_limit_MeV": 0.01,
+            "low_energy_limit_MeV": 0.032,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "global floor 10 keV: the calibration's averaging width I = 0.5 MeV covers >= 5 D0 (D0 = 1 keV, RIPL-3: 500.0 spacings)",
+            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.032 MeV)",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "isotope_used": "98Mo (most abundant)",
-                "calibration_averaging_width_MeV": 0.5,
                 "D0_eV": 1000.0,
-                "spacings_in_width": 500.0,
+                "level_spacing_MeV": 0.09999999999999999,
                 "endf_resolved_top_MeV": 0.032,
-                "base_MeV": 0.01,
+                "base_MeV": 0.032,
                 "boundary_MeV": null,
-                "boundary_reason": "no bin above 25% after averaging",
-                "flags_not_cuts": "endf_resolved_top_MeV and boundary_MeV are region flags (Kyle 12-10): the calibration's averaging handles the region below them, with the residual fluctuation as an uncertainty"
+                "fluctuation_threshold": 0.05
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "sample_thickness": {
+            "atoms_per_b": null,
+            "all_atoms_per_b": [],
+            "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
         "natural_target": true,
         "selection": {
@@ -222,7 +258,8 @@
             "fraction_err": null,
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
             "other_elements": "",
-            "note": ""
+            "note": "",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -235,22 +272,25 @@
             "exfor_target": "Mo-0"
         },
         "regions": {
-            "low_energy_limit_MeV": 0.01,
+            "low_energy_limit_MeV": 0.032,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "global floor 10 keV: the calibration's averaging width I = 0.5 MeV covers >= 5 D0 (D0 = 1 keV, RIPL-3: 500.0 spacings)",
+            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.032 MeV)",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "isotope_used": "98Mo (most abundant)",
-                "calibration_averaging_width_MeV": 0.5,
                 "D0_eV": 1000.0,
-                "spacings_in_width": 500.0,
+                "level_spacing_MeV": 0.09999999999999999,
                 "endf_resolved_top_MeV": 0.032,
-                "base_MeV": 0.01,
+                "base_MeV": 0.032,
                 "boundary_MeV": null,
-                "boundary_reason": "no bin above 25% after averaging",
-                "flags_not_cuts": "endf_resolved_top_MeV and boundary_MeV are region flags (Kyle 12-10): the calibration's averaging handles the region below them, with the residual fluctuation as an uncertainty"
+                "fluctuation_threshold": 0.05
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "sample_thickness": {
+            "atoms_per_b": null,
+            "all_atoms_per_b": [],
+            "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
         "natural_target": true,
         "selection": {
@@ -263,7 +303,7 @@
     {
         "type": "CS",
         "EXFORAccessionNumber": "11057016",
-        "source": "L.S.Goodman, Physical Review 88, 686(1) (1952);  Data taken from the EXFOR database, file EXFOR 11057001 dated 1952, retrieved from the IAEA Nuclear Data Services website.",
+        "source": "L.S.Goodman, Physical Review 88, 686 (1952);  Data taken from the EXFOR database, file EXFOR 11057001 dated 5211, retrieved from the IAEA Nuclear Data Services website.",
         "x_units": "MeV",
         "y_units": "b",
         "data": {
@@ -305,35 +345,39 @@
             "fraction_err": null,
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
             "other_elements": "",
-            "note": ""
+            "note": "",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
             "reaction": "N,TOT",
             "quantity": "SIG",
-            "author": "L.S.Goodman",
+            "author": "L.S.GOODMAN",
             "year": "1952",
             "institute": "(1USAANL)",
             "facility": "",
             "exfor_target": "Mo-0"
         },
         "regions": {
-            "low_energy_limit_MeV": 0.01,
+            "low_energy_limit_MeV": 0.032,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "global floor 10 keV: the calibration's averaging width I = 0.5 MeV covers >= 5 D0 (D0 = 1 keV, RIPL-3: 500.0 spacings)",
+            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.032 MeV)",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "isotope_used": "98Mo (most abundant)",
-                "calibration_averaging_width_MeV": 0.5,
                 "D0_eV": 1000.0,
-                "spacings_in_width": 500.0,
+                "level_spacing_MeV": 0.09999999999999999,
                 "endf_resolved_top_MeV": 0.032,
-                "base_MeV": 0.01,
+                "base_MeV": 0.032,
                 "boundary_MeV": null,
-                "boundary_reason": "no bin above 25% after averaging",
-                "flags_not_cuts": "endf_resolved_top_MeV and boundary_MeV are region flags (Kyle 12-10): the calibration's averaging handles the region below them, with the residual fluctuation as an uncertainty"
+                "fluctuation_threshold": 0.05
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "sample_thickness": {
+            "atoms_per_b": null,
+            "all_atoms_per_b": [],
+            "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
         "natural_target": true,
         "selection": {
@@ -391,7 +435,8 @@
             "fraction_err": null,
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
             "other_elements": "",
-            "note": ""
+            "note": "",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -405,22 +450,25 @@
         },
         "energy_resolution_source": "EN-RSL (full width, halved)",
         "regions": {
-            "low_energy_limit_MeV": 0.01,
+            "low_energy_limit_MeV": 0.032,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "global floor 10 keV: the calibration's averaging width I = 0.5 MeV covers >= 5 D0 (D0 = 1 keV, RIPL-3: 500.0 spacings)",
+            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.032 MeV)",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "isotope_used": "98Mo (most abundant)",
-                "calibration_averaging_width_MeV": 0.5,
                 "D0_eV": 1000.0,
-                "spacings_in_width": 500.0,
+                "level_spacing_MeV": 0.09999999999999999,
                 "endf_resolved_top_MeV": 0.032,
-                "base_MeV": 0.01,
+                "base_MeV": 0.032,
                 "boundary_MeV": null,
-                "boundary_reason": "no bin above 25% after averaging",
-                "flags_not_cuts": "endf_resolved_top_MeV and boundary_MeV are region flags (Kyle 12-10): the calibration's averaging handles the region below them, with the residual fluctuation as an uncertainty"
+                "fluctuation_threshold": 0.05
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "sample_thickness": {
+            "atoms_per_b": null,
+            "all_atoms_per_b": [],
+            "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
         "natural_target": true,
         "selection": {
@@ -459,6 +507,20 @@
                 "fraction": 0.05,
                 "reason": "the set's normalisation",
                 "kind": "scale"
+            },
+            {
+                "group": "11136021/self_shielding",
+                "reason": "resonance-region self-shielding: tau(E) s(E) (thickness not stated: tau = ln 2 assumed)",
+                "fraction": 0.016635532333438688,
+                "kind": "shape",
+                "form": "tabulated",
+                "E_MeV": [3.219937887599697],
+                "fraction_profile": [0.016635532333438688],
+                "zero_mean": true,
+                "thickness_atoms_per_b": null,
+                "tau_assumed": 0.6931471805599453,
+                "sign": "transmission data are biased low by the shielding; carried as a zero-mean 1-sigma mode of this size",
+                "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; elm_integral section F"
             }
         ],
         "composition": {
@@ -475,7 +537,8 @@
             "fraction_err": null,
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
             "other_elements": "",
-            "note": ""
+            "note": "",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -488,22 +551,25 @@
             "exfor_target": "Mo-0"
         },
         "regions": {
-            "low_energy_limit_MeV": 0.01,
+            "low_energy_limit_MeV": 0.032,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "global floor 10 keV: the calibration's averaging width I = 0.5 MeV covers >= 5 D0 (D0 = 1 keV, RIPL-3: 500.0 spacings)",
+            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.032 MeV)",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "isotope_used": "98Mo (most abundant)",
-                "calibration_averaging_width_MeV": 0.5,
                 "D0_eV": 1000.0,
-                "spacings_in_width": 500.0,
+                "level_spacing_MeV": 0.09999999999999999,
                 "endf_resolved_top_MeV": 0.032,
-                "base_MeV": 0.01,
+                "base_MeV": 0.032,
                 "boundary_MeV": null,
-                "boundary_reason": "no bin above 25% after averaging",
-                "flags_not_cuts": "endf_resolved_top_MeV and boundary_MeV are region flags (Kyle 12-10): the calibration's averaging handles the region below them, with the residual fluctuation as an uncertainty"
+                "fluctuation_threshold": 0.05
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "sample_thickness": {
+            "atoms_per_b": null,
+            "all_atoms_per_b": [],
+            "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
         "natural_target": true,
         "selection": {
@@ -561,7 +627,8 @@
             "fraction_err": null,
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
             "other_elements": "",
-            "note": ""
+            "note": "",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -575,22 +642,25 @@
         },
         "energy_resolution_source": "EN-RSL (full width, halved)",
         "regions": {
-            "low_energy_limit_MeV": 0.01,
+            "low_energy_limit_MeV": 0.032,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "global floor 10 keV: the calibration's averaging width I = 0.5 MeV covers >= 5 D0 (D0 = 1 keV, RIPL-3: 500.0 spacings)",
+            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.032 MeV)",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "isotope_used": "98Mo (most abundant)",
-                "calibration_averaging_width_MeV": 0.5,
                 "D0_eV": 1000.0,
-                "spacings_in_width": 500.0,
+                "level_spacing_MeV": 0.09999999999999999,
                 "endf_resolved_top_MeV": 0.032,
-                "base_MeV": 0.01,
+                "base_MeV": 0.032,
                 "boundary_MeV": null,
-                "boundary_reason": "no bin above 25% after averaging",
-                "flags_not_cuts": "endf_resolved_top_MeV and boundary_MeV are region flags (Kyle 12-10): the calibration's averaging handles the region below them, with the residual fluctuation as an uncertainty"
+                "fluctuation_threshold": 0.05
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "sample_thickness": {
+            "atoms_per_b": null,
+            "all_atoms_per_b": [],
+            "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
         "natural_target": true,
         "selection": {
@@ -647,7 +717,8 @@
             "fraction_err": null,
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
             "other_elements": "",
-            "note": ""
+            "note": "",
+            "composition_corrected_by_authors": null
         },
         "digitized": true,
         "exfor": {
@@ -661,22 +732,25 @@
         },
         "energy_resolution_source": "EN-RSL (full width, halved)",
         "regions": {
-            "low_energy_limit_MeV": 0.01,
+            "low_energy_limit_MeV": 0.032,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "global floor 10 keV: the calibration's averaging width I = 0.5 MeV covers >= 5 D0 (D0 = 1 keV, RIPL-3: 500.0 spacings)",
+            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.032 MeV)",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "isotope_used": "98Mo (most abundant)",
-                "calibration_averaging_width_MeV": 0.5,
                 "D0_eV": 1000.0,
-                "spacings_in_width": 500.0,
+                "level_spacing_MeV": 0.09999999999999999,
                 "endf_resolved_top_MeV": 0.032,
-                "base_MeV": 0.01,
+                "base_MeV": 0.032,
                 "boundary_MeV": null,
-                "boundary_reason": "no bin above 25% after averaging",
-                "flags_not_cuts": "endf_resolved_top_MeV and boundary_MeV are region flags (Kyle 12-10): the calibration's averaging handles the region below them, with the residual fluctuation as an uncertainty"
+                "fluctuation_threshold": 0.05
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "sample_thickness": {
+            "atoms_per_b": null,
+            "all_atoms_per_b": [],
+            "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
         "natural_target": true,
         "selection": {
@@ -732,7 +806,8 @@
             "fraction_err": null,
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
             "other_elements": "",
-            "note": ""
+            "note": "",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -745,22 +820,25 @@
             "exfor_target": "Mo-0"
         },
         "regions": {
-            "low_energy_limit_MeV": 0.01,
+            "low_energy_limit_MeV": 0.032,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "global floor 10 keV: the calibration's averaging width I = 0.5 MeV covers >= 5 D0 (D0 = 1 keV, RIPL-3: 500.0 spacings)",
+            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.032 MeV)",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "isotope_used": "98Mo (most abundant)",
-                "calibration_averaging_width_MeV": 0.5,
                 "D0_eV": 1000.0,
-                "spacings_in_width": 500.0,
+                "level_spacing_MeV": 0.09999999999999999,
                 "endf_resolved_top_MeV": 0.032,
-                "base_MeV": 0.01,
+                "base_MeV": 0.032,
                 "boundary_MeV": null,
-                "boundary_reason": "no bin above 25% after averaging",
-                "flags_not_cuts": "endf_resolved_top_MeV and boundary_MeV are region flags (Kyle 12-10): the calibration's averaging handles the region below them, with the residual fluctuation as an uncertainty"
+                "fluctuation_threshold": 0.05
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "sample_thickness": {
+            "atoms_per_b": null,
+            "all_atoms_per_b": [],
+            "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
         "natural_target": true,
         "selection": {
@@ -817,7 +895,8 @@
             "fraction_err": null,
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
             "other_elements": "",
-            "note": ""
+            "note": "",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -831,22 +910,25 @@
         },
         "energy_resolution_source": "EN-RSL (full width, halved)",
         "regions": {
-            "low_energy_limit_MeV": 0.01,
+            "low_energy_limit_MeV": 0.032,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "global floor 10 keV: the calibration's averaging width I = 0.5 MeV covers >= 5 D0 (D0 = 1 keV, RIPL-3: 500.0 spacings)",
+            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.032 MeV)",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "isotope_used": "98Mo (most abundant)",
-                "calibration_averaging_width_MeV": 0.5,
                 "D0_eV": 1000.0,
-                "spacings_in_width": 500.0,
+                "level_spacing_MeV": 0.09999999999999999,
                 "endf_resolved_top_MeV": 0.032,
-                "base_MeV": 0.01,
+                "base_MeV": 0.032,
                 "boundary_MeV": null,
-                "boundary_reason": "no bin above 25% after averaging",
-                "flags_not_cuts": "endf_resolved_top_MeV and boundary_MeV are region flags (Kyle 12-10): the calibration's averaging handles the region below them, with the residual fluctuation as an uncertainty"
+                "fluctuation_threshold": 0.05
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "sample_thickness": {
+            "atoms_per_b": null,
+            "all_atoms_per_b": [],
+            "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
         "natural_target": true,
         "selection": {
@@ -903,7 +985,8 @@
             "fraction_err": null,
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
             "other_elements": "",
-            "note": ""
+            "note": "",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -917,22 +1000,25 @@
         },
         "energy_resolution_source": "EN-RSL (full width, halved)",
         "regions": {
-            "low_energy_limit_MeV": 0.01,
+            "low_energy_limit_MeV": 0.032,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "global floor 10 keV: the calibration's averaging width I = 0.5 MeV covers >= 5 D0 (D0 = 1 keV, RIPL-3: 500.0 spacings)",
+            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.032 MeV)",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "isotope_used": "98Mo (most abundant)",
-                "calibration_averaging_width_MeV": 0.5,
                 "D0_eV": 1000.0,
-                "spacings_in_width": 500.0,
+                "level_spacing_MeV": 0.09999999999999999,
                 "endf_resolved_top_MeV": 0.032,
-                "base_MeV": 0.01,
+                "base_MeV": 0.032,
                 "boundary_MeV": null,
-                "boundary_reason": "no bin above 25% after averaging",
-                "flags_not_cuts": "endf_resolved_top_MeV and boundary_MeV are region flags (Kyle 12-10): the calibration's averaging handles the region below them, with the residual fluctuation as an uncertainty"
+                "fluctuation_threshold": 0.05
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "sample_thickness": {
+            "atoms_per_b": null,
+            "all_atoms_per_b": [],
+            "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
         "natural_target": true,
         "selection": {
@@ -945,20 +1031,20 @@
     {
         "type": "CS",
         "EXFORAccessionNumber": "11781007",
-        "source": "K.K.Seth, R.H.Tabony, et al., Physics Letters 16, 306 (1965); Private communication: Seth  (1966); Report containing conference proc.: EANDC-50-S (2), (107) (1965);  Data taken from the EXFOR database, file EXFOR 11781001 dated 1965, retrieved from the IAEA Nuclear Data Services website.",
+        "source": "K.K.Seth, R.H.Tabony, et al., Physics Letters 16, 306 (1965); Private communication: Seth  (1966); Nuclear Structure Conf., Antwerp 1965 , (107) (1965);  Data taken from the EXFOR database, file EXFOR 11781001 dated 1965, retrieved from the IAEA Nuclear Data Services website.",
         "x_units": "MeV",
         "y_units": "b",
         "data": {
-            "x": [0.012, 0.015, 0.018, 0.021, 0.025, 0.03, 0.03, 0.035, 0.035, 0.035, 0.04, 0.04, 0.045, 0.05, 0.055, 0.06, 0.065, 0.07, 0.075, 0.085, 0.09, 0.095, 0.1, 0.105, 0.11, 0.115, 0.12, 0.13, 0.135, 0.14, 0.145, 0.15, 0.155, 0.16, 0.165, 0.17, 0.175, 0.18, 0.19, 0.195, 0.2],
-            "y": [10.1446, 9.6039, 8.9118, 7.6838, 7.3757, 7.9621, 8.3636, 8.8617, 8.3064, 8.3589, 8.3799, 8.2741, 8.2313, 7.6104, 7.8695, 7.93, 8.6115, 8.7834, 9.1077, 8.7385, 8.8623, 8.9355, 9.3492, 9.0159, 8.8503, 8.6774, 8.7944, 9.0202, 9.3207, 9.1434, 8.9068, 8.4387, 8.7939, 8.8342, 8.3059, 8.5667, 8.5249, 8.8622, 8.5051, 8.3697, 8.7907],
-            "y_err": [0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28],
+            "x": [0.035, 0.035, 0.035, 0.04, 0.04, 0.045, 0.05, 0.055, 0.06, 0.065, 0.07, 0.075, 0.085, 0.09, 0.095, 0.1, 0.105, 0.11, 0.115, 0.12, 0.13, 0.135, 0.14, 0.145, 0.15, 0.155, 0.16, 0.165, 0.17, 0.175, 0.18, 0.19, 0.195, 0.2],
+            "y": [8.8617, 8.3064, 8.3589, 8.3799, 8.2741, 8.2313, 7.6104, 7.8695, 7.93, 8.6115, 8.7834, 9.1077, 8.7385, 8.8623, 8.9355, 9.3492, 9.0159, 8.8503, 8.6774, 8.7944, 9.0202, 9.3207, 9.1434, 8.9068, 8.4387, 8.7939, 8.8342, 8.3059, 8.5667, 8.5249, 8.8622, 8.5051, 8.3697, 8.7907],
+            "y_err": [0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28, 0.28],
             "systematic_normalization_error": 0.05
         },
         "corpus": "elm",
         "sector": "neutron_total",
         "projectile": "neutron",
         "target": "Mo-0",
-        "notes": ["measured on a natural Mo target; kept as the natural element (composition block gives the isotopes)", "1 of 42 point(s) below 0.01 MeV removed: global floor 10 keV: the calibration's averaging width I = 0.5 MeV covers >= 5 D0 (D0 = 1 keV, RIPL-3: 500.0 spacings)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "notes": ["measured on a natural Mo target; kept as the natural element (composition block gives the isotopes)", "8 of 42 point(s) below 0.032 MeV removed: top of the ENDF/B-VIII.1 resolved-resonance range (0.032 MeV)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
         "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
         "error_roles": {
             "DATA-ERR": "total"
@@ -971,6 +1057,20 @@
                 "fraction": 0.05,
                 "reason": "the set's normalisation",
                 "kind": "scale"
+            },
+            {
+                "group": "11781007/self_shielding",
+                "reason": "resonance-region self-shielding: tau(E) s(E)",
+                "fraction": 0.0031091824799999996,
+                "kind": "shape",
+                "form": "tabulated",
+                "E_MeV": [0.03913118960624632, 0.048913987007807906, 0.06114248375975988, 0.07642810469969985, 0.09553513087462483, 0.11941891359328101, 0.14927364199160126, 0.18659205248950161],
+                "fraction_profile": [0.00289552296, 0.00274378244, 0.002746952, 0.00304256976, 0.0031091824799999996, 0.00305606204, 0.0030601668799999995, 0.0029602651199999996],
+                "zero_mean": true,
+                "thickness_atoms_per_b": 0.00866,
+                "tau_assumed": null,
+                "sign": "transmission data are biased low by the shielding; carried as a zero-mean 1-sigma mode of this size",
+                "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; elm_integral section F"
             }
         ],
         "composition": {
@@ -987,7 +1087,8 @@
             "fraction_err": null,
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
             "other_elements": "",
-            "note": ""
+            "note": "",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -1000,22 +1101,25 @@
             "exfor_target": "Mo-0"
         },
         "regions": {
-            "low_energy_limit_MeV": 0.01,
+            "low_energy_limit_MeV": 0.032,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "global floor 10 keV: the calibration's averaging width I = 0.5 MeV covers >= 5 D0 (D0 = 1 keV, RIPL-3: 500.0 spacings)",
+            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.032 MeV)",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "isotope_used": "98Mo (most abundant)",
-                "calibration_averaging_width_MeV": 0.5,
                 "D0_eV": 1000.0,
-                "spacings_in_width": 500.0,
+                "level_spacing_MeV": 0.09999999999999999,
                 "endf_resolved_top_MeV": 0.032,
-                "base_MeV": 0.01,
+                "base_MeV": 0.032,
                 "boundary_MeV": null,
-                "boundary_reason": "no bin above 25% after averaging",
-                "flags_not_cuts": "endf_resolved_top_MeV and boundary_MeV are region flags (Kyle 12-10): the calibration's averaging handles the region below them, with the residual fluctuation as an uncertainty"
+                "fluctuation_threshold": 0.05
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "sample_thickness": {
+            "atoms_per_b": 0.00866,
+            "all_atoms_per_b": [0.00866],
+            "source": "EXFOR SAMPLE text"
         },
         "natural_target": true,
         "selection": {
@@ -1028,7 +1132,7 @@
     {
         "type": "CS",
         "EXFORAccessionNumber": "11781008",
-        "source": "K.K.Seth, R.H.Tabony, et al., Physics Letters 16, 306 (1965); Private communication: Seth  (1966); Report containing conference proc.: EANDC-50-S (2), (107) (1965);  Data taken from the EXFOR database, file EXFOR 11781001 dated 1965, retrieved from the IAEA Nuclear Data Services website.",
+        "source": "K.K.Seth, R.H.Tabony, et al., Physics Letters 16, 306 (1965); Private communication: Seth  (1966); Nuclear Structure Conf., Antwerp 1965 , (107) (1965);  Data taken from the EXFOR database, file EXFOR 11781001 dated 1965, retrieved from the IAEA Nuclear Data Services website.",
         "x_units": "MeV",
         "y_units": "b",
         "data": {
@@ -1055,6 +1159,20 @@
                 "fraction": 0.05,
                 "reason": "the set's normalisation",
                 "kind": "scale"
+            },
+            {
+                "group": "11781008/self_shielding",
+                "reason": "resonance-region self-shielding: tau(E) s(E)",
+                "fraction": 0.015549811520000002,
+                "kind": "shape",
+                "form": "tabulated",
+                "E_MeV": [0.22360679774997896, 0.2795084971874737, 0.34938562148434216, 0.43673202685542767, 0.5459150335692846, 0.6823937919616058],
+                "fraction_profile": [0.015549811520000002, 0.01504810976, 0.014896802880000002, 0.013832807360000001, 0.01328470944, 0.012435382719999999],
+                "zero_mean": true,
+                "thickness_atoms_per_b": 0.04328,
+                "tau_assumed": null,
+                "sign": "transmission data are biased low by the shielding; carried as a zero-mean 1-sigma mode of this size",
+                "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; elm_integral section F"
             }
         ],
         "composition": {
@@ -1071,7 +1189,8 @@
             "fraction_err": null,
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
             "other_elements": "",
-            "note": ""
+            "note": "",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -1084,22 +1203,25 @@
             "exfor_target": "Mo-0"
         },
         "regions": {
-            "low_energy_limit_MeV": 0.01,
+            "low_energy_limit_MeV": 0.032,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "global floor 10 keV: the calibration's averaging width I = 0.5 MeV covers >= 5 D0 (D0 = 1 keV, RIPL-3: 500.0 spacings)",
+            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.032 MeV)",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "isotope_used": "98Mo (most abundant)",
-                "calibration_averaging_width_MeV": 0.5,
                 "D0_eV": 1000.0,
-                "spacings_in_width": 500.0,
+                "level_spacing_MeV": 0.09999999999999999,
                 "endf_resolved_top_MeV": 0.032,
-                "base_MeV": 0.01,
+                "base_MeV": 0.032,
                 "boundary_MeV": null,
-                "boundary_reason": "no bin above 25% after averaging",
-                "flags_not_cuts": "endf_resolved_top_MeV and boundary_MeV are region flags (Kyle 12-10): the calibration's averaging handles the region below them, with the residual fluctuation as an uncertainty"
+                "fluctuation_threshold": 0.05
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "sample_thickness": {
+            "atoms_per_b": 0.04328,
+            "all_atoms_per_b": [0.04328],
+            "source": "EXFOR SAMPLE text"
         },
         "natural_target": true,
         "selection": {
@@ -1138,6 +1260,20 @@
                 "fraction": 0.05,
                 "reason": "the set's normalisation",
                 "kind": "scale"
+            },
+            {
+                "group": "11904003/self_shielding",
+                "reason": "resonance-region self-shielding: tau(E) s(E) (thickness not stated: tau = ln 2 assumed)",
+                "fraction": 0.027725887222397813,
+                "kind": "shape",
+                "form": "tabulated",
+                "E_MeV": [0.05590169943749474],
+                "fraction_profile": [0.027725887222397813],
+                "zero_mean": true,
+                "thickness_atoms_per_b": null,
+                "tau_assumed": 0.6931471805599453,
+                "sign": "transmission data are biased low by the shielding; carried as a zero-mean 1-sigma mode of this size",
+                "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; elm_integral section F"
             }
         ],
         "composition": {
@@ -1154,7 +1290,8 @@
             "fraction_err": null,
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
             "other_elements": "",
-            "note": ""
+            "note": "",
+            "composition_corrected_by_authors": null
         },
         "digitized": true,
         "exfor": {
@@ -1167,22 +1304,25 @@
             "exfor_target": "Mo-0"
         },
         "regions": {
-            "low_energy_limit_MeV": 0.01,
+            "low_energy_limit_MeV": 0.032,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "global floor 10 keV: the calibration's averaging width I = 0.5 MeV covers >= 5 D0 (D0 = 1 keV, RIPL-3: 500.0 spacings)",
+            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.032 MeV)",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "isotope_used": "98Mo (most abundant)",
-                "calibration_averaging_width_MeV": 0.5,
                 "D0_eV": 1000.0,
-                "spacings_in_width": 500.0,
+                "level_spacing_MeV": 0.09999999999999999,
                 "endf_resolved_top_MeV": 0.032,
-                "base_MeV": 0.01,
+                "base_MeV": 0.032,
                 "boundary_MeV": null,
-                "boundary_reason": "no bin above 25% after averaging",
-                "flags_not_cuts": "endf_resolved_top_MeV and boundary_MeV are region flags (Kyle 12-10): the calibration's averaging handles the region below them, with the residual fluctuation as an uncertainty"
+                "fluctuation_threshold": 0.05
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "sample_thickness": {
+            "atoms_per_b": null,
+            "all_atoms_per_b": [],
+            "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
         "natural_target": true,
         "selection": {
@@ -1240,7 +1380,8 @@
             "fraction_err": null,
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
             "other_elements": "",
-            "note": ""
+            "note": "",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -1254,22 +1395,25 @@
         },
         "energy_resolution_source": "EN-RSL (full width, halved)",
         "regions": {
-            "low_energy_limit_MeV": 0.01,
+            "low_energy_limit_MeV": 0.032,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "global floor 10 keV: the calibration's averaging width I = 0.5 MeV covers >= 5 D0 (D0 = 1 keV, RIPL-3: 500.0 spacings)",
+            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.032 MeV)",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "isotope_used": "98Mo (most abundant)",
-                "calibration_averaging_width_MeV": 0.5,
                 "D0_eV": 1000.0,
-                "spacings_in_width": 500.0,
+                "level_spacing_MeV": 0.09999999999999999,
                 "endf_resolved_top_MeV": 0.032,
-                "base_MeV": 0.01,
+                "base_MeV": 0.032,
                 "boundary_MeV": null,
-                "boundary_reason": "no bin above 25% after averaging",
-                "flags_not_cuts": "endf_resolved_top_MeV and boundary_MeV are region flags (Kyle 12-10): the calibration's averaging handles the region below them, with the residual fluctuation as an uncertainty"
+                "fluctuation_threshold": 0.05
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "sample_thickness": {
+            "atoms_per_b": null,
+            "all_atoms_per_b": [],
+            "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
         "natural_target": true,
         "selection": {
@@ -1313,6 +1457,20 @@
                 "fraction": 0.05,
                 "reason": "the set's normalisation",
                 "kind": "scale"
+            },
+            {
+                "group": "12853020/self_shielding",
+                "reason": "resonance-region self-shielding: tau(E) s(E) (thickness not stated: tau = ln 2 assumed)",
+                "fraction": 0.027725887222397813,
+                "kind": "shape",
+                "form": "tabulated",
+                "E_MeV": [0.05254759747124506, 0.06568449683905632, 0.08210562104882041, 0.1026320263110255, 0.12829003288878188, 0.16036254111097734, 0.20045317638872168],
+                "fraction_profile": [0.027725887222397813, 0.027725887222397813, 0.027725887222397813, 0.027725887222397813, 0.027725887222397813, 0.027725887222397813, 0.027725887222397813],
+                "zero_mean": true,
+                "thickness_atoms_per_b": null,
+                "tau_assumed": 0.6931471805599453,
+                "sign": "transmission data are biased low by the shielding; carried as a zero-mean 1-sigma mode of this size",
+                "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; elm_integral section F"
             }
         ],
         "composition": {
@@ -1329,7 +1487,8 @@
             "fraction_err": null,
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
             "other_elements": "",
-            "note": ""
+            "note": "",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -1343,22 +1502,25 @@
         },
         "energy_resolution_source": "EN-RSL-FW (full width, halved)",
         "regions": {
-            "low_energy_limit_MeV": 0.01,
+            "low_energy_limit_MeV": 0.032,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "global floor 10 keV: the calibration's averaging width I = 0.5 MeV covers >= 5 D0 (D0 = 1 keV, RIPL-3: 500.0 spacings)",
+            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.032 MeV)",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "isotope_used": "98Mo (most abundant)",
-                "calibration_averaging_width_MeV": 0.5,
                 "D0_eV": 1000.0,
-                "spacings_in_width": 500.0,
+                "level_spacing_MeV": 0.09999999999999999,
                 "endf_resolved_top_MeV": 0.032,
-                "base_MeV": 0.01,
+                "base_MeV": 0.032,
                 "boundary_MeV": null,
-                "boundary_reason": "no bin above 25% after averaging",
-                "flags_not_cuts": "endf_resolved_top_MeV and boundary_MeV are region flags (Kyle 12-10): the calibration's averaging handles the region below them, with the residual fluctuation as an uncertainty"
+                "fluctuation_threshold": 0.05
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "sample_thickness": {
+            "atoms_per_b": null,
+            "all_atoms_per_b": [],
+            "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
         "natural_target": true,
         "selection": {
@@ -1402,6 +1564,20 @@
                 "fraction": 0.05,
                 "reason": "the set's normalisation",
                 "kind": "scale"
+            },
+            {
+                "group": "12853021/self_shielding",
+                "reason": "resonance-region self-shielding: tau(E) s(E) (thickness not stated: tau = ln 2 assumed)",
+                "fraction": 0.027725887222397813,
+                "kind": "shape",
+                "form": "tabulated",
+                "E_MeV": [0.24037730758122738, 0.30047163447653424, 0.3755895430956678, 0.46948692886958476, 0.5868586610869809, 0.7335733263587262, 0.9169666579484077, 1.432760403044387],
+                "fraction_profile": [0.027725887222397813, 0.027725887222397813, 0.027725887222397813, 0.027725887222397813, 0.027725887222397813, 0.027725887222397813, 0.027725887222397813, 0.027725887222397813],
+                "zero_mean": true,
+                "thickness_atoms_per_b": null,
+                "tau_assumed": 0.6931471805599453,
+                "sign": "transmission data are biased low by the shielding; carried as a zero-mean 1-sigma mode of this size",
+                "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; elm_integral section F"
             }
         ],
         "composition": {
@@ -1418,7 +1594,8 @@
             "fraction_err": null,
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
             "other_elements": "",
-            "note": ""
+            "note": "",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -1432,22 +1609,25 @@
         },
         "energy_resolution_source": "EN-RSL-FW (full width, halved)",
         "regions": {
-            "low_energy_limit_MeV": 0.01,
+            "low_energy_limit_MeV": 0.032,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "global floor 10 keV: the calibration's averaging width I = 0.5 MeV covers >= 5 D0 (D0 = 1 keV, RIPL-3: 500.0 spacings)",
+            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.032 MeV)",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "isotope_used": "98Mo (most abundant)",
-                "calibration_averaging_width_MeV": 0.5,
                 "D0_eV": 1000.0,
-                "spacings_in_width": 500.0,
+                "level_spacing_MeV": 0.09999999999999999,
                 "endf_resolved_top_MeV": 0.032,
-                "base_MeV": 0.01,
+                "base_MeV": 0.032,
                 "boundary_MeV": null,
-                "boundary_reason": "no bin above 25% after averaging",
-                "flags_not_cuts": "endf_resolved_top_MeV and boundary_MeV are region flags (Kyle 12-10): the calibration's averaging handles the region below them, with the residual fluctuation as an uncertainty"
+                "fluctuation_threshold": 0.05
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "sample_thickness": {
+            "atoms_per_b": null,
+            "all_atoms_per_b": [],
+            "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
         "natural_target": true,
         "selection": {
@@ -1489,6 +1669,20 @@
                 "fraction": 0.05,
                 "reason": "the set's normalisation",
                 "kind": "scale"
+            },
+            {
+                "group": "12853022/self_shielding",
+                "reason": "resonance-region self-shielding: tau(E) s(E) (thickness not stated: tau = ln 2 assumed)",
+                "fraction": 0.016635532333438688,
+                "kind": "shape",
+                "form": "tabulated",
+                "E_MeV": [2.0370579275023086, 2.546322409377886, 3.182903011722357],
+                "fraction_profile": [0.016635532333438688, 0.016635532333438688, 0.016635532333438688],
+                "zero_mean": true,
+                "thickness_atoms_per_b": null,
+                "tau_assumed": 0.6931471805599453,
+                "sign": "transmission data are biased low by the shielding; carried as a zero-mean 1-sigma mode of this size",
+                "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; elm_integral section F"
             }
         ],
         "composition": {
@@ -1505,7 +1699,8 @@
             "fraction_err": null,
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
             "other_elements": "",
-            "note": ""
+            "note": "",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -1519,22 +1714,25 @@
         },
         "energy_resolution_source": "EN-RSL-FW (full width, halved)",
         "regions": {
-            "low_energy_limit_MeV": 0.01,
+            "low_energy_limit_MeV": 0.032,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "global floor 10 keV: the calibration's averaging width I = 0.5 MeV covers >= 5 D0 (D0 = 1 keV, RIPL-3: 500.0 spacings)",
+            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.032 MeV)",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "isotope_used": "98Mo (most abundant)",
-                "calibration_averaging_width_MeV": 0.5,
                 "D0_eV": 1000.0,
-                "spacings_in_width": 500.0,
+                "level_spacing_MeV": 0.09999999999999999,
                 "endf_resolved_top_MeV": 0.032,
-                "base_MeV": 0.01,
+                "base_MeV": 0.032,
                 "boundary_MeV": null,
-                "boundary_reason": "no bin above 25% after averaging",
-                "flags_not_cuts": "endf_resolved_top_MeV and boundary_MeV are region flags (Kyle 12-10): the calibration's averaging handles the region below them, with the residual fluctuation as an uncertainty"
+                "fluctuation_threshold": 0.05
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "sample_thickness": {
+            "atoms_per_b": null,
+            "all_atoms_per_b": [],
+            "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
         "natural_target": true,
         "selection": {
@@ -1578,6 +1776,20 @@
                 "fraction": 0.05,
                 "reason": "the set's normalisation",
                 "kind": "scale"
+            },
+            {
+                "group": "12853023/self_shielding",
+                "reason": "resonance-region self-shielding: tau(E) s(E) (thickness not stated: tau = ln 2 assumed)",
+                "fraction": 0.027725887222397813,
+                "kind": "shape",
+                "form": "tabulated",
+                "E_MeV": [1.1012634789186464, 1.376579348648308, 1.720724185810385, 2.150905232262981, 2.6886315403287266],
+                "fraction_profile": [0.027725887222397813, 0.027725887222397813, 0.016635532333438688, 0.016635532333438688, 0.016635532333438688],
+                "zero_mean": true,
+                "thickness_atoms_per_b": null,
+                "tau_assumed": 0.6931471805599453,
+                "sign": "transmission data are biased low by the shielding; carried as a zero-mean 1-sigma mode of this size",
+                "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; elm_integral section F"
             }
         ],
         "composition": {
@@ -1594,7 +1806,8 @@
             "fraction_err": null,
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
             "other_elements": "",
-            "note": ""
+            "note": "",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -1608,22 +1821,25 @@
         },
         "energy_resolution_source": "EN-RSL-FW (full width, halved)",
         "regions": {
-            "low_energy_limit_MeV": 0.01,
+            "low_energy_limit_MeV": 0.032,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "global floor 10 keV: the calibration's averaging width I = 0.5 MeV covers >= 5 D0 (D0 = 1 keV, RIPL-3: 500.0 spacings)",
+            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.032 MeV)",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "isotope_used": "98Mo (most abundant)",
-                "calibration_averaging_width_MeV": 0.5,
                 "D0_eV": 1000.0,
-                "spacings_in_width": 500.0,
+                "level_spacing_MeV": 0.09999999999999999,
                 "endf_resolved_top_MeV": 0.032,
-                "base_MeV": 0.01,
+                "base_MeV": 0.032,
                 "boundary_MeV": null,
-                "boundary_reason": "no bin above 25% after averaging",
-                "flags_not_cuts": "endf_resolved_top_MeV and boundary_MeV are region flags (Kyle 12-10): the calibration's averaging handles the region below them, with the residual fluctuation as an uncertainty"
+                "fluctuation_threshold": 0.05
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "sample_thickness": {
+            "atoms_per_b": null,
+            "all_atoms_per_b": [],
+            "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
         "natural_target": true,
         "selection": {
@@ -1663,6 +1879,20 @@
                 "fraction": 0.05,
                 "reason": "the set's normalisation",
                 "kind": "scale"
+            },
+            {
+                "group": "12882012/self_shielding",
+                "reason": "resonance-region self-shielding: tau(E) s(E) (thickness not stated: tau = ln 2 assumed)",
+                "fraction": 0.016635532333438688,
+                "kind": "shape",
+                "form": "tabulated",
+                "E_MeV": [2.2286889531740406, 2.785861191467551],
+                "fraction_profile": [0.016635532333438688, 0.016635532333438688],
+                "zero_mean": true,
+                "thickness_atoms_per_b": null,
+                "tau_assumed": 0.6931471805599453,
+                "sign": "transmission data are biased low by the shielding; carried as a zero-mean 1-sigma mode of this size",
+                "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; elm_integral section F"
             }
         ],
         "composition": {
@@ -1679,7 +1909,8 @@
             "fraction_err": null,
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
             "other_elements": "",
-            "note": ""
+            "note": "",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -1692,22 +1923,25 @@
             "exfor_target": "Mo-0"
         },
         "regions": {
-            "low_energy_limit_MeV": 0.01,
+            "low_energy_limit_MeV": 0.032,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "global floor 10 keV: the calibration's averaging width I = 0.5 MeV covers >= 5 D0 (D0 = 1 keV, RIPL-3: 500.0 spacings)",
+            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.032 MeV)",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "isotope_used": "98Mo (most abundant)",
-                "calibration_averaging_width_MeV": 0.5,
                 "D0_eV": 1000.0,
-                "spacings_in_width": 500.0,
+                "level_spacing_MeV": 0.09999999999999999,
                 "endf_resolved_top_MeV": 0.032,
-                "base_MeV": 0.01,
+                "base_MeV": 0.032,
                 "boundary_MeV": null,
-                "boundary_reason": "no bin above 25% after averaging",
-                "flags_not_cuts": "endf_resolved_top_MeV and boundary_MeV are region flags (Kyle 12-10): the calibration's averaging handles the region below them, with the residual fluctuation as an uncertainty"
+                "fluctuation_threshold": 0.05
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "sample_thickness": {
+            "atoms_per_b": null,
+            "all_atoms_per_b": [],
+            "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
         "natural_target": true,
         "selection": {
@@ -1736,7 +1970,7 @@
         "projectile": "neutron",
         "target": "Mo-0",
         "notes": ["measured on a natural Mo target; kept as the natural element (composition block gives the isotopes)", "63 of 467 point(s) above 300 MeV removed", "relative error floor 2 % applied at 404 of 404 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = ERR-S; normalisation 5 % (default 5 % (none stated)); roles {ERR-S: stat}",
+        "error_model": "per-point = ERR-S; energy-dependent drift above 100 MeV (linear to 9 % at 300 MeV) carried only as the correlated zero-mean shape component lanl_analog/high_energy_drift (not in y_err); normalisation 5 % (default 5 % (none stated)); roles {ERR-S: stat}",
         "error_roles": {
             "ERR-S": "stat"
         },
@@ -1748,6 +1982,17 @@
                 "fraction": 0.05,
                 "reason": "the set's normalisation",
                 "kind": "scale"
+            },
+            {
+                "group": "lanl_analog/high_energy_drift",
+                "fraction": 0.09,
+                "reason": "high-energy drift between Pruitt 2020 and the LANSCE analog family (Finlay 1993 / Abfalterer 2001): 1-3 / 4-5 / 6-9 / 7-10 % in 100-150 / 150-200 / 200-250 / 250-300 MeV (corpus comparison; Pruitt et al. p. 6: in 'one or both approaches'); zero-mean shape mode, 0 at 100 MeV, linear to 9 % at 300 MeV (Kyle 12-10)",
+                "kind": "shape",
+                "form": "linear above E0",
+                "E0_MeV": 100.0,
+                "E1_MeV": 300.0,
+                "fraction_at_E1": 0.09,
+                "zero_mean": true
             }
         ],
         "composition": {
@@ -1764,7 +2009,8 @@
             "fraction_err": null,
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
             "other_elements": "",
-            "note": ""
+            "note": "",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -1777,22 +2023,25 @@
             "exfor_target": "Mo-0"
         },
         "regions": {
-            "low_energy_limit_MeV": 0.01,
+            "low_energy_limit_MeV": 0.032,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "global floor 10 keV: the calibration's averaging width I = 0.5 MeV covers >= 5 D0 (D0 = 1 keV, RIPL-3: 500.0 spacings)",
+            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.032 MeV)",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "isotope_used": "98Mo (most abundant)",
-                "calibration_averaging_width_MeV": 0.5,
                 "D0_eV": 1000.0,
-                "spacings_in_width": 500.0,
+                "level_spacing_MeV": 0.09999999999999999,
                 "endf_resolved_top_MeV": 0.032,
-                "base_MeV": 0.01,
+                "base_MeV": 0.032,
                 "boundary_MeV": null,
-                "boundary_reason": "no bin above 25% after averaging",
-                "flags_not_cuts": "endf_resolved_top_MeV and boundary_MeV are region flags (Kyle 12-10): the calibration's averaging handles the region below them, with the residual fluctuation as an uncertainty"
+                "fluctuation_threshold": 0.05
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "sample_thickness": {
+            "atoms_per_b": 0.651890482398957,
+            "all_atoms_per_b": [0.651890482398957],
+            "source": "EXFOR SAMPLE text"
         },
         "natural_target": true,
         "selection": {
@@ -1850,7 +2099,8 @@
             "fraction_err": null,
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
             "other_elements": "compound or chemical sample ('powder' in EXFOR SAMPLE); the other elements' contribution as subtracted by the authors",
-            "note": ""
+            "note": "",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -1864,22 +2114,25 @@
         },
         "energy_resolution_source": "EN-RSL (full width, halved)",
         "regions": {
-            "low_energy_limit_MeV": 0.01,
+            "low_energy_limit_MeV": 0.032,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "global floor 10 keV: the calibration's averaging width I = 0.5 MeV covers >= 5 D0 (D0 = 1 keV, RIPL-3: 500.0 spacings)",
+            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.032 MeV)",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "isotope_used": "98Mo (most abundant)",
-                "calibration_averaging_width_MeV": 0.5,
                 "D0_eV": 1000.0,
-                "spacings_in_width": 500.0,
+                "level_spacing_MeV": 0.09999999999999999,
                 "endf_resolved_top_MeV": 0.032,
-                "base_MeV": 0.01,
+                "base_MeV": 0.032,
                 "boundary_MeV": null,
-                "boundary_reason": "no bin above 25% after averaging",
-                "flags_not_cuts": "endf_resolved_top_MeV and boundary_MeV are region flags (Kyle 12-10): the calibration's averaging handles the region below them, with the residual fluctuation as an uncertainty"
+                "fluctuation_threshold": 0.05
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "sample_thickness": {
+            "atoms_per_b": null,
+            "all_atoms_per_b": [],
+            "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
         "natural_target": true,
         "selection": {
@@ -1920,6 +2173,20 @@
                 "fraction": 0.05,
                 "reason": "the set's normalisation",
                 "kind": "scale"
+            },
+            {
+                "group": "20456007/self_shielding",
+                "reason": "resonance-region self-shielding: tau(E) s(E) (thickness not stated: tau = ln 2 assumed)",
+                "fraction": 0.016635532333438688,
+                "kind": "shape",
+                "form": "tabulated",
+                "E_MeV": [1.6770509831248424, 2.0963137289060527, 2.6203921611325662],
+                "fraction_profile": [0.016635532333438688, 0.016635532333438688, 0.016635532333438688],
+                "zero_mean": true,
+                "thickness_atoms_per_b": null,
+                "tau_assumed": 0.6931471805599453,
+                "sign": "transmission data are biased low by the shielding; carried as a zero-mean 1-sigma mode of this size",
+                "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; elm_integral section F"
             }
         ],
         "composition": {
@@ -1936,7 +2203,8 @@
             "fraction_err": null,
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
             "other_elements": "",
-            "note": ""
+            "note": "",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -1950,22 +2218,25 @@
         },
         "energy_resolution_source": "EN-RSL (full width, halved)",
         "regions": {
-            "low_energy_limit_MeV": 0.01,
+            "low_energy_limit_MeV": 0.032,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "global floor 10 keV: the calibration's averaging width I = 0.5 MeV covers >= 5 D0 (D0 = 1 keV, RIPL-3: 500.0 spacings)",
+            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.032 MeV)",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "isotope_used": "98Mo (most abundant)",
-                "calibration_averaging_width_MeV": 0.5,
                 "D0_eV": 1000.0,
-                "spacings_in_width": 500.0,
+                "level_spacing_MeV": 0.09999999999999999,
                 "endf_resolved_top_MeV": 0.032,
-                "base_MeV": 0.01,
+                "base_MeV": 0.032,
                 "boundary_MeV": null,
-                "boundary_reason": "no bin above 25% after averaging",
-                "flags_not_cuts": "endf_resolved_top_MeV and boundary_MeV are region flags (Kyle 12-10): the calibration's averaging handles the region below them, with the residual fluctuation as an uncertainty"
+                "fluctuation_threshold": 0.05
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "sample_thickness": {
+            "atoms_per_b": null,
+            "all_atoms_per_b": [],
+            "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
         "natural_target": true,
         "selection": {
@@ -2007,6 +2278,20 @@
                 "fraction": 0.05,
                 "reason": "the set's normalisation",
                 "kind": "scale"
+            },
+            {
+                "group": "40082017/self_shielding",
+                "reason": "resonance-region self-shielding: tau(E) s(E) (thickness not stated: tau = ln 2 assumed)",
+                "fraction": 0.027725887222397813,
+                "kind": "shape",
+                "form": "tabulated",
+                "E_MeV": [0.04919349550499537, 0.06149186938124421, 0.1201013073852426, 0.23457286598680196, 0.3665201031043781],
+                "fraction_profile": [0.027725887222397813, 0.027725887222397813, 0.027725887222397813, 0.027725887222397813, 0.027725887222397813],
+                "zero_mean": true,
+                "thickness_atoms_per_b": null,
+                "tau_assumed": 0.6931471805599453,
+                "sign": "transmission data are biased low by the shielding; carried as a zero-mean 1-sigma mode of this size",
+                "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; elm_integral section F"
             }
         ],
         "composition": {
@@ -2023,7 +2308,8 @@
             "fraction_err": null,
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
             "other_elements": "compound or chemical sample ('powder' in EXFOR SAMPLE); the other elements' contribution as subtracted by the authors",
-            "note": ""
+            "note": "",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -2037,22 +2323,25 @@
         },
         "energy_resolution_source": "EN-RSL (full width, halved)",
         "regions": {
-            "low_energy_limit_MeV": 0.01,
+            "low_energy_limit_MeV": 0.032,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "global floor 10 keV: the calibration's averaging width I = 0.5 MeV covers >= 5 D0 (D0 = 1 keV, RIPL-3: 500.0 spacings)",
+            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.032 MeV)",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "isotope_used": "98Mo (most abundant)",
-                "calibration_averaging_width_MeV": 0.5,
                 "D0_eV": 1000.0,
-                "spacings_in_width": 500.0,
+                "level_spacing_MeV": 0.09999999999999999,
                 "endf_resolved_top_MeV": 0.032,
-                "base_MeV": 0.01,
+                "base_MeV": 0.032,
                 "boundary_MeV": null,
-                "boundary_reason": "no bin above 25% after averaging",
-                "flags_not_cuts": "endf_resolved_top_MeV and boundary_MeV are region flags (Kyle 12-10): the calibration's averaging handles the region below them, with the residual fluctuation as an uncertainty"
+                "fluctuation_threshold": 0.05
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "sample_thickness": {
+            "atoms_per_b": null,
+            "all_atoms_per_b": [],
+            "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
         "natural_target": true,
         "selection": {
@@ -2108,7 +2397,8 @@
             "fraction_err": null,
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
             "other_elements": "",
-            "note": ""
+            "note": "",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -2121,22 +2411,25 @@
             "exfor_target": "Mo-0"
         },
         "regions": {
-            "low_energy_limit_MeV": 0.01,
+            "low_energy_limit_MeV": 0.032,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "global floor 10 keV: the calibration's averaging width I = 0.5 MeV covers >= 5 D0 (D0 = 1 keV, RIPL-3: 500.0 spacings)",
+            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.032 MeV)",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "isotope_used": "98Mo (most abundant)",
-                "calibration_averaging_width_MeV": 0.5,
                 "D0_eV": 1000.0,
-                "spacings_in_width": 500.0,
+                "level_spacing_MeV": 0.09999999999999999,
                 "endf_resolved_top_MeV": 0.032,
-                "base_MeV": 0.01,
+                "base_MeV": 0.032,
                 "boundary_MeV": null,
-                "boundary_reason": "no bin above 25% after averaging",
-                "flags_not_cuts": "endf_resolved_top_MeV and boundary_MeV are region flags (Kyle 12-10): the calibration's averaging handles the region below them, with the residual fluctuation as an uncertainty"
+                "fluctuation_threshold": 0.05
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "sample_thickness": {
+            "atoms_per_b": null,
+            "all_atoms_per_b": [],
+            "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
         "natural_target": true,
         "selection": {
@@ -2149,23 +2442,23 @@
     {
         "type": "CS",
         "EXFORAccessionNumber": "40932003",
-        "source": "A.B.Popov, G.S.Samosvat, et al., Conf.on Nucl.Data f.Basic a.Appl.Sci.,Santa Fe 1985 1, 617 (1985); Report other than progress report: JINR-P3-84-669  (1984);  Data taken from the EXFOR database, file EXFOR 40932001 dated 1985, retrieved from the IAEA Nuclear Data Services website.",
+        "source": "A.B.Popov, G.S.Samosvat, et al., Conf.on Nucl.Data f.Basic a.Appl.Sci.,Santa Fe 1985 1, 617 (1985); Report other than progress report: JINR-P3-84-669  (1984);  Data taken from the EXFOR database, file EXFOR 40932001 dated 198505, retrieved from the IAEA Nuclear Data Services website.",
         "x_units": "MeV",
         "y_units": "b",
         "data": {
-            "x": [0.024, 0.069, 0.081, 0.127, 0.136, 0.166, 0.182, 0.218, 0.243, 0.271, 0.305, 0.34900000000000003, 0.373, 0.45, 0.61, 0.7000000000000001, 0.92, 1.1],
-            "y": [8.52, 12.1, 10.8, 10.1, 9.5, 10.3, 9.44, 9.22, 9.59, 8.94, 9.21, 9.21, 9.25, 8.67, 7.1, 6.51, 6.96, 6.49],
-            "y_err": [0.34, 2.1, 1.3, 0.6, 0.67, 0.7, 0.57, 0.47, 0.46, 0.26, 0.28, 0.33, 0.74, 0.68, 0.52, 0.93, 0.55, 0.66],
-            "x_err": [0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005],
-            "y_err_stat": [0.34, 2.1, 1.3, 0.6, 0.67, 0.7, 0.57, 0.47, 0.46, 0.26, 0.28, 0.33, 0.74, 0.68, 0.52, 0.93, 0.55, 0.66],
+            "x": [0.069, 0.081, 0.127, 0.136, 0.166, 0.182, 0.218, 0.243, 0.271, 0.305, 0.34900000000000003, 0.373, 0.45, 0.61, 0.7000000000000001, 0.92, 1.1],
+            "y": [12.1, 10.8, 10.1, 9.5, 10.3, 9.44, 9.22, 9.59, 8.94, 9.21, 9.21, 9.25, 8.67, 7.1, 6.51, 6.96, 6.49],
+            "y_err": [2.1, 1.3, 0.6, 0.67, 0.7, 0.57, 0.47, 0.46, 0.26, 0.28, 0.33, 0.74, 0.68, 0.52, 0.93, 0.55, 0.66],
+            "x_err": [0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005],
+            "y_err_stat": [2.1, 1.3, 0.6, 0.67, 0.7, 0.57, 0.47, 0.46, 0.26, 0.28, 0.33, 0.74, 0.68, 0.52, 0.93, 0.55, 0.66],
             "systematic_normalization_error": 0.05,
-            "energy_resolution": [0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005]
+            "energy_resolution": [0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005, 0.0005]
         },
         "corpus": "elm",
         "sector": "neutron_total",
         "projectile": "neutron",
         "target": "Mo-0",
-        "notes": ["measured on a natural Mo target; kept as the natural element (composition block gives the isotopes)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "notes": ["measured on a natural Mo target; kept as the natural element (composition block gives the isotopes)", "1 of 18 point(s) below 0.032 MeV removed: top of the ENDF/B-VIII.1 resolved-resonance range (0.032 MeV)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
         "error_model": "per-point = ERR-S; normalisation 5 % (default 5 % (none stated)); roles {ERR-S: stat}",
         "error_roles": {
             "ERR-S": "stat"
@@ -2178,6 +2471,20 @@
                 "fraction": 0.05,
                 "reason": "the set's normalisation",
                 "kind": "scale"
+            },
+            {
+                "group": "40932003/self_shielding",
+                "reason": "resonance-region self-shielding: tau(E) s(E) (thickness not stated: tau = ln 2 assumed)",
+                "fraction": 0.027725887222397813,
+                "kind": "shape",
+                "form": "tabulated",
+                "E_MeV": [0.07714434522374275, 0.12053803941209804, 0.15067254926512255, 0.1883406865814032, 0.235425858226754, 0.29428232278344246, 0.3678529034793031, 0.4598161293491289, 0.574770161686411, 0.7184627021080139, 0.8980783776350174, 1.1225979720437715],
+                "fraction_profile": [0.027725887222397813, 0.027725887222397813, 0.027725887222397813, 0.027725887222397813, 0.027725887222397813, 0.027725887222397813, 0.027725887222397813, 0.027725887222397813, 0.027725887222397813, 0.027725887222397813, 0.027725887222397813, 0.027725887222397813],
+                "zero_mean": true,
+                "thickness_atoms_per_b": null,
+                "tau_assumed": 0.6931471805599453,
+                "sign": "transmission data are biased low by the shielding; carried as a zero-mean 1-sigma mode of this size",
+                "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; elm_integral section F"
             }
         ],
         "composition": {
@@ -2194,36 +2501,40 @@
             "fraction_err": null,
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
             "other_elements": "",
-            "note": ""
+            "note": "",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
             "reaction": "N,TOT",
             "quantity": "SIG",
-            "author": "A.B.Popov",
+            "author": "A.B.POPOV",
             "year": "1985",
             "institute": "(4ZZZDUB)",
-            "facility": "(REAC) Fast pulse reactor IBR-30 in connection with iron, molybdenum and cobalt filters",
+            "facility": "(REAC) Fast Pulse Reactor Ibr-30 in Connection with Iron, Molybdenum and Cobalt Filters",
             "exfor_target": "Mo-0"
         },
         "energy_resolution_source": "EN-RSL (full width, halved)",
         "regions": {
-            "low_energy_limit_MeV": 0.01,
+            "low_energy_limit_MeV": 0.032,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "global floor 10 keV: the calibration's averaging width I = 0.5 MeV covers >= 5 D0 (D0 = 1 keV, RIPL-3: 500.0 spacings)",
+            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.032 MeV)",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "isotope_used": "98Mo (most abundant)",
-                "calibration_averaging_width_MeV": 0.5,
                 "D0_eV": 1000.0,
-                "spacings_in_width": 500.0,
+                "level_spacing_MeV": 0.09999999999999999,
                 "endf_resolved_top_MeV": 0.032,
-                "base_MeV": 0.01,
+                "base_MeV": 0.032,
                 "boundary_MeV": null,
-                "boundary_reason": "no bin above 25% after averaging",
-                "flags_not_cuts": "endf_resolved_top_MeV and boundary_MeV are region flags (Kyle 12-10): the calibration's averaging handles the region below them, with the residual fluctuation as an uncertainty"
+                "fluctuation_threshold": 0.05
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "sample_thickness": {
+            "atoms_per_b": null,
+            "all_atoms_per_b": [],
+            "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
         "natural_target": true,
         "selection": {

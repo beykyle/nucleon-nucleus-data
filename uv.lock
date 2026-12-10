@@ -1614,7 +1614,7 @@ requires-dist = [
     { name = "pandas", specifier = ">=2.0" },
     { name = "periodictable", specifier = ">=1.6" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=8.0" },
-    { name = "x4i3", git = "https://github.com/beykyle/x4i3?rev=a7cd216e50a3465b7b116590976c2109b158b4a8" },
+    { name = "x4i3", git = "https://github.com/beykyle/x4i3?rev=c54a12928a59adb51137e32210eca60be4e7ed09" },
 ]
 provides-extras = ["dev"]
 
@@ -2919,7 +2919,7 @@ wheels = [
 [[package]]
 name = "x4i3"
 version = "1.2.5"
-source = { git = "https://github.com/beykyle/x4i3?rev=a7cd216e50a3465b7b116590976c2109b158b4a8#a7cd216e50a3465b7b116590976c2109b158b4a8" }
+source = { git = "https://github.com/beykyle/x4i3?rev=c54a12928a59adb51137e32210eca60be4e7ed09#c54a12928a59adb51137e32210eca60be4e7ed09" }
 dependencies = [
     { name = "requests" },
     { name = "tqdm" },

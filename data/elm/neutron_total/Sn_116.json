@@ -30,6 +30,20 @@
                 "fraction": 0.05,
                 "reason": "the set's normalisation",
                 "kind": "scale"
+            },
+            {
+                "group": "12791002/self_shielding",
+                "reason": "resonance-region self-shielding: tau(E) s(E) (thickness not stated: tau = ln 2 assumed)",
+                "fraction": 0.027725887222397813,
+                "kind": "shape",
+                "form": "tabulated",
+                "E_MeV": [0.3034344245467214, 0.37929303068340176, 0.47411628835425224, 0.5926453604428153, 0.7408067005535192, 0.926008375691899, 1.1575104696148737, 1.446888087018592, 1.80861010877324, 2.2607626359665502, 2.8259532949581874],
+                "fraction_profile": [0.027725887222397813, 0.027725887222397813, 0.027725887222397813, 0.027725887222397813, 0.027725887222397813, 0.027725887222397813, 0.027725887222397813, 0.027725887222397813, 0.016635532333438688, 0.016635532333438688, 0.016635532333438688],
+                "zero_mean": true,
+                "thickness_atoms_per_b": null,
+                "tau_assumed": 0.6931471805599453,
+                "sign": "transmission data are biased low by the shielding; carried as a zero-mean 1-sigma mode of this size",
+                "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; elm_integral section F"
             }
         ],
         "composition": {
@@ -48,7 +62,8 @@
             "fraction_err": null,
             "source": "EXFOR SAMPLE (ENR= codes)",
             "other_elements": "",
-            "note": "116Sn 0.9574"
+            "note": "116Sn 0.9574",
+            "composition_corrected_by_authors": null
         },
         "digitized": true,
         "exfor": {
@@ -62,21 +77,24 @@
         },
         "bin_width_source": "Harper et al. (EXFOR ERR-ANALYS): +-50 keV averaging",
         "regions": {
-            "low_energy_limit_MeV": 0.01,
+            "low_energy_limit_MeV": 0.03,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "global floor 10 keV: the calibration's averaging width I = 0.5 MeV covers >= 5 D0 (D0 = 0.45 keV, RIPL-3: 1111.1 spacings)",
+            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.03 MeV)",
             "limit_details": {
                 "floor_MeV": 0.01,
-                "calibration_averaging_width_MeV": 0.5,
                 "D0_eV": 450.0,
-                "spacings_in_width": 1111.111111111111,
+                "level_spacing_MeV": 0.04499999999999999,
                 "endf_resolved_top_MeV": 0.03,
-                "base_MeV": 0.01,
+                "base_MeV": 0.03,
                 "boundary_MeV": null,
-                "boundary_reason": "no bin above 25% after averaging",
-                "flags_not_cuts": "endf_resolved_top_MeV and boundary_MeV are region flags (Kyle 12-10): the calibration's averaging handles the region below them, with the residual fluctuation as an uncertainty"
+                "fluctuation_threshold": 0.05
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "sample_thickness": {
+            "atoms_per_b": null,
+            "all_atoms_per_b": [],
+            "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
         "selection": {
             "default_use": true,
@@ -92,17 +110,17 @@
         "x_units": "MeV",
         "y_units": "b",
         "data": {
-            "x": [0.020456, 0.025979, 0.030294, 0.034025, 0.038354, 0.042578000000000005, 0.045967, 0.049667, 0.054436, 0.057949, 0.06295, 0.066656, 0.06985200000000001, 0.0742, 0.078179, 0.082665, 0.086388, 0.090318, 0.09439600000000001, 0.09873900000000001, 0.10572, 0.115402, 0.12554099999999999, 0.135072, 0.1454, 0.15496000000000001, 0.16512200000000002, 0.17544700000000002, 0.18491900000000003, 0.195313],
-            "y": [5.441, 5.438, 5.427, 5.799, 5.712, 5.248, 5.597, 6.14, 5.523, 6.146, 6.159, 5.699, 6.166, 5.974, 5.913, 5.92, 6.329, 5.577, 5.936, 5.771, 6.297, 6.196, 6.433, 6.204, 6.348, 5.954, 6.064, 6.224, 6.328, 6.099],
-            "y_err": [0.10882, 0.10876, 0.10854, 0.124, 0.11424, 0.10496000000000001, 0.11194000000000001, 0.12279999999999999, 0.11046, 0.12292, 0.12318, 0.11398, 0.12332000000000001, 0.11948, 0.11826, 0.1184, 0.12658, 0.121, 0.11872, 0.11542, 0.12594, 0.12392, 0.12866, 0.12408, 0.12696, 0.11907999999999999, 0.12128, 0.12448000000000001, 0.12656, 0.12198],
+            "x": [0.030294, 0.034025, 0.038354, 0.042578000000000005, 0.045967, 0.049667, 0.054436, 0.057949, 0.06295, 0.066656, 0.06985200000000001, 0.0742, 0.078179, 0.082665, 0.086388, 0.090318, 0.09439600000000001, 0.09873900000000001, 0.10572, 0.115402, 0.12554099999999999, 0.135072, 0.1454, 0.15496000000000001, 0.16512200000000002, 0.17544700000000002, 0.18491900000000003, 0.195313],
+            "y": [5.427, 5.799, 5.712, 5.248, 5.597, 6.14, 5.523, 6.146, 6.159, 5.699, 6.166, 5.974, 5.913, 5.92, 6.329, 5.577, 5.936, 5.771, 6.297, 6.196, 6.433, 6.204, 6.348, 5.954, 6.064, 6.224, 6.328, 6.099],
+            "y_err": [0.10854, 0.124, 0.11424, 0.10496000000000001, 0.11194000000000001, 0.12279999999999999, 0.11046, 0.12292, 0.12318, 0.11398, 0.12332000000000001, 0.11948, 0.11826, 0.1184, 0.12658, 0.121, 0.11872, 0.11542, 0.12594, 0.12392, 0.12866, 0.12408, 0.12696, 0.11907999999999999, 0.12128, 0.12448000000000001, 0.12656, 0.12198],
             "systematic_normalization_error": 0.05,
-            "y_err_before_floor": [0.057, 0.057, 0.05, 0.124, 0.04, 0.077, 0.084, 0.071, 0.074, 0.07, 0.084, 0.07, 0.081, 0.091, 0.104, 0.084, 0.114, 0.121, 0.107, 0.104, 0.07, 0.064, 0.06, 0.067, 0.06, 0.067, 0.047, 0.05, 0.037, 0.05]
+            "y_err_before_floor": [0.05, 0.124, 0.04, 0.077, 0.084, 0.071, 0.074, 0.07, 0.084, 0.07, 0.081, 0.091, 0.104, 0.084, 0.114, 0.121, 0.107, 0.104, 0.07, 0.064, 0.06, 0.067, 0.06, 0.067, 0.047, 0.05, 0.037, 0.05]
         },
         "corpus": "elm",
         "sector": "neutron_total",
         "projectile": "neutron",
         "target": "Sn-116",
-        "notes": ["relative error floor 2 % applied at 28 of 30 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "notes": ["2 of 30 point(s) below 0.03 MeV removed: top of the ENDF/B-VIII.1 resolved-resonance range (0.03 MeV)", "relative error floor 2 % applied at 26 of 28 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
         "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}; digitised (EXFOR STATUS CURVE or reader column)",
         "error_roles": {
             "DATA-ERR": "total"
@@ -115,17 +133,36 @@
                 "fraction": 0.05,
                 "reason": "the set's normalisation",
                 "kind": "scale"
+            },
+            {
+                "group": "14121002/self_shielding",
+                "reason": "resonance-region self-shielding: tau(E) s(E) (thickness not stated: tau = ln 2 assumed)",
+                "fraction": 0.027725887222397813,
+                "kind": "shape",
+                "form": "tabulated",
+                "E_MeV": [0.03386972165518931, 0.042337152068986646, 0.052921440086233305, 0.06615180010779163, 0.08268975013473953, 0.10336218766842442, 0.12920273458553053, 0.16150341823191317, 0.20187927278989146],
+                "fraction_profile": [0.027725887222397813, 0.027725887222397813, 0.027725887222397813, 0.027725887222397813, 0.027725887222397813, 0.027725887222397813, 0.027725887222397813, 0.027725887222397813, 0.027725887222397813],
+                "zero_mean": true,
+                "thickness_atoms_per_b": null,
+                "tau_assumed": 0.6931471805599453,
+                "sign": "transmission data are biased low by the shielding; carried as a zero-mean 1-sigma mode of this size",
+                "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; elm_integral section F"
             }
         ],
         "composition": {
+            "fraction_err": null,
+            "other_elements": "",
+            "isotope_coded": {
+                "action": "exclude",
+                "source": "Koehler 1997: 'isotopically enriched samples', percentage not stated"
+            },
             "kind": "unknown",
             "isotopes": [
                 [116, 50, null]
             ],
-            "fraction_err": null,
-            "source": "EXFOR SAMPLE text",
-            "other_elements": "",
-            "note": "enriched sample, enrichment not stated in EXFOR"
+            "source": "Koehler 1997: 'isotopically enriched samples', percentage not stated",
+            "note": "isotope-coded, composition not established (exclude): Koehler 1997: 'isotopically enriched samples', percentage not stated",
+            "composition_corrected_by_authors": null
         },
         "digitized": true,
         "exfor": {
@@ -138,26 +175,29 @@
             "exfor_target": "Sn-116"
         },
         "regions": {
-            "low_energy_limit_MeV": 0.01,
+            "low_energy_limit_MeV": 0.03,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "global floor 10 keV: the calibration's averaging width I = 0.5 MeV covers >= 5 D0 (D0 = 0.45 keV, RIPL-3: 1111.1 spacings)",
+            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.03 MeV)",
             "limit_details": {
                 "floor_MeV": 0.01,
-                "calibration_averaging_width_MeV": 0.5,
                 "D0_eV": 450.0,
-                "spacings_in_width": 1111.111111111111,
+                "level_spacing_MeV": 0.04499999999999999,
                 "endf_resolved_top_MeV": 0.03,
-                "base_MeV": 0.01,
+                "base_MeV": 0.03,
                 "boundary_MeV": null,
-                "boundary_reason": "no bin above 25% after averaging",
-                "flags_not_cuts": "endf_resolved_top_MeV and boundary_MeV are region flags (Kyle 12-10): the calibration's averaging handles the region below them, with the residual fluctuation as an uncertainty"
+                "fluctuation_threshold": 0.05
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "sample_thickness": {
+            "atoms_per_b": null,
+            "all_atoms_per_b": [],
+            "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
         "selection": {
             "default_use": false,
             "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)"],
-            "flags": [],
+            "flags": ["isotope_coded_no_stated_composition: exclude (Koehler 1997: 'isotopically enriched samples', percentage not stated); docs/S4_ISOTOPE_CODED_REPORT.md"],
             "evaluation_sets": {}
         }
     },
@@ -203,7 +243,8 @@
             "fraction_err": null,
             "source": "EXFOR SAMPLE text",
             "other_elements": "",
-            "note": "116Sn 0.862; the remainder not itemised"
+            "note": "116Sn 0.862; the remainder not itemised",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -216,21 +257,24 @@
             "exfor_target": "Sn-116"
         },
         "regions": {
-            "low_energy_limit_MeV": 0.01,
+            "low_energy_limit_MeV": 0.03,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "global floor 10 keV: the calibration's averaging width I = 0.5 MeV covers >= 5 D0 (D0 = 0.45 keV, RIPL-3: 1111.1 spacings)",
+            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.03 MeV)",
             "limit_details": {
                 "floor_MeV": 0.01,
-                "calibration_averaging_width_MeV": 0.5,
                 "D0_eV": 450.0,
-                "spacings_in_width": 1111.111111111111,
+                "level_spacing_MeV": 0.04499999999999999,
                 "endf_resolved_top_MeV": 0.03,
-                "base_MeV": 0.01,
+                "base_MeV": 0.03,
                 "boundary_MeV": null,
-                "boundary_reason": "no bin above 25% after averaging",
-                "flags_not_cuts": "endf_resolved_top_MeV and boundary_MeV are region flags (Kyle 12-10): the calibration's averaging handles the region below them, with the residual fluctuation as an uncertainty"
+                "fluctuation_threshold": 0.05
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "sample_thickness": {
+            "atoms_per_b": null,
+            "all_atoms_per_b": [],
+            "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
         "selection": {
             "default_use": true,
@@ -270,17 +314,36 @@
                 "fraction": 0.05,
                 "reason": "the set's normalisation",
                 "kind": "scale"
+            },
+            {
+                "group": "41005027/self_shielding",
+                "reason": "resonance-region self-shielding: tau(E) s(E) (thickness not stated: tau = ln 2 assumed)",
+                "fraction": 0.027725887222397813,
+                "kind": "shape",
+                "form": "tabulated",
+                "E_MeV": [0.5690793002736965, 0.7113491253421206, 0.8891864066776507, 1.1114830083470635, 1.3893537604338293, 1.7366922005422867, 2.170865250677858],
+                "fraction_profile": [0.027725887222397813, 0.027725887222397813, 0.027725887222397813, 0.027725887222397813, 0.027725887222397813, 0.016635532333438688, 0.016635532333438688],
+                "zero_mean": true,
+                "thickness_atoms_per_b": null,
+                "tau_assumed": 0.6931471805599453,
+                "sign": "transmission data are biased low by the shielding; carried as a zero-mean 1-sigma mode of this size",
+                "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; elm_integral section F"
             }
         ],
         "composition": {
+            "fraction_err": null,
+            "other_elements": "",
+            "isotope_coded": {
+                "action": "exclude",
+                "source": "Musaelyan 1989: nothing in the total subentries (the elastic subentries 41005032-036 give metal samples of 95.7-99.6 %; transferring them is an inference, not applied)"
+            },
             "kind": "unknown",
             "isotopes": [
                 [116, 50, null]
             ],
-            "fraction_err": null,
-            "source": "none stated",
-            "other_elements": "",
-            "note": "isotopic code, no enrichment or composition stated in EXFOR"
+            "source": "Musaelyan 1989: nothing in the total subentries (the elastic subentries 41005032-036 give metal samples of 95.7-99.6 %; transferring them is an inference, not applied)",
+            "note": "isotope-coded, composition not established (exclude): Musaelyan 1989: nothing in the total subentries (the elastic subentries 41005032-036 give metal samples of 95.7-99.6 %; transferring them is an inference, not applied)",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -294,26 +357,29 @@
         },
         "energy_resolution_source": "EN-RSL (full width, halved)",
         "regions": {
-            "low_energy_limit_MeV": 0.01,
+            "low_energy_limit_MeV": 0.03,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "global floor 10 keV: the calibration's averaging width I = 0.5 MeV covers >= 5 D0 (D0 = 0.45 keV, RIPL-3: 1111.1 spacings)",
+            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.03 MeV)",
             "limit_details": {
                 "floor_MeV": 0.01,
-                "calibration_averaging_width_MeV": 0.5,
                 "D0_eV": 450.0,
-                "spacings_in_width": 1111.111111111111,
+                "level_spacing_MeV": 0.04499999999999999,
                 "endf_resolved_top_MeV": 0.03,
-                "base_MeV": 0.01,
+                "base_MeV": 0.03,
                 "boundary_MeV": null,
-                "boundary_reason": "no bin above 25% after averaging",
-                "flags_not_cuts": "endf_resolved_top_MeV and boundary_MeV are region flags (Kyle 12-10): the calibration's averaging handles the region below them, with the residual fluctuation as an uncertainty"
+                "fluctuation_threshold": 0.05
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "sample_thickness": {
+            "atoms_per_b": null,
+            "all_atoms_per_b": [],
+            "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
         "selection": {
             "default_use": false,
             "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)"],
-            "flags": [],
+            "flags": ["isotope_coded_no_stated_composition: exclude (Musaelyan 1989: nothing in the total subentries (the elastic subentries 41005032-036 give metal samples of 95.7-99.6 %; transferring them is an inference, not applied)); docs/S4_ISOTOPE_CODED_REPORT.md"],
             "evaluation_sets": {}
         }
     }

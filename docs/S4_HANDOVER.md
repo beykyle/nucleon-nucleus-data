@@ -183,3 +183,17 @@ The coordinator's full instruction (12-10) is the brief; summary with code point
 - Then rebuild (`build/s4/run_all.slurm`), full suite, commit, push; report with the notebook list for Kyle:
   `notebooks/elm/{neutron_total,proton_reaction,proton_reaction_inverse}.ipynb` (selection is applied inside them via
   `integral_curate.apply_selection`); the split is `scripts/make_split.py` (no notebook).
+
+## Third agent (12-10, late): A–K done except as noted
+
+- Code: `elm_integral.py` last section (A–J switches), `integral_curate.py` (`_isotope_coded`, `AUTHOR_CORRECTED` hook in
+  `composition`, `sample_thickness`, `self_shielding`, `_thicker_samples`, E_low branch in `low_energy_limit`, drift
+  groups, low-E set systematics, U_0 hold-out), `split.ANCHOR_ENTRIES` += 13735, `scripts/make_resonance_limits.py`
+  (RIPL-3 from `~/nook` @ 7a911c5). Report: `docs/S4_ISOTOPE_CODED_REPORT.md` (A–J, K diff at the end).
+- Naming (coordinator 12-10): natural targets stay `X_0` (no `_nat`).
+- K: `pyproject.toml` pins x4i3 to beykyle/x4i3 a7cd216 (uv source); the fixed index is built in a NEW directory
+  `/mnt/research/reactiontheoryinitiative/beyerkyl_local/x4db/x4i3fix-a7cd216/X4-2025-12-31` (db/ symlinked to the
+  shared unpack; `build/s4/x4i3fix/build_index.py`); the shared database is untouched. Full rebuild of every corpus:
+  `build/s4/rebuild_all_corpora.slurm` (sets X43I_DATAPATH to the new index). The profile's X43I_DATAPATH still points
+  at the old index: point it at the new one before using this worktree interactively.
+- Agent inputs (paper-check TSVs, drift scripts): `build/s4/scripts_d/` (git-ignored).

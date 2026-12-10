@@ -1,0 +1,47 @@
+E: which sigma_tot family drifts above 100 MeV -- Pruitt 2020 (14661) or Finlay 1993/Abfalterer 2001 (13569/13753)?
+Method: ratio = (LANSCE set, mean of its points within +-2 % in E, +-4 % if empty) / independent point, at the
+independent set's energies; median per band. FA = Finlay (natC, natO, natSn, Cu, Al, Bi) or Abfalterer (natC, natPb, natNi, Fe).
+Independent = not LANSCE/WNR (all 1USALAS / WNR-facility entries excluded, incl. Shane 14269, Meier 14031, MINERvA 14821).
+Scripts (run on slurm from /mnt/scratch/beyerkyl/ntot_arbitrate, copies here): inv.py (EXFOR scan), ratios.py, tables.py; logs inv.log, ratios.log; full tables E_inventory.tsv, E_ratios.tsv.
+CONCLUSION (inference): the drift is in PRUITT. Independent data from PSI, Berkeley, Harwell, Tufts, Harvard, Uppsala,
+Princeton, Liverpool, Chicago keep Finlay/Abfalterer at a ~constant level (within about +-3 %) from 30 to 600 MeV, while
+Pruitt falls 6-12 % below them by 200-300 MeV, matching the Pruitt/FA drift itself. Support: strong for C, Pb, O;
+moderate for Sn (two 270 MeV points + one 190 MeV point + Schimmerling >379); weak for Ni (one 111 MeV point + Schimmerling).
+Raw direct check (Pruitt/FA, medians): 5-50 MeV C 0.993/0.994(F/A), Pb 0.991, Sn 0.987, Ni 1.005, O 0.949;
+250-300: C 0.926/0.905, Pb 0.908, Sn 0.880, Ni 0.921, O 0.896. (Reproduces the stated drift.)
+Key numbers, median Pruitt/indep vs FA/indep [n points]:
+ Low-E anchor 30-100 MeV (Harwell; Bowen 21103 stat ~1 %, sys <1 %; Taylor 21378 ~1 %):
+   C  Bowen P 0.997 F 1.013 A 1.013 [32]; Taylor P 1.008 F 1.019 A 1.029 [7]
+   Pb Bowen P 1.001 A 1.017 [32];         Taylor P 1.002 A 1.019 [9]
+ 100-150 (Harwell, Tufts 11514, Harvard 11151/13850):
+   C  Bowen P 1.012 F 1.031 [4]; Taylor P 0.997 F 1.011 [3]; Measday P 1.008 F 1.019 [4]; Carpenter P 0.986 F 0.998 [1]
+   Pb Bowen P 0.995 A 1.021 [4]; Taylor P 0.994 A 1.030 [4]; Schneider P 0.994 A 1.030 [4]; Carpenter P 1.009 A 1.044 [1]
+   Ni Carpenter(111) P 0.965 A 0.981 [1]
+ 150-200: Franz 22117 (PSI; stat 1-3 %/pt, sys 0.2 % quoted): C P 0.992 F 1.022 A 1.042 [2]; Pb P 0.972 A 1.025 [2]; O P 0.934 F 0.980 [2]
+          Taylor 153 MeV: C P 0.976 F 1.013; Pb P 0.986 A 1.021
+ 200-250: Franz C P 0.921 F 1.000 A 1.028 [3]; Pb P 0.941 A 1.022 [3]; O P 0.875 F 0.957 [3]
+          De Juren 1951 (11177): C P 0.909 F 0.986 [1]; Pb P 0.906 A 0.993 [2]
+ 250-300: Franz C P 0.899 F 0.969 A 0.989 [2]; Pb P 0.940 A 1.030 [2]; O P 0.875 F 0.975 [2]
+          Berkeley 270 MeV, Fox 11175 / De Juren 11176 (1-2 %/pt): C P 0.919/0.890 F 0.993/0.962; O P 0.853/0.871 F 0.928/0.948;
+          Sn P 0.897/0.878 F 0.996/0.975; Pb P 0.900/0.916 A 0.984/1.001
+ 300-600 (Franz, Schimmerling 10082, Ashmore 21680, Nedzel 13568): Pruitt/indep 0.86-0.97 (median ~0.92);
+          FA/indep 0.95-1.05 (Ni: P 0.889/0.921 A 0.963/0.997; Sn: P 0.864/0.920 F 0.957/0.999)
+ Finlay-only targets vs Franz 150-600 MeV: Cu 1.000-1.012, Bi 0.976-1.009, Al 0.964-0.994 (no trend).
+Change from the 30-100 anchor to 250-300 (inference, different labs at the two ends, so +-2-3 % each):
+   Pruitt: C ~-10 % (1.00 -> 0.89-0.92), Pb ~-8 % (1.00 -> 0.90-0.94)
+   FA:     Finlay C ~-3 % (1.016 -> 0.96-0.99), Abfalterer C ~-2 %, Abfalterer Pb ~-1 % (1.018 -> 0.98-1.03)
+ So at least ~3/4 of the ~9 % Pruitt/FA drift sits in Pruitt; a small FA component (<=3 %, C only) cannot be excluded.
+ Also: Abfalterer natPb sits ~2-3 % above every independent Pb set at all energies (a constant offset, not a drift).
+CAVEATS
+ - Franz has no points below 160 MeV, so its own normalisation is not anchored to 30-100 MeV; the conclusion relies on
+   Franz's shape (FA/Franz flat, Pruitt/Franz falling 3-9 % from 160 to 300) plus Harwell/Tufts anchoring at 30-150.
+ - Only 2-3 Franz points per 50 MeV band; old Berkeley/Harvard sets are 1-point, broad-spectrum cyclotron beams
+   (effective energies, 1950s corrections). No independent per-band sample is large; agreement across 9 labs is the support.
+ - Outliers set aside (listed in E_ratios.tsv): Laptev 41518 Pb (GNEIS) is 12-20 % below everything incl. Harwell;
+   Ragent 11338 C/Fe drops ~10 % by 150-200 MeV (4-5 % errors); Mott 13038 C falls vs BOTH families (F 1.03 -> 0.95 at
+   216-220), i.e. its own slope; Bowen Cu 177.5 MeV point is 25 % off. ORELA Harvey Sn 14194 >90 MeV is noise.
+ - Measday/Alphonce are O-16 vs natO; Carpenter/Bowen/Taylor labelled C-12 (graphite likely); difference <0.3 %.
+ - Ni: no independent data at 120-370 MeV; Sn: no 100-180 MeV data. Ca: no independent data >100 MeV at all.
+ - Pruitt config (sn_o vs ni_rh) not separable: C/Pb configuration unknown; drift is similar in Sn/O (sn_o) and Ni (ni_rh).
+ - Error columns: Franz stat only (+0.2 % sys); Schimmerling per-point errors not parsed (DATA-ERR2 stat in EXFOR,
+   DATA-ERR1 scale in COMMON); most 1950s sets state no normalisation uncertainty.

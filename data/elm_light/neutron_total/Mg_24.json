@@ -31,6 +31,20 @@
                 "fraction": 0.01,
                 "reason": "the set's normalisation",
                 "kind": "scale"
+            },
+            {
+                "group": "20662003/self_shielding",
+                "reason": "resonance-region self-shielding: tau(E) s(E) (thickness not stated: tau = ln 2 assumed)",
+                "fraction": 0.027725887222397813,
+                "kind": "shape",
+                "form": "tabulated",
+                "E_MeV": [1.1415127025136425, 1.426890878142053, 1.7836135976775664, 2.2295169970969577, 2.7868962463711973, 3.4836203079639967],
+                "fraction_profile": [0.027725887222397813, 0.027725887222397813, 0.016635532333438688, 0.016635532333438688, 0.016635532333438688, 0.0],
+                "zero_mean": true,
+                "thickness_atoms_per_b": null,
+                "tau_assumed": 0.6931471805599453,
+                "sign": "transmission data are biased low by the shielding; carried as a zero-mean 1-sigma mode of this size",
+                "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; elm_integral section F"
             }
         ],
         "composition": {
@@ -41,7 +55,8 @@
             "fraction_err": null,
             "source": "EXFOR SAMPLE (ENR= codes)",
             "other_elements": "",
-            "note": "24Mg 0.99; 0.01 of the element not itemised"
+            "note": "24Mg 0.99; 0.01 of the element not itemised",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -63,9 +78,15 @@
                 "level_spacing_MeV": 47.99999999999999,
                 "endf_resolved_top_MeV": 0.52,
                 "base_MeV": 0.52,
-                "boundary_MeV": null
+                "boundary_MeV": null,
+                "fluctuation_threshold": 0.25
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "sample_thickness": {
+            "atoms_per_b": null,
+            "all_atoms_per_b": [],
+            "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
         "selection": {
             "default_use": true,

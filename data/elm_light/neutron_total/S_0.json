@@ -17,8 +17,8 @@
         "corpus": "elm_light",
         "sector": "neutron_total",
         "projectile": "neutron",
-        "target": "S-32",
-        "notes": ["measured on a natural S target; treated as 32S (natural abundance >= 90 %; composition block gives the isotopes)", "relative error floor 2 % applied at 188 of 244 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "target": "S-0",
+        "notes": ["measured on a natural S target; kept as the natural element (composition block gives the isotopes)", "relative error floor 2 % applied at 188 of 244 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
         "error_model": "per-point = ERR-T (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-T: total}",
         "error_roles": {
             "ERR-T": "total"
@@ -31,6 +31,20 @@
                 "fraction": 0.05,
                 "reason": "the set's normalisation",
                 "kind": "scale"
+            },
+            {
+                "group": "10047018/self_shielding",
+                "reason": "resonance-region self-shielding: tau(E) s(E) (thickness not stated: tau = ln 2 assumed)",
+                "fraction": 0.016635532333438688,
+                "kind": "shape",
+                "form": "tabulated",
+                "E_MeV": [2.5256387805860125, 3.1570484757325152],
+                "fraction_profile": [0.016635532333438688, 0.016635532333438688],
+                "zero_mean": true,
+                "thickness_atoms_per_b": null,
+                "tau_assumed": 0.6931471805599453,
+                "sign": "transmission data are biased low by the shielding; carried as a zero-mean 1-sigma mode of this size",
+                "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; elm_integral section F"
             }
         ],
         "composition": {
@@ -44,7 +58,8 @@
             "fraction_err": null,
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
             "other_elements": "",
-            "note": ""
+            "note": "",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -63,13 +78,20 @@
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (1.566 MeV)",
             "limit_details": {
                 "floor_MeV": 0.01,
+                "isotope_used": "32S (most abundant)",
                 "D0_eV": 190000.0,
                 "level_spacing_MeV": 18.999999999999996,
                 "endf_resolved_top_MeV": 1.56585,
                 "base_MeV": 1.56585,
-                "boundary_MeV": null
+                "boundary_MeV": null,
+                "fluctuation_threshold": 0.25
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "sample_thickness": {
+            "atoms_per_b": null,
+            "all_atoms_per_b": [],
+            "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
         "natural_target": true,
         "selection": {
@@ -97,8 +119,8 @@
         "corpus": "elm_light",
         "sector": "neutron_total",
         "projectile": "neutron",
-        "target": "S-32",
-        "notes": ["measured on a natural S target; treated as 32S (natural abundance >= 90 %; composition block gives the isotopes)", "relative error floor 2 % applied at 1 of 1 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "target": "S-0",
+        "notes": ["measured on a natural S target; kept as the natural element (composition block gives the isotopes)", "relative error floor 2 % applied at 1 of 1 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
         "error_model": "per-point = ERR-S; normalisation 5 % (default 5 % (none stated)); roles {ERR-S: stat}",
         "error_roles": {
             "ERR-S": "stat"
@@ -124,7 +146,8 @@
             "fraction_err": null,
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
             "other_elements": "compound or chemical sample ('Powder' in EXFOR SAMPLE); the other elements' contribution as subtracted by the authors",
-            "note": ""
+            "note": "",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -142,13 +165,20 @@
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (1.566 MeV)",
             "limit_details": {
                 "floor_MeV": 0.01,
+                "isotope_used": "32S (most abundant)",
                 "D0_eV": 190000.0,
                 "level_spacing_MeV": 18.999999999999996,
                 "endf_resolved_top_MeV": 1.56585,
                 "base_MeV": 1.56585,
-                "boundary_MeV": null
+                "boundary_MeV": null,
+                "fluctuation_threshold": 0.25
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "sample_thickness": {
+            "atoms_per_b": null,
+            "all_atoms_per_b": [],
+            "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
         "natural_target": true,
         "selection": {
@@ -176,8 +206,8 @@
         "corpus": "elm_light",
         "sector": "neutron_total",
         "projectile": "neutron",
-        "target": "S-32",
-        "notes": ["removed 28 of 36 point(s) without an uncertainty", "measured on a natural S target; treated as 32S (natural abundance >= 90 %; composition block gives the isotopes)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "target": "S-0",
+        "notes": ["removed 28 of 36 point(s) without an uncertainty", "measured on a natural S target; kept as the natural element (composition block gives the isotopes)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
         "error_model": "per-point = DATA-ERR; normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: stat}; digitised (EXFOR STATUS CURVE or reader column)",
         "error_roles": {
             "DATA-ERR": "stat"
@@ -203,7 +233,8 @@
             "fraction_err": null,
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
             "other_elements": "",
-            "note": ""
+            "note": "",
+            "composition_corrected_by_authors": null
         },
         "digitized": true,
         "exfor": {
@@ -222,13 +253,20 @@
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (1.566 MeV)",
             "limit_details": {
                 "floor_MeV": 0.01,
+                "isotope_used": "32S (most abundant)",
                 "D0_eV": 190000.0,
                 "level_spacing_MeV": 18.999999999999996,
                 "endf_resolved_top_MeV": 1.56585,
                 "base_MeV": 1.56585,
-                "boundary_MeV": null
+                "boundary_MeV": null,
+                "fluctuation_threshold": 0.25
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "sample_thickness": {
+            "atoms_per_b": null,
+            "all_atoms_per_b": [],
+            "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
         "natural_target": true,
         "selection": {
@@ -253,8 +291,8 @@
         "corpus": "elm_light",
         "sector": "neutron_total",
         "projectile": "neutron",
-        "target": "S-32",
-        "notes": ["measured on a natural S target; treated as 32S (natural abundance >= 90 %; composition block gives the isotopes)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "target": "S-0",
+        "notes": ["measured on a natural S target; kept as the natural element (composition block gives the isotopes)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
         "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
         "error_roles": {
             "DATA-ERR": "total"
@@ -280,7 +318,8 @@
             "fraction_err": null,
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
             "other_elements": "",
-            "note": ""
+            "note": "",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -298,13 +337,20 @@
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (1.566 MeV)",
             "limit_details": {
                 "floor_MeV": 0.01,
+                "isotope_used": "32S (most abundant)",
                 "D0_eV": 190000.0,
                 "level_spacing_MeV": 18.999999999999996,
                 "endf_resolved_top_MeV": 1.56585,
                 "base_MeV": 1.56585,
-                "boundary_MeV": null
+                "boundary_MeV": null,
+                "fluctuation_threshold": 0.25
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "sample_thickness": {
+            "atoms_per_b": null,
+            "all_atoms_per_b": [],
+            "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
         "natural_target": true,
         "selection": {
@@ -331,8 +377,8 @@
         "corpus": "elm_light",
         "sector": "neutron_total",
         "projectile": "neutron",
-        "target": "S-32",
-        "notes": ["measured on a natural S target; treated as 32S (natural abundance >= 90 %; composition block gives the isotopes)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "target": "S-0",
+        "notes": ["measured on a natural S target; kept as the natural element (composition block gives the isotopes)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
         "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
         "error_roles": {
             "DATA-ERR": "total"
@@ -345,6 +391,20 @@
                 "fraction": 0.05,
                 "reason": "the set's normalisation",
                 "kind": "scale"
+            },
+            {
+                "group": "11136012/self_shielding",
+                "reason": "resonance-region self-shielding: tau(E) s(E) (thickness not stated: tau = ln 2 assumed)",
+                "fraction": 0.016635532333438688,
+                "kind": "shape",
+                "form": "tabulated",
+                "E_MeV": [2.7503636123247412],
+                "fraction_profile": [0.016635532333438688],
+                "zero_mean": true,
+                "thickness_atoms_per_b": null,
+                "tau_assumed": 0.6931471805599453,
+                "sign": "transmission data are biased low by the shielding; carried as a zero-mean 1-sigma mode of this size",
+                "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; elm_integral section F"
             }
         ],
         "composition": {
@@ -358,7 +418,8 @@
             "fraction_err": null,
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
             "other_elements": "",
-            "note": ""
+            "note": "",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -377,13 +438,20 @@
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (1.566 MeV)",
             "limit_details": {
                 "floor_MeV": 0.01,
+                "isotope_used": "32S (most abundant)",
                 "D0_eV": 190000.0,
                 "level_spacing_MeV": 18.999999999999996,
                 "endf_resolved_top_MeV": 1.56585,
                 "base_MeV": 1.56585,
-                "boundary_MeV": null
+                "boundary_MeV": null,
+                "fluctuation_threshold": 0.25
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "sample_thickness": {
+            "atoms_per_b": null,
+            "all_atoms_per_b": [],
+            "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
         "natural_target": true,
         "selection": {
@@ -412,8 +480,8 @@
         "corpus": "elm_light",
         "sector": "neutron_total",
         "projectile": "neutron",
-        "target": "S-32",
-        "notes": ["measured on a natural S target; treated as 32S (natural abundance >= 90 %; composition block gives the isotopes)", "relative error floor 2 % applied at 459 of 459 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "target": "S-0",
+        "notes": ["measured on a natural S target; kept as the natural element (composition block gives the isotopes)", "relative error floor 2 % applied at 459 of 459 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
         "error_model": "per-point = ERR-S; normalisation 5 % (default 5 % (none stated)); roles {ERR-S: stat}",
         "error_roles": {
             "ERR-S": "stat"
@@ -439,7 +507,8 @@
             "fraction_err": null,
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
             "other_elements": "",
-            "note": ""
+            "note": "",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -458,13 +527,20 @@
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (1.566 MeV)",
             "limit_details": {
                 "floor_MeV": 0.01,
+                "isotope_used": "32S (most abundant)",
                 "D0_eV": 190000.0,
                 "level_spacing_MeV": 18.999999999999996,
                 "endf_resolved_top_MeV": 1.56585,
                 "base_MeV": 1.56585,
-                "boundary_MeV": null
+                "boundary_MeV": null,
+                "fluctuation_threshold": 0.25
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "sample_thickness": {
+            "atoms_per_b": null,
+            "all_atoms_per_b": [],
+            "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
         "natural_target": true,
         "selection": {
@@ -491,8 +567,8 @@
         "corpus": "elm_light",
         "sector": "neutron_total",
         "projectile": "neutron",
-        "target": "S-32",
-        "notes": ["measured on a natural S target; treated as 32S (natural abundance >= 90 %; composition block gives the isotopes)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "target": "S-0",
+        "notes": ["measured on a natural S target; kept as the natural element (composition block gives the isotopes)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
         "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
         "error_roles": {
             "DATA-ERR": "total"
@@ -518,7 +594,8 @@
             "fraction_err": null,
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
             "other_elements": "",
-            "note": ""
+            "note": "",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -537,13 +614,20 @@
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (1.566 MeV)",
             "limit_details": {
                 "floor_MeV": 0.01,
+                "isotope_used": "32S (most abundant)",
                 "D0_eV": 190000.0,
                 "level_spacing_MeV": 18.999999999999996,
                 "endf_resolved_top_MeV": 1.56585,
                 "base_MeV": 1.56585,
-                "boundary_MeV": null
+                "boundary_MeV": null,
+                "fluctuation_threshold": 0.25
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "sample_thickness": {
+            "atoms_per_b": null,
+            "all_atoms_per_b": [],
+            "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
         "natural_target": true,
         "selection": {
@@ -572,8 +656,8 @@
         "corpus": "elm_light",
         "sector": "neutron_total",
         "projectile": "neutron",
-        "target": "S-32",
-        "notes": ["measured on a natural S target; treated as 32S (natural abundance >= 90 %; composition block gives the isotopes)", "relative error floor 2 % applied at 1 of 100 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "target": "S-0",
+        "notes": ["measured on a natural S target; kept as the natural element (composition block gives the isotopes)", "relative error floor 2 % applied at 1 of 100 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
         "error_model": "per-point = ERR-S; normalisation 5 % (default 5 % (none stated)); roles {ERR-S: stat}",
         "error_roles": {
             "ERR-S": "stat"
@@ -586,6 +670,20 @@
                 "fraction": 0.05,
                 "reason": "the set's normalisation",
                 "kind": "scale"
+            },
+            {
+                "group": "11584002/self_shielding",
+                "reason": "resonance-region self-shielding: tau(E) s(E) (thickness not stated: tau = ln 2 assumed)",
+                "fraction": 0.016635532333438688,
+                "kind": "shape",
+                "form": "tabulated",
+                "E_MeV": [2.0035169078398116, 2.5043961347997645],
+                "fraction_profile": [0.016635532333438688, 0.016635532333438688],
+                "zero_mean": true,
+                "thickness_atoms_per_b": null,
+                "tau_assumed": 0.6931471805599453,
+                "sign": "transmission data are biased low by the shielding; carried as a zero-mean 1-sigma mode of this size",
+                "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; elm_integral section F"
             }
         ],
         "composition": {
@@ -599,7 +697,8 @@
             "fraction_err": null,
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
             "other_elements": "",
-            "note": ""
+            "note": "",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -618,13 +717,20 @@
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (1.566 MeV)",
             "limit_details": {
                 "floor_MeV": 0.01,
+                "isotope_used": "32S (most abundant)",
                 "D0_eV": 190000.0,
                 "level_spacing_MeV": 18.999999999999996,
                 "endf_resolved_top_MeV": 1.56585,
                 "base_MeV": 1.56585,
-                "boundary_MeV": null
+                "boundary_MeV": null,
+                "fluctuation_threshold": 0.25
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "sample_thickness": {
+            "atoms_per_b": null,
+            "all_atoms_per_b": [],
+            "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
         "natural_target": true,
         "selection": {
@@ -651,8 +757,8 @@
         "corpus": "elm_light",
         "sector": "neutron_total",
         "projectile": "neutron",
-        "target": "S-32",
-        "notes": ["measured on a natural S target; treated as 32S (natural abundance >= 90 %; composition block gives the isotopes)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "target": "S-0",
+        "notes": ["measured on a natural S target; kept as the natural element (composition block gives the isotopes)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
         "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
         "error_roles": {
             "DATA-ERR": "total"
@@ -678,7 +784,8 @@
             "fraction_err": null,
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
             "other_elements": "",
-            "note": ""
+            "note": "",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -697,13 +804,20 @@
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (1.566 MeV)",
             "limit_details": {
                 "floor_MeV": 0.01,
+                "isotope_used": "32S (most abundant)",
                 "D0_eV": 190000.0,
                 "level_spacing_MeV": 18.999999999999996,
                 "endf_resolved_top_MeV": 1.56585,
                 "base_MeV": 1.56585,
-                "boundary_MeV": null
+                "boundary_MeV": null,
+                "fluctuation_threshold": 0.25
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "sample_thickness": {
+            "atoms_per_b": null,
+            "all_atoms_per_b": [],
+            "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
         "natural_target": true,
         "selection": {
@@ -728,8 +842,8 @@
         "corpus": "elm_light",
         "sector": "neutron_total",
         "projectile": "neutron",
-        "target": "S-32",
-        "notes": ["measured on a natural S target; treated as 32S (natural abundance >= 90 %; composition block gives the isotopes)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "target": "S-0",
+        "notes": ["measured on a natural S target; kept as the natural element (composition block gives the isotopes)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
         "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
         "error_roles": {
             "DATA-ERR": "total"
@@ -755,7 +869,8 @@
             "fraction_err": null,
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
             "other_elements": "",
-            "note": ""
+            "note": "",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -773,13 +888,20 @@
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (1.566 MeV)",
             "limit_details": {
                 "floor_MeV": 0.01,
+                "isotope_used": "32S (most abundant)",
                 "D0_eV": 190000.0,
                 "level_spacing_MeV": 18.999999999999996,
                 "endf_resolved_top_MeV": 1.56585,
                 "base_MeV": 1.56585,
-                "boundary_MeV": null
+                "boundary_MeV": null,
+                "fluctuation_threshold": 0.25
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "sample_thickness": {
+            "atoms_per_b": null,
+            "all_atoms_per_b": [],
+            "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
         "natural_target": true,
         "selection": {
@@ -806,9 +928,9 @@
         "corpus": "elm_light",
         "sector": "neutron_total",
         "projectile": "neutron",
-        "target": "S-32",
-        "notes": ["measured on a natural S target; treated as 32S (natural abundance >= 90 %; composition block gives the isotopes)", "63 of 467 point(s) above 300 MeV removed", "relative error floor 2 % applied at 404 of 404 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = ERR-S; normalisation 5 % (default 5 % (none stated)); roles {ERR-S: stat}",
+        "target": "S-0",
+        "notes": ["measured on a natural S target; kept as the natural element (composition block gives the isotopes)", "63 of 467 point(s) above 300 MeV removed", "relative error floor 2 % applied at 404 of 404 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "error_model": "per-point = ERR-S; energy-dependent drift above 100 MeV (linear to 9 % at 300 MeV) carried only as the correlated zero-mean shape component lanl_analog/high_energy_drift (not in y_err); normalisation 5 % (default 5 % (none stated)); roles {ERR-S: stat}",
         "error_roles": {
             "ERR-S": "stat"
         },
@@ -820,6 +942,17 @@
                 "fraction": 0.05,
                 "reason": "the set's normalisation",
                 "kind": "scale"
+            },
+            {
+                "group": "lanl_analog/high_energy_drift",
+                "fraction": 0.09,
+                "reason": "high-energy drift between Pruitt 2020 and the LANSCE analog family (Finlay 1993 / Abfalterer 2001): 1-3 / 4-5 / 6-9 / 7-10 % in 100-150 / 150-200 / 200-250 / 250-300 MeV (corpus comparison; Pruitt et al. p. 6: in 'one or both approaches'); zero-mean shape mode, 0 at 100 MeV, linear to 9 % at 300 MeV (Kyle 12-10)",
+                "kind": "shape",
+                "form": "linear above E0",
+                "E0_MeV": 100.0,
+                "E1_MeV": 300.0,
+                "fraction_at_E1": 0.09,
+                "zero_mean": true
             }
         ],
         "composition": {
@@ -833,7 +966,8 @@
             "fraction_err": null,
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
             "other_elements": "",
-            "note": ""
+            "note": "",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -851,13 +985,20 @@
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (1.566 MeV)",
             "limit_details": {
                 "floor_MeV": 0.01,
+                "isotope_used": "32S (most abundant)",
                 "D0_eV": 190000.0,
                 "level_spacing_MeV": 18.999999999999996,
                 "endf_resolved_top_MeV": 1.56585,
                 "base_MeV": 1.56585,
-                "boundary_MeV": null
+                "boundary_MeV": null,
+                "fluctuation_threshold": 0.25
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "sample_thickness": {
+            "atoms_per_b": 0.4048582995951417,
+            "all_atoms_per_b": [0.4048582995951417],
+            "source": "EXFOR SAMPLE text"
         },
         "natural_target": true,
         "selection": {
@@ -884,8 +1025,8 @@
         "corpus": "elm_light",
         "sector": "neutron_total",
         "projectile": "neutron",
-        "target": "S-32",
-        "notes": ["measured on a natural S target; treated as 32S (natural abundance >= 90 %; composition block gives the isotopes)", "455 of 1913 point(s) below 1.566 MeV removed: top of the ENDF/B-VIII.1 resolved-resonance range (1.566 MeV)", "relative error floor 2 % applied at 1032 of 1458 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "target": "S-0",
+        "notes": ["measured on a natural S target; kept as the natural element (composition block gives the isotopes)", "455 of 1913 point(s) below 1.566 MeV removed: top of the ENDF/B-VIII.1 resolved-resonance range (1.566 MeV)", "relative error floor 2 % applied at 1032 of 1458 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
         "error_model": "per-point = ERR-S; normalisation 5 % (default 5 % (none stated)); roles {ERR-S: stat}",
         "error_roles": {
             "ERR-S": "stat"
@@ -898,6 +1039,20 @@
                 "fraction": 0.05,
                 "reason": "the set's normalisation",
                 "kind": "scale"
+            },
+            {
+                "group": "13794005/self_shielding",
+                "reason": "resonance-region self-shielding: tau(E) s(E) (thickness not stated: tau = ln 2 assumed)",
+                "fraction": 0.016635532333438688,
+                "kind": "shape",
+                "form": "tabulated",
+                "E_MeV": [1.7511766365789603, 2.1889707957237, 2.7362134946546255, 3.4202668683182815],
+                "fraction_profile": [0.016635532333438688, 0.016635532333438688, 0.016635532333438688, 0.0],
+                "zero_mean": true,
+                "thickness_atoms_per_b": null,
+                "tau_assumed": 0.6931471805599453,
+                "sign": "transmission data are biased low by the shielding; carried as a zero-mean 1-sigma mode of this size",
+                "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; elm_integral section F"
             }
         ],
         "composition": {
@@ -912,7 +1067,8 @@
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
             "other_elements": "compound or chemical sample ('powder' in EXFOR SAMPLE); the other elements' contribution as subtracted by the authors",
             "note": "EXFOR codes the sample as 32S; SAMPLE says natural",
-            "recoded_from": [32, 16]
+            "recoded_from": [32, 16],
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -930,13 +1086,20 @@
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (1.566 MeV)",
             "limit_details": {
                 "floor_MeV": 0.01,
+                "isotope_used": "32S (most abundant)",
                 "D0_eV": 190000.0,
                 "level_spacing_MeV": 18.999999999999996,
                 "endf_resolved_top_MeV": 1.56585,
                 "base_MeV": 1.56585,
-                "boundary_MeV": null
+                "boundary_MeV": null,
+                "fluctuation_threshold": 0.25
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "sample_thickness": {
+            "atoms_per_b": null,
+            "all_atoms_per_b": [],
+            "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
         "natural_target": true,
         "selection": {
@@ -964,8 +1127,8 @@
         "corpus": "elm_light",
         "sector": "neutron_total",
         "projectile": "neutron",
-        "target": "S-32",
-        "notes": ["measured on a natural S target; treated as 32S (natural abundance >= 90 %; composition block gives the isotopes)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "target": "S-0",
+        "notes": ["measured on a natural S target; kept as the natural element (composition block gives the isotopes)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
         "error_model": "per-point = DATA-ERR; normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: stat}",
         "error_roles": {
             "DATA-ERR": "stat"
@@ -991,7 +1154,8 @@
             "fraction_err": null,
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
             "other_elements": "compound or chemical sample ('powder' in EXFOR SAMPLE); the other elements' contribution as subtracted by the authors",
-            "note": ""
+            "note": "",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -1010,13 +1174,20 @@
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (1.566 MeV)",
             "limit_details": {
                 "floor_MeV": 0.01,
+                "isotope_used": "32S (most abundant)",
                 "D0_eV": 190000.0,
                 "level_spacing_MeV": 18.999999999999996,
                 "endf_resolved_top_MeV": 1.56585,
                 "base_MeV": 1.56585,
-                "boundary_MeV": null
+                "boundary_MeV": null,
+                "fluctuation_threshold": 0.25
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "sample_thickness": {
+            "atoms_per_b": null,
+            "all_atoms_per_b": [],
+            "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
         "natural_target": true,
         "selection": {
@@ -1041,8 +1212,8 @@
         "corpus": "elm_light",
         "sector": "neutron_total",
         "projectile": "neutron",
-        "target": "S-32",
-        "notes": ["measured on a natural S target; treated as 32S (natural abundance >= 90 %; composition block gives the isotopes)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "target": "S-0",
+        "notes": ["measured on a natural S target; kept as the natural element (composition block gives the isotopes)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
         "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
         "error_roles": {
             "DATA-ERR": "total"
@@ -1068,7 +1239,8 @@
             "fraction_err": null,
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
             "other_elements": "compound or chemical sample ('POWDER' in EXFOR SAMPLE); the other elements' contribution as subtracted by the authors",
-            "note": ""
+            "note": "",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -1086,13 +1258,20 @@
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (1.566 MeV)",
             "limit_details": {
                 "floor_MeV": 0.01,
+                "isotope_used": "32S (most abundant)",
                 "D0_eV": 190000.0,
                 "level_spacing_MeV": 18.999999999999996,
                 "endf_resolved_top_MeV": 1.56585,
                 "base_MeV": 1.56585,
-                "boundary_MeV": null
+                "boundary_MeV": null,
+                "fluctuation_threshold": 0.25
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "sample_thickness": {
+            "atoms_per_b": null,
+            "all_atoms_per_b": [],
+            "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
         "natural_target": true,
         "selection": {
@@ -1119,8 +1298,8 @@
         "corpus": "elm_light",
         "sector": "neutron_total",
         "projectile": "neutron",
-        "target": "S-32",
-        "notes": ["measured on a natural S target; treated as 32S (natural abundance >= 90 %; composition block gives the isotopes)", "75 of 737 point(s) below 1.566 MeV removed: top of the ENDF/B-VIII.1 resolved-resonance range (1.566 MeV)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "target": "S-0",
+        "notes": ["measured on a natural S target; kept as the natural element (composition block gives the isotopes)", "75 of 737 point(s) below 1.566 MeV removed: top of the ENDF/B-VIII.1 resolved-resonance range (1.566 MeV)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
         "error_model": "per-point = ERR-T (total); constant component(s) ERR-1, ERR-2 (1.4 %) removed in quadrature into the normalisation; normalisation 1.41 % (author: EXFOR constant column(s) ERR-1, ERR-2); roles {ERR-1: norm_component, ERR-2: norm_component, ERR-T: total}",
         "error_roles": {
             "ERR-1": "norm_component",
@@ -1135,6 +1314,20 @@
                 "fraction": 0.01414213562373095,
                 "reason": "the set's normalisation",
                 "kind": "scale"
+            },
+            {
+                "group": "20480007/self_shielding",
+                "reason": "resonance-region self-shielding: tau(E) s(E) (thickness not stated: tau = ln 2 assumed)",
+                "fraction": 0.016635532333438688,
+                "kind": "shape",
+                "form": "tabulated",
+                "E_MeV": [1.755313362337335, 2.1941417029216685, 2.742677128652086, 3.428346410815107],
+                "fraction_profile": [0.016635532333438688, 0.016635532333438688, 0.016635532333438688, 0.0],
+                "zero_mean": true,
+                "thickness_atoms_per_b": null,
+                "tau_assumed": 0.6931471805599453,
+                "sign": "transmission data are biased low by the shielding; carried as a zero-mean 1-sigma mode of this size",
+                "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; elm_integral section F"
             }
         ],
         "composition": {
@@ -1148,7 +1341,8 @@
             "fraction_err": null,
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
             "other_elements": "",
-            "note": ""
+            "note": "",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -1167,13 +1361,20 @@
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (1.566 MeV)",
             "limit_details": {
                 "floor_MeV": 0.01,
+                "isotope_used": "32S (most abundant)",
                 "D0_eV": 190000.0,
                 "level_spacing_MeV": 18.999999999999996,
                 "endf_resolved_top_MeV": 1.56585,
                 "base_MeV": 1.56585,
-                "boundary_MeV": null
+                "boundary_MeV": null,
+                "fluctuation_threshold": 0.25
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "sample_thickness": {
+            "atoms_per_b": null,
+            "all_atoms_per_b": [],
+            "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
         "natural_target": true,
         "selection": {
@@ -1202,8 +1403,8 @@
         "corpus": "elm_light",
         "sector": "neutron_total",
         "projectile": "neutron",
-        "target": "S-32",
-        "notes": ["measured on a natural S target; treated as 32S (natural abundance >= 90 %; composition block gives the isotopes)", "relative error floor 2 % applied at 146 of 146 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "target": "S-0",
+        "notes": ["measured on a natural S target; kept as the natural element (composition block gives the isotopes)", "relative error floor 2 % applied at 146 of 146 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
         "error_model": "per-point = ERR-S; normalisation 5 % (default 5 % (none stated)); roles {ERR-S: stat}",
         "error_roles": {
             "ERR-S": "stat"
@@ -1229,7 +1430,8 @@
             "fraction_err": null,
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
             "other_elements": "",
-            "note": ""
+            "note": "",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -1248,13 +1450,20 @@
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (1.566 MeV)",
             "limit_details": {
                 "floor_MeV": 0.01,
+                "isotope_used": "32S (most abundant)",
                 "D0_eV": 190000.0,
                 "level_spacing_MeV": 18.999999999999996,
                 "endf_resolved_top_MeV": 1.56585,
                 "base_MeV": 1.56585,
-                "boundary_MeV": null
+                "boundary_MeV": null,
+                "fluctuation_threshold": 0.25
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "sample_thickness": {
+            "atoms_per_b": null,
+            "all_atoms_per_b": [],
+            "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
         "natural_target": true,
         "selection": {
@@ -1282,8 +1491,8 @@
         "corpus": "elm_light",
         "sector": "neutron_total",
         "projectile": "neutron",
-        "target": "S-32",
-        "notes": ["measured on a natural S target; treated as 32S (natural abundance >= 90 %; composition block gives the isotopes)", "relative error floor 2 % applied at 58 of 58 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "target": "S-0",
+        "notes": ["measured on a natural S target; kept as the natural element (composition block gives the isotopes)", "relative error floor 2 % applied at 58 of 58 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
         "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
         "error_roles": {
             "DATA-ERR": "total"
@@ -1296,6 +1505,20 @@
                 "fraction": 0.05,
                 "reason": "the set's normalisation",
                 "kind": "scale"
+            },
+            {
+                "group": "21168003/self_shielding",
+                "reason": "resonance-region self-shielding: tau(E) s(E) (thickness not stated: tau = ln 2 assumed)",
+                "fraction": 0.016635532333438688,
+                "kind": "shape",
+                "form": "tabulated",
+                "E_MeV": [2.1242645786248002, 2.655330723281, 3.3191634041012503],
+                "fraction_profile": [0.016635532333438688, 0.016635532333438688, 0.0],
+                "zero_mean": true,
+                "thickness_atoms_per_b": null,
+                "tau_assumed": 0.6931471805599453,
+                "sign": "transmission data are biased low by the shielding; carried as a zero-mean 1-sigma mode of this size",
+                "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; elm_integral section F"
             }
         ],
         "composition": {
@@ -1309,7 +1532,8 @@
             "fraction_err": null,
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
             "other_elements": "",
-            "note": ""
+            "note": "",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -1328,13 +1552,20 @@
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (1.566 MeV)",
             "limit_details": {
                 "floor_MeV": 0.01,
+                "isotope_used": "32S (most abundant)",
                 "D0_eV": 190000.0,
                 "level_spacing_MeV": 18.999999999999996,
                 "endf_resolved_top_MeV": 1.56585,
                 "base_MeV": 1.56585,
-                "boundary_MeV": null
+                "boundary_MeV": null,
+                "fluctuation_threshold": 0.25
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "sample_thickness": {
+            "atoms_per_b": null,
+            "all_atoms_per_b": [],
+            "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
         "natural_target": true,
         "selection": {
@@ -1363,8 +1594,8 @@
         "corpus": "elm_light",
         "sector": "neutron_total",
         "projectile": "neutron",
-        "target": "S-32",
-        "notes": ["measured on a natural S target; treated as 32S (natural abundance >= 90 %; composition block gives the isotopes)", "relative error floor 2 % applied at 77 of 77 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "target": "S-0",
+        "notes": ["measured on a natural S target; kept as the natural element (composition block gives the isotopes)", "relative error floor 2 % applied at 77 of 77 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
         "error_model": "per-point = ERR-S; normalisation 1.5 % (author: EXFOR constant column(s) ERR-1); roles {ERR-1: norm, ERR-S: stat}",
         "error_roles": {
             "ERR-1": "norm",
@@ -1391,7 +1622,8 @@
             "fraction_err": null,
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
             "other_elements": "",
-            "note": ""
+            "note": "",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -1410,13 +1642,20 @@
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (1.566 MeV)",
             "limit_details": {
                 "floor_MeV": 0.01,
+                "isotope_used": "32S (most abundant)",
                 "D0_eV": 190000.0,
                 "level_spacing_MeV": 18.999999999999996,
                 "endf_resolved_top_MeV": 1.56585,
                 "base_MeV": 1.56585,
-                "boundary_MeV": null
+                "boundary_MeV": null,
+                "fluctuation_threshold": 0.25
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "sample_thickness": {
+            "atoms_per_b": null,
+            "all_atoms_per_b": [],
+            "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
         "natural_target": true,
         "selection": {
@@ -1442,8 +1681,8 @@
         "corpus": "elm_light",
         "sector": "neutron_total",
         "projectile": "neutron",
-        "target": "S-32",
-        "notes": ["measured on a natural S target; treated as 32S (natural abundance >= 90 %; composition block gives the isotopes)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "target": "S-0",
+        "notes": ["measured on a natural S target; kept as the natural element (composition block gives the isotopes)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
         "error_model": "per-point = ERR-S; normalisation 5 % (default 5 % (none stated)); roles {ERR-S: stat}",
         "error_roles": {
             "ERR-S": "stat"
@@ -1469,7 +1708,8 @@
             "fraction_err": null,
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
             "other_elements": "",
-            "note": ""
+            "note": "",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -1487,13 +1727,20 @@
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (1.566 MeV)",
             "limit_details": {
                 "floor_MeV": 0.01,
+                "isotope_used": "32S (most abundant)",
                 "D0_eV": 190000.0,
                 "level_spacing_MeV": 18.999999999999996,
                 "endf_resolved_top_MeV": 1.56585,
                 "base_MeV": 1.56585,
-                "boundary_MeV": null
+                "boundary_MeV": null,
+                "fluctuation_threshold": 0.25
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "sample_thickness": {
+            "atoms_per_b": null,
+            "all_atoms_per_b": [],
+            "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
         "natural_target": true,
         "selection": {
@@ -1521,8 +1768,8 @@
         "corpus": "elm_light",
         "sector": "neutron_total",
         "projectile": "neutron",
-        "target": "S-32",
-        "notes": ["measured on a natural S target; treated as 32S (natural abundance >= 90 %; composition block gives the isotopes)", "relative error floor 2 % applied at 1 of 21 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "target": "S-0",
+        "notes": ["measured on a natural S target; kept as the natural element (composition block gives the isotopes)", "relative error floor 2 % applied at 1 of 21 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
         "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
         "error_roles": {
             "DATA-ERR": "total"
@@ -1535,6 +1782,20 @@
                 "fraction": 0.05,
                 "reason": "the set's normalisation",
                 "kind": "scale"
+            },
+            {
+                "group": "22559005/self_shielding",
+                "reason": "resonance-region self-shielding: tau(E) s(E) (thickness not stated: tau = ln 2 assumed)",
+                "fraction": 0.016635532333438688,
+                "kind": "shape",
+                "form": "tabulated",
+                "E_MeV": [2.23606797749979, 2.7950849718747373],
+                "fraction_profile": [0.016635532333438688, 0.016635532333438688],
+                "zero_mean": true,
+                "thickness_atoms_per_b": null,
+                "tau_assumed": 0.6931471805599453,
+                "sign": "transmission data are biased low by the shielding; carried as a zero-mean 1-sigma mode of this size",
+                "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; elm_integral section F"
             }
         ],
         "composition": {
@@ -1548,7 +1809,8 @@
             "fraction_err": null,
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
             "other_elements": "",
-            "note": ""
+            "note": "",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -1567,13 +1829,20 @@
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (1.566 MeV)",
             "limit_details": {
                 "floor_MeV": 0.01,
+                "isotope_used": "32S (most abundant)",
                 "D0_eV": 190000.0,
                 "level_spacing_MeV": 18.999999999999996,
                 "endf_resolved_top_MeV": 1.56585,
                 "base_MeV": 1.56585,
-                "boundary_MeV": null
+                "boundary_MeV": null,
+                "fluctuation_threshold": 0.25
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "sample_thickness": {
+            "atoms_per_b": null,
+            "all_atoms_per_b": [],
+            "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
         "natural_target": true,
         "selection": {
@@ -1598,8 +1867,8 @@
         "corpus": "elm_light",
         "sector": "neutron_total",
         "projectile": "neutron",
-        "target": "S-32",
-        "notes": ["measured on a natural S target; treated as 32S (natural abundance >= 90 %; composition block gives the isotopes)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "target": "S-0",
+        "notes": ["measured on a natural S target; kept as the natural element (composition block gives the isotopes)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
         "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
         "error_roles": {
             "DATA-ERR": "total"
@@ -1625,7 +1894,8 @@
             "fraction_err": null,
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
             "other_elements": "compound or chemical sample ('Powder' in EXFOR SAMPLE); the other elements' contribution as subtracted by the authors",
-            "note": ""
+            "note": "",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -1643,13 +1913,20 @@
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (1.566 MeV)",
             "limit_details": {
                 "floor_MeV": 0.01,
+                "isotope_used": "32S (most abundant)",
                 "D0_eV": 190000.0,
                 "level_spacing_MeV": 18.999999999999996,
                 "endf_resolved_top_MeV": 1.56585,
                 "base_MeV": 1.56585,
-                "boundary_MeV": null
+                "boundary_MeV": null,
+                "fluctuation_threshold": 0.25
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "sample_thickness": {
+            "atoms_per_b": null,
+            "all_atoms_per_b": [],
+            "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
         "natural_target": true,
         "selection": {
@@ -1676,8 +1953,8 @@
         "corpus": "elm_light",
         "sector": "neutron_total",
         "projectile": "neutron",
-        "target": "S-32",
-        "notes": ["measured on a natural S target; treated as 32S (natural abundance >= 90 %; composition block gives the isotopes)", "relative error floor 2 % applied at 1 of 1 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "target": "S-0",
+        "notes": ["measured on a natural S target; kept as the natural element (composition block gives the isotopes)", "relative error floor 2 % applied at 1 of 1 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
         "error_model": "per-point = DATA-ERR; normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: stat}",
         "error_roles": {
             "DATA-ERR": "stat"
@@ -1703,7 +1980,8 @@
             "fraction_err": null,
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
             "other_elements": "",
-            "note": ""
+            "note": "",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -1721,13 +1999,20 @@
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (1.566 MeV)",
             "limit_details": {
                 "floor_MeV": 0.01,
+                "isotope_used": "32S (most abundant)",
                 "D0_eV": 190000.0,
                 "level_spacing_MeV": 18.999999999999996,
                 "endf_resolved_top_MeV": 1.56585,
                 "base_MeV": 1.56585,
-                "boundary_MeV": null
+                "boundary_MeV": null,
+                "fluctuation_threshold": 0.25
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "sample_thickness": {
+            "atoms_per_b": null,
+            "all_atoms_per_b": [],
+            "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
         "natural_target": true,
         "selection": {
@@ -1752,8 +2037,8 @@
         "corpus": "elm_light",
         "sector": "neutron_total",
         "projectile": "neutron",
-        "target": "S-32",
-        "notes": ["measured on a natural S target; treated as 32S (natural abundance >= 90 %; composition block gives the isotopes)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "target": "S-0",
+        "notes": ["measured on a natural S target; kept as the natural element (composition block gives the isotopes)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
         "error_model": "per-point = ERR-T (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-SYS: component, ERR-T: total}",
         "error_roles": {
             "ERR-SYS": "component",
@@ -1780,7 +2065,8 @@
             "fraction_err": null,
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
             "other_elements": "",
-            "note": ""
+            "note": "",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -1798,13 +2084,20 @@
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (1.566 MeV)",
             "limit_details": {
                 "floor_MeV": 0.01,
+                "isotope_used": "32S (most abundant)",
                 "D0_eV": 190000.0,
                 "level_spacing_MeV": 18.999999999999996,
                 "endf_resolved_top_MeV": 1.56585,
                 "base_MeV": 1.56585,
-                "boundary_MeV": null
+                "boundary_MeV": null,
+                "fluctuation_threshold": 0.25
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "sample_thickness": {
+            "atoms_per_b": null,
+            "all_atoms_per_b": [],
+            "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
         "natural_target": true,
         "selection": {
@@ -1832,8 +2125,8 @@
         "corpus": "elm_light",
         "sector": "neutron_total",
         "projectile": "neutron",
-        "target": "S-32",
-        "notes": ["measured on a natural S target; treated as 32S (natural abundance >= 90 %; composition block gives the isotopes)", "4 of 11 point(s) below 1.566 MeV removed: top of the ENDF/B-VIII.1 resolved-resonance range (1.566 MeV)", "relative error floor 2 % applied at 7 of 7 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "target": "S-0",
+        "notes": ["measured on a natural S target; kept as the natural element (composition block gives the isotopes)", "4 of 11 point(s) below 1.566 MeV removed: top of the ENDF/B-VIII.1 resolved-resonance range (1.566 MeV)", "relative error floor 2 % applied at 7 of 7 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
         "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
         "error_roles": {
             "DATA-ERR": "total"
@@ -1846,6 +2139,20 @@
                 "fraction": 0.05,
                 "reason": "the set's normalisation",
                 "kind": "scale"
+            },
+            {
+                "group": "40082006/self_shielding",
+                "reason": "resonance-region self-shielding: tau(E) s(E) (thickness not stated: tau = ln 2 assumed)",
+                "fraction": 0.016635532333438688,
+                "kind": "shape",
+                "form": "tabulated",
+                "E_MeV": [2.426133755587272, 3.0326671944840897],
+                "fraction_profile": [0.016635532333438688, 0.016635532333438688],
+                "zero_mean": true,
+                "thickness_atoms_per_b": null,
+                "tau_assumed": 0.6931471805599453,
+                "sign": "transmission data are biased low by the shielding; carried as a zero-mean 1-sigma mode of this size",
+                "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; elm_integral section F"
             }
         ],
         "composition": {
@@ -1859,7 +2166,8 @@
             "fraction_err": null,
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
             "other_elements": "compound or chemical sample ('powder' in EXFOR SAMPLE); the other elements' contribution as subtracted by the authors",
-            "note": ""
+            "note": "",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -1878,13 +2186,20 @@
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (1.566 MeV)",
             "limit_details": {
                 "floor_MeV": 0.01,
+                "isotope_used": "32S (most abundant)",
                 "D0_eV": 190000.0,
                 "level_spacing_MeV": 18.999999999999996,
                 "endf_resolved_top_MeV": 1.56585,
                 "base_MeV": 1.56585,
-                "boundary_MeV": null
+                "boundary_MeV": null,
+                "fluctuation_threshold": 0.25
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "sample_thickness": {
+            "atoms_per_b": null,
+            "all_atoms_per_b": [],
+            "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
         "natural_target": true,
         "selection": {
@@ -1897,7 +2212,7 @@
     {
         "type": "CS",
         "EXFORAccessionNumber": "41250003",
-        "source": "O.A.Bessheiko, A.P.Degtyarev, et al., Ukrainskii Fizichnii Zhurnal 37, 1314 (1992);  Data taken from the EXFOR database, file EXFOR 41250001 dated 1992, retrieved from the IAEA Nuclear Data Services website.",
+        "source": "O.A.Bessheyko, A.P.Degtyarev, et al., Ukrainskii Fizichnii Zhurnal 37, (9), 1314 (1992);  Data taken from the EXFOR database, file EXFOR 41250001 dated 9209, retrieved from the IAEA Nuclear Data Services website.",
         "x_units": "MeV",
         "y_units": "b",
         "data": {
@@ -1912,8 +2227,8 @@
         "corpus": "elm_light",
         "sector": "neutron_total",
         "projectile": "neutron",
-        "target": "S-32",
-        "notes": ["measured on a natural S target; treated as 32S (natural abundance >= 90 %; composition block gives the isotopes)", "relative error floor 2 % applied at 1 of 1 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "target": "S-0",
+        "notes": ["measured on a natural S target; kept as the natural element (composition block gives the isotopes)", "relative error floor 2 % applied at 1 of 1 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
         "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
         "error_roles": {
             "DATA-ERR": "total"
@@ -1939,32 +2254,40 @@
             "fraction_err": null,
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
             "other_elements": "",
-            "note": ""
+            "note": "",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
             "reaction": "N,TOT",
             "quantity": "SIG",
-            "author": "O.A.Bessheiko",
+            "author": "O.A.BESSHEYKO",
             "year": "1992",
             "institute": "(4UKRKGU)",
-            "facility": "(VDG)  Low-voltage accelerator",
+            "facility": "(VDG)  LOW-VOLTAGE ACCELERATOR",
             "exfor_target": "S-0"
         },
-        "energy_resolution_source": "EN-RSL-FW (full width, halved)",
+        "energy_resolution_source": "EN-RSL (full width, halved)",
         "regions": {
             "low_energy_limit_MeV": 1.56585,
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (1.566 MeV)",
             "limit_details": {
                 "floor_MeV": 0.01,
+                "isotope_used": "32S (most abundant)",
                 "D0_eV": 190000.0,
                 "level_spacing_MeV": 18.999999999999996,
                 "endf_resolved_top_MeV": 1.56585,
                 "base_MeV": 1.56585,
-                "boundary_MeV": null
+                "boundary_MeV": null,
+                "fluctuation_threshold": 0.25
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "sample_thickness": {
+            "atoms_per_b": null,
+            "all_atoms_per_b": [],
+            "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
         "natural_target": true,
         "selection": {

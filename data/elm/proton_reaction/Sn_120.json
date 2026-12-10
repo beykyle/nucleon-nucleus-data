@@ -36,12 +36,20 @@
         "composition": {
             "kind": "isotopic",
             "isotopes": [
-                [120, 50, 0.9804999999999999]
+                [120, 50, 1.0]
             ],
             "fraction_err": null,
             "source": "EXFOR SAMPLE text",
             "other_elements": "",
-            "note": "120Sn 0.9805; the remainder not itemised"
+            "note": "corrected to pure 120Sn by the authors (Carlson et al., Can. J. Phys. 73, 512 (1995) (paper not obtained): EXFOR C0424001 CORRECTION 'Corrected for ... isotopic impurities'): no composition weights (elm_integral.AUTHOR_CORRECTED)",
+            "composition_corrected_by_authors": {
+                "quote": "Corrected for ... isotopic impurities",
+                "source": "Carlson et al., Can. J. Phys. 73, 512 (1995) (paper not obtained): EXFOR C0424001 CORRECTION 'Corrected for ... isotopic impurities'",
+                "systematic": null
+            },
+            "measured_sample_isotopes": [
+                [120, 50, 0.9804999999999999]
+            ]
         },
         "digitized": false,
         "exfor": {
@@ -57,7 +65,7 @@
         "selection": {
             "default_use": true,
             "reasons": [],
-            "flags": [],
+            "flags": ["composition_corrected_by_authors: Carlson et al., Can. J. Phys. 73, 512 (1995) (paper not obtained): EXFOR C0424001 CORRECTION 'Corrected for ... isotopic impurities': 'Corrected for ... isotopic impurities'"],
             "evaluation_sets": {}
         }
     },
@@ -95,13 +103,20 @@
         "composition": {
             "kind": "isotopic",
             "isotopes": [
-                [120, 50, null]
+                [120, 50, 1.0]
             ],
             "fraction_err": null,
             "source": "EXFOR C1217001: 'Data corrected for samples impurities' (Ingemarsson-type correction to the pure isotope; enrichment itself not stated): read as isotopic",
             "other_elements": "",
-            "lower_bound": 0.9,
-            "note": "120Sn at least 90% (elm_integral.ENRICHMENT)"
+            "note": "corrected to pure 120Sn by the authors (Dicello & Igo, PR 157, 1001 (1967), p. 1013: '(sigma_R)corr, which is the value of (sigma_R)av corrected for isotope impurities in the targets' (EXFOR C1217001: 'Data corrected for samples impurities')): no composition weights (elm_integral.AUTHOR_CORRECTED)",
+            "composition_corrected_by_authors": {
+                "quote": "(sigma_R)corr ... corrected for isotope impurities in the targets",
+                "source": "Dicello & Igo, PR 157, 1001 (1967), p. 1013: '(sigma_R)corr, which is the value of (sigma_R)av corrected for isotope impurities in the targets' (EXFOR C1217001: 'Data corrected for samples impurities')",
+                "systematic": null
+            },
+            "measured_sample_isotopes": [
+                [120, 50, null]
+            ]
         },
         "digitized": false,
         "exfor": {
@@ -116,7 +131,7 @@
         "selection": {
             "default_use": true,
             "reasons": [],
-            "flags": [],
+            "flags": ["composition_corrected_by_authors: Dicello & Igo, PR 157, 1001 (1967), p. 1013: '(sigma_R)corr, which is the value of (sigma_R)av corrected for isotope impurities in the targets' (EXFOR C1217001: 'Data corrected for samples impurities'): '(sigma_R)corr ... corrected for isotope impurities in the targets'"],
             "evaluation_sets": {}
         }
     },
@@ -160,7 +175,8 @@
             "source": "EXFOR O0081001: 'All the targets were isotopically enriched to at least 90%' (Menet et al., PRC 4, 1114 (1971))",
             "other_elements": "",
             "lower_bound": 0.9,
-            "note": "120Sn at least 90% (elm_integral.ENRICHMENT)"
+            "note": "120Sn at least 90% (elm_integral.ENRICHMENT)",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -176,6 +192,70 @@
             "default_use": true,
             "reasons": [],
             "flags": [],
+            "evaluation_sets": {}
+        }
+    },
+    {
+        "type": "CS",
+        "EXFORAccessionNumber": "O0150007",
+        "source": "J.F.Turner, B.W.Ridley, et al., Nuclear Physics 58, 509 (1964);  Data taken from the EXFOR database, file EXFOR O0150001 dated 64, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "MeV",
+        "y_units": "b",
+        "data": {
+            "x": [28.5],
+            "y": [1.6380000000000001],
+            "y_err": [0.068],
+            "x_err": [1.5],
+            "systematic_normalization_error": 0.05
+        },
+        "corpus": "elm",
+        "sector": "proton_reaction",
+        "projectile": "proton",
+        "target": "Sn-120",
+        "notes": ["elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "error_model": "per-point = ERR-T (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-T: total}",
+        "error_roles": {
+            "ERR-T": "total"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "O0150",
+        "normalization_components": [
+            {
+                "group": "O0150",
+                "fraction": 0.05,
+                "reason": "the set's normalisation",
+                "kind": "scale"
+            }
+        ],
+        "composition": {
+            "kind": "unknown",
+            "isotopes": [
+                [120, 50, null]
+            ],
+            "fraction_err": null,
+            "source": "none stated",
+            "other_elements": "",
+            "isotope_coded": {
+                "action": "not_reviewed",
+                "source": ""
+            },
+            "note": "EXFOR codes 120Sn and states no composition (natural abundance 0.3258); not in elm_integral.ISOTOPE_CODED: unknown until its paper is read",
+            "composition_corrected_by_authors": null
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG,EXP",
+            "author": "J.F.TURNER",
+            "year": "1964",
+            "institute": "(2UK HAR)",
+            "facility": "(LINAC,2UK NIN)",
+            "exfor_target": "Sn-120"
+        },
+        "selection": {
+            "default_use": false,
+            "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)"],
+            "flags": ["isotope_coded_no_stated_composition: not_reviewed (); docs/S4_ISOTOPE_CODED_REPORT.md"],
             "evaluation_sets": {}
         }
     },
@@ -219,7 +299,8 @@
             "fraction_err": null,
             "source": "EXFOR SAMPLE text",
             "other_elements": "",
-            "note": "120Sn 0.9805; the remainder not itemised"
+            "note": "120Sn 0.9805; the remainder not itemised",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -278,7 +359,8 @@
             "source": "EXFOR O0743001: 'All Targets were Enriched To at Least 90%'",
             "other_elements": "",
             "lower_bound": 0.9,
-            "note": "120Sn at least 90% (elm_integral.ENRICHMENT)"
+            "note": "120Sn at least 90% (elm_integral.ENRICHMENT)",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {

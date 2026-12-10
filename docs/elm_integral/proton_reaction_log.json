@@ -11,6 +11,11 @@
    "reaction P,TOT: process TOT is not curated (P,TOT: widths/attenuation; TCC: charge-changing)"
   ],
   [
+   "C1015010#4",
+   "O_16",
+   "reaction P,TOT: process TOT is not curated (P,TOT: widths/attenuation; TCC: charge-changing)"
+  ],
+  [
    "C1142002#2",
    "Mg_24",
    "a reaction combination (ratio, sum), not one reaction"
@@ -51,9 +56,44 @@
    "reaction P,TOT: process TOT is not curated (P,TOT: widths/attenuation; TCC: charge-changing)"
   ],
   [
+   "C1880002#2",
+   "C_14",
+   "reaction P,TOT: process TOT is not curated (P,TOT: widths/attenuation; TCC: charge-changing)"
+  ],
+  [
+   "C1916002#3",
+   "O_18",
+   "reaction P,TOT: process TOT is not curated (P,TOT: widths/attenuation; TCC: charge-changing)"
+  ],
+  [
+   "C1918004#5",
+   "O_18",
+   "index row with no x4i3 data set under this (subentry, pointer) (design issue X10)"
+  ],
+  [
    "C1952003#2",
    "Sr_88",
    "reaction P,TOT: process TOT is not curated (P,TOT: widths/attenuation; TCC: charge-changing)"
+  ],
+  [
+   "C2095002#5",
+   "Si_28",
+   "reaction P,TOT: process TOT is not curated (P,TOT: widths/attenuation; TCC: charge-changing)"
+  ],
+  [
+   "C2095002#6",
+   "Si_28",
+   "a reaction combination (ratio, sum), not one reaction"
+  ],
+  [
+   "C2095002#7",
+   "Si_28",
+   "index row with no x4i3 data set under this (subentry, pointer) (design issue X10)"
+  ],
+  [
+   "C2620002#4",
+   "Ar_40",
+   "index row with no x4i3 data set under this (subentry, pointer) (design issue X10)"
   ],
   [
    "C2621004#3",
@@ -91,6 +131,21 @@
    "reaction P,TOT: process TOT is not curated (P,TOT: widths/attenuation; TCC: charge-changing)"
   ],
   [
+   "F0705002#4",
+   "Ni_64",
+   "reaction P,TOT: process TOT is not curated (P,TOT: widths/attenuation; TCC: charge-changing)"
+  ],
+  [
+   "F0705003#4",
+   "Sr_88",
+   "reaction P,TOT: process TOT is not curated (P,TOT: widths/attenuation; TCC: charge-changing)"
+  ],
+  [
+   "F0705005#4",
+   "Zr_92",
+   "reaction P,TOT: process TOT is not curated (P,TOT: widths/attenuation; TCC: charge-changing)"
+  ],
+  [
    "F1089011",
    "O_18",
    "quantity PAR,SIG,DERIV: partial (PAR): a channel, not the total/reaction cross section (e.g. F1089011 18O(p,non) is inelastic)"
@@ -121,6 +176,11 @@
    "reaction P,TOT: process TOT is not curated (P,TOT: widths/attenuation; TCC: charge-changing)"
   ],
   [
+   "O0744005#2",
+   "C_12",
+   "reaction P,TOT: process TOT is not curated (P,TOT: widths/attenuation; TCC: charge-changing)"
+  ],
+  [
    "O2048003#3",
    "O_18",
    "reaction P,TOT: process TOT is not curated (P,TOT: widths/attenuation; TCC: charge-changing)"
@@ -131,99 +191,35 @@
    "reaction P,TOT: process TOT is not curated (P,TOT: widths/attenuation; TCC: charge-changing)"
   ],
   [
-   "C1863002",
-   "Ca_40",
-   "not in the x4i3 index and its .x4 file does not parse (BrokenNumberError: 'Badly formatted number: \"\\'C  2.0\\'\"'); found by the raw-file search (design section 9 step 5), to report to x4i3 / the NRDC"
+   "T0066017#1",
+   "O_16",
+   "reaction P,TOT: process TOT is not curated (P,TOT: widths/attenuation; TCC: charge-changing)"
   ],
   [
-   "C1863003",
-   "Ca_44",
-   "not in the x4i3 index and its .x4 file does not parse (BrokenNumberError: 'Badly formatted number: \"\\'C  2.0\\'\"'); found by the raw-file search (design section 9 step 5), to report to x4i3 / the NRDC"
+   "T0066018#1",
+   "Ne_20",
+   "reaction P,TOT: process TOT is not curated (P,TOT: widths/attenuation; TCC: charge-changing)"
   ],
   [
-   "C1863004",
-   "Ca_48",
-   "not in the x4i3 index and its .x4 file does not parse (BrokenNumberError: 'Badly formatted number: \"\\'C  2.0\\'\"'); found by the raw-file search (design section 9 step 5), to report to x4i3 / the NRDC"
+   "T0066020#1",
+   "Mg_24",
+   "reaction P,TOT: process TOT is not curated (P,TOT: widths/attenuation; TCC: charge-changing)"
   ],
   [
-   "O0150002",
-   "Ca_40",
-   "not in the x4i3 index and its .x4 file does not parse (BrokenNumberError: 'Badly formatted number: \"\\'O      1062\\'\"'); found by the raw-file search (design section 9 step 5), to report to x4i3 / the NRDC"
+   "T0066021#1",
+   "Si_28",
+   "reaction P,TOT: process TOT is not curated (P,TOT: widths/attenuation; TCC: charge-changing)"
   ],
   [
-   "O0150007",
-   "Sn_120",
-   "not in the x4i3 index and its .x4 file does not parse (BrokenNumberError: 'Badly formatted number: \"\\'O      1062\\'\"'); found by the raw-file search (design section 9 step 5), to report to x4i3 / the NRDC"
-  ],
-  [
-   "O0150008",
-   "Pb_208",
-   "not in the x4i3 index and its .x4 file does not parse (BrokenNumberError: 'Badly formatted number: \"\\'O      1062\\'\"'); found by the raw-file search (design section 9 step 5), to report to x4i3 / the NRDC"
-  ],
-  [
-   "O0475002",
-   "C_12",
-   "not in the x4i3 index and its .x4 file does not parse (BrokenNumberError: 'Badly formatted number: \"\\'O         6\\'\"'); found by the raw-file search (design section 9 step 5), to report to x4i3 / the NRDC"
-  ],
-  [
-   "O0475005",
-   "Sn_0",
-   "not in the x4i3 index and its .x4 file does not parse (BrokenNumberError: 'Badly formatted number: \"\\'O         6\\'\"'); found by the raw-file search (design section 9 step 5), to report to x4i3 / the NRDC"
-  ],
-  [
-   "O0475006",
-   "Pb_0",
-   "not in the x4i3 index and its .x4 file does not parse (BrokenNumberError: 'Badly formatted number: \"\\'O         6\\'\"'); found by the raw-file search (design section 9 step 5), to report to x4i3 / the NRDC"
-  ],
-  [
-   "O0732002",
-   "C_12",
-   "not in the x4i3 index and its .x4 file does not parse (BrokenNumberError: 'Badly formatted number: \"\\'O        10\\'\"'); found by the raw-file search (design section 9 step 5), to report to x4i3 / the NRDC"
-  ],
-  [
-   "O0732005",
-   "Sn_0",
-   "not in the x4i3 index and its .x4 file does not parse (BrokenNumberError: 'Badly formatted number: \"\\'O        10\\'\"'); found by the raw-file search (design section 9 step 5), to report to x4i3 / the NRDC"
-  ],
-  [
-   "O0732006",
-   "Pb_0",
-   "not in the x4i3 index and its .x4 file does not parse (BrokenNumberError: 'Badly formatted number: \"\\'O        10\\'\"'); found by the raw-file search (design section 9 step 5), to report to x4i3 / the NRDC"
-  ],
-  [
-   "O0741003",
-   "C_12",
-   "not in the x4i3 index and its .x4 file does not parse (BrokenNumberError: 'Badly formatted number: \"\\'O         1\\'\"'); found by the raw-file search (design section 9 step 5), to report to x4i3 / the NRDC"
-  ],
-  [
-   "O0741008",
-   "Ni_0",
-   "not in the x4i3 index and its .x4 file does not parse (BrokenNumberError: 'Badly formatted number: \"\\'O         1\\'\"'); found by the raw-file search (design section 9 step 5), to report to x4i3 / the NRDC"
-  ],
-  [
-   "O0741015",
-   "Sn_0",
-   "not in the x4i3 index and its .x4 file does not parse (BrokenNumberError: 'Badly formatted number: \"\\'O         1\\'\"'); found by the raw-file search (design section 9 step 5), to report to x4i3 / the NRDC"
-  ],
-  [
-   "O0741016",
-   "Zr_0",
-   "not in the x4i3 index and its .x4 file does not parse (BrokenNumberError: 'Badly formatted number: \"\\'O         1\\'\"'); found by the raw-file search (design section 9 step 5), to report to x4i3 / the NRDC"
-  ],
-  [
-   "O0741017",
-   "Mo_0",
-   "not in the x4i3 index and its .x4 file does not parse (BrokenNumberError: 'Badly formatted number: \"\\'O         1\\'\"'); found by the raw-file search (design section 9 step 5), to report to x4i3 / the NRDC"
-  ],
-  [
-   "O0741019",
-   "Pb_0",
-   "not in the x4i3 index and its .x4 file does not parse (BrokenNumberError: 'Badly formatted number: \"\\'O         1\\'\"'); found by the raw-file search (design section 9 step 5), to report to x4i3 / the NRDC"
+   "T0066024#1",
+   "S_32",
+   "reaction P,TOT: process TOT is not curated (P,TOT: widths/attenuation; TCC: charge-changing)"
   ]
  ],
  "excluded": [
   "C0462002 (Ca_42): excluded: beta2 >= 0.16 (not an ELM target)",
-  "C0462003 (Ca_44): excluded: beta2 >= 0.16 (not an ELM target)"
+  "C0462003 (Ca_44): excluded: beta2 >= 0.16 (not an ELM target)",
+  "C1863003 (Ca_44): excluded: beta2 >= 0.16 (not an ELM target)"
  ],
  "dropped": [
   "E2041002#1 (Si_0): no stated uncertainty",
@@ -234,6 +230,8 @@
   "C1219007 (C_0): no point at or below 300 MeV",
   "C1232003 (C_0): no point at or below 300 MeV",
   "C1232007 (Pb_0): no point at or below 300 MeV",
+  "C1863002 (Ca_40): no point at or below 300 MeV",
+  "C1863004 (Ca_48): no point at or below 300 MeV",
   "C2651003 (O_0): no point at or below 300 MeV",
   "C2651009 (Pb_0): no point at or below 300 MeV",
   "O0837005 (C_12): no point at or below 300 MeV",
@@ -243,17 +241,51 @@
  "repaired": [
   "O0213009: rows with MISC = 0 kept (4 of 8)",
   "O0213010: rows with MISC = 0 kept (4 of 8)",
-  "C1862004: EXFOR codes 16O, SAMPLE says natural: recoded as natural O (file O_16)",
-  "D0356002: EXFOR codes 12C, SAMPLE says natural: recoded as natural C (file C_12)",
-  "D0356003: EXFOR codes 40Ca, SAMPLE says natural: recoded as natural Ca (file Ca_40)",
-  "O0213003: EXFOR codes 12C, SAMPLE says natural: recoded as natural C (file C_12)",
-  "O0330002: EXFOR codes 16O, SAMPLE says natural: recoded as natural O (file O_16)",
-  "O0341002: EXFOR codes 12C, SAMPLE says natural: recoded as natural C (file C_12)",
-  "O0579003: EXFOR codes 12C, SAMPLE says natural: recoded as natural C (file C_12)",
-  "O0579005: EXFOR codes 28Si, SAMPLE says natural: recoded as natural Si (file Si_28)",
-  "O0579006: EXFOR codes 40Ca, SAMPLE says natural: recoded as natural Ca (file Ca_40)"
+  "C1862002#1: EXFOR codes 12C, SAMPLE says natural: recoded as natural C (file C_0)",
+  "C1862002#2: EXFOR codes 12C, SAMPLE says natural: recoded as natural C (file C_0)",
+  "C1862004: EXFOR codes 16O, SAMPLE says natural: recoded as natural O (file O_0)",
+  "D0356002: EXFOR codes 12C, SAMPLE says natural: recoded as natural C (file C_0)",
+  "D0356003: EXFOR codes 40Ca, SAMPLE says natural: recoded as natural Ca (file Ca_0)",
+  "O0213003: EXFOR codes 12C, SAMPLE says natural: recoded as natural C (file C_0)",
+  "O0330002: EXFOR codes 16O, SAMPLE says natural: recoded as natural O (file O_0)",
+  "O0341002: EXFOR codes 12C, SAMPLE says natural: recoded as natural C (file C_0)",
+  "O0579003: EXFOR codes 12C, SAMPLE says natural: recoded as natural C (file C_0)",
+  "O0579004: EXFOR codes 16O, SAMPLE says natural: recoded as natural O (file O_0)",
+  "O0579005: EXFOR codes 28Si, SAMPLE says natural: recoded as natural Si (file Si_0)",
+  "O0579006: EXFOR codes 40Ca, SAMPLE says natural: recoded as natural Ca (file Ca_0)"
  ],
  "flagged": [
+  "A0057002 (Ar_40): isotope-coded, no composition in EXFOR: not_reviewed ()",
+  "A0057002 (Ar_40): composition unknown (EXFOR codes 40Ar and states no composition (natural abundance 0.996); not in elm_integral.ISOTOPE_CODED: unknown until its paper is read); kept, excluded by default (decision 7)",
+  "C1862002#1 (C_12): isotope-coded, no composition in EXFOR: natural (Slaus et al., PRC 12, 1093 (1975), p. 1093: 'natural targets')",
+  "C1862002#2 (C_12): isotope-coded, no composition in EXFOR: natural (Slaus et al., PRC 12, 1093 (1975), p. 1093: 'natural targets')",
+  "F1165002 (Mg_24): isotope-coded, no composition in EXFOR: not_reviewed ()",
+  "F1165002 (Mg_24): composition unknown (EXFOR codes 24Mg and states no composition (natural abundance 0.7896); not in elm_integral.ISOTOPE_CODED: unknown until its paper is read); kept, excluded by default (decision 7)",
+  "O0150002 (Ca_40): isotope-coded, no composition in EXFOR: not_reviewed ()",
+  "O0150002 (Ca_40): composition unknown (EXFOR codes 40Ca and states no composition (natural abundance 0.9694); not in elm_integral.ISOTOPE_CODED: unknown until its paper is read); kept, excluded by default (decision 7)",
+  "O0150007 (Sn_120): isotope-coded, no composition in EXFOR: not_reviewed ()",
+  "O0150007 (Sn_120): composition unknown (EXFOR codes 120Sn and states no composition (natural abundance 0.3258); not in elm_integral.ISOTOPE_CODED: unknown until its paper is read); kept, excluded by default (decision 7)",
+  "O0150008 (Pb_208): isotope-coded, no composition in EXFOR: not_reviewed ()",
+  "O0150008 (Pb_208): composition unknown (EXFOR codes 208Pb and states no composition (natural abundance 0.524); not in elm_integral.ISOTOPE_CODED: unknown until its paper is read); kept, excluded by default (decision 7)",
+  "O0247008 (C_12): isotope-coded, no composition in EXFOR: abundance (no composition in EXFOR or the paper (or the paper unavailable): kept as the coded isotope by natural abundance >= 98 % (inference: carbon / oxygen samples of natural composition))",
+  "O0247010 (O_16): isotope-coded, no composition in EXFOR: abundance (no composition in EXFOR or the paper (or the paper unavailable): kept as the coded isotope by natural abundance >= 98 % (inference: carbon / oxygen samples of natural composition))",
+  "O0340003 (C_12): isotope-coded, no composition in EXFOR: abundance (no composition in EXFOR or the paper (or the paper unavailable): kept as the coded isotope by natural abundance >= 98 % (inference: carbon / oxygen samples of natural composition))",
+  "O0341003 (Ca_40): isotope-coded, no composition in EXFOR: isotopic (Dicello et al., PRC 2, 488 (1970), p. 490: foils from ORNL, 99.97 % 40Ca)",
+  "O0368002 (C_12): isotope-coded, no composition in EXFOR: abundance (no composition in EXFOR or the paper (or the paper unavailable): kept as the coded isotope by natural abundance >= 98 % (inference: carbon / oxygen samples of natural composition))",
+  "O0369002 (C_12): isotope-coded, no composition in EXFOR: abundance (no composition in EXFOR or the paper (or the paper unavailable): kept as the coded isotope by natural abundance >= 98 % (inference: carbon / oxygen samples of natural composition))",
+  "O0475002 (C_12): isotope-coded, no composition in EXFOR: not_reviewed ()",
+  "O0475002 (C_12): composition unknown (EXFOR codes 12C and states no composition (natural abundance 0.9894); not in elm_integral.ISOTOPE_CODED: unknown until its paper is read); kept, excluded by default (decision 7)",
+  "O0579004 (O_16): isotope-coded, no composition in EXFOR: natural (EXFOR SAMPLE: 62.0 mg/cm2 SiO2 (a natural chemical form: inference that the isotopic composition is natural))",
+  "O0732002 (C_12): isotope-coded, no composition in EXFOR: not_reviewed ()",
+  "O0732002 (C_12): composition unknown (EXFOR codes 12C and states no composition (natural abundance 0.9894); not in elm_integral.ISOTOPE_CODED: unknown until its paper is read); kept, excluded by default (decision 7)",
+  "O0741003 (C_12): isotope-coded, no composition in EXFOR: not_reviewed ()",
+  "O0741003 (C_12): composition unknown (EXFOR codes 12C and states no composition (natural abundance 0.9894); not in elm_integral.ISOTOPE_CODED: unknown until its paper is read); kept, excluded by default (decision 7)",
+  "O0837005 (C_12): isotope-coded, no composition in EXFOR: not_reviewed ()",
+  "O0837005 (C_12): composition unknown (EXFOR codes 12C and states no composition (natural abundance 0.9894); not in elm_integral.ISOTOPE_CODED: unknown until its paper is read); kept, excluded by default (decision 7)",
+  "O1207002 (Ar_40): isotope-coded, no composition in EXFOR: not_reviewed ()",
+  "O1207002 (Ar_40): composition unknown (EXFOR codes 40Ar and states no composition (natural abundance 0.996); not in elm_integral.ISOTOPE_CODED: unknown until its paper is read); kept, excluded by default (decision 7)",
+  "O1946002 (C_12): isotope-coded, no composition in EXFOR: abundance (no composition in EXFOR or the paper (or the paper unavailable): kept as the coded isotope by natural abundance >= 98 % (inference: carbon / oxygen samples of natural composition))",
+  "O1947002 (C_12): isotope-coded, no composition in EXFOR: abundance (no composition in EXFOR or the paper (or the paper unavailable): kept as the coded isotope by natural abundance >= 98 % (inference: carbon / oxygen samples of natural composition))",
   "flag O0213009 (Sn-0): two Cu-absorber cuts per energy in EXFOR: the 0-absorber value kept (ROW_SELECT)",
   "flag O0213010 (Pb-0): two Cu-absorber cuts per energy in EXFOR: the 0-absorber value kept (ROW_SELECT)"
  ]

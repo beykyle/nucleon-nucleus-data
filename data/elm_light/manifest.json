@@ -3,7 +3,7 @@
     "provenance": {
         "exfor_database": "X4-2025-12-31",
         "exfor_tools_version": "1.4.dev5+g5be41a95b",
-        "x4i3_version": "1.2.4"
+        "x4i3_version": "1.2.5"
     },
     "sectors": {
         "charge_exchange": {
@@ -604,14 +604,14 @@
         },
         "neutron_total": {
             "composition_kinds": {
-                "isotopic": 38,
-                "natural": 227,
+                "isotopic": 18,
+                "natural": 254,
                 "unknown": 4
             },
-            "data_points": 75309,
+            "data_points": 125357,
             "default_use": {
-                "False": 7,
-                "True": 262
+                "False": 5,
+                "True": 271
             },
             "entries": [
                 "10012",
@@ -629,6 +629,7 @@
                 "10379",
                 "10395",
                 "10474",
+                "10791",
                 "10884",
                 "10888",
                 "10935",
@@ -699,6 +700,7 @@
                 "12839",
                 "12853",
                 "12882",
+                "12886",
                 "12916",
                 "13038",
                 "13050",
@@ -734,6 +736,7 @@
                 "20480",
                 "20504",
                 "20662",
+                "20742",
                 "20907",
                 "20909",
                 "20910",
@@ -753,7 +756,9 @@
                 "21378",
                 "21789",
                 "21864",
+                "22027",
                 "22072",
+                "22075",
                 "22117",
                 "22184",
                 "22559",
@@ -797,20 +802,25 @@
                 "16-32",
                 "16-33",
                 "16-34",
+                "16-35",
                 "18-36",
                 "18-40"
             ],
-            "measurements": 269,
+            "measurements": 276,
             "targets": [
-                "Ar-40",
+                "Ar-0",
+                "C-0",
                 "C-12",
                 "Mg-0",
                 "Mg-24",
+                "Ne-0",
                 "Ne-20",
+                "O-0",
                 "O-16",
                 "O-18",
-                "S-32",
-                "Si-28"
+                "S-0",
+                "S-34",
+                "Si-0"
             ],
             "types": [
                 "CS"
@@ -821,11 +831,13 @@
         },
         "proton_reaction": {
             "composition_kinds": {
-                "isotopic": 15,
-                "natural": 17
+                "isotopic": 12,
+                "natural": 20,
+                "unknown": 4
             },
-            "data_points": 285,
+            "data_points": 296,
             "default_use": {
+                "False": 4,
                 "True": 32
             },
             "entries": [
@@ -838,6 +850,7 @@
                 "D0533",
                 "D0534",
                 "D0536",
+                "F1165",
                 "O0081",
                 "O0213",
                 "O0247",
@@ -847,7 +860,10 @@
                 "O0341",
                 "O0368",
                 "O0369",
+                "O0475",
                 "O0579",
+                "O0732",
+                "O0741",
                 "O0743",
                 "O1946",
                 "O1947"
@@ -866,15 +882,17 @@
                 "14-30",
                 "18-40"
             ],
-            "measurements": 32,
+            "measurements": 36,
             "targets": [
                 "Ar-40",
+                "C-0",
                 "C-12",
                 "Mg-0",
                 "Mg-24",
                 "Ne-20",
+                "O-0",
                 "O-16",
-                "Si-28"
+                "Si-0"
             ],
             "types": [
                 "CS"
@@ -885,11 +903,13 @@
         },
         "proton_reaction_direct": {
             "composition_kinds": {
-                "isotopic": 15,
-                "natural": 17
+                "isotopic": 12,
+                "natural": 20,
+                "unknown": 4
             },
-            "data_points": 285,
+            "data_points": 296,
             "default_use": {
+                "False": 4,
                 "True": 32
             },
             "entries": [
@@ -902,6 +922,7 @@
                 "D0533",
                 "D0534",
                 "D0536",
+                "F1165",
                 "O0081",
                 "O0213",
                 "O0247",
@@ -911,7 +932,10 @@
                 "O0341",
                 "O0368",
                 "O0369",
+                "O0475",
                 "O0579",
+                "O0732",
+                "O0741",
                 "O0743",
                 "O1946",
                 "O1947"
@@ -930,15 +954,17 @@
                 "14-30",
                 "18-40"
             ],
-            "measurements": 32,
+            "measurements": 36,
             "targets": [
                 "Ar-40",
+                "C-0",
                 "C-12",
                 "Mg-0",
                 "Mg-24",
                 "Ne-20",
+                "O-0",
                 "O-16",
-                "Si-28"
+                "Si-0"
             ],
             "types": [
                 "CS"

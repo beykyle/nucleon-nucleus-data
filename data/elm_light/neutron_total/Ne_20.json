@@ -1,160 +1,6 @@
 [
     {
         "type": "CS",
-        "EXFORAccessionNumber": "11106003",
-        "source": "F.J.Vaughn, W.L.Imhof, et al., Physical Review 118, 683 (1960);  Data taken from the EXFOR database, file EXFOR 11106001 dated 1960, retrieved from the IAEA Nuclear Data Services website.",
-        "x_units": "MeV",
-        "y_units": "b",
-        "data": {
-            "x": [2.332, 2.604, 3.042, 3.357, 3.895, 4.552, 5.278, 6.228, 12.08, 13.54, 15.38, 17.26],
-            "y": [2.55, 1.97, 1.413, 2.895, 1.953, 1.573, 1.634, 1.32, 1.38, 1.74, 1.63, 1.4],
-            "y_err": [0.051, 0.1182, 0.08478, 0.08685, 0.039060000000000004, 0.03146, 0.03268, 0.2112, 0.2346, 0.10439999999999999, 0.1141, 0.20999999999999996],
-            "x_err": [0.011659999999999998, 0.01302, 0.01521, 0.016785, 0.097375, 0.06828, 0.052779999999999994, 0.031139999999999998, 0.0604, 0.0677, 0.07690000000000001, 0.0863],
-            "systematic_normalization_error": 0.05,
-            "energy_resolution": [0.011659999999999998, 0.01302, 0.01521, 0.016785, 0.097375, 0.06828, 0.052779999999999994, 0.031139999999999998, 0.0604, 0.0677, 0.07690000000000001, 0.0863],
-            "y_err_before_floor": [0.051, 0.1182, 0.08478, 0.08685, 0.039060000000000004, 0.03146, 0.01634, 0.2112, 0.2346, 0.10439999999999999, 0.1141, 0.20999999999999996]
-        },
-        "corpus": "elm_light",
-        "sector": "neutron_total",
-        "projectile": "neutron",
-        "target": "Ne-20",
-        "notes": ["removed 146 of 164 point(s) without an uncertainty", "measured on a natural Ne target; treated as 20Ne (natural abundance >= 90 %; composition block gives the isotopes)", "6 of 18 point(s) below 2.201 MeV removed: top of the ENDF/B-VIII.1 resolved-resonance range (2.201 MeV)", "relative error floor 2 % applied at 1 of 12 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
-        "error_roles": {
-            "DATA-ERR": "total"
-        },
-        "norm_err_source": "default 5 % (none stated)",
-        "norm_group": "11106",
-        "normalization_components": [
-            {
-                "group": "11106",
-                "fraction": 0.05,
-                "reason": "the set's normalisation",
-                "kind": "scale"
-            }
-        ],
-        "composition": {
-            "kind": "natural",
-            "isotopes": [
-                [20, 10, 0.9048],
-                [21, 10, 0.0027],
-                [22, 10, 0.0925]
-            ],
-            "fraction_err": null,
-            "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
-            "other_elements": "",
-            "note": ""
-        },
-        "digitized": false,
-        "exfor": {
-            "reaction": "N,TOT",
-            "quantity": "SIG",
-            "author": "F.J.Vaughn",
-            "year": "1960",
-            "institute": "(1USALOK)",
-            "facility": "(VDG,1USALOK)",
-            "exfor_target": "Ne-0"
-        },
-        "energy_resolution_source": "EN-RSL (full width, halved)",
-        "regions": {
-            "low_energy_limit_MeV": 2.201,
-            "smooth_min_MeV": 10.0,
-            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (2.201 MeV)",
-            "limit_details": {
-                "floor_MeV": 0.01,
-                "endf_resolved_top_MeV": 2.201,
-                "base_MeV": 2.201,
-                "boundary_MeV": null
-            },
-            "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
-        },
-        "natural_target": true,
-        "selection": {
-            "default_use": true,
-            "reasons": [],
-            "flags": [],
-            "evaluation_sets": {}
-        }
-    },
-    {
-        "type": "CS",
-        "EXFORAccessionNumber": "20202003",
-        "source": "C.P.Sikkema, Nuclear Physics 3, 375 (1957);  Data taken from the EXFOR database, file EXFOR 20202001 dated 1957, retrieved from the IAEA Nuclear Data Services website.",
-        "x_units": "MeV",
-        "y_units": "b",
-        "data": {
-            "x": [2.22, 2.24, 2.261, 2.281, 2.303, 2.325, 2.348, 2.372, 2.394, 2.418, 2.442, 2.467, 2.492, 2.518, 2.543, 2.57, 2.596, 2.623, 2.651, 2.677, 2.704, 2.731, 2.757, 2.785, 2.812, 2.839, 2.866, 2.892, 2.919, 2.945, 2.972, 2.998, 3.024, 3.049, 3.072, 3.103, 3.133, 3.162, 3.189, 3.22, 3.25, 3.28, 3.309, 3.339, 3.371, 3.398, 3.422, 3.46, 3.494],
-            "y": [1.88, 2.05, 2.15, 2.32, 2.41, 2.32, 2.55, 2.41, 2.34, 2.54, 2.68, 2.47, 1.95, 2.25, 2.67, 2.88, 2.66, 2.41, 2.1, 2.0, 2.08, 2.38, 2.23, 2.17, 2.07, 2.09, 2.25, 2.24, 2.12, 2.01, 1.93, 1.84, 1.84, 1.87, 1.88, 1.91, 2.01, 2.27, 2.36, 2.49, 3.0, 3.1, 2.9, 2.79, 2.84, 2.57, 2.32, 2.18, 2.01],
-            "y_err": [0.282, 0.30749999999999994, 0.32249999999999995, 0.348, 0.3615, 0.348, 0.38249999999999995, 0.3615, 0.351, 0.381, 0.402, 0.37050000000000005, 0.2925, 0.33749999999999997, 0.40049999999999997, 0.432, 0.399, 0.3615, 0.315, 0.3, 0.312, 0.357, 0.3345, 0.3255, 0.3105, 0.3135, 0.33749999999999997, 0.3360000000000001, 0.318, 0.30149999999999993, 0.2895, 0.276, 0.276, 0.2805, 0.282, 0.2865, 0.30149999999999993, 0.3405, 0.354, 0.37350000000000005, 0.44999999999999996, 0.46499999999999997, 0.43499999999999994, 0.41850000000000004, 0.426, 0.38549999999999995, 0.348, 0.327, 0.30149999999999993],
-            "x_err": [0.0111, 0.011200000000000002, 0.011305, 0.011405, 0.011515, 0.011625000000000002, 0.011739999999999999, 0.011859999999999999, 0.011970000000000001, 0.01209, 0.01221, 0.012335, 0.01246, 0.012589999999999999, 0.012715, 0.012849999999999999, 0.01298, 0.013115000000000002, 0.013255, 0.013385000000000001, 0.01352, 0.013654999999999999, 0.013785, 0.013925, 0.01406, 0.014195, 0.01433, 0.014459999999999999, 0.014595, 0.014724999999999999, 0.01486, 0.014990000000000002, 0.01512, 0.015245, 0.01536, 0.015515000000000001, 0.015665, 0.01581, 0.015945, 0.0161, 0.01625, 0.016399999999999998, 0.016545, 0.016695, 0.016855, 0.01699, 0.01711, 0.0173, 0.01747],
-            "y_err_sys_point": [0.282, 0.30749999999999994, 0.32249999999999995, 0.348, 0.3615, 0.348, 0.38249999999999995, 0.3615, 0.351, 0.381, 0.402, 0.37050000000000005, 0.2925, 0.33749999999999997, 0.40049999999999997, 0.432, 0.399, 0.3615, 0.315, 0.3, 0.312, 0.357, 0.3345, 0.3255, 0.3105, 0.3135, 0.33749999999999997, 0.3360000000000001, 0.318, 0.30149999999999993, 0.2895, 0.276, 0.276, 0.2805, 0.282, 0.2865, 0.30149999999999993, 0.3405, 0.354, 0.37350000000000005, 0.44999999999999996, 0.46499999999999997, 0.43499999999999994, 0.41850000000000004, 0.426, 0.38549999999999995, 0.348, 0.327, 0.30149999999999993],
-            "systematic_normalization_error": 0.05,
-            "energy_resolution": [0.0111, 0.011200000000000002, 0.011305, 0.011405, 0.011515, 0.011625000000000002, 0.011739999999999999, 0.011859999999999999, 0.011970000000000001, 0.01209, 0.01221, 0.012335, 0.01246, 0.012589999999999999, 0.012715, 0.012849999999999999, 0.01298, 0.013115000000000002, 0.013255, 0.013385000000000001, 0.01352, 0.013654999999999999, 0.013785, 0.013925, 0.01406, 0.014195, 0.01433, 0.014459999999999999, 0.014595, 0.014724999999999999, 0.01486, 0.014990000000000002, 0.01512, 0.015245, 0.01536, 0.015515000000000001, 0.015665, 0.01581, 0.015945, 0.0161, 0.01625, 0.016399999999999998, 0.016545, 0.016695, 0.016855, 0.01699, 0.01711, 0.0173, 0.01747]
-        },
-        "corpus": "elm_light",
-        "sector": "neutron_total",
-        "projectile": "neutron",
-        "target": "Ne-20",
-        "notes": ["measured on a natural Ne target; treated as 20Ne (natural abundance >= 90 %; composition block gives the isotopes)", "22 of 71 point(s) below 2.201 MeV removed: top of the ENDF/B-VIII.1 resolved-resonance range (2.201 MeV)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "the only stated error is constant: used per point (no statistical error tabulated); per-point = ERR-1; normalisation 5 % (default 5 % (none stated)); roles {ERR-1: sys_point}",
-        "error_roles": {
-            "ERR-1": "sys_point"
-        },
-        "norm_err_source": "default 5 % (none stated)",
-        "norm_group": "20202",
-        "normalization_components": [
-            {
-                "group": "20202",
-                "fraction": 0.05,
-                "reason": "the set's normalisation",
-                "kind": "scale"
-            }
-        ],
-        "composition": {
-            "kind": "natural",
-            "isotopes": [
-                [20, 10, 0.9048],
-                [21, 10, 0.0027],
-                [22, 10, 0.0925]
-            ],
-            "fraction_err": null,
-            "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
-            "other_elements": "",
-            "note": ""
-        },
-        "digitized": false,
-        "exfor": {
-            "reaction": "N,TOT",
-            "quantity": "SIG",
-            "author": "C.P.Sikkema",
-            "year": "1957",
-            "institute": "(2NEDGRN)",
-            "facility": "(CCW,2NEDGRN) Cockcroft Walton cascade generator.",
-            "exfor_target": "Ne-0"
-        },
-        "energy_resolution_source": "EN-RSL (full width, halved)",
-        "regions": {
-            "low_energy_limit_MeV": 2.201,
-            "smooth_min_MeV": 10.0,
-            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (2.201 MeV)",
-            "limit_details": {
-                "floor_MeV": 0.01,
-                "endf_resolved_top_MeV": 2.201,
-                "base_MeV": 2.201,
-                "boundary_MeV": null
-            },
-            "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
-        },
-        "natural_target": true,
-        "selection": {
-            "default_use": true,
-            "reasons": [],
-            "flags": [],
-            "evaluation_sets": {}
-        }
-    },
-    {
-        "type": "CS",
         "EXFORAccessionNumber": "20261003",
         "source": "C.P.Sikkema, Nucl. Phys. Congress, Paris 1958 , 541 (1958);  Data taken from the EXFOR database, file EXFOR 20261001 dated 1958, retrieved from the IAEA Nuclear Data Services website.",
         "x_units": "MeV",
@@ -185,18 +31,36 @@
                 "fraction": 0.05,
                 "reason": "the set's normalisation",
                 "kind": "scale"
+            },
+            {
+                "group": "20261003/self_shielding",
+                "reason": "resonance-region self-shielding: tau(E) s(E) (thickness not stated: tau = ln 2 assumed)",
+                "fraction": 0.016635532333438688,
+                "kind": "shape",
+                "form": "tabulated",
+                "E_MeV": [2.482035455024767, 3.1025443187809585],
+                "fraction_profile": [0.016635532333438688, 0.016635532333438688],
+                "zero_mean": true,
+                "thickness_atoms_per_b": null,
+                "tau_assumed": 0.6931471805599453,
+                "sign": "transmission data are biased low by the shielding; carried as a zero-mean 1-sigma mode of this size",
+                "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; elm_integral section F"
             }
         ],
         "composition": {
+            "fraction_err": null,
+            "other_elements": "",
+            "isotope_coded": {
+                "action": "unfolded",
+                "source": "EXFOR SAMPLE: 20Ne cross section derived from a natural-neon measurement and a 98.1 % 22Ne-enriched sample (Sikkema 1958); the unfolding uncertainty is not stated"
+            },
             "kind": "isotopic",
             "isotopes": [
                 [20, 10, null]
             ],
-            "fraction_err": null,
-            "source": "none stated; natural abundance of 20Ne is 0.9048 (IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes))",
-            "other_elements": "",
-            "lower_bound": 0.9048,
-            "note": "EXFOR codes 20Ne and states no composition; natural or enriched, the sample is at least 90.5% 20Ne, so isotopic by the >= 90% rule (decision 7)"
+            "source": "EXFOR SAMPLE: 20Ne cross section derived from a natural-neon measurement and a 98.1 % 22Ne-enriched sample (Sikkema 1958); the unfolding uncertainty is not stated",
+            "note": "isotope-coded, composition not stated; kept as 20Ne: EXFOR SAMPLE: 20Ne cross section derived from a natural-neon measurement and a 98.1 % 22Ne-enriched sample (Sikkema 1958); the unfolding uncertainty is not stated",
+            "composition_corrected_by_authors": null
         },
         "digitized": false,
         "exfor": {
@@ -217,14 +81,20 @@
                 "floor_MeV": 0.01,
                 "endf_resolved_top_MeV": 2.201,
                 "base_MeV": 2.201,
-                "boundary_MeV": null
+                "boundary_MeV": null,
+                "fluctuation_threshold": 0.25
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+        },
+        "sample_thickness": {
+            "atoms_per_b": null,
+            "all_atoms_per_b": [],
+            "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
         "selection": {
             "default_use": true,
             "reasons": [],
-            "flags": [],
+            "flags": ["isotope_coded_no_stated_composition: unfolded (EXFOR SAMPLE: 20Ne cross section derived from a natural-neon measurement and a 98.1 % 22Ne-enriched sample (Sikkema 1958); the unfolding uncertainty is not stated); docs/S4_ISOTOPE_CODED_REPORT.md"],
             "evaluation_sets": {}
         }
     }
