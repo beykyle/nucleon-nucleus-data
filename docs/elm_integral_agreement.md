@@ -63,12 +63,14 @@ Target changes against previous main (0):
 
 none
 
-Sets in previous main now excluded by default (4):
+Sets in previous main now excluded by default (6):
 
 | subentry | new_target | new_default_use | excluded_why |
 |---|---|---|---|
 | 11370002 | O-18 | False | composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION) |
-| 13569012 | Zr-90 | False | composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION) |
+| 13569012 | Zr-90 | holdout_only | Finlay et al. 1993 90Zr (ZrO2): renormalised by -2.5 % to ENDF/B-VI and composition unknown: kept out of training; hold-out, shape only, 3 % normalisation (review C); composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION) |
+| 14661009 | O-18 | False | Pruitt 2020 O from H2O - H (and 18O from H2 18O): -4 to -5 % vs Finlay 13569005 at 20-100 MeV (median local ratio, common energies: 5-20 MeV 0.941, 20-100 MeV 0.962, 100-300 MeV 0.951; review C: -4.8 % overall, -3.8 % at 20-100 MeV, -6.0 % pooled vs the 16O members), more than the paper's 2-3 % H-su |
+| 14661010 | O-16 | False | Pruitt 2020 O from H2O - H (and 18O from H2 18O): -4 to -5 % vs Finlay 13569005 at 20-100 MeV (median local ratio, common energies: 5-20 MeV 0.941, 20-100 MeV 0.962, 100-300 MeV 0.951; review C: -4.8 % overall, -3.8 % at 20-100 MeV, -6.0 % pooled vs the 16O members), more than the paper's 2-3 % H-su |
 | 20907022 | O-18 | False | composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION) |
 | 21171004 | O-18 | False | composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION) |
 
@@ -128,7 +130,7 @@ Sets in stage-1 heavy 6f9ace3 now excluded by default (1):
 
 | subentry | new_target | new_default_use | excluded_why |
 |---|---|---|---|
-| 13569012 | Zr-90 | False | composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION) |
+| 13569012 | Zr-90 | holdout_only | Finlay et al. 1993 90Zr (ZrO2): renormalised by -2.5 % to ENDF/B-VI and composition unknown: kept out of training; hold-out, shape only, 3 % normalisation (review C); composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION) |
 
 ### Against stage-1 light c149506: in both 206, new 397, removed 37; 1 common sets with values changed at matched energies
 
@@ -136,11 +138,13 @@ Target changes against stage-1 light c149506 (0):
 
 none
 
-Sets in stage-1 light c149506 now excluded by default (3):
+Sets in stage-1 light c149506 now excluded by default (5):
 
 | subentry | new_target | new_default_use | excluded_why |
 |---|---|---|---|
 | 11370002 | O-18 | False | composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION) |
+| 14661009 | O-18 | False | Pruitt 2020 O from H2O - H (and 18O from H2 18O): -4 to -5 % vs Finlay 13569005 at 20-100 MeV (median local ratio, common energies: 5-20 MeV 0.941, 20-100 MeV 0.962, 100-300 MeV 0.951; review C: -4.8 % overall, -3.8 % at 20-100 MeV, -6.0 % pooled vs the 16O members), more than the paper's 2-3 % H-su |
+| 14661010 | O-16 | False | Pruitt 2020 O from H2O - H (and 18O from H2 18O): -4 to -5 % vs Finlay 13569005 at 20-100 MeV (median local ratio, common energies: 5-20 MeV 0.941, 20-100 MeV 0.962, 100-300 MeV 0.951; review C: -4.8 % overall, -3.8 % at 20-100 MeV, -6.0 % pooled vs the 16O members), more than the paper's 2-3 % H-su |
 | 20907022 | O-18 | False | composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION) |
 | 21171004 | O-18 | False | composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION) |
 

@@ -370,8 +370,9 @@
             },
             "data_points": 252906,
             "default_use": {
-                "False": 35,
-                "True": 301
+                "False": 34,
+                "True": 301,
+                "holdout_only": 1
             },
             "entries": [
                 "10007",

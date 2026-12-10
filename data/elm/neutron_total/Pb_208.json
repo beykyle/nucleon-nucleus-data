@@ -29,7 +29,8 @@
             {
                 "group": "10047",
                 "fraction": 0.05,
-                "reason": "the set's normalisation"
+                "reason": "the set's normalisation",
+                "kind": "scale"
             }
         ],
         "composition": {
@@ -74,9 +75,10 @@
         },
         "selection": {
             "default_use": true,
-            "reasons": [],
+            "reasons": ["208Pb 10 keV-1.5 MeV not used by default (review C): at I = 0.5 MeV the two ORELA sets (13735002, 13732002) still differ by 23 % at 0.51 MeV, 8 % at 1 MeV, 4 % at 1.5 MeV; interim until the I(E) = f E diagnostic"],
             "flags": [],
-            "evaluation_sets": {}
+            "evaluation_sets": {},
+            "default_use_e_range_MeV": [1.5, null]
         }
     },
     {
@@ -109,7 +111,8 @@
             {
                 "group": "12191",
                 "fraction": 0.030000000000000002,
-                "reason": "the set's normalisation"
+                "reason": "the set's normalisation",
+                "kind": "scale"
             }
         ],
         "composition": {
@@ -151,9 +154,10 @@
         },
         "selection": {
             "default_use": false,
-            "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)"],
+            "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)", "208Pb 10 keV-1.5 MeV not used by default (review C): at I = 0.5 MeV the two ORELA sets (13735002, 13732002) still differ by 23 % at 0.51 MeV, 8 % at 1 MeV, 4 % at 1.5 MeV; interim until the I(E) = f E diagnostic"],
             "flags": [],
-            "evaluation_sets": {}
+            "evaluation_sets": {},
+            "default_use_e_range_MeV": [1.5, null]
         }
     },
     {
@@ -186,7 +190,8 @@
             {
                 "group": "12215",
                 "fraction": 0.05,
-                "reason": "the set's normalisation"
+                "reason": "the set's normalisation",
+                "kind": "scale"
             }
         ],
         "composition": {
@@ -231,9 +236,10 @@
         },
         "selection": {
             "default_use": true,
-            "reasons": [],
+            "reasons": ["208Pb 10 keV-1.5 MeV not used by default (review C): at I = 0.5 MeV the two ORELA sets (13735002, 13732002) still differ by 23 % at 0.51 MeV, 8 % at 1 MeV, 4 % at 1.5 MeV; interim until the I(E) = f E diagnostic"],
             "flags": [],
-            "evaluation_sets": {}
+            "evaluation_sets": {},
+            "default_use_e_range_MeV": [1.5, null]
         }
     },
     {
@@ -266,7 +272,8 @@
             {
                 "group": "13569/Pb_208",
                 "fraction": 0.005099019513592785,
-                "reason": "the set's normalisation"
+                "reason": "the set's normalisation",
+                "kind": "scale"
             }
         ],
         "composition": {
@@ -309,9 +316,10 @@
         },
         "selection": {
             "default_use": true,
-            "reasons": [],
+            "reasons": ["208Pb 10 keV-1.5 MeV not used by default (review C): at I = 0.5 MeV the two ORELA sets (13735002, 13732002) still differ by 23 % at 0.51 MeV, 8 % at 1 MeV, 4 % at 1.5 MeV; interim until the I(E) = f E diagnostic"],
             "flags": ["208Pb by the difference of matched R206 and R208 + natural-Pb samples (COMPOSITION_OVERRIDES); DATA-ERR is 0.008-0.03 % of the value, implausibly small for a difference measurement (review B item 8): the 0.5 % normalisation and the evaluation's statistical floor dominate"],
-            "evaluation_sets": {}
+            "evaluation_sets": {},
+            "default_use_e_range_MeV": [1.5, null]
         }
     },
     {
@@ -342,7 +350,8 @@
             {
                 "group": "13732",
                 "fraction": 0.05000999900019995,
-                "reason": "default 5 % (none stated) (+) 0.1 % composition: <= 1 % other Pb isotopes (natPb / 208Pb corpus ratio, elm_integral note)"
+                "reason": "default 5 % (none stated) (+) 0.1 % composition: <= 1 % other Pb isotopes (natPb / 208Pb corpus ratio, elm_integral note)",
+                "kind": "scale"
             }
         ],
         "composition": {
@@ -386,9 +395,10 @@
         },
         "selection": {
             "default_use": true,
-            "reasons": [],
+            "reasons": ["208Pb 10 keV-1.5 MeV not used by default (review C): at I = 0.5 MeV the two ORELA sets (13735002, 13732002) still differ by 23 % at 0.51 MeV, 8 % at 1 MeV, 4 % at 1.5 MeV; interim until the I(E) = f E diagnostic"],
             "flags": ["assumed_enrichment: ORNL isotope-program 208Pb sample, enrichment not stated: assumed >= 99 % 208Pb (Kyle 12-10); composition systematic 0.1 % in the normalisation (COMPOSITION_NORM)"],
-            "evaluation_sets": {}
+            "evaluation_sets": {},
+            "default_use_e_range_MeV": [1.5, null]
         }
     },
     {
@@ -419,7 +429,8 @@
             {
                 "group": "13735",
                 "fraction": 0.05000999900019995,
-                "reason": "default 5 % (none stated) (+) 0.1 % composition: <= 1 % other Pb isotopes (natPb / 208Pb corpus ratio, elm_integral note)"
+                "reason": "default 5 % (none stated) (+) 0.1 % composition: <= 1 % other Pb isotopes (natPb / 208Pb corpus ratio, elm_integral note)",
+                "kind": "scale"
             }
         ],
         "composition": {
@@ -463,9 +474,10 @@
         },
         "selection": {
             "default_use": true,
-            "reasons": [],
+            "reasons": ["208Pb 10 keV-1.5 MeV not used by default (review C): at I = 0.5 MeV the two ORELA sets (13735002, 13732002) still differ by 23 % at 0.51 MeV, 8 % at 1 MeV, 4 % at 1.5 MeV; interim until the I(E) = f E diagnostic"],
             "flags": ["assumed_enrichment: ORNL isotope-program 208Pb sample, enrichment not stated: assumed >= 99 % 208Pb (Kyle 12-10); composition systematic 0.1 % in the normalisation (COMPOSITION_NORM)"],
-            "evaluation_sets": {}
+            "evaluation_sets": {},
+            "default_use_e_range_MeV": [1.5, null]
         }
     },
     {
@@ -496,7 +508,8 @@
             {
                 "group": "23123",
                 "fraction": 0.05,
-                "reason": "the set's normalisation"
+                "reason": "the set's normalisation",
+                "kind": "scale"
             }
         ],
         "composition": {
@@ -538,9 +551,10 @@
         },
         "selection": {
             "default_use": false,
-            "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)"],
+            "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)", "208Pb 10 keV-1.5 MeV not used by default (review C): at I = 0.5 MeV the two ORELA sets (13735002, 13732002) still differ by 23 % at 0.51 MeV, 8 % at 1 MeV, 4 % at 1.5 MeV; interim until the I(E) = f E diagnostic"],
             "flags": [],
-            "evaluation_sets": {}
+            "evaluation_sets": {},
+            "default_use_e_range_MeV": [1.5, null]
         }
     },
     {
@@ -576,7 +590,8 @@
             {
                 "group": "40075",
                 "fraction": 0.05,
-                "reason": "the set's normalisation"
+                "reason": "the set's normalisation",
+                "kind": "scale"
             }
         ],
         "composition": {
@@ -619,9 +634,10 @@
         },
         "selection": {
             "default_use": false,
-            "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)"],
+            "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)", "208Pb 10 keV-1.5 MeV not used by default (review C): at I = 0.5 MeV the two ORELA sets (13735002, 13732002) still differ by 23 % at 0.51 MeV, 8 % at 1 MeV, 4 % at 1.5 MeV; interim until the I(E) = f E diagnostic"],
             "flags": [],
-            "evaluation_sets": {}
+            "evaluation_sets": {},
+            "default_use_e_range_MeV": [1.5, null]
         }
     },
     {
@@ -653,7 +669,8 @@
             {
                 "group": "40813",
                 "fraction": 0.05,
-                "reason": "the set's normalisation"
+                "reason": "the set's normalisation",
+                "kind": "scale"
             }
         ],
         "composition": {
@@ -695,9 +712,10 @@
         },
         "selection": {
             "default_use": true,
-            "reasons": [],
+            "reasons": ["208Pb 10 keV-1.5 MeV not used by default (review C): at I = 0.5 MeV the two ORELA sets (13735002, 13732002) still differ by 23 % at 0.51 MeV, 8 % at 1 MeV, 4 % at 1.5 MeV; interim until the I(E) = f E diagnostic"],
             "flags": [],
-            "evaluation_sets": {}
+            "evaluation_sets": {},
+            "default_use_e_range_MeV": [1.5, null]
         }
     },
     {
@@ -731,7 +749,8 @@
             {
                 "group": "41307",
                 "fraction": 0.05,
-                "reason": "the set's normalisation"
+                "reason": "the set's normalisation",
+                "kind": "scale"
             }
         ],
         "composition": {
@@ -774,9 +793,10 @@
         },
         "selection": {
             "default_use": false,
-            "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)"],
+            "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)", "208Pb 10 keV-1.5 MeV not used by default (review C): at I = 0.5 MeV the two ORELA sets (13735002, 13732002) still differ by 23 % at 0.51 MeV, 8 % at 1 MeV, 4 % at 1.5 MeV; interim until the I(E) = f E diagnostic"],
             "flags": [],
-            "evaluation_sets": {}
+            "evaluation_sets": {},
+            "default_use_e_range_MeV": [1.5, null]
         }
     },
     {
@@ -810,7 +830,8 @@
             {
                 "group": "41307",
                 "fraction": 0.05,
-                "reason": "the set's normalisation"
+                "reason": "the set's normalisation",
+                "kind": "scale"
             }
         ],
         "composition": {
@@ -853,9 +874,10 @@
         },
         "selection": {
             "default_use": false,
-            "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)"],
+            "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)", "208Pb 10 keV-1.5 MeV not used by default (review C): at I = 0.5 MeV the two ORELA sets (13735002, 13732002) still differ by 23 % at 0.51 MeV, 8 % at 1 MeV, 4 % at 1.5 MeV; interim until the I(E) = f E diagnostic"],
             "flags": [],
-            "evaluation_sets": {}
+            "evaluation_sets": {},
+            "default_use_e_range_MeV": [1.5, null]
         }
     },
     {
@@ -887,7 +909,8 @@
             {
                 "group": "41348",
                 "fraction": 0.05,
-                "reason": "the set's normalisation"
+                "reason": "the set's normalisation",
+                "kind": "scale"
             }
         ],
         "composition": {
@@ -929,9 +952,10 @@
         },
         "selection": {
             "default_use": true,
-            "reasons": [],
+            "reasons": ["208Pb 10 keV-1.5 MeV not used by default (review C): at I = 0.5 MeV the two ORELA sets (13735002, 13732002) still differ by 23 % at 0.51 MeV, 8 % at 1 MeV, 4 % at 1.5 MeV; interim until the I(E) = f E diagnostic"],
             "flags": [],
-            "evaluation_sets": {}
+            "evaluation_sets": {},
+            "default_use_e_range_MeV": [1.5, null]
         }
     },
     {
@@ -963,7 +987,8 @@
             {
                 "group": "41382",
                 "fraction": 0.05,
-                "reason": "the set's normalisation"
+                "reason": "the set's normalisation",
+                "kind": "scale"
             }
         ],
         "composition": {
@@ -1005,9 +1030,10 @@
         },
         "selection": {
             "default_use": false,
-            "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)"],
+            "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)", "208Pb 10 keV-1.5 MeV not used by default (review C): at I = 0.5 MeV the two ORELA sets (13735002, 13732002) still differ by 23 % at 0.51 MeV, 8 % at 1 MeV, 4 % at 1.5 MeV; interim until the I(E) = f E diagnostic"],
             "flags": [],
-            "evaluation_sets": {}
+            "evaluation_sets": {},
+            "default_use_e_range_MeV": [1.5, null]
         }
     },
     {
@@ -1040,7 +1066,8 @@
             {
                 "group": "41517",
                 "fraction": 0.01,
-                "reason": "the set's normalisation"
+                "reason": "the set's normalisation",
+                "kind": "scale"
             }
         ],
         "composition": {
@@ -1082,9 +1109,10 @@
         },
         "selection": {
             "default_use": false,
-            "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)"],
+            "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)", "208Pb 10 keV-1.5 MeV not used by default (review C): at I = 0.5 MeV the two ORELA sets (13735002, 13732002) still differ by 23 % at 0.51 MeV, 8 % at 1 MeV, 4 % at 1.5 MeV; interim until the I(E) = f E diagnostic"],
             "flags": [],
-            "evaluation_sets": {}
+            "evaluation_sets": {},
+            "default_use_e_range_MeV": [1.5, null]
         }
     }
 ]

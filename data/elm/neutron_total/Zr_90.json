@@ -28,7 +28,8 @@
             {
                 "group": "10225",
                 "fraction": 0.05,
-                "reason": "the set's normalisation"
+                "reason": "the set's normalisation",
+                "kind": "scale"
             }
         ],
         "composition": {
@@ -104,7 +105,8 @@
             {
                 "group": "10225",
                 "fraction": 0.05,
-                "reason": "the set's normalisation"
+                "reason": "the set's normalisation",
+                "kind": "scale"
             }
         ],
         "composition": {
@@ -181,7 +183,8 @@
             {
                 "group": "10338",
                 "fraction": 0.05,
-                "reason": "the set's normalisation"
+                "reason": "the set's normalisation",
+                "kind": "scale"
             }
         ],
         "composition": {
@@ -258,7 +261,8 @@
             {
                 "group": "10468",
                 "fraction": 0.03,
-                "reason": "the set's normalisation"
+                "reason": "the set's normalisation",
+                "kind": "scale"
             }
         ],
         "composition": {
@@ -338,7 +342,8 @@
             {
                 "group": "11452",
                 "fraction": 0.05,
-                "reason": "the set's normalisation"
+                "reason": "the set's normalisation",
+                "kind": "scale"
             }
         ],
         "composition": {
@@ -414,7 +419,8 @@
             {
                 "group": "11876",
                 "fraction": 0.2,
-                "reason": "the set's normalisation"
+                "reason": "the set's normalisation",
+                "kind": "scale"
             }
         ],
         "composition": {
@@ -481,17 +487,18 @@
         "projectile": "neutron",
         "target": "Zr-90",
         "notes": ["70 of 474 point(s) above 300 MeV removed", "relative error floor 2 % applied at 404 of 404 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = DATA-ERR; normalisation 3 % (author: EXFOR ERR-ANALYS (13569012): 'NORMALIZATION UNCERTAINTY IS <3%'); roles {DATA-ERR: stat}",
+        "error_model": "per-point = DATA-ERR; normalisation 3 % (author: Finlay et al., PRC 47, 237 (1993), p. 241: renormalised cases (Ca, Zr, N) carry a 3 % normalisation uncertainty); roles {DATA-ERR: stat}",
         "error_roles": {
             "DATA-ERR": "stat"
         },
-        "norm_err_source": "author: EXFOR ERR-ANALYS (13569012): 'NORMALIZATION UNCERTAINTY IS <3%'",
+        "norm_err_source": "author: Finlay et al., PRC 47, 237 (1993), p. 241: renormalised cases (Ca, Zr, N) carry a 3 % normalisation uncertainty",
         "norm_group": "13569/Zr_90",
         "normalization_components": [
             {
                 "group": "13569/Zr_90",
                 "fraction": 0.03,
-                "reason": "the set's normalisation"
+                "reason": "the set's normalisation",
+                "kind": "scale"
             }
         ],
         "composition": {
@@ -533,10 +540,11 @@
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
         "selection": {
-            "default_use": false,
-            "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)"],
+            "default_use": "holdout_only",
+            "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)", "Finlay et al. 1993 90Zr (ZrO2): renormalised by -2.5 % to ENDF/B-VI and composition unknown: kept out of training; hold-out, shape only, 3 % normalisation (review C)"],
             "flags": [],
-            "evaluation_sets": {}
+            "evaluation_sets": {},
+            "shape_only": true
         }
     },
     {
@@ -567,7 +575,8 @@
             {
                 "group": "13736",
                 "fraction": 0.05,
-                "reason": "the set's normalisation"
+                "reason": "the set's normalisation",
+                "kind": "scale"
             }
         ],
         "composition": {
@@ -642,7 +651,8 @@
             {
                 "group": "13736",
                 "fraction": 0.05,
-                "reason": "the set's normalisation"
+                "reason": "the set's normalisation",
+                "kind": "scale"
             }
         ],
         "composition": {
@@ -717,7 +727,8 @@
             {
                 "group": "40617",
                 "fraction": 0.05,
-                "reason": "the set's normalisation"
+                "reason": "the set's normalisation",
+                "kind": "scale"
             }
         ],
         "composition": {
@@ -791,7 +802,8 @@
             {
                 "group": "40935",
                 "fraction": 0.05,
-                "reason": "the set's normalisation"
+                "reason": "the set's normalisation",
+                "kind": "scale"
             }
         ],
         "composition": {
