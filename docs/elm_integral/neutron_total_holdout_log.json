@@ -716,6 +716,11 @@
    "quantity SIG,AV: an average over an energy interval or spectrum (SIG,AV), not the cross section at an energy"
   ],
   [
+   "11671013",
+   "Th_232",
+   "not in the x4i3 index and its .x4 file does not parse (BrokenNumberError: 'Badly formatted number: \"\\'.        1.\\'\"'); found by the raw-file search (design section 9 step 5), to report to x4i3 / the NRDC"
+  ],
+  [
    "11671014",
    "Th_232",
    "not in the x4i3 index and its .x4 file does not parse (BrokenNumberError: 'Badly formatted number: \"\\'.        1.\\'\"'); found by the raw-file search (design section 9 step 5), to report to x4i3 / the NRDC"
@@ -734,6 +739,16 @@
    "11671021",
    "Th_232",
    "not in the x4i3 index and its .x4 file does not parse (BrokenNumberError: 'Badly formatted number: \"\\'.        1.\\'\"'); found by the raw-file search (design section 9 step 5), to report to x4i3 / the NRDC"
+  ],
+  [
+   "23755008",
+   "U_0",
+   "not in the x4i3 index and its .x4 file does not parse (BrokenNumberError: 'Badly formatted number: \"\\'2-2.0094E-0\\'\"'); found by the raw-file search (design section 9 step 5), to report to x4i3 / the NRDC"
+  ],
+  [
+   "V1002559",
+   "Th_232",
+   "not in the x4i3 index and its .x4 file does not parse (BrokenNumberError: 'Badly formatted number: \"\\'V       0.0\\'\"'); found by the raw-file search (design section 9 step 5), to report to x4i3 / the NRDC"
   ]
  ],
  "excluded": [

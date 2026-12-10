@@ -24,6 +24,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "10012",
+        "normalization_components": [
+            {
+                "group": "10012",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -52,7 +59,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (1.75 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "D0_eV": 332000.0,
                 "level_spacing_MeV": 33.199999999999996,
                 "endf_resolved_top_MeV": 1.75,
@@ -66,7 +73,13 @@
             "default_use": true,
             "reasons": [],
             "flags": [],
-            "evaluation_sets": {}
+            "evaluation_sets": {
+                "28Si-sigtot-evaluation-2026-12-10": {
+                    "status": "not_selected",
+                    "e_range_MeV": null,
+                    "reason": "not in 28Si-sigtot-evaluation-2026-12-10"
+                }
+            }
         }
     },
     {
@@ -95,6 +108,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "10047",
+        "normalization_components": [
+            {
+                "group": "10047",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -123,7 +143,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (1.75 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "D0_eV": 332000.0,
                 "level_spacing_MeV": 33.199999999999996,
                 "endf_resolved_top_MeV": 1.75,
@@ -137,7 +157,13 @@
             "default_use": true,
             "reasons": [],
             "flags": [],
-            "evaluation_sets": {}
+            "evaluation_sets": {
+                "28Si-sigtot-evaluation-2026-12-10": {
+                    "status": "not_selected",
+                    "e_range_MeV": null,
+                    "reason": "not in 28Si-sigtot-evaluation-2026-12-10"
+                }
+            }
         }
     },
     {
@@ -165,6 +191,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "10070",
+        "normalization_components": [
+            {
+                "group": "10070",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -192,7 +225,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (1.75 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "D0_eV": 332000.0,
                 "level_spacing_MeV": 33.199999999999996,
                 "endf_resolved_top_MeV": 1.75,
@@ -206,7 +239,13 @@
             "default_use": true,
             "reasons": [],
             "flags": [],
-            "evaluation_sets": {}
+            "evaluation_sets": {
+                "28Si-sigtot-evaluation-2026-12-10": {
+                    "status": "member",
+                    "e_range_MeV": null,
+                    "reason": "Schwartz et al. 1971 (NBS): +0.6 %"
+                }
+            }
         }
     },
     {
@@ -233,6 +272,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "10230",
+        "normalization_components": [
+            {
+                "group": "10230",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -260,7 +306,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (1.75 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "D0_eV": 332000.0,
                 "level_spacing_MeV": 33.199999999999996,
                 "endf_resolved_top_MeV": 1.75,
@@ -274,7 +320,13 @@
             "default_use": true,
             "reasons": [],
             "flags": [],
-            "evaluation_sets": {}
+            "evaluation_sets": {
+                "28Si-sigtot-evaluation-2026-12-10": {
+                    "status": "not_selected",
+                    "e_range_MeV": null,
+                    "reason": "not in 28Si-sigtot-evaluation-2026-12-10"
+                }
+            }
         }
     },
     {
@@ -302,6 +354,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "10377",
+        "normalization_components": [
+            {
+                "group": "10377",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -329,7 +388,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (1.75 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "D0_eV": 332000.0,
                 "level_spacing_MeV": 33.199999999999996,
                 "endf_resolved_top_MeV": 1.75,
@@ -343,7 +402,13 @@
             "default_use": true,
             "reasons": [],
             "flags": [],
-            "evaluation_sets": {}
+            "evaluation_sets": {
+                "28Si-sigtot-evaluation-2026-12-10": {
+                    "status": "not_selected",
+                    "e_range_MeV": null,
+                    "reason": "not in 28Si-sigtot-evaluation-2026-12-10"
+                }
+            }
         }
     },
     {
@@ -372,6 +437,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "11060",
+        "normalization_components": [
+            {
+                "group": "11060",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -400,7 +472,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (1.75 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "D0_eV": 332000.0,
                 "level_spacing_MeV": 33.199999999999996,
                 "endf_resolved_top_MeV": 1.75,
@@ -414,7 +486,13 @@
             "default_use": true,
             "reasons": [],
             "flags": [],
-            "evaluation_sets": {}
+            "evaluation_sets": {
+                "28Si-sigtot-evaluation-2026-12-10": {
+                    "status": "not_selected",
+                    "e_range_MeV": null,
+                    "reason": "not in 28Si-sigtot-evaluation-2026-12-10"
+                }
+            }
         }
     },
     {
@@ -442,6 +520,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "11068",
+        "normalization_components": [
+            {
+                "group": "11068",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -470,7 +555,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (1.75 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "D0_eV": 332000.0,
                 "level_spacing_MeV": 33.199999999999996,
                 "endf_resolved_top_MeV": 1.75,
@@ -484,7 +569,13 @@
             "default_use": true,
             "reasons": [],
             "flags": [],
-            "evaluation_sets": {}
+            "evaluation_sets": {
+                "28Si-sigtot-evaluation-2026-12-10": {
+                    "status": "not_selected",
+                    "e_range_MeV": null,
+                    "reason": "not in 28Si-sigtot-evaluation-2026-12-10"
+                }
+            }
         }
     },
     {
@@ -511,6 +602,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "11088",
+        "normalization_components": [
+            {
+                "group": "11088",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -538,7 +636,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (1.75 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "D0_eV": 332000.0,
                 "level_spacing_MeV": 33.199999999999996,
                 "endf_resolved_top_MeV": 1.75,
@@ -552,7 +650,13 @@
             "default_use": true,
             "reasons": [],
             "flags": [],
-            "evaluation_sets": {}
+            "evaluation_sets": {
+                "28Si-sigtot-evaluation-2026-12-10": {
+                    "status": "not_selected",
+                    "e_range_MeV": null,
+                    "reason": "not in 28Si-sigtot-evaluation-2026-12-10"
+                }
+            }
         }
     },
     {
@@ -581,6 +685,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "11108",
+        "normalization_components": [
+            {
+                "group": "11108",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -609,7 +720,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (1.75 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "D0_eV": 332000.0,
                 "level_spacing_MeV": 33.199999999999996,
                 "endf_resolved_top_MeV": 1.75,
@@ -623,7 +734,13 @@
             "default_use": true,
             "reasons": [],
             "flags": [],
-            "evaluation_sets": {}
+            "evaluation_sets": {
+                "28Si-sigtot-evaluation-2026-12-10": {
+                    "status": "not_selected",
+                    "e_range_MeV": null,
+                    "reason": "not in 28Si-sigtot-evaluation-2026-12-10"
+                }
+            }
         }
     },
     {
@@ -651,6 +768,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "11136",
+        "normalization_components": [
+            {
+                "group": "11136",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -679,7 +803,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (1.75 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "D0_eV": 332000.0,
                 "level_spacing_MeV": 33.199999999999996,
                 "endf_resolved_top_MeV": 1.75,
@@ -693,7 +817,13 @@
             "default_use": true,
             "reasons": [],
             "flags": [],
-            "evaluation_sets": {}
+            "evaluation_sets": {
+                "28Si-sigtot-evaluation-2026-12-10": {
+                    "status": "not_selected",
+                    "e_range_MeV": null,
+                    "reason": "not in 28Si-sigtot-evaluation-2026-12-10"
+                }
+            }
         }
     },
     {
@@ -723,6 +853,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "11497",
+        "normalization_components": [
+            {
+                "group": "11497",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -740,7 +877,7 @@
             "reaction": "N,TOT",
             "quantity": "SIG",
             "author": "A.D.CARLSON",
-            "year": "1965",
+            "year": "1967",
             "institute": "(1USAWIS)",
             "facility": "",
             "exfor_target": "Si-0"
@@ -751,7 +888,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (1.75 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "D0_eV": 332000.0,
                 "level_spacing_MeV": 33.199999999999996,
                 "endf_resolved_top_MeV": 1.75,
@@ -765,7 +902,13 @@
             "default_use": true,
             "reasons": [],
             "flags": [],
-            "evaluation_sets": {}
+            "evaluation_sets": {
+                "28Si-sigtot-evaluation-2026-12-10": {
+                    "status": "not_selected",
+                    "e_range_MeV": null,
+                    "reason": "not in 28Si-sigtot-evaluation-2026-12-10"
+                }
+            }
         }
     },
     {
@@ -793,6 +936,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "12524",
+        "normalization_components": [
+            {
+                "group": "12524",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -821,7 +971,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (1.75 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "D0_eV": 332000.0,
                 "level_spacing_MeV": 33.199999999999996,
                 "endf_resolved_top_MeV": 1.75,
@@ -835,7 +985,13 @@
             "default_use": true,
             "reasons": [],
             "flags": [],
-            "evaluation_sets": {}
+            "evaluation_sets": {
+                "28Si-sigtot-evaluation-2026-12-10": {
+                    "status": "not_selected",
+                    "e_range_MeV": null,
+                    "reason": "not in 28Si-sigtot-evaluation-2026-12-10"
+                }
+            }
         }
     },
     {
@@ -863,6 +1019,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "12524",
+        "normalization_components": [
+            {
+                "group": "12524",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -891,7 +1054,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (1.75 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "D0_eV": 332000.0,
                 "level_spacing_MeV": 33.199999999999996,
                 "endf_resolved_top_MeV": 1.75,
@@ -905,7 +1068,13 @@
             "default_use": true,
             "reasons": [],
             "flags": [],
-            "evaluation_sets": {}
+            "evaluation_sets": {
+                "28Si-sigtot-evaluation-2026-12-10": {
+                    "status": "not_selected",
+                    "e_range_MeV": null,
+                    "reason": "not in 28Si-sigtot-evaluation-2026-12-10"
+                }
+            }
         }
     },
     {
@@ -932,6 +1101,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "12882",
+        "normalization_components": [
+            {
+                "group": "12882",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -959,7 +1135,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (1.75 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "D0_eV": 332000.0,
                 "level_spacing_MeV": 33.199999999999996,
                 "endf_resolved_top_MeV": 1.75,
@@ -973,7 +1149,13 @@
             "default_use": true,
             "reasons": [],
             "flags": [],
-            "evaluation_sets": {}
+            "evaluation_sets": {
+                "28Si-sigtot-evaluation-2026-12-10": {
+                    "status": "member",
+                    "e_range_MeV": null,
+                    "reason": "Larson et al. 1980 (ORELA): +1.4 % vs Finlay"
+                }
+            }
         }
     },
     {
@@ -1002,6 +1184,13 @@
         },
         "norm_err_source": "author: EXFOR ERR-ANALYS (13569009): 'NORMALIZATION UNCERTAINTY IS <0.5%'",
         "norm_group": "13569/Si_0",
+        "normalization_components": [
+            {
+                "group": "13569/Si_0",
+                "fraction": 0.005,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -1030,7 +1219,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (1.75 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "D0_eV": 332000.0,
                 "level_spacing_MeV": 33.199999999999996,
                 "endf_resolved_top_MeV": 1.75,
@@ -1044,7 +1233,13 @@
             "default_use": true,
             "reasons": [],
             "flags": [],
-            "evaluation_sets": {}
+            "evaluation_sets": {
+                "28Si-sigtot-evaluation-2026-12-10": {
+                    "status": "member",
+                    "e_range_MeV": null,
+                    "reason": "Finlay et al. 1993 (LANSCE/WNR): reference"
+                }
+            }
         }
     },
     {
@@ -1071,6 +1266,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "13766",
+        "normalization_components": [
+            {
+                "group": "13766",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -1098,7 +1300,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (1.75 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "D0_eV": 332000.0,
                 "level_spacing_MeV": 33.199999999999996,
                 "endf_resolved_top_MeV": 1.75,
@@ -1112,7 +1314,13 @@
             "default_use": true,
             "reasons": [],
             "flags": ["duplicate 14203002 (identical values) dropped; this one kept"],
-            "evaluation_sets": {}
+            "evaluation_sets": {
+                "28Si-sigtot-evaluation-2026-12-10": {
+                    "status": "member",
+                    "e_range_MeV": null,
+                    "reason": "Harvey et al. 1977 (ORELA): -0.1 %"
+                }
+            }
         }
     },
     {
@@ -1139,6 +1347,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "13766",
+        "normalization_components": [
+            {
+                "group": "13766",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -1166,7 +1381,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (1.75 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "D0_eV": 332000.0,
                 "level_spacing_MeV": 33.199999999999996,
                 "endf_resolved_top_MeV": 1.75,
@@ -1179,8 +1394,14 @@
         "selection": {
             "default_use": true,
             "reasons": [],
-            "flags": ["duplicate 14203003 (identical values) dropped; this one kept"],
-            "evaluation_sets": {}
+            "flags": ["duplicate 14203003 (identical values) dropped; this one kept", "member outside +-3 % of Finlay: median local ratio 1.034 over 1234 common energies (5-20 MeV 1.034; eval_16o_28si.md); flagged, not dropped (Kyle 12-10)"],
+            "evaluation_sets": {
+                "28Si-sigtot-evaluation-2026-12-10": {
+                    "status": "member",
+                    "e_range_MeV": null,
+                    "reason": "Harvey et al. 1977 (ORELA): +3.4 %"
+                }
+            }
         }
     },
     {
@@ -1207,6 +1428,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "14170",
+        "normalization_components": [
+            {
+                "group": "14170",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "isotopic",
             "isotopes": [
@@ -1233,7 +1461,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (1.75 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "D0_eV": 332000.0,
                 "level_spacing_MeV": 33.199999999999996,
                 "endf_resolved_top_MeV": 1.75,
@@ -1246,7 +1474,13 @@
             "default_use": false,
             "reasons": ["Mishra et al. (natSi): digitised curve (STATUS CURVE) from a 1991 level-density paper; median 0.78 of its 15 overlapping sets above 5 MeV (review default d, 12-09)"],
             "flags": [],
-            "evaluation_sets": {}
+            "evaluation_sets": {
+                "28Si-sigtot-evaluation-2026-12-10": {
+                    "status": "not_selected",
+                    "e_range_MeV": null,
+                    "reason": "not in 28Si-sigtot-evaluation-2026-12-10"
+                }
+            }
         }
     },
     {
@@ -1275,6 +1509,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "20171",
+        "normalization_components": [
+            {
+                "group": "20171",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -1303,7 +1544,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (1.75 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "D0_eV": 332000.0,
                 "level_spacing_MeV": 33.199999999999996,
                 "endf_resolved_top_MeV": 1.75,
@@ -1317,7 +1558,13 @@
             "default_use": true,
             "reasons": [],
             "flags": [],
-            "evaluation_sets": {}
+            "evaluation_sets": {
+                "28Si-sigtot-evaluation-2026-12-10": {
+                    "status": "not_selected",
+                    "e_range_MeV": null,
+                    "reason": "not in 28Si-sigtot-evaluation-2026-12-10"
+                }
+            }
         }
     },
     {
@@ -1343,6 +1590,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "20292",
+        "normalization_components": [
+            {
+                "group": "20292",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -1370,7 +1624,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (1.75 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "D0_eV": 332000.0,
                 "level_spacing_MeV": 33.199999999999996,
                 "endf_resolved_top_MeV": 1.75,
@@ -1384,7 +1638,13 @@
             "default_use": true,
             "reasons": [],
             "flags": [],
-            "evaluation_sets": {}
+            "evaluation_sets": {
+                "28Si-sigtot-evaluation-2026-12-10": {
+                    "status": "not_selected",
+                    "e_range_MeV": null,
+                    "reason": "not in 28Si-sigtot-evaluation-2026-12-10"
+                }
+            }
         }
     },
     {
@@ -1412,6 +1672,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "20325",
+        "normalization_components": [
+            {
+                "group": "20325",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -1440,7 +1707,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (1.75 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "D0_eV": 332000.0,
                 "level_spacing_MeV": 33.199999999999996,
                 "endf_resolved_top_MeV": 1.75,
@@ -1454,7 +1721,13 @@
             "default_use": true,
             "reasons": [],
             "flags": [],
-            "evaluation_sets": {}
+            "evaluation_sets": {
+                "28Si-sigtot-evaluation-2026-12-10": {
+                    "status": "not_selected",
+                    "e_range_MeV": null,
+                    "reason": "not in 28Si-sigtot-evaluation-2026-12-10"
+                }
+            }
         }
     },
     {
@@ -1483,6 +1756,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "20325",
+        "normalization_components": [
+            {
+                "group": "20325",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -1511,7 +1791,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (1.75 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "D0_eV": 332000.0,
                 "level_spacing_MeV": 33.199999999999996,
                 "endf_resolved_top_MeV": 1.75,
@@ -1525,7 +1805,13 @@
             "default_use": true,
             "reasons": [],
             "flags": [],
-            "evaluation_sets": {}
+            "evaluation_sets": {
+                "28Si-sigtot-evaluation-2026-12-10": {
+                    "status": "not_selected",
+                    "e_range_MeV": null,
+                    "reason": "not in 28Si-sigtot-evaluation-2026-12-10"
+                }
+            }
         }
     },
     {
@@ -1555,6 +1841,13 @@
         },
         "norm_err_source": "author: EXFOR constant column(s) ERR-1, ERR-2",
         "norm_group": "20480",
+        "normalization_components": [
+            {
+                "group": "20480",
+                "fraction": 0.01414213562373095,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -1583,7 +1876,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (1.75 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "D0_eV": 332000.0,
                 "level_spacing_MeV": 33.199999999999996,
                 "endf_resolved_top_MeV": 1.75,
@@ -1597,7 +1890,13 @@
             "default_use": true,
             "reasons": [],
             "flags": [],
-            "evaluation_sets": {}
+            "evaluation_sets": {
+                "28Si-sigtot-evaluation-2026-12-10": {
+                    "status": "not_selected",
+                    "e_range_MeV": null,
+                    "reason": "not in 28Si-sigtot-evaluation-2026-12-10"
+                }
+            }
         }
     },
     {
@@ -1624,6 +1923,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "20955",
+        "normalization_components": [
+            {
+                "group": "20955",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -1651,7 +1957,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (1.75 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "D0_eV": 332000.0,
                 "level_spacing_MeV": 33.199999999999996,
                 "endf_resolved_top_MeV": 1.75,
@@ -1665,7 +1971,13 @@
             "default_use": true,
             "reasons": [],
             "flags": [],
-            "evaluation_sets": {}
+            "evaluation_sets": {
+                "28Si-sigtot-evaluation-2026-12-10": {
+                    "status": "not_selected",
+                    "e_range_MeV": null,
+                    "reason": "not in 28Si-sigtot-evaluation-2026-12-10"
+                }
+            }
         }
     },
     {
@@ -1694,6 +2006,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "20973",
+        "normalization_components": [
+            {
+                "group": "20973",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -1722,7 +2041,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (1.75 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "D0_eV": 332000.0,
                 "level_spacing_MeV": 33.199999999999996,
                 "endf_resolved_top_MeV": 1.75,
@@ -1736,7 +2055,13 @@
             "default_use": true,
             "reasons": [],
             "flags": [],
-            "evaluation_sets": {}
+            "evaluation_sets": {
+                "28Si-sigtot-evaluation-2026-12-10": {
+                    "status": "not_selected",
+                    "e_range_MeV": null,
+                    "reason": "not in 28Si-sigtot-evaluation-2026-12-10"
+                }
+            }
         }
     },
     {
@@ -1766,6 +2091,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "20978",
+        "normalization_components": [
+            {
+                "group": "20978",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -1794,7 +2126,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (1.75 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "D0_eV": 332000.0,
                 "level_spacing_MeV": 33.199999999999996,
                 "endf_resolved_top_MeV": 1.75,
@@ -1808,7 +2140,13 @@
             "default_use": true,
             "reasons": [],
             "flags": [],
-            "evaluation_sets": {}
+            "evaluation_sets": {
+                "28Si-sigtot-evaluation-2026-12-10": {
+                    "status": "not_selected",
+                    "e_range_MeV": null,
+                    "reason": "not in 28Si-sigtot-evaluation-2026-12-10"
+                }
+            }
         }
     },
     {
@@ -1835,6 +2173,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "21042",
+        "normalization_components": [
+            {
+                "group": "21042",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -1862,7 +2207,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (1.75 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "D0_eV": 332000.0,
                 "level_spacing_MeV": 33.199999999999996,
                 "endf_resolved_top_MeV": 1.75,
@@ -1876,7 +2221,13 @@
             "default_use": true,
             "reasons": [],
             "flags": [],
-            "evaluation_sets": {}
+            "evaluation_sets": {
+                "28Si-sigtot-evaluation-2026-12-10": {
+                    "status": "not_selected",
+                    "e_range_MeV": null,
+                    "reason": "not in 28Si-sigtot-evaluation-2026-12-10"
+                }
+            }
         }
     },
     {
@@ -1903,6 +2254,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "22072",
+        "normalization_components": [
+            {
+                "group": "22072",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -1931,7 +2289,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (1.75 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "D0_eV": 332000.0,
                 "level_spacing_MeV": 33.199999999999996,
                 "endf_resolved_top_MeV": 1.75,
@@ -1945,7 +2303,13 @@
             "default_use": true,
             "reasons": [],
             "flags": ["near-duplicate 22052003 (82 % identical values) dropped; this one kept"],
-            "evaluation_sets": {}
+            "evaluation_sets": {
+                "28Si-sigtot-evaluation-2026-12-10": {
+                    "status": "member",
+                    "e_range_MeV": null,
+                    "reason": "Weigmann et al. 1987 (Geel): -1.4 %"
+                }
+            }
         }
     },
     {
@@ -1973,6 +2337,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "30113",
+        "normalization_components": [
+            {
+                "group": "30113",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -2000,7 +2371,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (1.75 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "D0_eV": 332000.0,
                 "level_spacing_MeV": 33.199999999999996,
                 "endf_resolved_top_MeV": 1.75,
@@ -2014,7 +2385,13 @@
             "default_use": true,
             "reasons": [],
             "flags": [],
-            "evaluation_sets": {}
+            "evaluation_sets": {
+                "28Si-sigtot-evaluation-2026-12-10": {
+                    "status": "not_selected",
+                    "e_range_MeV": null,
+                    "reason": "not in 28Si-sigtot-evaluation-2026-12-10"
+                }
+            }
         }
     },
     {
@@ -2042,6 +2419,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "30149",
+        "normalization_components": [
+            {
+                "group": "30149",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -2069,7 +2453,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (1.75 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "D0_eV": 332000.0,
                 "level_spacing_MeV": 33.199999999999996,
                 "endf_resolved_top_MeV": 1.75,
@@ -2083,7 +2467,13 @@
             "default_use": true,
             "reasons": [],
             "flags": [],
-            "evaluation_sets": {}
+            "evaluation_sets": {
+                "28Si-sigtot-evaluation-2026-12-10": {
+                    "status": "not_selected",
+                    "e_range_MeV": null,
+                    "reason": "not in 28Si-sigtot-evaluation-2026-12-10"
+                }
+            }
         }
     },
     {
@@ -2112,6 +2502,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "31847",
+        "normalization_components": [
+            {
+                "group": "31847",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -2139,7 +2536,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (1.75 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "D0_eV": 332000.0,
                 "level_spacing_MeV": 33.199999999999996,
                 "endf_resolved_top_MeV": 1.75,
@@ -2153,7 +2550,13 @@
             "default_use": true,
             "reasons": [],
             "flags": [],
-            "evaluation_sets": {}
+            "evaluation_sets": {
+                "28Si-sigtot-evaluation-2026-12-10": {
+                    "status": "not_selected",
+                    "e_range_MeV": null,
+                    "reason": "not in 28Si-sigtot-evaluation-2026-12-10"
+                }
+            }
         }
     }
 ]

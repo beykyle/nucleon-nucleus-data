@@ -25,6 +25,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "10047",
+        "normalization_components": [
+            {
+                "group": "10047",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -53,7 +60,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.52 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "isotope_used": "24Mg (most abundant)",
                 "D0_eV": 480000.0,
                 "level_spacing_MeV": 47.99999999999999,
@@ -65,8 +72,8 @@
         },
         "natural_target": true,
         "selection": {
-            "default_use": false,
-            "reasons": ["natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"],
+            "default_use": true,
+            "reasons": [],
             "flags": [],
             "evaluation_sets": {}
         }
@@ -95,6 +102,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "10230",
+        "normalization_components": [
+            {
+                "group": "10230",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -122,7 +136,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.52 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "isotope_used": "24Mg (most abundant)",
                 "D0_eV": 480000.0,
                 "level_spacing_MeV": 47.99999999999999,
@@ -134,8 +148,8 @@
         },
         "natural_target": true,
         "selection": {
-            "default_use": false,
-            "reasons": ["natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"],
+            "default_use": true,
+            "reasons": [],
             "flags": [],
             "evaluation_sets": {}
         }
@@ -166,6 +180,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "11039",
+        "normalization_components": [
+            {
+                "group": "11039",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -193,7 +214,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.52 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "isotope_used": "24Mg (most abundant)",
                 "D0_eV": 480000.0,
                 "level_spacing_MeV": 47.99999999999999,
@@ -205,8 +226,8 @@
         },
         "natural_target": true,
         "selection": {
-            "default_use": false,
-            "reasons": ["natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"],
+            "default_use": true,
+            "reasons": [],
             "flags": [],
             "evaluation_sets": {}
         }
@@ -234,6 +255,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "11057",
+        "normalization_components": [
+            {
+                "group": "11057",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -261,7 +289,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.52 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "isotope_used": "24Mg (most abundant)",
                 "D0_eV": 480000.0,
                 "level_spacing_MeV": 47.99999999999999,
@@ -273,8 +301,8 @@
         },
         "natural_target": true,
         "selection": {
-            "default_use": false,
-            "reasons": ["natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"],
+            "default_use": true,
+            "reasons": [],
             "flags": [],
             "evaluation_sets": {}
         }
@@ -302,6 +330,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "11074",
+        "normalization_components": [
+            {
+                "group": "11074",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -329,7 +364,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.52 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "isotope_used": "24Mg (most abundant)",
                 "D0_eV": 480000.0,
                 "level_spacing_MeV": 47.99999999999999,
@@ -341,8 +376,8 @@
         },
         "natural_target": true,
         "selection": {
-            "default_use": false,
-            "reasons": ["natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"],
+            "default_use": true,
+            "reasons": [],
             "flags": [],
             "evaluation_sets": {}
         }
@@ -373,6 +408,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "11108",
+        "normalization_components": [
+            {
+                "group": "11108",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -401,7 +443,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.52 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "isotope_used": "24Mg (most abundant)",
                 "D0_eV": 480000.0,
                 "level_spacing_MeV": 47.99999999999999,
@@ -413,8 +455,8 @@
         },
         "natural_target": true,
         "selection": {
-            "default_use": false,
-            "reasons": ["natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"],
+            "default_use": true,
+            "reasons": [],
             "flags": [],
             "evaluation_sets": {}
         }
@@ -444,6 +486,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "11136",
+        "normalization_components": [
+            {
+                "group": "11136",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -472,7 +521,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.52 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "isotope_used": "24Mg (most abundant)",
                 "D0_eV": 480000.0,
                 "level_spacing_MeV": 47.99999999999999,
@@ -484,8 +533,8 @@
         },
         "natural_target": true,
         "selection": {
-            "default_use": false,
-            "reasons": ["natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"],
+            "default_use": true,
+            "reasons": [],
             "flags": [],
             "evaluation_sets": {}
         }
@@ -517,6 +566,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "11146",
+        "normalization_components": [
+            {
+                "group": "11146",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -545,7 +601,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.52 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "isotope_used": "24Mg (most abundant)",
                 "D0_eV": 480000.0,
                 "level_spacing_MeV": 47.99999999999999,
@@ -557,8 +613,8 @@
         },
         "natural_target": true,
         "selection": {
-            "default_use": false,
-            "reasons": ["natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"],
+            "default_use": true,
+            "reasons": [],
             "flags": [],
             "evaluation_sets": {}
         }
@@ -589,6 +645,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "11155",
+        "normalization_components": [
+            {
+                "group": "11155",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -617,7 +680,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.52 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "isotope_used": "24Mg (most abundant)",
                 "D0_eV": 480000.0,
                 "level_spacing_MeV": 47.99999999999999,
@@ -629,8 +692,8 @@
         },
         "natural_target": true,
         "selection": {
-            "default_use": false,
-            "reasons": ["natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"],
+            "default_use": true,
+            "reasons": [],
             "flags": [],
             "evaluation_sets": {}
         }
@@ -658,6 +721,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "11265",
+        "normalization_components": [
+            {
+                "group": "11265",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -685,7 +755,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.52 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "isotope_used": "24Mg (most abundant)",
                 "D0_eV": 480000.0,
                 "level_spacing_MeV": 47.99999999999999,
@@ -697,8 +767,8 @@
         },
         "natural_target": true,
         "selection": {
-            "default_use": false,
-            "reasons": ["natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"],
+            "default_use": true,
+            "reasons": [],
             "flags": [],
             "evaluation_sets": {}
         }
@@ -727,6 +797,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "11294",
+        "normalization_components": [
+            {
+                "group": "11294",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -754,7 +831,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.52 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "isotope_used": "24Mg (most abundant)",
                 "D0_eV": 480000.0,
                 "level_spacing_MeV": 47.99999999999999,
@@ -766,8 +843,8 @@
         },
         "natural_target": true,
         "selection": {
-            "default_use": false,
-            "reasons": ["natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"],
+            "default_use": true,
+            "reasons": [],
             "flags": [],
             "evaluation_sets": {}
         }
@@ -797,6 +874,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "11308",
+        "normalization_components": [
+            {
+                "group": "11308",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -825,7 +909,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.52 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "isotope_used": "24Mg (most abundant)",
                 "D0_eV": 480000.0,
                 "level_spacing_MeV": 47.99999999999999,
@@ -837,8 +921,8 @@
         },
         "natural_target": true,
         "selection": {
-            "default_use": false,
-            "reasons": ["natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"],
+            "default_use": true,
+            "reasons": [],
             "flags": [],
             "evaluation_sets": {}
         }
@@ -867,6 +951,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "11460",
+        "normalization_components": [
+            {
+                "group": "11460",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -894,7 +985,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.52 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "isotope_used": "24Mg (most abundant)",
                 "D0_eV": 480000.0,
                 "level_spacing_MeV": 47.99999999999999,
@@ -906,8 +997,8 @@
         },
         "natural_target": true,
         "selection": {
-            "default_use": false,
-            "reasons": ["natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"],
+            "default_use": true,
+            "reasons": [],
             "flags": ["subset 11460003 dropped"],
             "evaluation_sets": {}
         }
@@ -937,6 +1028,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "11467",
+        "normalization_components": [
+            {
+                "group": "11467",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -964,7 +1062,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.52 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "isotope_used": "24Mg (most abundant)",
                 "D0_eV": 480000.0,
                 "level_spacing_MeV": 47.99999999999999,
@@ -976,8 +1074,8 @@
         },
         "natural_target": true,
         "selection": {
-            "default_use": false,
-            "reasons": ["natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"],
+            "default_use": true,
+            "reasons": [],
             "flags": [],
             "evaluation_sets": {}
         }
@@ -1007,6 +1105,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "11473",
+        "normalization_components": [
+            {
+                "group": "11473",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -1035,7 +1140,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.52 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "isotope_used": "24Mg (most abundant)",
                 "D0_eV": 480000.0,
                 "level_spacing_MeV": 47.99999999999999,
@@ -1047,8 +1152,8 @@
         },
         "natural_target": true,
         "selection": {
-            "default_use": false,
-            "reasons": ["natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"],
+            "default_use": true,
+            "reasons": [],
             "flags": [],
             "evaluation_sets": {}
         }
@@ -1077,6 +1182,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "11482",
+        "normalization_components": [
+            {
+                "group": "11482",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -1094,7 +1206,7 @@
             "reaction": "N,TOT",
             "quantity": "SIG",
             "author": "J.L.WEIL",
-            "year": "",
+            "year": "1958",
             "institute": "(1USACOL)",
             "facility": "",
             "exfor_target": "Mg-0"
@@ -1104,7 +1216,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.52 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "isotope_used": "24Mg (most abundant)",
                 "D0_eV": 480000.0,
                 "level_spacing_MeV": 47.99999999999999,
@@ -1116,8 +1228,8 @@
         },
         "natural_target": true,
         "selection": {
-            "default_use": false,
-            "reasons": ["natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"],
+            "default_use": true,
+            "reasons": [],
             "flags": [],
             "evaluation_sets": {}
         }
@@ -1147,6 +1259,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "11493",
+        "normalization_components": [
+            {
+                "group": "11493",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -1175,7 +1294,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.52 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "isotope_used": "24Mg (most abundant)",
                 "D0_eV": 480000.0,
                 "level_spacing_MeV": 47.99999999999999,
@@ -1187,8 +1306,8 @@
         },
         "natural_target": true,
         "selection": {
-            "default_use": false,
-            "reasons": ["natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"],
+            "default_use": true,
+            "reasons": [],
             "flags": [],
             "evaluation_sets": {}
         }
@@ -1220,6 +1339,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "11497",
+        "normalization_components": [
+            {
+                "group": "11497",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -1237,7 +1363,7 @@
             "reaction": "N,TOT",
             "quantity": "SIG",
             "author": "A.D.CARLSON",
-            "year": "1965",
+            "year": "1967",
             "institute": "(1USAWIS)",
             "facility": "",
             "exfor_target": "Mg-0"
@@ -1248,7 +1374,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.52 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "isotope_used": "24Mg (most abundant)",
                 "D0_eV": 480000.0,
                 "level_spacing_MeV": 47.99999999999999,
@@ -1260,8 +1386,8 @@
         },
         "natural_target": true,
         "selection": {
-            "default_use": false,
-            "reasons": ["natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"],
+            "default_use": true,
+            "reasons": [],
             "flags": [],
             "evaluation_sets": {}
         }
@@ -1291,6 +1417,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "11502",
+        "normalization_components": [
+            {
+                "group": "11502",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -1318,7 +1451,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.52 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "isotope_used": "24Mg (most abundant)",
                 "D0_eV": 480000.0,
                 "level_spacing_MeV": 47.99999999999999,
@@ -1330,8 +1463,8 @@
         },
         "natural_target": true,
         "selection": {
-            "default_use": false,
-            "reasons": ["natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"],
+            "default_use": true,
+            "reasons": [],
             "flags": [],
             "evaluation_sets": {}
         }
@@ -1362,6 +1495,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "11522",
+        "normalization_components": [
+            {
+                "group": "11522",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -1390,7 +1530,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.52 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "isotope_used": "24Mg (most abundant)",
                 "D0_eV": 480000.0,
                 "level_spacing_MeV": 47.99999999999999,
@@ -1402,8 +1542,8 @@
         },
         "natural_target": true,
         "selection": {
-            "default_use": false,
-            "reasons": ["natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"],
+            "default_use": true,
+            "reasons": [],
             "flags": [],
             "evaluation_sets": {}
         }
@@ -1433,6 +1573,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "11523",
+        "normalization_components": [
+            {
+                "group": "11523",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -1461,7 +1608,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.52 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "isotope_used": "24Mg (most abundant)",
                 "D0_eV": 480000.0,
                 "level_spacing_MeV": 47.99999999999999,
@@ -1473,8 +1620,8 @@
         },
         "natural_target": true,
         "selection": {
-            "default_use": false,
-            "reasons": ["natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"],
+            "default_use": true,
+            "reasons": [],
             "flags": [],
             "evaluation_sets": {}
         }
@@ -1505,6 +1652,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "12524",
+        "normalization_components": [
+            {
+                "group": "12524",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -1533,7 +1687,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.52 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "isotope_used": "24Mg (most abundant)",
                 "D0_eV": 480000.0,
                 "level_spacing_MeV": 47.99999999999999,
@@ -1545,8 +1699,8 @@
         },
         "natural_target": true,
         "selection": {
-            "default_use": false,
-            "reasons": ["natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"],
+            "default_use": true,
+            "reasons": [],
             "flags": [],
             "evaluation_sets": {}
         }
@@ -1576,6 +1730,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "13753",
+        "normalization_components": [
+            {
+                "group": "13753",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -1603,7 +1764,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.52 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "isotope_used": "24Mg (most abundant)",
                 "D0_eV": 480000.0,
                 "level_spacing_MeV": 47.99999999999999,
@@ -1615,8 +1776,8 @@
         },
         "natural_target": true,
         "selection": {
-            "default_use": false,
-            "reasons": ["natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"],
+            "default_use": true,
+            "reasons": [],
             "flags": [],
             "evaluation_sets": {}
         }
@@ -1647,6 +1808,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "20195",
+        "normalization_components": [
+            {
+                "group": "20195",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -1675,7 +1843,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.52 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "isotope_used": "24Mg (most abundant)",
                 "D0_eV": 480000.0,
                 "level_spacing_MeV": 47.99999999999999,
@@ -1687,8 +1855,8 @@
         },
         "natural_target": true,
         "selection": {
-            "default_use": false,
-            "reasons": ["natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"],
+            "default_use": true,
+            "reasons": [],
             "flags": [],
             "evaluation_sets": {}
         }
@@ -1719,6 +1887,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "20204",
+        "normalization_components": [
+            {
+                "group": "20204",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -1747,7 +1922,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.52 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "isotope_used": "24Mg (most abundant)",
                 "D0_eV": 480000.0,
                 "level_spacing_MeV": 47.99999999999999,
@@ -1759,8 +1934,8 @@
         },
         "natural_target": true,
         "selection": {
-            "default_use": false,
-            "reasons": ["natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"],
+            "default_use": true,
+            "reasons": [],
             "flags": [],
             "evaluation_sets": {}
         }
@@ -1791,6 +1966,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "20504",
+        "normalization_components": [
+            {
+                "group": "20504",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -1819,7 +2001,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.52 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "isotope_used": "24Mg (most abundant)",
                 "D0_eV": 480000.0,
                 "level_spacing_MeV": 47.99999999999999,
@@ -1831,8 +2013,8 @@
         },
         "natural_target": true,
         "selection": {
-            "default_use": false,
-            "reasons": ["natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"],
+            "default_use": true,
+            "reasons": [],
             "flags": [],
             "evaluation_sets": {}
         }
@@ -1863,6 +2045,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "20973",
+        "normalization_components": [
+            {
+                "group": "20973",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -1891,7 +2080,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.52 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "isotope_used": "24Mg (most abundant)",
                 "D0_eV": 480000.0,
                 "level_spacing_MeV": 47.99999999999999,
@@ -1903,8 +2092,8 @@
         },
         "natural_target": true,
         "selection": {
-            "default_use": false,
-            "reasons": ["natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"],
+            "default_use": true,
+            "reasons": [],
             "flags": [],
             "evaluation_sets": {}
         }
@@ -1934,6 +2123,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "30113",
+        "normalization_components": [
+            {
+                "group": "30113",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -1961,7 +2157,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.52 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "isotope_used": "24Mg (most abundant)",
                 "D0_eV": 480000.0,
                 "level_spacing_MeV": 47.99999999999999,
@@ -1973,8 +2169,8 @@
         },
         "natural_target": true,
         "selection": {
-            "default_use": false,
-            "reasons": ["natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"],
+            "default_use": true,
+            "reasons": [],
             "flags": [],
             "evaluation_sets": {}
         }
@@ -2003,6 +2199,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "30764",
+        "normalization_components": [
+            {
+                "group": "30764",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -2030,7 +2233,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.52 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "isotope_used": "24Mg (most abundant)",
                 "D0_eV": 480000.0,
                 "level_spacing_MeV": 47.99999999999999,
@@ -2042,8 +2245,8 @@
         },
         "natural_target": true,
         "selection": {
-            "default_use": false,
-            "reasons": ["natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"],
+            "default_use": true,
+            "reasons": [],
             "flags": [],
             "evaluation_sets": {}
         }
@@ -2074,6 +2277,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "40082",
+        "normalization_components": [
+            {
+                "group": "40082",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -2102,7 +2312,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.52 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "isotope_used": "24Mg (most abundant)",
                 "D0_eV": 480000.0,
                 "level_spacing_MeV": 47.99999999999999,
@@ -2114,8 +2324,8 @@
         },
         "natural_target": true,
         "selection": {
-            "default_use": false,
-            "reasons": ["natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"],
+            "default_use": true,
+            "reasons": [],
             "flags": [],
             "evaluation_sets": {}
         }
@@ -2143,6 +2353,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "40709",
+        "normalization_components": [
+            {
+                "group": "40709",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -2170,7 +2387,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.52 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "isotope_used": "24Mg (most abundant)",
                 "D0_eV": 480000.0,
                 "level_spacing_MeV": 47.99999999999999,
@@ -2182,8 +2399,8 @@
         },
         "natural_target": true,
         "selection": {
-            "default_use": false,
-            "reasons": ["natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"],
+            "default_use": true,
+            "reasons": [],
             "flags": [],
             "evaluation_sets": {}
         }

@@ -90,6 +90,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "C1211",
+        "normalization_components": [
+            {
+                "group": "C1211",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -132,10 +139,8 @@
         "energy_resolution_source": "EN-RSL (full width, halved)",
         "natural_target": true,
         "selection": {
-            "default_use": false,
-            "reasons": [
-                "natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"
-            ],
+            "default_use": true,
+            "reasons": [],
             "flags": [],
             "evaluation_sets": {}
         }
@@ -194,6 +199,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "O0213",
+        "normalization_components": [
+            {
+                "group": "O0213",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -228,17 +240,15 @@
             "reaction": "P,NON",
             "quantity": "SIG,EXP",
             "author": "P.U.RENBERG",
-            "year": "",
+            "year": "1972",
             "institute": "(2ZZZCER) (2SWTZUR).Swiss Institute of Nuclear Research,Zurich. (2FR GRE). Grenoble University.",
             "facility": "(SYNCY,2ZZZCER).The Cern 600 MeV Synchrocyclotron.",
             "exfor_target": "Pb-0"
         },
         "natural_target": true,
         "selection": {
-            "default_use": false,
-            "reasons": [
-                "natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"
-            ],
+            "default_use": true,
+            "reasons": [],
             "flags": [
                 "two Cu-absorber cuts per energy in EXFOR: the 0-absorber value kept (ROW_SELECT)"
             ],
@@ -298,6 +308,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "O0340",
+        "normalization_components": [
+            {
+                "group": "O0340",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -332,17 +349,15 @@
             "reaction": "P,NON",
             "quantity": "SIG,EXP",
             "author": "P.KIRKBY",
-            "year": "",
+            "year": "1966",
             "institute": "(1CANMCG)",
             "facility": "(SYNCY,1CANMCG)",
             "exfor_target": "Pb-0"
         },
         "natural_target": true,
         "selection": {
-            "default_use": false,
-            "reasons": [
-                "natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"
-            ],
+            "default_use": true,
+            "reasons": [],
             "flags": [],
             "evaluation_sets": {}
         }
@@ -399,6 +414,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "O0368",
+        "normalization_components": [
+            {
+                "group": "O0368",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -440,10 +462,8 @@
         },
         "natural_target": true,
         "selection": {
-            "default_use": false,
-            "reasons": [
-                "natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"
-            ],
+            "default_use": true,
+            "reasons": [],
             "flags": [],
             "evaluation_sets": {}
         }
@@ -506,6 +526,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "O1947",
+        "normalization_components": [
+            {
+                "group": "O1947",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -547,10 +574,8 @@
         },
         "natural_target": true,
         "selection": {
-            "default_use": false,
-            "reasons": [
-                "natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"
-            ],
+            "default_use": true,
+            "reasons": [],
             "flags": [],
             "evaluation_sets": {}
         }

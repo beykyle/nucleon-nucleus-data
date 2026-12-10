@@ -22,6 +22,13 @@
         },
         "norm_err_source": "author: Menet et al., PRC 4, 1114 (1971), ERR-ANALYS: ERR-1 2 % for the thick targets, 5 % for the thin (which is which not given): 5 %",
         "norm_group": "O0081",
+        "normalization_components": [
+            {
+                "group": "O0081",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "isotopic",
             "isotopes": [

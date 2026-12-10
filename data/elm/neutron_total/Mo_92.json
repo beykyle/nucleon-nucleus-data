@@ -26,6 +26,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "10277",
+        "normalization_components": [
+            {
+                "group": "10277",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "unknown",
             "isotopes": [
@@ -48,16 +55,19 @@
         },
         "energy_resolution_source": "EN-RSL (full width, halved)",
         "regions": {
-            "low_energy_limit_MeV": 0.04,
+            "low_energy_limit_MeV": 0.01,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.04 MeV)",
+            "limit_reason": "global floor 10 keV: the calibration's averaging width I = 0.5 MeV covers >= 5 D0 (D0 = 2.7 keV, RIPL-3: 185.2 spacings)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
+                "calibration_averaging_width_MeV": 0.5,
                 "D0_eV": 2700.0,
-                "level_spacing_MeV": 0.26999999999999996,
+                "spacings_in_width": 185.18518518518522,
                 "endf_resolved_top_MeV": 0.04,
-                "base_MeV": 0.04,
-                "boundary_MeV": null
+                "base_MeV": 0.01,
+                "boundary_MeV": null,
+                "boundary_reason": "no bin above 25% after averaging",
+                "flags_not_cuts": "endf_resolved_top_MeV and boundary_MeV are region flags (Kyle 12-10): the calibration's averaging handles the region below them, with the residual fluctuation as an uncertainty"
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
@@ -92,6 +102,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "10524",
+        "normalization_components": [
+            {
+                "group": "10524",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "unknown",
             "isotopes": [
@@ -113,16 +130,19 @@
             "exfor_target": "Mo-92"
         },
         "regions": {
-            "low_energy_limit_MeV": 0.04,
+            "low_energy_limit_MeV": 0.01,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.04 MeV)",
+            "limit_reason": "global floor 10 keV: the calibration's averaging width I = 0.5 MeV covers >= 5 D0 (D0 = 2.7 keV, RIPL-3: 185.2 spacings)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
+                "calibration_averaging_width_MeV": 0.5,
                 "D0_eV": 2700.0,
-                "level_spacing_MeV": 0.26999999999999996,
+                "spacings_in_width": 185.18518518518522,
                 "endf_resolved_top_MeV": 0.04,
-                "base_MeV": 0.04,
-                "boundary_MeV": null
+                "base_MeV": 0.01,
+                "boundary_MeV": null,
+                "boundary_reason": "no bin above 25% after averaging",
+                "flags_not_cuts": "endf_resolved_top_MeV and boundary_MeV are region flags (Kyle 12-10): the calibration's averaging handles the region below them, with the residual fluctuation as an uncertainty"
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
@@ -157,6 +177,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "40617",
+        "normalization_components": [
+            {
+                "group": "40617",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "isotopic",
             "isotopes": [
@@ -178,16 +205,19 @@
             "exfor_target": "Mo-92"
         },
         "regions": {
-            "low_energy_limit_MeV": 0.04,
+            "low_energy_limit_MeV": 0.01,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.04 MeV)",
+            "limit_reason": "global floor 10 keV: the calibration's averaging width I = 0.5 MeV covers >= 5 D0 (D0 = 2.7 keV, RIPL-3: 185.2 spacings)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
+                "calibration_averaging_width_MeV": 0.5,
                 "D0_eV": 2700.0,
-                "level_spacing_MeV": 0.26999999999999996,
+                "spacings_in_width": 185.18518518518522,
                 "endf_resolved_top_MeV": 0.04,
-                "base_MeV": 0.04,
-                "boundary_MeV": null
+                "base_MeV": 0.01,
+                "boundary_MeV": null,
+                "boundary_reason": "no bin above 25% after averaging",
+                "flags_not_cuts": "endf_resolved_top_MeV and boundary_MeV are region flags (Kyle 12-10): the calibration's averaging handles the region below them, with the residual fluctuation as an uncertainty"
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },

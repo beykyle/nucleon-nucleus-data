@@ -25,6 +25,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "10047",
+        "normalization_components": [
+            {
+                "group": "10047",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -50,24 +57,27 @@
         },
         "energy_resolution_source": "EN-RSL-FW (full width, halved)",
         "regions": {
-            "low_energy_limit_MeV": 0.95,
+            "low_energy_limit_MeV": 0.01,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.95 MeV)",
+            "limit_reason": "global floor 10 keV: the calibration's averaging width I = 0.5 MeV covers >= 5 D0 (D0 = 23.7 keV, RIPL-3: 21.1 spacings)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "isotope_used": "88Sr (most abundant)",
+                "calibration_averaging_width_MeV": 0.5,
                 "D0_eV": 23700.0,
-                "level_spacing_MeV": 2.3699999999999997,
+                "spacings_in_width": 21.09704641350211,
                 "endf_resolved_top_MeV": 0.95,
-                "base_MeV": 0.95,
-                "boundary_MeV": null
+                "base_MeV": 0.01,
+                "boundary_MeV": null,
+                "boundary_reason": "no bin above 25% after averaging",
+                "flags_not_cuts": "endf_resolved_top_MeV and boundary_MeV are region flags (Kyle 12-10): the calibration's averaging handles the region below them, with the residual fluctuation as an uncertainty"
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
         "natural_target": true,
         "selection": {
-            "default_use": false,
-            "reasons": ["natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"],
+            "default_use": true,
+            "reasons": [],
             "flags": [],
             "evaluation_sets": {}
         }
@@ -97,6 +107,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "11039",
+        "normalization_components": [
+            {
+                "group": "11039",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -121,24 +138,27 @@
             "exfor_target": "Sr-0"
         },
         "regions": {
-            "low_energy_limit_MeV": 0.95,
+            "low_energy_limit_MeV": 0.01,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.95 MeV)",
+            "limit_reason": "global floor 10 keV: the calibration's averaging width I = 0.5 MeV covers >= 5 D0 (D0 = 23.7 keV, RIPL-3: 21.1 spacings)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "isotope_used": "88Sr (most abundant)",
+                "calibration_averaging_width_MeV": 0.5,
                 "D0_eV": 23700.0,
-                "level_spacing_MeV": 2.3699999999999997,
+                "spacings_in_width": 21.09704641350211,
                 "endf_resolved_top_MeV": 0.95,
-                "base_MeV": 0.95,
-                "boundary_MeV": null
+                "base_MeV": 0.01,
+                "boundary_MeV": null,
+                "boundary_reason": "no bin above 25% after averaging",
+                "flags_not_cuts": "endf_resolved_top_MeV and boundary_MeV are region flags (Kyle 12-10): the calibration's averaging handles the region below them, with the residual fluctuation as an uncertainty"
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
         "natural_target": true,
         "selection": {
-            "default_use": false,
-            "reasons": ["natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"],
+            "default_use": true,
+            "reasons": [],
             "flags": [],
             "evaluation_sets": {}
         }
@@ -168,6 +188,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "11617",
+        "normalization_components": [
+            {
+                "group": "11617",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -186,31 +213,34 @@
             "reaction": "N,TOT",
             "quantity": "SIG",
             "author": "D.W.KENT",
-            "year": "",
+            "year": "1962",
             "institute": "(1USABAR)",
             "facility": "",
             "exfor_target": "Sr-0"
         },
         "energy_resolution_source": "EN-RSL (full width, halved)",
         "regions": {
-            "low_energy_limit_MeV": 0.95,
+            "low_energy_limit_MeV": 0.01,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.95 MeV)",
+            "limit_reason": "global floor 10 keV: the calibration's averaging width I = 0.5 MeV covers >= 5 D0 (D0 = 23.7 keV, RIPL-3: 21.1 spacings)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "isotope_used": "88Sr (most abundant)",
+                "calibration_averaging_width_MeV": 0.5,
                 "D0_eV": 23700.0,
-                "level_spacing_MeV": 2.3699999999999997,
+                "spacings_in_width": 21.09704641350211,
                 "endf_resolved_top_MeV": 0.95,
-                "base_MeV": 0.95,
-                "boundary_MeV": null
+                "base_MeV": 0.01,
+                "boundary_MeV": null,
+                "boundary_reason": "no bin above 25% after averaging",
+                "flags_not_cuts": "endf_resolved_top_MeV and boundary_MeV are region flags (Kyle 12-10): the calibration's averaging handles the region below them, with the residual fluctuation as an uncertainty"
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
         "natural_target": true,
         "selection": {
-            "default_use": false,
-            "reasons": ["natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"],
+            "default_use": true,
+            "reasons": [],
             "flags": [],
             "evaluation_sets": {}
         }
@@ -241,6 +271,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "12524",
+        "normalization_components": [
+            {
+                "group": "12524",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -266,24 +303,27 @@
         },
         "energy_resolution_source": "EN-RSL (full width, halved)",
         "regions": {
-            "low_energy_limit_MeV": 0.95,
+            "low_energy_limit_MeV": 0.01,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.95 MeV)",
+            "limit_reason": "global floor 10 keV: the calibration's averaging width I = 0.5 MeV covers >= 5 D0 (D0 = 23.7 keV, RIPL-3: 21.1 spacings)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "isotope_used": "88Sr (most abundant)",
+                "calibration_averaging_width_MeV": 0.5,
                 "D0_eV": 23700.0,
-                "level_spacing_MeV": 2.3699999999999997,
+                "spacings_in_width": 21.09704641350211,
                 "endf_resolved_top_MeV": 0.95,
-                "base_MeV": 0.95,
-                "boundary_MeV": null
+                "base_MeV": 0.01,
+                "boundary_MeV": null,
+                "boundary_reason": "no bin above 25% after averaging",
+                "flags_not_cuts": "endf_resolved_top_MeV and boundary_MeV are region flags (Kyle 12-10): the calibration's averaging handles the region below them, with the residual fluctuation as an uncertainty"
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
         "natural_target": true,
         "selection": {
-            "default_use": false,
-            "reasons": ["natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"],
+            "default_use": true,
+            "reasons": [],
             "flags": [],
             "evaluation_sets": {}
         }
@@ -313,6 +353,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "20223",
+        "normalization_components": [
+            {
+                "group": "20223",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -338,24 +385,27 @@
         },
         "energy_resolution_source": "EN-RSL (full width, halved)",
         "regions": {
-            "low_energy_limit_MeV": 0.95,
+            "low_energy_limit_MeV": 0.01,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.95 MeV)",
+            "limit_reason": "global floor 10 keV: the calibration's averaging width I = 0.5 MeV covers >= 5 D0 (D0 = 23.7 keV, RIPL-3: 21.1 spacings)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "isotope_used": "88Sr (most abundant)",
+                "calibration_averaging_width_MeV": 0.5,
                 "D0_eV": 23700.0,
-                "level_spacing_MeV": 2.3699999999999997,
+                "spacings_in_width": 21.09704641350211,
                 "endf_resolved_top_MeV": 0.95,
-                "base_MeV": 0.95,
-                "boundary_MeV": null
+                "base_MeV": 0.01,
+                "boundary_MeV": null,
+                "boundary_reason": "no bin above 25% after averaging",
+                "flags_not_cuts": "endf_resolved_top_MeV and boundary_MeV are region flags (Kyle 12-10): the calibration's averaging handles the region below them, with the residual fluctuation as an uncertainty"
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
         "natural_target": true,
         "selection": {
-            "default_use": false,
-            "reasons": ["natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"],
+            "default_use": true,
+            "reasons": [],
             "flags": [],
             "evaluation_sets": {}
         }
@@ -383,6 +433,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "30037",
+        "normalization_components": [
+            {
+                "group": "30037",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -401,30 +458,33 @@
             "reaction": "N,TOT",
             "quantity": "SIG",
             "author": "M.Mazari",
-            "year": "",
+            "year": "1955",
             "institute": "(3MEXIFM)",
             "facility": "(VDG) 2 MeV Van de Graaff accelerator.",
             "exfor_target": "Sr-0"
         },
         "regions": {
-            "low_energy_limit_MeV": 0.95,
+            "low_energy_limit_MeV": 0.01,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.95 MeV)",
+            "limit_reason": "global floor 10 keV: the calibration's averaging width I = 0.5 MeV covers >= 5 D0 (D0 = 23.7 keV, RIPL-3: 21.1 spacings)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "isotope_used": "88Sr (most abundant)",
+                "calibration_averaging_width_MeV": 0.5,
                 "D0_eV": 23700.0,
-                "level_spacing_MeV": 2.3699999999999997,
+                "spacings_in_width": 21.09704641350211,
                 "endf_resolved_top_MeV": 0.95,
-                "base_MeV": 0.95,
-                "boundary_MeV": null
+                "base_MeV": 0.01,
+                "boundary_MeV": null,
+                "boundary_reason": "no bin above 25% after averaging",
+                "flags_not_cuts": "endf_resolved_top_MeV and boundary_MeV are region flags (Kyle 12-10): the calibration's averaging handles the region below them, with the residual fluctuation as an uncertainty"
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
         "natural_target": true,
         "selection": {
-            "default_use": false,
-            "reasons": ["natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"],
+            "default_use": true,
+            "reasons": [],
             "flags": [],
             "evaluation_sets": {}
         }
@@ -452,6 +512,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "30378",
+        "normalization_components": [
+            {
+                "group": "30378",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -476,24 +543,27 @@
             "exfor_target": "Sr-0"
         },
         "regions": {
-            "low_energy_limit_MeV": 0.95,
+            "low_energy_limit_MeV": 0.01,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.95 MeV)",
+            "limit_reason": "global floor 10 keV: the calibration's averaging width I = 0.5 MeV covers >= 5 D0 (D0 = 23.7 keV, RIPL-3: 21.1 spacings)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "isotope_used": "88Sr (most abundant)",
+                "calibration_averaging_width_MeV": 0.5,
                 "D0_eV": 23700.0,
-                "level_spacing_MeV": 2.3699999999999997,
+                "spacings_in_width": 21.09704641350211,
                 "endf_resolved_top_MeV": 0.95,
-                "base_MeV": 0.95,
-                "boundary_MeV": null
+                "base_MeV": 0.01,
+                "boundary_MeV": null,
+                "boundary_reason": "no bin above 25% after averaging",
+                "flags_not_cuts": "endf_resolved_top_MeV and boundary_MeV are region flags (Kyle 12-10): the calibration's averaging handles the region below them, with the residual fluctuation as an uncertainty"
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
         "natural_target": true,
         "selection": {
-            "default_use": false,
-            "reasons": ["natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"],
+            "default_use": true,
+            "reasons": [],
             "flags": [],
             "evaluation_sets": {}
         }

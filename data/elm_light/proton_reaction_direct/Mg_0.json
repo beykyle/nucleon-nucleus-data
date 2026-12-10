@@ -51,6 +51,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "D0534",
+        "normalization_components": [
+            {
+                "group": "D0534",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -87,10 +94,8 @@
         },
         "natural_target": true,
         "selection": {
-            "default_use": false,
-            "reasons": [
-                "natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"
-            ],
+            "default_use": true,
+            "reasons": [],
             "flags": [],
             "evaluation_sets": {}
         }
@@ -148,6 +153,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "O0340",
+        "normalization_components": [
+            {
+                "group": "O0340",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -177,17 +189,15 @@
             "reaction": "P,NON",
             "quantity": "SIG,EXP",
             "author": "P.KIRKBY",
-            "year": "",
+            "year": "1966",
             "institute": "(1CANMCG)",
             "facility": "(SYNCY,1CANMCG)",
             "exfor_target": "Mg-0"
         },
         "natural_target": true,
         "selection": {
-            "default_use": false,
-            "reasons": [
-                "natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"
-            ],
+            "default_use": true,
+            "reasons": [],
             "flags": [],
             "evaluation_sets": {}
         }
@@ -244,6 +254,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "O0368",
+        "normalization_components": [
+            {
+                "group": "O0368",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -280,10 +297,8 @@
         },
         "natural_target": true,
         "selection": {
-            "default_use": false,
-            "reasons": [
-                "natural element: needs a composite-target model (D-8, docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists"
-            ],
+            "default_use": true,
+            "reasons": [],
             "flags": [],
             "evaluation_sets": {}
         }

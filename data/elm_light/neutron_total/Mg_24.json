@@ -25,6 +25,13 @@
         },
         "norm_err_source": "author: EXFOR constant column(s) ERR-SYS",
         "norm_group": "20662",
+        "normalization_components": [
+            {
+                "group": "20662",
+                "fraction": 0.01,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "isotopic",
             "isotopes": [
@@ -50,7 +57,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.52 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "D0_eV": 480000.0,
                 "level_spacing_MeV": 47.99999999999999,
                 "endf_resolved_top_MeV": 0.52,

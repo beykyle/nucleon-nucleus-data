@@ -25,6 +25,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "11081",
+        "normalization_components": [
+            {
+                "group": "11081",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -53,7 +60,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (1.498 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "D0_eV": 52000.0,
                 "level_spacing_MeV": 5.2,
                 "endf_resolved_top_MeV": 1.4977399999999998,
@@ -96,6 +103,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "11106",
+        "normalization_components": [
+            {
+                "group": "11106",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -124,7 +138,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (1.498 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "D0_eV": 52000.0,
                 "level_spacing_MeV": 5.2,
                 "endf_resolved_top_MeV": 1.4977399999999998,
@@ -165,6 +179,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "13501",
+        "normalization_components": [
+            {
+                "group": "13501",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -193,7 +214,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (1.498 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "D0_eV": 52000.0,
                 "level_spacing_MeV": 5.2,
                 "endf_resolved_top_MeV": 1.4977399999999998,
@@ -234,6 +255,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "13501",
+        "normalization_components": [
+            {
+                "group": "13501",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -262,7 +290,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (1.498 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "D0_eV": 52000.0,
                 "level_spacing_MeV": 5.2,
                 "endf_resolved_top_MeV": 1.4977399999999998,
@@ -303,6 +331,13 @@
         },
         "norm_err_source": "default 5 % (none stated)",
         "norm_group": "30141",
+        "normalization_components": [
+            {
+                "group": "30141",
+                "fraction": 0.05,
+                "reason": "the set's normalisation"
+            }
+        ],
         "composition": {
             "kind": "natural",
             "isotopes": [
@@ -330,7 +365,7 @@
             "smooth_min_MeV": 10.0,
             "limit_reason": "top of the ENDF/B-VIII.1 resolved-resonance range (1.498 MeV)",
             "limit_details": {
-                "floor_MeV": 1e-06,
+                "floor_MeV": 0.01,
                 "D0_eV": 52000.0,
                 "level_spacing_MeV": 5.2,
                 "endf_resolved_top_MeV": 1.4977399999999998,
