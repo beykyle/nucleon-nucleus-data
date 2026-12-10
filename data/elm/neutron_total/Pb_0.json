@@ -3538,7 +3538,7 @@
         "selection": {
             "default_use": true,
             "reasons": ["low-energy default limit 0.64 MeV (E_low = 0.64 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.32 MeV (one factor-2 bin below), used by default from E_low)"],
-            "flags": [],
+            "flags": ["Pruitt run configuration not stated in the paper: own 9 % high-energy drift mode 14661/config_not_stated (review 12-10; for Kyle)"],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
         }

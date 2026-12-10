@@ -1830,20 +1830,6 @@
                 "fraction": 0.05,
                 "reason": "the set's normalisation",
                 "kind": "scale"
-            },
-            {
-                "group": "12853041/self_shielding",
-                "reason": "resonance-region self-shielding: tau(E) s(E)",
-                "fraction": 0.019391744,
-                "kind": "shape",
-                "form": "tabulated",
-                "E_MeV": [0.05254759747124506, 0.06568449683905632, 0.08210562104882041, 0.1026320263110255, 0.12829003288878188, 0.16036254111097734, 0.20045317638872168],
-                "fraction_profile": [0.016918952, 0.017651312000000002, 0.017524944000000004, 0.018110832, 0.01829464, 0.019311328000000003, 0.019391744],
-                "zero_mean": true,
-                "thickness_atoms_per_b": 0.0718,
-                "tau_assumed": null,
-                "sign": "transmission data are biased low by the shielding; carried as a zero-mean 1-sigma mode of this size",
-                "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; elm_integral section F"
             }
         ],
         "composition": {
@@ -1896,11 +1882,12 @@
             "all_atoms_per_b": [0.0718],
             "source": "EXFOR SAMPLE text"
         },
+        "self_shielding_corrected_by_authors": "EXFOR 12853001 CORRECTION: 'THE DATA WERE CORRECTED FOR DEAD-TIME, BACKGROUND AND RESONANCE SELF-SHIELDING' (Poenitz & Whalen)",
         "natural_target": true,
         "selection": {
             "default_use": true,
             "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
-            "flags": [],
+            "flags": ["self_shielding_corrected_by_authors: EXFOR 12853001 CORRECTION: 'THE DATA WERE CORRECTED FOR DEAD-TIME, BACKGROUND AND RESONANCE SELF-SHIELDING' (Poenitz & Whalen)"],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.02, null]
         }
@@ -1938,20 +1925,6 @@
                 "fraction": 0.05,
                 "reason": "the set's normalisation",
                 "kind": "scale"
-            },
-            {
-                "group": "12853042/self_shielding",
-                "reason": "resonance-region self-shielding: tau(E) s(E)",
-                "fraction": 0.020195904000000004,
-                "kind": "shape",
-                "form": "tabulated",
-                "E_MeV": [0.24037730758122738, 0.30047163447653424, 0.3755895430956678, 0.46948692886958476, 0.5868586610869809, 0.7335733263587262, 0.9169666579484077, 1.432760403044387],
-                "fraction_profile": [0.019207936000000002, 0.020195904000000004, 0.018741235999999998, 0.019845520000000002, 0.019746436000000003, 0.019940296, 0.019161984, 0.017596744],
-                "zero_mean": true,
-                "thickness_atoms_per_b": 0.0718,
-                "tau_assumed": null,
-                "sign": "transmission data are biased low by the shielding; carried as a zero-mean 1-sigma mode of this size",
-                "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; elm_integral section F"
             }
         ],
         "composition": {
@@ -2004,11 +1977,12 @@
             "all_atoms_per_b": [0.0718],
             "source": "EXFOR SAMPLE text"
         },
+        "self_shielding_corrected_by_authors": "EXFOR 12853001 CORRECTION: 'THE DATA WERE CORRECTED FOR DEAD-TIME, BACKGROUND AND RESONANCE SELF-SHIELDING' (Poenitz & Whalen)",
         "natural_target": true,
         "selection": {
             "default_use": true,
             "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
-            "flags": [],
+            "flags": ["self_shielding_corrected_by_authors: EXFOR 12853001 CORRECTION: 'THE DATA WERE CORRECTED FOR DEAD-TIME, BACKGROUND AND RESONANCE SELF-SHIELDING' (Poenitz & Whalen)"],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.02, null]
         }
@@ -2045,20 +2019,6 @@
                 "fraction": 0.05,
                 "reason": "the set's normalisation",
                 "kind": "scale"
-            },
-            {
-                "group": "12853043/self_shielding",
-                "reason": "resonance-region self-shielding: tau(E) s(E)",
-                "fraction": 0.012310992000000002,
-                "kind": "shape",
-                "form": "tabulated",
-                "E_MeV": [2.0314677575585587, 2.5393346969481985, 3.174168371185248],
-                "fraction_profile": [0.012310992000000002, 0.011228112, 0.010607712],
-                "zero_mean": true,
-                "thickness_atoms_per_b": 0.094,
-                "tau_assumed": null,
-                "sign": "transmission data are biased low by the shielding; carried as a zero-mean 1-sigma mode of this size",
-                "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; elm_integral section F"
             }
         ],
         "composition": {
@@ -2111,11 +2071,12 @@
             "all_atoms_per_b": [0.094],
             "source": "EXFOR SAMPLE text"
         },
+        "self_shielding_corrected_by_authors": "EXFOR 12853001 CORRECTION: 'THE DATA WERE CORRECTED FOR DEAD-TIME, BACKGROUND AND RESONANCE SELF-SHIELDING' (Poenitz & Whalen)",
         "natural_target": true,
         "selection": {
             "default_use": true,
             "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
-            "flags": [],
+            "flags": ["self_shielding_corrected_by_authors: EXFOR 12853001 CORRECTION: 'THE DATA WERE CORRECTED FOR DEAD-TIME, BACKGROUND AND RESONANCE SELF-SHIELDING' (Poenitz & Whalen)"],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.02, null]
         }

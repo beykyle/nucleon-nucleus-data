@@ -3483,7 +3483,14 @@
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": false,
+            "reasons": [
+                "12C n elastic 0.5-2 MeV, lab frame (newly readable with the x4i3 fix): held out until the lab-frame handling is verified (review 12-10)"
+            ],
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -4888,7 +4895,14 @@
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": false,
+            "reasons": [
+                "12C n elastic 0.5-2 MeV, lab frame (newly readable with the x4i3 fix): held out until the lab-frame handling is verified (review 12-10)"
+            ],
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -5154,7 +5168,14 @@
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": false,
+            "reasons": [
+                "12C n elastic 0.5-2 MeV, lab frame (newly readable with the x4i3 fix): held out until the lab-frame handling is verified (review 12-10)"
+            ],
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -5760,7 +5781,14 @@
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": false,
+            "reasons": [
+                "12C n elastic 0.5-2 MeV, lab frame (newly readable with the x4i3 fix): held out until the lab-frame handling is verified (review 12-10)"
+            ],
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -6026,7 +6054,14 @@
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": false,
+            "reasons": [
+                "12C n elastic 0.5-2 MeV, lab frame (newly readable with the x4i3 fix): held out until the lab-frame handling is verified (review 12-10)"
+            ],
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -6472,7 +6507,14 @@
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": false,
+            "reasons": [
+                "12C n elastic 0.5-2 MeV, lab frame (newly readable with the x4i3 fix): held out until the lab-frame handling is verified (review 12-10)"
+            ],
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -7078,7 +7120,14 @@
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": false,
+            "reasons": [
+                "12C n elastic 0.5-2 MeV, lab frame (newly readable with the x4i3 fix): held out until the lab-frame handling is verified (review 12-10)"
+            ],
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -7524,7 +7573,14 @@
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": false,
+            "reasons": [
+                "12C n elastic 0.5-2 MeV, lab frame (newly readable with the x4i3 fix): held out until the lab-frame handling is verified (review 12-10)"
+            ],
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -7961,7 +8017,14 @@
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": false,
+            "reasons": [
+                "12C n elastic 0.5-2 MeV, lab frame (newly readable with the x4i3 fix): held out until the lab-frame handling is verified (review 12-10)"
+            ],
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -8501,7 +8564,14 @@
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": false,
+            "reasons": [
+                "12C n elastic 0.5-2 MeV, lab frame (newly readable with the x4i3 fix): held out until the lab-frame handling is verified (review 12-10)"
+            ],
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -9213,7 +9283,14 @@
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": false,
+            "reasons": [
+                "12C n elastic 0.5-2 MeV, lab frame (newly readable with the x4i3 fix): held out until the lab-frame handling is verified (review 12-10)"
+            ],
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -10919,7 +10996,14 @@
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": false,
+            "reasons": [
+                "12C n elastic 0.5-2 MeV, lab frame (newly readable with the x4i3 fix): held out until the lab-frame handling is verified (review 12-10)"
+            ],
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -12635,7 +12719,14 @@
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": false,
+            "reasons": [
+                "12C n elastic 0.5-2 MeV, lab frame (newly readable with the x4i3 fix): held out until the lab-frame handling is verified (review 12-10)"
+            ],
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -14265,7 +14356,14 @@
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": false,
+            "reasons": [
+                "12C n elastic 0.5-2 MeV, lab frame (newly readable with the x4i3 fix): held out until the lab-frame handling is verified (review 12-10)"
+            ],
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -15759,7 +15857,14 @@
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": false,
+            "reasons": [
+                "12C n elastic 0.5-2 MeV, lab frame (newly readable with the x4i3 fix): held out until the lab-frame handling is verified (review 12-10)"
+            ],
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -17263,7 +17368,14 @@
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": false,
+            "reasons": [
+                "12C n elastic 0.5-2 MeV, lab frame (newly readable with the x4i3 fix): held out until the lab-frame handling is verified (review 12-10)"
+            ],
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -18894,7 +19006,14 @@
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": false,
+            "reasons": [
+                "12C n elastic 0.5-2 MeV, lab frame (newly readable with the x4i3 fix): held out until the lab-frame handling is verified (review 12-10)"
+            ],
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -20262,7 +20381,14 @@
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": false,
+            "reasons": [
+                "12C n elastic 0.5-2 MeV, lab frame (newly readable with the x4i3 fix): held out until the lab-frame handling is verified (review 12-10)"
+            ],
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -21640,7 +21766,14 @@
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": false,
+            "reasons": [
+                "12C n elastic 0.5-2 MeV, lab frame (newly readable with the x4i3 fix): held out until the lab-frame handling is verified (review 12-10)"
+            ],
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -22966,7 +23099,14 @@
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": false,
+            "reasons": [
+                "12C n elastic 0.5-2 MeV, lab frame (newly readable with the x4i3 fix): held out until the lab-frame handling is verified (review 12-10)"
+            ],
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -24326,7 +24466,14 @@
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": false,
+            "reasons": [
+                "12C n elastic 0.5-2 MeV, lab frame (newly readable with the x4i3 fix): held out until the lab-frame handling is verified (review 12-10)"
+            ],
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -25625,7 +25772,14 @@
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": false,
+            "reasons": [
+                "12C n elastic 0.5-2 MeV, lab frame (newly readable with the x4i3 fix): held out until the lab-frame handling is verified (review 12-10)"
+            ],
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -27421,7 +27575,14 @@
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": false,
+            "reasons": [
+                "12C n elastic 0.5-2 MeV, lab frame (newly readable with the x4i3 fix): held out until the lab-frame handling is verified (review 12-10)"
+            ],
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -29635,7 +29796,14 @@
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": false,
+            "reasons": [
+                "12C n elastic 0.5-2 MeV, lab frame (newly readable with the x4i3 fix): held out until the lab-frame handling is verified (review 12-10)"
+            ],
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -32462,7 +32630,14 @@
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": false,
+            "reasons": [
+                "12C n elastic 0.5-2 MeV, lab frame (newly readable with the x4i3 fix): held out until the lab-frame handling is verified (review 12-10)"
+            ],
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -35049,7 +35224,14 @@
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": false,
+            "reasons": [
+                "12C n elastic 0.5-2 MeV, lab frame (newly readable with the x4i3 fix): held out until the lab-frame handling is verified (review 12-10)"
+            ],
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -37870,7 +38052,14 @@
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": false,
+            "reasons": [
+                "12C n elastic 0.5-2 MeV, lab frame (newly readable with the x4i3 fix): held out until the lab-frame handling is verified (review 12-10)"
+            ],
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -39720,7 +39909,14 @@
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": false,
+            "reasons": [
+                "12C n elastic 0.5-2 MeV, lab frame (newly readable with the x4i3 fix): held out until the lab-frame handling is verified (review 12-10)"
+            ],
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -41134,7 +41330,14 @@
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": false,
+            "reasons": [
+                "12C n elastic 0.5-2 MeV, lab frame (newly readable with the x4i3 fix): held out until the lab-frame handling is verified (review 12-10)"
+            ],
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -42360,7 +42563,14 @@
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": false,
+            "reasons": [
+                "12C n elastic 0.5-2 MeV, lab frame (newly readable with the x4i3 fix): held out until the lab-frame handling is verified (review 12-10)"
+            ],
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -44213,7 +44423,14 @@
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": false,
+            "reasons": [
+                "12C n elastic 0.5-2 MeV, lab frame (newly readable with the x4i3 fix): held out until the lab-frame handling is verified (review 12-10)"
+            ],
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -155770,7 +155987,14 @@
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
-        ]
+        ],
+        "selection": {
+            "default_use": false,
+            "reasons": [
+                "12C n elastic 14.1 MeV, lab frame (newly readable with the x4i3 fix): held out until the lab-frame handling is verified (review 12-10)"
+            ],
+            "flags": []
+        }
     },
     {
         "type": "ECS",

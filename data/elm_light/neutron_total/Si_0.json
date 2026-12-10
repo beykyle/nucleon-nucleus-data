@@ -233,13 +233,13 @@
             {
                 "group": "10070002/self_shielding",
                 "reason": "resonance-region self-shielding: tau(E) s(E)",
-                "fraction": 0.009581099999999999,
+                "fraction": 0.041182380000000005,
                 "kind": "shape",
                 "form": "tabulated",
                 "E_MeV": [1.956559480312316, 2.4456993503903948, 3.0571241879879936],
-                "fraction_profile": [0.009581099999999999, 0.009331464, 0.008484107999999999],
+                "fraction_profile": [0.041182380000000005, 0.04010937120000001, 0.036467186400000004],
                 "zero_mean": true,
-                "thickness_atoms_per_b": 0.1465,
+                "thickness_atoms_per_b": 0.6297,
                 "tau_assumed": null,
                 "sign": "transmission data are biased low by the shielding; carried as a zero-mean 1-sigma mode of this size",
                 "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; elm_integral section F"
@@ -285,9 +285,9 @@
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
         "sample_thickness": {
-            "atoms_per_b": 0.1465,
-            "all_atoms_per_b": [0.1465],
-            "source": "EXFOR SAMPLE text"
+            "atoms_per_b": 0.6297,
+            "all_atoms_per_b": [0.6297, 0.1465],
+            "source": "EXFOR SAMPLE text (several samples: the largest)"
         },
         "natural_target": true,
         "selection": {
@@ -1655,7 +1655,7 @@
         "natural_target": true,
         "selection": {
             "default_use": true,
-            "reasons": ["thicker sample of entry 13766 (stated 0.3472 atoms/b vs 0.1764 for the used, overlapping 13766002; extra shielding ~1.8 % at 1 MeV): thin samples preferred in the resonance region (Kyle 12-10)"],
+            "reasons": ["thicker sample of entry 13766 (stated 0.3472 atoms/b vs 0.1764 for the used, overlapping 13766002; extra shielding ~1.8 % at 1 MeV): thin samples preferred in the resonance region (Kyle 12-10); the range below is covered by other default-use sets (coverage check)"],
             "flags": ["duplicate 14203003 (identical values) dropped; this one kept", "member outside +-3 % of Finlay: median local ratio 1.034 over 1234 common energies (5-20 MeV 1.034; eval_16o_28si.md); flagged, not dropped (Kyle 12-10)"],
             "evaluation_sets": {
                 "28Si-sigtot-evaluation-2026-12-10": {
@@ -2629,8 +2629,8 @@
         },
         "sample_thickness": {
             "atoms_per_b": 0.695,
-            "all_atoms_per_b": [0.695],
-            "source": "EXFOR SAMPLE text"
+            "all_atoms_per_b": [0.586, 0.695],
+            "source": "EXFOR SAMPLE text (several samples: the largest)"
         },
         "natural_target": true,
         "selection": {
@@ -2739,7 +2739,7 @@
         "natural_target": true,
         "selection": {
             "default_use": false,
-            "reasons": ["duplicate compilation of Weigmann et al. 1987 (PRC 36, 585; Geel, 0.07356 atoms/b): the same measurement as 22072010 (28Si evaluation member; point ratio median 1.000 at 3437 common energies): set aside to avoid double counting (A-K review)"],
+            "reasons": ["duplicate compilation of Weigmann et al. 1987 (PRC 36, 585; Geel, 0.07356 atoms/b): 99.3 % of its y values are identical to 22072010 (28Si evaluation member): dropped (review 12-10)"],
             "flags": [],
             "evaluation_sets": {
                 "28Si-sigtot-evaluation-2026-12-10": {

@@ -154687,7 +154687,14 @@
             "measured on a natural Si target; treated as Si-28 (92.22% abundant)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": false,
+            "reasons": [
+                "28Si n elastic 14.1 MeV, lab frame (newly readable with the x4i3 fix): held out until the lab-frame handling is verified (review 12-10)"
+            ],
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -157648,7 +157655,14 @@
             "measured on a natural Si target (EXFOR SAMPLE; coded as the isotope); treated as Si-28 (92.22% abundant)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": false,
+            "reasons": [
+                "28Si p elastic 45-60 MeV, lab frame (newly readable with the x4i3 fix): held out until the lab-frame handling is verified (review 12-10)"
+            ],
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -157769,7 +157783,14 @@
             "measured on a natural Si target (EXFOR SAMPLE; coded as the isotope); treated as Si-28 (92.22% abundant)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": false,
+            "reasons": [
+                "28Si p elastic 45-60 MeV, lab frame (newly readable with the x4i3 fix): held out until the lab-frame handling is verified (review 12-10)"
+            ],
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -157896,7 +157917,14 @@
             "measured on a natural Si target (EXFOR SAMPLE; coded as the isotope); treated as Si-28 (92.22% abundant)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": false,
+            "reasons": [
+                "28Si p elastic 45-60 MeV, lab frame (newly readable with the x4i3 fix): held out until the lab-frame handling is verified (review 12-10)"
+            ],
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -158017,7 +158045,14 @@
             "measured on a natural Si target (EXFOR SAMPLE; coded as the isotope); treated as Si-28 (92.22% abundant)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "selection": {
+            "default_use": false,
+            "reasons": [
+                "28Si p elastic 45-60 MeV, lab frame (newly readable with the x4i3 fix): held out until the lab-frame handling is verified (review 12-10)"
+            ],
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",

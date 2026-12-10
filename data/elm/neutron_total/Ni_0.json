@@ -493,7 +493,7 @@
         "natural_target": true,
         "selection": {
             "default_use": true,
-            "reasons": ["low-energy default limit 1.28 MeV (E_low = 1.28 MeV (f = 0.05, X = 5%; natural Ni (58Ni D0)): written from E_low / 2 = 0.64 MeV (one factor-2 bin below), used by default from E_low)", "thicker sample of entry 10342 (stated 0.9211 atoms/b vs 0.2304 for the used, overlapping 10342002; extra shielding ~8.8 % at 1 MeV): thin samples preferred in the resonance region (Kyle 12-10)"],
+            "reasons": ["low-energy default limit 1.28 MeV (E_low = 1.28 MeV (f = 0.05, X = 5%; natural Ni (58Ni D0)): written from E_low / 2 = 0.64 MeV (one factor-2 bin below), used by default from E_low)", "thicker sample of entry 10342 (stated 0.9211 atoms/b vs 0.2304 for the used, overlapping 10342002; extra shielding ~8.8 % at 1 MeV): thin samples preferred in the resonance region (Kyle 12-10); the range below is covered by other default-use sets (coverage check)"],
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [3.26, null]

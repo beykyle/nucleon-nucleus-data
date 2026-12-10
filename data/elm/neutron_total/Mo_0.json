@@ -1457,20 +1457,6 @@
                 "fraction": 0.05,
                 "reason": "the set's normalisation",
                 "kind": "scale"
-            },
-            {
-                "group": "12853020/self_shielding",
-                "reason": "resonance-region self-shielding: tau(E) s(E) (thickness not stated: tau = ln 2 assumed)",
-                "fraction": 0.027725887222397813,
-                "kind": "shape",
-                "form": "tabulated",
-                "E_MeV": [0.05254759747124506, 0.06568449683905632, 0.08210562104882041, 0.1026320263110255, 0.12829003288878188, 0.16036254111097734, 0.20045317638872168],
-                "fraction_profile": [0.027725887222397813, 0.027725887222397813, 0.027725887222397813, 0.027725887222397813, 0.027725887222397813, 0.027725887222397813, 0.027725887222397813],
-                "zero_mean": true,
-                "thickness_atoms_per_b": null,
-                "tau_assumed": 0.6931471805599453,
-                "sign": "transmission data are biased low by the shielding; carried as a zero-mean 1-sigma mode of this size",
-                "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; elm_integral section F"
             }
         ],
         "composition": {
@@ -1522,11 +1508,12 @@
             "all_atoms_per_b": [],
             "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
+        "self_shielding_corrected_by_authors": "EXFOR 12853001 CORRECTION: 'THE DATA WERE CORRECTED FOR DEAD-TIME, BACKGROUND AND RESONANCE SELF-SHIELDING' (Poenitz & Whalen)",
         "natural_target": true,
         "selection": {
             "default_use": true,
             "reasons": [],
-            "flags": [],
+            "flags": ["self_shielding_corrected_by_authors: EXFOR 12853001 CORRECTION: 'THE DATA WERE CORRECTED FOR DEAD-TIME, BACKGROUND AND RESONANCE SELF-SHIELDING' (Poenitz & Whalen)"],
             "evaluation_sets": {}
         }
     },
@@ -1564,20 +1551,6 @@
                 "fraction": 0.05,
                 "reason": "the set's normalisation",
                 "kind": "scale"
-            },
-            {
-                "group": "12853021/self_shielding",
-                "reason": "resonance-region self-shielding: tau(E) s(E) (thickness not stated: tau = ln 2 assumed)",
-                "fraction": 0.027725887222397813,
-                "kind": "shape",
-                "form": "tabulated",
-                "E_MeV": [0.24037730758122738, 0.30047163447653424, 0.3755895430956678, 0.46948692886958476, 0.5868586610869809, 0.7335733263587262, 0.9169666579484077, 1.432760403044387],
-                "fraction_profile": [0.027725887222397813, 0.027725887222397813, 0.027725887222397813, 0.027725887222397813, 0.027725887222397813, 0.027725887222397813, 0.027725887222397813, 0.027725887222397813],
-                "zero_mean": true,
-                "thickness_atoms_per_b": null,
-                "tau_assumed": 0.6931471805599453,
-                "sign": "transmission data are biased low by the shielding; carried as a zero-mean 1-sigma mode of this size",
-                "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; elm_integral section F"
             }
         ],
         "composition": {
@@ -1629,11 +1602,12 @@
             "all_atoms_per_b": [],
             "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
+        "self_shielding_corrected_by_authors": "EXFOR 12853001 CORRECTION: 'THE DATA WERE CORRECTED FOR DEAD-TIME, BACKGROUND AND RESONANCE SELF-SHIELDING' (Poenitz & Whalen)",
         "natural_target": true,
         "selection": {
             "default_use": true,
             "reasons": [],
-            "flags": [],
+            "flags": ["self_shielding_corrected_by_authors: EXFOR 12853001 CORRECTION: 'THE DATA WERE CORRECTED FOR DEAD-TIME, BACKGROUND AND RESONANCE SELF-SHIELDING' (Poenitz & Whalen)"],
             "evaluation_sets": {}
         }
     },
@@ -1669,20 +1643,6 @@
                 "fraction": 0.05,
                 "reason": "the set's normalisation",
                 "kind": "scale"
-            },
-            {
-                "group": "12853022/self_shielding",
-                "reason": "resonance-region self-shielding: tau(E) s(E) (thickness not stated: tau = ln 2 assumed)",
-                "fraction": 0.016635532333438688,
-                "kind": "shape",
-                "form": "tabulated",
-                "E_MeV": [2.0370579275023086, 2.546322409377886, 3.182903011722357],
-                "fraction_profile": [0.016635532333438688, 0.016635532333438688, 0.016635532333438688],
-                "zero_mean": true,
-                "thickness_atoms_per_b": null,
-                "tau_assumed": 0.6931471805599453,
-                "sign": "transmission data are biased low by the shielding; carried as a zero-mean 1-sigma mode of this size",
-                "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; elm_integral section F"
             }
         ],
         "composition": {
@@ -1734,11 +1694,12 @@
             "all_atoms_per_b": [],
             "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
+        "self_shielding_corrected_by_authors": "EXFOR 12853001 CORRECTION: 'THE DATA WERE CORRECTED FOR DEAD-TIME, BACKGROUND AND RESONANCE SELF-SHIELDING' (Poenitz & Whalen)",
         "natural_target": true,
         "selection": {
             "default_use": true,
             "reasons": [],
-            "flags": [],
+            "flags": ["self_shielding_corrected_by_authors: EXFOR 12853001 CORRECTION: 'THE DATA WERE CORRECTED FOR DEAD-TIME, BACKGROUND AND RESONANCE SELF-SHIELDING' (Poenitz & Whalen)"],
             "evaluation_sets": {}
         }
     },
@@ -1776,20 +1737,6 @@
                 "fraction": 0.05,
                 "reason": "the set's normalisation",
                 "kind": "scale"
-            },
-            {
-                "group": "12853023/self_shielding",
-                "reason": "resonance-region self-shielding: tau(E) s(E) (thickness not stated: tau = ln 2 assumed)",
-                "fraction": 0.027725887222397813,
-                "kind": "shape",
-                "form": "tabulated",
-                "E_MeV": [1.1012634789186464, 1.376579348648308, 1.720724185810385, 2.150905232262981, 2.6886315403287266],
-                "fraction_profile": [0.027725887222397813, 0.027725887222397813, 0.016635532333438688, 0.016635532333438688, 0.016635532333438688],
-                "zero_mean": true,
-                "thickness_atoms_per_b": null,
-                "tau_assumed": 0.6931471805599453,
-                "sign": "transmission data are biased low by the shielding; carried as a zero-mean 1-sigma mode of this size",
-                "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; elm_integral section F"
             }
         ],
         "composition": {
@@ -1841,11 +1788,12 @@
             "all_atoms_per_b": [],
             "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
+        "self_shielding_corrected_by_authors": "EXFOR 12853001 CORRECTION: 'THE DATA WERE CORRECTED FOR DEAD-TIME, BACKGROUND AND RESONANCE SELF-SHIELDING' (Poenitz & Whalen)",
         "natural_target": true,
         "selection": {
             "default_use": true,
             "reasons": [],
-            "flags": [],
+            "flags": ["self_shielding_corrected_by_authors: EXFOR 12853001 CORRECTION: 'THE DATA WERE CORRECTED FOR DEAD-TIME, BACKGROUND AND RESONANCE SELF-SHIELDING' (Poenitz & Whalen)"],
             "evaluation_sets": {}
         }
     },

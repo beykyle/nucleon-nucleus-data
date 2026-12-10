@@ -499,8 +499,9 @@ below E_low / 2). Default use False -> True: 11497030, 11794007, 40075008, 40935
 **Review fixes.** Thin-preferred rule: stated thickness, used siblings only, overlapping default-use spans below
 3.26 MeV, ratio > 1.1 AND extra shielding at 1 MeV (delta n x sigma(thin sibling) x s) > 1 %. Result: 86Sr 14261002
 no longer affected (identical 0.4916 atoms/b, 003 unused); Green natNi 10225023 kept (0.8 %). Still "thicker":
-Perey natNi 10342003 (8.8 %), Green natZr 10225015/016 (0.1918 vs 0.137 atoms/b, 1.3 %), 12853014/016 (0.1649 vs
-0.0646 atoms/b, 1.8 / 2.8 %), 12882006/007, 13766003. Thickness overrides (`THICKNESS_OVERRIDE`): 20302008 0.1002
+Perey natNi 10342003 (8.8 %), Green natZr 10225015/016 (0.1918 vs 0.137 atoms/b, 1.4 %), 13766003 (1.8 %);
+12853014/016 (1.8 / 3.2 %) were flagged at this point and are no longer (section M: author self-shielding
+correction); 12882006/007 were never flagged (an error in the first version of this text). Thickness overrides (`THICKNESS_OVERRIDE`): 20302008 0.1002
 atoms/b (9.984 is b/atom: 1.18 cm graphite ~ 0.10 atoms/b, inference), 12715003 4.91 atoms/b (carbon samples 4.91 /
 3.20, not CH2 12.83).
 
@@ -508,7 +509,7 @@ atoms/b (9.984 is b/atom: 1.18 cm graphite ~ 0.10 atoms/b, inference), 12715003 
 - Meyer O0475002/005/006, Gooding O0732002/005/006: set aside (Kyle).
 - Cierjacks 20742002/003 (KfK C / O): within +-0.7 % (C) / +1.5-2.3 % (O) of Finlay / Abfalterer / Pruitt to 18 MeV,
   then C +2 % (20-24), +3.5 % (26-30), +4.7 % (31-32), last point +12 %; O -1 to -3 % above 22 MeV. Not only an edge:
-  default use <= 20 MeV (`CIERJACKS_MAX_MEV`; proposal).
+  default use <= 20 MeV (`CIERJACKS_MAX_MEV`; proposal; now 18 MeV, section M).
 - Weigmann 10791002 vs 010 (ORELA natMg, two runs of one sample): energy-weighted averages agree < 0.1 % in every bin
   0.5-41 MeV, point-ratio median 1.000; the reported 3-5 % was a point-mean artefact. Both kept, one norm group.
 - Weigmann 22027002 (natSi): a second compilation of the measurement in 22072010 (same paper PRC 36, 585, same 0.07356
@@ -539,3 +540,40 @@ full refresh needs a build that writes all points to the floor.
 **Shared EXFOR tree (read only, not touched by this agent):** during this work it changed again: db/A00/A0001.x4
 missing (A00 mtime 12:54) and db/rec/ removed (db mtime 13:35); db/index.tbl (0 bytes, Aug 25) present. The scratch
 copies were verified identical to it before those changes except A0001.x4 (a Cd(p,n) activation entry, not used).
+
+## M. Review of the rebuild and Kyle's answers (12-10, later)
+
+Rule (Kyle): a set's energies are dropped only where another default-use set of the same sector and target has a
+point in every factor-1.25 bin (`DROP_ONLY_WHERE_COVERED`, `integral_curate.unique_coverage`); where a set gives unique
+coverage it is kept there with a systematic. Coverage checks (all fully covered, so trimmed / dropped):
+Cierjacks 20742002 (C) and 20742003 (O) above 18 MeV (C is already +1-1.6 % at 18-20 MeV; covered by Finlay,
+Abfalterer, Pruitt and others to 300 MeV); 22027002 over 1.75-6 MeV (22072010, Schwartz, Perey, Harvey; 99.3 % of its y
+values are identical to 22072010: dropped); thin-preferred below 3.26 MeV for Green natZr 10225015/016 (1.4 %), Perey
+natNi 10342003 (8.8 %), Harvey natSi 13766003 (1.8 %).
+- Weigmann natMg: 10791002 and 10791010 are not independent (identical y at every point below 0.1 MeV, 38-74 % at
+  0.1-2 MeV). 10791002 kept: documented error budget (ERR-S plus a 3 % systematic correlated over the range, detector,
+  corrections; approved by Larson); 10791010 (J. Harvey's CD, only an "absolute uncertainty", default 5 % norm) is used
+  only above 39.807 MeV, where 10791002 has no points.
+- 12715003: 'C 4.91 AND 3.20 ATOMS/B' are b/atom (as 20302008): 0.204 and 0.3125 atoms/b (the larger used).
+- Parser: "X AND Y ATOMS/BARN" now gives both values (12853016: 0.0646 and 0.1649).
+- Poenitz & Whalen 12853 (12853001: "corrected for ... resonance self-shielding"): no self-shielding mode, no
+  thin-sample preference, flag `self_shielding_corrected_by_authors` (`AUTHOR_SELF_SHIELDING_CORRECTED`).
+- Green natZr 10225015/016/017: kept, composition "compound" with a Zircaloy note (grade not stated); estimated bias
+  <~ 0.3 % (inference: ~1.1 at.% Sn at sigma_Sn / sigma_Zr ~ 1.1-1.3, ~0.4 at.% Fe / Cr / Ni at ~0.5-0.7 sigma_Zr).
+  10225015/016 keep the (covered) thin-preferred trim below 3.26 MeV.
+- Silent carbons O0475002 / O0732002: natural (still set aside). Dead switch `DROP_144SM_SIGMA_TOT` removed.
+- Pruitt C / Pb 14661014 / 015: own 9 % drift mode `14661/config_not_stated`, flagged for Kyle (run configuration not
+  stated in the paper).
+- New lab-frame angular sets 20007002-032, 22075177 / 202, E0823003-006: `selection.default_use = False`
+  (`elm_light.LAB_FRAME_HOLDOUT`); no angle or frame handling changed (a possible lab-frame Jacobian issue is being
+  checked separately).
+- Split v3 (`split.DRAW = "per_group_hash"`): each free group is held out iff its own seeded hash u < 0.2 (not the only
+  free group of its stratum, <= max_fraction), so adding or removing groups no longer moves unrelated ones (unit test).
+  The switch itself reshuffles once: 77 role changes vs 9cc1f9e (68 hold-out -> train, 9 train -> hold-out), and the
+  hold-out point shares become e.g. elm sigma_tot 5 %, elm_light sigma_tot 19 %, elm elastic 36 %, elm_light elastic 9 %
+  (point shares are no longer targeted). For Kyle: accept the shares, or weight the hash threshold by points.
+- E_low: not refreshed further; a proper refresh needs an input build with the E_low / 2 write cut switched off.
+- Diffs with every field compared (`build/s4/scripts_e/diff_trees.py`, deep compare, floats within 1e-12):
+  K-only 193 added, 0 changed, 0 removed; decisions vs cc7a731: 760 integral records changed, 29 kduq_evaluated_direct
+  proton_reaction records (CE fields, TALYS re-run), 26 removed (24 below E_low / 2, 14784003 and its direct copy).
+- Full suite at this head: 424 passed.

@@ -6311,13 +6311,13 @@
             {
                 "group": "12715003/self_shielding",
                 "reason": "resonance-region self-shielding: tau(E) s(E)",
-                "fraction": 0.3,
+                "fraction": 0.042249999999999996,
                 "kind": "shape",
                 "form": "tabulated",
                 "E_MeV": [0.5690793002736965, 1.1114830083470635, 2.170865250677858],
-                "fraction_profile": [0.3, 0.3, 0.19773552],
+                "fraction_profile": [0.042249999999999996, 0.0317375, 0.012585],
                 "zero_mean": true,
-                "thickness_atoms_per_b": 4.91,
+                "thickness_atoms_per_b": 0.3125,
                 "tau_assumed": null,
                 "sign": "transmission data are biased low by the shielding; carried as a zero-mean 1-sigma mode of this size",
                 "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; elm_integral section F"
@@ -6361,9 +6361,9 @@
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
         "sample_thickness": {
-            "atoms_per_b": 4.91,
-            "all_atoms_per_b": [4.91, 3.2],
-            "source": "EXFOR 12715001 SAMPLE: carbon samples 'C 4.91 AND 3.20 ATOMS/B' (the CH(2) 19.23 / 12.83 and CH 8.10 / 6.50 atoms/b samples are for hydrogen); the largest carbon value (elm_integral.THICKNESS_OVERRIDE)"
+            "atoms_per_b": 0.3125,
+            "all_atoms_per_b": [0.2037, 0.3125],
+            "source": "EXFOR 12715001 SAMPLE 'C 4.91 AND 3.20 ATOMS/B' read as inverse thicknesses (b/atom; as 20302008): 0.204 and 0.3125 atoms/b, the larger used (review 12-10; elm_integral.THICKNESS_OVERRIDE)"
         },
         "natural_target": true,
         "selection": {
@@ -6601,20 +6601,6 @@
                 "fraction": 0.05,
                 "reason": "the set's normalisation",
                 "kind": "scale"
-            },
-            {
-                "group": "12853002/self_shielding",
-                "reason": "resonance-region self-shielding: tau(E) s(E) (thickness not stated: tau = ln 2 assumed)",
-                "fraction": 0.016635532333438688,
-                "kind": "shape",
-                "form": "tabulated",
-                "E_MeV": [2.02140545165981],
-                "fraction_profile": [0.016635532333438688],
-                "zero_mean": true,
-                "thickness_atoms_per_b": null,
-                "tau_assumed": 0.6931471805599453,
-                "sign": "transmission data are biased low by the shielding; carried as a zero-mean 1-sigma mode of this size",
-                "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; elm_integral section F"
             }
         ],
         "composition": {
@@ -6659,11 +6645,12 @@
             "all_atoms_per_b": [],
             "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
+        "self_shielding_corrected_by_authors": "EXFOR 12853001 CORRECTION: 'THE DATA WERE CORRECTED FOR DEAD-TIME, BACKGROUND AND RESONANCE SELF-SHIELDING' (Poenitz & Whalen)",
         "natural_target": true,
         "selection": {
             "default_use": true,
             "reasons": [],
-            "flags": [],
+            "flags": ["self_shielding_corrected_by_authors: EXFOR 12853001 CORRECTION: 'THE DATA WERE CORRECTED FOR DEAD-TIME, BACKGROUND AND RESONANCE SELF-SHIELDING' (Poenitz & Whalen)"],
             "evaluation_sets": {
                 "12C-sigtot-evaluation-2026-12-09": {
                     "status": "member",
@@ -8552,7 +8539,7 @@
         "selection": {
             "default_use": true,
             "reasons": [],
-            "flags": [],
+            "flags": ["Pruitt run configuration not stated in the paper: own 9 % high-energy drift mode 14661/config_not_stated (review 12-10; for Kyle)"],
             "evaluation_sets": {
                 "12C-sigtot-evaluation-2026-12-09": {
                     "status": "member",
@@ -9601,7 +9588,7 @@
         "natural_target": true,
         "selection": {
             "default_use": true,
-            "reasons": ["Cierjacks 1980 (KfK) departs from Finlay / Abfalterer / Pruitt above ~20 MeV (C +2 to +5 %, O -1 to -3 %, opposite signs; the 32 MeV edge point +12 %): default use <= 20 MeV (A-K review)"],
+            "reasons": ["Cierjacks 1980 (KfK) departs from Finlay / Abfalterer / Pruitt above ~20 MeV (C +2 to +5 %, O -1 to -3 %, opposite signs; the 32 MeV edge point +12 %): default use <= 18 MeV (A-K review)", "above 18 MeV covered by other default-use sets (coverage check): not used there by default"],
             "flags": [],
             "evaluation_sets": {
                 "12C-sigtot-evaluation-2026-12-09": {
@@ -9610,7 +9597,7 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             },
-            "default_use_e_range_MeV": [null, 20.0]
+            "default_use_e_range_MeV": [null, 18.0]
         }
     },
     {

@@ -1,5 +1,6 @@
 {
- "version": 2,
+ "version": 3,
+ "draw": "per_group_hash",
  "seed": "s4-2026-12",
  "fraction": 0.2,
  "max_fraction": 0.4,
@@ -33,7 +34,7 @@
   "21103002",
   "22072010"
  ],
- "rules": "- unit: the record's ``norm_group`` (integral sectors: the entry, or entry/target or the subentry where the authors'\n  normalisations differ), else its EXFOR entry; one key across corpora and sectors;\n- anchors are pinned to training, never drawn: groups containing an entry of ``ANCHOR_ENTRIES`` or a subentry of\n  ``anchor_subentries()`` (the 12C / 16O / 28Si evaluation-set members, Finlay 40Ca);\n- records whose ``selection.default_use`` is ``\"holdout_only\"`` fix their group to hold-out; ``False`` leaves the\n  record out of the split (listed as ``excluded``); records without a selection block count as usable;\n- stratum of a group: (sector, A tier, energy band) of the majority of its points; A tiers ``A_TIERS`` (12C its own\n  tier), energy bands ``E_BANDS``;\n- the draw counts capped points (``min(points, POINT_CAP)`` per group) so one dense TOF set does not decide a\n  stratum: in each stratum, free groups in seeded-hash order go to hold-out until the hold-out share of the capped\n  points reaches ``fraction``; a group that would take it above ``max_fraction``, or the only free group, stays in\n  training.",
+ "rules": "- unit: the record's ``norm_group`` (integral sectors: the entry, or entry/target or the subentry where the authors'\n  normalisations differ), else its EXFOR entry; one key across corpora and sectors;\n- anchors are pinned to training, never drawn: groups containing an entry of ``ANCHOR_ENTRIES`` or a subentry of\n  ``anchor_subentries()`` (the 12C / 16O / 28Si evaluation-set members, Finlay 40Ca);\n- records whose ``selection.default_use`` is ``\"holdout_only\"`` fix their group to hold-out; ``False`` leaves the\n  record out of the split (listed as ``excluded``); records without a selection block count as usable;\n- stratum of a group: (sector, A tier, energy band) of the majority of its points; A tiers ``A_TIERS`` (12C its own\n  tier), energy bands ``E_BANDS``;\n- the draw counts capped points (``min(points, POINT_CAP)`` per group) so one dense TOF set does not decide a\n  stratum: in each stratum, free groups in seeded-hash order go to hold-out until the hold-out share of the capped\n  points reaches ``fraction``; a group that would take it above ``max_fraction``, or the only free group, stays in\n  training. v3 (review 12-10, ``DRAW = \"per_group_hash\"``): each free group independently by its own seeded hash\n  (hold-out iff u(group) < fraction), so adding or removing groups does not move unrelated ones.",
  "a_tiers": [
   [
    "12C",
@@ -87,38 +88,38 @@
  "counts": {
   "elm/neutron_total": {
    "train": {
-    "groups": 92,
-    "records": 203,
-    "points": 95702
+    "groups": 110,
+    "records": 227,
+    "points": 138982
    },
    "holdout": {
-    "groups": 39,
-    "records": 94,
-    "points": 50118
+    "groups": 21,
+    "records": 70,
+    "points": 6838
    }
   },
   "elm_light/neutron_total": {
    "train": {
-    "groups": 120,
-    "records": 179,
-    "points": 96006
+    "groups": 137,
+    "records": 210,
+    "points": 98998
    },
    "holdout": {
-    "groups": 49,
-    "records": 94,
-    "points": 25512
+    "groups": 32,
+    "records": 63,
+    "points": 22520
    }
   },
   "elm_light/elastic_diff_xs": {
    "holdout": {
-    "groups": 55,
-    "records": 376,
-    "points": 5994
+    "groups": 39,
+    "records": 225,
+    "points": 4157
    },
    "train": {
-    "groups": 160,
-    "records": 4315,
-    "points": 43335
+    "groups": 173,
+    "records": 4429,
+    "points": 44590
    }
   },
   "elm/neutron_total_holdout": {
@@ -130,38 +131,38 @@
   },
   "elm_light/elastic_ay": {
    "train": {
-    "groups": 53,
-    "records": 371,
-    "points": 6241
+    "groups": 59,
+    "records": 427,
+    "points": 7478
    },
    "holdout": {
-    "groups": 20,
-    "records": 134,
-    "points": 1880
+    "groups": 14,
+    "records": 78,
+    "points": 643
    }
   },
   "elm/elastic_diff_xs": {
    "holdout": {
-    "groups": 27,
-    "records": 295,
-    "points": 3915
+    "groups": 20,
+    "records": 286,
+    "points": 4296
    },
    "train": {
-    "groups": 64,
-    "records": 285,
-    "points": 7965
+    "groups": 71,
+    "records": 294,
+    "points": 7584
    }
   },
   "elm/elastic_ay": {
-   "holdout": {
-    "groups": 8,
-    "records": 15,
-    "points": 341
-   },
    "train": {
-    "groups": 32,
-    "records": 93,
-    "points": 2735
+    "groups": 33,
+    "records": 94,
+    "points": 2753
+   },
+   "holdout": {
+    "groups": 7,
+    "records": 14,
+    "points": 323
    }
   },
   "elm/charge_exchange": {
@@ -178,26 +179,26 @@
   },
   "elm_light/proton_reaction": {
    "train": {
-    "groups": 16,
-    "records": 26,
-    "points": 269
+    "groups": 21,
+    "records": 31,
+    "points": 282
    },
    "holdout": {
-    "groups": 7,
-    "records": 7,
-    "points": 18
+    "groups": 2,
+    "records": 2,
+    "points": 5
    }
   },
   "elm/proton_reaction": {
    "train": {
-    "groups": 14,
-    "records": 39,
-    "points": 134
+    "groups": 19,
+    "records": 49,
+    "points": 145
    },
    "holdout": {
-    "groups": 7,
-    "records": 19,
-    "points": 29
+    "groups": 2,
+    "records": 9,
+    "points": 18
    }
   },
   "elm_light/charge_exchange": {
@@ -246,6 +247,43 @@
   "elm/proton_reaction/O0475006",
   "elm/proton_reaction/O0732005",
   "elm/proton_reaction/O0732006",
+  "elm_light/elastic_diff_xs/20007002@0.5",
+  "elm_light/elastic_diff_xs/20007003@0.55",
+  "elm_light/elastic_diff_xs/20007004@0.6",
+  "elm_light/elastic_diff_xs/20007005@0.65",
+  "elm_light/elastic_diff_xs/20007006@0.7",
+  "elm_light/elastic_diff_xs/20007007@0.75",
+  "elm_light/elastic_diff_xs/20007008@0.8",
+  "elm_light/elastic_diff_xs/20007009@0.85",
+  "elm_light/elastic_diff_xs/20007010@0.9",
+  "elm_light/elastic_diff_xs/20007011@0.95",
+  "elm_light/elastic_diff_xs/20007012@1",
+  "elm_light/elastic_diff_xs/20007013@1.05",
+  "elm_light/elastic_diff_xs/20007014@1.1",
+  "elm_light/elastic_diff_xs/20007015@1.15",
+  "elm_light/elastic_diff_xs/20007016@1.2",
+  "elm_light/elastic_diff_xs/20007017@1.25",
+  "elm_light/elastic_diff_xs/20007018@1.3",
+  "elm_light/elastic_diff_xs/20007019@1.35",
+  "elm_light/elastic_diff_xs/20007020@1.4",
+  "elm_light/elastic_diff_xs/20007021@1.45",
+  "elm_light/elastic_diff_xs/20007022@1.5",
+  "elm_light/elastic_diff_xs/20007023@1.55",
+  "elm_light/elastic_diff_xs/20007024@1.6",
+  "elm_light/elastic_diff_xs/20007025@1.65",
+  "elm_light/elastic_diff_xs/20007026@1.7",
+  "elm_light/elastic_diff_xs/20007027@1.75",
+  "elm_light/elastic_diff_xs/20007028@1.8",
+  "elm_light/elastic_diff_xs/20007029@1.85",
+  "elm_light/elastic_diff_xs/20007030@1.9",
+  "elm_light/elastic_diff_xs/20007031@1.95",
+  "elm_light/elastic_diff_xs/20007032@2",
+  "elm_light/elastic_diff_xs/22075177@14.1",
+  "elm_light/elastic_diff_xs/22075202@14.1",
+  "elm_light/elastic_diff_xs/E0823003@60",
+  "elm_light/elastic_diff_xs/E0823004@55",
+  "elm_light/elastic_diff_xs/E0823005@50",
+  "elm_light/elastic_diff_xs/E0823006@45",
   "elm_light/neutron_total/11370002",
   "elm_light/neutron_total/11382002",
   "elm_light/neutron_total/12886002",
@@ -258,7 +296,7 @@
  "groups": {
   "10007": {
    "split": "train",
-   "why": "stratum neutron_total/heavy/0-10: hold-out share reached",
+   "why": "stratum neutron_total/heavy/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "heavy",
@@ -275,7 +313,7 @@
   },
   "10012": {
    "split": "train",
-   "why": "stratum neutron_total/light/0-10: hold-out share reached",
+   "why": "stratum neutron_total/light/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "light",
@@ -292,7 +330,7 @@
   },
   "10020": {
    "split": "train",
-   "why": "stratum neutron_total/heavy/10-30: hold-out share reached",
+   "why": "stratum neutron_total/heavy/10-30: per-group hash draw",
    "stratum": [
     "neutron_total",
     "heavy",
@@ -309,7 +347,7 @@
   },
   "10027": {
    "split": "holdout",
-   "why": "stratum elastic_diff_xs/12C/0-10: seeded draw",
+   "why": "stratum elastic_diff_xs/12C/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -337,7 +375,7 @@
   },
   "10028": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -357,7 +395,7 @@
   },
   "10033": {
    "split": "train",
-   "why": "stratum neutron_total/12C/0-10: hold-out share reached",
+   "why": "stratum neutron_total/12C/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "12C",
@@ -374,7 +412,7 @@
   },
   "10037": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/12C/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/12C/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -447,7 +485,7 @@
   },
   "10050": {
    "split": "holdout",
-   "why": "stratum neutron_total/12C/0-10: seeded draw",
+   "why": "stratum neutron_total/12C/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "12C",
@@ -463,8 +501,8 @@
    ]
   },
   "10069": {
-   "split": "holdout",
-   "why": "stratum neutron_total/heavy/0-10: seeded draw",
+   "split": "train",
+   "why": "stratum neutron_total/heavy/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "heavy",
@@ -515,7 +553,7 @@
   },
   "10136": {
    "split": "holdout",
-   "why": "stratum neutron_total/Ca/0-10: seeded draw",
+   "why": "stratum neutron_total/Ca/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "Ca",
@@ -535,7 +573,7 @@
   },
   "10174": {
    "split": "holdout",
-   "why": "stratum elastic_diff_xs/12C/0-10: seeded draw",
+   "why": "stratum elastic_diff_xs/12C/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -600,7 +638,7 @@
   },
   "10178": {
    "split": "train",
-   "why": "stratum neutron_total/Ca/0-10: hold-out share reached",
+   "why": "stratum neutron_total/Ca/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "Ca",
@@ -617,7 +655,7 @@
   },
   "10189": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/12C/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/12C/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -634,7 +672,7 @@
   },
   "10225": {
    "split": "train",
-   "why": "stratum neutron_total/Zr-Sn/0-10: hold-out share reached",
+   "why": "stratum neutron_total/Zr-Sn/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "Zr-Sn",
@@ -668,7 +706,7 @@
   },
   "10230": {
    "split": "train",
-   "why": "stratum neutron_total/light/30-80: hold-out share reached",
+   "why": "stratum neutron_total/light/30-80: per-group hash draw",
    "stratum": [
     "neutron_total",
     "light",
@@ -691,7 +729,7 @@
   },
   "10248": {
    "split": "train",
-   "why": "stratum elastic_ay/12C/0-10: hold-out share reached",
+   "why": "stratum elastic_ay/12C/0-10: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "12C",
@@ -735,7 +773,7 @@
   },
   "10254": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/12C/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/12C/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -752,7 +790,7 @@
   },
   "10263": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -774,7 +812,7 @@
   },
   "10276": {
    "split": "holdout",
-   "why": "stratum elastic_diff_xs/light/0-10: seeded draw",
+   "why": "stratum elastic_diff_xs/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -798,7 +836,7 @@
   },
   "10277": {
    "split": "holdout",
-   "why": "stratum elastic_diff_xs/Zr-Sn/0-10: seeded draw",
+   "why": "stratum elastic_diff_xs/Zr-Sn/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "Zr-Sn",
@@ -1043,7 +1081,7 @@
   },
   "10319": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/12C/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/12C/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -1060,7 +1098,7 @@
   },
   "10321": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/12C/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/12C/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -1080,8 +1118,8 @@
    ]
   },
   "10338": {
-   "split": "holdout",
-   "why": "stratum neutron_total/Zr-Sn/0-10: seeded draw",
+   "split": "train",
+   "why": "stratum neutron_total/Zr-Sn/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "Zr-Sn",
@@ -1102,7 +1140,7 @@
   },
   "10342": {
    "split": "train",
-   "why": "stratum neutron_total/Ni-Sr/0-10: hold-out share reached",
+   "why": "stratum neutron_total/Ni-Sr/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "Ni-Sr",
@@ -1142,8 +1180,8 @@
    ]
   },
   "10379": {
-   "split": "holdout",
-   "why": "stratum neutron_total/12C/30-80: seeded draw",
+   "split": "train",
+   "why": "stratum neutron_total/12C/30-80: per-group hash draw",
    "stratum": [
     "neutron_total",
     "12C",
@@ -1162,7 +1200,7 @@
   },
   "10391": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/Zr-Sn/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/Zr-Sn/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "Zr-Sn",
@@ -1187,7 +1225,7 @@
   },
   "10394": {
    "split": "holdout",
-   "why": "stratum elastic_ay/12C/0-10: seeded draw",
+   "why": "stratum elastic_ay/12C/0-10: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "12C",
@@ -1281,7 +1319,7 @@
   },
   "10395": {
    "split": "train",
-   "why": "stratum neutron_total/12C/0-10: hold-out share reached",
+   "why": "stratum neutron_total/12C/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "12C",
@@ -1298,7 +1336,7 @@
   },
   "10416": {
    "split": "train",
-   "why": "stratum neutron_total/Ni-Sr/0-10: hold-out share reached",
+   "why": "stratum neutron_total/Ni-Sr/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "Ni-Sr",
@@ -1315,7 +1353,7 @@
   },
   "10437": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -1333,7 +1371,7 @@
   },
   "10468": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/Zr-Sn/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/Zr-Sn/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "Zr-Sn",
@@ -1379,7 +1417,7 @@
   },
   "10474": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/12C/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/12C/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -1427,8 +1465,8 @@
    ]
   },
   "10509": {
-   "split": "train",
-   "why": "stratum elastic_ay/12C/0-10: hold-out share reached",
+   "split": "holdout",
+   "why": "stratum elastic_ay/12C/0-10: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "12C",
@@ -1446,7 +1484,7 @@
   },
   "10524": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/Zr-Sn/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/Zr-Sn/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "Zr-Sn",
@@ -1474,7 +1512,7 @@
   },
   "10573": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -3990,8 +4028,8 @@
    ]
   },
   "10593": {
-   "split": "holdout",
-   "why": "stratum neutron_total/Ni-Sr/0-10: seeded draw",
+   "split": "train",
+   "why": "stratum neutron_total/Ni-Sr/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "Ni-Sr",
@@ -4009,7 +4047,7 @@
   },
   "10609": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/12C/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/12C/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -4065,7 +4103,7 @@
   },
   "10621": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/Zr-Sn/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/Zr-Sn/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "Zr-Sn",
@@ -4083,7 +4121,7 @@
   },
   "10633": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/Zr-Sn/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/Zr-Sn/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "Zr-Sn",
@@ -4105,8 +4143,8 @@
    ]
   },
   "10639": {
-   "split": "holdout",
-   "why": "stratum neutron_total/Zr-Sn/0-10: seeded draw",
+   "split": "train",
+   "why": "stratum neutron_total/Zr-Sn/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "Zr-Sn",
@@ -4123,7 +4161,7 @@
   },
   "10697": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -4145,7 +4183,7 @@
   },
   "10721": {
    "split": "train",
-   "why": "stratum neutron_total/Ca/0-10: hold-out share reached",
+   "why": "stratum neutron_total/Ca/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "Ca",
@@ -4162,7 +4200,7 @@
   },
   "10729": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/Zr-Sn/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/Zr-Sn/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "Zr-Sn",
@@ -4183,7 +4221,7 @@
   },
   "10770": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/Zr-Sn/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/Zr-Sn/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "Zr-Sn",
@@ -4206,7 +4244,7 @@
   },
   "10791": {
    "split": "holdout",
-   "why": "stratum neutron_total/light/0-10: seeded draw",
+   "why": "stratum neutron_total/light/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "light",
@@ -4224,7 +4262,7 @@
   },
   "10808": {
    "split": "holdout",
-   "why": "stratum elastic_ay/light/0-10: seeded draw",
+   "why": "stratum elastic_ay/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "light",
@@ -4242,7 +4280,7 @@
   },
   "10817": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/Zr-Sn/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/Zr-Sn/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "Zr-Sn",
@@ -4276,7 +4314,7 @@
   },
   "10859": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -4302,7 +4340,7 @@
   },
   "10867": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/Zr-Sn/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/Zr-Sn/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "Zr-Sn",
@@ -4323,7 +4361,7 @@
   },
   "10871": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/heavy/10-30: would exceed max_fraction",
+   "why": "stratum elastic_diff_xs/heavy/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "heavy",
@@ -4344,7 +4382,7 @@
   },
   "10884": {
    "split": "train",
-   "why": "stratum neutron_total/12C/0-10: hold-out share reached",
+   "why": "stratum neutron_total/12C/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "12C",
@@ -4378,7 +4416,7 @@
   },
   "10896": {
    "split": "train",
-   "why": "stratum neutron_total/heavy/0-10: hold-out share reached",
+   "why": "stratum neutron_total/heavy/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "heavy",
@@ -4395,7 +4433,7 @@
   },
   "10935": {
    "split": "train",
-   "why": "stratum neutron_total/12C/0-10: hold-out share reached",
+   "why": "stratum neutron_total/12C/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "12C",
@@ -4412,7 +4450,7 @@
   },
   "10965": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -4431,7 +4469,7 @@
   },
   "11031": {
    "split": "train",
-   "why": "stratum neutron_total/12C/10-30: hold-out share reached",
+   "why": "stratum neutron_total/12C/10-30: per-group hash draw",
    "stratum": [
     "neutron_total",
     "12C",
@@ -4448,7 +4486,7 @@
   },
   "11039": {
    "split": "holdout",
-   "why": "stratum neutron_total/light/30-80: seeded draw",
+   "why": "stratum neutron_total/light/30-80: per-group hash draw",
    "stratum": [
     "neutron_total",
     "light",
@@ -4485,7 +4523,7 @@
   },
   "11041": {
    "split": "train",
-   "why": "stratum neutron_total/heavy/10-30: hold-out share reached",
+   "why": "stratum neutron_total/heavy/10-30: per-group hash draw",
    "stratum": [
     "neutron_total",
     "heavy",
@@ -4506,7 +4544,7 @@
   },
   "11048": {
    "split": "train",
-   "why": "stratum neutron_total/12C/0-10: hold-out share reached",
+   "why": "stratum neutron_total/12C/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "12C",
@@ -4523,7 +4561,7 @@
   },
   "11053": {
    "split": "train",
-   "why": "stratum neutron_total/12C/10-30: hold-out share reached",
+   "why": "stratum neutron_total/12C/10-30: per-group hash draw",
    "stratum": [
     "neutron_total",
     "12C",
@@ -4542,7 +4580,7 @@
   },
   "11057": {
    "split": "train",
-   "why": "stratum neutron_total/Zr-Sn/10-30: hold-out share reached",
+   "why": "stratum neutron_total/Zr-Sn/10-30: per-group hash draw",
    "stratum": [
     "neutron_total",
     "Zr-Sn",
@@ -4573,7 +4611,7 @@
   },
   "11059": {
    "split": "train",
-   "why": "stratum neutron_total/12C/0-10: hold-out share reached",
+   "why": "stratum neutron_total/12C/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "12C",
@@ -4590,7 +4628,7 @@
   },
   "11060": {
    "split": "train",
-   "why": "stratum neutron_total/light/10-30: hold-out share reached",
+   "why": "stratum neutron_total/light/10-30: per-group hash draw",
    "stratum": [
     "neutron_total",
     "light",
@@ -4618,7 +4656,7 @@
   },
   "11068": {
    "split": "train",
-   "why": "stratum neutron_total/12C/10-30: hold-out share reached",
+   "why": "stratum neutron_total/12C/10-30: per-group hash draw",
    "stratum": [
     "neutron_total",
     "12C",
@@ -4641,7 +4679,7 @@
   },
   "11074": {
    "split": "train",
-   "why": "stratum neutron_total/light/10-30: hold-out share reached",
+   "why": "stratum neutron_total/light/10-30: per-group hash draw",
    "stratum": [
     "neutron_total",
     "light",
@@ -4664,7 +4702,7 @@
   },
   "11080": {
    "split": "train",
-   "why": "stratum neutron_total/12C/0-10: hold-out share reached",
+   "why": "stratum neutron_total/12C/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "12C",
@@ -4681,7 +4719,7 @@
   },
   "11081": {
    "split": "train",
-   "why": "stratum neutron_total/light/30-80: hold-out share reached",
+   "why": "stratum neutron_total/light/30-80: per-group hash draw",
    "stratum": [
     "neutron_total",
     "light",
@@ -4703,8 +4741,8 @@
    ]
   },
   "11088": {
-   "split": "holdout",
-   "why": "stratum neutron_total/heavy/>80: seeded draw",
+   "split": "train",
+   "why": "stratum neutron_total/heavy/>80: per-group hash draw",
    "stratum": [
     "neutron_total",
     "heavy",
@@ -4727,7 +4765,7 @@
   },
   "11093": {
    "split": "train",
-   "why": "stratum neutron_total/light/0-10: hold-out share reached",
+   "why": "stratum neutron_total/light/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "light",
@@ -4745,8 +4783,8 @@
    ]
   },
   "11106": {
-   "split": "holdout",
-   "why": "stratum neutron_total/light/0-10: seeded draw",
+   "split": "train",
+   "why": "stratum neutron_total/light/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "light",
@@ -4765,7 +4803,7 @@
   },
   "11108": {
    "split": "holdout",
-   "why": "stratum neutron_total/Zr-Sn/10-30: seeded draw",
+   "why": "stratum neutron_total/Zr-Sn/10-30: per-group hash draw",
    "stratum": [
     "neutron_total",
     "Zr-Sn",
@@ -4800,7 +4838,7 @@
   },
   "11121": {
    "split": "train",
-   "why": "stratum neutron_total/heavy/0-10: hold-out share reached",
+   "why": "stratum neutron_total/heavy/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "heavy",
@@ -4817,7 +4855,7 @@
   },
   "11130": {
    "split": "holdout",
-   "why": "stratum elastic_diff_xs/12C/0-10: seeded draw",
+   "why": "stratum elastic_diff_xs/12C/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -4838,7 +4876,7 @@
   },
   "11136": {
    "split": "holdout",
-   "why": "stratum neutron_total/light/0-10: seeded draw",
+   "why": "stratum neutron_total/light/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "light",
@@ -4865,7 +4903,7 @@
   },
   "11138": {
    "split": "holdout",
-   "why": "stratum neutron_total/12C/10-30: seeded draw",
+   "why": "stratum neutron_total/12C/10-30: per-group hash draw",
    "stratum": [
     "neutron_total",
     "12C",
@@ -4884,7 +4922,7 @@
   },
   "11140": {
    "split": "train",
-   "why": "stratum neutron_total/12C/0-10: hold-out share reached",
+   "why": "stratum neutron_total/12C/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "12C",
@@ -4901,7 +4939,7 @@
   },
   "11141": {
    "split": "train",
-   "why": "stratum neutron_total/12C/0-10: hold-out share reached",
+   "why": "stratum neutron_total/12C/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "12C",
@@ -4918,7 +4956,7 @@
   },
   "11142": {
    "split": "holdout",
-   "why": "stratum neutron_total/light/0-10: seeded draw",
+   "why": "stratum neutron_total/light/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "light",
@@ -4934,8 +4972,8 @@
    ]
   },
   "11146": {
-   "split": "holdout",
-   "why": "stratum neutron_total/light/>80: seeded draw",
+   "split": "train",
+   "why": "stratum neutron_total/light/>80: per-group hash draw",
    "stratum": [
     "neutron_total",
     "light",
@@ -4959,8 +4997,8 @@
    ]
   },
   "11151": {
-   "split": "holdout",
-   "why": "stratum neutron_total/12C/>80: seeded draw",
+   "split": "train",
+   "why": "stratum neutron_total/12C/>80: per-group hash draw",
    "stratum": [
     "neutron_total",
     "12C",
@@ -4979,7 +5017,7 @@
   },
   "11155": {
    "split": "train",
-   "why": "stratum neutron_total/Zr-Sn/10-30: hold-out share reached",
+   "why": "stratum neutron_total/Zr-Sn/10-30: per-group hash draw",
    "stratum": [
     "neutron_total",
     "Zr-Sn",
@@ -5008,7 +5046,7 @@
   },
   "11174": {
    "split": "train",
-   "why": "stratum neutron_total/heavy/>80: hold-out share reached",
+   "why": "stratum neutron_total/heavy/>80: per-group hash draw",
    "stratum": [
     "neutron_total",
     "heavy",
@@ -5031,7 +5069,7 @@
   },
   "11175": {
    "split": "holdout",
-   "why": "stratum neutron_total/heavy/>80: seeded draw",
+   "why": "stratum neutron_total/heavy/>80: per-group hash draw",
    "stratum": [
     "neutron_total",
     "heavy",
@@ -5054,7 +5092,7 @@
   },
   "11176": {
    "split": "holdout",
-   "why": "stratum neutron_total/heavy/>80: seeded draw",
+   "why": "stratum neutron_total/heavy/>80: per-group hash draw",
    "stratum": [
     "neutron_total",
     "heavy",
@@ -5077,7 +5115,7 @@
   },
   "11177": {
    "split": "train",
-   "why": "stratum neutron_total/heavy/>80: hold-out share reached",
+   "why": "stratum neutron_total/heavy/>80: per-group hash draw",
    "stratum": [
     "neutron_total",
     "heavy",
@@ -5098,7 +5136,7 @@
   },
   "11178": {
    "split": "train",
-   "why": "stratum neutron_total/heavy/0-10: hold-out share reached",
+   "why": "stratum neutron_total/heavy/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "heavy",
@@ -5117,7 +5155,7 @@
   },
   "11207": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -5140,7 +5178,7 @@
   },
   "11214": {
    "split": "holdout",
-   "why": "stratum elastic_diff_xs/12C/0-10: seeded draw",
+   "why": "stratum elastic_diff_xs/12C/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -5159,7 +5197,7 @@
   },
   "11220": {
    "split": "train",
-   "why": "stratum neutron_total/Zr-Sn/10-30: hold-out share reached",
+   "why": "stratum neutron_total/Zr-Sn/10-30: per-group hash draw",
    "stratum": [
     "neutron_total",
     "Zr-Sn",
@@ -5180,7 +5218,7 @@
   },
   "11221": {
    "split": "holdout",
-   "why": "stratum neutron_total/12C/0-10: seeded draw",
+   "why": "stratum neutron_total/12C/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "12C",
@@ -5197,7 +5235,7 @@
   },
   "11228": {
    "split": "holdout",
-   "why": "stratum elastic_diff_xs/12C/10-30: seeded draw",
+   "why": "stratum elastic_diff_xs/12C/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -5214,7 +5252,7 @@
   },
   "11244": {
    "split": "train",
-   "why": "stratum neutron_total/12C/0-10: hold-out share reached",
+   "why": "stratum neutron_total/12C/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "12C",
@@ -5231,7 +5269,7 @@
   },
   "11256": {
    "split": "train",
-   "why": "stratum neutron_total/light/0-10: hold-out share reached",
+   "why": "stratum neutron_total/light/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "light",
@@ -5253,7 +5291,7 @@
   },
   "11265": {
    "split": "holdout",
-   "why": "stratum neutron_total/light/0-10: seeded draw",
+   "why": "stratum neutron_total/light/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "light",
@@ -5270,7 +5308,7 @@
   },
   "11267": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/12C/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/12C/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -5289,7 +5327,7 @@
   },
   "11269": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/12C/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/12C/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -5306,7 +5344,7 @@
   },
   "11284": {
    "split": "train",
-   "why": "stratum neutron_total/12C/0-10: hold-out share reached",
+   "why": "stratum neutron_total/12C/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "12C",
@@ -5327,7 +5365,7 @@
   },
   "11286": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/12C/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/12C/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -5349,7 +5387,7 @@
   },
   "11287": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/12C/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/12C/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -5367,7 +5405,7 @@
   },
   "11288": {
    "split": "train",
-   "why": "stratum neutron_total/12C/10-30: hold-out share reached",
+   "why": "stratum neutron_total/12C/10-30: per-group hash draw",
    "stratum": [
     "neutron_total",
     "12C",
@@ -5384,7 +5422,7 @@
   },
   "11294": {
    "split": "train",
-   "why": "stratum neutron_total/light/0-10: hold-out share reached",
+   "why": "stratum neutron_total/light/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "light",
@@ -5401,7 +5439,7 @@
   },
   "11308": {
    "split": "train",
-   "why": "stratum neutron_total/Zr-Sn/10-30: hold-out share reached",
+   "why": "stratum neutron_total/Zr-Sn/10-30: per-group hash draw",
    "stratum": [
     "neutron_total",
     "Zr-Sn",
@@ -5424,7 +5462,7 @@
   },
   "11316": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/12C/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/12C/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -5441,7 +5479,7 @@
   },
   "11319": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/12C/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/12C/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -5470,7 +5508,7 @@
   },
   "11320": {
    "split": "train",
-   "why": "stratum neutron_total/heavy/10-30: hold-out share reached",
+   "why": "stratum neutron_total/heavy/10-30: per-group hash draw",
    "stratum": [
     "neutron_total",
     "heavy",
@@ -5494,8 +5532,8 @@
    ]
   },
   "11321": {
-   "split": "holdout",
-   "why": "stratum elastic_diff_xs/light/0-10: seeded draw",
+   "split": "train",
+   "why": "stratum elastic_diff_xs/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -5512,7 +5550,7 @@
   },
   "11322": {
    "split": "holdout",
-   "why": "stratum elastic_diff_xs/12C/10-30: seeded draw",
+   "why": "stratum elastic_diff_xs/12C/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -5529,7 +5567,7 @@
   },
   "11325": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/12C/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/12C/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -5546,7 +5584,7 @@
   },
   "11326": {
    "split": "holdout",
-   "why": "stratum neutron_total/12C/0-10: seeded draw",
+   "why": "stratum neutron_total/12C/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "12C",
@@ -5563,7 +5601,7 @@
   },
   "11327": {
    "split": "train",
-   "why": "stratum neutron_total/heavy/0-10: hold-out share reached",
+   "why": "stratum neutron_total/heavy/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "heavy",
@@ -5599,7 +5637,7 @@
   },
   "11346": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -5615,8 +5653,8 @@
    ]
   },
   "11350": {
-   "split": "holdout",
-   "why": "stratum elastic_diff_xs/light/0-10: seeded draw",
+   "split": "train",
+   "why": "stratum elastic_diff_xs/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -5640,7 +5678,7 @@
   },
   "11353": {
    "split": "train",
-   "why": "stratum neutron_total/12C/0-10: hold-out share reached",
+   "why": "stratum neutron_total/12C/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "12C",
@@ -5657,7 +5695,7 @@
   },
   "11371": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -5675,8 +5713,8 @@
    ]
   },
   "11377": {
-   "split": "holdout",
-   "why": "stratum neutron_total/Ca/0-10: seeded draw",
+   "split": "train",
+   "why": "stratum neutron_total/Ca/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "Ca",
@@ -5693,7 +5731,7 @@
   },
   "11378": {
    "split": "train",
-   "why": "stratum neutron_total/Ca/0-10: hold-out share reached",
+   "why": "stratum neutron_total/Ca/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "Ca",
@@ -5710,7 +5748,7 @@
   },
   "11383": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -5727,7 +5765,7 @@
   },
   "11388": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -5744,7 +5782,7 @@
   },
   "11392": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -5762,7 +5800,7 @@
   },
   "11401": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -5784,7 +5822,7 @@
   },
   "11418": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/Ca/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/Ca/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "Ca",
@@ -5803,7 +5841,7 @@
   },
   "11419": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -5833,7 +5871,7 @@
   },
   "11460": {
    "split": "train",
-   "why": "stratum neutron_total/light/0-10: hold-out share reached",
+   "why": "stratum neutron_total/light/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "light",
@@ -5850,7 +5888,7 @@
   },
   "11467": {
    "split": "train",
-   "why": "stratum neutron_total/light/10-30: hold-out share reached",
+   "why": "stratum neutron_total/light/10-30: per-group hash draw",
    "stratum": [
     "neutron_total",
     "light",
@@ -5867,7 +5905,7 @@
   },
   "11472": {
    "split": "holdout",
-   "why": "stratum neutron_total/heavy/>80: seeded draw",
+   "why": "stratum neutron_total/heavy/>80: per-group hash draw",
    "stratum": [
     "neutron_total",
     "heavy",
@@ -5884,7 +5922,7 @@
   },
   "11473": {
    "split": "holdout",
-   "why": "stratum neutron_total/light/0-10: seeded draw",
+   "why": "stratum neutron_total/light/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "light",
@@ -5901,7 +5939,7 @@
   },
   "11482": {
    "split": "holdout",
-   "why": "stratum neutron_total/heavy/0-10: seeded draw",
+   "why": "stratum neutron_total/heavy/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "heavy",
@@ -5922,7 +5960,7 @@
   },
   "11486": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -5938,8 +5976,8 @@
    ]
   },
   "11493": {
-   "split": "holdout",
-   "why": "stratum neutron_total/light/0-10: seeded draw",
+   "split": "train",
+   "why": "stratum neutron_total/light/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "light",
@@ -5956,7 +5994,7 @@
   },
   "11496": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -5973,7 +6011,7 @@
   },
   "11497": {
    "split": "train",
-   "why": "stratum neutron_total/light/0-10: hold-out share reached",
+   "why": "stratum neutron_total/light/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "light",
@@ -6002,7 +6040,7 @@
   },
   "11502": {
    "split": "train",
-   "why": "stratum neutron_total/light/0-10: hold-out share reached",
+   "why": "stratum neutron_total/light/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "light",
@@ -6019,7 +6057,7 @@
   },
   "11505": {
    "split": "train",
-   "why": "stratum neutron_total/heavy/0-10: hold-out share reached",
+   "why": "stratum neutron_total/heavy/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "heavy",
@@ -6037,8 +6075,8 @@
    ]
   },
   "11511": {
-   "split": "holdout",
-   "why": "stratum elastic_diff_xs/light/0-10: seeded draw",
+   "split": "train",
+   "why": "stratum elastic_diff_xs/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -6055,7 +6093,7 @@
   },
   "11514": {
    "split": "train",
-   "why": "stratum neutron_total/heavy/>80: hold-out share reached",
+   "why": "stratum neutron_total/heavy/>80: per-group hash draw",
    "stratum": [
     "neutron_total",
     "heavy",
@@ -6072,7 +6110,7 @@
   },
   "11522": {
    "split": "train",
-   "why": "stratum neutron_total/Ca/0-10: hold-out share reached",
+   "why": "stratum neutron_total/Ca/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "Ca",
@@ -6093,7 +6131,7 @@
   },
   "11523": {
    "split": "train",
-   "why": "stratum neutron_total/light/0-10: hold-out share reached",
+   "why": "stratum neutron_total/light/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "light",
@@ -6110,7 +6148,7 @@
   },
   "11527": {
    "split": "holdout",
-   "why": "stratum elastic_diff_xs/light/10-30: seeded draw",
+   "why": "stratum elastic_diff_xs/light/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -6128,8 +6166,8 @@
    ]
   },
   "11538": {
-   "split": "holdout",
-   "why": "stratum elastic_diff_xs/light/0-10: seeded draw",
+   "split": "train",
+   "why": "stratum elastic_diff_xs/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -6146,7 +6184,7 @@
   },
   "11540": {
    "split": "train",
-   "why": "stratum neutron_total/Zr-Sn/0-10: hold-out share reached",
+   "why": "stratum neutron_total/Zr-Sn/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "Zr-Sn",
@@ -6163,7 +6201,7 @@
   },
   "11568": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -6179,8 +6217,8 @@
    ]
   },
   "11572": {
-   "split": "holdout",
-   "why": "stratum neutron_total/Ni-Sr/0-10: seeded draw",
+   "split": "train",
+   "why": "stratum neutron_total/Ni-Sr/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "Ni-Sr",
@@ -6199,7 +6237,7 @@
   },
   "11579": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -6219,7 +6257,7 @@
   },
   "11584": {
    "split": "train",
-   "why": "stratum neutron_total/light/0-10: hold-out share reached",
+   "why": "stratum neutron_total/light/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "light",
@@ -6235,8 +6273,8 @@
    ]
   },
   "11599": {
-   "split": "holdout",
-   "why": "stratum neutron_total/heavy/0-10: seeded draw",
+   "split": "train",
+   "why": "stratum neutron_total/heavy/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "heavy",
@@ -6253,7 +6291,7 @@
   },
   "11611": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/Ca/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/Ca/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "Ca",
@@ -6270,7 +6308,7 @@
   },
   "11612": {
    "split": "train",
-   "why": "stratum neutron_total/Ca/0-10: hold-out share reached",
+   "why": "stratum neutron_total/Ca/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "Ca",
@@ -6287,7 +6325,7 @@
   },
   "11617": {
    "split": "train",
-   "why": "stratum neutron_total/Zr-Sn/0-10: hold-out share reached",
+   "why": "stratum neutron_total/Zr-Sn/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "Zr-Sn",
@@ -6310,7 +6348,7 @@
   },
   "11618": {
    "split": "train",
-   "why": "stratum neutron_total/Ca/0-10: hold-out share reached",
+   "why": "stratum neutron_total/Ca/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "Ca",
@@ -6326,8 +6364,8 @@
    ]
   },
   "11621": {
-   "split": "holdout",
-   "why": "stratum neutron_total/heavy/0-10: seeded draw",
+   "split": "train",
+   "why": "stratum neutron_total/heavy/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "heavy",
@@ -6347,8 +6385,8 @@
    ]
   },
   "11637": {
-   "split": "train",
-   "why": "stratum elastic_diff_xs/heavy/0-10: hold-out share reached",
+   "split": "holdout",
+   "why": "stratum elastic_diff_xs/heavy/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "heavy",
@@ -6365,7 +6403,7 @@
   },
   "11733": {
    "split": "train",
-   "why": "stratum neutron_total/heavy/10-30: hold-out share reached",
+   "why": "stratum neutron_total/heavy/10-30: per-group hash draw",
    "stratum": [
     "neutron_total",
     "heavy",
@@ -6384,7 +6422,7 @@
   },
   "11781": {
    "split": "train",
-   "why": "stratum neutron_total/Zr-Sn/0-10: hold-out share reached",
+   "why": "stratum neutron_total/Zr-Sn/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "Zr-Sn",
@@ -6404,7 +6442,7 @@
   },
   "11794": {
    "split": "train",
-   "why": "stratum neutron_total/heavy/10-30: hold-out share reached",
+   "why": "stratum neutron_total/heavy/10-30: per-group hash draw",
    "stratum": [
     "neutron_total",
     "heavy",
@@ -6423,7 +6461,7 @@
   },
   "11904": {
    "split": "train",
-   "why": "stratum neutron_total/Zr-Sn/0-10: hold-out share reached",
+   "why": "stratum neutron_total/Zr-Sn/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "Zr-Sn",
@@ -6440,7 +6478,7 @@
   },
   "12069": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/12C/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/12C/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -6459,7 +6497,7 @@
   },
   "12191": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/heavy/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/heavy/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "heavy",
@@ -6482,7 +6520,7 @@
   },
   "12200": {
    "split": "train",
-   "why": "stratum neutron_total/heavy/0-10: hold-out share reached",
+   "why": "stratum neutron_total/heavy/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "heavy",
@@ -6499,7 +6537,7 @@
   },
   "12215": {
    "split": "train",
-   "why": "stratum neutron_total/heavy/0-10: hold-out share reached",
+   "why": "stratum neutron_total/heavy/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "heavy",
@@ -6515,8 +6553,8 @@
    ]
   },
   "12227": {
-   "split": "holdout",
-   "why": "stratum neutron_total/Ni-Sr/0-10: seeded draw",
+   "split": "train",
+   "why": "stratum neutron_total/Ni-Sr/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "Ni-Sr",
@@ -6533,7 +6571,7 @@
   },
   "12524": {
    "split": "holdout",
-   "why": "stratum neutron_total/light/10-30: seeded draw",
+   "why": "stratum neutron_total/light/10-30: per-group hash draw",
    "stratum": [
     "neutron_total",
     "light",
@@ -6576,7 +6614,7 @@
   },
   "12640": {
    "split": "train",
-   "why": "stratum neutron_total/12C/10-30: hold-out share reached",
+   "why": "stratum neutron_total/12C/10-30: per-group hash draw",
    "stratum": [
     "neutron_total",
     "12C",
@@ -6593,7 +6631,7 @@
   },
   "12641": {
    "split": "holdout",
-   "why": "stratum neutron_total/light/10-30: seeded draw",
+   "why": "stratum neutron_total/light/10-30: per-group hash draw",
    "stratum": [
     "neutron_total",
     "light",
@@ -6612,7 +6650,7 @@
   },
   "12644": {
    "split": "train",
-   "why": "stratum neutron_total/12C/0-10: hold-out share reached",
+   "why": "stratum neutron_total/12C/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "12C",
@@ -6629,7 +6667,7 @@
   },
   "12645": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/Zr-Sn/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/Zr-Sn/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "Zr-Sn",
@@ -6646,7 +6684,7 @@
   },
   "12701": {
    "split": "holdout",
-   "why": "stratum elastic_diff_xs/heavy/30-80: seeded draw",
+   "why": "stratum elastic_diff_xs/heavy/30-80: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "heavy",
@@ -6664,7 +6702,7 @@
   },
   "12704": {
    "split": "holdout",
-   "why": "stratum elastic_diff_xs/light/0-10: seeded draw",
+   "why": "stratum elastic_diff_xs/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -6681,7 +6719,7 @@
   },
   "12715": {
    "split": "holdout",
-   "why": "stratum neutron_total/12C/0-10: seeded draw",
+   "why": "stratum neutron_total/12C/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "12C",
@@ -6698,7 +6736,7 @@
   },
   "12779": {
    "split": "train",
-   "why": "stratum elastic_ay/12C/10-30: hold-out share reached",
+   "why": "stratum elastic_ay/12C/10-30: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "12C",
@@ -6723,7 +6761,7 @@
   },
   "12782": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/Zr-Sn/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/Zr-Sn/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "Zr-Sn",
@@ -6741,8 +6779,8 @@
    ]
   },
   "12783": {
-   "split": "holdout",
-   "why": "stratum elastic_ay/Zr-Sn/10-30: seeded draw",
+   "split": "train",
+   "why": "stratum elastic_ay/Zr-Sn/10-30: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "Zr-Sn",
@@ -6759,7 +6797,7 @@
   },
   "12785": {
    "split": "holdout",
-   "why": "stratum elastic_diff_xs/Ca/10-30: seeded draw",
+   "why": "stratum elastic_diff_xs/Ca/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "Ca",
@@ -6781,7 +6819,7 @@
   },
   "12791": {
    "split": "train",
-   "why": "stratum neutron_total/Zr-Sn/0-10: hold-out share reached",
+   "why": "stratum neutron_total/Zr-Sn/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "Zr-Sn",
@@ -6808,7 +6846,7 @@
   },
   "12822": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -6825,7 +6863,7 @@
   },
   "12839": {
    "split": "train",
-   "why": "stratum neutron_total/12C/30-80: hold-out share reached",
+   "why": "stratum neutron_total/12C/30-80: per-group hash draw",
    "stratum": [
     "neutron_total",
     "12C",
@@ -6844,7 +6882,7 @@
   },
   "12844": {
    "split": "holdout",
-   "why": "stratum elastic_ay/heavy/0-10: seeded draw",
+   "why": "stratum elastic_ay/heavy/0-10: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "heavy",
@@ -6893,7 +6931,7 @@
   },
   "12859": {
    "split": "holdout",
-   "why": "stratum elastic_ay/heavy/10-30: seeded draw",
+   "why": "stratum elastic_ay/heavy/10-30: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "heavy",
@@ -6910,7 +6948,7 @@
   },
   "12865": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/heavy/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/heavy/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "heavy",
@@ -6929,7 +6967,7 @@
   },
   "12871": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/30-80: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/30-80: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -6980,7 +7018,7 @@
   },
   "12890": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/12C/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/12C/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -7011,7 +7049,7 @@
   },
   "12903": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/heavy/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/heavy/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "heavy",
@@ -7053,7 +7091,7 @@
   },
   "12927": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -7077,7 +7115,7 @@
   },
   "12928": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/12C/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/12C/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -7094,7 +7132,7 @@
   },
   "12935": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/12C/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/12C/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -7111,7 +7149,7 @@
   },
   "12940": {
    "split": "train",
-   "why": "stratum neutron_total/Zr-Sn/0-10: hold-out share reached",
+   "why": "stratum neutron_total/Zr-Sn/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "Zr-Sn",
@@ -7133,7 +7171,7 @@
   },
   "12944": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/12C/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/12C/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -7153,7 +7191,7 @@
   },
   "12962": {
    "split": "train",
-   "why": "stratum elastic_ay/light/10-30: hold-out share reached",
+   "why": "stratum elastic_ay/light/10-30: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "light",
@@ -7170,7 +7208,7 @@
   },
   "12968": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -7228,7 +7266,7 @@
   },
   "12981": {
    "split": "train",
-   "why": "stratum neutron_total/Ca/10-30: would exceed max_fraction",
+   "why": "stratum neutron_total/Ca/10-30: per-group hash draw",
    "stratum": [
     "neutron_total",
     "Ca",
@@ -7245,7 +7283,7 @@
   },
   "12993": {
    "split": "train",
-   "why": "stratum elastic_ay/12C/10-30: hold-out share reached",
+   "why": "stratum elastic_ay/12C/10-30: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "12C",
@@ -7272,7 +7310,7 @@
   },
   "12996": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/Ca/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/Ca/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "Ca",
@@ -7293,7 +7331,7 @@
   },
   "12998": {
    "split": "train",
-   "why": "stratum elastic_ay/12C/10-30: hold-out share reached",
+   "why": "stratum elastic_ay/12C/10-30: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "12C",
@@ -7310,7 +7348,7 @@
   },
   "13038": {
    "split": "train",
-   "why": "stratum neutron_total/12C/>80: hold-out share reached",
+   "why": "stratum neutron_total/12C/>80: per-group hash draw",
    "stratum": [
     "neutron_total",
     "12C",
@@ -7327,7 +7365,7 @@
   },
   "13050": {
    "split": "train",
-   "why": "stratum neutron_total/light/10-30: hold-out share reached",
+   "why": "stratum neutron_total/light/10-30: per-group hash draw",
    "stratum": [
     "neutron_total",
     "light",
@@ -7344,7 +7382,7 @@
   },
   "13105": {
    "split": "holdout",
-   "why": "stratum elastic_ay/12C/0-10: seeded draw",
+   "why": "stratum elastic_ay/12C/0-10: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "12C",
@@ -7367,7 +7405,7 @@
   },
   "13125": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -7388,8 +7426,8 @@
    ]
   },
   "13148": {
-   "split": "holdout",
-   "why": "stratum neutron_total/Zr-Sn/0-10: seeded draw",
+   "split": "train",
+   "why": "stratum neutron_total/Zr-Sn/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "Zr-Sn",
@@ -7406,7 +7444,7 @@
   },
   "13158": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/Zr-Sn/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/Zr-Sn/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "Zr-Sn",
@@ -7432,7 +7470,7 @@
   },
   "13160": {
    "split": "holdout",
-   "why": "stratum elastic_diff_xs/Zr-Sn/10-30: seeded draw",
+   "why": "stratum elastic_diff_xs/Zr-Sn/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "Zr-Sn",
@@ -7459,7 +7497,7 @@
   },
   "13194": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -7479,7 +7517,7 @@
   },
   "13501": {
    "split": "train",
-   "why": "stratum neutron_total/light/0-10: hold-out share reached",
+   "why": "stratum neutron_total/light/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "light",
@@ -7497,7 +7535,7 @@
   },
   "13502": {
    "split": "train",
-   "why": "stratum elastic_ay/12C/10-30: hold-out share reached",
+   "why": "stratum elastic_ay/12C/10-30: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "12C",
@@ -7513,8 +7551,8 @@
    ]
   },
   "13507": {
-   "split": "holdout",
-   "why": "stratum elastic_diff_xs/Ca/0-10: seeded draw",
+   "split": "train",
+   "why": "stratum elastic_diff_xs/Ca/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "Ca",
@@ -7531,7 +7569,7 @@
   },
   "13508": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/Ca/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/Ca/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "Ca",
@@ -7553,7 +7591,7 @@
   },
   "13531": {
    "split": "train",
-   "why": "stratum elastic_ay/heavy/0-10: hold-out share reached",
+   "why": "stratum elastic_ay/heavy/0-10: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "heavy",
@@ -7626,7 +7664,7 @@
   },
   "13569/Pb_208": {
    "split": "train",
-   "why": "stratum neutron_total/heavy/>80: hold-out share reached",
+   "why": "stratum neutron_total/heavy/>80: per-group hash draw",
    "stratum": [
     "neutron_total",
     "heavy",
@@ -7694,7 +7732,7 @@
   },
   "13587": {
    "split": "train",
-   "why": "stratum neutron_total/heavy/0-10: hold-out share reached",
+   "why": "stratum neutron_total/heavy/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "heavy",
@@ -7711,7 +7749,7 @@
   },
   "13635": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/heavy/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/heavy/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "heavy",
@@ -7729,7 +7767,7 @@
   },
   "13683": {
    "split": "holdout",
-   "why": "stratum elastic_diff_xs/12C/10-30: seeded draw",
+   "why": "stratum elastic_diff_xs/12C/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -7747,8 +7785,8 @@
    ]
   },
   "13685": {
-   "split": "holdout",
-   "why": "stratum elastic_diff_xs/heavy/10-30: seeded draw",
+   "split": "train",
+   "why": "stratum elastic_diff_xs/heavy/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "heavy",
@@ -7766,7 +7804,7 @@
   },
   "13720": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/12C/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/12C/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -7783,7 +7821,7 @@
   },
   "13732": {
    "split": "train",
-   "why": "stratum neutron_total/heavy/0-10: hold-out share reached",
+   "why": "stratum neutron_total/heavy/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "heavy",
@@ -7817,7 +7855,7 @@
   },
   "13736": {
    "split": "train",
-   "why": "stratum neutron_total/Zr-Sn/0-10: hold-out share reached",
+   "why": "stratum neutron_total/Zr-Sn/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "Zr-Sn",
@@ -7868,7 +7906,7 @@
   },
   "13759": {
    "split": "train",
-   "why": "stratum neutron_total/12C/0-10: hold-out share reached",
+   "why": "stratum neutron_total/12C/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "12C",
@@ -7885,7 +7923,7 @@
   },
   "13761": {
    "split": "train",
-   "why": "stratum neutron_total/12C/0-10: hold-out share reached",
+   "why": "stratum neutron_total/12C/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "12C",
@@ -7937,7 +7975,7 @@
   },
   "13773": {
    "split": "train",
-   "why": "stratum neutron_total/12C/0-10: hold-out share reached",
+   "why": "stratum neutron_total/12C/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "12C",
@@ -7953,8 +7991,8 @@
    ]
   },
   "13794": {
-   "split": "holdout",
-   "why": "stratum neutron_total/light/0-10: seeded draw",
+   "split": "train",
+   "why": "stratum neutron_total/light/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "light",
@@ -7994,7 +8032,7 @@
   },
   "13852": {
    "split": "holdout",
-   "why": "stratum elastic_diff_xs/heavy/0-10: seeded draw",
+   "why": "stratum elastic_diff_xs/heavy/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "heavy",
@@ -8014,7 +8052,7 @@
   },
   "13902": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/30-80: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/30-80: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -8032,7 +8070,7 @@
   },
   "13946": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/Ca/>80: would exceed max_fraction",
+   "why": "stratum elastic_diff_xs/Ca/>80: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "Ca",
@@ -8064,8 +8102,8 @@
    ]
   },
   "14031": {
-   "split": "holdout",
-   "why": "stratum neutron_total/12C/>80: seeded draw",
+   "split": "train",
+   "why": "stratum neutron_total/12C/>80: per-group hash draw",
    "stratum": [
     "neutron_total",
     "12C",
@@ -8082,7 +8120,7 @@
   },
   "14058": {
    "split": "train",
-   "why": "stratum elastic_ay/12C/0-10: hold-out share reached",
+   "why": "stratum elastic_ay/12C/0-10: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "12C",
@@ -8131,7 +8169,7 @@
   },
   "14124": {
    "split": "holdout",
-   "why": "stratum elastic_ay/12C/0-10: seeded draw",
+   "why": "stratum elastic_ay/12C/0-10: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "12C",
@@ -8151,7 +8189,7 @@
   },
   "14154": {
    "split": "train",
-   "why": "stratum neutron_total/12C/0-10: hold-out share reached",
+   "why": "stratum neutron_total/12C/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "12C",
@@ -8168,7 +8206,7 @@
   },
   "14194": {
    "split": "train",
-   "why": "stratum neutron_total/Zr-Sn/0-10: hold-out share reached",
+   "why": "stratum neutron_total/Zr-Sn/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "Zr-Sn",
@@ -8185,7 +8223,7 @@
   },
   "14261": {
    "split": "train",
-   "why": "stratum neutron_total/Ni-Sr/0-10: hold-out share reached",
+   "why": "stratum neutron_total/Ni-Sr/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "Ni-Sr",
@@ -8223,7 +8261,7 @@
   },
   "14303": {
    "split": "holdout",
-   "why": "stratum elastic_diff_xs/Ca/10-30: seeded draw",
+   "why": "stratum elastic_diff_xs/Ca/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "Ca",
@@ -8244,7 +8282,7 @@
   },
   "14345": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -8295,7 +8333,7 @@
   },
   "14356": {
    "split": "holdout",
-   "why": "stratum neutron_total/12C/0-10: seeded draw",
+   "why": "stratum neutron_total/12C/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "12C",
@@ -8312,7 +8350,7 @@
   },
   "14371": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -8331,8 +8369,8 @@
    ]
   },
   "14576": {
-   "split": "holdout",
-   "why": "stratum neutron_total/Zr-Sn/0-10: seeded draw",
+   "split": "train",
+   "why": "stratum neutron_total/Zr-Sn/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "Zr-Sn",
@@ -8385,7 +8423,7 @@
   },
   "14662": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/Zr-Sn/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/Zr-Sn/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "Zr-Sn",
@@ -8405,7 +8443,7 @@
   },
   "14784": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/12C/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/12C/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -8477,7 +8515,7 @@
   },
   "14785": {
    "split": "train",
-   "why": "stratum neutron_total/12C/0-10: hold-out share reached",
+   "why": "stratum neutron_total/12C/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "12C",
@@ -8493,8 +8531,8 @@
    ]
   },
   "14792": {
-   "split": "holdout",
-   "why": "stratum elastic_diff_xs/light/0-10: seeded draw",
+   "split": "train",
+   "why": "stratum elastic_diff_xs/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -8539,56 +8577,9 @@
     "elm/neutron_total_holdout/14825005"
    ]
   },
-  "20007": {
-   "split": "train",
-   "why": "stratum elastic_diff_xs/12C/0-10: hold-out share reached",
-   "stratum": [
-    "elastic_diff_xs",
-    "12C",
-    "0-10"
-   ],
-   "n_points": 427,
-   "anchor": false,
-   "targets": [
-    "12-6"
-   ],
-   "records": [
-    "elm_light/elastic_diff_xs/20007002@0.5",
-    "elm_light/elastic_diff_xs/20007003@0.55",
-    "elm_light/elastic_diff_xs/20007004@0.6",
-    "elm_light/elastic_diff_xs/20007005@0.65",
-    "elm_light/elastic_diff_xs/20007006@0.7",
-    "elm_light/elastic_diff_xs/20007007@0.75",
-    "elm_light/elastic_diff_xs/20007008@0.8",
-    "elm_light/elastic_diff_xs/20007009@0.85",
-    "elm_light/elastic_diff_xs/20007010@0.9",
-    "elm_light/elastic_diff_xs/20007011@0.95",
-    "elm_light/elastic_diff_xs/20007012@1",
-    "elm_light/elastic_diff_xs/20007013@1.05",
-    "elm_light/elastic_diff_xs/20007014@1.1",
-    "elm_light/elastic_diff_xs/20007015@1.15",
-    "elm_light/elastic_diff_xs/20007016@1.2",
-    "elm_light/elastic_diff_xs/20007017@1.25",
-    "elm_light/elastic_diff_xs/20007018@1.3",
-    "elm_light/elastic_diff_xs/20007019@1.35",
-    "elm_light/elastic_diff_xs/20007020@1.4",
-    "elm_light/elastic_diff_xs/20007021@1.45",
-    "elm_light/elastic_diff_xs/20007022@1.5",
-    "elm_light/elastic_diff_xs/20007023@1.55",
-    "elm_light/elastic_diff_xs/20007024@1.6",
-    "elm_light/elastic_diff_xs/20007025@1.65",
-    "elm_light/elastic_diff_xs/20007026@1.7",
-    "elm_light/elastic_diff_xs/20007027@1.75",
-    "elm_light/elastic_diff_xs/20007028@1.8",
-    "elm_light/elastic_diff_xs/20007029@1.85",
-    "elm_light/elastic_diff_xs/20007030@1.9",
-    "elm_light/elastic_diff_xs/20007031@1.95",
-    "elm_light/elastic_diff_xs/20007032@2"
-   ]
-  },
   "20019": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -8612,7 +8603,7 @@
   },
   "20162": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/heavy/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/heavy/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "heavy",
@@ -8629,7 +8620,7 @@
   },
   "20170": {
    "split": "train",
-   "why": "stratum neutron_total/light/0-10: hold-out share reached",
+   "why": "stratum neutron_total/light/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "light",
@@ -8646,7 +8637,7 @@
   },
   "20171": {
    "split": "train",
-   "why": "stratum neutron_total/light/0-10: hold-out share reached",
+   "why": "stratum neutron_total/light/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "light",
@@ -8663,7 +8654,7 @@
   },
   "20195": {
    "split": "train",
-   "why": "stratum neutron_total/light/10-30: hold-out share reached",
+   "why": "stratum neutron_total/light/10-30: per-group hash draw",
    "stratum": [
     "neutron_total",
     "light",
@@ -8686,7 +8677,7 @@
   },
   "20202": {
    "split": "train",
-   "why": "stratum neutron_total/light/0-10: hold-out share reached",
+   "why": "stratum neutron_total/light/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "light",
@@ -8703,7 +8694,7 @@
   },
   "20204": {
    "split": "holdout",
-   "why": "stratum neutron_total/heavy/10-30: seeded draw",
+   "why": "stratum neutron_total/heavy/10-30: per-group hash draw",
    "stratum": [
     "neutron_total",
     "heavy",
@@ -8724,7 +8715,7 @@
   },
   "20220": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/12C/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/12C/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -8741,7 +8732,7 @@
   },
   "20223": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/12C/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/12C/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -8760,7 +8751,7 @@
   },
   "20240": {
    "split": "train",
-   "why": "stratum neutron_total/12C/10-30: hold-out share reached",
+   "why": "stratum neutron_total/12C/10-30: per-group hash draw",
    "stratum": [
     "neutron_total",
     "12C",
@@ -8777,7 +8768,7 @@
   },
   "20261": {
    "split": "train",
-   "why": "stratum neutron_total/light/0-10: hold-out share reached",
+   "why": "stratum neutron_total/light/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "light",
@@ -8794,7 +8785,7 @@
   },
   "20265": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/12C/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/12C/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -8811,7 +8802,7 @@
   },
   "20266": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/12C/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/12C/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -8828,7 +8819,7 @@
   },
   "20288": {
    "split": "holdout",
-   "why": "stratum neutron_total/light/0-10: seeded draw",
+   "why": "stratum neutron_total/light/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "light",
@@ -8847,7 +8838,7 @@
   },
   "20292": {
    "split": "train",
-   "why": "stratum neutron_total/light/0-10: hold-out share reached",
+   "why": "stratum neutron_total/light/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "light",
@@ -8866,7 +8857,7 @@
   },
   "20302": {
    "split": "train",
-   "why": "stratum neutron_total/12C/0-10: hold-out share reached",
+   "why": "stratum neutron_total/12C/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "12C",
@@ -8883,8 +8874,8 @@
    ]
   },
   "20325": {
-   "split": "holdout",
-   "why": "stratum neutron_total/12C/10-30: seeded draw",
+   "split": "train",
+   "why": "stratum neutron_total/12C/10-30: per-group hash draw",
    "stratum": [
     "neutron_total",
     "12C",
@@ -8905,7 +8896,7 @@
   },
   "20326": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/Zr-Sn/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/Zr-Sn/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "Zr-Sn",
@@ -8925,8 +8916,8 @@
    ]
   },
   "20341": {
-   "split": "holdout",
-   "why": "stratum elastic_diff_xs/light/0-10: seeded draw",
+   "split": "train",
+   "why": "stratum elastic_diff_xs/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -8950,7 +8941,7 @@
   },
   "20343": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -8975,7 +8966,7 @@
   },
   "20359": {
    "split": "train",
-   "why": "stratum neutron_total/heavy/0-10: hold-out share reached",
+   "why": "stratum neutron_total/heavy/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "heavy",
@@ -8992,7 +8983,7 @@
   },
   "20391": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -9016,7 +9007,7 @@
   },
   "20418": {
    "split": "train",
-   "why": "stratum neutron_total/heavy/0-10: hold-out share reached",
+   "why": "stratum neutron_total/heavy/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "heavy",
@@ -9033,7 +9024,7 @@
   },
   "20420": {
    "split": "train",
-   "why": "stratum neutron_total/12C/0-10: hold-out share reached",
+   "why": "stratum neutron_total/12C/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "12C",
@@ -9050,7 +9041,7 @@
   },
   "20456": {
    "split": "holdout",
-   "why": "stratum neutron_total/Zr-Sn/0-10: seeded draw",
+   "why": "stratum neutron_total/Zr-Sn/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "Zr-Sn",
@@ -9066,8 +9057,8 @@
    ]
   },
   "20479": {
-   "split": "holdout",
-   "why": "stratum neutron_total/heavy/0-10: seeded draw",
+   "split": "train",
+   "why": "stratum neutron_total/heavy/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "heavy",
@@ -9084,7 +9075,7 @@
   },
   "20480": {
    "split": "train",
-   "why": "stratum neutron_total/light/0-10: hold-out share reached",
+   "why": "stratum neutron_total/light/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "light",
@@ -9109,7 +9100,7 @@
   },
   "20492": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/12C/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/12C/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -9132,7 +9123,7 @@
   },
   "20495": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/12C/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/12C/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -9149,7 +9140,7 @@
   },
   "20496": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -9166,7 +9157,7 @@
   },
   "20498": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -9183,7 +9174,7 @@
   },
   "20502": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/12C/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/12C/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -9228,7 +9219,7 @@
   },
   "20504": {
    "split": "train",
-   "why": "stratum neutron_total/light/0-10: hold-out share reached",
+   "why": "stratum neutron_total/light/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "light",
@@ -9245,7 +9236,7 @@
   },
   "20512": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/Ca/0-10: would exceed max_fraction",
+   "why": "stratum elastic_diff_xs/Ca/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "Ca",
@@ -9274,7 +9265,7 @@
   },
   "20559": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/12C/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/12C/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -9304,7 +9295,7 @@
   },
   "20560": {
    "split": "train",
-   "why": "stratum neutron_total/heavy/0-10: hold-out share reached",
+   "why": "stratum neutron_total/heavy/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "heavy",
@@ -9321,7 +9312,7 @@
   },
   "20662": {
    "split": "holdout",
-   "why": "stratum neutron_total/light/0-10: seeded draw",
+   "why": "stratum neutron_total/light/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "light",
@@ -9338,7 +9329,7 @@
   },
   "20664": {
    "split": "train",
-   "why": "stratum neutron_total/heavy/0-10: hold-out share reached",
+   "why": "stratum neutron_total/heavy/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "heavy",
@@ -9355,7 +9346,7 @@
   },
   "20742": {
    "split": "train",
-   "why": "stratum neutron_total/12C/0-10: hold-out share reached",
+   "why": "stratum neutron_total/12C/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "12C",
@@ -9374,7 +9365,7 @@
   },
   "20751": {
    "split": "train",
-   "why": "stratum elastic_ay/light/0-10: hold-out share reached",
+   "why": "stratum elastic_ay/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "light",
@@ -9399,7 +9390,7 @@
   },
   "20763": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/Zr-Sn/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/Zr-Sn/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "Zr-Sn",
@@ -9419,7 +9410,7 @@
   },
   "20801": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/heavy/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/heavy/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "heavy",
@@ -9435,8 +9426,8 @@
    ]
   },
   "20839": {
-   "split": "train",
-   "why": "stratum elastic_diff_xs/heavy/0-10: hold-out share reached",
+   "split": "holdout",
+   "why": "stratum elastic_diff_xs/heavy/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "heavy",
@@ -9452,8 +9443,8 @@
    ]
   },
   "20907": {
-   "split": "holdout",
-   "why": "stratum neutron_total/12C/10-30: seeded draw",
+   "split": "train",
+   "why": "stratum neutron_total/12C/10-30: per-group hash draw",
    "stratum": [
     "neutron_total",
     "12C",
@@ -9472,7 +9463,7 @@
   },
   "20909": {
    "split": "train",
-   "why": "stratum neutron_total/12C/0-10: hold-out share reached",
+   "why": "stratum neutron_total/12C/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "12C",
@@ -9489,7 +9480,7 @@
   },
   "20910": {
    "split": "train",
-   "why": "stratum neutron_total/12C/0-10: hold-out share reached",
+   "why": "stratum neutron_total/12C/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "12C",
@@ -9506,7 +9497,7 @@
   },
   "20955": {
    "split": "holdout",
-   "why": "stratum neutron_total/light/0-10: seeded draw",
+   "why": "stratum neutron_total/light/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "light",
@@ -9522,8 +9513,8 @@
    ]
   },
   "20969": {
-   "split": "train",
-   "why": "stratum elastic_ay/12C/0-10: hold-out share reached",
+   "split": "holdout",
+   "why": "stratum elastic_ay/12C/0-10: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "12C",
@@ -9548,7 +9539,7 @@
   },
   "20973": {
    "split": "train",
-   "why": "stratum neutron_total/light/0-10: hold-out share reached",
+   "why": "stratum neutron_total/light/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "light",
@@ -9567,7 +9558,7 @@
   },
   "20978": {
    "split": "train",
-   "why": "stratum neutron_total/light/0-10: hold-out share reached",
+   "why": "stratum neutron_total/light/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "light",
@@ -9586,7 +9577,7 @@
   },
   "20981": {
    "split": "holdout",
-   "why": "stratum elastic_diff_xs/light/0-10: seeded draw",
+   "why": "stratum elastic_diff_xs/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -9618,7 +9609,7 @@
   },
   "20999": {
    "split": "train",
-   "why": "stratum elastic_ay/12C/10-30: hold-out share reached",
+   "why": "stratum elastic_ay/12C/10-30: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "12C",
@@ -9634,8 +9625,8 @@
    ]
   },
   "21040": {
-   "split": "holdout",
-   "why": "stratum neutron_total/Ca/0-10: seeded draw",
+   "split": "train",
+   "why": "stratum neutron_total/Ca/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "Ca",
@@ -9652,7 +9643,7 @@
   },
   "21042": {
    "split": "holdout",
-   "why": "stratum neutron_total/light/0-10: seeded draw",
+   "why": "stratum neutron_total/light/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "light",
@@ -9669,7 +9660,7 @@
   },
   "21043": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/12C/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/12C/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -9689,7 +9680,7 @@
   },
   "21044": {
    "split": "train",
-   "why": "stratum neutron_total/12C/0-10: hold-out share reached",
+   "why": "stratum neutron_total/12C/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "12C",
@@ -9708,7 +9699,7 @@
   },
   "21046": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -9727,7 +9718,7 @@
   },
   "21047": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/12C/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/12C/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -9744,7 +9735,7 @@
   },
   "21063": {
    "split": "train",
-   "why": "stratum neutron_total/Ca/0-10: hold-out share reached",
+   "why": "stratum neutron_total/Ca/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "Ca",
@@ -9762,7 +9753,7 @@
   },
   "21096": {
    "split": "holdout",
-   "why": "stratum neutron_total/12C/0-10: seeded draw",
+   "why": "stratum neutron_total/12C/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "12C",
@@ -9779,7 +9770,7 @@
   },
   "21101": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -9818,7 +9809,7 @@
   },
   "21123": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/12C/>80: hold-out share reached",
+   "why": "stratum elastic_diff_xs/12C/>80: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -9835,7 +9826,7 @@
   },
   "21153": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/12C/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/12C/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -9852,7 +9843,7 @@
   },
   "21168": {
    "split": "train",
-   "why": "stratum neutron_total/light/0-10: hold-out share reached",
+   "why": "stratum neutron_total/light/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "light",
@@ -9869,7 +9860,7 @@
   },
   "21171": {
    "split": "train",
-   "why": "stratum neutron_total/light/0-10: hold-out share reached",
+   "why": "stratum neutron_total/light/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "light",
@@ -9886,7 +9877,7 @@
   },
   "21221": {
    "split": "train",
-   "why": "stratum neutron_total/light/0-10: hold-out share reached",
+   "why": "stratum neutron_total/light/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "light",
@@ -9903,7 +9894,7 @@
   },
   "21224": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/12C/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/12C/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -9919,8 +9910,8 @@
    ]
   },
   "21257": {
-   "split": "holdout",
-   "why": "stratum neutron_total/Ca/10-30: seeded draw",
+   "split": "train",
+   "why": "stratum neutron_total/Ca/10-30: per-group hash draw",
    "stratum": [
     "neutron_total",
     "Ca",
@@ -9938,8 +9929,8 @@
    ]
   },
   "21263": {
-   "split": "holdout",
-   "why": "stratum neutron_total/light/10-30: seeded draw",
+   "split": "train",
+   "why": "stratum neutron_total/light/10-30: per-group hash draw",
    "stratum": [
     "neutron_total",
     "light",
@@ -9960,7 +9951,7 @@
   },
   "21364": {
    "split": "train",
-   "why": "stratum neutron_total/12C/0-10: hold-out share reached",
+   "why": "stratum neutron_total/12C/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "12C",
@@ -9976,8 +9967,8 @@
    ]
   },
   "21374": {
-   "split": "holdout",
-   "why": "stratum elastic_diff_xs/12C/>80: seeded draw",
+   "split": "train",
+   "why": "stratum elastic_diff_xs/12C/>80: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -10015,7 +10006,7 @@
   },
   "21490": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -10032,7 +10023,7 @@
   },
   "21516": {
    "split": "holdout",
-   "why": "stratum elastic_diff_xs/light/10-30: seeded draw",
+   "why": "stratum elastic_diff_xs/light/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -10049,7 +10040,7 @@
   },
   "21524": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -10066,7 +10057,7 @@
   },
   "21614": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/12C/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/12C/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -10085,7 +10076,7 @@
   },
   "21628": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -10102,7 +10093,7 @@
   },
   "21638": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/Zr-Sn/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/Zr-Sn/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "Zr-Sn",
@@ -10125,7 +10116,7 @@
   },
   "21663": {
    "split": "holdout",
-   "why": "stratum elastic_diff_xs/light/10-30: seeded draw",
+   "why": "stratum elastic_diff_xs/light/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -10144,7 +10135,7 @@
   },
   "21664": {
    "split": "train",
-   "why": "stratum elastic_ay/12C/10-30: hold-out share reached",
+   "why": "stratum elastic_ay/12C/10-30: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "12C",
@@ -10161,7 +10152,7 @@
   },
   "21773": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -10180,8 +10171,8 @@
    ]
   },
   "21778": {
-   "split": "holdout",
-   "why": "stratum elastic_ay/12C/>80: seeded draw",
+   "split": "train",
+   "why": "stratum elastic_ay/12C/>80: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "12C",
@@ -10197,8 +10188,8 @@
    ]
   },
   "21789": {
-   "split": "holdout",
-   "why": "stratum neutron_total/light/>80: seeded draw",
+   "split": "train",
+   "why": "stratum neutron_total/light/>80: per-group hash draw",
    "stratum": [
     "neutron_total",
     "light",
@@ -10215,7 +10206,7 @@
   },
   "21864": {
    "split": "train",
-   "why": "stratum neutron_total/12C/0-10: hold-out share reached",
+   "why": "stratum neutron_total/12C/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "12C",
@@ -10231,8 +10222,8 @@
    ]
   },
   "21947": {
-   "split": "holdout",
-   "why": "stratum neutron_total/Ni-Sr/0-10: seeded draw",
+   "split": "train",
+   "why": "stratum neutron_total/Ni-Sr/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "Ni-Sr",
@@ -10249,8 +10240,8 @@
    ]
   },
   "21984": {
-   "split": "holdout",
-   "why": "stratum elastic_diff_xs/12C/10-30: seeded draw",
+   "split": "train",
+   "why": "stratum elastic_diff_xs/12C/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -10272,7 +10263,7 @@
   },
   "22048": {
    "split": "holdout",
-   "why": "stratum elastic_diff_xs/light/10-30: seeded draw",
+   "why": "stratum elastic_diff_xs/light/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -10310,28 +10301,24 @@
   },
   "22075": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/12C/10-30: hold-out share reached",
+   "why": "stratum neutron_total/12C/10-30: per-group hash draw",
    "stratum": [
-    "elastic_diff_xs",
+    "neutron_total",
     "12C",
     "10-30"
    ],
-   "n_points": 33,
+   "n_points": 1,
    "anchor": false,
    "targets": [
-    "0-6",
-    "12-6",
-    "28-14"
+    "0-6"
    ],
    "records": [
-    "elm_light/elastic_diff_xs/22075177@14.1",
-    "elm_light/elastic_diff_xs/22075202@14.1",
     "elm_light/neutron_total/22075221"
    ]
   },
   "22077": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/12C/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/12C/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -10349,7 +10336,7 @@
   },
   "22083": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/Zr-Sn/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/Zr-Sn/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "Zr-Sn",
@@ -10367,7 +10354,7 @@
   },
   "22113": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -10394,7 +10381,7 @@
   },
   "22117": {
    "split": "train",
-   "why": "stratum neutron_total/heavy/>80: hold-out share reached",
+   "why": "stratum neutron_total/heavy/>80: per-group hash draw",
    "stratum": [
     "neutron_total",
     "heavy",
@@ -10415,7 +10402,7 @@
   },
   "22121": {
    "split": "train",
-   "why": "stratum elastic_ay/light/0-10: hold-out share reached",
+   "why": "stratum elastic_ay/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "light",
@@ -10439,7 +10426,7 @@
   },
   "22127": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -10456,7 +10443,7 @@
   },
   "22157": {
    "split": "holdout",
-   "why": "stratum elastic_diff_xs/light/10-30: seeded draw",
+   "why": "stratum elastic_diff_xs/light/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -10474,7 +10461,7 @@
   },
   "22160": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/12C/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/12C/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -10491,7 +10478,7 @@
   },
   "22184": {
    "split": "train",
-   "why": "stratum neutron_total/12C/0-10: hold-out share reached",
+   "why": "stratum neutron_total/12C/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "12C",
@@ -10508,7 +10495,7 @@
   },
   "22188": {
    "split": "holdout",
-   "why": "stratum elastic_diff_xs/12C/10-30: seeded draw",
+   "why": "stratum elastic_diff_xs/12C/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -10526,7 +10513,7 @@
   },
   "22284": {
    "split": "holdout",
-   "why": "stratum elastic_diff_xs/12C/10-30: seeded draw",
+   "why": "stratum elastic_diff_xs/12C/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -10543,7 +10530,7 @@
   },
   "22404": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/12C/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/12C/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -10563,7 +10550,7 @@
   },
   "22559": {
    "split": "train",
-   "why": "stratum neutron_total/light/0-10: hold-out share reached",
+   "why": "stratum neutron_total/light/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "light",
@@ -10580,7 +10567,7 @@
   },
   "22573": {
    "split": "train",
-   "why": "stratum neutron_total/12C/10-30: hold-out share reached",
+   "why": "stratum neutron_total/12C/10-30: per-group hash draw",
    "stratum": [
     "neutron_total",
     "12C",
@@ -10597,7 +10584,7 @@
   },
   "22666": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -10623,7 +10610,7 @@
   },
   "22766": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -10639,8 +10626,8 @@
    ]
   },
   "22987": {
-   "split": "holdout",
-   "why": "stratum elastic_diff_xs/heavy/>80: seeded draw",
+   "split": "train",
+   "why": "stratum elastic_diff_xs/heavy/>80: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "heavy",
@@ -10657,7 +10644,7 @@
   },
   "23365": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/12C/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/12C/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -10796,7 +10783,7 @@
   },
   "23664": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/12C/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/12C/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -11068,7 +11055,7 @@
   },
   "23737": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/12C/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/12C/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -11094,7 +11081,7 @@
   },
   "23755": {
    "split": "holdout",
-   "why": "stratum neutron_total/12C/0-10: seeded draw",
+   "why": "stratum neutron_total/12C/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "12C",
@@ -11114,8 +11101,8 @@
    ]
   },
   "30037": {
-   "split": "train",
-   "why": "stratum neutron_total/heavy/10-30: hold-out share reached",
+   "split": "holdout",
+   "why": "stratum neutron_total/heavy/10-30: per-group hash draw",
    "stratum": [
     "neutron_total",
     "heavy",
@@ -11140,7 +11127,7 @@
   },
   "30049": {
    "split": "train",
-   "why": "stratum neutron_total/12C/0-10: hold-out share reached",
+   "why": "stratum neutron_total/12C/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "12C",
@@ -11159,7 +11146,7 @@
   },
   "30050": {
    "split": "train",
-   "why": "stratum neutron_total/light/0-10: hold-out share reached",
+   "why": "stratum neutron_total/light/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "light",
@@ -11176,7 +11163,7 @@
   },
   "30113": {
    "split": "train",
-   "why": "stratum neutron_total/light/10-30: hold-out share reached",
+   "why": "stratum neutron_total/light/10-30: per-group hash draw",
    "stratum": [
     "neutron_total",
     "light",
@@ -11201,7 +11188,7 @@
   },
   "30134": {
    "split": "train",
-   "why": "stratum neutron_total/Zr-Sn/0-10: hold-out share reached",
+   "why": "stratum neutron_total/Zr-Sn/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "Zr-Sn",
@@ -11218,7 +11205,7 @@
   },
   "30141": {
    "split": "train",
-   "why": "stratum neutron_total/light/10-30: hold-out share reached",
+   "why": "stratum neutron_total/light/10-30: per-group hash draw",
    "stratum": [
     "neutron_total",
     "light",
@@ -11243,7 +11230,7 @@
   },
   "30149": {
    "split": "train",
-   "why": "stratum neutron_total/light/0-10: hold-out share reached",
+   "why": "stratum neutron_total/light/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "light",
@@ -11260,7 +11247,7 @@
   },
   "30173": {
    "split": "train",
-   "why": "stratum neutron_total/12C/10-30: hold-out share reached",
+   "why": "stratum neutron_total/12C/10-30: per-group hash draw",
    "stratum": [
     "neutron_total",
     "12C",
@@ -11277,7 +11264,7 @@
   },
   "30201": {
    "split": "holdout",
-   "why": "stratum elastic_diff_xs/Ca/0-10: seeded draw",
+   "why": "stratum elastic_diff_xs/Ca/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "Ca",
@@ -11295,7 +11282,7 @@
   },
   "30297": {
    "split": "train",
-   "why": "stratum neutron_total/12C/0-10: hold-out share reached",
+   "why": "stratum neutron_total/12C/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "12C",
@@ -11312,7 +11299,7 @@
   },
   "30305": {
    "split": "train",
-   "why": "stratum neutron_total/12C/0-10: hold-out share reached",
+   "why": "stratum neutron_total/12C/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "12C",
@@ -11345,8 +11332,8 @@
    ]
   },
   "30410": {
-   "split": "holdout",
-   "why": "stratum neutron_total/light/10-30: seeded draw",
+   "split": "train",
+   "why": "stratum neutron_total/light/10-30: per-group hash draw",
    "stratum": [
     "neutron_total",
     "light",
@@ -11363,7 +11350,7 @@
   },
   "30456": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -11379,8 +11366,8 @@
    ]
   },
   "30463": {
-   "split": "holdout",
-   "why": "stratum elastic_diff_xs/light/0-10: seeded draw",
+   "split": "train",
+   "why": "stratum elastic_diff_xs/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -11399,7 +11386,7 @@
   },
   "30563": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -11422,7 +11409,7 @@
   },
   "30593": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/12C/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/12C/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -11439,7 +11426,7 @@
   },
   "30611": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -11456,7 +11443,7 @@
   },
   "30764": {
    "split": "train",
-   "why": "stratum neutron_total/heavy/10-30: hold-out share reached",
+   "why": "stratum neutron_total/heavy/10-30: per-group hash draw",
    "stratum": [
     "neutron_total",
     "heavy",
@@ -11477,7 +11464,7 @@
   },
   "31318": {
    "split": "train",
-   "why": "stratum neutron_total/heavy/10-30: hold-out share reached",
+   "why": "stratum neutron_total/heavy/10-30: per-group hash draw",
    "stratum": [
     "neutron_total",
     "heavy",
@@ -11494,7 +11481,7 @@
   },
   "31457": {
    "split": "train",
-   "why": "stratum neutron_total/12C/0-10: hold-out share reached",
+   "why": "stratum neutron_total/12C/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "12C",
@@ -11511,7 +11498,7 @@
   },
   "31468": {
    "split": "holdout",
-   "why": "stratum neutron_total/Ni-Sr/0-10: seeded draw",
+   "why": "stratum neutron_total/Ni-Sr/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "Ni-Sr",
@@ -11528,7 +11515,7 @@
   },
   "31807": {
    "split": "train",
-   "why": "stratum neutron_total/heavy/10-30: hold-out share reached",
+   "why": "stratum neutron_total/heavy/10-30: per-group hash draw",
    "stratum": [
     "neutron_total",
     "heavy",
@@ -11549,7 +11536,7 @@
   },
   "31831": {
    "split": "holdout",
-   "why": "stratum neutron_total/light/10-30: seeded draw",
+   "why": "stratum neutron_total/light/10-30: per-group hash draw",
    "stratum": [
     "neutron_total",
     "light",
@@ -11566,7 +11553,7 @@
   },
   "31847": {
    "split": "holdout",
-   "why": "stratum neutron_total/light/10-30: seeded draw",
+   "why": "stratum neutron_total/light/10-30: per-group hash draw",
    "stratum": [
     "neutron_total",
     "light",
@@ -11585,7 +11572,7 @@
   },
   "32001": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -11609,7 +11596,7 @@
   },
   "32516": {
    "split": "holdout",
-   "why": "stratum elastic_diff_xs/12C/10-30: seeded draw",
+   "why": "stratum elastic_diff_xs/12C/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -11626,7 +11613,7 @@
   },
   "32548": {
    "split": "holdout",
-   "why": "stratum elastic_diff_xs/12C/10-30: seeded draw",
+   "why": "stratum elastic_diff_xs/12C/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -11643,7 +11630,7 @@
   },
   "32602": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -11660,7 +11647,7 @@
   },
   "32807": {
    "split": "holdout",
-   "why": "stratum neutron_total/12C/0-10: seeded draw",
+   "why": "stratum neutron_total/12C/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "12C",
@@ -11678,7 +11665,7 @@
   },
   "32825": {
    "split": "train",
-   "why": "stratum neutron_total/heavy/0-10: hold-out share reached",
+   "why": "stratum neutron_total/heavy/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "heavy",
@@ -11694,8 +11681,8 @@
    ]
   },
   "40043": {
-   "split": "holdout",
-   "why": "stratum elastic_diff_xs/light/0-10: seeded draw",
+   "split": "train",
+   "why": "stratum elastic_diff_xs/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -11715,7 +11702,7 @@
   },
   "40075": {
    "split": "train",
-   "why": "stratum elastic_ay/heavy/0-10: hold-out share reached",
+   "why": "stratum elastic_ay/heavy/0-10: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "heavy",
@@ -11733,7 +11720,7 @@
   },
   "40082": {
    "split": "train",
-   "why": "stratum neutron_total/light/0-10: hold-out share reached",
+   "why": "stratum neutron_total/light/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "light",
@@ -11760,7 +11747,7 @@
   },
   "40136": {
    "split": "train",
-   "why": "stratum neutron_total/light/10-30: hold-out share reached",
+   "why": "stratum neutron_total/light/10-30: per-group hash draw",
    "stratum": [
     "neutron_total",
     "light",
@@ -11777,7 +11764,7 @@
   },
   "40221": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/Zr-Sn/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/Zr-Sn/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "Zr-Sn",
@@ -11798,7 +11785,7 @@
   },
   "40230": {
    "split": "holdout",
-   "why": "stratum elastic_diff_xs/light/0-10: seeded draw",
+   "why": "stratum elastic_diff_xs/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -11817,7 +11804,7 @@
   },
   "40307": {
    "split": "train",
-   "why": "stratum neutron_total/heavy/0-10: hold-out share reached",
+   "why": "stratum neutron_total/heavy/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "heavy",
@@ -11836,7 +11823,7 @@
   },
   "40482": {
    "split": "train",
-   "why": "stratum neutron_total/12C/0-10: hold-out share reached",
+   "why": "stratum neutron_total/12C/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "12C",
@@ -11853,7 +11840,7 @@
   },
   "40531": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/Ni-Sr/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/Ni-Sr/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "Ni-Sr",
@@ -11873,7 +11860,7 @@
   },
   "40559": {
    "split": "train",
-   "why": "stratum neutron_total/Zr-Sn/10-30: hold-out share reached",
+   "why": "stratum neutron_total/Zr-Sn/10-30: per-group hash draw",
    "stratum": [
     "neutron_total",
     "Zr-Sn",
@@ -11893,8 +11880,8 @@
    ]
   },
   "40572": {
-   "split": "holdout",
-   "why": "stratum elastic_diff_xs/Ni-Sr/0-10: seeded draw",
+   "split": "train",
+   "why": "stratum elastic_diff_xs/Ni-Sr/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "Ni-Sr",
@@ -11915,7 +11902,7 @@
   },
   "40582": {
    "split": "train",
-   "why": "stratum neutron_total/heavy/10-30: hold-out share reached",
+   "why": "stratum neutron_total/heavy/10-30: per-group hash draw",
    "stratum": [
     "neutron_total",
     "heavy",
@@ -11932,7 +11919,7 @@
   },
   "40617": {
    "split": "train",
-   "why": "stratum neutron_total/Zr-Sn/0-10: hold-out share reached",
+   "why": "stratum neutron_total/Zr-Sn/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "Zr-Sn",
@@ -11955,7 +11942,7 @@
   },
   "40618": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -11974,7 +11961,7 @@
   },
   "40685": {
    "split": "holdout",
-   "why": "stratum elastic_diff_xs/12C/0-10: seeded draw",
+   "why": "stratum elastic_diff_xs/12C/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -11990,8 +11977,8 @@
    ]
   },
   "40697": {
-   "split": "holdout",
-   "why": "stratum elastic_diff_xs/Zr-Sn/0-10: seeded draw",
+   "split": "train",
+   "why": "stratum elastic_diff_xs/Zr-Sn/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "Zr-Sn",
@@ -12021,7 +12008,7 @@
   },
   "40709": {
    "split": "train",
-   "why": "stratum neutron_total/heavy/10-30: hold-out share reached",
+   "why": "stratum neutron_total/heavy/10-30: per-group hash draw",
    "stratum": [
     "neutron_total",
     "heavy",
@@ -12044,7 +12031,7 @@
   },
   "40764": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -12063,7 +12050,7 @@
   },
   "40793": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/12C/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/12C/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -12082,7 +12069,7 @@
   },
   "40813": {
    "split": "train",
-   "why": "stratum neutron_total/Zr-Sn/10-30: hold-out share reached",
+   "why": "stratum neutron_total/Zr-Sn/10-30: per-group hash draw",
    "stratum": [
     "neutron_total",
     "Zr-Sn",
@@ -12121,7 +12108,7 @@
   },
   "40932": {
    "split": "train",
-   "why": "stratum neutron_total/Zr-Sn/0-10: hold-out share reached",
+   "why": "stratum neutron_total/Zr-Sn/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "Zr-Sn",
@@ -12138,7 +12125,7 @@
   },
   "40935": {
    "split": "train",
-   "why": "stratum neutron_total/Zr-Sn/0-10: hold-out share reached",
+   "why": "stratum neutron_total/Zr-Sn/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "Zr-Sn",
@@ -12159,7 +12146,7 @@
   },
   "41005": {
    "split": "holdout",
-   "why": "stratum elastic_diff_xs/Zr-Sn/0-10: seeded draw",
+   "why": "stratum elastic_diff_xs/Zr-Sn/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "Zr-Sn",
@@ -12219,7 +12206,7 @@
   },
   "41215": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -12236,7 +12223,7 @@
   },
   "41250": {
    "split": "train",
-   "why": "stratum neutron_total/12C/10-30: hold-out share reached",
+   "why": "stratum neutron_total/12C/10-30: per-group hash draw",
    "stratum": [
     "neutron_total",
     "12C",
@@ -12255,7 +12242,7 @@
   },
   "41307": {
    "split": "train",
-   "why": "stratum neutron_total/heavy/0-10: hold-out share reached",
+   "why": "stratum neutron_total/heavy/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "heavy",
@@ -12272,8 +12259,8 @@
    ]
   },
   "41311": {
-   "split": "holdout",
-   "why": "stratum neutron_total/heavy/0-10: seeded draw",
+   "split": "train",
+   "why": "stratum neutron_total/heavy/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "heavy",
@@ -12292,7 +12279,7 @@
   },
   "41382": {
    "split": "holdout",
-   "why": "stratum neutron_total/12C/0-10: seeded draw",
+   "why": "stratum neutron_total/12C/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "12C",
@@ -12309,7 +12296,7 @@
   },
   "41518": {
    "split": "train",
-   "why": "stratum neutron_total/heavy/0-10: hold-out share reached",
+   "why": "stratum neutron_total/heavy/0-10: per-group hash draw",
    "stratum": [
     "neutron_total",
     "heavy",
@@ -12326,7 +12313,7 @@
   },
   "41752": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/12C/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/12C/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -12343,7 +12330,7 @@
   },
   "A0192": {
    "split": "holdout",
-   "why": "stratum elastic_diff_xs/12C/30-80: seeded draw",
+   "why": "stratum elastic_diff_xs/12C/30-80: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -12360,7 +12347,7 @@
   },
   "A0511": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/12C/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/12C/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -12434,7 +12421,7 @@
   },
   "A1294": {
    "split": "holdout",
-   "why": "stratum elastic_diff_xs/light/30-80: seeded draw",
+   "why": "stratum elastic_diff_xs/light/30-80: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -12451,7 +12438,7 @@
   },
   "C0055": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/12C/>80: would exceed max_fraction",
+   "why": "stratum elastic_diff_xs/12C/>80: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -12471,7 +12458,7 @@
   },
   "C0057": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/12C/>80: hold-out share reached",
+   "why": "stratum elastic_diff_xs/12C/>80: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -12489,7 +12476,7 @@
   },
   "C0063": {
    "split": "holdout",
-   "why": "stratum elastic_diff_xs/light/>80: seeded draw",
+   "why": "stratum elastic_diff_xs/light/>80: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -12507,7 +12494,7 @@
   },
   "C0075": {
    "split": "train",
-   "why": "stratum elastic_ay/light/0-10: hold-out share reached",
+   "why": "stratum elastic_ay/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "light",
@@ -12735,7 +12722,7 @@
   },
   "C0076": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/Ca/30-80: hold-out share reached",
+   "why": "stratum elastic_diff_xs/Ca/30-80: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "Ca",
@@ -12753,7 +12740,7 @@
   },
   "C0077": {
    "split": "train",
-   "why": "stratum elastic_ay/light/30-80: hold-out share reached",
+   "why": "stratum elastic_ay/light/30-80: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "light",
@@ -12792,7 +12779,7 @@
   },
   "C0084": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/>80: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/>80: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -12816,7 +12803,7 @@
   },
   "C0085": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/Zr-Sn/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/Zr-Sn/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "Zr-Sn",
@@ -12855,8 +12842,8 @@
    ]
   },
   "C0141": {
-   "split": "holdout",
-   "why": "stratum elastic_ay/light/>80: seeded draw",
+   "split": "train",
+   "why": "stratum elastic_ay/light/>80: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "light",
@@ -12874,7 +12861,7 @@
   },
   "C0152": {
    "split": "holdout",
-   "why": "stratum elastic_ay/light/>80: seeded draw",
+   "why": "stratum elastic_ay/light/>80: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "light",
@@ -12892,7 +12879,7 @@
   },
   "C0153": {
    "split": "train",
-   "why": "stratum elastic_ay/light/>80: hold-out share reached",
+   "why": "stratum elastic_ay/light/>80: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "light",
@@ -12910,7 +12897,7 @@
   },
   "C0215": {
    "split": "train",
-   "why": "stratum proton_reaction/Ca/30-80: would exceed max_fraction",
+   "why": "stratum proton_reaction/Ca/30-80: per-group hash draw",
    "stratum": [
     "proton_reaction",
     "Ca",
@@ -12929,7 +12916,7 @@
   },
   "C0246": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -12973,7 +12960,7 @@
   },
   "C0462": {
    "split": "train",
-   "why": "stratum proton_reaction/Ca/30-80: would exceed max_fraction",
+   "why": "stratum proton_reaction/Ca/30-80: per-group hash draw",
    "stratum": [
     "proton_reaction",
     "Ca",
@@ -12990,7 +12977,7 @@
   },
   "C0550": {
    "split": "train",
-   "why": "stratum elastic_ay/light/>80: hold-out share reached",
+   "why": "stratum elastic_ay/light/>80: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "light",
@@ -13007,8 +12994,8 @@
    ]
   },
   "C0585": {
-   "split": "holdout",
-   "why": "stratum elastic_diff_xs/12C/>80: seeded draw",
+   "split": "train",
+   "why": "stratum elastic_diff_xs/12C/>80: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -13024,8 +13011,8 @@
    ]
   },
   "C0618": {
-   "split": "train",
-   "why": "stratum elastic_diff_xs/light/10-30: hold-out share reached",
+   "split": "holdout",
+   "why": "stratum elastic_diff_xs/light/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -13050,7 +13037,7 @@
   },
   "C0623": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/30-80: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/30-80: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -13071,8 +13058,8 @@
    ]
   },
   "C0624": {
-   "split": "train",
-   "why": "stratum elastic_diff_xs/Ca/30-80: hold-out share reached",
+   "split": "holdout",
+   "why": "stratum elastic_diff_xs/Ca/30-80: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "Ca",
@@ -13105,8 +13092,8 @@
    ]
   },
   "C0672": {
-   "split": "holdout",
-   "why": "stratum elastic_diff_xs/heavy/30-80: seeded draw",
+   "split": "train",
+   "why": "stratum elastic_diff_xs/heavy/30-80: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "heavy",
@@ -13123,7 +13110,7 @@
   },
   "C0733": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -13237,7 +13224,7 @@
   },
   "C0826": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -13254,7 +13241,7 @@
   },
   "C0893": {
    "split": "train",
-   "why": "stratum elastic_ay/Zr-Sn/10-30: would exceed max_fraction",
+   "why": "stratum elastic_ay/Zr-Sn/10-30: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "Zr-Sn",
@@ -13290,7 +13277,7 @@
   },
   "C0925": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/12C/30-80: hold-out share reached",
+   "why": "stratum elastic_diff_xs/12C/30-80: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -13309,7 +13296,7 @@
   },
   "C1018": {
    "split": "train",
-   "why": "stratum elastic_ay/light/0-10: hold-out share reached",
+   "why": "stratum elastic_ay/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "light",
@@ -13370,7 +13357,7 @@
   },
   "C1206": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/30-80: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/30-80: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -13387,7 +13374,7 @@
   },
   "C1208": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -13404,7 +13391,7 @@
   },
   "C1211": {
    "split": "train",
-   "why": "stratum proton_reaction/heavy/>80: would exceed max_fraction",
+   "why": "stratum proton_reaction/heavy/>80: per-group hash draw",
    "stratum": [
     "proton_reaction",
     "heavy",
@@ -13422,8 +13409,8 @@
    ]
   },
   "C1212": {
-   "split": "holdout",
-   "why": "stratum proton_reaction/Ni-Sr/10-30: seeded draw",
+   "split": "train",
+   "why": "stratum proton_reaction/Ni-Sr/10-30: per-group hash draw",
    "stratum": [
     "proton_reaction",
     "Ni-Sr",
@@ -13440,7 +13427,7 @@
   },
   "C1214": {
    "split": "train",
-   "why": "stratum elastic_ay/12C/30-80: hold-out share reached",
+   "why": "stratum elastic_ay/12C/30-80: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "12C",
@@ -13473,8 +13460,8 @@
    ]
   },
   "C1216": {
-   "split": "holdout",
-   "why": "stratum elastic_diff_xs/Ca/0-10: seeded draw",
+   "split": "train",
+   "why": "stratum elastic_diff_xs/Ca/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "Ca",
@@ -13491,8 +13478,8 @@
    ]
   },
   "C1217": {
-   "split": "holdout",
-   "why": "stratum proton_reaction/Zr-Sn/10-30: seeded draw",
+   "split": "train",
+   "why": "stratum proton_reaction/Zr-Sn/10-30: per-group hash draw",
    "stratum": [
     "proton_reaction",
     "Zr-Sn",
@@ -13519,7 +13506,7 @@
   },
   "C1329": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/Ca/30-80: hold-out share reached",
+   "why": "stratum elastic_diff_xs/Ca/30-80: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "Ca",
@@ -13542,7 +13529,7 @@
   },
   "C1862": {
    "split": "train",
-   "why": "stratum proton_reaction/light/30-80: would exceed max_fraction",
+   "why": "stratum proton_reaction/light/30-80: per-group hash draw",
    "stratum": [
     "proton_reaction",
     "light",
@@ -13563,8 +13550,8 @@
    ]
   },
   "C1868": {
-   "split": "holdout",
-   "why": "stratum proton_reaction/light/30-80: seeded draw",
+   "split": "train",
+   "why": "stratum proton_reaction/light/30-80: per-group hash draw",
    "stratum": [
     "proton_reaction",
     "light",
@@ -13581,7 +13568,7 @@
   },
   "C1876": {
    "split": "train",
-   "why": "stratum elastic_ay/light/0-10: hold-out share reached",
+   "why": "stratum elastic_ay/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "light",
@@ -13612,7 +13599,7 @@
   },
   "C2165": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/Ni-Sr/10-30: would exceed max_fraction",
+   "why": "stratum elastic_diff_xs/Ni-Sr/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "Ni-Sr",
@@ -13629,7 +13616,7 @@
   },
   "C2174": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/Zr-Sn/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/Zr-Sn/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "Zr-Sn",
@@ -13672,7 +13659,7 @@
   },
   "C2713": {
    "split": "holdout",
-   "why": "stratum elastic_ay/light/0-10: seeded draw",
+   "why": "stratum elastic_ay/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "light",
@@ -13735,8 +13722,8 @@
    ]
   },
   "D0293": {
-   "split": "holdout",
-   "why": "stratum elastic_ay/light/30-80: seeded draw",
+   "split": "train",
+   "why": "stratum elastic_ay/light/30-80: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "light",
@@ -13754,7 +13741,7 @@
   },
   "D0294": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/30-80: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/30-80: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -13771,7 +13758,7 @@
   },
   "D0295": {
    "split": "holdout",
-   "why": "stratum elastic_diff_xs/Zr-Sn/30-80: seeded draw",
+   "why": "stratum elastic_diff_xs/Zr-Sn/30-80: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "Zr-Sn",
@@ -13792,7 +13779,7 @@
   },
   "D0314": {
    "split": "train",
-   "why": "stratum proton_reaction/Ni-Sr/10-30: would exceed max_fraction",
+   "why": "stratum proton_reaction/Ni-Sr/10-30: per-group hash draw",
    "stratum": [
     "proton_reaction",
     "Ni-Sr",
@@ -13809,7 +13796,7 @@
   },
   "D0323": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -13832,7 +13819,7 @@
   },
   "D0329": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -13857,7 +13844,7 @@
   },
   "D0334": {
    "split": "holdout",
-   "why": "stratum elastic_ay/heavy/30-80: seeded draw",
+   "why": "stratum elastic_ay/heavy/30-80: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "heavy",
@@ -13875,8 +13862,8 @@
    ]
   },
   "D0337": {
-   "split": "holdout",
-   "why": "stratum proton_reaction/Ni-Sr/10-30: seeded draw",
+   "split": "train",
+   "why": "stratum proton_reaction/Ni-Sr/10-30: per-group hash draw",
    "stratum": [
     "proton_reaction",
     "Ni-Sr",
@@ -13893,7 +13880,7 @@
   },
   "D0356": {
    "split": "train",
-   "why": "stratum proton_reaction/Ca/>80: would exceed max_fraction",
+   "why": "stratum proton_reaction/Ca/>80: per-group hash draw",
    "stratum": [
     "proton_reaction",
     "Ca",
@@ -13916,7 +13903,7 @@
   },
   "D0498": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -13959,7 +13946,7 @@
   },
   "D0511": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/12C/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/12C/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -14007,8 +13994,8 @@
    ]
   },
   "D0533": {
-   "split": "holdout",
-   "why": "stratum proton_reaction/Ca/>80: seeded draw",
+   "split": "train",
+   "why": "stratum proton_reaction/Ca/>80: per-group hash draw",
    "stratum": [
     "proton_reaction",
     "Ca",
@@ -14045,8 +14032,8 @@
    ]
   },
   "D0536": {
-   "split": "holdout",
-   "why": "stratum proton_reaction/12C/10-30: seeded draw",
+   "split": "train",
+   "why": "stratum proton_reaction/12C/10-30: per-group hash draw",
    "stratum": [
     "proton_reaction",
     "12C",
@@ -14062,8 +14049,8 @@
    ]
   },
   "D0554": {
-   "split": "holdout",
-   "why": "stratum elastic_ay/light/0-10: seeded draw",
+   "split": "train",
+   "why": "stratum elastic_ay/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "light",
@@ -14183,7 +14170,7 @@
   },
   "D0889": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -14200,7 +14187,7 @@
   },
   "D1006": {
    "split": "holdout",
-   "why": "stratum elastic_diff_xs/12C/10-30: seeded draw",
+   "why": "stratum elastic_diff_xs/12C/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -14230,7 +14217,7 @@
   },
   "D5055": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -14247,7 +14234,7 @@
   },
   "D5152": {
    "split": "holdout",
-   "why": "stratum elastic_diff_xs/Zr-Sn/0-10: seeded draw",
+   "why": "stratum elastic_diff_xs/Zr-Sn/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "Zr-Sn",
@@ -14281,7 +14268,7 @@
   },
   "E0166": {
    "split": "train",
-   "why": "stratum elastic_ay/light/30-80: hold-out share reached",
+   "why": "stratum elastic_ay/light/30-80: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "light",
@@ -14320,7 +14307,7 @@
   },
   "E0243": {
    "split": "train",
-   "why": "stratum elastic_ay/12C/30-80: hold-out share reached",
+   "why": "stratum elastic_ay/12C/30-80: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "12C",
@@ -14359,29 +14346,9 @@
     "elm/elastic_ay/E0249033@65"
    ]
   },
-  "E0823": {
-   "split": "train",
-   "why": "stratum elastic_diff_xs/light/30-80: hold-out share reached",
-   "stratum": [
-    "elastic_diff_xs",
-    "light",
-    "30-80"
-   ],
-   "n_points": 123,
-   "anchor": false,
-   "targets": [
-    "28-14"
-   ],
-   "records": [
-    "elm_light/elastic_diff_xs/E0823003@60",
-    "elm_light/elastic_diff_xs/E0823004@55",
-    "elm_light/elastic_diff_xs/E0823005@50",
-    "elm_light/elastic_diff_xs/E0823006@45"
-   ]
-  },
   "E0926": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/30-80: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/30-80: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -14404,7 +14371,7 @@
   },
   "E1201": {
    "split": "train",
-   "why": "stratum elastic_ay/heavy/30-80: hold-out share reached",
+   "why": "stratum elastic_ay/heavy/30-80: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "heavy",
@@ -14424,8 +14391,8 @@
    ]
   },
   "E1317": {
-   "split": "holdout",
-   "why": "stratum elastic_ay/light/30-80: seeded draw",
+   "split": "train",
+   "why": "stratum elastic_ay/light/30-80: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "light",
@@ -14468,7 +14435,7 @@
   },
   "E1677": {
    "split": "holdout",
-   "why": "stratum elastic_diff_xs/light/10-30: seeded draw",
+   "why": "stratum elastic_diff_xs/light/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -14496,7 +14463,7 @@
   },
   "E1761": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/12C/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/12C/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -14530,7 +14497,7 @@
   },
   "E2035": {
    "split": "holdout",
-   "why": "stratum elastic_diff_xs/light/10-30: seeded draw",
+   "why": "stratum elastic_diff_xs/light/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -14566,7 +14533,7 @@
   },
   "E2042": {
    "split": "train",
-   "why": "stratum elastic_ay/Zr-Sn/>80: hold-out share reached",
+   "why": "stratum elastic_ay/Zr-Sn/>80: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "Zr-Sn",
@@ -14584,7 +14551,7 @@
   },
   "E2076": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/12C/30-80: hold-out share reached",
+   "why": "stratum elastic_diff_xs/12C/30-80: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -14637,7 +14604,7 @@
   },
   "E2092": {
    "split": "train",
-   "why": "stratum charge_exchange/Zr-Sn/30-80: would exceed max_fraction",
+   "why": "stratum charge_exchange/Zr-Sn/30-80: per-group hash draw",
    "stratum": [
     "charge_exchange",
     "Zr-Sn",
@@ -14684,8 +14651,8 @@
    ]
   },
   "E2209": {
-   "split": "holdout",
-   "why": "stratum elastic_diff_xs/light/0-10: seeded draw",
+   "split": "train",
+   "why": "stratum elastic_diff_xs/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -14703,7 +14670,7 @@
   },
   "E2211": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -14891,8 +14858,8 @@
    ]
   },
   "F0571": {
-   "split": "holdout",
-   "why": "stratum elastic_diff_xs/light/0-10: seeded draw",
+   "split": "train",
+   "why": "stratum elastic_diff_xs/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -14970,7 +14937,7 @@
   },
   "F0747": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/12C/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/12C/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -14987,7 +14954,7 @@
   },
   "F0819": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -15004,7 +14971,7 @@
   },
   "F0869": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -15039,7 +15006,7 @@
   },
   "F0996": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -15065,7 +15032,7 @@
   },
   "F0997": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -15082,7 +15049,7 @@
   },
   "F1068": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -15100,7 +15067,7 @@
   },
   "F1072": {
    "split": "holdout",
-   "why": "stratum elastic_diff_xs/12C/0-10: seeded draw",
+   "why": "stratum elastic_diff_xs/12C/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -15118,7 +15085,7 @@
   },
   "F1089": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -15145,7 +15112,7 @@
   },
   "F1105": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -15163,7 +15130,7 @@
   },
   "F1134": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/Ni-Sr/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/Ni-Sr/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "Ni-Sr",
@@ -15180,7 +15147,7 @@
   },
   "F1263": {
    "split": "train",
-   "why": "stratum elastic_ay/light/0-10: hold-out share reached",
+   "why": "stratum elastic_ay/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "light",
@@ -15202,7 +15169,7 @@
   },
   "F1264": {
    "split": "train",
-   "why": "stratum elastic_ay/light/0-10: hold-out share reached",
+   "why": "stratum elastic_ay/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "light",
@@ -15221,7 +15188,7 @@
   },
   "F1277": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -15238,7 +15205,7 @@
   },
   "F1314": {
    "split": "train",
-   "why": "stratum elastic_ay/12C/0-10: hold-out share reached",
+   "why": "stratum elastic_ay/12C/0-10: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "12C",
@@ -15255,7 +15222,7 @@
   },
   "O0032": {
    "split": "train",
-   "why": "stratum elastic_ay/heavy/30-80: hold-out share reached",
+   "why": "stratum elastic_ay/heavy/30-80: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "heavy",
@@ -15282,7 +15249,7 @@
   },
   "O0049": {
    "split": "holdout",
-   "why": "stratum elastic_diff_xs/12C/>80: seeded draw",
+   "why": "stratum elastic_diff_xs/12C/>80: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -15299,7 +15266,7 @@
   },
   "O0056": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/12C/30-80: hold-out share reached",
+   "why": "stratum elastic_diff_xs/12C/30-80: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -15318,7 +15285,7 @@
   },
   "O0081": {
    "split": "holdout",
-   "why": "stratum proton_reaction/Zr-Sn/30-80: seeded draw",
+   "why": "stratum proton_reaction/Zr-Sn/30-80: per-group hash draw",
    "stratum": [
     "proton_reaction",
     "Zr-Sn",
@@ -15368,7 +15335,7 @@
   },
   "O0124": {
    "split": "holdout",
-   "why": "stratum elastic_diff_xs/light/30-80: seeded draw",
+   "why": "stratum elastic_diff_xs/light/30-80: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -15387,7 +15354,7 @@
   },
   "O0138": {
    "split": "holdout",
-   "why": "stratum charge_exchange/Zr-Sn/30-80: seeded draw",
+   "why": "stratum charge_exchange/Zr-Sn/30-80: per-group hash draw",
    "stratum": [
     "charge_exchange",
     "Zr-Sn",
@@ -15406,7 +15373,7 @@
   },
   "O0142": {
    "split": "holdout",
-   "why": "stratum elastic_diff_xs/Ca/30-80: seeded draw",
+   "why": "stratum elastic_diff_xs/Ca/30-80: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "Ca",
@@ -15431,7 +15398,7 @@
   },
   "O0151": {
    "split": "holdout",
-   "why": "stratum elastic_ay/Zr-Sn/10-30: seeded draw",
+   "why": "stratum elastic_ay/Zr-Sn/10-30: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "Zr-Sn",
@@ -15452,7 +15419,7 @@
   },
   "O0157": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/heavy/30-80: hold-out share reached",
+   "why": "stratum elastic_diff_xs/heavy/30-80: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "heavy",
@@ -15469,7 +15436,7 @@
   },
   "O0169": {
    "split": "train",
-   "why": "stratum elastic_ay/Zr-Sn/10-30: would exceed max_fraction",
+   "why": "stratum elastic_ay/Zr-Sn/10-30: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "Zr-Sn",
@@ -15501,7 +15468,7 @@
   },
   "O0178": {
    "split": "train",
-   "why": "stratum charge_exchange/Zr-Sn/30-80: would exceed max_fraction",
+   "why": "stratum charge_exchange/Zr-Sn/30-80: per-group hash draw",
    "stratum": [
     "charge_exchange",
     "Zr-Sn",
@@ -15532,7 +15499,7 @@
   },
   "O0208": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/heavy/30-80: would exceed max_fraction",
+   "why": "stratum elastic_diff_xs/heavy/30-80: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "heavy",
@@ -15558,7 +15525,7 @@
   },
   "O0210": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/12C/>80: hold-out share reached",
+   "why": "stratum elastic_diff_xs/12C/>80: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -15576,7 +15543,7 @@
   },
   "O0211": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/Zr-Sn/30-80: would exceed max_fraction",
+   "why": "stratum elastic_diff_xs/Zr-Sn/30-80: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "Zr-Sn",
@@ -15621,8 +15588,8 @@
    ]
   },
   "O0219": {
-   "split": "holdout",
-   "why": "stratum elastic_ay/Ca/>80: seeded draw",
+   "split": "train",
+   "why": "stratum elastic_ay/Ca/>80: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "Ca",
@@ -15643,7 +15610,7 @@
   },
   "O0220": {
    "split": "train",
-   "why": "stratum elastic_ay/Ca/>80: would exceed max_fraction",
+   "why": "stratum elastic_ay/Ca/>80: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "Ca",
@@ -15664,7 +15631,7 @@
   },
   "O0224": {
    "split": "train",
-   "why": "stratum elastic_ay/12C/>80: would exceed max_fraction",
+   "why": "stratum elastic_ay/12C/>80: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "12C",
@@ -15680,8 +15647,8 @@
    ]
   },
   "O0237": {
-   "split": "holdout",
-   "why": "stratum elastic_diff_xs/12C/>80: seeded draw",
+   "split": "train",
+   "why": "stratum elastic_diff_xs/12C/>80: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -15699,7 +15666,7 @@
   },
   "O0239": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/Ca/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/Ca/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "Ca",
@@ -15728,7 +15695,7 @@
   },
   "O0242": {
    "split": "train",
-   "why": "stratum elastic_ay/heavy/30-80: hold-out share reached",
+   "why": "stratum elastic_ay/heavy/30-80: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "heavy",
@@ -15747,7 +15714,7 @@
   },
   "O0247": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/>80: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/>80: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -15770,7 +15737,7 @@
   },
   "O0253": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/Ca/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/Ca/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "Ca",
@@ -15795,8 +15762,8 @@
    ]
   },
   "O0254": {
-   "split": "train",
-   "why": "stratum elastic_ay/12C/10-30: hold-out share reached",
+   "split": "holdout",
+   "why": "stratum elastic_ay/12C/10-30: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "12C",
@@ -15817,7 +15784,7 @@
   },
   "O0256": {
    "split": "holdout",
-   "why": "stratum elastic_diff_xs/12C/0-10: seeded draw",
+   "why": "stratum elastic_diff_xs/12C/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -15847,7 +15814,7 @@
   },
   "O0257": {
    "split": "holdout",
-   "why": "stratum elastic_ay/12C/30-80: seeded draw",
+   "why": "stratum elastic_ay/12C/30-80: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "12C",
@@ -15864,7 +15831,7 @@
   },
   "O0267": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/12C/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/12C/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -15888,7 +15855,7 @@
   },
   "O0287": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/heavy/30-80: hold-out share reached",
+   "why": "stratum elastic_diff_xs/heavy/30-80: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "heavy",
@@ -15913,7 +15880,7 @@
   },
   "O0302": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/heavy/>80: would exceed max_fraction",
+   "why": "stratum elastic_diff_xs/heavy/>80: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "heavy",
@@ -15953,7 +15920,7 @@
   },
   "O0328": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/30-80: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/30-80: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -15974,7 +15941,7 @@
   },
   "O0330": {
    "split": "train",
-   "why": "stratum proton_reaction/light/30-80: would exceed max_fraction",
+   "why": "stratum proton_reaction/light/30-80: per-group hash draw",
    "stratum": [
     "proton_reaction",
     "light",
@@ -15995,7 +15962,7 @@
   },
   "O0331": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/12C/30-80: hold-out share reached",
+   "why": "stratum elastic_diff_xs/12C/30-80: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -16078,8 +16045,8 @@
    ]
   },
   "O0352": {
-   "split": "holdout",
-   "why": "stratum elastic_diff_xs/Ca/>80: seeded draw",
+   "split": "train",
+   "why": "stratum elastic_diff_xs/Ca/>80: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "Ca",
@@ -16096,7 +16063,7 @@
   },
   "O0365": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/12C/>80: hold-out share reached",
+   "why": "stratum elastic_diff_xs/12C/>80: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -16117,7 +16084,7 @@
   },
   "O0368": {
    "split": "train",
-   "why": "stratum proton_reaction/Ni-Sr/10-30: hold-out share reached",
+   "why": "stratum proton_reaction/Ni-Sr/10-30: per-group hash draw",
    "stratum": [
     "proton_reaction",
     "Ni-Sr",
@@ -16140,7 +16107,7 @@
   },
   "O0369": {
    "split": "train",
-   "why": "stratum proton_reaction/Ni-Sr/10-30: hold-out share reached",
+   "why": "stratum proton_reaction/Ni-Sr/10-30: per-group hash draw",
    "stratum": [
     "proton_reaction",
     "Ni-Sr",
@@ -16158,8 +16125,8 @@
    ]
   },
   "O0389": {
-   "split": "holdout",
-   "why": "stratum elastic_diff_xs/Zr-Sn/10-30: seeded draw",
+   "split": "train",
+   "why": "stratum elastic_diff_xs/Zr-Sn/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "Zr-Sn",
@@ -16180,7 +16147,7 @@
   },
   "O0392": {
    "split": "train",
-   "why": "stratum elastic_ay/Zr-Sn/10-30: hold-out share reached",
+   "why": "stratum elastic_ay/Zr-Sn/10-30: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "Zr-Sn",
@@ -16201,7 +16168,7 @@
   },
   "O0393": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/Zr-Sn/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/Zr-Sn/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "Zr-Sn",
@@ -16225,7 +16192,7 @@
   },
   "O0396": {
    "split": "holdout",
-   "why": "stratum elastic_ay/12C/30-80: seeded draw",
+   "why": "stratum elastic_ay/12C/30-80: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "12C",
@@ -16245,7 +16212,7 @@
   },
   "O0432": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/Ni-Sr/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/Ni-Sr/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "Ni-Sr",
@@ -16263,7 +16230,7 @@
   },
   "O0439": {
    "split": "train",
-   "why": "stratum elastic_ay/light/10-30: hold-out share reached",
+   "why": "stratum elastic_ay/light/10-30: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "light",
@@ -16288,7 +16255,7 @@
   },
   "O0459": {
    "split": "holdout",
-   "why": "stratum elastic_ay/light/10-30: seeded draw",
+   "why": "stratum elastic_ay/light/10-30: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "light",
@@ -16305,7 +16272,7 @@
   },
   "O0471": {
    "split": "holdout",
-   "why": "stratum elastic_diff_xs/Zr-Sn/10-30: seeded draw",
+   "why": "stratum elastic_diff_xs/Zr-Sn/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "Zr-Sn",
@@ -16324,7 +16291,7 @@
   },
   "O0480": {
    "split": "train",
-   "why": "stratum elastic_ay/12C/30-80: hold-out share reached",
+   "why": "stratum elastic_ay/12C/30-80: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "12C",
@@ -16344,7 +16311,7 @@
   },
   "O0484": {
    "split": "train",
-   "why": "stratum elastic_ay/light/10-30: hold-out share reached",
+   "why": "stratum elastic_ay/light/10-30: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "light",
@@ -16362,8 +16329,8 @@
    ]
   },
   "O0486": {
-   "split": "holdout",
-   "why": "stratum elastic_ay/light/10-30: seeded draw",
+   "split": "train",
+   "why": "stratum elastic_ay/light/10-30: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "light",
@@ -16403,7 +16370,7 @@
   },
   "O0492": {
    "split": "train",
-   "why": "stratum elastic_ay/light/0-10: hold-out share reached",
+   "why": "stratum elastic_ay/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "light",
@@ -16422,7 +16389,7 @@
   },
   "O0545": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/Zr-Sn/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/Zr-Sn/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "Zr-Sn",
@@ -16441,7 +16408,7 @@
   },
   "O0549": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/Zr-Sn/30-80: would exceed max_fraction",
+   "why": "stratum elastic_diff_xs/Zr-Sn/30-80: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "Zr-Sn",
@@ -16463,7 +16430,7 @@
   },
   "O0550": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/12C/10-30: hold-out share reached",
+   "why": "stratum elastic_diff_xs/12C/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -16513,7 +16480,7 @@
   },
   "O0552": {
    "split": "train",
-   "why": "stratum elastic_ay/heavy/10-30: hold-out share reached",
+   "why": "stratum elastic_ay/heavy/10-30: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "heavy",
@@ -16531,7 +16498,7 @@
   },
   "O0553": {
    "split": "train",
-   "why": "stratum elastic_ay/12C/30-80: hold-out share reached",
+   "why": "stratum elastic_ay/12C/30-80: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "12C",
@@ -16552,7 +16519,7 @@
   },
   "O0579": {
    "split": "train",
-   "why": "stratum proton_reaction/Zr-Sn/30-80: hold-out share reached",
+   "why": "stratum proton_reaction/Zr-Sn/30-80: per-group hash draw",
    "stratum": [
     "proton_reaction",
     "Zr-Sn",
@@ -16587,7 +16554,7 @@
   },
   "O0741": {
    "split": "train",
-   "why": "stratum proton_reaction/Zr-Sn/10-30: would exceed max_fraction",
+   "why": "stratum proton_reaction/Zr-Sn/10-30: per-group hash draw",
    "stratum": [
     "proton_reaction",
     "Zr-Sn",
@@ -16614,7 +16581,7 @@
   },
   "O0743": {
    "split": "holdout",
-   "why": "stratum proton_reaction/Zr-Sn/30-80: seeded draw",
+   "why": "stratum proton_reaction/Zr-Sn/30-80: per-group hash draw",
    "stratum": [
     "proton_reaction",
     "Zr-Sn",
@@ -16637,7 +16604,7 @@
   },
   "O0788": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/Zr-Sn/30-80: would exceed max_fraction",
+   "why": "stratum elastic_diff_xs/Zr-Sn/30-80: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "Zr-Sn",
@@ -16676,7 +16643,7 @@
   },
   "O0832": {
    "split": "train",
-   "why": "stratum elastic_ay/12C/30-80: hold-out share reached",
+   "why": "stratum elastic_ay/12C/30-80: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "12C",
@@ -16693,7 +16660,7 @@
   },
   "O0852": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/12C/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/12C/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -16886,7 +16853,7 @@
   },
   "O1242": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/12C/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/12C/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -16904,7 +16871,7 @@
   },
   "O1367": {
    "split": "holdout",
-   "why": "stratum elastic_ay/12C/10-30: seeded draw",
+   "why": "stratum elastic_ay/12C/10-30: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "12C",
@@ -16934,7 +16901,7 @@
   },
   "O1751": {
    "split": "train",
-   "why": "stratum elastic_ay/12C/10-30: hold-out share reached",
+   "why": "stratum elastic_ay/12C/10-30: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "12C",
@@ -16956,8 +16923,8 @@
    ]
   },
   "O1946": {
-   "split": "holdout",
-   "why": "stratum proton_reaction/12C/10-30: seeded draw",
+   "split": "train",
+   "why": "stratum proton_reaction/12C/10-30: per-group hash draw",
    "stratum": [
     "proton_reaction",
     "12C",
@@ -16973,8 +16940,8 @@
    ]
   },
   "O1947": {
-   "split": "holdout",
-   "why": "stratum proton_reaction/heavy/>80: seeded draw",
+   "split": "train",
+   "why": "stratum proton_reaction/heavy/>80: per-group hash draw",
    "stratum": [
     "proton_reaction",
     "heavy",
@@ -16993,7 +16960,7 @@
   },
   "O2048": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -17011,7 +16978,7 @@
   },
   "O2257": {
    "split": "train",
-   "why": "stratum elastic_ay/light/10-30: hold-out share reached",
+   "why": "stratum elastic_ay/light/10-30: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "light",
@@ -17031,8 +16998,8 @@
    ]
   },
   "O2532": {
-   "split": "holdout",
-   "why": "stratum elastic_diff_xs/heavy/10-30: seeded draw",
+   "split": "train",
+   "why": "stratum elastic_diff_xs/heavy/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "heavy",
@@ -17049,7 +17016,7 @@
   },
   "O2559": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -17226,7 +17193,7 @@
   },
   "O2575": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/light/0-10: hold-out share reached",
+   "why": "stratum elastic_diff_xs/light/0-10: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -17390,7 +17357,7 @@
   },
   "S0046": {
    "split": "holdout",
-   "why": "stratum elastic_diff_xs/12C/10-30: seeded draw",
+   "why": "stratum elastic_diff_xs/12C/10-30: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "12C",
@@ -17407,7 +17374,7 @@
   },
   "T0101": {
    "split": "train",
-   "why": "stratum elastic_diff_xs/heavy/>80: would exceed max_fraction",
+   "why": "stratum elastic_diff_xs/heavy/>80: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "heavy",
@@ -17435,7 +17402,7 @@
   },
   "T0106": {
    "split": "holdout",
-   "why": "stratum elastic_diff_xs/light/30-80: seeded draw",
+   "why": "stratum elastic_diff_xs/light/30-80: per-group hash draw",
    "stratum": [
     "elastic_diff_xs",
     "light",
@@ -17460,7 +17427,7 @@
   },
   "T0108": {
    "split": "train",
-   "why": "stratum elastic_ay/Zr-Sn/>80: hold-out share reached",
+   "why": "stratum elastic_ay/Zr-Sn/>80: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "Zr-Sn",
@@ -17498,7 +17465,7 @@
   },
   "T0152": {
    "split": "holdout",
-   "why": "stratum elastic_ay/Zr-Sn/>80: seeded draw",
+   "why": "stratum elastic_ay/Zr-Sn/>80: per-group hash draw",
    "stratum": [
     "elastic_ay",
     "Zr-Sn",

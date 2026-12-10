@@ -226,3 +226,8 @@ The coordinator's full instruction (12-10) is the brief; summary with code point
   work (A0001.x4, rec/ removed: see report L).
 - The profile's X43I_DATAPATH points at the shared tree (stock February index, row-identical to the [0:67] rebuild).
   For this branch's data, use the fixed scratch index: `export X43I_DATAPATH=/mnt/gs21/scratch/beyerkyl/x4db_fix/X4-2025-12-31`.
+- Later 12-10 (review of the rebuild + Kyle's answers): report section M. Coverage-checked trims, Weigmann natMg one
+  set, 12853 author self-shielding, Zircaloy note, lab-frame hold-out of the new angular sets (no frame handling
+  changed; a lab-frame check is pending with the coordinator), split v3 per-group hash draw (77 one-time role changes;
+  point shares need Kyle's call). Suite 424 passed. Baseline worktree `/mnt/gs21/scratch/beyerkyl/nnd-s4-base` is
+  detached at b269087 with src/scripts/tests checked out from 3901312 (for the K-only diff).

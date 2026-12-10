@@ -128,6 +128,10 @@
         },
         "elastic_diff_xs": {
             "data_points": 49329,
+            "default_use": {
+                "False": 37,
+                "True": 4654
+            },
             "entries": [
                 "10027",
                 "10028",
@@ -371,6 +375,10 @@
         },
         "elastic_diff_xs_direct": {
             "data_points": 49329,
+            "default_use": {
+                "False": 37,
+                "True": 4654
+            },
             "entries": [
                 "10027",
                 "10028",
@@ -842,8 +850,7 @@
         "proton_reaction": {
             "composition_kinds": {
                 "isotopic": 5,
-                "natural": 28,
-                "unknown": 2
+                "natural": 30
             },
             "data_points": 289,
             "default_use": {
@@ -912,8 +919,7 @@
         "proton_reaction_direct": {
             "composition_kinds": {
                 "isotopic": 5,
-                "natural": 28,
-                "unknown": 2
+                "natural": 30
             },
             "data_points": 289,
             "default_use": {

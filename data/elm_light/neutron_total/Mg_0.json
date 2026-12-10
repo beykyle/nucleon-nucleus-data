@@ -377,9 +377,10 @@
         "natural_target": true,
         "selection": {
             "default_use": true,
-            "reasons": [],
+            "reasons": ["Weigmann 1976 natMg: not independent of 10791002 (identical y below 0.1 MeV, 38-74 % identical at 0.1-2 MeV); 10791002 kept (documented error budget); 10791010 used only above 10791002's range (review 12-10)"],
             "flags": [],
-            "evaluation_sets": {}
+            "evaluation_sets": {},
+            "default_use_e_range_MeV": [39.807001, null]
         }
     },
     {

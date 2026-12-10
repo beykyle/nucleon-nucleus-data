@@ -158,9 +158,9 @@
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
         "sample_thickness": {
-            "atoms_per_b": 0.3966,
-            "all_atoms_per_b": [0.3966],
-            "source": "EXFOR SAMPLE text"
+            "atoms_per_b": 1.576,
+            "all_atoms_per_b": [1.576, 0.3966],
+            "source": "EXFOR SAMPLE text (several samples: the largest)"
         },
         "natural_target": true,
         "selection": {
@@ -2877,7 +2877,7 @@
         "natural_target": true,
         "selection": {
             "default_use": true,
-            "reasons": ["Cierjacks 1980 (KfK) departs from Finlay / Abfalterer / Pruitt above ~20 MeV (C +2 to +5 %, O -1 to -3 %, opposite signs; the 32 MeV edge point +12 %): default use <= 20 MeV (A-K review)"],
+            "reasons": ["Cierjacks 1980 (KfK) departs from Finlay / Abfalterer / Pruitt above ~20 MeV (C +2 to +5 %, O -1 to -3 %, opposite signs; the 32 MeV edge point +12 %): default use <= 18 MeV (A-K review)", "above 18 MeV covered by other default-use sets (coverage check): not used there by default"],
             "flags": [],
             "evaluation_sets": {
                 "16O-sigtot-evaluation-2026-12-10": {
@@ -2886,7 +2886,7 @@
                     "reason": "not in 16O-sigtot-evaluation-2026-12-10"
                 }
             },
-            "default_use_e_range_MeV": [null, 20.0]
+            "default_use_e_range_MeV": [null, 18.0]
         }
     },
     {

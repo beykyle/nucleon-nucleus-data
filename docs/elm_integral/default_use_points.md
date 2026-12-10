@@ -21,7 +21,7 @@
 | elm | neutron_total | Sn_124 | 4 | 560 | 2.59-299.2 |
 | elm | neutron_total | Sr_0 | 7 | 257 | 2.27-42 |
 | elm | neutron_total | Sr_86 | 1 | 5113 | 0.03-0.7401 |
-| elm | neutron_total | Zr_0 | 25 | 26512 | 0.471-28.9 |
+| elm | neutron_total | Zr_0 | 26 | 26549 | 0.471-28.9 |
 | elm | neutron_total | Zr_90 | 6 | 1873 | 0.64-8.121 |
 | elm | neutron_total | Zr_92 | 4 | 546 | 0.442-8.202 |
 | elm | neutron_total | Zr_94 | 2 | 59 | 0.442-3.96 |
@@ -46,13 +46,13 @@
 | elm | proton_reaction | Zr_94 | 1 | 1 | 14.5-14.5 |
 | elm | proton_reaction | Zr_96 | 1 | 1 | 60.8-60.8 |
 | elm_light | neutron_total | Ar_0 | 5 | 4061 | 1.5-88 |
-| elm_light | neutron_total | C_0 | 129 | 52038 | 0.01-300 |
+| elm_light | neutron_total | C_0 | 129 | 51386 | 0.01-300 |
 | elm_light | neutron_total | C_12 | 1 | 1937 | 1.2-13.88 |
-| elm_light | neutron_total | Mg_0 | 33 | 14248 | 0.52-297.8 |
+| elm_light | neutron_total | Mg_0 | 33 | 7096 | 0.52-297.8 |
 | elm_light | neutron_total | Mg_24 | 1 | 1600 | 1.02-5.19 |
 | elm_light | neutron_total | Ne_0 | 3 | 554 | 2.2-17.26 |
 | elm_light | neutron_total | Ne_20 | 1 | 49 | 2.22-3.494 |
-| elm_light | neutron_total | O_0 | 43 | 17123 | 4.5-300 |
+| elm_light | neutron_total | O_0 | 43 | 16471 | 4.5-300 |
 | elm_light | neutron_total | O_18 | 2 | 510 | 3.15-299.2 |
 | elm_light | neutron_total | S_0 | 25 | 3741 | 1.57-297.8 |
 | elm_light | neutron_total | Si_0 | 30 | 18785 | 1.75-297.8 |

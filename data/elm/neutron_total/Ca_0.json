@@ -137,13 +137,13 @@
             {
                 "group": "10178002/self_shielding",
                 "reason": "resonance-region self-shielding: tau(E) s(E)",
-                "fraction": 0.0265973688,
+                "fraction": 0.08200389599999999,
                 "kind": "shape",
                 "form": "tabulated",
                 "E_MeV": [1.4310835055998654, 1.7888543819998317, 2.23606797749979, 2.7950849718747373],
-                "fraction_profile": [0.026021772000000002, 0.022975905600000002, 0.023239720800000002, 0.0265973688],
+                "fraction_profile": [0.08022924, 0.070838352, 0.071651736, 0.08200389599999999],
                 "zero_mean": true,
-                "thickness_atoms_per_b": 0.3331,
+                "thickness_atoms_per_b": 1.027,
                 "tau_assumed": null,
                 "sign": "transmission data are biased low by the shielding; carried as a zero-mean 1-sigma mode of this size",
                 "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; elm_integral section F"
@@ -190,9 +190,9 @@
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
         "sample_thickness": {
-            "atoms_per_b": 0.3331,
-            "all_atoms_per_b": [0.3331],
-            "source": "EXFOR SAMPLE text"
+            "atoms_per_b": 1.027,
+            "all_atoms_per_b": [1.027, 0.3331],
+            "source": "EXFOR SAMPLE text (several samples: the largest)"
         },
         "natural_target": true,
         "selection": {
