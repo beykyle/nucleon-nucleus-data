@@ -231,3 +231,40 @@ The coordinator's full instruction (12-10) is the brief; summary with code point
   changed; a lab-frame check is pending with the coordinator), split v3 per-group hash draw (77 one-time role changes;
   point shares need Kyle's call). Suite 424 passed. Baseline worktree `/mnt/gs21/scratch/beyerkyl/nnd-s4-base` is
   detached at b269087 with src/scripts/tests checked out from 3901312 (for the K-only diff).
+
+## Next agent (handed over 12-10 evening for context length): split v4 and the lab-frame fix
+
+State: head 3dd5ff5 pushed; suite 424 passed on the fixed scratch index
+(`export X43I_DATAPATH=/mnt/gs21/scratch/beyerkyl/x4db_fix/X4-2025-12-31`; the shared tree is READ ONLY). Rebuild
+scripts: `build/s4/rebuild_scratch.slurm fix|old WT` (all corpora), `build/s4/stage2_scratch.slurm fix|old WT` (env
+RUN_TALYS=1 for the TALYS runs, CURATE_LIGHT=1 for curate_elm_light; then integral notebooks, TALYS apply, kduq
+direct, manifests, split, pytest). Record diff: `build/s4/scripts_e/diff_trees.py A B` (every field). Slurm needs
+`env -u LD_LIBRARY_PATH`, `ulimit -c 0`; git `--no-optional-locks`; at most 2 python processes on the dev node.
+
+Kyle's go (coordinator, 12-10):
+- (A) Split v4, stratified hash (`src/nn_corpora/split.py`, `assign`, switch `DRAW`): keep the per-group seeded hash
+  `_u(seed, group)`; within each stratum (sector x A tier x energy band, 12C own tier) rank free groups by hash and hold
+  out in that order until ~20 % of the stratum's (capped) points, cap 40 %; anchors / evaluation members pinned to
+  training, holdout_only fixed, default_use False excluded. Unit test: adding / removing a group moves only the boundary
+  inside its own stratum (extend `tests/test_split.py::test_per_group_hash_draw_is_stable_under_adding_groups`; note
+  v2 "sequential" is already this ranking but its v2 hash key is `_hash(seed, k)`; check what differs and why O0124 /
+  C1217 moved under v2: likely the stratum totals changed). Report train / hold-out by POINTS and by SETS (records) and
+  groups per corpus x sector x stratum and totals per sector; compare with v3 (current manifest) and stage 1.
+- (B) Lab-frame fix (report: `/mnt/ufs18/rs/reactiontheoryinitiative/elm/calibrations/diagnostics_s4/labframe/REPORT.md`):
+  1. exfor_tools: record the value column's frame (DATA vs DATA-CM, pointer variants) on the Measurement; branch + PR
+     on beykyle/exfor_tools with tests from real entries (22075177 lab, a DATA-CM set, a NO-DIM ratio).
+  2. nnd `munge.to_cm_degrees` and `elm_curate.convert_lab_angles`: absolute lab-frame values -> multiply y and ALL
+     error components by J = dOmega_lab/dOmega_cm at theta_cm, BEFORE the Rutherford-ratio division and the TALYS CE
+     subtraction; NO-DIM / RTH ratios and Ay unchanged; (p,n) with Q (angle and J); same semi-relativistic kinematics
+     as nnd kinematics.py (from jitr); cross-check test vs jitr's Jacobian when importable; provenance note per record.
+  3. Ambiguous codings (DATA with ANG-CM, DATA-CM with lab ANG: 12996002, 11527006, T0101002/3, O0211016, O0178/O0138,
+     10263004/8, O0287012): papers in nucleon_nucleus_data/papers/ (download APS; list Elsevier DOIs); per-subentry frame
+     override with source; report.
+  4. Rebuild ALL corpora (kduq, chuq, test, sm3 too), tests, diff per corpus (records changed, by how much), commit, push.
+  - Then re-evaluate the lab-frame hold-outs (`elm_light.LAB_FRAME_HOLDOUT`: 20007002-032, 22075177/202,
+    E0823003-006); if sane, return them to default use (empty the dict or switch it off; tests in
+    test_elm_integral_data.py::test_review_1210_rebuild_in_the_written_data expect >= 36 held-out records: update).
+- K-only baseline worktree (same code, x4i3 [0:67] + its index): `/mnt/gs21/scratch/beyerkyl/nnd-s4-base` (detached at
+  b269087, src/scripts/tests from 3901312); refresh its src the same way (`git checkout <commit> -- src scripts tests`)
+  before using it for a K-only diff.
+- Rules: no session links in commits, never commit PDFs, never write under the shared EXFOR tree or calibrations/elm_lane*.
