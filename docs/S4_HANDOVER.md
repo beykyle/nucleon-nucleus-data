@@ -197,3 +197,7 @@ The coordinator's full instruction (12-10) is the brief; summary with code point
   `build/s4/rebuild_all_corpora.slurm` (sets X43I_DATAPATH to the new index). The profile's X43I_DATAPATH still points
   at the old index: point it at the new one before using this worktree interactively.
 - Agent inputs (paper-check TSVs, drift scripts): `build/s4/scripts_d/` (git-ignored).
+- Status at hand-back (third agent): A–J committed with data (integral sectors); K partly done — see the report's K
+  section for what was restored to cc7a731 and why, the database-tree question for Kyle, and the baseline script.
+  Full suite with the new index: 412 passed, 5 failed (the same 5 fail with x4i3 1.2.4 + the old index: database
+  files, not this work; the 40617008 regex since fixed). Snapshot of the full K rebuild: build/s4/data_k/.

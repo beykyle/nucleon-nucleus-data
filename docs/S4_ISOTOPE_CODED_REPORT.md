@@ -420,3 +420,39 @@ Clone: `~/nook` at 7a911c52ab9028cedd9b7980002831a7df67eeff (outside nnd), `data
 provenance in the header; the replaced TALYS value is kept as `D0_talys_eV`. Differences: none for any target isotope
 except 115Sn (TALYS 46 eV; no RIPL-3 row). *Inference:* the TALYS structure/resonances copy already carries the RIPL-3
 values (listed by the compound nucleus). 48Ca has no D0 in either (the 44Ca fallback stays available in `_heavy_limit`).
+
+## K. x4i3 fix (Kyle's fork, master c54a129 = a7cd216 tree)
+
+- Pinned in `pyproject.toml` (uv source; exfor_tools gets it through the environment; its own requirement is unchanged).
+- Index rebuilt with the fork in a NEW directory (`.../x4db/x4i3fix-a7cd216/X4-2025-12-31`, db/ symlinked to the shared
+  unpack; `build/s4/x4i3fix/build_index.py`): 26,820 files, 17 erroneous entries (old index: 1008). The shared database
+  is untouched. A stray `X4-2023-12-31` tag file in the new directory was removed (it made manifests read 2023).
+- Full rebuild of every corpus (`build/s4/rebuild_all_corpora.slurm`, `rebuild_stage2.slurm`); diff of the whole tree
+  against cc7a731: `docs/elm_integral/k_full_rebuild_diff_vs_cc7a731.txt`. Only the ELM / ELM-light INTEGRAL sectors are
+  committed; angular, KDUQ, CHUQ, test, sm3 were restored to cc7a731 because the rebuild breaks downstream steps:
+  - new records need TALYS runs before `talys_compound apply` works (elm 12935013 208Pb 14.6 MeV; elm_light elastic
+    1.05 MeV; KDUQ 21123003/006/007/008 at 96 MeV; D0337003 energies) → `*_direct` sectors not rebuilt;
+  - entry 12191 (Day 206/208Pb elastic) now reaches exfor_tools and raises (AttributeError total_len): screened out by
+    `elm_curate._query_screened` (listed), which loses 12191007/011 (6 records) that the old build had;
+  - D0295002/006/010 (30 MeV Zr/Mo elastic) leave elm elastic and sm3's pick fails; KDUQ D0295002 y_err changes 0.3 %
+    vs 9.5 % (the old 9.5 % matches the raw DATA-ERR1);
+  - KDUQ: 26 neutron-elastic records gone (13638002, 12796003/004, 12797003, 12805003/004: "subentry not present"),
+    4 added (21123), 19 proton_reaction added (O0150, O0475, O0732, O0741, O1948), 1 neutron_total (10791002).
+- Attribution (checked): x4i3 1.2.4, the fork with line 256 reverted to [0:67], and the fork itself parse 13638 (no
+  data sets), 12796 and D0295002 identically on the current database files. So these KDUQ / D0295 changes are NOT the
+  one-line fix; they come from the database files differing from those the committed corpora and the old index were
+  built from (*inference*: the shared db/ tree was replaced after the Feb 2026 index build: the old index points at
+  `/mnt/home/beyerkyl/x4db/unpack_exfor-2025/exfor-2025/db`, which no longer exists; db/ mtime 2026-08-25; e.g.
+  40617.x4 now uppercase "ZR-94 CONTENT IS 92.2 PERCENT" and no "ZR-100"; C0132010 has no E-EXC 11.9 row). Five tests
+  fail identically with x4i3 1.2.4 + the old index (test_reader_errors [elm_light, kduq_evaluated], test_retrieve
+  bounded scattering 12797003, test_pn_high_energy C0132010; the 40617008 regex is fixed). Needs Kyle: which EXFOR
+  tree is canonical.
+- Integral sectors, newly readable with the fix (in the committed data, default_use as curated): σ_tot 11599047 (elm),
+  10791002, 10791010, 12886002, 20742002/003, 22027002, 22075221 (elm_light); σ_R O0150002/007/008, O0475005/006,
+  O0732005/006, O0741008/015/016/017/019 (elm), F1165002, O0475002, O0732002, O0741003 (elm_light). Value changes in an
+  existing integral record: 40617008 (Zr-94) y now equals the raw file (10.18, 9.72, 10.18, 8.79 b; was 12.74, 8.79,
+  9.52, 8.48 — *inference*: the old index served another file version); 40709004 (Mg) y_err 0.050 → 0.0549. No other
+  value changed at common energies.
+- Not done (next agent): a clean K-only diff needs the baseline `build/s4/rebuild_baseline.slurm` (same code, fork
+  with [0:67] in `build/s4/x4i3fix/x4old`, old index) run on a copy of data/, then TALYS runs for the new systems
+  before the angular / KDUQ / sm3 corpora are committed.

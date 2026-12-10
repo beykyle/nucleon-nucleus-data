@@ -312,7 +312,7 @@ def test_composition_overrides_from_exfor_text(sigtot, lead):
     sample = x4text.bib_fields(x4text.subentries("40617")["40617008"])["SAMPLE"]
     # the ZR-100 code the override was written for (review B item 4) is not in the raw 40617.x4 of the database read
     # here (REACTION 40-ZR-94, SAMPLE lists the assay); the override's composition is the listing either way
-    stated = {int(a): float(f) / 100 for a, f in re.findall(r"Zr-(\d+) content is\s+([\d.]+)", sample)}
+    stated = {int(a): float(f) / 100 for a, f in re.findall(r"Zr-(\d+) content is\s+([\d.]+)", sample, re.I)}
     assert {a: pytest.approx(f) for a, _, f in z["composition"]["isotopes"]} == stated
     assert z["target"] == "Zr-94"
 
