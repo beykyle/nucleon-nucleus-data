@@ -8,7 +8,8 @@ powers are frame invariant.
 
 Rules (``value_frame``):
 
-- ``VALUE_FRAME`` (per subentry, with its source: the entry text or the paper) overrides the coding;
+- ``VALUE_FRAME`` (per subentry, with its source: the entry text or the paper) overrides the coding; ``ANGLE_FRAME``
+  overrides the coding of the angles (``munge.to_cm_degrees``);
 - ratios to Rutherford (``dXS/dRuth``) and analysing powers are invariant;
 - ``DATA-CM`` -> CM; ``DATA`` with lab angles -> LAB (J applied);
 - ``DATA`` with CM angles (``ANG-CM``) is an inconsistent coding: the values are taken as CM
@@ -18,9 +19,32 @@ Rules (``value_frame``):
 """
 from __future__ import annotations
 
-#: subentry -> (frame of the values "LAB" | "CM", source). Filled from the paper check of the inconsistent codings
-#: (docs/S4_LABFRAME_REPORT.md).
-VALUE_FRAME: dict[str, tuple[str, str]] = {}
+#: paper / entry-text check of the inconsistent codings (12-10): one row per subentry, value_frame and angle_frame
+#: CM | LAB | unresolved, confidence, verbatim evidence and source (docs/labframe/frame_verdicts.tsv)
+VERDICTS = "docs/labframe/frame_verdicts.tsv"
+
+
+def _verdicts() -> dict[str, dict]:
+    import csv
+
+    from .spec import REPO_ROOT
+
+    with open(REPO_ROOT / VERDICTS, newline="") as f:
+        return {r["subentry"]: r for r in csv.DictReader(f, delimiter="\t")}
+
+
+#: subentry -> (frame of the values "LAB" | "CM", source): every resolved verdict of the check (none came out LAB)
+VALUE_FRAME: dict[str, tuple[str, str]] = {
+    sub: (r["value_frame"], f"{r['source']} ({r['confidence']} confidence; {VERDICTS})")
+    for sub, r in _verdicts().items() if r["value_frame"] in ("CM", "LAB")}
+
+#: subentry -> (frame of the angles, source) where the check found the angle coding wrong with high confidence:
+#: Clark O0287012 / 016 (p + 208Pb 24.1 / 45 MeV) are coded lab ANG, but every tabulated angle is the CM image of the
+#: paper's 2.5-deg lab grid (15-167.5 deg lab, PRC 10, 307) within 0.04 deg. Not applied (low confidence, papers not
+#: obtained): 11286004, 20265003, 11465007 coded COS-CM whose angles look lab.
+ANGLE_FRAME: dict[str, tuple[str, str]] = {
+    s: ("CM", "the angles are the CM images of the paper's 2.5-deg lab grid (PRC 10, 307: 'in 2.5 deg steps between "
+              "15 and 167.5 deg (lab)'); EXFOR codes them lab ANG") for s in ("O0287012", "O0287016")}
 
 #: frame assumed for values coded DATA (lab) whose angles are coded CM, where VALUE_FRAME has no verdict
 AMBIGUOUS_DATA_WITH_CM_ANGLES = "CM"

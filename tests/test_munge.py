@@ -139,6 +139,19 @@ class TestFrames:
         np.testing.assert_allclose(m.y, [1.0, 0.5] * kin.dOmega_lab_dOmega_cm([30.0, 60.0], ft))
         assert any("per the paper" in n for n in m.notes)
 
+    def test_angle_frame_override_and_paper_verdicts(self):
+        """O0287012: coded lab ANG, angles already CM (paper check 12-10); values CM per the verdict table."""
+        from nn_corpora import frames
+
+        assert frames.VALUE_FRAME["O0287012"][0] == "CM" and frames.VALUE_FRAME["10263004"][0] == "CM"
+        assert all(f == "CM" for f, _ in frames.VALUE_FRAME.values())  # the check found no lab-frame values
+        m = FakeMeasurement([15.08, 90.4], [1.0, 0.5], x_units="LAB-degrees", y_frame="LAB", y_label="DATA")
+        m.subentry = "O0287012"
+        munge.to_cm_degrees(m, (208, 82), (1, 1))
+        np.testing.assert_array_equal(m.x, [15.08, 90.4])
+        np.testing.assert_array_equal(m.y, [1.0, 0.5])
+        assert m.x_units == "CM-degrees" and any("taken as CM" in n for n in m.notes)
+
     def test_unknown_value_frame_is_rejected(self):
         m = FakeMeasurement([30.0], [1.0], x_units="LAB-degrees", y_frame=None, y_label=None)
         with pytest.raises(ValueError, match="frame of the values"):

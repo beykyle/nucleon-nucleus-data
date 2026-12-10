@@ -80,6 +80,10 @@ def to_cm_degrees(measurement, target: tuple[int, int], projectile: tuple[int, i
         raise ValueError(
             f"{measurement.subentry}: cannot interpret angle units {measurement.x_units!r}"
         )
+    sub = str(measurement.subentry)[:8]
+    if measurement.x_units == LAB_DEGREES and frames.ANGLE_FRAME.get(sub, ("",))[0] == "CM":
+        measurement.x_units = CM_DEGREES
+        note(measurement, f"angles taken as CM although EXFOR codes them lab: {frames.ANGLE_FRAME[sub][1]}")
     frame, why = frames.value_frame(measurement)
     lab_angles, lab_values = measurement.x_units == LAB_DEGREES, frame == "LAB"
     if not (lab_angles or lab_values):
