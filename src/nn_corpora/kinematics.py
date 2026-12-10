@@ -175,14 +175,21 @@ class FrameTransform:
 
 def frame_transform(target: tuple[int, int], projectile: tuple[int, int], Elab: float,
                     ejectile: tuple[int, int] | None = None, residual: tuple[int, int] | None = None,
-                    Ex: float = 0.0) -> FrameTransform:
+                    Ex: float = 0.0, relativistic: bool = True) -> FrameTransform:
     """CM -> lab transformation for ``projectile + target -> ejectile + residual(Ex)`` at lab kinetic energy ``Elab``
     (MeV). Elastic scattering by default; for (p,n) to the isobaric analog state pass ``ejectile=(1, 0)``,
     ``residual=(A, Z + 1)`` and the state's excitation energy ``Ex``, which enter through the final-state masses
-    (the Q value)."""
+    (the Q value). ``relativistic=False``: the classical limit (gamma = 1, rho = sqrt(m_a m_c / (m_b m_d) E_cm /
+    (E_cm + Q)) with the entrance-channel E_cm = m_b / (m_a + m_b) Elab), as jitr's default; the curation uses the
+    relativistic transformation."""
     ma, mb = nuclear_mass(*projectile), nuclear_mass(*target)
     mc = ma if ejectile is None else nuclear_mass(*ejectile)
     md = (mb if residual is None else nuclear_mass(*residual)) + Ex
+    if not relativistic:
+        Ecm, Q = mb / (ma + mb) * Elab, ma + mb - mc - md
+        if Ecm + Q <= 0:
+            raise ValueError(f"channel closed at Elab = {Elab} MeV")
+        return FrameTransform(1.0, float(np.sqrt(ma * mc / (mb * md) * Ecm / (Ecm + Q))))
     s = (ma + mb) ** 2 + 2.0 * mb * Elab
     p_lab = np.sqrt(Elab * (Elab + 2.0 * ma))
     E_tot = Elab + ma + mb

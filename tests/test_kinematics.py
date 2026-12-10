@@ -180,24 +180,45 @@ def test_jacobian_nonrelativistic_limit_and_size():
                                kin.lab_to_cm_angle_elastic([30.0, 120.0], (12, 6), (1, 1)), atol=1e-3)
 
 
-def _jitr_jacobian():
-    """jitr's lab <-> CM solid-angle Jacobian, if the installed jitr provides one (PR lab-cm-jacobian)."""
+def test_jacobian_regression_22075177():
+    """n + 12C at 14 MeV, 15 deg lab, 0.662 b/sr lab (22075177): classical theta_cm = 16.2469 deg, J = 0.855587,
+    0.566399 b/sr CM (coordinator / jitr 063c25a). J < 1 forward: CM values are smaller than lab there. The
+    relativistic transformation the curation uses moves theta_cm by +0.017 deg and J by -0.2 %."""
+    ft = kin.frame_transform((12, 6), (1, 0), 14.0, relativistic=False)
+    cm = kin.lab_to_cm_angle([15.0], ft)[0]
+    J = kin.dOmega_lab_dOmega_cm([cm], ft)[0]
+    assert cm == pytest.approx(16.2469, abs=2e-4) and J == pytest.approx(0.855587, abs=2e-5)
+    assert 0.662 * J == pytest.approx(0.566399, abs=2e-5)
+    fr = kin.frame_transform((12, 6), (1, 0), 14.0)
+    cmr = kin.lab_to_cm_angle([15.0], fr)[0]
+    assert cmr - cm == pytest.approx(0.017, abs=0.003)
+    assert kin.dOmega_lab_dOmega_cm([cmr], fr)[0] / J - 1 == pytest.approx(-0.002, abs=0.001)
+
+
+#: elastic and the two (p,n) cases of the jitr cross-check: (target, Elab, ejectile/residual/Ex)
+JITR_CASES = [((40, 20), 0.5, {}), ((12, 6), 14.0, {}), ((12, 6), 65.0, {}),
+              ((208, 82), 45.0, dict(ejectile=(1, 0), residual=(208, 83), Ex=15.164)),  # IAS, Q ~ -18.8 MeV
+              ((14, 6), 35.0, dict(ejectile=(1, 0), residual=(14, 7), Ex=2.313))]  # 14N IAS, Q ~ -2.94 MeV
+
+
+@pytest.mark.parametrize("target,E,kw", JITR_CASES)
+@pytest.mark.parametrize("relativistic", [False, True])
+def test_jacobian_matches_jitr(target, E, kw, relativistic):
+    """Cross-check with jitr's jacobian_lab_to_cm (beykyle/jitr lab-cm-jacobian, 063c25a) where installed."""
     k = pytest.importorskip("jitr.utils.kinematics")
-    for name in ("lab_to_cm_jacobian", "cm_to_lab_jacobian", "dOmega_lab_dOmega_cm", "solid_angle_jacobian",
-                 "jacobian_lab_to_cm", "lab_cm_jacobian"):
-        if hasattr(k, name):
-            return name, getattr(k, name)
-    pytest.skip("installed jitr has no lab <-> CM Jacobian yet")
-
-
-def test_jacobian_matches_jitr():
-    """Cross-check against jitr (classical frame transformation, elastic): agreement in the nonrelativistic limit."""
-    name, f = _jitr_jacobian()
-    target, projectile, E = (40, 20), (1, 1), 0.5
-    mt, mp = kin.nuclear_mass(*target), kin.nuclear_mass(*projectile)
-    cm = np.array([10.0, 45.0, 90.0, 135.0, 170.0])
-    ours = kin.dOmega_lab_dOmega_cm(cm, kin.frame_transform(target, projectile, E))
-    theirs = np.asarray(f(cm, mp, mt, mp, mt, E, 0.0), dtype=float)
-    if "cm_to_lab" not in name and not np.allclose(theirs, ours, rtol=1e-3):
-        theirs = 1 / theirs  # the other convention, dOmega_cm / dOmega_lab
-    np.testing.assert_allclose(theirs, ours, rtol=1e-3)
+    if not hasattr(k, "jacobian_lab_to_cm"):
+        pytest.skip("installed jitr has no lab <-> CM Jacobian yet")
+    ma, mb = kin.nuclear_mass(1, 1), kin.nuclear_mass(*target)
+    mc = kin.nuclear_mass(*kw["ejectile"]) if kw else ma
+    md = kin.nuclear_mass(*kw["residual"]) + kw["Ex"] if kw else mb
+    cm = np.array([5.0, 30.0, 60.0, 90.0, 120.0, 150.0, 175.0])
+    ft = kin.frame_transform(target, (1, 1) if kw or target != (12, 6) or E != 14.0 else (1, 0), E,
+                             relativistic=relativistic, **kw)
+    if not kw and target == (12, 6) and E == 14.0:
+        ma = mc = kin.nuclear_mass(1, 0)
+    theirs = np.asarray(k.jacobian_lab_to_cm(cm, ma, mb, mc, md, E, ma + mb - mc - md, relativistic=relativistic))
+    np.testing.assert_allclose(kin.dOmega_lab_dOmega_cm(cm, ft), theirs, rtol=1e-6)
+    if hasattr(k, "lab_to_cm_frame") and not relativistic:
+        lab = kin.cm_to_lab_angle(cm, ft)
+        np.testing.assert_allclose(k.lab_to_cm_frame(lab, ma, mb, mc, md, mb / (ma + mb) * E, ma + mb - mc - md),
+                                   cm, atol=1e-6)
