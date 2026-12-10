@@ -456,3 +456,86 @@ values (listed by the compound nucleus). 48Ca has no D0 in either (the 44Ca fall
 - Not done (next agent): a clean K-only diff needs the baseline `build/s4/rebuild_baseline.slurm` (same code, fork
   with [0:67] in `build/s4/x4i3fix/x4old`, old index) run on a copy of data/, then TALYS runs for the new systems
   before the angular / KDUQ / sm3 corpora are committed.
+
+## L. Rebuild on the restored 2025 EXFOR tree; Kyle's 12-10 answers; review fixes (fourth agent, 12-10)
+
+The K section above was built on the mixed 2023/2025 tree (incident 09:56) and is superseded by this section; its
+diff file is removed. Everything here is rebuilt on a real copy of the 2025 split under scratch (handover, last
+section).
+
+**Indexes.** Fork c54a129 ([0:66]): 1,399,872 index rows, 15 erroneous entries. Same fork with line 256 at [0:67]:
+1,271,111 rows, 1008 erroneous, row-identical to the shared February index (0 rows differ). No download in any log.
+
+**K-only diff** (same code b269087; [0:67] + its index vs [0:66] + its index; `rebuild_1210/K_only_diff.txt`):
+193 records added, 0 removed, 0 changed in any corpus. The fix only makes multi-line-row entries readable; it moves no
+value of an existing record. Added: KDUQ (and evaluated, direct) 21123003/006/007/008 (n elastic 96 MeV), 10791002,
+19 sigma_R (O0150, O0475, O0732, O0741, O1948003); test 32673002 (Fe n elastic); elm sigma_tot 11599047, elm sigma_R
+O0150002/007/008, O0475005/006, O0732005/006, O0741008/015/016/017/019; elm_light sigma_tot 10791002/010, 12886002,
+20742002/003, 22027002, 22075221, 23755003/004/005 (pointer 2); sigma_R O0475002, O0732002, O0741003; elastic
+20007002-032 (12C n, 0.5-2 MeV), 21123002, 22075177, 22075202, D0294002 (24Mg p 49.5), E0823003-006 (28Si p 45-60).
+The previous agent's KDUQ losses (13638, 12796/7, 12805), D0295, 12191, the 40617 assays and values (40617008 y back to
+12.74/8.79/9.52/8.48 b) were the overwritten database, not the fix: all restored (no change vs cc7a731).
+
+**Decisions diff** (cc7a731 -> same code with [0:67], `rebuild_1210/decisions_diff_vs_cc7a731.txt`): only integral
+sectors change (KDUQ, CHUQ, test, sm3, every angular sector: 0 changes; one elm_light elastic record dropped by rule,
+14784003 at 1.3 MeV). 592 records changed (313 file moves to X_0, 243 default-use ranges, 275 component lists, 72
+compositions, 62 value-array lengths from the E_low writing rule), 24 elm sigma_tot sets no longer written (every point
+below E_low / 2). Default use False -> True: 11497030, 11794007, 40075008, 40935005/007/008, 41005027-031, 41307003,
+14661009/010, 21171004; True -> False: 13587003/007/008/009 (144Sm), 13742002 (88Sr). Total cc7a731 -> this head:
+`rebuild_1210/total_diff_vs_cc7a731.txt`. Default-use points per target: `default_use_points.md`.
+
+**Kyle's answers, each a switch in `elm_integral.py` (last section) with tests:**
+- Johnson 10721002 -> Ca_0, natural, composition-weighted, 8 % shape step below 2.5 MeV (`JOHNSON_AS_NATURAL_CA`).
+- Musaelyan 41005027-031 -> sibling assays 41005032-036 (97.8 / 98.5 / 99.6 / 95.7 / 97.2 %), flagged "assay from
+  sibling subentry" (`MUSAELYAN_SIBLING_ASSAY`, `SIBLING_ASSAY`).
+- 98 % rule: the 19 silent C / O records natural (X_0) (`SILENT_CO_AS_NATURAL`); also the newly readable silent carbon
+  22075221 and O0741003.
+- 144Sm: every Macklin set set aside (13587003/007/008/009; Dyumin 40302009 unknown); 88Sr Koehler set aside.
+- Drift shape modes, kind "shape" only, 0 below 100 MeV, linear to 300 MeV: Pruitt 9 % per run configuration, LANSCE
+  analog Finlay 13569 + Abfalterer 13753 5 % (`HIGH_E_DRIFT_FRACTION_PRUITT / _ANALOG`).
+- Finlay 13569010: `renormalised_by_authors` (+2 % to ORNL Ca, p. 243), not `composition_corrected_by_authors`; 3 %
+  normalisation kept (`AUTHOR_RENORMALISED`).
+
+**Review fixes.** Thin-preferred rule: stated thickness, used siblings only, overlapping default-use spans below
+3.26 MeV, ratio > 1.1 AND extra shielding at 1 MeV (delta n x sigma(thin sibling) x s) > 1 %. Result: 86Sr 14261002
+no longer affected (identical 0.4916 atoms/b, 003 unused); Green natNi 10225023 kept (0.8 %). Still "thicker":
+Perey natNi 10342003 (8.8 %), Green natZr 10225015/016 (0.1918 vs 0.137 atoms/b, 1.3 %), 12853014/016 (0.1649 vs
+0.0646 atoms/b, 1.8 / 2.8 %), 12882006/007, 13766003. Thickness overrides (`THICKNESS_OVERRIDE`): 20302008 0.1002
+atoms/b (9.984 is b/atom: 1.18 cm graphite ~ 0.10 atoms/b, inference), 12715003 4.91 atoms/b (carbon samples 4.91 /
+3.20, not CH2 12.83).
+
+**Newly readable sets, verdicts** (`build/s4/scripts_e/ratio.py`, energy-weighted bin averages):
+- Meyer O0475002/005/006, Gooding O0732002/005/006: set aside (Kyle).
+- Cierjacks 20742002/003 (KfK C / O): within +-0.7 % (C) / +1.5-2.3 % (O) of Finlay / Abfalterer / Pruitt to 18 MeV,
+  then C +2 % (20-24), +3.5 % (26-30), +4.7 % (31-32), last point +12 %; O -1 to -3 % above 22 MeV. Not only an edge:
+  default use <= 20 MeV (`CIERJACKS_MAX_MEV`; proposal).
+- Weigmann 10791002 vs 010 (ORELA natMg, two runs of one sample): energy-weighted averages agree < 0.1 % in every bin
+  0.5-41 MeV, point-ratio median 1.000; the reported 3-5 % was a point-mean artefact. Both kept, one norm group.
+- Weigmann 22027002 (natSi): a second compilation of the measurement in 22072010 (same paper PRC 36, 585, same 0.07356
+  atoms/b sample; point-ratio median 1.000 at 3437 common energies). Set aside as a duplicate; its "2-5 % low at 3-6
+  MeV" is the accepted member 22072010's offset (proposal).
+- 12886002 (34S, 0.48-1.54 MeV): set aside (below the light windows).
+- Junghans 2020 23755003/004/005 (nELBE C / O / Ne, pointer 2): C, O within +-2-5 % of Finlay / Larson / Perey at
+  4.5-12 MeV in structured bins; kept. Ne: no reference above 4.5 MeV.
+- 11599047 (Bilpuch natPb, 3 points 0.32-0.35 MeV): below the natPb default range (0.64 MeV); not used.
+- Wilkins & Igo O0741 (10 MeV sigma_R): Ni 0.666 / 0.700 b vs D0314006 0.655 b at 10.2 MeV; Zr 0.79 vs D0534007 0.88 b
+  at 9.2 MeV; Sn, Mo, Pb without a neighbour; errors 6-14 % (Pb 68 %): kept, flagged. Turner O0150 (28.5 MeV) agrees
+  with neighbours (40Ca +4 %, 120Sn -1 %, 208Pb +3 %) but has no stated composition: excluded until the paper is read.
+- elm_light angular (outside the integral scope, minimal handling so the suite passes): T0066002/003 dropped (16O(p,p)
+  scan across the isospin-forbidden T = 3/2 resonance at 11.26 MeV); near-duplicate rule: 14784003 at 1.3 MeV (vs
+  20007017) and E0823002 at 65 MeV (vs E0166008) dropped. 20007, 21123002, 22075177/202, D0294002, E0823003-006 kept by
+  the existing elm_light rules, not reviewed further.
+
+**E_low refresh** (f = 0.05, k = 5, X = 5 %, `rebuild_1210/elow_table_refresh.md`): unchanged for 208Pb 1.28, natPb
+0.64, 40Ca 2.56, natCa 2.56 (own group now), 90Zr 0.64, natNi 1.28, 64Ni 3.25, 112Sn 3.89, 120Sn 0.04, 122Sn 0.08, natSn
+0.02; none for 48Ca, 88Sr, 144Sm. Applied: 206Pb 1.28 -> 0.754, natZr 0.64 -> 0.471 (both at the written-data start;
+same as the 8e71a8e values). Caveat: points are written only down to E_low / 2, so this refresh cannot go below half the
+current table (124Sn walks to 3.89 because Carlton 13605002 at 0.16-0.32 MeV is no longer written; table keeps 2.56). A
+full refresh needs a build that writes all points to the floor.
+
+**Tests.** Full suite at this head on the fixed index: 420 passed, 0 failed (the 5 that failed at 9cc1f9e pass). The
+[0:67] baseline at the same code: 417 passed, 3 failed (keys of records only the fix makes readable).
+
+**Shared EXFOR tree (read only, not touched by this agent):** during this work it changed again: db/A00/A0001.x4
+missing (A00 mtime 12:54) and db/rec/ removed (db mtime 13:35); db/index.tbl (0 bytes, Aug 25) present. The scratch
+copies were verified identical to it before those changes except A0001.x4 (a Cd(p,n) activation entry, not used).

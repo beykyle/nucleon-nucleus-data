@@ -201,3 +201,28 @@ The coordinator's full instruction (12-10) is the brief; summary with code point
   section for what was restored to cc7a731 and why, the database-tree question for Kyle, and the baseline script.
   Full suite with the new index: 412 passed, 5 failed (the same 5 fail with x4i3 1.2.4 + the old index: database
   files, not this work; the 40617008 regex since fixed). Snapshot of the full K rebuild: build/s4/data_k/.
+
+## Fourth agent (12-10, after the EXFOR incident): rebuild on the restored 2025 tree
+
+- EXFOR: the shared tree (`.../x4db/unpack_exfor-2025/X4-2025-12-31`) is READ ONLY. Indexes are built only in real
+  copies on scratch (resolved paths; `/mnt/scratch` is a symlink to `/mnt/gs21/scratch`):
+  `/mnt/gs21/scratch/beyerkyl/x4db_fix/X4-2025-12-31` (fork c54a129, [0:66]: 15 erroneous entries) and
+  `/mnt/gs21/scratch/beyerkyl/x4db_old/X4-2025-12-31` (same fork, line 256 [0:67]; its index is row-identical to the
+  shared February index: 1,271,111 rows, 1008 erroneous). Builder with guards (resolved scratch path, no symlinks,
+  marker + seeded index files before import, downloader replaced): `build/s4/x4i3fix/build_index_scratch.{py,slurm}`.
+- Rebuild: `build/s4/rebuild_scratch.slurm fix|old WORKTREE` (guards repeated; `fix` = this worktree; `old` = the
+  detached baseline worktree `/mnt/gs21/scratch/beyerkyl/nnd-s4-base` at the decisions commit, for the K-only diff).
+  Record diff tool: `build/s4/scripts_e/diff_trees.py A B` (A/B = a dir holding data/, or git:<commit>).
+- Set checks (newly readable sets): `build/s4/scripts_e/ratio.py` (energy-weighted bin averages; point means are biased
+  in resonance regions: that was the source of the reported Weigmann 3-5 % offset).
+- Averaging E_low refresh: a copy of the diagnostic in `build/s4/scripts_e/averaging/` (natCa added as its own group).
+- Status at hand-back: Kyle's 12-10 answers and the review fixes applied as switches (elm_integral.py, last section);
+  every corpus rebuilt on the fixed scratch index (jobs 22704892 + stage 2/3 22707007, 22708193; baseline 22704893 +
+  22707130); full suite 420 passed. Diffs and verdicts: `docs/S4_ISOTOPE_CODED_REPORT.md` section L and
+  `docs/elm_integral/rebuild_1210/`. Default-use points per target: `docs/elm_integral/default_use_points.md`.
+- Open for Kyle: Cierjacks <= 20 MeV trim; 22027002 duplicate set-aside; Green natZr 10225015/016 and 12853014/016
+  still "thicker" under the fixed rule (1.3-2.8 % extra shielding; Green natZr is Zircaloy); Turner O0150 composition;
+  a full E_low refresh needs a build that writes all points to the floor; the shared EXFOR tree changed during this
+  work (A0001.x4, rec/ removed: see report L).
+- The profile's X43I_DATAPATH points at the shared tree (stock February index, row-identical to the [0:67] rebuild).
+  For this branch's data, use the fixed scratch index: `export X43I_DATAPATH=/mnt/gs21/scratch/beyerkyl/x4db_fix/X4-2025-12-31`.
