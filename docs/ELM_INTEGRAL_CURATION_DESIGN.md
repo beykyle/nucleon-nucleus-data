@@ -366,7 +366,14 @@ What the implementation does where this note left a choice open, or differs from
 
 - **Functions live in `integral_curate.py`**, imported into `elm_curate` (section 2 named `elm_curate`): the angular
   module stays readable.
-- **Resolved-resonance limits (decision 3):** `fluctuation.boundary` proposes, per file target, the highest energy at
+- **Low-energy limits (decision 3; superseded after the checkpoint-(a) review):** 1 eV floor for every target; then
+  the lower of (a) the energy where a 5 %-of-E average covers 5 s-wave spacings D0 (RIPL-3) and (b) the top of the
+  ENDF/B-VIII.1 resolved-resonance range (both from TALYS, `external/resonance_limits.csv`,
+  `scripts/make_resonance_limits.py`); 12C is smooth potential scattering below 2.08 MeV and keeps the floor; then
+  `fluctuation.boundary` on the data above, if higher. The thermal D0 alone would put 208Pb at 9 MeV and 28Si at
+  33 MeV (spacings shrink fast with excitation), hence the lower of the two. Points ≤ 0 are kept. The text below
+  describes checkpoint (a).
+- **Resolved-resonance limits (checkpoint a):** `fluctuation.boundary` proposes, per file target, the highest energy at
   which even a Lorentz average with I = 0.05 E still fluctuates by more than 25 % beyond statistics; the proposals are
   recorded in `elm_integral.RESOLVED_MAX_MEV` with their evidence. A first criterion on the *unaveraged* point
   scatter put 12C at 11 MeV and 16O at 7.6 MeV, the conservative cut Kyle asked to avoid; it was replaced. Result:
