@@ -1255,7 +1255,12 @@ def low_energy_limit(target: tuple[int, int], sets) -> tuple[float, str, dict]:
     if t in D.E_LOW_TABLE:  # Kyle 12-10 (I): the averaging diagnostic's per-target limits, +-1 factor-2 bin
         e_low, guard, note = D.E_LOW_TABLE[t]
         smooth = D.SMOOTH_MIN_MEV.get(t, D.SMOOTH_MIN_DEFAULT[D.corpus_of(t if t[0] else (1, t[1]))])
-        if e_low is None:
+        if not D.E_LOW_WRITE_CUT:  # diagnostic build (E_low refresh): every point to the floor, limits unchanged
+            cut = D.E_FLOOR_MEV
+            use = smooth if e_low is None else e_low
+            why = (f"E_low refresh build (elm_integral.E_LOW_WRITE_CUT off): written from the floor "
+                   f"{D.E_FLOOR_MEV:g} MeV, used by default from {use:g} MeV")
+        elif e_low is None:
             cut, use = max(guard, D.E_FLOOR_MEV), smooth
             why = (f"no usable low-energy average at f = {D.AVERAGING_FRACTION:g} ({note}): written from the "
                    f"I <= 0.3 E guard {guard:g} MeV, used by default from the smooth region {smooth:g} MeV")

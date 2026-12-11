@@ -1704,3 +1704,11 @@ if DEFORMED_BY_ROTOR_RULE:
         f"a natural element with >= {NATURAL_ROTOR_MIN_FRACTION:.0%} rotor atoms): 232Th, 238U, natural U, natural "
         "Sm (152Sm, 154Sm): a spherical optical model is not adequate (Kyle 12-09, 12-10, 12-11); an extrapolation test")
 
+# -- E_low refresh build switch (12-11) --------------------------------------------------------------------------------
+#: True (default): a target of E_LOW_TABLE is written from E_low / 2 (the guard when E_low is None). False: written from
+#: the floor (E_FLOOR_MEV), default-use limits unchanged; only for the scratch build that refreshes E_LOW_TABLE (a
+#: refresh cannot walk below what is written). Never commit data built with it off. Environment override for that
+#: build: NN_E_LOW_WRITE_CUT=0
+import os as _os
+
+E_LOW_WRITE_CUT = _os.environ.get("NN_E_LOW_WRITE_CUT", "1") != "0"
