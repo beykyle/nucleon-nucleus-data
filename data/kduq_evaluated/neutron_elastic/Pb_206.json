@@ -202,6 +202,7 @@
         "projectile": "neutron",
         "target": "Pb-206",
         "notes": [
+            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES)",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "derived from the kduq corpus"
         ]
@@ -352,31 +353,31 @@
         "y_units": "b/sr",
         "data": {
             "x": [
-                47.205248244,
-                54.2270439002,
-                66.2563791299,
-                79.2754858567,
-                93.280257469,
-                108.2669063792,
-                136.1949499682
+                47.2082216434,
+                54.2303315199,
+                66.2600882095,
+                79.2794671109,
+                93.2843028253,
+                108.2707541459,
+                136.1977547208
             ],
             "y": [
-                0.196,
-                0.148,
-                0.07,
-                0.038,
-                0.02,
-                0.02,
-                0.012
+                0.194679589,
+                0.1471404541,
+                0.0697186425,
+                0.0379285091,
+                0.0200106594,
+                0.0200617895,
+                0.0120863149
             ],
             "y_err": [
-                0.026,
-                0.016,
-                0.009,
-                0.004,
-                0.003,
-                0.004,
-                0.003
+                0.0258248434,
+                0.0159070761,
+                0.0089638255,
+                0.0039924746,
+                0.0030015989,
+                0.0040123579,
+                0.0030215787
             ],
             "x_err": [
                 5.0,
@@ -394,7 +395,8 @@
         "projectile": "neutron",
         "target": "Pb-206",
         "notes": [
-            "converted scattering angles from the lab to the CM frame",
+            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
+            "lab-frame cross sections and uncertainties multiplied by the solid-angle Jacobian dOmega_lab/dOmega_cm (relativistic two-body kinematics; J = 0.9933 to 1.0072): EXFOR DATA with lab angles",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "derived from the kduq corpus"
         ]

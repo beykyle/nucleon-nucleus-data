@@ -621,22 +621,22 @@
         "y_units": "b/sr",
         "data": {
             "x": [
-                15.0719358352,
-                24.1130479073,
-                30.1389694618,
-                60.2407026405
+                15.079247322,
+                24.1245349116,
+                30.1530869771,
+                60.2651093091
             ],
             "y": [
-                0.993,
-                0.364,
-                0.212,
-                0.0028
+                0.9828284008,
+                0.3604728583,
+                0.2100522198,
+                0.0027851347
             ],
             "y_err": [
-                0.02,
-                0.004,
-                0.032,
-                0.001
+                0.019795134,
+                0.0039612402,
+                0.0317059954,
+                0.000994691
             ],
             "systematic_normalization_error": 0.05
         },
@@ -645,7 +645,8 @@
         "projectile": "neutron",
         "target": "Pb-208",
         "notes": [
-            "converted scattering angles from the lab to the CM frame",
+            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
+            "lab-frame cross sections and uncertainties multiplied by the solid-angle Jacobian dOmega_lab/dOmega_cm (relativistic two-body kinematics; J = 0.9898 to 0.9947): EXFOR DATA with lab angles",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "derived from the test corpus"
         ]

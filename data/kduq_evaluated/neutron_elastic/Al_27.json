@@ -154,6 +154,7 @@
         "projectile": "neutron",
         "target": "Al-27",
         "notes": [
+            "frame of the values checked (12-10): values in the CM frame per EXFOR text; ORNL-4516 not read (medium confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "derived from the kduq corpus"
         ]
@@ -265,6 +266,7 @@
         "projectile": "neutron",
         "target": "Al-27",
         "notes": [
+            "frame of the values checked (12-10): values in the CM frame per EXFOR text; ORNL-4516 not read (medium confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "derived from the kduq corpus"
         ]
@@ -349,6 +351,7 @@
         "projectile": "neutron",
         "target": "Al-27",
         "notes": [
+            "frame of the values checked (12-10): values in the CM frame per EXFOR text; ORNL-4516 not read (medium confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "derived from the kduq corpus"
         ]
@@ -433,6 +436,7 @@
         "projectile": "neutron",
         "target": "Al-27",
         "notes": [
+            "frame of the values checked (12-10): values in the CM frame per EXFOR text; ORNL-4516 not read (medium confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "derived from the kduq corpus"
         ]
@@ -1372,43 +1376,43 @@
         "y_units": "b/sr",
         "data": {
             "x": [
-                2.5934539009,
-                4.1494523302,
-                5.1867301547,
-                6.2239511781,
-                7.7796514483,
-                10.372041136,
-                12.9637235713,
-                15.5545244381,
-                18.1442710785,
-                20.7327928185,
-                25.9054907489
+                2.6014950266,
+                4.1623110173,
+                5.2027953085,
+                6.2432173337,
+                7.8037064818,
+                10.4040349436,
+                13.00358823,
+                15.6021753929,
+                18.1996073724,
+                20.7956973667,
+                25.9831176632
             ],
             "y": [
-                5.0,
-                4.64,
-                4.36,
-                4.3,
-                3.3,
-                2.24,
-                1.54,
-                1.08,
-                0.66,
-                0.38,
-                0.17
+                4.6177060117,
+                4.2857404963,
+                4.0275598416,
+                3.9726668365,
+                3.0495421851,
+                2.0710928519,
+                1.4248473783,
+                1.0000740169,
+                0.6117544113,
+                0.3526182619,
+                0.15817295
             ],
             "y_err": [
-                0.4272001873,
-                0.2275448088,
-                0.2645914587,
-                0.3265593361,
-                0.1797247896,
-                0.1643649598,
-                0.137965358,
-                0.0514758196,
-                0.0727464088,
-                0.0230208601,
-                0.0206400097
+                0.3945369746,
+                0.2101719831,
+                0.2444169572,
+                0.301700336,
+                0.1660843417,
+                0.1519710238,
+                0.127649077,
+                0.0476663237,
+                0.0674286917,
+                0.0213620413,
+                0.019204066
             ],
             "systematic_normalization_error": 0.05
         },
@@ -1417,7 +1421,8 @@
         "projectile": "neutron",
         "target": "Al-27",
         "notes": [
-            "converted scattering angles from the lab to the CM frame",
+            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
+            "lab-frame cross sections and uncertainties multiplied by the solid-angle Jacobian dOmega_lab/dOmega_cm (relativistic two-body kinematics; J = 0.9235 to 0.9304): EXFOR DATA with lab angles",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "derived from the kduq corpus"
         ]
@@ -1526,6 +1531,7 @@
         "projectile": "neutron",
         "target": "Al-27",
         "notes": [
+            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES)",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "derived from the kduq corpus"
         ]

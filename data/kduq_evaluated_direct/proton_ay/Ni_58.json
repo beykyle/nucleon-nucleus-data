@@ -10,22 +10,22 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                30.4982165865,
-                36.0786342327,
-                41.6537249253,
-                47.2227971488,
-                52.7852147395,
-                58.3404027582,
-                63.8878528018,
-                69.4271277053,
-                74.9578655893,
-                80.4797832121,
-                85.9926785965,
-                91.4964329028,
-                96.9910115316,
-                102.4764644457,
-                107.9529257053,
-                113.420612225
+                30.5078997003,
+                36.0898700101,
+                41.6664054986,
+                47.2368011474,
+                52.8004085793,
+                58.3566420432,
+                63.9049838203,
+                69.4449889993,
+                74.9762895775,
+                80.4985978467,
+                86.0117090337,
+                91.51550317,
+                97.0099461727,
+                102.4950901289,
+                107.9710727799,
+                113.4381162131
             ],
             "y": [
                 0.091,
@@ -88,7 +88,7 @@
         "projectile": "proton",
         "target": "Ni-58",
         "notes": [
-            "converted scattering angles from the lab to the CM frame",
+            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "derived from the kduq corpus",
             "copied unchanged from kduq_evaluated: no compound-elastic correction (sigma_tot already contains compound elastic; analysing powers as in ELM; scripts/talys_compound.py)"

@@ -10,18 +10,18 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                3.1149584233,
-                4.0192949293,
-                5.0241076393,
-                6.5313124783,
-                7.5361040865,
-                10.0480318091,
-                12.0575092425,
-                13.0622224034,
-                15.071590436,
-                18.0854754093,
-                20.094604228,
-                30.1383022004
+                3.1150297204,
+                4.0193868952,
+                5.0242225434,
+                6.5314617209,
+                7.5362761653,
+                10.0482607303,
+                12.0577833245,
+                13.0625189424,
+                15.0719316071,
+                18.0858827212,
+                20.0950550161,
+                30.1389609738
             ],
             "y": [
                 -0.414,
@@ -58,7 +58,7 @@
         "projectile": "neutron",
         "target": "Bi-209",
         "notes": [
-            "converted scattering angles from the lab to the CM frame",
+            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "derived from the kduq corpus",
             "copied unchanged from kduq_evaluated: no compound-elastic correction (sigma_tot already contains compound elastic; analysing powers as in ELM; scripts/talys_compound.py)"

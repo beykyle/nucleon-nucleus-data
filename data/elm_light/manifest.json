@@ -2,7 +2,7 @@
     "corpus": "elm_light",
     "provenance": {
         "exfor_database": "X4-2025-12-31",
-        "exfor_tools_version": "1.4.dev5+g5be41a95b",
+        "exfor_tools_version": "1.4.dev7+gecb8ac72e",
         "x4i3_version": "1.2.5"
     },
     "sectors": {
@@ -127,10 +127,10 @@
             ]
         },
         "elastic_diff_xs": {
-            "data_points": 49329,
+            "data_points": 49254,
             "default_use": {
-                "False": 37,
-                "True": 4654
+                "False": 5,
+                "True": 4680
             },
             "entries": [
                 "10027",
@@ -349,7 +349,7 @@
                 "T0106",
                 "T0108"
             ],
-            "measurements": 4691,
+            "measurements": 4685,
             "targets": [
                 "Ar-40",
                 "C-12",
@@ -374,10 +374,10 @@
             ]
         },
         "elastic_diff_xs_direct": {
-            "data_points": 49329,
+            "data_points": 49254,
             "default_use": {
-                "False": 37,
-                "True": 4654
+                "False": 5,
+                "True": 4680
             },
             "entries": [
                 "10027",
@@ -596,7 +596,7 @@
                 "T0106",
                 "T0108"
             ],
-            "measurements": 4691,
+            "measurements": 4685,
             "targets": [
                 "Ar-40",
                 "C-12",

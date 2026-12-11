@@ -49,6 +49,7 @@
         "projectile": "neutron",
         "target": "Se-0",
         "notes": [
+            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES)",
             "assigned a default normalisation uncertainty of 5%, none reported"
         ]
     },
@@ -217,46 +218,46 @@
         "y_units": "b/sr",
         "data": {
             "x": [
-                15.1894530293,
-                20.2503557663,
-                25.3093534056,
-                30.3659969699,
-                35.4198553776,
-                40.4705187235,
-                45.5176013988,
-                50.5607450281,
-                60.6339339701,
-                70.6878611493,
-                80.7208874242,
-                90.7320088753
+                15.1922587764,
+                20.2540622093,
+                25.313931316,
+                30.3714102918,
+                35.4260615399,
+                40.4774690059,
+                45.5252413485,
+                50.5690149217,
+                60.6432660496,
+                70.6979664803,
+                80.7314549921,
+                90.7427155098
             ],
             "y": [
-                2.51,
-                1.55,
-                0.71,
-                0.26,
-                0.092,
-                0.029,
-                0.024,
-                0.016,
-                0.015,
-                0.025,
-                0.02,
-                0.01
+                2.4483096005,
+                1.5129271257,
+                0.6936150253,
+                0.2542638751,
+                0.0900791481,
+                0.0284334524,
+                0.0235669593,
+                0.0157374224,
+                0.0148083674,
+                0.0247816556,
+                0.0199119257,
+                0.0100008643
             ],
             "y_err": [
-                0.0753,
-                0.062,
-                0.0284,
-                0.0104,
-                0.00552,
-                0.0058,
-                0.006,
-                0.0048,
-                0.0045,
-                0.0075,
-                0.006,
-                0.003
+                0.073449288,
+                0.060517085,
+                0.027744601,
+                0.010170555,
+                0.0054047489,
+                0.0056866905,
+                0.0058917398,
+                0.0047212267,
+                0.0044425102,
+                0.0074344967,
+                0.0059735777,
+                0.0030002593
             ],
             "systematic_normalization_error": 0.05
         },
@@ -265,7 +266,8 @@
         "projectile": "neutron",
         "target": "Se-0",
         "notes": [
-            "converted scattering angles from the lab to the CM frame",
+            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
+            "lab-frame cross sections and uncertainties multiplied by the solid-angle Jacobian dOmega_lab/dOmega_cm (relativistic two-body kinematics; J = 0.9754 to 1.0001): EXFOR DATA with lab angles",
             "assigned a default normalisation uncertainty of 5%, none reported"
         ]
     }

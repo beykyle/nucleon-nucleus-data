@@ -273,6 +273,7 @@
         "projectile": "proton",
         "target": "Sn-120",
         "notes": [
+            "frame of the values checked (12-10): values in the CM frame per O0178_thesis.pdf; O0178.pdf (high confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)",
             "values and errors replaced by Doering thesis (MSU 1974) Table 5, 32 rows (EXFOR 33 digitised points); external/doering_1974_table5.csv",
             "normalisation uncertainty 11.2 % from the authors: Doering: neutron-detection efficiency about 10 % (+) target thickness, beam integration and neutron attenuation, less than 5 %",
             "author-errors v4 (docs/AUTHOR_UNCERTAINTIES.md)",
@@ -291,25 +292,25 @@
         "y_units": "b/sr",
         "data": {
             "x": [
-                2.0168020584,
-                10.0836014294,
-                20.1646628399,
-                30.2407213447,
-                40.3094659897
+                2.0232244525,
+                10.1155568137,
+                20.2276008709,
+                30.3327262853,
+                40.4277376627
             ],
             "y": [
-                0.01063,
-                0.00649,
-                0.00143,
-                0.00106,
-                0.0009
+                0.0103874563,
+                0.0063440555,
+                0.0013993008,
+                0.0010390117,
+                0.0008842219
             ],
             "y_err": [
-                0.00077,
-                0.00044,
-                0.00023,
-                0.00026,
-                0.00024
+                0.000752431,
+                0.0004301055,
+                0.0002250624,
+                0.0002548519,
+                0.0002357925
             ],
             "systematic_normalization_error": 0.1
         },
@@ -318,7 +319,8 @@
         "projectile": "proton",
         "target": "Sn-120",
         "notes": [
-            "converted scattering angles from the lab to the CM frame",
+            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics, Ex = 10.204 MeV)",
+            "lab-frame cross sections and uncertainties multiplied by the solid-angle Jacobian dOmega_lab/dOmega_cm (relativistic two-body kinematics, Ex = 10.204 MeV; J = 0.9772 to 0.9825): EXFOR DATA with lab angles",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ]
     },
@@ -562,6 +564,7 @@
         "projectile": "proton",
         "target": "Sn-120",
         "notes": [
+            "frame of the values checked (12-10): values in the CM frame per O0178_thesis.pdf; O0178.pdf (high confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)",
             "values and errors replaced by Doering thesis (MSU 1974) Table 5, 32 rows (EXFOR 32 digitised points); external/doering_1974_table5.csv",
             "normalisation uncertainty 11.2 % from the authors: Doering: neutron-detection efficiency about 10 % (+) target thickness, beam integration and neutron attenuation, less than 5 %",
             "author-errors v4 (docs/AUTHOR_UNCERTAINTIES.md)",
@@ -722,6 +725,7 @@
         "projectile": "proton",
         "target": "Sn-120",
         "notes": [
+            "frame of the values checked (12-10): values in the CM frame per O0178_thesis.pdf; O0178.pdf (high confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)",
             "values and errors replaced by Doering thesis (MSU 1974) Table 5, 32 rows (EXFOR 32 digitised points); external/doering_1974_table5.csv",
             "normalisation uncertainty 11.2 % from the authors: Doering: neutron-detection efficiency about 10 % (+) target thickness, beam integration and neutron attenuation, less than 5 %",
             "author-errors v4 (docs/AUTHOR_UNCERTAINTIES.md)",
@@ -739,31 +743,31 @@
         "y_units": "b/sr",
         "data": {
             "x": [
-                2.0168020584,
-                10.0836014294,
-                20.1646628399,
-                30.2407213447,
-                40.3094659897,
-                50.3688079587,
-                60.4169440527
+                2.020619748,
+                10.1025964405,
+                20.2020724706,
+                30.2954028266,
+                40.379749615,
+                50.452548785,
+                60.5115881913
             ],
             "y": [
-                0.00193,
-                0.00154,
-                0.00256,
-                0.00083,
-                0.00087,
-                0.00015,
-                0.00033
+                0.0018908268,
+                0.0015091945,
+                0.0025111162,
+                0.0008153839,
+                0.0008564372,
+                0.0001480362,
+                0.0003266376
             ],
             "y_err": [
-                0.00026,
-                0.00028,
-                0.00052,
-                0.0002,
-                0.00014,
-                8e-05,
-                9e-05
+                0.0002547228,
+                0.000274399,
+                0.0005100705,
+                0.000196478,
+                0.0001378175,
+                7.89526e-05,
+                8.9083e-05
             ],
             "systematic_normalization_error": 0.1
         },
@@ -772,7 +776,8 @@
         "projectile": "proton",
         "target": "Sn-120",
         "notes": [
-            "converted scattering angles from the lab to the CM frame",
+            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics, Ex = 10.204 MeV)",
+            "lab-frame cross sections and uncertainties multiplied by the solid-angle Jacobian dOmega_lab/dOmega_cm (relativistic two-body kinematics, Ex = 10.204 MeV; J = 0.9797 to 0.9898): EXFOR DATA with lab angles",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ]
     }

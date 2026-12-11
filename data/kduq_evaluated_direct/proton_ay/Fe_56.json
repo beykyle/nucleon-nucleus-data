@@ -124,27 +124,27 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                30.5160295943,
-                36.099322648,
-                41.6770983553,
-                47.2486404658,
-                52.813290055,
-                58.3704516073,
-                63.9195985199,
-                69.4602779745,
-                74.9921151311,
-                80.5148166021,
-                86.028173174,
-                91.532061749,
-                97.0264464883,
-                102.5113791447,
-                107.9869985817,
-                113.453529485,
-                118.9112802765,
-                125.3505667477,
-                129.8020759838,
-                136.2233892854,
-                140.663400713
+                30.5260518782,
+                36.1109516015,
+                41.6902221733,
+                47.2631333651,
+                52.8290136168,
+                58.387256236,
+                63.937324999,
+                69.4787590977,
+                75.0111773877,
+                80.5342818967,
+                86.0478605589,
+                91.5517891515,
+                97.0460324132,
+                102.5306443377,
+                108.0057676374,
+                113.4716323867,
+                118.928553857,
+                125.3666611798,
+                129.817235583,
+                136.2370409049,
+                140.6759082848
             ],
             "y": [
                 0.1,
@@ -222,7 +222,7 @@
         "projectile": "proton",
         "target": "Fe-56",
         "notes": [
-            "converted scattering angles from the lab to the CM frame",
+            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "derived from the kduq corpus",
             "copied unchanged from kduq_evaluated: no compound-elastic correction (sigma_tot already contains compound elastic; analysing powers as in ELM; scripts/talys_compound.py)"
@@ -595,12 +595,12 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                12.3285476989,
-                15.8205668145,
-                20.405862531,
-                24.5244686343,
-                28.6308104148,
-                32.6880307429
+                12.3690439526,
+                15.87227247,
+                20.471987503,
+                24.6031854322,
+                28.7216750234,
+                32.7904379036
             ],
             "y": [
                 0.76144,
@@ -634,7 +634,7 @@
         "target": "Fe-56",
         "notes": [
             "the supplement tabulates this data set under natFe; EXFOR now assigns it to A=56, Z=26, which is used here",
-            "converted scattering angles from the lab to the CM frame",
+            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "derived from the kduq corpus",
             "copied unchanged from kduq_evaluated: no compound-elastic correction (sigma_tot already contains compound elastic; analysing powers as in ELM; scripts/talys_compound.py)"

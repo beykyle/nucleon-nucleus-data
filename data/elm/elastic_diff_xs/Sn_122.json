@@ -10,25 +10,25 @@
         "y_units": "b/sr",
         "data": {
             "x": [
-                30.2370950989,
-                60.4106631016,
-                90.4741942579,
-                120.4106631016,
-                150.2370950989
+                30.2371950972,
+                60.4108357797,
+                90.4743928258,
+                120.4108343561,
+                150.2371936736
             ],
             "y": [
-                1.316,
-                0.899,
-                0.352,
-                0.208,
-                0.228
+                1.2973395761,
+                0.8916253261,
+                0.3520120759,
+                0.209738353,
+                0.2313071945
             ],
             "y_err": [
-                0.092,
-                0.063,
-                0.025,
-                0.014,
-                0.016
+                0.0906954719,
+                0.0624831986,
+                0.0250008577,
+                0.0141170045,
+                0.0162320838
             ],
             "systematic_normalization_error": 0.05
         },
@@ -37,7 +37,8 @@
         "projectile": "neutron",
         "target": "Sn-122",
         "notes": [
-            "converted scattering angles from the lab to the CM frame",
+            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
+            "lab-frame cross sections and uncertainties multiplied by the solid-angle Jacobian dOmega_lab/dOmega_cm (relativistic two-body kinematics; J = 0.9858 to 1.0145): EXFOR DATA with lab angles",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ]
@@ -53,25 +54,25 @@
         "y_units": "b/sr",
         "data": {
             "x": [
-                30.2370950989,
-                60.4106631016,
-                90.4741942579,
-                120.4106631016,
-                150.2370950989
+                30.2372450961,
+                60.4109221184,
+                90.4744921092,
+                120.4109199828,
+                150.2372429606
             ],
             "y": [
-                1.441,
-                0.812,
-                0.314,
-                0.198,
-                0.315
+                1.4205628659,
+                0.805337626,
+                0.3140107813,
+                0.1996551286,
+                0.3195701117
             ],
             "y_err": [
-                0.101,
-                0.056,
-                0.022,
-                0.014,
-                0.022
+                0.0995675569,
+                0.0555405259,
+                0.0220007554,
+                0.0141170293,
+                0.0223191824
             ],
             "systematic_normalization_error": 0.05
         },
@@ -80,7 +81,8 @@
         "projectile": "neutron",
         "target": "Sn-122",
         "notes": [
-            "converted scattering angles from the lab to the CM frame",
+            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
+            "lab-frame cross sections and uncertainties multiplied by the solid-angle Jacobian dOmega_lab/dOmega_cm (relativistic two-body kinematics; J = 0.9858 to 1.0145): EXFOR DATA with lab angles",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ]
@@ -96,25 +98,25 @@
         "y_units": "b/sr",
         "data": {
             "x": [
-                30.2370950989,
-                60.4106631016,
-                90.4741942579,
-                120.4106631016,
-                150.2370950989
+                30.237295095,
+                60.4110084568,
+                90.4745913922,
+                120.4110056091,
+                150.2372922473
             ],
             "y": [
-                1.547,
-                0.763,
-                0.218,
-                0.132,
-                0.32
+                1.5250549434,
+                0.7567383708,
+                0.2180074913,
+                0.1331036526,
+                0.3246436299
             ],
             "y_err": [
-                0.108,
-                0.053,
-                0.015,
-                0.009,
-                0.022
+                0.1064679598,
+                0.0525650507,
+                0.0150005155,
+                0.009075249,
+                0.0223192496
             ],
             "systematic_normalization_error": 0.05
         },
@@ -123,7 +125,8 @@
         "projectile": "neutron",
         "target": "Sn-122",
         "notes": [
-            "converted scattering angles from the lab to the CM frame",
+            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
+            "lab-frame cross sections and uncertainties multiplied by the solid-angle Jacobian dOmega_lab/dOmega_cm (relativistic two-body kinematics; J = 0.9858 to 1.0145): EXFOR DATA with lab angles",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ]
@@ -139,28 +142,28 @@
         "y_units": "b/sr",
         "data": {
             "x": [
-                30.2370950989,
-                60.4106631016,
-                80.4669900209,
-                100.4669900209,
-                120.4106631016,
-                151.7262639493
+                30.2373275942,
+                60.4110645767,
+                80.4674453294,
+                100.4674440219,
+                120.411061266,
+                151.726482641
             ],
             "y": [
-                1.475,
-                0.682,
-                0.361,
-                0.227,
-                0.166,
-                0.345
+                1.4540734735,
+                0.6764023523,
+                0.3599755794,
+                0.2276621207,
+                0.1673881176,
+                0.350081553
             ],
             "y_err": [
-                0.102,
-                0.047,
-                0.029,
-                0.02,
-                0.015,
-                0.028
+                0.1005528775,
+                0.0466142384,
+                0.0289177058,
+                0.0200583366,
+                0.0151254323,
+                0.0284124159
             ],
             "systematic_normalization_error": 0.05
         },
@@ -169,7 +172,8 @@
         "projectile": "neutron",
         "target": "Sn-122",
         "notes": [
-            "converted scattering angles from the lab to the CM frame",
+            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
+            "lab-frame cross sections and uncertainties multiplied by the solid-angle Jacobian dOmega_lab/dOmega_cm (relativistic two-body kinematics; J = 0.9858 to 1.0147): EXFOR DATA with lab angles",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ]
@@ -185,25 +189,25 @@
         "y_units": "b/sr",
         "data": {
             "x": [
-                30.2370950989,
-                60.4106631016,
-                90.4741942579,
-                120.4106631016,
-                150.2370950989
+                30.2373600934,
+                60.4111206965,
+                90.4747204597,
+                120.4111169228,
+                150.2373563197
             ],
             "y": [
-                1.65,
-                0.729,
-                0.255,
-                0.133,
-                0.391
+                1.6265874995,
+                0.7230157864,
+                0.2550087723,
+                0.1341123194,
+                0.3966754867
             ],
             "y_err": [
-                0.116,
-                0.051,
-                0.018,
-                0.009,
-                0.027
+                0.1143540303,
+                0.0505813513,
+                0.0180006192,
+                0.0090752697,
+                0.0273919134
             ],
             "systematic_normalization_error": 0.05
         },
@@ -212,7 +216,8 @@
         "projectile": "neutron",
         "target": "Sn-122",
         "notes": [
-            "converted scattering angles from the lab to the CM frame",
+            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
+            "lab-frame cross sections and uncertainties multiplied by the solid-angle Jacobian dOmega_lab/dOmega_cm (relativistic two-body kinematics; J = 0.9858 to 1.0145): EXFOR DATA with lab angles",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ]
@@ -228,31 +233,31 @@
         "y_units": "b/sr",
         "data": {
             "x": [
-                30.2370950989,
-                45.3353040614,
-                60.4106631016,
-                90.4741942579,
-                105.4580361301,
-                125.3884357369,
-                151.7262639493
+                30.2374575907,
+                45.3358160279,
+                60.4112890552,
+                90.4749140597,
+                105.4587299164,
+                125.3890225695,
+                151.7266049181
             ],
             "y": [
-                1.355,
-                0.914,
-                0.533,
-                0.179,
-                0.165,
-                0.138,
-                0.282
+                1.3357655717,
+                0.9033948249,
+                0.5286229468,
+                0.1790061678,
+                0.1657155744,
+                0.1393248225,
+                0.2861558881
             ],
             "y_err": [
-                0.095,
-                0.064,
-                0.043,
-                0.016,
-                0.014,
-                0.012,
-                0.02
+                0.0936514607,
+                0.0632574057,
+                0.0426468794,
+                0.0160005513,
+                0.0140607154,
+                0.012115202,
+                0.0202947438
             ],
             "systematic_normalization_error": 0.05
         },
@@ -261,7 +266,8 @@
         "projectile": "neutron",
         "target": "Sn-122",
         "notes": [
-            "converted scattering angles from the lab to the CM frame",
+            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
+            "lab-frame cross sections and uncertainties multiplied by the solid-angle Jacobian dOmega_lab/dOmega_cm (relativistic two-body kinematics; J = 0.9858 to 1.0147): EXFOR DATA with lab angles",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ]
@@ -277,34 +283,34 @@
         "y_units": "b/sr",
         "data": {
             "x": [
-                30.2370950989,
-                45.3353040614,
-                60.4106631016,
-                90.4741942579,
-                105.4580361301,
-                120.4106631016,
-                135.3353040614,
-                151.7262639493
+                30.2375850866,
+                45.3359960968,
+                60.4115092154,
+                90.4751672271,
+                105.4589739331,
+                120.4115022344,
+                135.3359880359,
+                151.7267248421
             ],
             "y": [
-                1.275,
-                0.819,
-                0.43,
-                0.125,
-                0.081,
-                0.095,
-                0.166,
-                0.302
+                1.2568915871,
+                0.8094920845,
+                0.4264669329,
+                0.1250043163,
+                0.0813514736,
+                0.0957952702,
+                0.1679670627,
+                0.3064530171
             ],
             "y_err": [
-                0.089,
-                0.057,
-                0.034,
-                0.011,
-                0.007,
-                0.009,
-                0.013,
-                0.024
+                0.0877359618,
+                0.0563382769,
+                0.0337206412,
+                0.0110003798,
+                0.0070303743,
+                0.0090753414,
+                0.0131540471,
+                0.0243538822
             ],
             "systematic_normalization_error": 0.05
         },
@@ -313,7 +319,8 @@
         "projectile": "neutron",
         "target": "Sn-122",
         "notes": [
-            "converted scattering angles from the lab to the CM frame",
+            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
+            "lab-frame cross sections and uncertainties multiplied by the solid-angle Jacobian dOmega_lab/dOmega_cm (relativistic two-body kinematics; J = 0.9858 to 1.0147): EXFOR DATA with lab angles",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ]

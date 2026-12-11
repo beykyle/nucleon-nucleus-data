@@ -209,8 +209,8 @@
         },
         "sample_thickness": {
             "atoms_per_b": 0.2138,
-            "all_atoms_per_b": [0.2138],
-            "source": "EXFOR SAMPLE text"
+            "all_atoms_per_b": [0.2132, 0.2138],
+            "source": "EXFOR SAMPLE text (several samples: the largest)"
         },
         "regions": {
             "low_energy_limit_MeV": 10.0,
