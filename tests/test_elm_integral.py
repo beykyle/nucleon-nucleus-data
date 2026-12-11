@@ -364,9 +364,11 @@ def test_heavy_limits_from_the_averaging_e_low_table():
     below; 40Ca to ~2.5 MeV; E_low none: written from the guard, used from the smooth region."""
     assert D.FLUCTUATION_THRESHOLD == 0.05 and D.CALIBRATION_MIN_FRACTION == 0.001
     assert not D.HEAVY_LIMIT_FROM_CALIBRATION_AVERAGING and (208, 82) not in D.DEFAULT_USE_E_RANGE_BY_TARGET
-    for t, want in (((208, 82), 1.28), ((40, 20), 2.56), ((0, 82), 0.64), ((120, 50), 0.04), ((0, 20), 2.56)):
+    for t, want in (((208, 82), 1.28), ((40, 20), 2.56), ((0, 82), 0.64), ((120, 50), 0.04), ((0, 20), 5.12),
+                    ((206, 82), 1.28), ((0, 40), 0.64), ((124, 50), 2.56)):  # 12-11 refresh (natCa own group)
         v, why, det = ic.low_energy_limit(t, [])
         assert det["default_use_from_MeV"] == want and v == pytest.approx(max(want / 2, D.E_FLOOR_MEV))
+    assert D.E_LOW_REFRESH_1211 and not D.NATCA_AT_40CA_VALUE and D.E_LOW_WRITE_CUT and "12-11" in D.E_LOW_TABLE_SOURCE
     v, why, det = ic.low_energy_limit((88, 38), [])
     assert det["E_low_MeV"] is None and v == 0.12 and det["default_use_from_MeV"] == 3.0
 
@@ -546,3 +548,14 @@ def test_review_1210_rebuild_switches():
     assert all(D.COMPOSITION_OVERRIDES[s]["kind"] == "compound" for s in ("10225015", "10225016", "10225017"))
     assert D.ISOTOPE_CODED["O0475002"]["action"] == D.ISOTOPE_CODED["O0732002"]["action"] == "natural"
     assert "config_not_stated" in D.FLAGGED["14661014"] and not hasattr(D, "DROP_144SM_SIGMA_TOT")
+
+
+def test_e_low_write_cut_switch(monkeypatch):
+    """12-11: with E_LOW_WRITE_CUT off (the scratch E_low refresh build) every point is written to the floor; the
+    default-use limits do not change."""
+    monkeypatch.setattr(D, "E_LOW_WRITE_CUT", False)
+    for t in ((124, 50), (206, 82), (48, 20)):
+        v, why, det = ic.low_energy_limit(t, [])
+        assert v == D.E_FLOOR_MEV and "E_LOW_WRITE_CUT off" in why
+        e_low = D.E_LOW_TABLE[t][0]
+        assert det["default_use_from_MeV"] == (e_low if e_low is not None else det["default_use_from_MeV"])

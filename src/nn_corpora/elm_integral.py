@@ -1712,3 +1712,42 @@ if DEFORMED_BY_ROTOR_RULE:
 import os as _os
 
 E_LOW_WRITE_CUT = _os.environ.get("NN_E_LOW_WRITE_CUT", "1") != "0"
+
+# -- E_low refresh at the final curation head (12-11; docs/elm_integral/e_low_refresh_1211.md) ----------------------
+#: built once with E_LOW_WRITE_CUT off (every point to the 10 keV floor; scratch, not committed) and re-run with the
+#: averaging diagnostic's own scripts (f = 0.05, k = 5, X = 5 %; edge-trimmed grids, leave-one-out estimator, natCa its
+#: own group; the conservative envelope max(binned + 1 sd, law) as a cross-check). Same as the rev-2 table except:
+#: 206Pb and natZr return to 1.28 / 0.64 (the 12-10 values 0.754 / 0.471 were the written-data start: the walk could not
+#: go below E_low / 2), natCa 5.12 (its own group; 2.56-5.12 MeV bin 5.4 +- 0.4 %), and the 40Ca walk itself now stops
+#: at 2.56 (2.56-5.12 MeV bin 4.9 +- 0.8 %, natural Ca no longer pooled with it; Kyle: ~2.5 MeV). Read every value +-1 factor-2 bin
+E_LOW_REFRESH_1211 = True
+#: natural Ca at the 40Ca value (Kyle's ~2.5 MeV allowance carried over) instead of its own refreshed 5.12
+NATCA_AT_40CA_VALUE = False
+if E_LOW_REFRESH_1211:
+    E_LOW_TABLE.update({
+        (208, 82): (1.28, 0.322, "refreshed 12-11 (all points to the floor): unchanged"),
+        (206, 82): (1.28, 0.183, "refreshed 12-11: 0.64-1.28 MeV bin 7.3 +- 0.7 % (the 12-10 0.754 was the written-data "
+                                 "start)"),
+        (0, 82): (0.64, 0.173, "refreshed 12-11: unchanged"),
+        (40, 20): (2.56, 0.356, "refreshed 12-11: the walk stops at 2.56 (2.56-5.12 MeV bin 4.9 +- 0.8 %, 1.28-2.56 "
+                                "9.5 +- 2.6 %); Kyle 12-10: ~2.5 MeV"),
+        (0, 20): ((2.56, 0.342, "natural Ca at the 40Ca value (NATCA_AT_40CA_VALUE)") if NATCA_AT_40CA_VALUE else
+                  (5.12, 0.342, "refreshed 12-11, natural Ca its own group: 2.56-5.12 MeV bin 5.4 +- 0.4 % (the 12-10 "
+                                "table used the 40Ca value 2.56)")),
+        (48, 20): (None, 1.84, "refreshed 12-11: no populated bin (Harvey 12955, 0.2-0.58 MeV, below the guard)"),
+        (90, 40): (0.64, 0.0376, "refreshed 12-11: unchanged"),
+        (0, 40): (0.64, 0.0168, "refreshed 12-11: 0.32-0.64 MeV bin 7.8 +- 2.3 % (the 12-10 0.471 was the written-data "
+                                "start)"),
+        (0, 28): (1.28, 0.101, "refreshed 12-11: unchanged (natural Ni, 58Ni D0)"),
+        (58, 28): (1.28, 0.101, "natural Ni value"),
+        (64, 28): (3.25, 0.224, "refreshed 12-11: unchanged (data start of the diagnostic's sets)"),
+        (112, 50): (3.89, 0.01, "refreshed 12-11: unchanged (data start)"),
+        (120, 50): (0.04, 0.0149, "refreshed 12-11: unchanged"),
+        (122, 50): (0.08, 0.0267, "refreshed 12-11: unchanged (0.16 with the envelope, within +-1 bin)"),
+        (124, 50): (2.56, 0.0284, "refreshed 12-11 with Carlton 13605002 written again: its 0.16-0.32 MeV bin "
+                                  "fluctuates 9.2 +- 1.5 %; gap 0.32-2.56 MeV: unchanged"),
+        (0, 50): (0.02, 0.010, "refreshed 12-11: unchanged"),
+    })
+    E_LOW_TABLE_SOURCE = ("diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head "
+                          "(build with every point to the floor; f = 0.05, k = 5, X = 5 %; "
+                          "docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin")
