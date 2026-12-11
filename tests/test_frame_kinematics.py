@@ -54,9 +54,10 @@ def test_jacobian_nonrelativistic_limit_and_size():
     np.testing.assert_allclose(kin.dOmega_lab_dOmega_cm([0.0, 90.0, 180.0], ft),
                                np.abs(1 + g * c) / (1 + g * g + 2 * g * c) ** 1.5, rtol=1e-4)
     np.testing.assert_allclose(1 / kin.dOmega_lab_dOmega_cm([0.0, 180.0], ft) - 1, [0.175, -0.161], atol=2e-3)
-    # the old elastic angle map is the same nonrelativistic limit
+    # the classical elastic angle map, theta_cm = theta_lab + arcsin(tau sin theta_lab), is the same limit
+    lab = np.deg2rad([30.0, 120.0])
     np.testing.assert_allclose(kin.lab_to_cm_angle([30.0, 120.0], ft),
-                               kin.lab_to_cm_angle_elastic([30.0, 120.0], (12, 6), (1, 1)), atol=1e-3)
+                               np.rad2deg(lab + np.arcsin(g * np.sin(lab))), atol=1e-3)
 
 
 def test_jacobian_regression_22075177():

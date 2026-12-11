@@ -14,6 +14,9 @@ from functools import lru_cache
 from pathlib import Path
 
 #: ERR-ANALYS descriptions of a data-point reader (digitisation) uncertainty
+#: EXFOR energy units -> MeV (the one map: retrieve, elm_curate, author_errors, integral_curate)
+TO_MEV = {"EV": 1e-6, "KEV": 1e-3, "MEV": 1.0, "GEV": 1e3, "MILLI-EV": 1e-9}
+
 READER = re.compile(r"reader|reading|digiti[sz]", re.I)
 
 

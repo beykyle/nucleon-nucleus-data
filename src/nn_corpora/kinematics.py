@@ -129,35 +129,13 @@ def rutherford_xs_b_per_sr(angles_cm_deg: np.ndarray, kin: ChannelKinematics) ->
     return rutherford_xs_mb_per_sr(angles_cm_deg, kin) / MB_PER_BARN
 
 
-def lab_to_cm_angle_elastic(
-    angles_lab_deg: np.ndarray, target: tuple[int, int], projectile: tuple[int, int]
-) -> np.ndarray:
-    """Convert lab-frame to CM-frame scattering angles for elastic scattering.
-
-    For elastic scattering the CM angle is single valued in the lab angle whenever the
-    projectile is lighter than the target, which holds throughout these corpora:
-
-        theta_cm = theta_lab + arcsin(tau sin theta_lab),    tau = m_projectile / m_target
-
-    which inverts ``tan theta_lab = sin theta_cm / (cos theta_cm + tau)`` exactly.
-    """
-    tau = nuclear_mass(*projectile) / nuclear_mass(*target)
-    if tau >= 1.0:
-        raise ValueError(
-            f"projectile is not lighter than the target (tau={tau:.3f}); the lab to CM "
-            "angle map is not single valued"
-        )
-    lab = np.deg2rad(np.asarray(angles_lab_deg, dtype=float))
-    return np.rad2deg(lab + np.arcsin(tau * np.sin(lab)))
-
-
 # ---------------------------------------------------------------------------
 # Lab <-> CM frame transformation of a two-body reaction a + b -> c + d, and the solid-angle Jacobian
 # (stage-4 lab-frame fix, 12-10). Relativistic two-body kinematics with the same nuclear masses as above: the CM
 # momentum of the incoming channel equals ``semi_relativistic_kinematics(...).k * HBARC`` (Ingemarsson's k is the
 # exact CM momentum), so the angles and the Jacobian are consistent with the CM energies and wavenumbers the models
 # use. In the nonrelativistic limit gamma -> 1 and rho -> sqrt(m_a m_c / (m_b m_d) E_cm / (E_cm + Q)) (m_a / m_b for
-# elastic scattering): the classical formulas (``lab_to_cm_angle_elastic``, jitr's ``lab_to_cm_frame``).
+# elastic scattering): the classical formulas (jitr's ``lab_to_cm_frame``).
 # ---------------------------------------------------------------------------
 
 

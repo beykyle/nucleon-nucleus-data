@@ -100,28 +100,27 @@ def test_unit_conversion_consistent():
 
 @pytest.mark.parametrize("target", TARGETS)
 def test_lab_to_cm_inverts_the_forward_relation(target):
-    """theta_cm must satisfy tan(theta_lab) = sin(theta_cm) / (cos(theta_cm) + tau).
+    """theta_cm must satisfy tan(theta_lab) = sin(theta_cm) / (gamma (cos(theta_cm) + rho)).
 
     Compared in cross-multiplied form, which stays finite at theta_lab = 90 degrees
     where the tangent diverges.
     """
-    projectile = (1, 1)
-    tau = kin.nuclear_mass(*projectile) / kin.nuclear_mass(*target)
+    ft = kin.frame_transform(target, (1, 1), 30.0)
     lab = np.deg2rad(np.array([1.0, 10.0, 45.0, 90.0, 135.0, 179.0]))
-    cm = np.deg2rad(kin.lab_to_cm_angle_elastic(np.rad2deg(lab), target, projectile))
+    cm = np.deg2rad(kin.lab_to_cm_angle(np.rad2deg(lab), ft))
 
     np.testing.assert_allclose(
-        np.sin(lab) * (np.cos(cm) + tau), np.cos(lab) * np.sin(cm), atol=1e-12
+        np.sin(lab) * ft.gamma * (np.cos(cm) + ft.rho), np.cos(lab) * np.sin(cm), atol=1e-12
     )
 
 
 def test_lab_to_cm_is_monotonic_and_bounded():
     lab = np.linspace(0.5, 179.5, 200)
-    cm = kin.lab_to_cm_angle_elastic(lab, (40, 20), (1, 0))
+    cm = kin.lab_to_cm_angle(lab, kin.frame_transform((40, 20), (1, 0), 30.0))
     assert np.all(np.diff(cm) > 0)
     assert cm[0] > lab[0] and cm[-1] <= 180.0
 
 
 def test_lab_to_cm_equal_masses_rejected():
     with pytest.raises(ValueError):
-        kin.lab_to_cm_angle_elastic([30.0], (1, 1), (1, 1))
+        kin.lab_to_cm_angle([30.0], kin.frame_transform((1, 1), (1, 1), 30.0, relativistic=False))

@@ -20,7 +20,7 @@ import numpy as np
 from exfor_tools import curate as exfor_curate
 from exfor_tools.reaction import Reaction
 
-from . import author_errors, elm, errors, munge, retrieve, serialize, spec
+from . import author_errors, elm, errors, munge, retrieve, serialize, spec, x4text
 from .chain import Chain, Combine, ErrorSet, Scale, apply_to_measurement, measurement_points, stamp
 
 #: ELM sector -> (quantities, process, output directory name).
@@ -227,8 +227,11 @@ def drop_subentries(data: dict, quantity: str, drops: dict[str, str], result: El
                 del entries.entries[entry_id]
 
 
-def apply_point_fixes(data: dict, result: ElmSectorResult) -> None:
-    """Correct individual points that the ELM notebooks identify as mistranscribed."""
+def apply_repairs(data: dict, result: ElmSectorResult) -> None:
+    """Repair the data the ELM notebooks found wrong in EXFOR, as chain steps: points mistranscribed
+    (``elm.POINT_FIXES``), uncertainties EXFOR omits, from the publications (``elm.UNCERTAINTY_PATCHES``), and the
+    144Sm 65 MeV set that takes its uncertainties from the other (``elm.UNCERTAINTY_TRANSPLANT``). ``data`` is one
+    projectile's {target: MultiQuantityReactionData}; a repair whose entry is not in it is skipped."""
     for fix in elm.POINT_FIXES:
         multi = data.get(fix.target)
         if multi is None or fix.quantity not in multi.data:
@@ -242,9 +245,6 @@ def apply_point_fixes(data: dict, result: ElmSectorResult) -> None:
         munge.note(measurement, fix.note)
         result.repaired.append(f"{fix.entry} {fix.note}")
 
-
-def apply_uncertainty_patches(data: dict, result: ElmSectorResult) -> None:
-    """Supply uncertainties EXFOR omits, from the original publications."""
     for patch in elm.UNCERTAINTY_PATCHES:
         for multi in data.values():
             if patch.quantity not in multi.data:
@@ -269,23 +269,20 @@ def apply_uncertainty_patches(data: dict, result: ElmSectorResult) -> None:
             munge.note(measurement, patch.note)
             result.repaired.append(f"{patch.subentry}: {patch.note}")
 
-
-def apply_uncertainty_transplant(data: dict, result: ElmSectorResult) -> None:
-    """144Sm: take the normalization from one 65 MeV data set and the errors from the other."""
-    spec_ = elm.UNCERTAINTY_TRANSPLANT
-    multi = data.get(spec_["target"])
-    if multi is None or spec_["quantity"] not in multi.data:
+    t = elm.UNCERTAINTY_TRANSPLANT
+    multi = data.get(t["target"])
+    if multi is None or t["quantity"] not in multi.data:
         return
-    entries = multi.data[spec_["quantity"]].entries
-    into, source = entries.get(spec_["into"]), entries.get(spec_["from"])
+    entries = multi.data[t["quantity"]].entries
+    into, source = entries.get(t["into"]), entries.get(t["from"])
     if into is None or source is None:
         return
     m, err = into.measurements[0], source.measurements[0].statistical_err
-    apply_to_measurement(m, ErrorSet(idx=list(range(m.rows)), values=err.tolist(), source=str(spec_["from"]),
-                                     before=m.statistical_err.tolist(), reason=spec_["note"]))
-    munge.note(m, spec_["note"])
-    del entries[spec_["from"]]
-    result.repaired.append(f"{spec_['into']} uncertainties taken from {spec_['from']}")
+    apply_to_measurement(m, ErrorSet(idx=list(range(m.rows)), values=err.tolist(), source=str(t["from"]),
+                                     before=m.statistical_err.tolist(), reason=t["note"]))
+    munge.note(m, t["note"])
+    del entries[t["from"]]
+    result.repaired.append(f"{t['into']} uncertainties taken from {t['from']}")
 
 
 def finalize(data: dict, sector: str, projectile: str, result: ElmSectorResult,
@@ -300,9 +297,13 @@ def finalize(data: dict, sector: str, projectile: str, result: ElmSectorResult,
                 citation = entry.meta.citation() if entry.meta is not None else ""
                 merge_pointer_sets(entry, result)
                 for measurement in list(entry.measurements):
+                    proj = spec.PROJECTILES[projectile]
+                    # ELM stores charged-projectile elastic data as a ratio to Rutherford, as the other corpora here
                     why = (author_errors.drop_reason(str(measurement.subentry), corpus)
-                           or _munge_one(measurement, sector, target, projectile, quantity,
-                                         default_norm_err, min_points))
+                           or munge.convert(measurement, target, proj, min_points=min_points,
+                                            channel=channel_kwargs(sector, target, measurement),
+                                            ratio=sector == "elastic_diff_xs" and proj[1] > 0,
+                                            min_err=elm.MIN_STAT_ERR, default_norm_err=default_norm_err))
                     if why is not None:
                         result.dropped.append(f"{measurement.subentry}: {why}")
                         entry.measurements.remove(measurement)
@@ -342,7 +343,6 @@ def has_several_pointers(subentry: str) -> bool:
 
 #: value columns of an EXFOR data set (not limits, not errors)
 _VALUE_LABELS = ("DATA", "DATA-CM")
-_EN_SCALE = {"MEV": 1.0, "KEV": 1e-3, "EV": 1e-6}
 #: largest angle difference (deg) at which a measurement row is the EXFOR row
 POINTER_ANGLE_TOL = 0.05
 
@@ -372,7 +372,7 @@ def pointer_split_angles(subentry: str, energy: float | None) -> tuple[list[floa
         row = ref.data[r]
         if energy is not None and "EN" in ref.labels:
             i = ref.labels.index("EN")
-            scale = _EN_SCALE.get(str(ref.units[i]).upper())
+            scale = x4text.TO_MEV.get(str(ref.units[i]).upper())
             if row[i] is not None and scale is not None and \
                     abs(float(row[i]) * scale - float(energy)) > 1e-3 * max(1.0, abs(float(energy))):
                 continue
@@ -450,45 +450,6 @@ def merge_pointer_sets(entry, result: ElmSectorResult) -> None:
             entry.measurements.remove(m)
         result.repaired.append(f"{key[0]}: {len(ms)} pointer data sets at {key[2]:g} MeV merged into one record "
                                f"({first.rows} points)")
-
-
-def _munge_one(measurement, sector, target, projectile_name, quantity,
-               default_norm_err, min_points) -> str | None:
-    if munge.is_too_sparse(measurement, min_points):
-        return (f"only {measurement.rows} scattering angle(s); too sparse to constrain "
-                "an optical potential")
-    why = munge.inverse_kinematics_reason(measurement)
-    if why is not None:
-        return why
-
-    projectile = spec.PROJECTILES[projectile_name]
-    munge.to_cm_degrees(measurement, target, projectile, **channel_kwargs(sector, target, measurement))
-
-    # ELM stores charged-projectile elastic data as a ratio to Rutherford, matching the
-    # other corpora in this repo; the ELM notebooks keep absolute cross sections where
-    # EXFOR reports them that way.
-    if sector == "elastic_diff_xs" and projectile[1] > 0:
-        munge.to_ratio_to_rutherford(measurement, target, projectile)
-        if measurement.rows == 0:
-            return "no points remain above the minimum ratio angle"
-
-    if munge.is_polarization_cross_section(measurement):
-        return ("reported as a polarization cross section in "
-                f"{measurement.y_units}, not a dimensionless analyzing power")
-
-    munge.homogenize_units(measurement)
-
-    if measurement.quantity == "Ay":
-        why = munge.check_analyzing_power(measurement)
-        if why is not None:
-            return why
-
-    floor = elm.MIN_STAT_ERR.get(measurement.quantity, 0.0)
-    if measurement.rows == 0 or np.any(measurement.statistical_err < floor):
-        return f"one or more uncertainties below the {measurement.quantity} floor {floor:g}"
-
-    munge.apply_default_norm_err(measurement, default_norm_err)
-    return None
 
 
 def channel_kwargs(sector: str, target: tuple[int, int], measurement) -> dict:

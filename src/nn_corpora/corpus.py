@@ -112,34 +112,8 @@ def _munge_one(measurement, sector: str, default_norm_err: float,
             return f"no data in the tabulated energy range {lo}-{hi} MeV"
         if sector == "neutron_total":
             munge.downsample_energy(measurement, NEUTRON_TOTAL_POINTS_PER_MEV)
-    else:
-        if munge.is_too_sparse(measurement, min_points):
-            return (f"only {measurement.rows} scattering angle(s); too sparse to "
-                    "constrain an optical potential")
-        munge.to_cm_degrees(measurement, target, row.projectile_AZ)
-        if sector in RATIO_SECTORS:
-            munge.to_ratio_to_rutherford(measurement, target, row.projectile_AZ)
-            if measurement.rows == 0:
-                return "no points remain above the minimum ratio angle"
-
-    if munge.is_polarization_cross_section(measurement):
-        return ("reported as a polarization cross section in "
-                f"{measurement.y_units}, not a dimensionless analyzing power")
-
-    munge.homogenize_units(measurement)
-
-    if not munge.has_usable_uncertainties(measurement):
-        # The supplement removes any data set missing a "necessary feature", listing
-        # the cross section error among them.
-        return "one or more data points carry no uncertainty"
-
-    if sector.endswith("_ay"):
-        why = munge.check_analyzing_power(measurement)
-        if why is not None:
-            return why
-
-    munge.apply_default_norm_err(measurement, default_norm_err)
-    return None
+    return munge.convert(measurement, target, row.projectile_AZ, angular=sector not in INTEGRAL_SECTORS,
+                         ratio=sector in RATIO_SECTORS, min_points=min_points, default_norm_err=default_norm_err)
 
 
 def write(result: SectorResult, *, check: bool = True) -> None:

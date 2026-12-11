@@ -75,7 +75,7 @@ class TestUncertaintyPatchScope:
     def test_only_the_named_subentry_is_patched(self):
         data = self._data()
         result = elm_curate.ElmSectorResult(sector="elastic_diff_xs")
-        elm_curate.apply_uncertainty_patches(data, result)
+        elm_curate.apply_repairs(data, result)
 
         patched = data[(118, 50)].data["dXS/dA"].entries["10817"].measurements[1]
         assert patched.statistical_err[7] == pytest.approx(3.0e-4)
@@ -88,7 +88,7 @@ class TestUncertaintyPatchScope:
     def test_index_counts_within_the_subentry(self):
         data = self._data()
         result = elm_curate.ElmSectorResult(sector="elastic_diff_xs")
-        elm_curate.apply_uncertainty_patches(data, result)
+        elm_curate.apply_repairs(data, result)
 
         measurements = data[(118, 50)].data["dXS/dA"].entries["10817"].measurements
         assert measurements[0].notes == [], "the first measurement is not the patched one"

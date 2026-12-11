@@ -44,7 +44,6 @@ import numpy as np
 from . import spec, x4text
 from .chain import Combine, ErrorAdd, ErrorSet, Norm, Read, apply_to_payload
 from .errors import candidate_labels, entry_data_sets
-from .retrieve import _TO_MEV
 
 MARK = "author-errors v4 (docs/AUTHOR_UNCERTAINTIES.md)"
 ROOT = Path(__file__).resolve().parents[2]
@@ -353,9 +352,9 @@ def energy_column(ds) -> tuple[int | None, float]:
         return None, 1.0
     i = labels.index("EN")
     unit = str(ds.units[i]).upper()
-    if unit not in _TO_MEV:
+    if unit not in x4text.TO_MEV:
         raise ValueError(f"EN in unknown unit {ds.units[i]!r}")
-    return i, _TO_MEV[unit]
+    return i, x4text.TO_MEV[unit]
 
 
 def rows_at(ds, energy: float | None) -> list:

@@ -16,7 +16,7 @@ from dataclasses import dataclass, field
 from exfor_tools import ExforEntry
 from exfor_tools.reaction import Reaction
 
-from . import errors, munge
+from . import errors, munge, x4text
 from .chain import stamp
 from .overrides import OVERRIDES
 from .spec import SECTORS, SpecRow
@@ -36,7 +36,6 @@ EXCITATION_LEVEL_LABELS = ("E-LVL", "E-EXC", "LVL-NUMB")
 EXCITATION_BOUND_LABELS = ("E-LVL-MAX", "E-LVL-MX-A", "E-EXC-MAX", "E-EXC-MX-A")
 
 #: EXFOR energy units, to MeV.
-_TO_MEV = {"EV": 1e-6, "KEV": 1e-3, "MEV": 1.0}
 
 
 def summed_excitation_bound(data_set) -> float | None:
@@ -55,7 +54,7 @@ def summed_excitation_bound(data_set) -> float | None:
     for index, label in enumerate(labels):
         if label not in EXCITATION_BOUND_LABELS:
             continue
-        scale = _TO_MEV.get(units[index].upper())
+        scale = x4text.TO_MEV.get(units[index].upper())
         if scale is None:
             continue
         values = [row[index] for row in data_set.data if row[index] is not None]

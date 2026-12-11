@@ -381,6 +381,52 @@ def scale(measurement, factor: float, reason: str) -> None:
     note(measurement, f"scaled values and uncertainties by {factor:g}: {reason}")
 
 
+def convert(measurement, target: tuple[int, int], projectile: tuple[int, int], *, angular: bool = True,
+            channel: dict | None = None, ratio: bool = False, min_points: int = 3, min_err: dict | None = None,
+            default_norm_err: float = DEFAULT_SYSTEMATIC_NORM_ERR) -> str | None:
+    """Put one measurement in the corpus conventions, in place; return why it must be dropped, else None.
+
+    An angular distribution (``angular``) too sparse to constrain a potential, or in inverse kinematics, is dropped;
+    otherwise it is put in the CM frame (``channel``: the final state of ``to_cm_degrees``, elastic by default) and,
+    with ``ratio``, divided by the Rutherford cross section. Then every measurement: polarisation cross sections are
+    dropped, unit spellings homogenised, the uncertainties checked, unphysical analysing-power points removed and the
+    default normalisation assigned where none is reported.
+
+    The uncertainty check differs between the corpora (F3: to unify): ``min_err=None`` (the tabulated corpora, the
+    supplement's rule) drops a set with any uncertainty <= 0, before the analysing-power points are removed; a dict
+    (the ELM family, ``elm.MIN_STAT_ERR``) drops one with any uncertainty below its quantity's floor (default 0),
+    after.
+    """
+    if angular:
+        if is_too_sparse(measurement, min_points):
+            return f"only {measurement.rows} scattering angle(s); too sparse to constrain an optical potential"
+        why = inverse_kinematics_reason(measurement)
+        if why is not None:
+            return why
+        to_cm_degrees(measurement, target, projectile, **(channel or {}))
+        if ratio:
+            to_ratio_to_rutherford(measurement, target, projectile)
+            if measurement.rows == 0:
+                return "no points remain above the minimum ratio angle"
+    if is_polarization_cross_section(measurement):
+        return ("reported as a polarization cross section in "
+                f"{measurement.y_units}, not a dimensionless analyzing power")
+    homogenize_units(measurement)
+    if min_err is None and not has_usable_uncertainties(measurement):
+        # The supplement removes any data set missing a "necessary feature", listing the cross section error
+        return "one or more data points carry no uncertainty"
+    if measurement.quantity == "Ay":
+        why = check_analyzing_power(measurement)
+        if why is not None:
+            return why
+    if min_err is not None:
+        floor = min_err.get(measurement.quantity, 0.0)
+        if measurement.rows == 0 or np.any(measurement.statistical_err < floor):
+            return f"one or more uncertainties below the {measurement.quantity} floor {floor:g}"
+    apply_default_norm_err(measurement, default_norm_err)
+    return None
+
+
 def has_usable_uncertainties(measurement) -> bool:
     """Whether every datum carries a non-zero uncertainty.
 
