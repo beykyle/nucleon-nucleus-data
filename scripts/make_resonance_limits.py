@@ -59,7 +59,7 @@ def d0_ripl3(A: int, Z: int):
 def isotopes() -> list[tuple[int, int]]:
     """Every isotope a curated sigma_tot target can mean: the targets, and every naturally abundant isotope of
     their elements (natural samples)."""
-    from nn_corpora.integral_curate import natural_abundances
+    from nn_corpora.composition import natural_abundances
 
     out = set(spec.BETA2_BY_TARGET) | set(spec.ELM_LIGHT_TARGETS) | set(D.HOLDOUT_TARGETS)
     for Z in {z for _, z in out}:

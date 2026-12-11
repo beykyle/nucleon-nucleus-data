@@ -66,7 +66,7 @@ def first(levs, jp: str) -> tuple[float | None, bool]:
 
 
 def main():
-    from nn_corpora.rotor import natural_abundances  # the abundances the corpora use (CIAAW + supplement)
+    from nn_corpora.composition import natural_abundances  # the abundances the corpora use (CIAAW + supplement)
 
     rows = []
     md5 = {}

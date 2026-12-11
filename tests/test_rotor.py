@@ -20,11 +20,6 @@ def test_table_values_and_source():
     assert rotor.r42((235, 92)) is None  # odd-A
 
 
-def test_abundances_match_the_corpora():
-    for Z in (6, 8, 10, 12, 14, 16, 18, 20, 28, 38, 40, 42, 50, 56, 62, 82, 90, 92):
-        assert rotor.natural_abundances(Z) == ic.natural_abundances(Z)
-
-
 def test_every_elm_family_isotope_has_an_r42():
     targets = set(spec.BETA2_BY_TARGET) | set(spec.ELM_LIGHT_TARGETS) | set(D.HOLDOUT_TARGETS)
     for Z in {z for _, z in targets}:

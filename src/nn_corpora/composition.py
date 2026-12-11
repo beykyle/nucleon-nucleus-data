@@ -52,10 +52,30 @@ class CompositionInvalid(ValueError):
     """The stated fractions sum above 1."""
 
 
-def _natural(Z: int) -> list[tuple[int, int, float]]:
-    from .integral_curate import natural_abundances
+def natural_abundances(Z: int) -> list[list]:
+    """[[A, Z, atom fraction], ...] of the natural element (periodictable: CIAAW representative abundances, or
+    elm_integral.NATURAL_ABUNDANCE_SUPPLEMENT). The one table of the corpora (integral_curate, rotor, weights)."""
+    from periodictable import elements
 
-    return [(int(a), int(z), float(f)) for a, z, f in natural_abundances(Z)]
+    from . import elm_integral as D
+
+    if Z in D.NATURAL_ABUNDANCE_SUPPLEMENT:
+        return [[A, Z, f] for A, f in D.NATURAL_ABUNDANCE_SUPPLEMENT[Z][0]]
+    el = elements[Z]
+    iso = [[int(A), int(Z), float(el[A].abundance) / 100.0] for A in el.isotopes if el[A].abundance > 0]
+    tot = sum(f for _, _, f in iso)
+    return [[A, z, f / tot] for A, z, f in iso]
+
+
+def natural_source(Z: int | None = None) -> str:
+    import periodictable
+
+    from . import elm_integral as D
+
+    if Z in D.NATURAL_ABUNDANCE_SUPPLEMENT:
+        return D.NATURAL_ABUNDANCE_SUPPLEMENT[Z][1]
+    return (f"IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable {periodictable.__version__} "
+            "(centre of the CIAAW range; Pb and Ar per periodictable's notes)")
 
 
 def weights(payload: dict, min_fraction: float = 0.0, remainder: str = "error") -> Weights:
@@ -97,7 +117,7 @@ def weights(payload: dict, min_fraction: float = 0.0, remainder: str = "error") 
                                         "remainder='natural' to fill it explicitly)")
         Z = iso[0][1]
         listed = {a for a, _, _ in iso}
-        rest = [(a, z, f) for a, z, f in _natural(Z) if a not in listed and f > 0]
+        rest = [(a, z, f) for a, z, f in natural_abundances(Z) if a not in listed and f > 0]
         s = sum(f for *_, f in rest)
         if s <= 0:
             raise CompositionIncomplete(f"{acc}: fractions sum to {total:.4f} and the element has no other "

@@ -35,6 +35,7 @@ import numpy as np
 
 from . import elm_integral as D
 from . import errors, serialize, spec, x4text
+from .composition import natural_abundances, natural_source
 from .chain import Chain, Combine, Drop, ErrorAdd, ErrorSet, Frame, Norm, Points, Read, Sort, Window
 from .fluctuation import log_bins
 
@@ -920,28 +921,6 @@ _NATURAL = re.compile(r"natur|NAT=", re.I)  # not "radiogenic" (13569018, review
 _ENRICHED = re.compile(r"enrich|ENR=|isotopically (?:pure|separated|enriched)|separated isotope", re.I)
 _COMPOUND = re.compile(r"oxide|\b[A-Z][a-z]?\d?O\d\b|\bO2\b|H2O|water|D2O|CO2|carbonate|teflon|nitride|fluoride|"
                        r"chloride|zircaloy|alloy|compound|powder", re.I)
-NATURAL_SOURCE = None  # filled lazily: periodictable version and table
-
-
-def natural_abundances(Z: int) -> list[list]:
-    """[[A, Z, atom fraction], ...] of the natural element (periodictable: CIAAW representative abundances)."""
-    from periodictable import elements
-
-    if Z in D.NATURAL_ABUNDANCE_SUPPLEMENT:
-        return [[A, Z, f] for A, f in D.NATURAL_ABUNDANCE_SUPPLEMENT[Z][0]]
-    el = elements[Z]
-    iso = [[int(A), int(Z), float(el[A].abundance) / 100.0] for A in el.isotopes if el[A].abundance > 0]
-    tot = sum(f for _, _, f in iso)
-    return [[A, z, f / tot] for A, z, f in iso]
-
-
-def natural_source(Z: int | None = None) -> str:
-    import periodictable
-
-    if Z in D.NATURAL_ABUNDANCE_SUPPLEMENT:
-        return D.NATURAL_ABUNDANCE_SUPPLEMENT[Z][1]
-    return (f"IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable {periodictable.__version__} "
-            "(centre of the CIAAW range; Pb and Ar per periodictable's notes)")
 
 
 def _symbol(Z: int) -> str:

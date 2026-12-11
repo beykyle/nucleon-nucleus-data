@@ -4,7 +4,7 @@ from an evaluated level table, not from memory and not from a B(E2)-derived beta
 (RIPL-3 discrete levels, ENSDF 2021 cut, via Kyle's Nook repository; scripts/make_rotor_table.py).
 
 A natural target is a rotor if its rotor isotopes make up at least elm_integral.NATURAL_ROTOR_MIN_FRACTION of the
-atoms (the corpora's abundances, natural_abundances below). Odd-A isotopes have no R4/2 and count as non-rotors there
+atoms (the corpora's abundances, composition.natural_abundances). Odd-A isotopes have no R4/2 and count as non-rotors there
 (natural Sm: 152Sm + 154Sm = 49.5 % of the atoms; 147Sm / 149Sm not counted)."""
 from __future__ import annotations
 
@@ -13,6 +13,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from . import spec
+from .composition import natural_abundances
 
 TABLE = "external/rotor_table.csv"
 
@@ -52,22 +53,6 @@ def is_rotor(target: tuple[int, int]) -> bool:
         return False
     v = table()[(A, Z)]["R42"]
     return v is not None and v >= D.ROTOR_R42_MIN
-
-
-def natural_abundances(Z: int) -> list[list]:
-    """[[A, Z, atom fraction], ...]: the same as integral_curate.natural_abundances (CIAAW via periodictable, or
-    elm_integral.NATURAL_ABUNDANCE_SUPPLEMENT), repeated here because elm_integral uses this module at import time
-    (a test checks the two agree)."""
-    from periodictable import elements
-
-    from . import elm_integral as D
-
-    if Z in D.NATURAL_ABUNDANCE_SUPPLEMENT:
-        return [[A, Z, f] for A, f in D.NATURAL_ABUNDANCE_SUPPLEMENT[Z][0]]
-    el = elements[Z]
-    iso = [[int(A), int(Z), float(el[A].abundance) / 100.0] for A in el.isotopes if el[A].abundance > 0]
-    tot = sum(f for _, _, f in iso)
-    return [[A, z, f / tot] for A, z, f in iso]
 
 
 def rotor_fraction(Z: int) -> float:
