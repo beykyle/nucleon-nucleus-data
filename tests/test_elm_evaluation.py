@@ -133,6 +133,8 @@ def test_integral_normalisations_and_systematics():
                 from nn_corpora import elm_integral as D
 
                 want = D.AUTHOR_NORM[sub][0] if sub in D.AUTHOR_NORM else author_errors.NORM[key][0]
+                if sub in D.COMPOSITION_NORM:  # an added composition term (13569012, Kyle 12-10)
+                    want = float(np.hypot(want, D.COMPOSITION_NORM[sub][0]))
                 assert d["systematic_normalization_error"] == pytest.approx(want), sub
                 seen.add(key)
                 break

@@ -79,6 +79,7 @@ def test_actinide_sigtot_in_elm_test():
     """Kyle 12-10: the deformed actinides are elm_test/neutron_total (out_of_domain "deformed"), not an elm sector."""
     assert not (spec.DATA_DIR / "elm" / D.HOLDOUT_SECTOR).exists()
     recs = list(records(("neutron_total",), (D.TEST_CORPUS,)))
+    recs = [(p, r) for p, r in recs if r["target"] != "Sm-0"]  # natural Sm: test_natural_sm_sigtot_in_elm_test
     assert {p.stem for p, _ in recs} <= {"Th_232", "U_238", "U_0"} and {"Th_232", "U_238"} <= {p.stem for p, _ in recs}
     subs = {r["EXFORAccessionNumber"] for _, r in recs}
     assert set(D.HOLDOUT_REFERENCE.values()) <= subs and {"13753029", "13753030"} <= subs

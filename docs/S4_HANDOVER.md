@@ -310,3 +310,16 @@ Kyle's go (coordinator, 12-10):
 - Open for Kyle: CORE_PROPOSED; E0823003-006 excluded only for lacking a comparison set (use?); Horen below 3.25 MeV
   (keep with the 8 % term, or drop: Hicks covers 0.4-4 MeV sparsely); 22160005 / 22544002 (the superseding sets of
   22160002 / 20559003) are not in elm_light; Horen's stated thickness (0.0989 atoms/b) is not parsed (tau = ln 2 assumed).
+
+### Review G and Kyle's 12-10 decisions on the held items (same agent, late night)
+
+- Review G fixes (`86b662a`): `elm_light.KEEP_SPSDD_SUPERSEDING`, group = entry (annotate v2), core by subentry and never
+  in elm_test, `D.route` + `ic.deformed_in_domain` / `ic.deformed_from_main` (the deformed switch end to end; natural Sm
+  is curated by the main sigma_tot steps and written by notebooks/elm_test/neutron_total.ipynb), O0287011 63.92 deg
+  point (`elm_evaluation.EXCLUDED_POINTS`), T0108009 attribution, Horen `THICKNESS_OVERRIDE` + R-matrix flag.
+- Kyle: `_CORE_ADOPTED` / `ADOPT_CORE_1210`; `FINLAY_90ZR_USE` (13569012 used, 3 % (+) 4 %); `elm_light.E0823_TO_USE`;
+  `DEFORMED_TARGETS` (natural Sm -> elm_test).
+- Core threshold proposal (`build/s4/scripts_g/core_scan.py DATA MIN LEVEL`): "observable" level (the only used entry
+  for a corpus / sector / isotope / projectile over all energies; natC/natO/natAr count for 12C/16O/40Ar; points inside
+  the default-use range; >= 5 points): 30 entries; "band" level >= 20 points: 48 entries. Listing:
+  `docs/elm_integral/core_scan.md`.
