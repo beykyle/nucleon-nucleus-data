@@ -26,7 +26,8 @@ publication behind it, is documented in ``docs/AUTHOR_UNCERTAINTIES.md``; the qu
    (``NORM``) or, separately, of the analysing powers (``NORM_AY``, e.g. a beam-polarisation uncertainty).
 
 Which error columns are author or reader columns is read from each subentry's ERR-ANALYS text (``classify``), not
-from the labels, which EXFOR has changed between releases. A corrected record carries ``MARK`` in its notes; each
+from the labels, which EXFOR has changed between releases. A corrected record carries ``MARK`` in its notes and is
+never corrected twice; each
 correction is a step of the record's chain, and the corrections run once, in the evaluation stage
 (``serialize.evaluate``).
 """
@@ -634,8 +635,10 @@ def _correct_integral(payload: dict, sub: str, entry: str) -> dict:
 
 def correct(payload: dict, corpus: str) -> dict | None:
     """The corrected payload, or None if the record is dropped. Applied once, in the evaluation stage
-    (``serialize.evaluate``); each change is a step of the record's chain."""
-    if corpus not in SCOPE:
+    (``serialize.evaluate``); each change is a step of the record's chain. A record already corrected (``MARK``), or
+    an ELM record already through the ELM evaluation (which runs after this step), is returned unchanged."""
+    notes = payload.get("notes") or []
+    if corpus not in SCOPE or MARK in notes or "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)" in notes:
         return payload
     sub = str(payload.get("EXFORAccessionNumber", ""))[:8]
     entry = sub[:5]

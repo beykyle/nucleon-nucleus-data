@@ -102,9 +102,10 @@ def test_doering_is_the_thesis_table():
 
 
 def assert_fixed_point(corpus, rec):
-    """Correcting a corrected record again changes none of its data: the corrections are a fixed point."""
+    """Correcting a corrected record again changes nothing (the MARK guard): not its data, not its chain."""
     again = ae.correct(json.loads(json.dumps(rec)), corpus)
     assert again is not None and again["data"] == rec["data"], rec["EXFORAccessionNumber"]
+    assert again.get("chain") == rec.get("chain"), rec["EXFORAccessionNumber"]
 
 
 def test_corrected_once():
@@ -119,9 +120,8 @@ def test_corrected_once():
 
 
 @pytest.mark.slow
-def test_correction_is_a_fixed_point():
-    """Every record of the evaluated static copies (no ELM floor after the corrections), including those the rules
-    leave unchanged (which correct() checks against EXFOR again)."""
+def test_never_corrected_twice():
+    """Every record of the evaluated static copies: correcting it again changes nothing."""
     for corpus in CORRECTED:
         if corpus.endswith("_evaluated"):
             for _, rec in records(corpus):

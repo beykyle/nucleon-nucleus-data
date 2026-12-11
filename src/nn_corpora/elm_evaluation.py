@@ -18,7 +18,8 @@ calibration reading ``data/elm`` uses exactly this data:
    ``revert`` does not undo these (they are calibration choices about the data, not the floor).
 
 Each change is a step of the record's chain (``nn_corpora.chain``: Drop, ErrorAdd, ErrorFloor), and every record this
-evaluation sees gets ``MARK`` as a note. It runs once, in the evaluation stage (``serialize.evaluate``). The audit
+evaluation sees gets ``MARK`` as a note. It runs once, in the evaluation stage (``serialize.evaluate``); a record
+already carrying ``MARK`` is returned unchanged. The audit
 behind these choices: elm/calibrations/elm_lane/DATA_AUDIT.md (2026-10-14).
 """
 from __future__ import annotations
@@ -90,6 +91,8 @@ def evaluate(payload: dict, sector: str, target: tuple[int, int]) -> dict | None
     """The evaluated payload, or None if the record is excluded."""
     if tuple(target) in EXCLUDED_TARGETS or excluded_record(payload):
         return None
+    if MARK in (payload.get("notes") or []):  # evaluated already: never twice
+        return payload
     _exclude_points(payload)
     _add_errors(payload)
     if sector in FLOOR_SECTORS:

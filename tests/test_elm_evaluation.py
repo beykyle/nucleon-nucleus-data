@@ -1,4 +1,5 @@
 """The ELM calibration evaluation (src/nn_corpora/elm_evaluation.py) and the data it produced in data/elm."""
+import copy
 import json
 
 import numpy as np
@@ -7,6 +8,7 @@ import pytest
 from periodictable import elements
 
 from nn_corpora import author_errors, elm_evaluation, spec
+from nn_corpora.chain import chain_of, payload_points
 from nn_corpora.serialize import Record
 
 ELM = spec.DATA_DIR / "elm"
@@ -33,6 +35,8 @@ def test_steps_recorded_in_the_chain():
     p = elm_evaluation.evaluate(_payload([1.0, 2.0], [0.001, 0.1]), "elastic_diff_xs", (40, 20))
     assert p["chain"] == [{"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0",
                            "before": [0.001]}]
+    again = elm_evaluation.evaluate(copy.deepcopy(p), "elastic_diff_xs", (40, 20))
+    assert again == p  # never twice (MARK)
     q = elm_evaluation.evaluate(_payload([0.1], [0.5]), "elastic_diff_xs", (40, 20))
     assert "chain" not in q and elm_evaluation.MARK in q["notes"]  # nothing changed: no step
 
@@ -167,6 +171,17 @@ def test_shared_row_pointers_restored():
                       for s, n in (("elastic_diff_xs", nxs), ("elastic_diff_xs_direct", nxs), ("elastic_ay", nay))}
 
 
+def _before_floor(rec):
+    """(x, y, y_err) of a record before its ELM error floor: its chain undone from the end through the error_floor
+    step (in the _direct sectors also the compound-elastic subtraction after it: y is then the measured one)."""
+    chain, p = chain_of(rec), payload_points(rec)
+    for step in reversed(chain):
+        p = step.undo(p)
+        if step.op == "error_floor":
+            break
+    return p.x, p.y, p.y_err
+
+
 def test_o0393007_misprinted_errors_corrected():
     """Greenlees et al., PRC 3, 1231 (1971), p + 90Zr at 9.7 MeV (O0393007): EXFOR's ERR-T at 88.0 and 90.5 deg is
     0.15 and 0.14 mb/sr (0.17 %), a decimal slip for 1.5 and 1.4 mb/sr (elm.UNCERTAINTY_PATCHES, PI 2026-12-01). The
@@ -177,9 +192,8 @@ def test_o0393007_misprinted_errors_corrected():
     for path, rec in _elm_records():
         if str(rec["EXFORAccessionNumber"]) != "O0393007" or path.parent.name == "elastic_ay":
             continue
-        published = elm_evaluation.revert(rec)["data"]
-        x, y = np.asarray(published["x"]), np.asarray(published.get("y_measured", published["y"]))
-        rel = np.asarray(published["y_err"]) / np.abs(y)  # revert: y_err is the pre-floor (and pre-CE) error
+        x, y, e = _before_floor(rec)
+        rel = e / np.abs(y)
         for theta, r in fixed.items():
             i = int(np.argmin(np.abs(x - theta)))
             assert abs(x[i] - theta) < 0.06 and rel[i] == pytest.approx(r, rel=1e-6), (path, theta, rel[i])
@@ -197,12 +211,11 @@ def test_o0393005_transcription_slip_corrected():
     for path, rec in _elm_records():
         if str(rec["EXFORAccessionNumber"]) != "O0393005" or path.parent.name == "elastic_ay":
             continue
-        published = elm_evaluation.revert(rec)["data"]
-        x, y = np.asarray(published["x"]), np.asarray(published.get("y_measured", published["y"]))
+        x, y, e = _before_floor(rec)
         i = int(np.argmin(np.abs(x - 50.7)))
         assert abs(x[i] - 50.7) < 0.06
         assert y[i - 1] > y[i] > y[i + 1], (path, y[i - 1: i + 2])
-        assert np.asarray(published["y_err"])[i] / abs(y[i]) == pytest.approx(0.10, rel=1e-6)
+        assert e[i] / abs(y[i]) == pytest.approx(0.10, rel=1e-6)
         assert sum("186 mb/sr" in n for n in rec["notes"]) == 2
         seen.add(path.parent.name)
     assert seen == {"elastic_diff_xs", "elastic_diff_xs_direct"}
