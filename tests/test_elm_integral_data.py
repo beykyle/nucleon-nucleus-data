@@ -350,3 +350,19 @@ def test_review_1210_rebuild_in_the_written_data():
                         assert r.get("selection", {}).get("default_use", True) is not False, sub
                         assert any("Jacobian" in x for x in r["notes"]), sub
     assert n >= 5
+
+
+def test_horen_206pb_trim_and_offset_term():
+    """Kyle deck review 12-10: Horen 10896002 not used above HOREN_206PB_MAX_MEV (covered by Foster / Carlson); the
+    steady -8 % offset below carried as a second scale term (switches in elm_integral, last section)."""
+    (r,) = [r for p, r in records(("neutron_total",), ("elm",)) if r["EXFORAccessionNumber"] == "10896002"]
+    lo, hi = r["selection"]["default_use_e_range_MeV"]
+    assert hi == D.HOREN_206PB_MAX_MEV == 3.25 and lo >= 0.07
+    assert any("not used above 3.25 MeV" in x for x in r["selection"]["reasons"])
+    assert not any(c["group"].startswith("10896002/drift") for c in r["normalization_components"])  # covered above
+    scale = {c["group"]: c["fraction"] for c in r["normalization_components"] if c["kind"] == "scale"}
+    assert scale == {"10896": 0.05, "10896002/offset": D.HOREN_OFFSET}
+    assert r["data"]["systematic_normalization_error"] == pytest.approx(float(np.hypot(0.05, D.HOREN_OFFSET)))
+    for sub in ("10047091", "11497030"):  # the covering sets stay in use above the cut
+        (o,) = [x for p, x in records(("neutron_total",), ("elm",)) if x["EXFORAccessionNumber"] == sub]
+        assert o["selection"]["default_use"] is True and o["selection"]["default_use_e_range_MeV"][1] is None

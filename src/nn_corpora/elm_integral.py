@@ -1517,3 +1517,32 @@ def drop_reason(subentry: str, corpus: str) -> str | None:
                     + (f"superseded by {by}" if by else "the superseding subentry not named") + "): dropped (review F "
                     "item 3, elm_integral.DROP_SPSDD)")
     return None
+
+
+# -- Horen 1979 206Pb sigma_tot above 3.25 MeV (Kyle's deck review, 12-10) ---------------------------------------------
+#: Horen, Harvey & Hill, PRC 20, 478 (1979) (EXFOR 10896002, ORELA, 0.38-9.4 MeV): the paper analyses and plots only
+#: 85-605 keV; EXFOR's table to 9.4 MeV was received from D. Wiarda in 1999 (STATUS), with no stated upper limit or
+#: caveat (BIB: U filter against the gamma flash; compensation sample above 70 keV). Overlapping-range comparison
+#: (build/s4/scripts_g/horen.py: Horen averaged over +-2 % at each point of Hicks 13852008, Day 12191006, Foster
+#: 10047091, Carlson 11497030; median per factor-1.15 bin): a steady -8 % offset from 0.6 to 3.25 MeV against all four
+#: (median -0.078 over 123 points; -6.5 to -9.3 % per bin), then a progressive departure: -10 % at 3.3-3.7, -11 % at
+#: 3.7-4.3, -13 % at 4.3-5, -19 % at 5.7-6.5, -28 to -30 % at 7.5-10 MeV. Departure energy: the first bin more than 2 %
+#: below the steady offset, 3.25 MeV. Kyle's rule (drop unless unique coverage, else trim or add a systematic): above
+#: 3.25 MeV Foster (to 15 MeV) and Carlson (to 7.5 MeV) cover 206Pb, so Horen is not used there (coverage-checked);
+#: below, the steady -8 % offset is a normalisation-like difference: a second scale term of HOREN_OFFSET (0.08) is added
+#: to the set's default 5 %. The paper's own range (< 0.6 MeV) is below the 206Pb E_low (0.754 MeV) and has no other
+#: 206Pb set to compare with but Hicks' 4 points at 0.40-0.55 MeV (+5 % to -40 % pointwise in the resonances)
+HOREN_206PB_MAX_MEV = 3.25  # None: no trim
+HOREN_OFFSET = 0.08  # None: no added term
+_HOREN_WHY = ("Horen et al. 1979 206Pb (paper range 85-605 keV; EXFOR data to 9.4 MeV from D. Wiarda 1999, no stated "
+              "limit): a steady -8 % offset against Hicks / Day / Foster / Carlson at 0.6-3.25 MeV, then a progressive "
+              "departure to -30 % at 9 MeV (build/s4/scripts_g/horen.py; Kyle deck review 12-10)")
+if HOREN_206PB_MAX_MEV is not None:
+    DEFAULT_USE_E_RANGE["10896002"] = ((DEFAULT_USE_E_RANGE["10896002"][0][0], HOREN_206PB_MAX_MEV), (
+        DEFAULT_USE_E_RANGE["10896002"][1] + f"; not used above {HOREN_206PB_MAX_MEV:g} MeV: " + _HOREN_WHY))
+    COVERAGE_CHECKED_TRIMS["10896002"] = (HOREN_206PB_MAX_MEV, 0.10, _HOREN_WHY)
+if HOREN_OFFSET is not None:
+    NORM_COMPONENTS["10896002"] = [
+        ("10896", 0.05, "the set's normalisation (default 5 %, none stated)"),
+        ("10896002/offset", HOREN_OFFSET, "observed -8 % offset against the other 206Pb sets at 0.6-3.25 MeV "
+                                          "(median -0.078 over 123 points): " + _HOREN_WHY)]
