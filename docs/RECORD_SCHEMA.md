@@ -28,3 +28,24 @@ used record in them is valid for either training or hold-out.
 
 Drops (records not written; listed in the curation logs): `elm_integral.EXFOR_ERRORS` (T0108009, see
 `docs/EXFOR_ERRORS_FOR_NRDC.md`) and the EXFOR STATUS SPSDD rule (`elm_integral.DROP_SPSDD`, ELM family only).
+
+## `chain`: how the record was made (every corpus)
+
+Every record carries `chain`, the list of steps that turned the data as read from EXFOR into the record's `data`.
+Each step is a dict with `op`, its `stage`, its parameters and an optional `reason`; fields equal to their defaults
+are left out. `nn_corpora.chain` holds the step classes: `Chain.from_json(record["chain"])` rebuilds them,
+`.run()` replays them from the Read (needs the EXFOR database) and `.describe()` prints one line a step
+(`scripts/trace.py` does this for records chosen by subentry, entry or target).
+
+| stage | steps |
+|---|---|
+| `read` | `read` (source `exfor_entry`: the exfor_tools query and the subentry, energy and rank; `doering`; `integral_set`: `integral_curate.read_integral`), blank rows dropped |
+| `convert` | `frame` (lab → CM, relabel, inverse → forward kinematics), `ratio` (to Rutherford), unit `scale`, the default 5 % `norm`, `round` (the 10-decimal JSON writer of angular records) |
+| `curate` | `window`, `drop`, `sort`, `scale` (point fixes), `error_set` (repaired uncertainties), `combine` (`merge` pointers of one measurement, `average` pointers of one run, `replace` by another source), `error_add` |
+| `evaluate` | author uncertainties (`error_set`, `error_add`, `norm`, `combine` replace), ELM evaluation (`drop`, `error_add`, `error_floor`) |
+| `model` | `add_model` (TALYS compound elastic subtracted from or added to the data, with its uncertainty) |
+
+Steps that change values (`frame`, `ratio`, `scale`, `sort`, `error_*`, `norm`, `add_model`) store what they need to
+be undone exactly; steps that discard (`window`, `drop`) list the removed point indices and why; `combine` holds the
+chains of its inputs. `scripts/check_chain.py [--replay] [--inverse]` checks the chains of a data tree. The legacy
+fields (`y_err_before_floor`, `y_err_before_added_error`, `y_measured`, `curation_notes`) are still written.

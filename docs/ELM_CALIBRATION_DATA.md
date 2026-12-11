@@ -38,7 +38,7 @@ data audit of the ELM-Lane calibration (`elm/calibrations/elm_lane/DATA_AUDIT.md
 - **Pointer data sets** (`elm_curate.merge_pointer_sets`, 2026-12-01): rows of a multi-pointer subentry that another
   pointer fills are removed from each set, and sets of one observable are merged (ELM_LIGHT_DATA.md §7). In data/elm
   this added Greenlees O0393005/007 σ and O0393005/007/008 Ay (section 4).
-- **Marker:** each record is marked `elm-evaluation v1`, which makes the step idempotent.
+- **Marker:** each record is marked `elm-evaluation v1`; the steps are in the record's `chain` (docs/RECORD_SCHEMA.md), and `revert` undoes the floor from it.
 
 The same audit removed sets from every evaluated corpus (AUTHOR_UNCERTAINTIES.md §6): the Van Oers digitised
 duplicates O0287004–010, C0622 (92Mo(p,p)) and 14662004 (Pruitt 124Sn(n,n) 11 MeV). It also added Rapaport's
@@ -250,14 +250,14 @@ of `elastic_ay`, as for every Ay set).
   σ/σ_R 0.554, on the Greenlees trend and on the 11.0 / 11.7 / 12.0 MeV sets at that angle (0.55–0.56; Benveniste
   9.6 MeV runs higher there, 0.67). The value is inferred, so its uncertainty is set to 10 % of 186 mb/sr.
   Mechanism: `elm.POINT_FIXES` (factor 186/286 on raw row 14; no blank row precedes it) and
-  `elm.UNCERTAINTY_PATCHES` (1.86E-02 b/sr), applied by `elm_curate.apply_point_fixes` /
-  `apply_uncertainty_patches` in the `elastic_diff_xs` notebook; both carry a note on the record. The `_direct`
+  `elm.UNCERTAINTY_PATCHES` (1.86E-02 b/sr), applied by `elm_curate.apply_repairs`
+  in the `elastic_diff_xs` notebook; both carry a note on the record. The `_direct`
   sector was re-applied from the TALYS cache. Only `data/elm` contains O0393005.
 - **O0393007 (90Zr) at 88.0° and 90.5°: corrected** (PI, 2026-12-01). EXFOR's ERR-T is 0.15 and 0.14 mb/sr on
   89.4 and 81.2 mb/sr (0.17 %), where the other 55 σ points carry 1.3–2.1 % and the neighbours (80.5–95.5°)
   1.6–1.9 %: a decimal slip for 1.5 and 1.4 mb/sr (1.7 %), which the curation now uses. Mechanism: the existing
   per-point uncertainty patch, `elm.UNCERTAINTY_PATCHES` (as for 10817007 and C0134004), applied by
-  `elm_curate.apply_uncertainty_patches` in the `elastic_diff_xs` notebook before munging; each of the two points
+  `elm_curate.apply_repairs` in the `elastic_diff_xs` notebook before munging; each of the two points
   gets a note on the record. Effect: in `data/elm` the 2 % floor still sets both errors (1.7 % < 2 %), so `y_err`
   is unchanged in `elastic_diff_xs` and `elastic_diff_xs_direct`; the published errors kept in
   `y_err_before_floor` go from 0.00153 / 0.00156 to 0.0153 / 0.0156 (σ/σ_R). That is what a corpus reverting the

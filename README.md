@@ -134,12 +134,15 @@ named `<Target>.json` and live in `data/<corpus>/<sector>/`.
 
 Records extend the schema `exfor_tools` writes via `Distribution.to_dataframe`, so files
 stay readable by `AngularDistribution.from_dataframe` and
-`EnergyDistribution.from_dataframe`. Five fields are added:
+`EnergyDistribution.from_dataframe`. Six fields are added:
 
 - `corpus`, `sector` — so files can be recombined after being split by target
 - `projectile` — `"neutron"` or `"proton"`. The ELM corpus format keys only on the
   target, so $(n,n)$ and $(p,p)$ data for one nucleus are otherwise indistinguishable
 - `notes` — every transformation applied to the record, in order
+- `chain` — the same transformations as data: the steps (read, frame, window, error repairs, evaluation, model)
+  that turn the EXFOR data into the record, each with its parameters and reason, to trace, replay or undo
+  (`scripts/trace.py`, `scripts/check_chain.py`; [docs/RECORD_SCHEMA.md](docs/RECORD_SCHEMA.md#chain-how-the-record-was-made-every-corpus))
 - `summed_excitation_max_MeV` — present only on the quasi-elastic records. EXFOR writes
   these as scattering, `SCT`, summed below an upper bound on the residual's excitation
   rather than as resolved elastic scattering, and this is that bound. The published
@@ -313,6 +316,7 @@ for s in neutron_total neutron_ay proton_ay; do
   uv run python scripts/talys_compound.py copy --corpus kduq_evaluated --sector $s --out-corpus kduq_evaluated_direct; done
 uv run python scripts/curate_sm3.py         # sm3, from ELM and KDUQ records
 uv run python scripts/build_manifests.py    # provenance manifests for each corpus
+uv run python scripts/check_chain.py --replay --inverse   # every record's chain replays to its data
 ```
 
 The EXFOR database version is recorded in each corpus's `manifest.json`, alongside the
