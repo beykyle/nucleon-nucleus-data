@@ -85,6 +85,8 @@ def to_cm_degrees(measurement, target: tuple[int, int], projectile: tuple[int, i
         measurement.x_units = CM_DEGREES
         note(measurement, f"angles taken as CM although EXFOR codes them lab: {frames.ANGLE_FRAME[sub][1]}")
     frame, why = frames.value_frame(measurement)
+    if getattr(measurement, "y_label", None) is not None and sub in frames.VALUE_FRAME and frame == "CM":
+        note(measurement, f"frame of the values checked (12-10): {why}")
     lab_angles, lab_values = measurement.x_units == LAB_DEGREES, frame == "LAB"
     if not (lab_angles or lab_values):
         if "inconsistent" in why:

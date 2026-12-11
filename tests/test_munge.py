@@ -151,6 +151,7 @@ class TestFrames:
         np.testing.assert_array_equal(m.x, [15.08, 90.4])
         np.testing.assert_array_equal(m.y, [1.0, 0.5])
         assert m.x_units == "CM-degrees" and any("taken as CM" in n for n in m.notes)
+        assert any("frame of the values checked" in n for n in m.notes)
 
     def test_unknown_value_frame_is_rejected(self):
         m = FakeMeasurement([30.0], [1.0], x_units="LAB-degrees", y_frame=None, y_label=None)
