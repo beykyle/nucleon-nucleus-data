@@ -53,7 +53,8 @@ import numpy as np
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "src"))
-from nn_corpora import serialize, spec  # noqa: E402
+from nn_corpora import spec  # noqa: E402
+from nn_corpora.chain import AddModel, apply_to_payload  # noqa: E402
 
 #: the TALYS checkout (git submodule); NN_TALYS_DIR points at a built one elsewhere, e.g. another worktree's
 TALYS = Path(os.environ.get("NN_TALYS_DIR", REPO_ROOT / "external" / "talys"))
@@ -353,7 +354,7 @@ def apply(args) -> None:
                                          f"({t[:, 0].min()}-{t[:, 0].max()} MeV); run  talys_compound.py run  first")
                     ce[low] = np.interp(x[low], t[:, 0], t[:, 1]) / 1000.0  # mb -> b
                     model[low] = np.interp(x[low], t[:, 0], t[:, 3]) / 1000.0  # TALYS sigma_R (OM)
-                d["y"] = (y + ce).tolist()
+                sign = 1.0
                 note = "reaction (OM) = measured nonelastic + TALYS compound elastic"
                 if (~low).any():
                     note += (f"; compound elastic set to 0 above {CE_ZERO_ABOVE_MEV:g} MeV ({int((~low).sum())} "
@@ -367,8 +368,12 @@ def apply(args) -> None:
                 ce, model = talys_at(table, float(rec["energy"]), np.asarray(d["x"], float), ratio)
                 if not ratio:
                     ce, model = ce / 1000.0, model / 1000.0  # mb/sr -> b/sr
-                d["y"] = (y - ce).tolist()
+                sign = -1.0
                 note = "direct (shape) elastic = measured - TALYS compound elastic"
+            meta = base / "meta.json"
+            commit = json.loads(meta.read_text())["talys_commit"][:7] if meta.exists() else "not run"
+            apply_to_payload(rec, AddModel(values=ce.tolist(), sign=sign, err_frac=CE_UNCERTAINTY, before=e.tolist(),
+                                           model=f"TALYS {commit} compound elastic", reason=note))
             d["y_measured"] = y.tolist()
             d["compound_elastic"] = ce.tolist()
             d["ce_fraction"] = (np.abs(ce) / np.abs(y)).tolist()
@@ -378,9 +383,6 @@ def apply(args) -> None:
             d["ce_fraction_model"] = [None if not np.isfinite(v) else float(v) for v in np.abs(ce) / np.abs(model)]
             d["y_err_before_compound"] = e.tolist()
             d["compound_uncertainty"] = CE_UNCERTAINTY
-            d["y_err"] = np.sqrt(e ** 2 + (CE_UNCERTAINTY * ce) ** 2).tolist()
-            meta = base / "meta.json"
-            commit = json.loads(meta.read_text())["talys_commit"][:7] if meta.exists() else "not run"
             rec.setdefault("notes", []).append(
                 f"{note} (TALYS {commit}, default settings + "
                 f"outangle/cpang; CE uncertainty {100 * CE_UNCERTAINTY:g} % in quadrature; scripts/talys_compound.py)")
