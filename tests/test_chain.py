@@ -111,9 +111,8 @@ def test_round_matches_pandas_writer():
 
 @pytest.mark.parametrize("step", INVERTIBLE + list(error_steps(pts())) + [
     C.Drop(removed=[1]), C.Window(lo=1.0, hi=None, removed=[]), C.Round(),
-    C.Read(source="exfor_entry", subentry="12345002", args={"entry": "12345", "index": 0}),
-    C.Combine(how="merge", inputs=[[{"op": "read", "subentry": "1"}], [{"op": "read", "subentry": "2"}]],
-              result={"x": [1.0], "y": [2.0], "y_err": [0.1]}),
+    C.Read(source="exfor_entry", args={"entry": "12345", "subentry": "12345002", "rank": 0}),
+    C.Combine(how="merge", inputs=[[{"op": "read", "args": {"subentry": "1"}}], [{"op": "read", "args": {"subentry": "2"}}]]),
 ], ids=lambda s: s.op)
 def test_dict_round_trip(step):
     d = step.to_dict()
@@ -157,3 +156,13 @@ def test_apply_to_payload_rewrites_only_changed_arrays():
     assert payload["data"]["x"] is x_before
     assert payload["data"]["y_err"] == [0.02, 0.5]
     assert payload["chain"] == [{"op": "error_floor", "frac": 0.02, "idx": [0], "before": [0.001]}]
+
+
+def test_combine_merge_replays_inputs():
+    C.READERS["test"] = lambda x, y: C.Points(x, y, [0.1] * len(x), 0.05, {"x_err": np.zeros(len(x))})
+    a = C.Chain([C.Read(source="test", args={"x": [10.0, 30.0], "y": [1.0, 3.0]})])
+    b = C.Chain([C.Read(source="test", args={"x": [20.0, 30.0], "y": [2.0, 4.0]}), C.Scale(factor=2.0)])
+    q = C.Combine(inputs=[a.to_json(), b.to_json()]).apply()
+    assert q.x.tolist() == [10.0, 20.0, 30.0, 30.0] and q.y.tolist() == [1.0, 4.0, 3.0, 8.0]
+    assert q.aligned["x_err"].size == 4
+    del C.READERS["test"]

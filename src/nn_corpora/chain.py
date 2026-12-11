@@ -173,7 +173,6 @@ class Read(Step):
     invertible = False
     stage: str = "read"
     source: str = "exfor_entry"
-    subentry: str = ""
     args: dict = field(default_factory=dict)
     chain_version: int = 1
 
@@ -181,7 +180,7 @@ class Read(Step):
         return READERS[self.source](**self.args)
 
     def __str__(self):
-        return f"read {self.subentry} ({self.source})"
+        return f"read {self.args.get('subentry', '')} ({self.source})"
 
 
 @dataclass(kw_only=True)
@@ -327,12 +326,17 @@ class Frame(Step):
             from .integral_curate import equivalent_proton_energy
 
             return replace(p, x=equivalent_proton_energy(p.x, *self.target))
-        ft = self._ft()
-        x = kin.lab_to_cm_angle(p.x, ft) if self.angles else p.x
+        x = kin.lab_to_cm_angle(p.x, self._ft()) if self.angles else p.x
         if not self.values:
             return replace(p, x=x)
-        J = kin.dOmega_lab_dOmega_cm(x, ft)
+        J = self.jacobian(x)
         return replace(p, x=x, y=p.y * J, y_err=p.y_err * J)
+
+    def jacobian(self, x_cm):
+        """dOmega_lab / dOmega_cm at CM angles ``x_cm``."""
+        from . import kinematics as kin
+
+        return kin.dOmega_lab_dOmega_cm(x_cm, self._ft())
 
     def undo(self, p):
         from . import kinematics as kin
@@ -513,23 +517,32 @@ class AddModel(Step):
 
 @dataclass(kw_only=True)
 class Combine(Step):
-    """Several data sets become one (``how``: merge, average, replace). ``inputs`` are the chains of the inputs
-    (lists of step dicts); ``result`` holds the combined points, since the combination is not a function of one
-    input."""
+    """Several data sets become one. ``inputs`` are the chains of the inputs (lists of step dicts), replayed and then
+    combined by ``how``: ``merge`` concatenates them and sorts by x (stable), e.g. the pointers of one subentry that
+    are one measurement."""
 
     op = "combine"
     invertible = False
     how: str = "merge"
     inputs: list = field(default_factory=list)
-    result: dict = field(default_factory=dict)
 
     def apply(self, p=None):
-        r = self.result
-        return Points(r["x"], r["y"], r["y_err"], r.get("norm", 0.0),
-                      {k: np.asarray(v) for k, v in r.get("aligned", {}).items()})
+        parts = [Chain.from_json(c).run() for c in self.inputs]
+        if self.how == "merge":
+            return self.merge(parts)
+        raise NotImplementedError(f"combine {self.how!r}")
+
+    @staticmethod
+    def merge(parts: list[Points]) -> Points:
+        """Concatenate, then sort by x (stable, so equal angles keep the input order)."""
+        x = np.concatenate([q.x for q in parts])
+        order = np.argsort(x, kind="stable")
+        cat = {k: np.concatenate([np.asarray(q.aligned[k]) for q in parts])[order] for k in parts[0].aligned}
+        return Points(x[order], np.concatenate([q.y for q in parts])[order],
+                      np.concatenate([q.y_err for q in parts])[order], parts[0].norm, cat)
 
     def __str__(self):
-        return f"{self.how} {len(self.inputs)} data sets" if self.inputs else self.how
+        return f"{self.how} {len(self.inputs)} data sets"
 
 
 @dataclass(kw_only=True)
@@ -557,6 +570,64 @@ class Round(Step):
 
 
 # --------------------------------------------------------------------------------------------------------------------
+# reading: the head of every chain of an EXFOR angular or tabulated-corpus data set
+# --------------------------------------------------------------------------------------------------------------------
+
+def _finite(v):
+    """JSON-safe settings: numpy scalars to Python, infinite bounds to None (and back in ``_settings``)."""
+    v = _jsonable(v)
+    if isinstance(v, float) and not np.isfinite(v):
+        return None
+    if isinstance(v, list):
+        return [_finite(x) for x in v]
+    if isinstance(v, dict):
+        return {k: _finite(x) for k, x in v.items()}
+    return v
+
+
+def _settings(stored: dict) -> dict:
+    out = dict(stored)
+    for k in ("Einc_range", "Ex_range"):
+        if k in out:
+            out[k] = [np.inf if b is None else b for b in out[k]]
+    return out
+
+
+def stamp(entry, settings: dict) -> None:
+    """Start the chain of every data set of an ``exfor_tools.ExforEntry`` with its ``Read``: the entry, reaction and
+    quantity, the keyword arguments it was parsed with (``settings``: Einc_range, Ex_range, elastic_only,
+    parsing_kwargs, filter_kwargs), and which of the parsed data sets it is (subentry, incident energy, and its rank
+    among the data sets of that subentry and energy, i.e. the pointer)."""
+    r = entry.reaction
+    reaction = {k: _finite(getattr(r, k)) for k in ("target", "projectile", "process", "product", "residual")
+                if getattr(r, k, None) is not None}
+    settings = _finite({k: v for k, v in settings.items() if k not in ("vocal", "disclude")})
+    seen: dict = {}
+    for m in entry.measurements:
+        E = float(m.Einc) if hasattr(m, "Einc") else None
+        key = (str(m.subentry), E)
+        seen[key] = seen.get(key, -1) + 1
+        m.chain = Chain([Read(source="exfor_entry", args={
+            "entry": entry.entry, "quantity": entry.quantity, "reaction": reaction, "settings": settings,
+            "subentry": str(m.subentry), "E": E, "rank": seen[key]})])
+
+
+def read_exfor_entry(entry, quantity, reaction, settings, subentry, E, rank) -> Points:
+    """Re-parse the data set a ``stamp``ed Read names (needs the EXFOR database)."""
+    from exfor_tools import ExforEntry
+    from exfor_tools.reaction import Reaction
+
+    r = Reaction(**{k: tuple(v) if isinstance(v, list) else v for k, v in reaction.items()})
+    e = ExforEntry(entry, r, quantity, **_settings(settings))
+    ms = [m for m in e.measurements
+          if str(m.subentry) == subentry and (E is None or float(m.Einc) == E)]
+    return measurement_points(ms[rank])
+
+
+READERS["exfor_entry"] = read_exfor_entry
+
+
+# --------------------------------------------------------------------------------------------------------------------
 # applying steps to the two containers the curation works on
 # --------------------------------------------------------------------------------------------------------------------
 
@@ -565,8 +636,11 @@ def measurement_points(m) -> Points:
     return Points(m.x, m.y, m.statistical_err, float(m.systematic_norm_err), {"x_err": np.asarray(m.x_err)})
 
 
-def apply_to_measurement(m, step: Step) -> None:
-    """Apply ``step`` to an ``exfor_tools`` distribution in place and append it to the distribution's ``chain``."""
+def apply_to_measurement(m, step: Step) -> Points:
+    """Apply ``step`` to an ``exfor_tools`` distribution in place and append it to the distribution's ``chain``
+    (started if the distribution has none, e.g. in tests). Returns the points before the step."""
+    if getattr(m, "chain", None) is None:
+        m.chain = Chain()
     old = measurement_points(m)
     new = step.apply(old)
     if new.x is not old.x:
@@ -581,6 +655,7 @@ def apply_to_measurement(m, step: Step) -> None:
         m.systematic_norm_err = new.norm
     m.rows = int(new.n)
     m.chain.append(step)
+    return old
 
 
 #: per-point arrays of a record's ``data`` besides x, y, y_err

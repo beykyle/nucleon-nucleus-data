@@ -3,7 +3,7 @@
 The record schema extends the one ``exfor_tools`` produces via
 ``Distribution.to_dataframe``, so files remain readable by
 ``AngularDistribution.from_dataframe`` and ``EnergyDistribution.from_dataframe``.
-Five fields are added, because the ELM corpus format cannot express them:
+These fields are added, because the ELM corpus format cannot express them:
 
 ``corpus``, ``sector``
     which corpus and sector a record belongs to, so files can be recombined.
@@ -12,6 +12,8 @@ Five fields are added, because the ELM corpus format cannot express them:
     (n,n) and (p,p) data for one nucleus are indistinguishable within a file.
 ``notes``
     every transformation applied during munging, in order.
+``chain``
+    the steps that made the points from the EXFOR data set, in order (``nn_corpora.chain``).
 ``summed_excitation_max_MeV``
     present only on the quasi-elastic records: EXFOR writes these as scattering (SCT)
     summed below an upper bound on the residual's excitation rather than as resolved
@@ -29,6 +31,7 @@ import pandas as pd
 
 from exfor_tools.reaction import get_exfor_particle_symbol
 
+from .chain import Chain, Round
 from .spec import DATA_DIR
 
 #: Corpus-sector -> the ``type`` values its records may carry.
@@ -111,6 +114,8 @@ def to_record(
     bound = getattr(measurement, "summed_excitation_max_mev", None)
     if bound is not None:
         payload["summed_excitation_max_MeV"] = bound
+    # the chain of steps that made the points, and the rounding to_json above just did
+    payload["chain"] = Chain([*(getattr(measurement, "chain", None) or []), Round()]).to_json()
 
     return Record(target=target, payload=payload)
 

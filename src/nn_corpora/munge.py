@@ -20,8 +20,8 @@ which rescales the other way, into absolute mb/sr. Storing the ratio keeps the
 low-angle Coulomb divergence out of the data, matches what the ELM corpus and
 ``rxmc`` work in, and is exactly invertible given the tabulated energy and target.
 
-Every transformation records what it did in the measurement's ``notes``, following
-the ELM notebooks' practice of keeping an auditable record of each edit.
+Every transformation is a step of the measurement's ``chain`` (``nn_corpora.chain``), and also records what it
+did in the measurement's ``notes``, following the ELM notebooks' practice of keeping an auditable record of each edit.
 """
 
 from __future__ import annotations
@@ -29,6 +29,7 @@ from __future__ import annotations
 import numpy as np
 
 from . import kinematics as kin
+from .chain import Drop, Frame, Norm, Ratio, Scale, Window, apply_to_measurement
 
 # Units exfor_tools may emit, mapped to the spelling used in this corpus.
 DIFFERENTIAL_UNITS = {"barns/ster": "b/sr", "b/Sr": "b/sr", "b/sr": "b/sr"}
@@ -60,8 +61,8 @@ AY_MAX_UNPHYSICAL_FRACTION = 0.2
 
 def note(measurement, text: str) -> None:
     """Record an edit on a measurement, for provenance."""
-    if not isinstance(getattr(measurement, "notes", None), list):
-        measurement.notes = [] if not measurement.notes else [measurement.notes]
+    if getattr(measurement, "notes", None) is None:
+        measurement.notes = []
     measurement.notes.append(text)
 
 
@@ -83,6 +84,7 @@ def to_cm_degrees(measurement, target: tuple[int, int], projectile: tuple[int, i
     sub = str(measurement.subentry)[:8]
     if measurement.x_units == LAB_DEGREES and frames.ANGLE_FRAME.get(sub, ("",))[0] == "CM":
         measurement.x_units = CM_DEGREES
+        apply_to_measurement(measurement, Frame(kind="relabel", reason=frames.ANGLE_FRAME[sub][1]))
         note(measurement, f"angles taken as CM although EXFOR codes them lab: {frames.ANGLE_FRAME[sub][1]}")
     frame, why = frames.value_frame(measurement)
     if getattr(measurement, "y_label", None) is not None and sub in frames.VALUE_FRAME and frame == "CM":
@@ -96,22 +98,23 @@ def to_cm_degrees(measurement, target: tuple[int, int], projectile: tuple[int, i
         if frame == "CM":
             measurement.y_frame, measurement.y_label = "CM", None
         return
-    ft = kin.frame_transform(target, projectile, float(measurement.Einc), ejectile, residual, float(Ex))
+    if lab_values and not np.allclose(getattr(measurement, "systematic_offset_err", 0.0), 0.0):
+        raise NotImplementedError(f"{measurement.subentry}: an absolute offset uncertainty in the lab frame is "
+                                  "not a constant in the CM frame")
+    step = Frame(E=float(measurement.Einc), target=list(target), projectile=list(projectile),
+                 ejectile=None if ejectile is None else list(ejectile),
+                 residual=None if residual is None else list(residual), Ex=float(Ex),
+                 angles=lab_angles, values=lab_values, reason=why if lab_values else "")
+    apply_to_measurement(measurement, step)
     channel = "" if ejectile is None else f", Ex = {float(Ex):g} MeV"
     if lab_angles:
-        measurement.x = kin.lab_to_cm_angle(measurement.x, ft)
         measurement.x_units = CM_DEGREES
         note(measurement, "converted scattering angles from the lab to the CM frame (relativistic two-body "
                           f"kinematics{channel})")
         if not np.all(np.diff(measurement.x) >= 0):
             raise ValueError(f"{measurement.subentry}: CM angles are not monotonic")
     if lab_values:
-        if not np.allclose(getattr(measurement, "systematic_offset_err", 0.0), 0.0):
-            raise NotImplementedError(f"{measurement.subentry}: an absolute offset uncertainty in the lab frame is "
-                                      "not a constant in the CM frame")
-        J = kin.dOmega_lab_dOmega_cm(measurement.x, ft)
-        measurement.y = measurement.y * J
-        measurement.statistical_err = measurement.statistical_err * J
+        J = step.jacobian(measurement.x)
         note(measurement, f"lab-frame cross sections and uncertainties multiplied by the solid-angle Jacobian "
                           f"dOmega_lab/dOmega_cm (relativistic two-body kinematics{channel}; J = {J.min():.4f} to "
                           f"{J.max():.4f}): {why}")
@@ -145,19 +148,21 @@ def to_ratio_to_rutherford(
     keep = measurement.x >= MIN_RATIO_ANGLE_DEG
     if not np.all(keep):
         dropped = int((~keep).sum())
-        _select(measurement, keep)
+        apply_to_measurement(measurement, Drop(removed=np.flatnonzero(~keep).tolist(), stage="convert",
+                                               rule=f"x < {MIN_RATIO_ANGLE_DEG:g} deg",
+                                               reason="the Rutherford cross section diverges"))
         note(measurement,
              f"dropped {dropped} point(s) below {MIN_RATIO_ANGLE_DEG} degrees, where the "
              "Rutherford cross section diverges")
     if measurement.rows == 0:
         return
 
-    channel = kin.elastic_kinematics(target, projectile, float(measurement.Einc))
-    sigma_ruth = kin.rutherford_xs_b_per_sr(measurement.x, channel)
-
     scale = _to_b_per_sr(measurement.y_units, measurement.subentry)
-    measurement.y = measurement.y * scale / sigma_ruth
-    measurement.statistical_err = measurement.statistical_err * scale / sigma_ruth
+    if scale != 1.0:
+        apply_to_measurement(measurement, Scale(factor=scale, stage="convert",
+                                                what=f"units {measurement.y_units} → b/sr"))
+    apply_to_measurement(measurement, Ratio(E=float(measurement.Einc), target=list(target),
+                                            projectile=list(projectile)))
     measurement.quantity = "dXS/dRuth"
     measurement.y_units = "no-dim"
     note(measurement,
@@ -171,15 +176,6 @@ def _to_b_per_sr(units: str, subentry: str) -> float:
     if units in ("mb/sr", "mb/Sr", "millibarns/ster"):
         return 1.0 / kin.MB_PER_BARN
     raise ValueError(f"{subentry}: unexpected differential cross section units {units!r}")
-
-
-def _select(measurement, keep: np.ndarray) -> None:
-    """Restrict a measurement to a boolean subset of its points, in place."""
-    measurement.x = measurement.x[keep]
-    measurement.x_err = measurement.x_err[keep]
-    measurement.y = measurement.y[keep]
-    measurement.statistical_err = measurement.statistical_err[keep]
-    measurement.rows = int(keep.sum())
 
 
 def drop_blank_rows(measurement, only=None) -> int:
@@ -199,7 +195,9 @@ def drop_blank_rows(measurement, only=None) -> int:
         keep |= ~np.asarray(only, dtype=bool)
     n = int((~keep).sum())
     if n:
-        _select(measurement, keep)
+        apply_to_measurement(measurement, Drop(removed=np.flatnonzero(~keep).tolist(), stage="read",
+                                               rule="blank value", reason="EXFOR rows of another data set (pointer) "
+                                                                          "of the same subentry"))
         note(measurement, f"removed {n} row(s) with a blank value (EXFOR rows that belong to another data set "
                           "(pointer) of the same subentry)")
     return n
@@ -238,7 +236,9 @@ def check_analyzing_power(measurement) -> str | None:
                 f"|Ay| = {AY_TOLERANCE}; this is not an analyzing power")
 
     dropped = int(unphysical.sum())
-    _select(measurement, ~unphysical)
+    apply_to_measurement(measurement, Drop(removed=np.flatnonzero(unphysical).tolist(),
+                                           rule=f"|Ay| > {AY_TOLERANCE}",
+                                           reason="the analyzing power cannot physically exceed 1"))
     note(measurement,
          f"dropped {dropped} point(s) with |Ay| above {AY_TOLERANCE}, which the "
          "analyzing power cannot physically exceed")
@@ -322,7 +322,8 @@ def restrict_to_energy_window(measurement, lo: float, hi: float) -> bool:
     if np.all(keep):
         return True
     dropped = int((~keep).sum())
-    _select(measurement, keep)
+    apply_to_measurement(measurement, Window(lo=lo, hi=hi, removed=np.flatnonzero(~keep).tolist(),
+                                             reason="the tabulated energy range"))
     note(measurement,
          f"restricted to the tabulated energy range {lo}-{hi} MeV, dropping {dropped} point(s)")
     return True
@@ -353,7 +354,8 @@ def downsample_energy(measurement, max_per_mev: float = 1.0) -> None:
     keep[np.unique(np.abs(measurement.x[:, None] - grid[None, :]).argmin(axis=0))] = True
 
     before = measurement.rows
-    _select(measurement, keep)
+    apply_to_measurement(measurement, Drop(removed=np.flatnonzero(~keep).tolist(),
+                                           rule=f"downsample to {max_per_mev:g} per MeV"))
     note(measurement,
          f"downsampled from {before} to {measurement.rows} points, at most "
          f"{max_per_mev:g} per MeV")
@@ -362,7 +364,8 @@ def downsample_energy(measurement, max_per_mev: float = 1.0) -> None:
 def apply_default_norm_err(measurement, default: float = DEFAULT_SYSTEMATIC_NORM_ERR) -> None:
     """Assign a default correlated normalisation uncertainty where none is reported."""
     if np.allclose(measurement.systematic_norm_err, 0):
-        measurement.systematic_norm_err = default
+        apply_to_measurement(measurement, Norm(to=default, before=float(measurement.systematic_norm_err),
+                                               default=True, reason="none reported"))
         note(measurement,
              f"assigned a default normalisation uncertainty of {default:.0%}, none reported")
 
@@ -374,8 +377,7 @@ def scale(measurement, factor: float, reason: str) -> None:
     54Fe: "we reduced the cross section values and reported errors ... by a factor of
     1000; the data as listed in EXFOR appear to be 1000 too small".
     """
-    measurement.y = measurement.y * factor
-    measurement.statistical_err = measurement.statistical_err * factor
+    apply_to_measurement(measurement, Scale(factor=factor, reason=reason))
     note(measurement, f"scaled values and uncertainties by {factor:g}: {reason}")
 
 

@@ -17,6 +17,7 @@ from exfor_tools import ExforEntry
 from exfor_tools.reaction import Reaction
 
 from . import errors, munge
+from .chain import stamp
 from .overrides import OVERRIDES
 from .spec import SECTORS, SpecRow
 
@@ -238,22 +239,17 @@ def _retrieve_group(
         # row can be satisfied by whichever form EXFOR happens to report.
         retrieved, failures = [], []
         for quantity in data.quantities:
+            settings = {
+                "elastic_only": data.process == "el",
+                "parsing_kwargs": parsing_kwargs,
+                # Lab-frame angles are accepted and converted to the CM frame
+                # during munging, rather than discarded.
+                "filter_kwargs": {"min_num_pts": min_num_pts, "allow_cos": True, "filter_lab_angle": False},
+            }
             try:
-                retrieved.append(ExforEntry(
-                    entry=entry,
-                    reaction=reaction,
-                    quantity=quantity,
-                    elastic_only=(data.process == "el"),
-                    parsing_kwargs=parsing_kwargs,
-                    # Lab-frame angles are accepted and converted to the CM frame
-                    # during munging, rather than discarded.
-                    filter_kwargs={
-                        "min_num_pts": min_num_pts,
-                        "allow_cos": True,
-                        "filter_lab_angle": False,
-                    },
-                    vocal=vocal,
-                ))
+                retrieved.append(ExforEntry(entry=entry, reaction=reaction, quantity=quantity, vocal=vocal,
+                                            **settings))
+                stamp(retrieved[-1], settings)
             except Exception as exc:  # noqa: BLE001 - reported, not raised
                 failures.append(f"{quantity}: {type(exc).__name__}: {exc}")
 

@@ -21,12 +21,7 @@ from exfor_tools import curate as exfor_curate
 from exfor_tools.reaction import Reaction
 
 from . import author_errors, elm, errors, munge, retrieve, serialize, spec
-
-# the angle-integrated sectors (sigma_tot, sigma_R, sigma_R in inverse kinematics): nn_corpora.integral_curate
-from .integral_curate import (  # noqa: F401,E402
-    IntegralResult, apply_exclusions, assign_composition, average_pointers, classify_errors, curate_sector,
-    query_integral, query_inverse, to_records,
-)
+from .chain import Chain, Combine, ErrorSet, Scale, apply_to_measurement, measurement_points, stamp
 
 #: ELM sector -> (quantities, process, output directory name).
 ELM_SECTORS = {
@@ -105,6 +100,8 @@ def _query_screened(reaction, quantities, settings, vocal):
                                                          vocal=vocal)
             for entries in out.data.values():  # ExforEntry (reattempt_parse) does not take disclude
                 entries.settings.pop("disclude", None)
+                for entry in (*entries.entries.values(), *entries.failed_parses.values()):
+                    stamp(entry, entries.settings)
             out.settings = dict(settings)
             return out
         except Exception as e:  # noqa: BLE001 - exfor_tools re-raises "Error while parsing Entry: <entry>"
@@ -154,12 +151,10 @@ def readd_entry(data: dict, target: tuple[int, int], entry_id: str, result: ElmS
     kwargs = {"Einc_range": list(einc_range)}
     if ex_range is not None:
         kwargs["Ex_range"] = list(ex_range)
-    entry = ExforEntry(
-        entry=entry_id, reaction=reaction, quantity="dXS/dA",
-        parsing_kwargs=parsing_kwargs or {},
-        filter_kwargs={"min_num_pts": 1, "allow_cos": True, "filter_lab_angle": False},
-        **kwargs,
-    )
+    kwargs.update(parsing_kwargs=parsing_kwargs or {},
+                  filter_kwargs={"min_num_pts": 1, "allow_cos": True, "filter_lab_angle": False})
+    entry = ExforEntry(entry=entry_id, reaction=reaction, quantity="dXS/dA", **kwargs)
+    stamp(entry, kwargs)
     if not entry.measurements:
         result.dropped.append(f"{entry_id}: re-add produced no measurements")
         return
@@ -180,9 +175,18 @@ def repair_failed_parses(data: dict, quantities: tuple[str, ...], result: ElmSec
                 recipe = elm.PARSE_RECIPES.get(entry_id)
                 if recipe is None:
                     continue
-                entries.reattempt_parse(entry_id, recipe.parsing_kwargs)
-                if entry_id in entries.entries:
+                if reparse(entries, entry_id, recipe.parsing_kwargs):
                     result.repaired.append(f"{quantity} {entry_id} via {recipe.statistical}")
+
+
+def reparse(entries, entry_id: str, parsing_kwargs: dict) -> bool:
+    """``ReactionEntries.reattempt_parse`` of a failed entry with other parsing settings; whether it now parses (its
+    data sets then start their chains with the new settings)."""
+    entries.reattempt_parse(entry_id, parsing_kwargs)
+    if entry_id not in entries.entries:
+        return False
+    stamp(entries.entries[entry_id], {**entries.settings, "parsing_kwargs": parsing_kwargs})
+    return True
 
 
 def exclude_entries(data: dict, quantity: str, exclusions: dict[str, str],
@@ -233,9 +237,8 @@ def apply_point_fixes(data: dict, result: ElmSectorResult) -> None:
         if entry is None or len(entry.measurements) <= fix.measurement_index:
             continue
         measurement = entry.measurements[fix.measurement_index]
-        measurement.y[fix.point_index] *= fix.factor
-        if fix.scale_uncertainty:
-            measurement.statistical_err[fix.point_index] *= fix.factor
+        apply_to_measurement(measurement, Scale(factor=fix.factor, idx=[fix.point_index],
+                                                errors=fix.scale_uncertainty, reason=fix.note))
         munge.note(measurement, fix.note)
         result.repaired.append(f"{fix.entry} {fix.note}")
 
@@ -256,12 +259,13 @@ def apply_uncertainty_patches(data: dict, result: ElmSectorResult) -> None:
                 continue
             measurement = matching[patch.measurement_index]
             if patch.point_index is None:
-                mask = measurement.statistical_err <= 0
-                if not np.any(mask):
+                idx = np.flatnonzero(measurement.statistical_err <= 0)
+                if not idx.size:
                     continue
-                measurement.statistical_err[mask] = patch.value
             else:
-                measurement.statistical_err[patch.point_index] = patch.value
+                idx = np.array([patch.point_index])
+            apply_to_measurement(measurement, ErrorSet(idx=idx.tolist(), values=patch.value, reason=patch.note,
+                                                       before=measurement.statistical_err[idx].tolist()))
             munge.note(measurement, patch.note)
             result.repaired.append(f"{patch.subentry}: {patch.note}")
 
@@ -276,8 +280,10 @@ def apply_uncertainty_transplant(data: dict, result: ElmSectorResult) -> None:
     into, source = entries.get(spec_["into"]), entries.get(spec_["from"])
     if into is None or source is None:
         return
-    into.measurements[0].statistical_err = source.measurements[0].statistical_err.copy()
-    munge.note(into.measurements[0], spec_["note"])
+    m, err = into.measurements[0], source.measurements[0].statistical_err
+    apply_to_measurement(m, ErrorSet(idx=list(range(m.rows)), values=err.tolist(), source=str(spec_["from"]),
+                                     before=m.statistical_err.tolist(), reason=spec_["note"]))
+    munge.note(m, spec_["note"])
     del entries[spec_["from"]]
     result.repaired.append(f"{spec_['into']} uncertainties taken from {spec_['from']}")
 
@@ -427,11 +433,11 @@ def merge_pointer_sets(entry, result: ElmSectorResult) -> None:
         if len(ms) < 2:
             continue
         first = ms[0]
-        x = np.concatenate([m.x for m in ms])
-        order = np.argsort(x, kind="stable")
-        for attr in ("x", "x_err", "y", "statistical_err"):
-            setattr(first, attr, np.concatenate([np.asarray(getattr(m, attr)) for m in ms])[order])
-        first.rows = int(x.size)
+        merged = Combine.merge([measurement_points(m) for m in ms])
+        first.x, first.x_err, first.y, first.statistical_err = merged.x, merged.aligned["x_err"], merged.y, merged.y_err
+        first.rows = int(merged.n)
+        first.chain = Chain([Combine(how="merge", inputs=[m.chain.to_json() for m in ms],
+                                     reason="pointers of one subentry that are one measurement")])
         notes = []
         for m in ms:
             for n in (getattr(m, "notes", None) or []):
@@ -496,15 +502,3 @@ def channel_kwargs(sector: str, target: tuple[int, int], measurement) -> dict:
     if ex is None or not np.isfinite(float(ex)) or float(ex) <= 0:
         ex = {**spec.ELM_LIGHT_EX_IAS, **spec.ELM_EX_IAS}.get(tuple(target), 0.0)
     return {"ejectile": (1, 0), "residual": (A, Z + 1), "Ex": float(ex)}
-
-
-def convert_lab_angles(entry, target: tuple[int, int], projectile: tuple[int, int],
-                       sector: str = "elastic_diff_xs") -> None:
-    """Put an entry's measurements in the CM frame (``munge.to_cm_degrees``: angles, and the solid-angle Jacobian for
-    lab-frame cross sections); ``sector="charge_exchange"`` for (p,n) to the analog state.
-
-    Kept for entries curated by hand in the notebooks; :func:`finalize` does the same
-    for everything else.
-    """
-    for measurement in entry.measurements:
-        munge.to_cm_degrees(measurement, target, projectile, **channel_kwargs(sector, target, measurement))

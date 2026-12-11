@@ -19,7 +19,7 @@ from collections import defaultdict
 
 import numpy as np
 
-from . import elm, errors, serialize, spec, x4text
+from . import elm, elm_curate, errors, serialize, spec, x4text
 
 CORPUS = "elm_light"
 
@@ -449,8 +449,7 @@ def repair_by_supplement_rule(data: dict, quantities, result) -> None:
                     continue
                 if not a.resolved:
                     continue
-                entries.reattempt_parse(entry_id, a.parsing_kwargs)
-                if entry_id in entries.entries:
+                if elm_curate.reparse(entries, entry_id, a.parsing_kwargs):
                     result.repaired.append(f"{q} {entry_id} ({label(target)}): supplement rule {a.rule} -> "
                                            f"{a.chosen}")
 
