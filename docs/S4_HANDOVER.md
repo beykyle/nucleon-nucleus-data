@@ -361,3 +361,66 @@ Kyle's go (coordinator, 12-10):
   - E_low limit_details / reason text.
   - Float noise of ≤ 3.5e-15 relative in 17 files (kduq_evaluated*, elm / elm_light elastic, C_0 self-shielding
     E_MeV) was NOT committed.
+
+### Kyle 12-11 second set + exfor_tools bump (handed over mid-round for context length; NOT pushed yet)
+
+Committed locally, not pushed: 29ce6a6 (code, tests, docs). origin is at 924e261. Push only once the data are rebuilt.
+
+What 29ce6a6 does:
+- The rotor rule replaces the β2 cut.
+  - `spec.ELM_DOMAIN_RULE = "rotor"`; `"beta2"` restores the cut.
+  - `spec.elm_targets()` now uses `nn_corpora.rotor`. `elm_evaluation.EXCLUDED_TARGETS` is empty under the rotor rule
+    (148Sm was its only entry). `query_targets` uses `spec.elm_targets()`.
+  - IAS energies added to `spec.ELM_EX_IAS`: 42Ca → 0.0 (the 42Sc 0+ ground state), 44Ca → 2.779 MeV (44Sc 0+;
+    RIPL-3 z021).
+  - Nothing else was excluded by β2: `BETA2_BY_TARGET` held only 42Ca and 44Ca above the cut, and 148Sm was excluded
+    in elm_evaluation.
+- 12C and 24Mg are flagged `rotor_R42` in elm_light (`ROTOR_FLAG_ELM_LIGHT`, `ROTOR_FLAG_NOTES`;
+  `elm_integral.extra_flags`, called from `annotate.block`). The rule itself is still not applied to elm_light.
+- `NATCA_AT_40CA_VALUE = True`: natCa E_low is 2.56 MeV.
+- Dicello flags via `CURATION_FLAGS`: O0253017 and O0341002 carry `compound_elastic_check` and
+  `low_E_sharp_surface`. O0253017 also has the ERR-3 note (`DICELLO_ERR3_NOTE`). O0341003 (natC) is not flagged.
+- Tests: `tests/test_rotor.py`, covering the rule, the switch, the flags and the written data.
+
+EXFOR index survey on the scratch index (x4i3 `db.query`), entries per sector for the new targets:
+- 42Ca: (p,n) C0132, E1667; σ_tot 10047, 11601, 40585; σ_R C0462; (p,p) 8 entries (C0586 C0624 C1216 E0249 O0366
+  O0440 O0788 O1198); A_y C0586, E0249.
+- 44Ca: (p,n) E1667; σ_tot 10047, 11368, 11601, 12981, 40585; σ_R C0462, C1863; (p,p) 12 entries; A_y 6 entries.
+- 148Sm: σ_tot 10615, 22374, 40302; (p,p) 6 entries (C1397 D0289 E0904 F1100 F1173 O0246); A_y D0289, E0904;
+  (n,n) 10528, 10718, 21337.
+- No (n,n) for 42Ca or 44Ca; no σ_R and no (p,n) for 148Sm.
+- E1667 (p,n) on 22Ne / 38Ar did not isolate the IAS. Check whether the 42Ca / 44Ca records pass the 0.3 MeV IAS window
+  for the right level (42Sc 7+ at 0.616 MeV).
+- σ_tot E_low for 42Ca, 44Ca, 148Sm: they are not in `E_LOW_TABLE`, so the fallback applies (5 D0 / f, ENDF top, then
+  fluctuation > 5 % as the default-use limit). Run the averaging diagnostic on them if they have sets with ≥ 100
+  points; `kd03_fine.npz` may lack them (scripts/kd.py).
+
+Running at hand-over: rebuild job 22753363.
+- Command: `build/s4/rebuild_h.slurm fix /mnt/gs21/scratch/beyerkyl/nnd-s4-lab` (lab WT detached at 29ce6a6).
+- It is rebuild_g plus TALYS `run` for new elm elastic_diff_xs systems before `apply`.
+- Log: `build/s4/rebuild_s4h_22753363.out`.
+- New TALYS caches land in the lab WT under `compound_elastic/elm/...`. That directory is git-tracked: copy the new
+  system dirs into this worktree and commit them with the data.
+
+Next steps:
+1. When 22753363 finishes, check its log for FAILED, the pytest summary and the jitr frame tests.
+2. Diff: `build/s4/scripts_g/diff_g.py /mnt/gs21/scratch/beyerkyl/s4h/old/data /mnt/gs21/scratch/beyerkyl/nnd-s4-lab/data`,
+   against 0195904 and also against 924e261 (`git archive 924e261 data`).
+3. Report per new target: sectors, sets, points, energy ranges, default use, TALYS CE, E_low.
+4. Copy the non-noise outputs into this worktree (as in 924e261: skip files whose only diffs are ≤ 1e-12 relative)
+   and commit.
+5. exfor_tools bump (coordinator 12-11): Kyle merged PRs #21 and #18; main is dc1fbee, already fetched into the
+   submodule.
+   - Bump `external/exfor_tools` from e62761d to dc1fbee, but only AFTER 22753363 finishes: the rebuild imports the
+     submodule's `src` through PYTHONPATH.
+   - What #18 changes: `Reaction.reaction_string` / `__str__` use `get_exfor_nuclide_symbol` (e.g. H-1(N,el)).
+     `get_exfor_particle_symbol`, which nnd uses for record targets and file stems in serialize.py, is unchanged.
+     A grep finds no use of `reaction_string` or `str(Reaction)` in nnd src / scripts / tests, so no record-level diff
+     is expected; verify with a full rebuild and diff.
+   - Version conflict: exfor_tools' requirements.txt now says `x4i3>=1.2.6`, but nnd's fork c54a129 reports version
+     1.2.5 (uv.lock). A `uv lock` / `uv sync` will not resolve unless either Kyle bumps the fork's version, or nnd adds
+     `[tool.uv] override-dependencies = ["x4i3 @ git+https://github.com/beykyle/x4i3@c54a12928a59adb51137e32210eca60be4e7ed09"]`.
+     Test which works with `uv lock` on the bumped submodule. The running venv is unaffected (editable path +
+     PYTHONPATH).
+6. Rebuild again (rebuild_h; no new TALYS expected), run the full suite and the jitr frame tests, diff against the
+   step-4 data (expect none), commit, push.
