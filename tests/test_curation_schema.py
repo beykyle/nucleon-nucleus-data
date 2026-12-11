@@ -219,3 +219,26 @@ def test_core_adopted_1210():
             assert D.core_reason(s) and s[:5] == e
     assert D.core_reason("13569012") is None and D.core_reason("O0239014") is None  # 48Ca dsigma: not in the reason
     assert "only 48Ca A_y at 10-30 MeV" in D.core_reason("O0239015")
+
+
+def test_core_is_a_curated_list_with_pruitt_1211():
+    """Kyle 12-11: core is a best-judgement list (no automatic threshold; scripts/core_scan.py only lists candidates);
+    Pruitt 14661 is core, every used subentry in elm / elm_light, each with its reason."""
+    import inspect
+    from pathlib import Path
+
+    from nn_corpora import spec
+
+    assert "No automatic threshold" in D.CORE_CRITERIA and "core_scan.py" in D.CORE_CRITERIA
+    doc = (Path(spec.REPO_ROOT) / "scripts" / "core_scan.py").read_text()
+    assert "HELPER ONLY" in doc and "does not define core" in doc
+    assert "core_scan" not in inspect.getsource(annotate)  # annotate reads CORE only
+    assert D.PRUITT_CORE
+    want = {"14661002", "14661003", "14661004", "14661006", "14661008", "14661009", "14661010", "14661014",
+            "14661015"}
+    assert set(D.PRUITT_CORE_SUBENTRIES) == want
+    for s in want:
+        assert D.core_reason(s), s
+    for s in ("14661006", "14661004", "14661003", "14661009"):
+        assert "Pruitt" in D.core_reason(s) and "unique coverage" in D.core_reason(s)
+    assert "evaluation member" in D.core_reason("14661014")  # already core as a 12C member: that reason kept

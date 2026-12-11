@@ -1,6 +1,6 @@
-# Core candidates by unique coverage (build/s4/scripts_g/core_scan.py, 12-11 head)
+# Core candidates by unique coverage (scripts/core_scan.py; listing at the 12-10 head)
 
-Proposed threshold: **observable level, >= 5 points** (the only used EXFOR entry for a corpus / sector / isotope / projectile over all energies; natC / natO / natAr count for 12C / 16O / 40Ar; only points inside the default-use range). Broader alternative: band level (one entry per energy band), >= 20 points. Entries with core members are listed too (core: ...).
+**A candidate listing, not a rule (Kyle 12-11).** Core is the curated list `elm_integral.CORE` (criteria `CORE_CRITERIA`), each subentry with its reason; no threshold makes a record core. The listing below was made at: observable level, >= 5 points (the only used EXFOR entry for a corpus / sector / isotope / projectile over all energies; natC / natO / natAr count for 12C / 16O / 40Ar; only points inside the default-use range). Broader alternative: band level (one entry per energy band), >= 20 points. Entries with core members are listed too (core: ...).
 
 ```
 MIN_POINTS 5, level observable: 30 groups

@@ -1642,3 +1642,65 @@ DEFORMED_TARGETS: dict[tuple[int, int], str] = {
 }
 OUT_OF_DOMAIN["deformed"] = ("deformed target (232Th, 238U, natural U; natural Sm, ~49 % 152/154Sm): a spherical "
                              "optical model is not adequate (Kyle 12-09, 12-10); an extrapolation test")
+
+
+# =====================================================================================================================
+# Kyle 12-11 (08_S4_DATA_PLAN.md, last entry). Each a one-line switch.
+# =====================================================================================================================
+
+# -- (a) core is a curated, best-judgement list -------------------------------------------------------------------------
+#: Kyle 12-11: "what we don't want to miss in our model". CORE is the curated list itself, each subentry with its reason;
+#: no automatic threshold defines it. scripts/core_scan.py only LISTS candidates (unique coverage of a corpus / sector /
+#: isotope / projectile cell) to help the curator; a candidate becomes core only by being written into CORE with a
+#: reason. CORE_PROPOSED is the historical 12-10 proposal list (adopted per subentry in _CORE_ADOPTED)
+CORE_CRITERIA = ("a curated, best-judgement list (Kyle 12-11): records we do not want our model to miss, because they "
+                 "are accurate (agree with independent sets within their stated errors), precise (small, documented "
+                 "errors) and/or the only data in a region of energy - A - Z; each entry carries its reason. No "
+                 "automatic threshold: scripts/core_scan.py only lists unique-coverage candidates")
+
+# -- (b) Pruitt 14661 is core (every used subentry in elm / elm_light, never elm_test) ---------------------------------
+_PRUITT = ("Pruitt et al. 2020 (LANSCE, EXFOR 14661): modern, well documented (shared entry normalisation, run-"
+           "configuration drift modes, water term; elm_integral sections E / J), 2.5-300 MeV")
+PRUITT_CORE = True
+PRUITT_CORE_SUBENTRIES: dict[str, str] = {
+    "14661006": "the only isotopic 64Ni sigma_tot above ~20 MeV (to 290 MeV): unique coverage",
+    "14661004": "the only isotopic 112Sn sigma_tot (3.9-300 MeV): unique coverage",
+    "14661003": "the only isotopic 124Sn sigma_tot above ~20 MeV (to 300 MeV): unique coverage",
+    "14661009": "the only 18O sigma_tot at higher energies (3-300 MeV, from water): unique coverage",
+    "14661008": "natural Ni to 290 MeV with the 64Ni run (same configuration): the reference that ties 64Ni to natNi",
+    "14661002": "natural Sn to 300 MeV with the 112Sn / 124Sn runs (same configuration): ties the isotopes to natSn",
+    "14661015": "natural Pb to 290 MeV: the same normalisation as the isotopic runs, a check on the Pb references",
+    "14661010": "natural O from water to 300 MeV: fixes the water term shared with 18O (14661009)",
+    "14661014": "natural C to 290 MeV: 12C sigma_tot evaluation member",
+}
+if PRUITT_CORE:
+    for _s, _why in PRUITT_CORE_SUBENTRIES.items():
+        CORE.setdefault(_s, f"{_PRUITT}: {_why}")
+
+# -- (c) the domain rule for "deformed": a rotor, R4/2 >= ~3, from an evaluated level table ---------------------------
+#: a target is out of the spherical-model domain iff it is a rotor: R4/2 = E(4+_1)/E(2+_1) >= ROTOR_R42_MIN, from
+#: external/rotor_table.csv (RIPL-3 discrete levels via Nook 7a911c5; scripts/make_rotor_table.py; nn_corpora.rotor).
+#: 2.9 is "about 3": the ELM-family elements have nothing between 2.64 (22Ne) and 2.996 (12C); 152Sm 3.009, 154Sm
+#: 3.255, 232Th 3.284, 238U 3.303 are rotors; the heavy elm isotopes all have R4/2 <= 2.53 (130Ba, 0.1 % of natBa).
+#: Replaces the hand list DEFORMED_TARGETS (natSm, justified by beta2 ~0.3) for the elm query; the beta2 cut that
+#: defines the ELM target list (spec.MAX_BETA2: 42Ca, 44Ca; elm_evaluation.EXCLUDED_TARGETS: 148Sm) is NOT changed
+#: here (those three are not rotors: R4/2 1.81, 1.97, 2.15; open for Kyle)
+ROTOR_R42_MIN = 2.9
+#: a natural element is a rotor if rotor isotopes make up at least this atom fraction (natSm: 152Sm + 154Sm 49.5 %);
+#: every other natural element of the elm query has none
+NATURAL_ROTOR_MIN_FRACTION = 0.10
+#: the corpora whose targets the rule routes to elm_test. elm_light is NOT ruled: it holds the light even-even nuclei
+#: "deformed or not" by design (Kyle 11-10; the calibration decides); 12C (2.996) and 24Mg (3.012) are rotors by R4/2
+ROTOR_RULE_CORPORA = ("elm",)
+DEFORMED_BY_ROTOR_RULE = True
+if DEFORMED_BY_ROTOR_RULE:
+    from . import rotor as _rotor
+
+    DEFORMED_TARGETS = {
+        t: f"rotor (Kyle 12-11 domain rule): {_rotor.reason(t)}" for t, role in query_targets().items()
+        if not role.startswith("excluded") and corpus_of(t) in ROTOR_RULE_CORPORA and _rotor.is_rotor(t)}
+    OUT_OF_DOMAIN["deformed"] = (
+        f"deformed target, a rotor (R4/2 = E(4+)/E(2+) >= {ROTOR_R42_MIN:g} from RIPL-3, external/rotor_table.csv; "
+        f"a natural element with >= {NATURAL_ROTOR_MIN_FRACTION:.0%} rotor atoms): 232Th, 238U, natural U, natural "
+        "Sm (152Sm, 154Sm): a spherical optical model is not adequate (Kyle 12-09, 12-10, 12-11); an extrapolation test")
+
