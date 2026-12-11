@@ -72,14 +72,14 @@
         "regions": {
             "low_energy_limit_MeV": 1.28,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "E_low = 2.56 MeV (f = 0.05, X = 5%; Kyle 12-10: 40Ca allowed to ~2.5 MeV (5.12 at X = 5 %, 2.56-5.12 MeV bin 5.4 +- 0.4 %)): written from E_low / 2 = 1.28 MeV (one factor-2 bin below), used by default from E_low",
+            "limit_reason": "E_low = 2.56 MeV (f = 0.05, X = 5%; refreshed 12-11: the walk stops at 2.56 (2.56-5.12 MeV bin 4.9 +- 0.8 %, 1.28-2.56 9.5 +- 2.6 %); Kyle 12-10: ~2.5 MeV): written from E_low / 2 = 1.28 MeV (one factor-2 bin below), used by default from E_low",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "E_low_MeV": 2.56,
-                "guard_MeV": 0.36,
+                "guard_MeV": 0.356,
                 "default_use_from_MeV": 2.56,
-                "default_use_reason": "E_low = 2.56 MeV (f = 0.05, X = 5%; Kyle 12-10: 40Ca allowed to ~2.5 MeV (5.12 at X = 5 %, 2.56-5.12 MeV bin 5.4 +- 0.4 %)): written from E_low / 2 = 1.28 MeV (one factor-2 bin below), used by default from E_low",
-                "source": "diagnostics_s4/averaging/REPORT.md rev 2 (reviewed, re-checked 12-10), E_low table at f = 0.05, k = 5, X = 5 %; read +-1 factor-2 bin; refreshed 12-10 at the rebuilt head for 206Pb and natZr (elm_integral, last section)"
+                "default_use_reason": "E_low = 2.56 MeV (f = 0.05, X = 5%; refreshed 12-11: the walk stops at 2.56 (2.56-5.12 MeV bin 4.9 +- 0.8 %, 1.28-2.56 9.5 +- 2.6 %); Kyle 12-10: ~2.5 MeV): written from E_low / 2 = 1.28 MeV (one factor-2 bin below), used by default from E_low",
+                "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
@@ -90,7 +90,7 @@
         },
         "selection": {
             "default_use": true,
-            "reasons": ["low-energy default limit 2.56 MeV (E_low = 2.56 MeV (f = 0.05, X = 5%; Kyle 12-10: 40Ca allowed to ~2.5 MeV (5.12 at X = 5 %, 2.56-5.12 MeV bin 5.4 +- 0.4 %)): written from E_low / 2 = 1.28 MeV (one factor-2 bin below), used by default from E_low)"],
+            "reasons": ["low-energy default limit 2.56 MeV (E_low = 2.56 MeV (f = 0.05, X = 5%; refreshed 12-11: the walk stops at 2.56 (2.56-5.12 MeV bin 4.9 +- 0.8 %, 1.28-2.56 9.5 +- 2.6 %); Kyle 12-10: ~2.5 MeV): written from E_low / 2 = 1.28 MeV (one factor-2 bin below), used by default from E_low)"],
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [2.56, null]
@@ -187,14 +187,14 @@
         "regions": {
             "low_energy_limit_MeV": 1.28,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "E_low = 2.56 MeV (f = 0.05, X = 5%; Kyle 12-10: 40Ca allowed to ~2.5 MeV (5.12 at X = 5 %, 2.56-5.12 MeV bin 5.4 +- 0.4 %)): written from E_low / 2 = 1.28 MeV (one factor-2 bin below), used by default from E_low",
+            "limit_reason": "E_low = 2.56 MeV (f = 0.05, X = 5%; refreshed 12-11: the walk stops at 2.56 (2.56-5.12 MeV bin 4.9 +- 0.8 %, 1.28-2.56 9.5 +- 2.6 %); Kyle 12-10: ~2.5 MeV): written from E_low / 2 = 1.28 MeV (one factor-2 bin below), used by default from E_low",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "E_low_MeV": 2.56,
-                "guard_MeV": 0.36,
+                "guard_MeV": 0.356,
                 "default_use_from_MeV": 2.56,
-                "default_use_reason": "E_low = 2.56 MeV (f = 0.05, X = 5%; Kyle 12-10: 40Ca allowed to ~2.5 MeV (5.12 at X = 5 %, 2.56-5.12 MeV bin 5.4 +- 0.4 %)): written from E_low / 2 = 1.28 MeV (one factor-2 bin below), used by default from E_low",
-                "source": "diagnostics_s4/averaging/REPORT.md rev 2 (reviewed, re-checked 12-10), E_low table at f = 0.05, k = 5, X = 5 %; read +-1 factor-2 bin; refreshed 12-10 at the rebuilt head for 206Pb and natZr (elm_integral, last section)"
+                "default_use_reason": "E_low = 2.56 MeV (f = 0.05, X = 5%; refreshed 12-11: the walk stops at 2.56 (2.56-5.12 MeV bin 4.9 +- 0.8 %, 1.28-2.56 9.5 +- 2.6 %); Kyle 12-10: ~2.5 MeV): written from E_low / 2 = 1.28 MeV (one factor-2 bin below), used by default from E_low",
+                "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
@@ -205,7 +205,7 @@
         },
         "selection": {
             "default_use": true,
-            "reasons": ["low-energy default limit 2.56 MeV (E_low = 2.56 MeV (f = 0.05, X = 5%; Kyle 12-10: 40Ca allowed to ~2.5 MeV (5.12 at X = 5 %, 2.56-5.12 MeV bin 5.4 +- 0.4 %)): written from E_low / 2 = 1.28 MeV (one factor-2 bin below), used by default from E_low)"],
+            "reasons": ["low-energy default limit 2.56 MeV (E_low = 2.56 MeV (f = 0.05, X = 5%; refreshed 12-11: the walk stops at 2.56 (2.56-5.12 MeV bin 4.9 +- 0.8 %, 1.28-2.56 9.5 +- 2.6 %); Kyle 12-10: ~2.5 MeV): written from E_low / 2 = 1.28 MeV (one factor-2 bin below), used by default from E_low)"],
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [2.56, null]
@@ -301,14 +301,14 @@
         "regions": {
             "low_energy_limit_MeV": 1.28,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "E_low = 2.56 MeV (f = 0.05, X = 5%; Kyle 12-10: 40Ca allowed to ~2.5 MeV (5.12 at X = 5 %, 2.56-5.12 MeV bin 5.4 +- 0.4 %)): written from E_low / 2 = 1.28 MeV (one factor-2 bin below), used by default from E_low",
+            "limit_reason": "E_low = 2.56 MeV (f = 0.05, X = 5%; refreshed 12-11: the walk stops at 2.56 (2.56-5.12 MeV bin 4.9 +- 0.8 %, 1.28-2.56 9.5 +- 2.6 %); Kyle 12-10: ~2.5 MeV): written from E_low / 2 = 1.28 MeV (one factor-2 bin below), used by default from E_low",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "E_low_MeV": 2.56,
-                "guard_MeV": 0.36,
+                "guard_MeV": 0.356,
                 "default_use_from_MeV": 2.56,
-                "default_use_reason": "E_low = 2.56 MeV (f = 0.05, X = 5%; Kyle 12-10: 40Ca allowed to ~2.5 MeV (5.12 at X = 5 %, 2.56-5.12 MeV bin 5.4 +- 0.4 %)): written from E_low / 2 = 1.28 MeV (one factor-2 bin below), used by default from E_low",
-                "source": "diagnostics_s4/averaging/REPORT.md rev 2 (reviewed, re-checked 12-10), E_low table at f = 0.05, k = 5, X = 5 %; read +-1 factor-2 bin; refreshed 12-10 at the rebuilt head for 206Pb and natZr (elm_integral, last section)"
+                "default_use_reason": "E_low = 2.56 MeV (f = 0.05, X = 5%; refreshed 12-11: the walk stops at 2.56 (2.56-5.12 MeV bin 4.9 +- 0.8 %, 1.28-2.56 9.5 +- 2.6 %); Kyle 12-10: ~2.5 MeV): written from E_low / 2 = 1.28 MeV (one factor-2 bin below), used by default from E_low",
+                "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
@@ -319,7 +319,7 @@
         },
         "selection": {
             "default_use": true,
-            "reasons": ["low-energy default limit 2.56 MeV (E_low = 2.56 MeV (f = 0.05, X = 5%; Kyle 12-10: 40Ca allowed to ~2.5 MeV (5.12 at X = 5 %, 2.56-5.12 MeV bin 5.4 +- 0.4 %)): written from E_low / 2 = 1.28 MeV (one factor-2 bin below), used by default from E_low)"],
+            "reasons": ["low-energy default limit 2.56 MeV (E_low = 2.56 MeV (f = 0.05, X = 5%; refreshed 12-11: the walk stops at 2.56 (2.56-5.12 MeV bin 4.9 +- 0.8 %, 1.28-2.56 9.5 +- 2.6 %); Kyle 12-10: ~2.5 MeV): written from E_low / 2 = 1.28 MeV (one factor-2 bin below), used by default from E_low)"],
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [2.56, null]
@@ -359,7 +359,7 @@
         "sector": "neutron_total",
         "projectile": "neutron",
         "target": "Ca-40",
-        "notes": ["228 of 666 point(s) below 1.28 MeV removed: E_low = 2.56 MeV (f = 0.05, X = 5%; Kyle 12-10: 40Ca allowed to ~2.5 MeV (5.12 at X = 5 %, 2.56-5.12 MeV bin 5.4 +- 0.4 %)): written from E_low / 2 = 1.28 MeV (one factor-2 bin below), used by default from E_low", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "notes": ["228 of 666 point(s) below 1.28 MeV removed: E_low = 2.56 MeV (f = 0.05, X = 5%; refreshed 12-11: the walk stops at 2.56 (2.56-5.12 MeV bin 4.9 +- 0.8 %, 1.28-2.56 9.5 +- 2.6 %); Kyle 12-10: ~2.5 MeV): written from E_low / 2 = 1.28 MeV (one factor-2 bin below), used by default from E_low", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
         "error_model": "per-point = ERR-T (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-S: stat, ERR-T: total}",
         "error_roles": {
             "ERR-S": "stat",
@@ -413,14 +413,14 @@
         "regions": {
             "low_energy_limit_MeV": 1.28,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "E_low = 2.56 MeV (f = 0.05, X = 5%; Kyle 12-10: 40Ca allowed to ~2.5 MeV (5.12 at X = 5 %, 2.56-5.12 MeV bin 5.4 +- 0.4 %)): written from E_low / 2 = 1.28 MeV (one factor-2 bin below), used by default from E_low",
+            "limit_reason": "E_low = 2.56 MeV (f = 0.05, X = 5%; refreshed 12-11: the walk stops at 2.56 (2.56-5.12 MeV bin 4.9 +- 0.8 %, 1.28-2.56 9.5 +- 2.6 %); Kyle 12-10: ~2.5 MeV): written from E_low / 2 = 1.28 MeV (one factor-2 bin below), used by default from E_low",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "E_low_MeV": 2.56,
-                "guard_MeV": 0.36,
+                "guard_MeV": 0.356,
                 "default_use_from_MeV": 2.56,
-                "default_use_reason": "E_low = 2.56 MeV (f = 0.05, X = 5%; Kyle 12-10: 40Ca allowed to ~2.5 MeV (5.12 at X = 5 %, 2.56-5.12 MeV bin 5.4 +- 0.4 %)): written from E_low / 2 = 1.28 MeV (one factor-2 bin below), used by default from E_low",
-                "source": "diagnostics_s4/averaging/REPORT.md rev 2 (reviewed, re-checked 12-10), E_low table at f = 0.05, k = 5, X = 5 %; read +-1 factor-2 bin; refreshed 12-10 at the rebuilt head for 206Pb and natZr (elm_integral, last section)"
+                "default_use_reason": "E_low = 2.56 MeV (f = 0.05, X = 5%; refreshed 12-11: the walk stops at 2.56 (2.56-5.12 MeV bin 4.9 +- 0.8 %, 1.28-2.56 9.5 +- 2.6 %); Kyle 12-10: ~2.5 MeV): written from E_low / 2 = 1.28 MeV (one factor-2 bin below), used by default from E_low",
+                "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
@@ -431,7 +431,7 @@
         },
         "selection": {
             "default_use": true,
-            "reasons": ["low-energy default limit 2.56 MeV (E_low = 2.56 MeV (f = 0.05, X = 5%; Kyle 12-10: 40Ca allowed to ~2.5 MeV (5.12 at X = 5 %, 2.56-5.12 MeV bin 5.4 +- 0.4 %)): written from E_low / 2 = 1.28 MeV (one factor-2 bin below), used by default from E_low)"],
+            "reasons": ["low-energy default limit 2.56 MeV (E_low = 2.56 MeV (f = 0.05, X = 5%; refreshed 12-11: the walk stops at 2.56 (2.56-5.12 MeV bin 4.9 +- 0.8 %, 1.28-2.56 9.5 +- 2.6 %); Kyle 12-10: ~2.5 MeV): written from E_low / 2 = 1.28 MeV (one factor-2 bin below), used by default from E_low)"],
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [2.56, null]
@@ -471,7 +471,7 @@
         "sector": "neutron_total",
         "projectile": "neutron",
         "target": "Ca-40",
-        "notes": ["291 of 727 point(s) below 1.28 MeV removed: E_low = 2.56 MeV (f = 0.05, X = 5%; Kyle 12-10: 40Ca allowed to ~2.5 MeV (5.12 at X = 5 %, 2.56-5.12 MeV bin 5.4 +- 0.4 %)): written from E_low / 2 = 1.28 MeV (one factor-2 bin below), used by default from E_low", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "notes": ["291 of 727 point(s) below 1.28 MeV removed: E_low = 2.56 MeV (f = 0.05, X = 5%; refreshed 12-11: the walk stops at 2.56 (2.56-5.12 MeV bin 4.9 +- 0.8 %, 1.28-2.56 9.5 +- 2.6 %); Kyle 12-10: ~2.5 MeV): written from E_low / 2 = 1.28 MeV (one factor-2 bin below), used by default from E_low", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
         "error_model": "per-point = ERR-T (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-S: stat, ERR-T: total}",
         "error_roles": {
             "ERR-S": "stat",
@@ -525,14 +525,14 @@
         "regions": {
             "low_energy_limit_MeV": 1.28,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "E_low = 2.56 MeV (f = 0.05, X = 5%; Kyle 12-10: 40Ca allowed to ~2.5 MeV (5.12 at X = 5 %, 2.56-5.12 MeV bin 5.4 +- 0.4 %)): written from E_low / 2 = 1.28 MeV (one factor-2 bin below), used by default from E_low",
+            "limit_reason": "E_low = 2.56 MeV (f = 0.05, X = 5%; refreshed 12-11: the walk stops at 2.56 (2.56-5.12 MeV bin 4.9 +- 0.8 %, 1.28-2.56 9.5 +- 2.6 %); Kyle 12-10: ~2.5 MeV): written from E_low / 2 = 1.28 MeV (one factor-2 bin below), used by default from E_low",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "E_low_MeV": 2.56,
-                "guard_MeV": 0.36,
+                "guard_MeV": 0.356,
                 "default_use_from_MeV": 2.56,
-                "default_use_reason": "E_low = 2.56 MeV (f = 0.05, X = 5%; Kyle 12-10: 40Ca allowed to ~2.5 MeV (5.12 at X = 5 %, 2.56-5.12 MeV bin 5.4 +- 0.4 %)): written from E_low / 2 = 1.28 MeV (one factor-2 bin below), used by default from E_low",
-                "source": "diagnostics_s4/averaging/REPORT.md rev 2 (reviewed, re-checked 12-10), E_low table at f = 0.05, k = 5, X = 5 %; read +-1 factor-2 bin; refreshed 12-10 at the rebuilt head for 206Pb and natZr (elm_integral, last section)"
+                "default_use_reason": "E_low = 2.56 MeV (f = 0.05, X = 5%; refreshed 12-11: the walk stops at 2.56 (2.56-5.12 MeV bin 4.9 +- 0.8 %, 1.28-2.56 9.5 +- 2.6 %); Kyle 12-10: ~2.5 MeV): written from E_low / 2 = 1.28 MeV (one factor-2 bin below), used by default from E_low",
+                "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
@@ -543,7 +543,7 @@
         },
         "selection": {
             "default_use": true,
-            "reasons": ["low-energy default limit 2.56 MeV (E_low = 2.56 MeV (f = 0.05, X = 5%; Kyle 12-10: 40Ca allowed to ~2.5 MeV (5.12 at X = 5 %, 2.56-5.12 MeV bin 5.4 +- 0.4 %)): written from E_low / 2 = 1.28 MeV (one factor-2 bin below), used by default from E_low)"],
+            "reasons": ["low-energy default limit 2.56 MeV (E_low = 2.56 MeV (f = 0.05, X = 5%; refreshed 12-11: the walk stops at 2.56 (2.56-5.12 MeV bin 4.9 +- 0.8 %, 1.28-2.56 9.5 +- 2.6 %); Kyle 12-10: ~2.5 MeV): written from E_low / 2 = 1.28 MeV (one factor-2 bin below), used by default from E_low)"],
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [2.56, null]
@@ -623,14 +623,14 @@
         "regions": {
             "low_energy_limit_MeV": 1.28,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "E_low = 2.56 MeV (f = 0.05, X = 5%; Kyle 12-10: 40Ca allowed to ~2.5 MeV (5.12 at X = 5 %, 2.56-5.12 MeV bin 5.4 +- 0.4 %)): written from E_low / 2 = 1.28 MeV (one factor-2 bin below), used by default from E_low",
+            "limit_reason": "E_low = 2.56 MeV (f = 0.05, X = 5%; refreshed 12-11: the walk stops at 2.56 (2.56-5.12 MeV bin 4.9 +- 0.8 %, 1.28-2.56 9.5 +- 2.6 %); Kyle 12-10: ~2.5 MeV): written from E_low / 2 = 1.28 MeV (one factor-2 bin below), used by default from E_low",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "E_low_MeV": 2.56,
-                "guard_MeV": 0.36,
+                "guard_MeV": 0.356,
                 "default_use_from_MeV": 2.56,
-                "default_use_reason": "E_low = 2.56 MeV (f = 0.05, X = 5%; Kyle 12-10: 40Ca allowed to ~2.5 MeV (5.12 at X = 5 %, 2.56-5.12 MeV bin 5.4 +- 0.4 %)): written from E_low / 2 = 1.28 MeV (one factor-2 bin below), used by default from E_low",
-                "source": "diagnostics_s4/averaging/REPORT.md rev 2 (reviewed, re-checked 12-10), E_low table at f = 0.05, k = 5, X = 5 %; read +-1 factor-2 bin; refreshed 12-10 at the rebuilt head for 206Pb and natZr (elm_integral, last section)"
+                "default_use_reason": "E_low = 2.56 MeV (f = 0.05, X = 5%; refreshed 12-11: the walk stops at 2.56 (2.56-5.12 MeV bin 4.9 +- 0.8 %, 1.28-2.56 9.5 +- 2.6 %); Kyle 12-10: ~2.5 MeV): written from E_low / 2 = 1.28 MeV (one factor-2 bin below), used by default from E_low",
+                "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
@@ -641,7 +641,7 @@
         },
         "selection": {
             "default_use": true,
-            "reasons": ["low-energy default limit 2.56 MeV (E_low = 2.56 MeV (f = 0.05, X = 5%; Kyle 12-10: 40Ca allowed to ~2.5 MeV (5.12 at X = 5 %, 2.56-5.12 MeV bin 5.4 +- 0.4 %)): written from E_low / 2 = 1.28 MeV (one factor-2 bin below), used by default from E_low)"],
+            "reasons": ["low-energy default limit 2.56 MeV (E_low = 2.56 MeV (f = 0.05, X = 5%; refreshed 12-11: the walk stops at 2.56 (2.56-5.12 MeV bin 4.9 +- 0.8 %, 1.28-2.56 9.5 +- 2.6 %); Kyle 12-10: ~2.5 MeV): written from E_low / 2 = 1.28 MeV (one factor-2 bin below), used by default from E_low)"],
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [2.56, null]
@@ -742,14 +742,14 @@
         "regions": {
             "low_energy_limit_MeV": 1.28,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "E_low = 2.56 MeV (f = 0.05, X = 5%; Kyle 12-10: 40Ca allowed to ~2.5 MeV (5.12 at X = 5 %, 2.56-5.12 MeV bin 5.4 +- 0.4 %)): written from E_low / 2 = 1.28 MeV (one factor-2 bin below), used by default from E_low",
+            "limit_reason": "E_low = 2.56 MeV (f = 0.05, X = 5%; refreshed 12-11: the walk stops at 2.56 (2.56-5.12 MeV bin 4.9 +- 0.8 %, 1.28-2.56 9.5 +- 2.6 %); Kyle 12-10: ~2.5 MeV): written from E_low / 2 = 1.28 MeV (one factor-2 bin below), used by default from E_low",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "E_low_MeV": 2.56,
-                "guard_MeV": 0.36,
+                "guard_MeV": 0.356,
                 "default_use_from_MeV": 2.56,
-                "default_use_reason": "E_low = 2.56 MeV (f = 0.05, X = 5%; Kyle 12-10: 40Ca allowed to ~2.5 MeV (5.12 at X = 5 %, 2.56-5.12 MeV bin 5.4 +- 0.4 %)): written from E_low / 2 = 1.28 MeV (one factor-2 bin below), used by default from E_low",
-                "source": "diagnostics_s4/averaging/REPORT.md rev 2 (reviewed, re-checked 12-10), E_low table at f = 0.05, k = 5, X = 5 %; read +-1 factor-2 bin; refreshed 12-10 at the rebuilt head for 206Pb and natZr (elm_integral, last section)"
+                "default_use_reason": "E_low = 2.56 MeV (f = 0.05, X = 5%; refreshed 12-11: the walk stops at 2.56 (2.56-5.12 MeV bin 4.9 +- 0.8 %, 1.28-2.56 9.5 +- 2.6 %); Kyle 12-10: ~2.5 MeV): written from E_low / 2 = 1.28 MeV (one factor-2 bin below), used by default from E_low",
+                "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
@@ -760,7 +760,7 @@
         },
         "selection": {
             "default_use": true,
-            "reasons": ["low-energy default limit 2.56 MeV (E_low = 2.56 MeV (f = 0.05, X = 5%; Kyle 12-10: 40Ca allowed to ~2.5 MeV (5.12 at X = 5 %, 2.56-5.12 MeV bin 5.4 +- 0.4 %)): written from E_low / 2 = 1.28 MeV (one factor-2 bin below), used by default from E_low)"],
+            "reasons": ["low-energy default limit 2.56 MeV (E_low = 2.56 MeV (f = 0.05, X = 5%; refreshed 12-11: the walk stops at 2.56 (2.56-5.12 MeV bin 4.9 +- 0.8 %, 1.28-2.56 9.5 +- 2.6 %); Kyle 12-10: ~2.5 MeV): written from E_low / 2 = 1.28 MeV (one factor-2 bin below), used by default from E_low)"],
             "flags": ["renormalised_by_authors: Finlay et al., PRC 47, 237 (1993), p. 243: 'the mass numbers written on the container were clearly erroneous. We renormalized our transmission measurements upward by 2% to two compatible Ca measurements below 80 MeV from Oak Ridge'", "author_renormalised: Finlay 40Ca, container mass numbers 'clearly erroneous' (p. 243), renormalised +2 % to ORNL Ca by the authors (a renormalisation, not an isotopic correction); the authors' values, 3 % normalisation"],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [2.56, null]
@@ -862,14 +862,14 @@
         "regions": {
             "low_energy_limit_MeV": 1.28,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "E_low = 2.56 MeV (f = 0.05, X = 5%; Kyle 12-10: 40Ca allowed to ~2.5 MeV (5.12 at X = 5 %, 2.56-5.12 MeV bin 5.4 +- 0.4 %)): written from E_low / 2 = 1.28 MeV (one factor-2 bin below), used by default from E_low",
+            "limit_reason": "E_low = 2.56 MeV (f = 0.05, X = 5%; refreshed 12-11: the walk stops at 2.56 (2.56-5.12 MeV bin 4.9 +- 0.8 %, 1.28-2.56 9.5 +- 2.6 %); Kyle 12-10: ~2.5 MeV): written from E_low / 2 = 1.28 MeV (one factor-2 bin below), used by default from E_low",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "E_low_MeV": 2.56,
-                "guard_MeV": 0.36,
+                "guard_MeV": 0.356,
                 "default_use_from_MeV": 2.56,
-                "default_use_reason": "E_low = 2.56 MeV (f = 0.05, X = 5%; Kyle 12-10: 40Ca allowed to ~2.5 MeV (5.12 at X = 5 %, 2.56-5.12 MeV bin 5.4 +- 0.4 %)): written from E_low / 2 = 1.28 MeV (one factor-2 bin below), used by default from E_low",
-                "source": "diagnostics_s4/averaging/REPORT.md rev 2 (reviewed, re-checked 12-10), E_low table at f = 0.05, k = 5, X = 5 %; read +-1 factor-2 bin; refreshed 12-10 at the rebuilt head for 206Pb and natZr (elm_integral, last section)"
+                "default_use_reason": "E_low = 2.56 MeV (f = 0.05, X = 5%; refreshed 12-11: the walk stops at 2.56 (2.56-5.12 MeV bin 4.9 +- 0.8 %, 1.28-2.56 9.5 +- 2.6 %); Kyle 12-10: ~2.5 MeV): written from E_low / 2 = 1.28 MeV (one factor-2 bin below), used by default from E_low",
+                "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
@@ -880,7 +880,7 @@
         },
         "selection": {
             "default_use": true,
-            "reasons": ["low-energy default limit 2.56 MeV (E_low = 2.56 MeV (f = 0.05, X = 5%; Kyle 12-10: 40Ca allowed to ~2.5 MeV (5.12 at X = 5 %, 2.56-5.12 MeV bin 5.4 +- 0.4 %)): written from E_low / 2 = 1.28 MeV (one factor-2 bin below), used by default from E_low)"],
+            "reasons": ["low-energy default limit 2.56 MeV (E_low = 2.56 MeV (f = 0.05, X = 5%; refreshed 12-11: the walk stops at 2.56 (2.56-5.12 MeV bin 4.9 +- 0.8 %, 1.28-2.56 9.5 +- 2.6 %); Kyle 12-10: ~2.5 MeV): written from E_low / 2 = 1.28 MeV (one factor-2 bin below), used by default from E_low)"],
             "flags": ["isotope_coded_no_stated_composition: isotopic (EXFOR 30201001 SAMPLE: '99.9 % Ca-40' (paper Z. Phys. 200, 487 unavailable)); docs/S4_ISOTOPE_CODED_REPORT.md"],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [2.56, null]

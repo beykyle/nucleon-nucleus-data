@@ -57,14 +57,14 @@
         "regions": {
             "low_energy_limit_MeV": 1.84,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "no usable low-energy average at f = 0.05 (Harvey 12955 (0.2-0.58 MeV) lies below the guard): written from the I <= 0.3 E guard 1.84 MeV, used by default from the smooth region 3 MeV",
+            "limit_reason": "no usable low-energy average at f = 0.05 (refreshed 12-11: no populated bin (Harvey 12955, 0.2-0.58 MeV, below the guard)): written from the I <= 0.3 E guard 1.84 MeV, used by default from the smooth region 3 MeV",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "E_low_MeV": null,
                 "guard_MeV": 1.84,
                 "default_use_from_MeV": 3.0,
-                "default_use_reason": "no usable low-energy average at f = 0.05 (Harvey 12955 (0.2-0.58 MeV) lies below the guard): written from the I <= 0.3 E guard 1.84 MeV, used by default from the smooth region 3 MeV",
-                "source": "diagnostics_s4/averaging/REPORT.md rev 2 (reviewed, re-checked 12-10), E_low table at f = 0.05, k = 5, X = 5 %; read +-1 factor-2 bin; refreshed 12-10 at the rebuilt head for 206Pb and natZr (elm_integral, last section)"
+                "default_use_reason": "no usable low-energy average at f = 0.05 (refreshed 12-11: no populated bin (Harvey 12955, 0.2-0.58 MeV, below the guard)): written from the I <= 0.3 E guard 1.84 MeV, used by default from the smooth region 3 MeV",
+                "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
@@ -75,7 +75,7 @@
         },
         "selection": {
             "default_use": true,
-            "reasons": ["low-energy default limit 3 MeV (no usable low-energy average at f = 0.05 (Harvey 12955 (0.2-0.58 MeV) lies below the guard): written from the I <= 0.3 E guard 1.84 MeV, used by default from the smooth region 3 MeV)"],
+            "reasons": ["low-energy default limit 3 MeV (no usable low-energy average at f = 0.05 (refreshed 12-11: no populated bin (Harvey 12955, 0.2-0.58 MeV, below the guard)): written from the I <= 0.3 E guard 1.84 MeV, used by default from the smooth region 3 MeV)"],
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [3.0, null]

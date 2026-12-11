@@ -64,7 +64,7 @@
         },
         "natural_target": true,
         "out_of_domain": "deformed",
-        "out_of_domain_reason": "deformed target (232Th, 238U, natural U; natural Sm, ~49 % 152/154Sm): a spherical optical model is not adequate (Kyle 12-09, 12-10); an extrapolation test",
+        "out_of_domain_reason": "deformed target, a rotor (R4/2 = E(4+)/E(2+) >= 2.9 from RIPL-3, external/rotor_table.csv; a natural element with >= 10% rotor atoms): 232Th, 238U, natural U, natural Sm (152Sm, 154Sm): a spherical optical model is not adequate (Kyle 12-09, 12-10, 12-11); an extrapolation test",
         "regions": {
             "low_energy_limit_MeV": 10.0,
             "smooth_min_MeV": 10.0,

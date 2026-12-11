@@ -81,14 +81,14 @@
         "regions": {
             "low_energy_limit_MeV": 0.01,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
+            "limit_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "E_low_MeV": 0.02,
                 "guard_MeV": 0.01,
                 "default_use_from_MeV": 0.02,
-                "default_use_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
-                "source": "diagnostics_s4/averaging/REPORT.md rev 2 (reviewed, re-checked 12-10), E_low table at f = 0.05, k = 5, X = 5 %; read +-1 factor-2 bin; refreshed 12-10 at the rebuilt head for 206Pb and natZr (elm_integral, last section)"
+                "default_use_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
+                "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
@@ -100,7 +100,7 @@
         "natural_target": true,
         "selection": {
             "default_use": true,
-            "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
+            "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.02, null]
@@ -189,14 +189,14 @@
         "regions": {
             "low_energy_limit_MeV": 0.01,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
+            "limit_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "E_low_MeV": 0.02,
                 "guard_MeV": 0.01,
                 "default_use_from_MeV": 0.02,
-                "default_use_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
-                "source": "diagnostics_s4/averaging/REPORT.md rev 2 (reviewed, re-checked 12-10), E_low table at f = 0.05, k = 5, X = 5 %; read +-1 factor-2 bin; refreshed 12-10 at the rebuilt head for 206Pb and natZr (elm_integral, last section)"
+                "default_use_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
+                "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
@@ -208,7 +208,7 @@
         "natural_target": true,
         "selection": {
             "default_use": true,
-            "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
+            "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.02, null]
@@ -299,14 +299,14 @@
         "regions": {
             "low_energy_limit_MeV": 0.01,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
+            "limit_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "E_low_MeV": 0.02,
                 "guard_MeV": 0.01,
                 "default_use_from_MeV": 0.02,
-                "default_use_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
-                "source": "diagnostics_s4/averaging/REPORT.md rev 2 (reviewed, re-checked 12-10), E_low table at f = 0.05, k = 5, X = 5 %; read +-1 factor-2 bin; refreshed 12-10 at the rebuilt head for 206Pb and natZr (elm_integral, last section)"
+                "default_use_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
+                "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
@@ -318,7 +318,7 @@
         "natural_target": true,
         "selection": {
             "default_use": true,
-            "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
+            "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.02, null]
@@ -405,14 +405,14 @@
         "regions": {
             "low_energy_limit_MeV": 0.01,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
+            "limit_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "E_low_MeV": 0.02,
                 "guard_MeV": 0.01,
                 "default_use_from_MeV": 0.02,
-                "default_use_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
-                "source": "diagnostics_s4/averaging/REPORT.md rev 2 (reviewed, re-checked 12-10), E_low table at f = 0.05, k = 5, X = 5 %; read +-1 factor-2 bin; refreshed 12-10 at the rebuilt head for 206Pb and natZr (elm_integral, last section)"
+                "default_use_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
+                "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
@@ -424,7 +424,7 @@
         "natural_target": true,
         "selection": {
             "default_use": true,
-            "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
+            "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.02, null]
@@ -515,14 +515,14 @@
         "regions": {
             "low_energy_limit_MeV": 0.01,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
+            "limit_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "E_low_MeV": 0.02,
                 "guard_MeV": 0.01,
                 "default_use_from_MeV": 0.02,
-                "default_use_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
-                "source": "diagnostics_s4/averaging/REPORT.md rev 2 (reviewed, re-checked 12-10), E_low table at f = 0.05, k = 5, X = 5 %; read +-1 factor-2 bin; refreshed 12-10 at the rebuilt head for 206Pb and natZr (elm_integral, last section)"
+                "default_use_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
+                "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
@@ -534,7 +534,7 @@
         "natural_target": true,
         "selection": {
             "default_use": true,
-            "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
+            "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.02, null]
@@ -635,14 +635,14 @@
         "regions": {
             "low_energy_limit_MeV": 0.01,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
+            "limit_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "E_low_MeV": 0.02,
                 "guard_MeV": 0.01,
                 "default_use_from_MeV": 0.02,
-                "default_use_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
-                "source": "diagnostics_s4/averaging/REPORT.md rev 2 (reviewed, re-checked 12-10), E_low table at f = 0.05, k = 5, X = 5 %; read +-1 factor-2 bin; refreshed 12-10 at the rebuilt head for 206Pb and natZr (elm_integral, last section)"
+                "default_use_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
+                "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
@@ -654,7 +654,7 @@
         "natural_target": true,
         "selection": {
             "default_use": true,
-            "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
+            "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.02, null]
@@ -746,14 +746,14 @@
         "regions": {
             "low_energy_limit_MeV": 0.01,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
+            "limit_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "E_low_MeV": 0.02,
                 "guard_MeV": 0.01,
                 "default_use_from_MeV": 0.02,
-                "default_use_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
-                "source": "diagnostics_s4/averaging/REPORT.md rev 2 (reviewed, re-checked 12-10), E_low table at f = 0.05, k = 5, X = 5 %; read +-1 factor-2 bin; refreshed 12-10 at the rebuilt head for 206Pb and natZr (elm_integral, last section)"
+                "default_use_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
+                "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
@@ -765,7 +765,7 @@
         "natural_target": true,
         "selection": {
             "default_use": true,
-            "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
+            "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.02, null]
@@ -856,14 +856,14 @@
         "regions": {
             "low_energy_limit_MeV": 0.01,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
+            "limit_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "E_low_MeV": 0.02,
                 "guard_MeV": 0.01,
                 "default_use_from_MeV": 0.02,
-                "default_use_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
-                "source": "diagnostics_s4/averaging/REPORT.md rev 2 (reviewed, re-checked 12-10), E_low table at f = 0.05, k = 5, X = 5 %; read +-1 factor-2 bin; refreshed 12-10 at the rebuilt head for 206Pb and natZr (elm_integral, last section)"
+                "default_use_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
+                "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
@@ -875,7 +875,7 @@
         "natural_target": true,
         "selection": {
             "default_use": true,
-            "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
+            "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.02, null]
@@ -968,14 +968,14 @@
         "regions": {
             "low_energy_limit_MeV": 0.01,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
+            "limit_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "E_low_MeV": 0.02,
                 "guard_MeV": 0.01,
                 "default_use_from_MeV": 0.02,
-                "default_use_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
-                "source": "diagnostics_s4/averaging/REPORT.md rev 2 (reviewed, re-checked 12-10), E_low table at f = 0.05, k = 5, X = 5 %; read +-1 factor-2 bin; refreshed 12-10 at the rebuilt head for 206Pb and natZr (elm_integral, last section)"
+                "default_use_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
+                "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
@@ -987,7 +987,7 @@
         "natural_target": true,
         "selection": {
             "default_use": true,
-            "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
+            "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.02, null]
@@ -1078,14 +1078,14 @@
         "regions": {
             "low_energy_limit_MeV": 0.01,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
+            "limit_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "E_low_MeV": 0.02,
                 "guard_MeV": 0.01,
                 "default_use_from_MeV": 0.02,
-                "default_use_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
-                "source": "diagnostics_s4/averaging/REPORT.md rev 2 (reviewed, re-checked 12-10), E_low table at f = 0.05, k = 5, X = 5 %; read +-1 factor-2 bin; refreshed 12-10 at the rebuilt head for 206Pb and natZr (elm_integral, last section)"
+                "default_use_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
+                "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
@@ -1097,7 +1097,7 @@
         "natural_target": true,
         "selection": {
             "default_use": true,
-            "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
+            "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.02, null]
@@ -1188,14 +1188,14 @@
         "regions": {
             "low_energy_limit_MeV": 0.01,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
+            "limit_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "E_low_MeV": 0.02,
                 "guard_MeV": 0.01,
                 "default_use_from_MeV": 0.02,
-                "default_use_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
-                "source": "diagnostics_s4/averaging/REPORT.md rev 2 (reviewed, re-checked 12-10), E_low table at f = 0.05, k = 5, X = 5 %; read +-1 factor-2 bin; refreshed 12-10 at the rebuilt head for 206Pb and natZr (elm_integral, last section)"
+                "default_use_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
+                "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
@@ -1207,7 +1207,7 @@
         "natural_target": true,
         "selection": {
             "default_use": true,
-            "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
+            "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.02, null]
@@ -1294,14 +1294,14 @@
         "regions": {
             "low_energy_limit_MeV": 0.01,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
+            "limit_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "E_low_MeV": 0.02,
                 "guard_MeV": 0.01,
                 "default_use_from_MeV": 0.02,
-                "default_use_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
-                "source": "diagnostics_s4/averaging/REPORT.md rev 2 (reviewed, re-checked 12-10), E_low table at f = 0.05, k = 5, X = 5 %; read +-1 factor-2 bin; refreshed 12-10 at the rebuilt head for 206Pb and natZr (elm_integral, last section)"
+                "default_use_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
+                "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
@@ -1313,7 +1313,7 @@
         "natural_target": true,
         "selection": {
             "default_use": true,
-            "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
+            "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.02, null]
@@ -1400,14 +1400,14 @@
         "regions": {
             "low_energy_limit_MeV": 0.01,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
+            "limit_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "E_low_MeV": 0.02,
                 "guard_MeV": 0.01,
                 "default_use_from_MeV": 0.02,
-                "default_use_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
-                "source": "diagnostics_s4/averaging/REPORT.md rev 2 (reviewed, re-checked 12-10), E_low table at f = 0.05, k = 5, X = 5 %; read +-1 factor-2 bin; refreshed 12-10 at the rebuilt head for 206Pb and natZr (elm_integral, last section)"
+                "default_use_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
+                "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
@@ -1419,7 +1419,7 @@
         "natural_target": true,
         "selection": {
             "default_use": true,
-            "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
+            "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.02, null]
@@ -1510,14 +1510,14 @@
         "regions": {
             "low_energy_limit_MeV": 0.01,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
+            "limit_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "E_low_MeV": 0.02,
                 "guard_MeV": 0.01,
                 "default_use_from_MeV": 0.02,
-                "default_use_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
-                "source": "diagnostics_s4/averaging/REPORT.md rev 2 (reviewed, re-checked 12-10), E_low table at f = 0.05, k = 5, X = 5 %; read +-1 factor-2 bin; refreshed 12-10 at the rebuilt head for 206Pb and natZr (elm_integral, last section)"
+                "default_use_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
+                "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
@@ -1529,7 +1529,7 @@
         "natural_target": true,
         "selection": {
             "default_use": true,
-            "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
+            "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.02, null]
@@ -1622,14 +1622,14 @@
         "regions": {
             "low_energy_limit_MeV": 0.01,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
+            "limit_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "E_low_MeV": 0.02,
                 "guard_MeV": 0.01,
                 "default_use_from_MeV": 0.02,
-                "default_use_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
-                "source": "diagnostics_s4/averaging/REPORT.md rev 2 (reviewed, re-checked 12-10), E_low table at f = 0.05, k = 5, X = 5 %; read +-1 factor-2 bin; refreshed 12-10 at the rebuilt head for 206Pb and natZr (elm_integral, last section)"
+                "default_use_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
+                "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
@@ -1641,7 +1641,7 @@
         "natural_target": true,
         "selection": {
             "default_use": true,
-            "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
+            "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.02, null]
@@ -1729,14 +1729,14 @@
         "regions": {
             "low_energy_limit_MeV": 0.01,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
+            "limit_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "E_low_MeV": 0.02,
                 "guard_MeV": 0.01,
                 "default_use_from_MeV": 0.02,
-                "default_use_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
-                "source": "diagnostics_s4/averaging/REPORT.md rev 2 (reviewed, re-checked 12-10), E_low table at f = 0.05, k = 5, X = 5 %; read +-1 factor-2 bin; refreshed 12-10 at the rebuilt head for 206Pb and natZr (elm_integral, last section)"
+                "default_use_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
+                "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
@@ -1748,7 +1748,7 @@
         "natural_target": true,
         "selection": {
             "default_use": true,
-            "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
+            "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.02, null]
@@ -1853,14 +1853,14 @@
         "regions": {
             "low_energy_limit_MeV": 0.01,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
+            "limit_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "E_low_MeV": 0.02,
                 "guard_MeV": 0.01,
                 "default_use_from_MeV": 0.02,
-                "default_use_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
-                "source": "diagnostics_s4/averaging/REPORT.md rev 2 (reviewed, re-checked 12-10), E_low table at f = 0.05, k = 5, X = 5 %; read +-1 factor-2 bin; refreshed 12-10 at the rebuilt head for 206Pb and natZr (elm_integral, last section)"
+                "default_use_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
+                "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
@@ -1872,7 +1872,7 @@
         "natural_target": true,
         "selection": {
             "default_use": true,
-            "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
+            "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.02, null]
@@ -1973,14 +1973,14 @@
         "regions": {
             "low_energy_limit_MeV": 0.01,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
+            "limit_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "E_low_MeV": 0.02,
                 "guard_MeV": 0.01,
                 "default_use_from_MeV": 0.02,
-                "default_use_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
-                "source": "diagnostics_s4/averaging/REPORT.md rev 2 (reviewed, re-checked 12-10), E_low table at f = 0.05, k = 5, X = 5 %; read +-1 factor-2 bin; refreshed 12-10 at the rebuilt head for 206Pb and natZr (elm_integral, last section)"
+                "default_use_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
+                "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
@@ -1992,7 +1992,7 @@
         "natural_target": true,
         "selection": {
             "default_use": true,
-            "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
+            "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.02, null]
@@ -2083,14 +2083,14 @@
         "regions": {
             "low_energy_limit_MeV": 0.01,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
+            "limit_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "E_low_MeV": 0.02,
                 "guard_MeV": 0.01,
                 "default_use_from_MeV": 0.02,
-                "default_use_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
-                "source": "diagnostics_s4/averaging/REPORT.md rev 2 (reviewed, re-checked 12-10), E_low table at f = 0.05, k = 5, X = 5 %; read +-1 factor-2 bin; refreshed 12-10 at the rebuilt head for 206Pb and natZr (elm_integral, last section)"
+                "default_use_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
+                "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
@@ -2102,7 +2102,7 @@
         "natural_target": true,
         "selection": {
             "default_use": true,
-            "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
+            "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.02, null]
@@ -2194,14 +2194,14 @@
         "regions": {
             "low_energy_limit_MeV": 0.01,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
+            "limit_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "E_low_MeV": 0.02,
                 "guard_MeV": 0.01,
                 "default_use_from_MeV": 0.02,
-                "default_use_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
-                "source": "diagnostics_s4/averaging/REPORT.md rev 2 (reviewed, re-checked 12-10), E_low table at f = 0.05, k = 5, X = 5 %; read +-1 factor-2 bin; refreshed 12-10 at the rebuilt head for 206Pb and natZr (elm_integral, last section)"
+                "default_use_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
+                "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
@@ -2214,7 +2214,7 @@
         "natural_target": true,
         "selection": {
             "default_use": true,
-            "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
+            "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
             "flags": ["self_shielding_corrected_by_authors: EXFOR 12853001 CORRECTION: 'THE DATA WERE CORRECTED FOR DEAD-TIME, BACKGROUND AND RESONANCE SELF-SHIELDING' (Poenitz & Whalen)"],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.02, null]
@@ -2306,14 +2306,14 @@
         "regions": {
             "low_energy_limit_MeV": 0.01,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
+            "limit_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "E_low_MeV": 0.02,
                 "guard_MeV": 0.01,
                 "default_use_from_MeV": 0.02,
-                "default_use_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
-                "source": "diagnostics_s4/averaging/REPORT.md rev 2 (reviewed, re-checked 12-10), E_low table at f = 0.05, k = 5, X = 5 %; read +-1 factor-2 bin; refreshed 12-10 at the rebuilt head for 206Pb and natZr (elm_integral, last section)"
+                "default_use_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
+                "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
@@ -2326,7 +2326,7 @@
         "natural_target": true,
         "selection": {
             "default_use": true,
-            "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
+            "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
             "flags": ["self_shielding_corrected_by_authors: EXFOR 12853001 CORRECTION: 'THE DATA WERE CORRECTED FOR DEAD-TIME, BACKGROUND AND RESONANCE SELF-SHIELDING' (Poenitz & Whalen)"],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.02, null]
@@ -2417,14 +2417,14 @@
         "regions": {
             "low_energy_limit_MeV": 0.01,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
+            "limit_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "E_low_MeV": 0.02,
                 "guard_MeV": 0.01,
                 "default_use_from_MeV": 0.02,
-                "default_use_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
-                "source": "diagnostics_s4/averaging/REPORT.md rev 2 (reviewed, re-checked 12-10), E_low table at f = 0.05, k = 5, X = 5 %; read +-1 factor-2 bin; refreshed 12-10 at the rebuilt head for 206Pb and natZr (elm_integral, last section)"
+                "default_use_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
+                "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
@@ -2437,7 +2437,7 @@
         "natural_target": true,
         "selection": {
             "default_use": true,
-            "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
+            "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
             "flags": ["self_shielding_corrected_by_authors: EXFOR 12853001 CORRECTION: 'THE DATA WERE CORRECTED FOR DEAD-TIME, BACKGROUND AND RESONANCE SELF-SHIELDING' (Poenitz & Whalen)"],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.02, null]
@@ -2540,14 +2540,14 @@
         "regions": {
             "low_energy_limit_MeV": 0.01,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
+            "limit_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "E_low_MeV": 0.02,
                 "guard_MeV": 0.01,
                 "default_use_from_MeV": 0.02,
-                "default_use_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
-                "source": "diagnostics_s4/averaging/REPORT.md rev 2 (reviewed, re-checked 12-10), E_low table at f = 0.05, k = 5, X = 5 %; read +-1 factor-2 bin; refreshed 12-10 at the rebuilt head for 206Pb and natZr (elm_integral, last section)"
+                "default_use_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
+                "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
@@ -2559,7 +2559,7 @@
         "natural_target": true,
         "selection": {
             "default_use": true,
-            "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
+            "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.02, null]
@@ -2663,14 +2663,14 @@
         "regions": {
             "low_energy_limit_MeV": 0.01,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
+            "limit_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "E_low_MeV": 0.02,
                 "guard_MeV": 0.01,
                 "default_use_from_MeV": 0.02,
-                "default_use_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
-                "source": "diagnostics_s4/averaging/REPORT.md rev 2 (reviewed, re-checked 12-10), E_low table at f = 0.05, k = 5, X = 5 %; read +-1 factor-2 bin; refreshed 12-10 at the rebuilt head for 206Pb and natZr (elm_integral, last section)"
+                "default_use_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
+                "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
@@ -2682,7 +2682,7 @@
         "natural_target": true,
         "selection": {
             "default_use": true,
-            "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
+            "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.02, null]
@@ -2725,7 +2725,7 @@
         "sector": "neutron_total",
         "projectile": "neutron",
         "target": "Sn-0",
-        "notes": ["measured on a natural Sn target; kept as the natural element (composition block gives the isotopes)", "109 of 32411 point(s) above 300 MeV removed", "14 of 32302 point(s) <= 0 kept (transmission data at resonance minima; removing them would bias an energy average upward)", "692 of 32302 point(s) below 0.01 MeV removed: E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low", "relative error floor 2 % applied at 6878 of 31610 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "notes": ["measured on a natural Sn target; kept as the natural element (composition block gives the isotopes)", "109 of 32411 point(s) above 300 MeV removed", "14 of 32302 point(s) <= 0 kept (transmission data at resonance minima; removing them would bias an energy average upward)", "692 of 32302 point(s) below 0.01 MeV removed: E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low", "relative error floor 2 % applied at 6878 of 31610 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
         "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
         "error_roles": {
             "DATA-ERR": "total"
@@ -2745,7 +2745,7 @@
                 "fraction": 0.025783190066857684,
                 "kind": "shape",
                 "form": "tabulated",
-                "E_MeV": [0.011180339887498949, 0.013975424859373685, 0.017469281074217108, 0.021836601342771385, 0.02729575167846423, 0.03411968959808029, 0.04264961199760036, 0.053312014997000445, 0.06664001874625056, 0.0833000234328132, 0.1041250292910165, 0.13015628661377063, 0.1626953582672133, 0.2033691978340166, 0.2542114972925208, 0.31776437161565096, 0.3972054645195637, 0.4965068306494546, 0.6206335383118182, 0.7757919228897728, 0.969739903612216, 1.21217487951527, 1.5152185993940874, 1.8940232492426095, 2.367529061553262, 2.9594113269415776],
+                "E_MeV": [0.011180339887498949, 0.013975424859373685, 0.017469281074217108, 0.021836601342771385, 0.02729575167846423, 0.03411968959808029, 0.04264961199760036, 0.053312014997000445, 0.06664001874625056, 0.0833000234328132, 0.1041250292910165, 0.13015628661377063, 0.1626953582672133, 0.2033691978340166, 0.2542114972925208, 0.31776437161565096, 0.3972054645195637, 0.4965068306494546, 0.6206335383118182, 0.7757919228897728, 0.969739903612216, 1.21217487951527, 1.5152185993940877, 1.8940232492426095, 2.367529061553262, 2.9594113269415776],
                 "fraction_profile": [0.019619866284622735, 0.019361031518624644, 0.01996676217765043, 0.020578223495702007, 0.02118777459407832, 0.021290162368672396, 0.020972683858643745, 0.022051384909264567, 0.022716332378223493, 0.022277745940783193, 0.023431900668576887, 0.023181279847182427, 0.024768863419293217, 0.024866857688634194, 0.025164851957975166, 0.025351098376313278, 0.025442024832855778, 0.025619102196752626, 0.025783190066857684, 0.02567717287488061, 0.02526666666666667, 0.024394651384909264, 0.023203629417383, 0.013127564469914043, 0.011815014326647565, 0.010889169054441261],
                 "zero_mean": true,
                 "thickness_atoms_per_b": 0.09551098376313276,
@@ -2787,14 +2787,14 @@
         "regions": {
             "low_energy_limit_MeV": 0.01,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
+            "limit_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "E_low_MeV": 0.02,
                 "guard_MeV": 0.01,
                 "default_use_from_MeV": 0.02,
-                "default_use_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
-                "source": "diagnostics_s4/averaging/REPORT.md rev 2 (reviewed, re-checked 12-10), E_low table at f = 0.05, k = 5, X = 5 %; read +-1 factor-2 bin; refreshed 12-10 at the rebuilt head for 206Pb and natZr (elm_integral, last section)"
+                "default_use_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
+                "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
@@ -2806,7 +2806,7 @@
         "natural_target": true,
         "selection": {
             "default_use": true,
-            "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
+            "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.02, null]
@@ -2919,14 +2919,14 @@
         "regions": {
             "low_energy_limit_MeV": 0.01,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
+            "limit_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "E_low_MeV": 0.02,
                 "guard_MeV": 0.01,
                 "default_use_from_MeV": 0.02,
-                "default_use_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
-                "source": "diagnostics_s4/averaging/REPORT.md rev 2 (reviewed, re-checked 12-10), E_low table at f = 0.05, k = 5, X = 5 %; read +-1 factor-2 bin; refreshed 12-10 at the rebuilt head for 206Pb and natZr (elm_integral, last section)"
+                "default_use_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
+                "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
@@ -2938,7 +2938,7 @@
         "natural_target": true,
         "selection": {
             "default_use": true,
-            "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
+            "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.02, null]
@@ -2947,8 +2947,8 @@
             "version": 2,
             "status": "use",
             "reasons": [],
-            "core": false,
-            "core_reason": null,
+            "core": true,
+            "core_reason": "Pruitt et al. 2020 (LANSCE, EXFOR 14661): modern, well documented (shared entry normalisation, run-configuration drift modes, water term; elm_integral sections E / J), 2.5-300 MeV: natural Sn to 300 MeV with the 112Sn / 124Sn runs (same configuration): ties the isotopes to natSn",
             "group": "14661",
             "stratum": {
                 "sector": "neutron_total",
@@ -3029,14 +3029,14 @@
         "regions": {
             "low_energy_limit_MeV": 0.01,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
+            "limit_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "E_low_MeV": 0.02,
                 "guard_MeV": 0.01,
                 "default_use_from_MeV": 0.02,
-                "default_use_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
-                "source": "diagnostics_s4/averaging/REPORT.md rev 2 (reviewed, re-checked 12-10), E_low table at f = 0.05, k = 5, X = 5 %; read +-1 factor-2 bin; refreshed 12-10 at the rebuilt head for 206Pb and natZr (elm_integral, last section)"
+                "default_use_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
+                "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
@@ -3048,7 +3048,7 @@
         "natural_target": true,
         "selection": {
             "default_use": true,
-            "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
+            "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.02, null]
@@ -3140,14 +3140,14 @@
         "regions": {
             "low_energy_limit_MeV": 0.01,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
+            "limit_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "E_low_MeV": 0.02,
                 "guard_MeV": 0.01,
                 "default_use_from_MeV": 0.02,
-                "default_use_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
-                "source": "diagnostics_s4/averaging/REPORT.md rev 2 (reviewed, re-checked 12-10), E_low table at f = 0.05, k = 5, X = 5 %; read +-1 factor-2 bin; refreshed 12-10 at the rebuilt head for 206Pb and natZr (elm_integral, last section)"
+                "default_use_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
+                "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
@@ -3159,7 +3159,7 @@
         "natural_target": true,
         "selection": {
             "default_use": true,
-            "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
+            "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.02, null]
@@ -3247,14 +3247,14 @@
         "regions": {
             "low_energy_limit_MeV": 0.01,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
+            "limit_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "E_low_MeV": 0.02,
                 "guard_MeV": 0.01,
                 "default_use_from_MeV": 0.02,
-                "default_use_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
-                "source": "diagnostics_s4/averaging/REPORT.md rev 2 (reviewed, re-checked 12-10), E_low table at f = 0.05, k = 5, X = 5 %; read +-1 factor-2 bin; refreshed 12-10 at the rebuilt head for 206Pb and natZr (elm_integral, last section)"
+                "default_use_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
+                "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
@@ -3266,7 +3266,7 @@
         "natural_target": true,
         "selection": {
             "default_use": true,
-            "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
+            "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.02, null]
@@ -3354,14 +3354,14 @@
         "regions": {
             "low_energy_limit_MeV": 0.01,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
+            "limit_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "E_low_MeV": 0.02,
                 "guard_MeV": 0.01,
                 "default_use_from_MeV": 0.02,
-                "default_use_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
-                "source": "diagnostics_s4/averaging/REPORT.md rev 2 (reviewed, re-checked 12-10), E_low table at f = 0.05, k = 5, X = 5 %; read +-1 factor-2 bin; refreshed 12-10 at the rebuilt head for 206Pb and natZr (elm_integral, last section)"
+                "default_use_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
+                "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
@@ -3373,7 +3373,7 @@
         "natural_target": true,
         "selection": {
             "default_use": true,
-            "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
+            "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.02, null]
@@ -3462,14 +3462,14 @@
         "regions": {
             "low_energy_limit_MeV": 0.01,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
+            "limit_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "E_low_MeV": 0.02,
                 "guard_MeV": 0.01,
                 "default_use_from_MeV": 0.02,
-                "default_use_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
-                "source": "diagnostics_s4/averaging/REPORT.md rev 2 (reviewed, re-checked 12-10), E_low table at f = 0.05, k = 5, X = 5 %; read +-1 factor-2 bin; refreshed 12-10 at the rebuilt head for 206Pb and natZr (elm_integral, last section)"
+                "default_use_reason": "E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low",
+                "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
             },
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
@@ -3481,7 +3481,7 @@
         "natural_target": true,
         "selection": {
             "default_use": true,
-            "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
+            "reasons": ["low-energy default limit 0.02 MeV (E_low = 0.02 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged): written from E_low / 2 = 0.01 MeV (one factor-2 bin below), used by default from E_low)"],
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.02, null]

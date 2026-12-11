@@ -323,3 +323,41 @@ Kyle's go (coordinator, 12-10):
   for a corpus / sector / isotope / projectile over all energies; natC/natO/natAr count for 12C/16O/40Ar; points inside
   the default-use range; >= 5 points): 30 entries; "band" level >= 20 points: 48 entries. Listing:
   `docs/elm_integral/core_scan.md`.
+
+## Seventh agent (12-11): Kyle's 12-11 answers, E_low refresh
+
+- (a) Core is a curated, best-judgement list ("what we don't want to miss in our model"). `CORE_CRITERIA` was
+  rewritten and has no automatic threshold. `scripts/core_scan.py` (moved from build/) only lists candidates; its
+  docstring says so, and so does `docs/elm_integral/core_scan.md`.
+- (b) `PRUITT_CORE_SUBENTRIES`: Pruitt 14661 002/003/004/006/008/009/010/015 each have a reason. 014 (natC) keeps its
+  12C-evaluation reason. Never core in elm_test.
+- (c) Deformed = rotor.
+  - The rule: R4/2 ≥ `ROTOR_R42_MIN` 2.9, from `external/rotor_table.csv` (RIPL-3 levels via Nook 7a911c5;
+    `scripts/make_rotor_table.py`, `nn_corpora.rotor`).
+  - A natural element is a rotor if rotor atoms make up ≥ 10 %.
+  - `DEFORMED_TARGETS` is now built from the rule for the elm query: natural Sm only.
+  - natNi and natMo stay in elm.
+  - elm_light is not ruled (`ROTOR_RULE_CORPORA`). 12C (2.996) and 24Mg (3.012) are rotors by R4/2.
+  - Open for Kyle: the β2 target cut (42Ca, 44Ca via `spec.MAX_BETA2`; 148Sm via `elm_evaluation.EXCLUDED_TARGETS`) is
+    unchanged, although none of the three is a rotor (1.81 / 1.97 / 2.15).
+- E_low refresh (`docs/elm_integral/e_low_refresh_1211.md`).
+  - Switch `E_LOW_WRITE_CUT`, with env `NN_E_LOW_WRITE_CUT=0`, used only for the scratch build: worktree
+    `/mnt/gs21/scratch/beyerkyl/nnd-s4-elow`, data not committed.
+  - Diagnostic copy and output: `/mnt/gs21/scratch/beyerkyl/s4elow/averaging`.
+  - Table changes: 206Pb 1.28, natZr 0.64, natCa 5.12 (switch `NATCA_AT_40CA_VALUE` gives 2.56), 40Ca 2.56.
+  - A dated section was appended to the averaging REPORT.md.
+- Rebuild: `build/s4/rebuild_g.slurm fix /mnt/gs21/scratch/beyerkyl/nnd-s4-lab` (detached at the code commit).
+  - Data are rsynced into this worktree.
+  - Diff vs 0195904: `build/s4/scripts_g/diff_g.py /mnt/gs21/scratch/beyerkyl/s4h/old/data <new data>`.
+- Rebuild of every corpus.
+  - Job 22747743, code bbd3582, fixed scratch index.
+  - Suite: 482 passed, 10 skipped. jitr 8f45176 frame / kinematics: 133 passed.
+- Diff vs 0195904, every field:
+  - Removed: 1 record, Vaughn natCa 11377006 (1.3–2.1 MeV, 5 points; natCa is now written from 2.56).
+  - Written / default-use points: natCa 6898 / 4694 → 4694 / 2596; 206Pb 14592 / 8497 → 11560 / 5113;
+    natZr 32380 / 26549 → 30328 / 22285.
+  - Core: Pruitt flags only.
+  - elm_test: `out_of_domain_reason` text (the rotor rule).
+  - E_low limit_details / reason text.
+  - Float noise of ≤ 3.5e-15 relative in 17 files (kduq_evaluated*, elm / elm_light elastic, C_0 self-shielding
+    E_MeV) was NOT committed.

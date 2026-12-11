@@ -3039,8 +3039,8 @@
             "version": 2,
             "status": "use",
             "reasons": [],
-            "core": false,
-            "core_reason": null,
+            "core": true,
+            "core_reason": "Pruitt et al. 2020 (LANSCE, EXFOR 14661): modern, well documented (shared entry normalisation, run-configuration drift modes, water term; elm_integral sections E / J), 2.5-300 MeV: natural O from water to 300 MeV: fixes the water term shared with 18O (14661009)",
             "group": "14661",
             "stratum": {
                 "sector": "neutron_total",
