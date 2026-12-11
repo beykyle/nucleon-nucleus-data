@@ -424,3 +424,28 @@ Next steps:
      PYTHONPATH).
 6. Rebuild again (rebuild_h; no new TALYS expected), run the full suite and the jitr frame tests, diff against the
    step-4 data (expect none), commit, push.
+
+### Kyle 12-11 rotor-rule round finished (this agent, 12-11 afternoon)
+
+Code: 3f3dc5d (curation), 4113c32 (dependencies). Data from rebuild 22755852 (`build/s4/rebuild_h.slurm`, lab WT at
+4113c32): pytest 486 passed / 10 skipped, jitr frame tests 133 passed.
+
+- Dependencies: **x4i3 1.2.6 from PyPI** (`x4i3>=1.2.6`; uv.lock 1.2.6). Kyle's fork c54a129 is dropped: the
+  installed 1.2.6 package differs from c54a129 only in `__init__.py` PATCH 5 → 6 (the `[0:66]` row fix is at
+  exfor_section.py:256 in both; the bundled-DB URL is unused). The index is still the scratch 2025 copy through
+  `X43I_DATAPATH`. **exfor_tools dc1fbee** (PRs #18, #21). nnd does not use `reaction_string` / `str(Reaction)`.
+  Full-field diff of 22755852 against 22753363 (fork, e62761d): no record differs except the intended changes below,
+  and the list of failed parses is identical.
+- E1667: `elm.SUBENTRY_DROPS` + `elm_curate.drop_subentries` replace `MEASUREMENT_DROPS` (which dropped the 2008
+  author tables). Kept: E1667012 (42Ca), 013 (44Ca, recovered from the 016 parse failure), 014 (48Ca, was 017;
+  forward 0.700 vs 0.691 mb/sr).
+- C0132008 (42Ca IAS, 135 MeV) is a `PN_HIGH_ENERGY` add_candidate (D-6; not written).
+- 148Sm 40302010 is a reviewed `ISOTOPE_CODED` exclusion. 148Sm 10615002 uses the fallback (default use over the
+  whole set, from 0.745 MeV; 27 points, too few for the averaging method).
+- 44Ca E_low 2.94 MeV (`E_LOW_TABLE`), from the averaging diagnostic on Foster 10047103. The scratch copy
+  `/mnt/gs21/scratch/beyerkyl/s4elow/averaging` has `AVG_GROUPS` / `AVG_TAG`; output `out/analysis_44ca.json`.
+- Bane O0440002/004 (42/44Ca(p,p) 22.85 MeV, CAJaD curves, reader-only errors) are in `author_errors.DROP_FLAGGED`.
+- Dicello σ_R flags moved to O0341003 (the 40Ca subentry; O0341002 is 12C).
+- New TALYS CE caches committed: elm elastic {n_Sm_148, p_Ca_42, p_Ca_44, p_Sm_148}, proton_reaction {p_Ca_42,
+  p_Ca_44}.
+- The transform-chain refactor starts from the pushed head of this round.
