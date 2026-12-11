@@ -364,11 +364,11 @@ def test_heavy_limits_from_the_averaging_e_low_table():
     below; 40Ca to ~2.5 MeV; E_low none: written from the guard, used from the smooth region."""
     assert D.FLUCTUATION_THRESHOLD == 0.05 and D.CALIBRATION_MIN_FRACTION == 0.001
     assert not D.HEAVY_LIMIT_FROM_CALIBRATION_AVERAGING and (208, 82) not in D.DEFAULT_USE_E_RANGE_BY_TARGET
-    for t, want in (((208, 82), 1.28), ((40, 20), 2.56), ((0, 82), 0.64), ((120, 50), 0.04), ((0, 20), 5.12),
+    for t, want in (((208, 82), 1.28), ((40, 20), 2.56), ((0, 82), 0.64), ((120, 50), 0.04), ((0, 20), 2.56),
                     ((206, 82), 1.28), ((0, 40), 0.64), ((124, 50), 2.56)):  # 12-11 refresh (natCa own group)
         v, why, det = ic.low_energy_limit(t, [])
         assert det["default_use_from_MeV"] == want and v == pytest.approx(max(want / 2, D.E_FLOOR_MEV))
-    assert D.E_LOW_REFRESH_1211 and not D.NATCA_AT_40CA_VALUE and D.E_LOW_WRITE_CUT and "12-11" in D.E_LOW_TABLE_SOURCE
+    assert D.E_LOW_REFRESH_1211 and D.NATCA_AT_40CA_VALUE and D.E_LOW_WRITE_CUT and "12-11" in D.E_LOW_TABLE_SOURCE
     v, why, det = ic.low_energy_limit((88, 38), [])
     assert det["E_low_MeV"] is None and v == 0.12 and det["default_use_from_MeV"] == 3.0
 

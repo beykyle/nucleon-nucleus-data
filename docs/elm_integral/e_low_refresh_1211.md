@@ -21,7 +21,7 @@ Method: `diagnostics_s4/averaging/REPORT.md` revision 2 (reviewed, re-checked 12
 | 206Pb | 0.754 | **1.28** | none¹ | 0.64–1.28: 7.3 ± 0.7 % | up: 0.754 was the written-data start |
 | natPb | 0.64 | **0.64** | 0.64 | 0.32–0.64: 12.0 ± 2.3 % | — |
 | 40Ca | 2.56 (Kyle) | **2.56** | 5.12 | 1.28–2.56: 9.5 ± 2.6 % (2.56–5.12 passes at 4.9 ± 0.8 %) | the walk now gives Kyle's ~2.5 itself |
-| natCa | 2.56 (= 40Ca) | **5.12** | 5.12 | 2.56–5.12: 5.4 ± 0.4 % | up (own group); switch `NATCA_AT_40CA_VALUE` gives 2.56 |
+| natCa | 2.56 (= 40Ca) | **2.56** (Kyle 12-11; own group 5.12) | 5.12 | 2.56–5.12: 5.4 ± 0.4 % | applied at the 40Ca value (`NATCA_AT_40CA_VALUE = True`) |
 | 48Ca | none | **none** | none | no populated bin | — |
 | 90Zr | 0.64 | **0.64** | 0.64 | 0.32–0.64: 8.7 ± 1.6 % | — |
 | natZr | 0.471 | **0.64** | 0.64 | 0.32–0.64: 7.8 ± 2.3 % | up: 0.471 was the written-data start |

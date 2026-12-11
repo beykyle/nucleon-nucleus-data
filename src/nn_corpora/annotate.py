@@ -86,6 +86,7 @@ def block(p: dict, sector: str, target: tuple[int, int], corpus: str | None = No
         flags.append(f"value_frame_unresolved: {p['value_frame_unresolved']}")
     if sel:
         flags += list(sel.get("flags") or [])
+    flags += D.extra_flags(p["EXFORAccessionNumber"], target, corpus)  # Kyle 12-11: rotor_R42, Dicello
     return {
         "version": VERSION,
         "status": "use" if use else "excluded",

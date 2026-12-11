@@ -33,6 +33,12 @@ MARK = "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
 EXCLUDED_TARGETS: dict[tuple[int, int], str] = {
     (148, 62): "148Sm is deformed (beta2 0.142): excluded from the spherical-model ELM calibrations (2026-10-14)",
 }
+#: Kyle 12-11: the rotor rule replaces the beta2 cut (spec.ELM_DOMAIN_RULE): 148Sm (R4/2 2.15) is not a rotor and is
+#: an ELM target; the exclusion applies only under the old "beta2" rule
+
+
+if spec.ELM_DOMAIN_RULE == "rotor":
+    EXCLUDED_TARGETS.pop((148, 62), None)
 _RES = ("in the isolated-resonance region and {r} the TALYS (KD03 + compound) elastic; removed (2026-10-14). "
         "Resonance structure in sigma_tot exceeds 20 % (beyond statistics) up to ~3 MeV in 208Pb (13735002) and "
         "40Ca (10721002), which an energy-averaged optical model does not describe (docs/ELM_CALIBRATION_DATA.md)")

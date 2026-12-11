@@ -57,13 +57,36 @@ def test_routing_follows_the_rule():
     # elm_light is not ruled (light nuclei "deformed or not", Kyle 11-10): 12C and 24Mg are rotors by R4/2
     assert rotor.is_rotor((12, 6)) and rotor.is_rotor((24, 12))
     assert not any(D.corpus_of(t) == "elm_light" for t in D.DEFORMED_TARGETS)
-    # the beta2 target cut is not changed by the rule (open for Kyle): 42Ca, 44Ca, 148Sm are not rotors
+    # Kyle 12-11: the rotor rule REPLACES the beta2 cut: 42Ca, 44Ca, 148Sm (not rotors) are ELM targets
     from nn_corpora import elm_evaluation
 
+    assert spec.ELM_DOMAIN_RULE == "rotor"
     for t in ((42, 20), (44, 20), (148, 62)):
-        assert not rotor.is_rotor(t)
+        assert not rotor.is_rotor(t) and t in spec.elm_targets() and D.query_targets()[t] == "elm"
+    assert not elm_evaluation.EXCLUDED_TARGETS
+    assert set(spec.elm_targets()) == set(spec.BETA2_BY_TARGET)  # no candidate is a rotor
+    assert spec.ELM_EX_IAS[(42, 20)] == 0.0 and spec.ELM_EX_IAS[(44, 20)] == 2.779
+    assert {(42, 20), (44, 20)} <= set(spec.elm_pn_targets())
+
+
+def test_beta2_rule_switch_restores_the_cut(monkeypatch):
+    monkeypatch.setattr(spec, "ELM_DOMAIN_RULE", "beta2")
     assert (42, 20) not in spec.elm_targets() and (44, 20) not in spec.elm_targets()
-    assert (148, 62) in elm_evaluation.EXCLUDED_TARGETS
+
+
+def test_rotor_flag_in_elm_light_and_dicello_flags():
+    """Kyle 12-11: 12C and 24Mg stay in elm_light, flagged rotor_R42 (rule not applied there); Dicello 40Ca flags."""
+    for t in ((12, 6), (0, 6), (24, 12)):
+        f = [x for x in D.extra_flags("X0000002", t, "elm_light") if x.startswith("rotor_R42")]
+        assert len(f) == 1 and ("alpha-cluster" in f[0] if t[1] == 6 else "deformed" in f[0])
+    assert not D.extra_flags("X0000002", (16, 8), "elm_light") and not D.extra_flags("X0000002", (40, 20), "elm")
+    for s in ("O0253017", "O0341002"):
+        fl = D.extra_flags(s, (40, 20), "elm")
+        assert any(x.startswith("compound_elastic_check") for x in fl)
+        assert any(x.startswith("low_E_sharp_surface") for x in fl)
+    assert any("ERR-3" in x for x in D.extra_flags("O0253017", (40, 20), "elm"))
+    assert not D.extra_flags("O0341003", (0, 6), "elm")
+    assert D.NATCA_AT_40CA_VALUE and D.E_LOW_TABLE[(0, 20)][0] == 2.56
 
 
 def test_written_data_hold_no_rotor_in_elm():
@@ -74,3 +97,9 @@ def test_written_data_hold_no_rotor_in_elm():
             assert not rotor.is_rotor((int(A), Z)), (f.name, r["EXFORAccessionNumber"])
     sm = json.loads((DATA / "elm_test" / "neutron_total" / "Sm_0.json").read_text())
     assert sm and all(r["out_of_domain"] == "deformed" and "R4/2" in r["out_of_domain_reason"] for r in sm)
+    for c, sec, stem, sub, flag in (("elm_light", "neutron_total", "C_0", None, "rotor_R42"),
+                                    ("elm", "elastic_diff_xs", "Ca_40", "O0253017", "compound_elastic_check"),
+                                    ("elm", "proton_reaction", "Ca_40", "O0341002", "low_E_sharp_surface")):
+        recs = json.loads((DATA / c / sec / f"{stem}.json").read_text())
+        recs = [r for r in recs if sub is None or r["EXFORAccessionNumber"] == sub]
+        assert recs and all(any(f.startswith(flag) for f in r["curation"]["flags"]) for r in recs)

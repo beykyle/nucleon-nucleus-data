@@ -274,6 +274,9 @@ ELM_EX_IAS: dict[tuple[int, int], float] = {
     (92, 42): 3.813,
     (116, 50): 8.37419, (118, 50): 9.289, (120, 50): 10.204, (124, 50): 12.20074,
     (208, 82): 15.164,
+    # Kyle 12-11 (rotor rule): the 0+ isobaric analog in the (A, Z+1) nucleus, RIPL-3 discrete levels (ENSDF 2021 cut,
+    # Nook 7a911c5, z021.dat): 42Sc ground state 0+ (T = 1, the superallowed emitter); 44Sc 0+ at 2.779 MeV (T = 2)
+    (42, 20): 0.0, (44, 20): 2.779,
 }
 ELM_IAS_WINDOW = 0.3
 #: corpora curated and evaluated the ELM way (elm_curate, author errors, elm_evaluation, TALYS compound elastic):
@@ -324,8 +327,19 @@ def elm_light_pn_targets() -> list[tuple[int, int]]:
     return [t for t in ELM_LIGHT_TARGETS if t in ELM_LIGHT_EX_IAS]
 
 
+#: the ELM domain rule (Kyle 12-11): "rotor" (nn_corpora.rotor: not a rotor, R4/2 = E(4+)/E(2+) <
+#: elm_integral.ROTOR_R42_MIN from RIPL-3) REPLACES the beta2 cut; BETA2_BY_TARGET stays as the candidate list (its
+#: values a record only). "beta2" restores the cut (beta2 < MAX_BETA2, and elm_evaluation's 148Sm exclusion). Under the
+#: rotor rule 42Ca (R4/2 1.81), 44Ca (1.97) and 148Sm (2.15) are ELM targets
+ELM_DOMAIN_RULE = "rotor"
+
+
 def elm_targets() -> list[tuple[int, int]]:
-    """ELM elastic/Ay targets: the near-spherical subset."""
+    """ELM elastic/Ay targets: the candidates of BETA2_BY_TARGET inside the domain (ELM_DOMAIN_RULE)."""
+    if ELM_DOMAIN_RULE == "rotor":
+        from . import rotor
+
+        return [t for t in BETA2_BY_TARGET if not rotor.is_rotor(t)]
     return [t for t, beta2 in BETA2_BY_TARGET.items() if beta2 < MAX_BETA2]
 
 

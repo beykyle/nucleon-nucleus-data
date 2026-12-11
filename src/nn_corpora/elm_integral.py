@@ -212,8 +212,9 @@ def query_targets() -> dict[tuple[int, int], str]:
     """{(A, Z): role} for the forward queries: every ELM and ELM-light isotope (the beta2-excluded ones too, to record
     them) and the natural element of each."""
     out: dict[tuple[int, int], str] = {}
-    for t, beta2 in spec.BETA2_BY_TARGET.items():
-        out[t] = "elm" if beta2 < spec.MAX_BETA2 else "excluded: beta2 >= 0.16 (not an ELM target)"
+    inside = set(spec.elm_targets())
+    for t in spec.BETA2_BY_TARGET:
+        out[t] = "elm" if t in inside else f"excluded: outside the ELM domain (spec.ELM_DOMAIN_RULE {spec.ELM_DOMAIN_RULE})"
     for t in spec.ELM_LIGHT_TARGETS:
         out[t] = "elm_light"
     for (_, Z) in list(out):
@@ -1683,8 +1684,9 @@ if PRUITT_CORE:
 #: 2.9 is "about 3": the ELM-family elements have nothing between 2.64 (22Ne) and 2.996 (12C); 152Sm 3.009, 154Sm
 #: 3.255, 232Th 3.284, 238U 3.303 are rotors; the heavy elm isotopes all have R4/2 <= 2.53 (130Ba, 0.1 % of natBa).
 #: Replaces the hand list DEFORMED_TARGETS (natSm, justified by beta2 ~0.3) for the elm query; the beta2 cut that
-#: defines the ELM target list (spec.MAX_BETA2: 42Ca, 44Ca; elm_evaluation.EXCLUDED_TARGETS: 148Sm) is NOT changed
-#: here (those three are not rotors: R4/2 1.81, 1.97, 2.15; open for Kyle)
+#: defined the ELM target list (spec.MAX_BETA2: 42Ca, 44Ca; elm_evaluation.EXCLUDED_TARGETS: 148Sm) is REPLACED by
+#: this rule too (Kyle 12-11; spec.ELM_DOMAIN_RULE): those three are not rotors (R4/2 1.81, 1.97, 2.15) and are ELM
+#: targets
 ROTOR_R42_MIN = 2.9
 #: a natural element is a rotor if rotor isotopes make up at least this atom fraction (natSm: 152Sm + 154Sm 49.5 %);
 #: every other natural element of the elm query has none
@@ -1722,7 +1724,7 @@ E_LOW_WRITE_CUT = _os.environ.get("NN_E_LOW_WRITE_CUT", "1") != "0"
 #: at 2.56 (2.56-5.12 MeV bin 4.9 +- 0.8 %, natural Ca no longer pooled with it; Kyle: ~2.5 MeV). Read every value +-1 factor-2 bin
 E_LOW_REFRESH_1211 = True
 #: natural Ca at the 40Ca value (Kyle's ~2.5 MeV allowance carried over) instead of its own refreshed 5.12
-NATCA_AT_40CA_VALUE = False
+NATCA_AT_40CA_VALUE = True  # Kyle 12-11: natural Ca at 2.56 MeV (its own group gives 5.12)
 if E_LOW_REFRESH_1211:
     E_LOW_TABLE.update({
         (208, 82): (1.28, 0.322, "refreshed 12-11 (all points to the floor): unchanged"),
@@ -1751,3 +1753,48 @@ if E_LOW_REFRESH_1211:
     E_LOW_TABLE_SOURCE = ("diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head "
                           "(build with every point to the floor; f = 0.05, k = 5, X = 5 %; "
                           "docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin")
+
+
+# -- Kyle 12-11 (second set): rotor flag in elm_light, Dicello 40Ca flags --------------------------------------------
+#: elm_light keeps its rotors (the rule is not applied there: light nuclei "deformed or not", Kyle 11-10 and 12-11);
+#: their records carry the flag "rotor_R42: <R4/2> (<note>)" (curation.flags), the natural element by its dominant
+#: isotope (spec.ELM_LIGHT_NATURAL)
+ROTOR_FLAG_ELM_LIGHT = True
+ROTOR_FLAG_NOTES: dict[tuple[int, int], str] = {
+    (12, 6): "12C: alpha-cluster structure (oblate ground-state band; R4/2 from the broad 4+ at 13.3 MeV)",
+    (24, 12): "24Mg: deformed (prolate ground-state rotational band)",
+}
+_DICELLO_CE = ("compound_elastic_check: Dicello et al. 40Ca(p,p) 10-22 MeV (PRC 4, 1130): compound elastic likely "
+               "important below ~16 MeV (the (p,n) threshold, per the paper); TALYS defaults do not explain the "
+               "enhanced backward angles (Kyle 12-11): recheck the compound elastic beyond TALYS defaults")
+_DICELLO_SURF = ("low_E_sharp_surface: the authors' fits (PRC 4, 1130; sigma_R companion PRC 2, 488) need a sharper "
+                 "surface at low energy (a ~0.3-0.4 fm in the low-energy bin, ~0.5 fm higher), consistent with "
+                 "microscopic potentials; a candidate form test (energy-dependent surface diffuseness); revisit how the "
+                 "ELM posterior describes this set (Kyle 12-11)")
+#: ERR-3 of Dicello O0253 (documented, no numeric change): 25 % of the C/O forward-angle correction, applied below 30 deg
+#: lab where the C/O peaks are unresolved, is part of the authors' relative errors; EXFOR's re-digitised O0253017 carries
+#: only ERR-1 2 % / ERR-2 5 % / ERR-DIG 3 %. The correction is estimated at <~ 1 %, so its uncertainty is ~0.1-0.3 % of
+#: sigma: negligible (Kyle 12-11)
+DICELLO_ERR3_NOTE = ("ERR-3 (25 % of the C/O forward-angle correction, < 30 deg lab) is part of the authors' relative "
+                     "errors, not in EXFOR's O0253017 (ERR-1 2 %, ERR-2 5 %, ERR-DIG 3 %); correction <~ 1 %, so "
+                     "~0.1-0.3 % of sigma: negligible, no numeric change (Kyle 12-11)")
+#: subentry -> flags (curation.flags). O0341002 is the 40Ca sigma_R companion; O0341003 (natC) is not flagged
+CURATION_FLAGS: dict[str, list[str]] = {
+    "O0253017": [_DICELLO_CE, _DICELLO_SURF, "ERR-3 note: " + DICELLO_ERR3_NOTE],
+    "O0341002": [_DICELLO_CE, _DICELLO_SURF],
+}
+
+
+def extra_flags(subentry: str, target: tuple[int, int], corpus: str | None) -> list[str]:
+    """Flags added to curation.flags: CURATION_FLAGS by subentry; rotor_R42 for elm_light rotors."""
+    out = list(CURATION_FLAGS.get(str(subentry)[:8], []))
+    if ROTOR_FLAG_ELM_LIGHT and corpus == "elm_light":
+        t = tuple(target)
+        if t[0] == 0:
+            t = spec.ELM_LIGHT_NATURAL.get(t, (None, None))[0] or t
+        from . import rotor
+
+        if t[0] and rotor.is_rotor(t):
+            out.append(f"rotor_R42: {rotor.r42(t):.3f} ({ROTOR_FLAG_NOTES.get(t, 'rotor by R4/2')}; the rotor rule is "
+                       "not applied to elm_light)")
+    return out
