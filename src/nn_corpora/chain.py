@@ -63,12 +63,14 @@ INDEX_FIELDS = ("removed", "order", "idx")
 
 
 def runs(idx) -> str:
-    """"0-3,7,9-10" for [0, 1, 2, 3, 7, 9, 10]: ascending runs of consecutive indices, in the list's order."""
+    """"0-3,7,9-10" for [0, 1, 2, 3, 7, 9, 10]: runs of consecutive indices, in the list's order; a descending run
+    is written high-low ("5-2" for [5, 4, 3, 2])."""
     out, idx = [], [int(i) for i in idx]
     k = 0
     while k < len(idx):
         j = k
-        while j + 1 < len(idx) and idx[j + 1] == idx[j] + 1:
+        step = idx[k + 1] - idx[k] if k + 1 < len(idx) and abs(idx[k + 1] - idx[k]) == 1 else 0
+        while step and j + 1 < len(idx) and idx[j + 1] == idx[j] + step:
             j += 1
         out.append(str(idx[k]) if j == k else f"{idx[k]}-{idx[j]}")
         k = j + 1
@@ -79,7 +81,8 @@ def unruns(text: str) -> list[int]:
     out = []
     for part in filter(None, text.split(",")):
         a, _, b = part.partition("-")
-        out += list(range(int(a), int(b or a) + 1))
+        a, b = int(a), int(b or a)
+        out += list(range(a, b + 1)) if a <= b else list(range(a, b - 1, -1))
     return out
 
 

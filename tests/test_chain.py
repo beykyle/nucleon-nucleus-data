@@ -187,7 +187,7 @@ def test_combine_replace_keeps_norm_and_other_arrays():
     del C.READERS["test"]
 
 
-@pytest.mark.parametrize("idx", [[], [5], [0, 1, 2, 3, 7, 9, 10], [3, 2, 1], list(range(801, 2047))])
+@pytest.mark.parametrize("idx", [[], [5], [0, 1, 2, 3, 7, 9, 10], [3, 2, 1], [5, 4, 3, 7, 8, 9, 1], list(range(801, 2047)), list(range(2579, -1, -1))])
 def test_index_runs_round_trip(idx):
     assert C.unruns(C.runs(idx)) == idx
 
@@ -196,3 +196,7 @@ def test_index_fields_written_as_runs():
     d = C.Window(lo=2.0, removed=list(range(10)) + [12]).to_dict()
     assert d["removed"] == "0-9,12"
     assert C.Step.from_dict(d).removed == list(range(10)) + [12]
+
+
+def test_descending_runs():
+    assert C.runs([5, 4, 3, 2, 9, 10]) == "5-2,9-10"
