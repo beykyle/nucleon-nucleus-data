@@ -6,7 +6,7 @@ EXFOR X4-2025-12-31; exfor_tools 1.4.dev7+gecb8ac72e (from /mnt/ffs24/home/beyer
 
 | target | nn | pp | nAy | pAy | pn | σtot | σR |
 |---|---|---|---|---|---|---|---|
-| C_12 | 757/8427 | 297/5717 | 151/1211 | 89/2329 | — | — | — |
+| C_12 | 765/8548 | 297/5717 | 151/1211 | 89/2329 | — | — | — |
 | C_14 | — | 1/21 | — | 15/210 | 8/85 | — | — |
 | O_16 | 114/2040 | 223/2515 | 14/161 | 29/763 | — | — | — |
 | O_18 | 43/484 | 14/236 | — | — | — | — | — |
@@ -21,8 +21,8 @@ EXFOR X4-2025-12-31; exfor_tools 1.4.dev7+gecb8ac72e (from /mnt/ffs24/home/beyer
 
 elm_light/elastic_diff_xs
   targets                12
-  measurements           4665
-  data points            48952
+  measurements           4673
+  data points            49073
   excluded
     dXS/dA O0553: ratio to Rutherford does not go to 1 at low angle
     dXS/dRuth E0120: no uncertainties
@@ -463,16 +463,8 @@ elm_light/elastic_diff_xs
     13946002 (C_12 155.0): Osborne, Brady & Romero, PRC 70, 054613 (2004), 12C 65-185 MeV: resolution 2.5-4.5 MeV does not resolve the 4.44 MeV 2+; its contribution estimated with DWUCK4 (< 1 %; Kyle: no model-corrected inelastic)
     13946002 (C_12 185.0): Osborne, Brady & Romero, PRC 70, 054613 (2004), 12C 65-185 MeV: resolution 2.5-4.5 MeV does not resolve the 4.44 MeV 2+; its contribution estimated with DWUCK4 (< 1 %; Kyle: no model-corrected inelastic)
     20492005 (C_12 2.24): C_12 n elastic_diff_xs 2.24 MeV: within 3 % of 20502002 at 2.26 MeV, which is kept
-    22160005 (C_12 28.2): same data as 22160002 (12C, 28.2 MeV), which has more angles
     22189002 (C_12 14.13): same data as 22284003 (12C, 14.1 MeV), which has more angles
     22480007 (C_12 75.0): Baba et al., JNST 39 Suppl. 2, 204 (2002); Ibaraki et al., NIM A 446, 536 (2000), TIARA 55-75 MeV: energy resolution not enough to separate elastic from inelastic; corrected with factors from the LA150 evaluation (as Hjort) (12C 75 MeV)
-    22544002 (C_12 8.0): same data as 20559003 (12C, 10-11 MeV), at every energy
-    22544002 (C_12 8.5): same data as 20559003 (12C, 10-11 MeV), at every energy
-    22544002 (C_12 9.0): same data as 20559003 (12C, 10-11 MeV), at every energy
-    22544002 (C_12 9.5): same data as 20559003 (12C, 10-11 MeV), at every energy
-    22544002 (C_12 10.0): same data as 20559003 (12C, 10-11 MeV), at every energy
-    22544002 (C_12 10.5): same data as 20559003 (12C, 10-11 MeV), at every energy
-    22544002 (C_12 11.0): same data as 20559003 (12C, 10-11 MeV), at every energy
     22847002 (C_12 96.0): dropped for now: C_12 n elastic_diff_xs: errors below the authors' own EXFOR error at 22 of 22 angles
     23030002 (C_12 94.8): only 1 distinct angles
     10859002 (O_16 10.207): O_16 n elastic_diff_xs 10.207 MeV: within 3 % of 22113003 at 10.159 MeV, which is kept
@@ -1385,7 +1377,7 @@ elm_light/charge_exchange
 
 ## same target/projectile/sector/energy, different EXFOR entries
 
-  (8953 further pairs judged distinct: elm_light.near_duplicates)
+  (8969 further pairs judged distinct: elm_light.near_duplicates)
 
 ## (p,n) records whose final state is not tabulated within 50 keV of the IAS
 
@@ -1398,4 +1390,4 @@ elm_light/charge_exchange
 
   none
 
-5184 records; 0 likely-duplicate pairs to review
+5192 records; 0 likely-duplicate pairs to review

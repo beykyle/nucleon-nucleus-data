@@ -214,13 +214,12 @@
         ],
         "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, As 12191007 (Pb-208): 20.31,30.41,40.50,50.54,...,90.52 deg; not consistent with a CM conversion for A=208. [EXFOR text]",
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "12191",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -599,13 +598,12 @@
         ],
         "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, As 12191007 (Pb-208): 20.31,30.41,40.50,50.54,...,90.52 deg; not consistent with a CM conversion for A=208. [EXFOR text]",
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "12191",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -1284,13 +1282,12 @@
         ],
         "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, As 12191007 (Pb-208): 20.31,30.41,40.50,50.54,...,90.52 deg; not consistent with a CM conversion for A=208. [EXFOR text]",
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "12191",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -1516,13 +1513,12 @@
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "20839",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -1746,13 +1742,12 @@
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "20801",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -2048,13 +2043,12 @@
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "12903",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -2377,13 +2371,12 @@
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "12903",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -2706,13 +2699,12 @@
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "12903",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -3071,13 +3063,12 @@
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "12903",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -3472,13 +3463,12 @@
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "12903",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -3891,13 +3881,12 @@
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "12903",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -4121,13 +4110,12 @@
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "10871",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -4540,13 +4528,12 @@
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "12903",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -4887,13 +4874,12 @@
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "13531",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -5153,13 +5139,12 @@
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "10871",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -5491,13 +5476,12 @@
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "13635",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -5775,13 +5759,12 @@
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "10871",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -5984,13 +5967,12 @@
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "O0552",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -6322,13 +6304,12 @@
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "13685",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -6685,13 +6666,12 @@
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "C0893",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -7037,13 +7017,12 @@
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "13685",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -7276,13 +7255,12 @@
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "10871",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -7740,13 +7718,12 @@
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "12865",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -7788,7 +7765,6 @@
                 57.77,
                 60.28,
                 62.78,
-                63.92,
                 65.29,
                 67.8,
                 72.81,
@@ -7849,7 +7825,6 @@
                 0.3201210207491434,
                 0.26098032454209635,
                 0.23755235383453965,
-                0.27062446623074715,
                 0.24634135922627615,
                 0.28798872251730445,
                 0.37694477809757765,
@@ -7910,7 +7885,6 @@
                 0.0070426625,
                 0.0054805868,
                 0.0049885994,
-                0.0056831138,
                 0.0051731685,
                 0.0060477632,
                 0.0079158403,
@@ -7972,7 +7946,6 @@
                 0.0070426625,
                 0.0054805868,
                 0.0049885994,
-                0.0056831138,
                 0.0051731685,
                 0.0060477632,
                 0.0079158403,
@@ -8033,7 +8006,6 @@
                 0.3201210208,
                 0.2609803246,
                 0.2375523539,
-                0.2706244663,
                 0.2463413593,
                 0.2879887226,
                 0.3769447782,
@@ -8094,7 +8066,6 @@
                 5.0856615900166865e-11,
                 5.7903619841483816e-11,
                 6.546036245735133e-11,
-                6.925282640145518e-11,
                 7.37238700095445e-11,
                 8.26955551453646e-11,
                 1.024223617963039e-10,
@@ -8155,7 +8126,6 @@
                 1.5886684283672903e-10,
                 2.2186967515743453e-10,
                 2.7556183461312916e-10,
-                2.5590009413518864e-10,
                 2.992752423670843e-10,
                 2.8714858831546686e-10,
                 2.7171715253728884e-10,
@@ -8216,7 +8186,6 @@
                 0.3017090782814472,
                 0.2510734358508289,
                 0.24418278647658753,
-                0.2517367214849231,
                 0.2726754991733111,
                 0.32515772422538985,
                 0.4269380945708921,
@@ -8277,7 +8246,6 @@
                 1.6856176880672322e-10,
                 2.3062423806509855e-10,
                 2.68079349088875e-10,
-                2.7510021578477906e-10,
                 2.703721831739859e-10,
                 2.5432443698628685e-10,
                 2.3989979600964584e-10,
@@ -8338,7 +8306,6 @@
                 0.0070426625,
                 0.0054805868,
                 0.0049885994,
-                0.0056831138,
                 0.0051731685,
                 0.0060477632,
                 0.0079158403,
@@ -8390,23 +8357,23 @@
             "frame of the values checked (12-10): values in the CM frame per O0287_PRC10_307.pdf; EXFOR (Clark collection); build/s4/scripts_g/clark_grid.py (medium confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)",
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
-            "relative error floor 2 % applied at 1 of 59 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)",
+            "removed 1 point(s) at 63.92 deg (ELM calibration evaluation): EXFOR FLAG 1 on this point (compiler: the angle should be 69.32 deg; B. Clark: no misprint); off the paper's 2.5-deg lab grid in both frames and ~12 % (~5 sigma) above its neighbours: removed (review G)",
+            "relative error floor 2 % applied at 1 of 58 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "O0287",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
                 "energy_bands": {
-                    "10-30": 59
+                    "10-30": 58
                 },
                 "energy_band_majority": "10-30"
             },
@@ -8850,13 +8817,12 @@
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "12865",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -9314,13 +9280,12 @@
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "12865",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -9969,13 +9934,12 @@
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "O0287",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -10321,13 +10285,12 @@
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "10871",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -10986,13 +10949,12 @@
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "O0287",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -11387,13 +11349,12 @@
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "12701",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -11567,7 +11528,7 @@
                 0.02631191273099998,
                 0.024276451548000004,
                 0.019126229846999996,
-                0.1674903086719201,
+                0.16749030867191952,
                 0.013134587324999995,
                 0.011192601614999997,
                 0.010897346307000002,
@@ -11582,14 +11543,14 @@
                 0.009251658233999996,
                 0.008126696642999998,
                 0.005576254746,
-                0.0047924363310000015,
+                0.004792436331000001,
                 0.0040255624709999984,
                 0.004438262423100002,
                 0.005431181461200002,
                 0.006660277318200001,
                 0.008042451063899999,
                 0.008347171749000003,
-                0.009239044989900006,
+                0.009239044989900004,
                 0.009180514879000004,
                 0.0077068273204999975,
                 0.006344225524800002,
@@ -11597,7 +11558,7 @@
                 0.003542583836399999,
                 0.0028870580764999995,
                 0.0030526398878999994,
-                0.0037395936816000015,
+                0.0037395936816000007,
                 0.0047569310460000005,
                 0.006066661817399998,
                 0.006745053188399999,
@@ -11612,7 +11573,7 @@
                 0.002689960861,
                 0.0026272835105000006,
                 0.0032768329749999995,
-                0.0037110257898,
+                0.0037110257897999994,
                 0.004221303278400001,
                 0.0045678002256,
                 0.004609822344000001,
@@ -11620,7 +11581,7 @@
                 0.0039656547273,
                 0.0033176577710999997,
                 0.0030521606720000007,
-                0.0026850669286000006,
+                0.0026850669286,
                 0.00227608917,
                 0.0022316687406,
                 0.0023527348499999996,
@@ -12012,7 +11973,7 @@
                 0.02631191273099998,
                 0.024276451548000004,
                 0.019126229846999996,
-                0.1674903086719201,
+                0.16749030867191952,
                 0.013134587324999995,
                 0.011192601614999997,
                 0.010897346307000002,
@@ -12027,14 +11988,14 @@
                 0.009251658233999996,
                 0.008126696642999998,
                 0.005576254746,
-                0.0047924363310000015,
+                0.004792436331000001,
                 0.0040255624709999984,
                 0.004438262423100002,
                 0.005431181461200002,
                 0.006660277318200001,
                 0.008042451063899999,
                 0.008347171749000003,
-                0.009239044989900006,
+                0.009239044989900004,
                 0.009180514879000004,
                 0.0077068273204999975,
                 0.006344225524800002,
@@ -12042,7 +12003,7 @@
                 0.003542583836399999,
                 0.0028870580764999995,
                 0.0030526398878999994,
-                0.0037395936816000015,
+                0.0037395936816000007,
                 0.0047569310460000005,
                 0.006066661817399998,
                 0.006745053188399999,
@@ -12057,7 +12018,7 @@
                 0.002689960861,
                 0.0026272835105000006,
                 0.0032768329749999995,
-                0.0037110257898,
+                0.0037110257897999994,
                 0.004221303278400001,
                 0.0045678002256,
                 0.004609822344000001,
@@ -12065,7 +12026,7 @@
                 0.0039656547273,
                 0.0033176577710999997,
                 0.0030521606720000007,
-                0.0026850669286000006,
+                0.0026850669286,
                 0.00227608917,
                 0.0022316687406,
                 0.0023527348499999996,
@@ -12097,13 +12058,12 @@
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "O0142",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -12772,13 +12732,12 @@
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "O0287",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -13507,13 +13466,12 @@
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "O0157",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -14142,13 +14100,12 @@
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "O0287",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -14544,13 +14501,12 @@
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "12701",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -15323,13 +15279,12 @@
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "O0208",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -15998,13 +15953,12 @@
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "O0287",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -16683,13 +16637,12 @@
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "O0287",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -17021,13 +16974,12 @@
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "O0788",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -17507,13 +17459,12 @@
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "O0211",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -17638,13 +17589,12 @@
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "13946",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -18211,13 +18161,12 @@
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "E1201",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -18342,13 +18291,12 @@
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "13946",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -18994,13 +18942,12 @@
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "T0101",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -19125,13 +19072,12 @@
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "13946",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -19256,13 +19202,12 @@
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "13946",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -19652,13 +19597,12 @@
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "22987",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -19783,13 +19727,12 @@
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "13946",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -20575,13 +20518,12 @@
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "T0101",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -20706,13 +20648,12 @@
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "13946",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -20837,13 +20778,12 @@
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "13946",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -21291,13 +21231,12 @@
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "O0302",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -22053,13 +21992,12 @@
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "T0101",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -22571,13 +22509,12 @@
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "T0101",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -22693,13 +22630,12 @@
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "13946",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -22913,13 +22849,12 @@
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "O0287",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",

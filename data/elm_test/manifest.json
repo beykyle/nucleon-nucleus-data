@@ -9,35 +9,48 @@
         "neutron_total": {
             "composition_kinds": {
                 "isotopic": 6,
-                "natural": 3
+                "natural": 9
             },
             "core_records": 0,
             "curation_status": {
-                "use": 9
+                "use": 15
             },
-            "data_points": 1124,
+            "data_points": 2631,
             "default_use": {
-                "True": 9
+                "True": 15
             },
             "entries": [
+                "10007",
                 "10047",
                 "10279",
                 "10280",
+                "11320",
+                "11733",
+                "13587",
                 "13753",
                 "14825",
+                "20418",
                 "21103"
             ],
-            "groups": 6,
+            "groups": 11,
             "isotopes_in_samples": [
+                "62-144",
+                "62-147",
+                "62-148",
+                "62-149",
+                "62-150",
+                "62-152",
+                "62-154",
                 "90-232",
                 "92-235",
                 "92-238"
             ],
-            "measurements": 9,
+            "measurements": 15,
             "out_of_domain": {
-                "deformed": 9
+                "deformed": 15
             },
             "targets": [
+                "Sm-0",
                 "Th-232",
                 "U-0",
                 "U-238"

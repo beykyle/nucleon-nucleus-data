@@ -92,13 +92,12 @@
             "default_use_e_range_MeV": [3.0, null]
         },
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "excluded",
             "reasons": ["144Sm Macklin 1993 thick reprocessed Sm2O3 sample: the oxygen (1.5 O / Sm) appears not subtracted (inference: 16O 434 keV resonance at full size in the companion runs; +4.6-6.2 b over the thin run 13587007 ~ 1.5 sigma(16O)); not usable without an oxygen subtraction (G; Kyle 12-10: drop)", "low-energy default limit 3 MeV (no usable low-energy average at f = 0.05 (top bin fails at 21 %: the Macklin sets need curation (G)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV)"],
             "core": false,
             "core_reason": null,
             "group": "13587",
-            "group_kind": "norm_group",
             "stratum": {
                 "sector": "neutron_total",
                 "a_tier": "heavy",
@@ -203,13 +202,12 @@
             "default_use_e_range_MeV": [3.0, null]
         },
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "excluded",
             "reasons": ["144Sm Macklin 1993 thin capture disk (0.00161 atoms/b): per-point errors ~100 %, below 0.2 MeV only, in resolved resonances (averaging REPORT: E_low none) (G; Kyle 12-10: drop)", "low-energy default limit 3 MeV (no usable low-energy average at f = 0.05 (top bin fails at 21 %: the Macklin sets need curation (G)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV)"],
             "core": false,
             "core_reason": null,
             "group": "13587",
-            "group_kind": "norm_group",
             "stratum": {
                 "sector": "neutron_total",
                 "a_tier": "heavy",
@@ -314,13 +312,12 @@
             "default_use_e_range_MeV": [3.0, null]
         },
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "excluded",
             "reasons": ["144Sm Macklin 1993 thick Sm2O3 run: 4.6-6.2 b above 13587007 at 20-190 keV (ratio 0.94 -> 0.57), the 16O resonances at 0.434, 1.0, 1.31 MeV present: oxygen not subtracted (inference); EXFOR 96.47 % vs the paper's compensated 99.61 % (G; Kyle 12-10: drop)", "low-energy default limit 3 MeV (no usable low-energy average at f = 0.05 (top bin fails at 21 %: the Macklin sets need curation (G)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV)"],
             "core": false,
             "core_reason": null,
             "group": "13587",
-            "group_kind": "norm_group",
             "stratum": {
                 "sector": "neutron_total",
                 "a_tier": "heavy",
@@ -368,7 +365,7 @@
                 "fraction": 0.005107733800000001,
                 "kind": "shape",
                 "form": "tabulated",
-                "E_MeV": [0.014546740227624881, 0.018183425284531103, 0.022729281605663877, 0.028411602007079848, 0.03551450250884981, 0.044393128136062256, 0.055491410170077825, 0.06936426271259728, 0.0867053283907466, 0.10838166048843326, 0.13547707561054156, 0.16934634451317696, 0.2116829306414712, 0.264603663301839, 0.3307545791272988, 0.41344322390912347, 0.5168040298864043, 0.6460050373580054, 0.8075062966975067, 1.0093828708718833, 1.2617285885898541, 1.5771607357373179, 1.9714509196716474, 2.4643136495895592, 3.080392061986949],
+                "E_MeV": [0.014546740227624881, 0.018183425284531103, 0.022729281605663877, 0.028411602007079848, 0.03551450250884981, 0.044393128136062256, 0.055491410170077825, 0.06936426271259728, 0.0867053283907466, 0.10838166048843326, 0.13547707561054156, 0.16934634451317696, 0.2116829306414712, 0.264603663301839, 0.3307545791272988, 0.41344322390912347, 0.5168040298864043, 0.6460050373580054, 0.8075062966975067, 1.0093828708718833, 1.2617285885898541, 1.5771607357373179, 1.9714509196716472, 2.464313649589559, 3.080392061986949],
                 "fraction_profile": [0.004255869000000001, 0.0037615276000000004, 0.0039790544, 0.0029420016000000007, 0.0025352789999999997, 0.00243375728, 0.0026606955, 0.0031692024000000004, 0.002920166, 0.0026836505200000006, 0.00254091756, 0.0029211334, 0.0029610732000000003, 0.0028169306, 0.0029916154, 0.005107733800000001, 0.0033661374, 0.0029461476000000003, 0.0028331000000000003, 0.0038286928000000006, 0.0032092804000000003, 0.0028986068000000005, 0.001593523392, 0.0014388693, 0.00150972444],
                 "zero_mean": true,
                 "thickness_atoms_per_b": 0.00691,
@@ -425,13 +422,12 @@
             "default_use_e_range_MeV": [3.0, null]
         },
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "excluded",
             "reasons": ["144Sm Macklin 1993 thick Sm2O3 run: as 13587008, and 13 b at 10-23 MeV against 5.1 b at 14.2 MeV (40302009): unreliable above ~3 MeV (G; Kyle 12-10: drop)", "low-energy default limit 3 MeV (no usable low-energy average at f = 0.05 (top bin fails at 21 %: the Macklin sets need curation (G)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV)"],
             "core": false,
             "core_reason": null,
             "group": "13587",
-            "group_kind": "norm_group",
             "stratum": {
                 "sector": "neutron_total",
                 "a_tier": "heavy",
@@ -528,13 +524,12 @@
             "default_use_e_range_MeV": [3.0, null]
         },
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "excluded",
             "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)", "low-energy default limit 3 MeV (no usable low-energy average at f = 0.05 (top bin fails at 21 %: the Macklin sets need curation (G)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV)"],
             "core": false,
             "core_reason": null,
             "group": "40302",
-            "group_kind": "norm_group",
             "stratum": {
                 "sector": "neutron_total",
                 "a_tier": "heavy",

@@ -93,13 +93,12 @@
             "default_use_e_range_MeV": [3.0, null]
         },
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "excluded",
             "reasons": ["88Sr Koehler 2000 (ORELA): ends at 0.171 MeV, in resolved resonances (D0 = 23.7 keV: I = 0.05 E covers 5 D0 only above ~2.4 MeV); no usable average (averaging REPORT, E_low none). 88Sr is served by the natural Sr sets (Sr_0, 82.6 % 88Sr) with composition weights (G)", "low-energy default limit 3 MeV (no usable low-energy average at f = 0.05 (Koehler 13742 ends at 0.17 MeV): written from the I <= 0.3 E guard 0.12 MeV, used by default from the smooth region 3 MeV)"],
             "core": false,
             "core_reason": null,
             "group": "13742",
-            "group_kind": "norm_group",
             "stratum": {
                 "sector": "neutron_total",
                 "a_tier": "Ni-Sr",

@@ -7,7 +7,7 @@
     },
     "sectors": {
         "charge_exchange": {
-            "core_records": 0,
+            "core_records": 2,
             "curation_status": {
                 "use": 14
             },
@@ -139,13 +139,13 @@
         "elastic_diff_xs": {
             "core_records": 0,
             "curation_status": {
-                "excluded": 5,
-                "use": 4660
+                "excluded": 1,
+                "use": 4672
             },
-            "data_points": 48952,
+            "data_points": 49073,
             "default_use": {
-                "False": 5,
-                "True": 4660
+                "False": 1,
+                "True": 4672
             },
             "entries": [
                 "10027",
@@ -256,9 +256,11 @@
                 "22121",
                 "22127",
                 "22157",
+                "22160",
                 "22188",
                 "22284",
                 "22404",
+                "22544",
                 "22666",
                 "22766",
                 "23365",
@@ -362,8 +364,8 @@
                 "T0106",
                 "T0108"
             ],
-            "groups": 213,
-            "measurements": 4665,
+            "groups": 215,
+            "measurements": 4673,
             "targets": [
                 "Ar-40",
                 "C-12",
@@ -390,13 +392,13 @@
         "elastic_diff_xs_direct": {
             "core_records": 0,
             "curation_status": {
-                "excluded": 5,
-                "use": 4660
+                "excluded": 1,
+                "use": 4672
             },
-            "data_points": 48952,
+            "data_points": 49073,
             "default_use": {
-                "False": 5,
-                "True": 4660
+                "False": 1,
+                "True": 4672
             },
             "entries": [
                 "10027",
@@ -507,9 +509,11 @@
                 "22121",
                 "22127",
                 "22157",
+                "22160",
                 "22188",
                 "22284",
                 "22404",
+                "22544",
                 "22666",
                 "22766",
                 "23365",
@@ -613,8 +617,8 @@
                 "T0106",
                 "T0108"
             ],
-            "groups": 213,
-            "measurements": 4665,
+            "groups": 215,
+            "measurements": 4673,
             "targets": [
                 "Ar-40",
                 "C-12",
@@ -644,7 +648,7 @@
                 "natural": 267,
                 "unknown": 3
             },
-            "core_records": 23,
+            "core_records": 24,
             "curation_status": {
                 "excluded": 6,
                 "use": 270
@@ -827,7 +831,7 @@
                 "41250",
                 "41382"
             ],
-            "groups": 174,
+            "groups": 171,
             "isotopes_in_samples": [
                 "6-12",
                 "6-13",
@@ -876,7 +880,7 @@
                 "isotopic": 5,
                 "natural": 30
             },
-            "core_records": 0,
+            "core_records": 1,
             "curation_status": {
                 "excluded": 2,
                 "use": 33
@@ -951,7 +955,7 @@
                 "isotopic": 5,
                 "natural": 30
             },
-            "core_records": 0,
+            "core_records": 1,
             "curation_status": {
                 "excluded": 2,
                 "use": 33

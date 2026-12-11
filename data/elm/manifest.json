@@ -7,7 +7,7 @@
     },
     "sectors": {
         "charge_exchange": {
-            "core_records": 0,
+            "core_records": 8,
             "curation_status": {
                 "use": 30
             },
@@ -43,7 +43,7 @@
             ]
         },
         "elastic_ay": {
-            "core_records": 0,
+            "core_records": 3,
             "curation_status": {
                 "use": 108
             },
@@ -119,11 +119,11 @@
             ]
         },
         "elastic_diff_xs": {
-            "core_records": 0,
+            "core_records": 10,
             "curation_status": {
                 "use": 579
             },
-            "data_points": 11863,
+            "data_points": 11862,
             "entries": [
                 "10277",
                 "10391",
@@ -250,11 +250,11 @@
             ]
         },
         "elastic_diff_xs_direct": {
-            "core_records": 0,
+            "core_records": 10,
             "curation_status": {
                 "use": 579
             },
-            "data_points": 11863,
+            "data_points": 11862,
             "entries": [
                 "10277",
                 "10391",
@@ -384,22 +384,21 @@
             "composition_kinds": {
                 "compound": 4,
                 "enriched": 10,
-                "isotopic": 63,
-                "natural": 224,
-                "unknown": 12
+                "isotopic": 64,
+                "natural": 218,
+                "unknown": 11
             },
-            "core_records": 4,
+            "core_records": 11,
             "curation_status": {
-                "excluded": 17,
-                "use": 296
+                "excluded": 16,
+                "use": 291
             },
-            "data_points": 171393,
+            "data_points": 169886,
             "default_use": {
-                "False": 17,
-                "True": 296
+                "False": 16,
+                "True": 291
             },
             "entries": [
-                "10007",
                 "10020",
                 "10047",
                 "10069",
@@ -491,7 +490,6 @@
                 "20204",
                 "20223",
                 "20359",
-                "20418",
                 "20456",
                 "20479",
                 "20480",
@@ -534,7 +532,7 @@
                 "41311",
                 "41518"
             ],
-            "groups": 137,
+            "groups": 132,
             "isotopes_in_samples": [
                 "20-40",
                 "20-42",
@@ -580,18 +578,12 @@
                 "56-137",
                 "56-138",
                 "62-144",
-                "62-147",
-                "62-148",
-                "62-149",
-                "62-150",
-                "62-152",
-                "62-154",
                 "82-204",
                 "82-206",
                 "82-207",
                 "82-208"
             ],
-            "measurements": 313,
+            "measurements": 307,
             "targets": [
                 "Ba-0",
                 "Ca-0",
@@ -605,7 +597,6 @@
                 "Pb-0",
                 "Pb-206",
                 "Pb-208",
-                "Sm-0",
                 "Sm-144",
                 "Sn-0",
                 "Sn-112",
@@ -636,7 +627,7 @@
                 "natural": 29,
                 "unknown": 3
             },
-            "core_records": 0,
+            "core_records": 3,
             "curation_status": {
                 "excluded": 7,
                 "use": 58
@@ -748,7 +739,7 @@
                 "natural": 29,
                 "unknown": 3
             },
-            "core_records": 0,
+            "core_records": 3,
             "curation_status": {
                 "excluded": 7,
                 "use": 58

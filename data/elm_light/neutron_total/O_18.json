@@ -83,13 +83,12 @@
             "evaluation_sets": {}
         },
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "excluded",
             "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)"],
             "core": false,
             "core_reason": null,
             "group": "11370",
-            "group_kind": "norm_group",
             "stratum": {
                 "sector": "neutron_total",
                 "a_tier": "light",
@@ -186,13 +185,12 @@
             "evaluation_sets": {}
         },
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "excluded",
             "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)"],
             "core": false,
             "core_reason": null,
             "group": "11382",
-            "group_kind": "norm_group",
             "stratum": {
                 "sector": "neutron_total",
                 "a_tier": "light",
@@ -312,13 +310,12 @@
             "evaluation_sets": {}
         },
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "14661",
-            "group_kind": "norm_group",
             "stratum": {
                 "sector": "neutron_total",
                 "a_tier": "light",
@@ -417,13 +414,12 @@
             "evaluation_sets": {}
         },
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "excluded",
             "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)"],
             "core": false,
             "core_reason": null,
             "group": "20907",
-            "group_kind": "norm_group",
             "stratum": {
                 "sector": "neutron_total",
                 "a_tier": "light",
@@ -526,13 +522,12 @@
             "evaluation_sets": {}
         },
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "21171",
-            "group_kind": "norm_group",
             "stratum": {
                 "sector": "neutron_total",
                 "a_tier": "light",

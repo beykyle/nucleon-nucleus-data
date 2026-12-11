@@ -71,13 +71,12 @@
             "evaluation_sets": {}
         },
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
-            "core": false,
-            "core_reason": null,
+            "core": true,
+            "core_reason": "Auce et al. 2005 sigma_R(p) 23-180 MeV: precise (1-4 %, ERR-SYS documented)",
             "group": "D0356",
-            "group_kind": "norm_group",
             "stratum": {
                 "sector": "proton_reaction",
                 "a_tier": "Ca",
@@ -154,13 +153,12 @@
             "evaluation_sets": {}
         },
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "D0533",
-            "group_kind": "norm_group",
             "stratum": {
                 "sector": "proton_reaction",
                 "a_tier": "Ca",
@@ -238,13 +236,12 @@
             "evaluation_sets": {}
         },
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "O0340",
-            "group_kind": "norm_group",
             "stratum": {
                 "sector": "proton_reaction",
                 "a_tier": "Ca",
@@ -323,13 +320,12 @@
             "evaluation_sets": {}
         },
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "O0579",
-            "group_kind": "norm_group",
             "stratum": {
                 "sector": "proton_reaction",
                 "a_tier": "Ca",

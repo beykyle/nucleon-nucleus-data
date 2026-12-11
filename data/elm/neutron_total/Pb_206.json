@@ -97,13 +97,12 @@
             "default_use_e_range_MeV": [0.754, null]
         },
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "10047",
-            "group_kind": "norm_group",
             "stratum": {
                 "sector": "neutron_total",
                 "a_tier": "heavy",
@@ -155,15 +154,15 @@
             },
             {
                 "group": "10896002/self_shielding",
-                "reason": "resonance-region self-shielding: tau(E) s(E) (thickness not stated: tau = ln 2 assumed)",
-                "fraction": 0.027725887222397813,
+                "reason": "resonance-region self-shielding: tau(E) s(E)",
+                "fraction": 0.0267397908,
                 "kind": "shape",
                 "form": "tabulated",
                 "E_MeV": [0.42154353511826037, 0.5269294188978254, 0.6586617736222817, 0.8233272170278522, 1.0291590212848154, 1.286448776606019, 1.608060970757524, 2.010076213446905, 2.5125952668086313, 3.1407440835107887],
-                "fraction_profile": [0.027725887222397813, 0.027725887222397813, 0.027725887222397813, 0.027725887222397813, 0.027725887222397813, 0.027725887222397813, 0.027725887222397813, 0.016635532333438688, 0.016635532333438688, 0.016635532333438688],
+                "fraction_profile": [0.0267397908, 0.0224578164, 0.0215985732, 0.019704044800000004, 0.0189377676, 0.0184068724, 0.019819164400000002, 0.01389173136, 0.01540323984, 0.016769484],
                 "zero_mean": true,
-                "thickness_atoms_per_b": null,
-                "tau_assumed": 0.6931471805599453,
+                "thickness_atoms_per_b": 0.0989,
+                "tau_assumed": null,
                 "sign": "transmission data are biased low by the shielding; carried as a zero-mean 1-sigma mode of this size",
                 "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; elm_integral section F"
             }
@@ -211,25 +210,24 @@
             "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
         },
         "sample_thickness": {
-            "atoms_per_b": null,
-            "all_atoms_per_b": [],
-            "source": "not stated in EXFOR SAMPLE (atoms/b)"
+            "atoms_per_b": 0.0989,
+            "all_atoms_per_b": [0.0989],
+            "source": "EXFOR 10896002 METHOD: 'Effective purity of sample is >99.5% 206Pb, effective thickness is 0.0989-atoms/barn' (compensated 206Pb sample above 70 keV; below, 0.0257 atoms/b per the paper p. 479); review G"
         },
         "selection": {
             "default_use": true,
             "reasons": ["Horen et al. 206Pb, EXFOR METHOD: no compensation sample below 70 keV (88.38 % 206Pb there, not the > 99.5 % effective composition of COMPOSITION_OVERRIDES): not used below 0.07 MeV by default; not used above 3.25 MeV: Horen et al. 1979 206Pb (paper range 85-605 keV; EXFOR data to 9.4 MeV from D. Wiarda 1999, no stated limit): a steady -8 % offset against Hicks / Day / Foster / Carlson at 0.6-3.25 MeV, then a progressive departure to -30 % at 9 MeV (build/s4/scripts_g/horen.py; Kyle deck review 12-10)", "low-energy default limit 0.754 MeV (E_low = 0.754 MeV (f = 0.05, X = 5%; refreshed 12-10 (rebuilt head): 0.754 at the written-data start (was 1.28)): written from E_low / 2 = 0.377 MeV (one factor-2 bin below), used by default from E_low)", "above 3.25 MeV covered by other default-use sets (coverage check): not used there by default"],
-            "flags": ["composition_corrected_by_authors: Horen et al., PRC 20, 478 (1979), p. 479 (EXFOR METHOD: compensation sample above 70 keV only): 'an effectively pure sample of 206Pb (i.e., >99.5%)'"],
+            "flags": ["composition_corrected_by_authors: Horen et al., PRC 20, 478 (1979), p. 479 (EXFOR METHOD: compensation sample above 70 keV only): 'an effectively pure sample of 206Pb (i.e., >99.5%)'", "R-matrix derived: EXFOR METHOD 'Cross sections derived from data using R-matrix least squares fit' (Horen et al., PRC 20, 478 (1979)); the paper analyses 85-605 keV only (review G)"],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.754, 3.25]
         },
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "10896",
-            "group_kind": "norm_group",
             "stratum": {
                 "sector": "neutron_total",
                 "a_tier": "heavy",
@@ -238,7 +236,7 @@
                 },
                 "energy_band_majority": "0-10"
             },
-            "flags": ["composition_corrected_by_authors: Horen et al., PRC 20, 478 (1979), p. 479 (EXFOR METHOD: compensation sample above 70 keV only): 'an effectively pure sample of 206Pb (i.e., >99.5%)'"]
+            "flags": ["composition_corrected_by_authors: Horen et al., PRC 20, 478 (1979), p. 479 (EXFOR METHOD: compensation sample above 70 keV only): 'an effectively pure sample of 206Pb (i.e., >99.5%)'", "R-matrix derived: EXFOR METHOD 'Cross sections derived from data using R-matrix least squares fit' (Horen et al., PRC 20, 478 (1979)); the paper analyses 85-605 keV only (review G)"]
         }
     },
     {
@@ -343,13 +341,12 @@
             "default_use_e_range_MeV": [0.754, null]
         },
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "11497",
-            "group_kind": "norm_group",
             "stratum": {
                 "sector": "neutron_total",
                 "a_tier": "heavy",
@@ -451,13 +448,12 @@
             "default_use_e_range_MeV": [0.754, null]
         },
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "11794",
-            "group_kind": "norm_group",
             "stratum": {
                 "sector": "neutron_total",
                 "a_tier": "heavy",
@@ -569,13 +565,12 @@
             "default_use_e_range_MeV": [0.754, null]
         },
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "excluded",
             "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)", "low-energy default limit 0.754 MeV (E_low = 0.754 MeV (f = 0.05, X = 5%; refreshed 12-10 (rebuilt head): 0.754 at the written-data start (was 1.28)): written from E_low / 2 = 0.377 MeV (one factor-2 bin below), used by default from E_low)"],
             "core": false,
             "core_reason": null,
             "group": "12191",
-            "group_kind": "norm_group",
             "stratum": {
                 "sector": "neutron_total",
                 "a_tier": "heavy",
@@ -673,13 +668,12 @@
             "default_use_e_range_MeV": [0.754, null]
         },
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "excluded",
             "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)", "low-energy default limit 0.754 MeV (E_low = 0.754 MeV (f = 0.05, X = 5%; refreshed 12-10 (rebuilt head): 0.754 at the written-data start (was 1.28)): written from E_low / 2 = 0.377 MeV (one factor-2 bin below), used by default from E_low)"],
             "core": false,
             "core_reason": null,
             "group": "12524",
-            "group_kind": "norm_group",
             "stratum": {
                 "sector": "neutron_total",
                 "a_tier": "heavy",
@@ -795,13 +789,12 @@
             "default_use_e_range_MeV": [0.754, null]
         },
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "13852",
-            "group_kind": "norm_group",
             "stratum": {
                 "sector": "neutron_total",
                 "a_tier": "heavy",
@@ -900,13 +893,12 @@
             "default_use_e_range_MeV": [0.754, null]
         },
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "40582",
-            "group_kind": "norm_group",
             "stratum": {
                 "sector": "neutron_total",
                 "a_tier": "heavy",
@@ -999,13 +991,12 @@
             "default_use_e_range_MeV": [0.754, null]
         },
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "40813",
-            "group_kind": "norm_group",
             "stratum": {
                 "sector": "neutron_total",
                 "a_tier": "heavy",

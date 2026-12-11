@@ -145,13 +145,12 @@
             "evaluation_sets": {}
         },
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "O0213",
-            "group_kind": "norm_group",
             "stratum": {
                 "sector": "proton_reaction",
                 "a_tier": "Zr-Sn",
@@ -304,13 +303,12 @@
             "evaluation_sets": {}
         },
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "O0340",
-            "group_kind": "norm_group",
             "stratum": {
                 "sector": "proton_reaction",
                 "a_tier": "Zr-Sn",
@@ -468,7 +466,7 @@
             "evaluation_sets": {}
         },
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "excluded",
             "reasons": [
                 "Meyer (O0475), newly readable with the x4i3 fix: sigma_R ~30 % low for Sn, ~12 % for Pb, C 0.20 b vs 0.29-0.31 b of the other sets (A-K review; Kyle 12-10: set aside)"
@@ -476,7 +474,6 @@
             "core": false,
             "core_reason": null,
             "group": "O0475",
-            "group_kind": "norm_group",
             "stratum": {
                 "sector": "proton_reaction",
                 "a_tier": "Zr-Sn",
@@ -634,7 +631,7 @@
             "evaluation_sets": {}
         },
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "excluded",
             "reasons": [
                 "Gooding (O0732), newly readable with the x4i3 fix: sigma_R(Sn) > sigma_R(Pb), unphysical (A-K review; Kyle 12-10: set aside)"
@@ -642,7 +639,6 @@
             "core": false,
             "core_reason": null,
             "group": "O0732",
-            "group_kind": "norm_group",
             "stratum": {
                 "sector": "proton_reaction",
                 "a_tier": "Zr-Sn",
@@ -807,13 +803,12 @@
             "evaluation_sets": {}
         },
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "O0741",
-            "group_kind": "norm_group",
             "stratum": {
                 "sector": "proton_reaction",
                 "a_tier": "Zr-Sn",

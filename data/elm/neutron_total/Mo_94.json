@@ -98,13 +98,12 @@
             "evaluation_sets": {}
         },
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "excluded",
             "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)"],
             "core": false,
             "core_reason": null,
             "group": "10277",
-            "group_kind": "norm_group",
             "stratum": {
                 "sector": "neutron_total",
                 "a_tier": "Zr-Sn",

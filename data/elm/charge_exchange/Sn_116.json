@@ -76,13 +76,12 @@
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "E2092",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "charge_exchange",
                 "a_tier": "Zr-Sn",
@@ -228,13 +227,12 @@
         ],
         "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, As O0138002 (CURVE by CAJAD, no frame statement). [EXFOR text; 10.1016/0370-2693(78)90428-8]",
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "O0138",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "charge_exchange",
                 "a_tier": "Zr-Sn",

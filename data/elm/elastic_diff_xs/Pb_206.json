@@ -166,13 +166,12 @@
         ],
         "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS, private comm. Day) no frame statement. Cosines 0.93784 -> 20.31,30.41,40.50,...,90.52 deg: offset from round lab grows ~sin(theta) but 2-3x larger than the Pb kinematic shift, so neither lab nor a correct CM conversion. [EXFOR text]",
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "12191",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -242,13 +241,12 @@
         ],
         "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, Paper: measurements \"at 15 deg intervals for angles from 30 to 150 deg\", plotted vs \"cos theta\" (frame not stated). 2-decimal cosines (0.86,0.70,0.50,...) fit CM of 30,45,60 lab slightly better than lab (0.87,0.71), not conclusive; Jacobian ~1% for A=206. [11637_PR93_1062.pdf]",
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "11637",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -357,13 +355,12 @@
         ],
         "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS, private comm. Day) no frame statement. Cosines 0.93784 -> 20.31,30.41,40.50,...,90.52 deg: offset from round lab grows ~sin(theta) but 2-3x larger than the Pb kinematic shift, so neither lab nor a correct CM conversion. [EXFOR text]",
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "12191",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -496,13 +493,12 @@
         ],
         "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS, private comm. Day) no frame statement. Cosines 0.93784 -> 20.31,30.41,40.50,...,90.52 deg: offset from round lab grows ~sin(theta) but 2-3x larger than the Pb kinematic shift, so neither lab nor a correct CM conversion. [EXFOR text]",
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "12191",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -616,13 +612,12 @@
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "13852",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -718,13 +713,12 @@
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "11130",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -816,13 +810,12 @@
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "13852",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -962,13 +955,12 @@
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "13852",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -1066,13 +1058,12 @@
         ],
         "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR no frame statement; cosines invert to exactly round lab angles 160,150,140,...(19/19), so angles are CM-converted. AE-430 report not obtained. [EXFOR text]",
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "20162",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -1218,13 +1209,12 @@
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "10633",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -1513,13 +1503,12 @@
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "22048",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -1672,13 +1661,12 @@
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "C0672",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",
@@ -1813,13 +1801,12 @@
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "O0788",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "heavy",

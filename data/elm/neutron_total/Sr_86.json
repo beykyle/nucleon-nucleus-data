@@ -95,13 +95,12 @@
             "evaluation_sets": {}
         },
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
-            "core": false,
-            "core_reason": null,
+            "core": true,
+            "core_reason": "Harvey (ORELA) 86Sr sigma_tot: the only 86Sr sigma_tot: unique coverage",
             "group": "14261",
-            "group_kind": "norm_group",
             "stratum": {
                 "sector": "neutron_total",
                 "a_tier": "Ni-Sr",
@@ -210,13 +209,12 @@
             "evaluation_sets": {}
         },
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "excluded",
             "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)"],
-            "core": false,
-            "core_reason": null,
+            "core": true,
+            "core_reason": "Harvey (ORELA) 86Sr sigma_tot: the only 86Sr sigma_tot: unique coverage",
             "group": "14261",
-            "group_kind": "norm_group",
             "stratum": {
                 "sector": "neutron_total",
                 "a_tier": "Ni-Sr",

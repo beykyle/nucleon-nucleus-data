@@ -18,7 +18,7 @@
         "sector": "neutron_total",
         "projectile": "neutron",
         "target": "Th-232",
-        "notes": ["agrees with the reference 14825002: median local ratio 0.9750 over 25 common energies (+-2 % windows, overlap only)", "restricted to 10-300 MeV: Kyle: start at about 10-20 MeV. The fluctuation analysis (notebooks/elm/neutron_total_holdout.ipynb) gives a residual fluctuation of the 5 %-of-E Lorentz average <= 0.4 % in every dense 232Th/238U set from about 2 MeV up, so fluctuations do not force a later start; the lowest start in Kyle's window keeps the most data. The 10-20 MeV window itself rests on model scope (deformation / coupled channels, fission), not on fluctuations", "relative error floor 2 % applied at 34 of 34 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "notes": ["agrees with the reference 14825002: median local ratio 0.9750 over 25 common energies (+-2 % windows, overlap only)", "restricted to 10-300 MeV: Kyle: start at about 10-20 MeV. The fluctuation analysis (notebooks/elm_test/neutron_total.ipynb) gives a residual fluctuation of the 5 %-of-E Lorentz average <= 0.4 % in every dense 232Th/238U set from about 2 MeV up, so fluctuations do not force a later start; the lowest start in Kyle's window keeps the most data. The 10-20 MeV window itself rests on model scope (deformation / coupled channels, fission), not on fluctuations", "relative error floor 2 % applied at 34 of 34 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
         "error_model": "per-point = ERR-T (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-T: total}",
         "error_roles": {
             "ERR-T": "total"
@@ -66,16 +66,16 @@
             "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
         "out_of_domain": "deformed",
-        "out_of_domain_reason": "deformed actinide (232Th, 238U, natural U): a spherical optical model is not adequate (Kyle 12-09); an extrapolation test",
+        "out_of_domain_reason": "deformed target (232Th, 238U, natural U; natural Sm, ~49 % 152/154Sm): a spherical optical model is not adequate (Kyle 12-09, 12-10); an extrapolation test",
         "regions": {
             "low_energy_limit_MeV": 10.0,
             "smooth_min_MeV": 10.0,
-            "limit_reason": "Kyle: start at about 10-20 MeV. The fluctuation analysis (notebooks/elm/neutron_total_holdout.ipynb) gives a residual fluctuation of the 5 %-of-E Lorentz average <= 0.4 % in every dense 232Th/238U set from about 2 MeV up, so fluctuations do not force a later start; the lowest start in Kyle's window keeps the most data. The 10-20 MeV window itself rests on model scope (deformation / coupled channels, fission), not on fluctuations",
+            "limit_reason": "Kyle: start at about 10-20 MeV. The fluctuation analysis (notebooks/elm_test/neutron_total.ipynb) gives a residual fluctuation of the 5 %-of-E Lorentz average <= 0.4 % in every dense 232Th/238U set from about 2 MeV up, so fluctuations do not force a later start; the lowest start in Kyle's window keeps the most data. The 10-20 MeV window itself rests on model scope (deformation / coupled channels, fission), not on fluctuations",
             "limit_details": {
                 "holdout_e_min_MeV": 10.0,
                 "floor_MeV": 0.01
             },
-            "note": "hold-out window starts at 10 MeV"
+            "note": "the actinide window starts at 10 MeV"
         },
         "selection": {
             "default_use": true,
@@ -84,13 +84,12 @@
             "evaluation_sets": {}
         },
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "10047",
-            "group_kind": "norm_group",
             "stratum": {
                 "sector": "neutron_total",
                 "a_tier": "heavy",
@@ -120,7 +119,7 @@
         "sector": "neutron_total",
         "projectile": "neutron",
         "target": "Th-232",
-        "notes": ["measured on a natural Th target; kept as the natural element (composition block gives the isotopes)", "agrees with the reference 14825002: median local ratio 0.9941 over 248 common energies (+-2 % windows, overlap only)", "restricted to 10-300 MeV: Kyle: start at about 10-20 MeV. The fluctuation analysis (notebooks/elm/neutron_total_holdout.ipynb) gives a residual fluctuation of the 5 %-of-E Lorentz average <= 0.4 % in every dense 232Th/238U set from about 2 MeV up, so fluctuations do not force a later start; the lowest start in Kyle's window keeps the most data. The 10-20 MeV window itself rests on model scope (deformation / coupled channels, fission), not on fluctuations", "relative error floor 2 % applied at 340 of 340 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "notes": ["measured on a natural Th target; kept as the natural element (composition block gives the isotopes)", "agrees with the reference 14825002: median local ratio 0.9941 over 248 common energies (+-2 % windows, overlap only)", "restricted to 10-300 MeV: Kyle: start at about 10-20 MeV. The fluctuation analysis (notebooks/elm_test/neutron_total.ipynb) gives a residual fluctuation of the 5 %-of-E Lorentz average <= 0.4 % in every dense 232Th/238U set from about 2 MeV up, so fluctuations do not force a later start; the lowest start in Kyle's window keeps the most data. The 10-20 MeV window itself rests on model scope (deformation / coupled channels, fission), not on fluctuations", "relative error floor 2 % applied at 340 of 340 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
         "error_model": "per-point = ERR-S; energy-dependent drift above 100 MeV (linear to 5 % at 300 MeV) carried only as the correlated zero-mean shape component lanl_analog/high_energy_drift (not in y_err); normalisation 5 % (default 5 % (none stated)); roles {ERR-S: stat}",
         "error_roles": {
             "ERR-S": "stat"
@@ -176,16 +175,16 @@
         },
         "natural_target": true,
         "out_of_domain": "deformed",
-        "out_of_domain_reason": "deformed actinide (232Th, 238U, natural U): a spherical optical model is not adequate (Kyle 12-09); an extrapolation test",
+        "out_of_domain_reason": "deformed target (232Th, 238U, natural U; natural Sm, ~49 % 152/154Sm): a spherical optical model is not adequate (Kyle 12-09, 12-10); an extrapolation test",
         "regions": {
             "low_energy_limit_MeV": 10.0,
             "smooth_min_MeV": 10.0,
-            "limit_reason": "Kyle: start at about 10-20 MeV. The fluctuation analysis (notebooks/elm/neutron_total_holdout.ipynb) gives a residual fluctuation of the 5 %-of-E Lorentz average <= 0.4 % in every dense 232Th/238U set from about 2 MeV up, so fluctuations do not force a later start; the lowest start in Kyle's window keeps the most data. The 10-20 MeV window itself rests on model scope (deformation / coupled channels, fission), not on fluctuations",
+            "limit_reason": "Kyle: start at about 10-20 MeV. The fluctuation analysis (notebooks/elm_test/neutron_total.ipynb) gives a residual fluctuation of the 5 %-of-E Lorentz average <= 0.4 % in every dense 232Th/238U set from about 2 MeV up, so fluctuations do not force a later start; the lowest start in Kyle's window keeps the most data. The 10-20 MeV window itself rests on model scope (deformation / coupled channels, fission), not on fluctuations",
             "limit_details": {
                 "holdout_e_min_MeV": 10.0,
                 "floor_MeV": 0.01
             },
-            "note": "hold-out window starts at 10 MeV"
+            "note": "the actinide window starts at 10 MeV"
         },
         "selection": {
             "default_use": true,
@@ -194,13 +193,12 @@
             "evaluation_sets": {}
         },
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "13753",
-            "group_kind": "norm_group",
             "stratum": {
                 "sector": "neutron_total",
                 "a_tier": "heavy",
@@ -232,7 +230,7 @@
         "sector": "neutron_total",
         "projectile": "neutron",
         "target": "Th-232",
-        "notes": ["measured on a natural Th target; kept as the natural element (composition block gives the isotopes)", "hold-out reference set (Lisowski et al. 2024); Kyle: start at about 10-20 MeV. The fluctuation analysis (notebooks/elm/neutron_total_holdout.ipynb) gives a residual fluctuation of the 5 %-of-E Lorentz average <= 0.4 % in every dense 232Th/238U set from about 2 MeV up, so fluctuations do not force a later start; the lowest start in Kyle's window keeps the most data. The 10-20 MeV window itself rests on model scope (deformation / coupled channels, fission), not on fluctuations", "restricted to 10-300 MeV: Kyle: start at about 10-20 MeV. The fluctuation analysis (notebooks/elm/neutron_total_holdout.ipynb) gives a residual fluctuation of the 5 %-of-E Lorentz average <= 0.4 % in every dense 232Th/238U set from about 2 MeV up, so fluctuations do not force a later start; the lowest start in Kyle's window keeps the most data. The 10-20 MeV window itself rests on model scope (deformation / coupled channels, fission), not on fluctuations", "relative error floor 2 % applied at 61 of 63 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "notes": ["measured on a natural Th target; kept as the natural element (composition block gives the isotopes)", "reference set (Lisowski et al. 2024); Kyle: start at about 10-20 MeV. The fluctuation analysis (notebooks/elm_test/neutron_total.ipynb) gives a residual fluctuation of the 5 %-of-E Lorentz average <= 0.4 % in every dense 232Th/238U set from about 2 MeV up, so fluctuations do not force a later start; the lowest start in Kyle's window keeps the most data. The 10-20 MeV window itself rests on model scope (deformation / coupled channels, fission), not on fluctuations", "restricted to 10-300 MeV: Kyle: start at about 10-20 MeV. The fluctuation analysis (notebooks/elm_test/neutron_total.ipynb) gives a residual fluctuation of the 5 %-of-E Lorentz average <= 0.4 % in every dense 232Th/238U set from about 2 MeV up, so fluctuations do not force a later start; the lowest start in Kyle's window keeps the most data. The 10-20 MeV window itself rests on model scope (deformation / coupled channels, fission), not on fluctuations", "relative error floor 2 % applied at 61 of 63 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
         "error_model": "per-point = ERR-S; normalisation 0.7 % (author: Lisowski et al., NSE 198, 1901 (2024), EXFOR ERR-ANALYS: systematic uncertainties 'between 0.5-0.7%' (not tabulated); the upper end); roles {ERR-S: stat}",
         "error_roles": {
             "ERR-S": "stat"
@@ -277,16 +275,16 @@
         },
         "natural_target": true,
         "out_of_domain": "deformed",
-        "out_of_domain_reason": "deformed actinide (232Th, 238U, natural U): a spherical optical model is not adequate (Kyle 12-09); an extrapolation test",
+        "out_of_domain_reason": "deformed target (232Th, 238U, natural U; natural Sm, ~49 % 152/154Sm): a spherical optical model is not adequate (Kyle 12-09, 12-10); an extrapolation test",
         "regions": {
             "low_energy_limit_MeV": 10.0,
             "smooth_min_MeV": 10.0,
-            "limit_reason": "Kyle: start at about 10-20 MeV. The fluctuation analysis (notebooks/elm/neutron_total_holdout.ipynb) gives a residual fluctuation of the 5 %-of-E Lorentz average <= 0.4 % in every dense 232Th/238U set from about 2 MeV up, so fluctuations do not force a later start; the lowest start in Kyle's window keeps the most data. The 10-20 MeV window itself rests on model scope (deformation / coupled channels, fission), not on fluctuations",
+            "limit_reason": "Kyle: start at about 10-20 MeV. The fluctuation analysis (notebooks/elm_test/neutron_total.ipynb) gives a residual fluctuation of the 5 %-of-E Lorentz average <= 0.4 % in every dense 232Th/238U set from about 2 MeV up, so fluctuations do not force a later start; the lowest start in Kyle's window keeps the most data. The 10-20 MeV window itself rests on model scope (deformation / coupled channels, fission), not on fluctuations",
             "limit_details": {
                 "holdout_e_min_MeV": 10.0,
                 "floor_MeV": 0.01
             },
-            "note": "hold-out window starts at 10 MeV"
+            "note": "the actinide window starts at 10 MeV"
         },
         "selection": {
             "default_use": true,
@@ -295,13 +293,12 @@
             "evaluation_sets": {}
         },
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "14825",
-            "group_kind": "norm_group",
             "stratum": {
                 "sector": "neutron_total",
                 "a_tier": "heavy",

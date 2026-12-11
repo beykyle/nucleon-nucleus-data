@@ -81,13 +81,12 @@
             "default_use_e_range_MeV": [3.0, null]
         },
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": true,
-            "core_reason": "Shane et al. (sigma_tot): the only 48Ca sigma_tot above 10 MeV and 40Ca above 80 MeV (unique coverage; review C anchor)",
+            "core_reason": "Shane et al. 48Ca sigma_tot: the only 48Ca sigma_tot above 10 MeV (unique coverage; review C anchor)",
             "group": "14269",
-            "group_kind": "norm_group",
             "stratum": {
                 "sector": "neutron_total",
                 "a_tier": "Ca",

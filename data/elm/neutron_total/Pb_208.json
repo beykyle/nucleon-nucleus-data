@@ -98,13 +98,12 @@
             "default_use_e_range_MeV": [1.28, null]
         },
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "10047",
-            "group_kind": "norm_group",
             "stratum": {
                 "sector": "neutron_total",
                 "a_tier": "heavy",
@@ -217,13 +216,12 @@
             "default_use_e_range_MeV": [1.28, null]
         },
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "excluded",
             "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)", "low-energy default limit 1.28 MeV (E_low = 1.28 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.64 MeV (one factor-2 bin below), used by default from E_low)"],
             "core": false,
             "core_reason": null,
             "group": "12191",
-            "group_kind": "norm_group",
             "stratum": {
                 "sector": "neutron_total",
                 "a_tier": "heavy",
@@ -334,13 +332,12 @@
             "default_use_e_range_MeV": [1.28, null]
         },
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "12215",
-            "group_kind": "norm_group",
             "stratum": {
                 "sector": "neutron_total",
                 "a_tier": "heavy",
@@ -453,13 +450,12 @@
             "default_use_e_range_MeV": [1.28, null]
         },
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
-            "core": false,
-            "core_reason": null,
-            "group": "13569/Pb_208",
-            "group_kind": "norm_group",
+            "core": true,
+            "core_reason": "Finlay et al. 1993 (LANSCE) sigma_tot (Kyle 12-10: the whole entry but 13569012): 1-2 % to 600 MeV; the only 208Pb sigma_tot above 80 MeV: accurate, precise, unique",
+            "group": "13569",
             "stratum": {
                 "sector": "neutron_total",
                 "a_tier": "heavy",
@@ -579,13 +575,12 @@
             "default_use_e_range_MeV": [1.28, null]
         },
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "13732",
-            "group_kind": "norm_group",
             "stratum": {
                 "sector": "neutron_total",
                 "a_tier": "heavy",
@@ -695,13 +690,12 @@
             "default_use_e_range_MeV": [1.28, null]
         },
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": true,
             "core_reason": "Carlton et al. (ORELA 208Pb sigma_tot): dense, precise, the low-energy 208Pb reference (Kyle 12-10 (I) anchor)",
             "group": "13735",
-            "group_kind": "norm_group",
             "stratum": {
                 "sector": "neutron_total",
                 "a_tier": "heavy",
@@ -818,13 +812,12 @@
             "default_use_e_range_MeV": [1.28, null]
         },
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "40075",
-            "group_kind": "norm_group",
             "stratum": {
                 "sector": "neutron_total",
                 "a_tier": "heavy",
@@ -917,13 +910,12 @@
             "default_use_e_range_MeV": [1.28, null]
         },
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "40813",
-            "group_kind": "norm_group",
             "stratum": {
                 "sector": "neutron_total",
                 "a_tier": "heavy",
@@ -1023,13 +1015,12 @@
             "default_use_e_range_MeV": [1.28, null]
         },
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "41307",
-            "group_kind": "norm_group",
             "stratum": {
                 "sector": "neutron_total",
                 "a_tier": "heavy",
@@ -1129,13 +1120,12 @@
             "default_use_e_range_MeV": [1.28, null]
         },
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "41307",
-            "group_kind": "norm_group",
             "stratum": {
                 "sector": "neutron_total",
                 "a_tier": "heavy",

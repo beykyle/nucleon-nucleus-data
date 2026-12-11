@@ -324,13 +324,12 @@
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "C0153",
-            "group_kind": "entry",
             "stratum": {
                 "sector": "elastic_diff_xs",
                 "a_tier": "light",

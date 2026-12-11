@@ -96,13 +96,12 @@
             "default_use_e_range_MeV": [2.56, null]
         },
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "10047",
-            "group_kind": "norm_group",
             "stratum": {
                 "sector": "neutron_total",
                 "a_tier": "Ca",
@@ -212,13 +211,12 @@
             "default_use_e_range_MeV": [2.56, null]
         },
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "10136",
-            "group_kind": "norm_group",
             "stratum": {
                 "sector": "neutron_total",
                 "a_tier": "Ca",
@@ -327,13 +325,12 @@
             "default_use_e_range_MeV": [2.56, null]
         },
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "10136",
-            "group_kind": "norm_group",
             "stratum": {
                 "sector": "neutron_total",
                 "a_tier": "Ca",
@@ -440,13 +437,12 @@
             "default_use_e_range_MeV": [2.56, null]
         },
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "10136",
-            "group_kind": "norm_group",
             "stratum": {
                 "sector": "neutron_total",
                 "a_tier": "Ca",
@@ -553,13 +549,12 @@
             "default_use_e_range_MeV": [2.56, null]
         },
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "10136",
-            "group_kind": "norm_group",
             "stratum": {
                 "sector": "neutron_total",
                 "a_tier": "Ca",
@@ -652,13 +647,12 @@
             "default_use_e_range_MeV": [2.56, null]
         },
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "12981",
-            "group_kind": "norm_group",
             "stratum": {
                 "sector": "neutron_total",
                 "a_tier": "Ca",
@@ -772,13 +766,12 @@
             "default_use_e_range_MeV": [2.56, null]
         },
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": true,
-            "core_reason": "Finlay et al. 1993 40Ca sigma_tot (LANSCE): the 40Ca reference to 600 MeV, 3 % normalisation (review C anchor)",
-            "group": "13569/Ca_40",
-            "group_kind": "norm_group",
+            "core_reason": "Finlay et al. 1993 40Ca sigma_tot (LANSCE): the 40Ca reference to 600 MeV and the only 40Ca sigma_tot above 80 MeV (unique coverage), 3 % normalisation (review C anchor)",
+            "group": "13569",
             "stratum": {
                 "sector": "neutron_total",
                 "a_tier": "Ca",
@@ -893,13 +886,12 @@
             "default_use_e_range_MeV": [2.56, null]
         },
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "30201",
-            "group_kind": "norm_group",
             "stratum": {
                 "sector": "neutron_total",
                 "a_tier": "Ca",

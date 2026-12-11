@@ -63,13 +63,12 @@
             "evaluation_sets": {}
         },
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "excluded",
             "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)"],
             "core": false,
             "core_reason": null,
             "group": "O0150",
-            "group_kind": "norm_group",
             "stratum": {
                 "sector": "proton_reaction",
                 "a_tier": "Ca",
@@ -141,13 +140,12 @@
             "evaluation_sets": {}
         },
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "O0330",
-            "group_kind": "norm_group",
             "stratum": {
                 "sector": "proton_reaction",
                 "a_tier": "Ca",
@@ -226,13 +224,12 @@
             "evaluation_sets": {}
         },
         "curation": {
-            "version": 1,
+            "version": 2,
             "status": "use",
             "reasons": [],
             "core": false,
             "core_reason": null,
             "group": "O0341",
-            "group_kind": "norm_group",
             "stratum": {
                 "sector": "proton_reaction",
                 "a_tier": "Ca",
