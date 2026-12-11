@@ -506,7 +506,6 @@ def test_kyle_1210_answers_switches():
         assert D.ISOTOPE_CODED[sub]["action"] == "natural"
     assert D.ENERGY_SYSTEMATIC["14661"][2] == 0.09
     assert D.ENERGY_SYSTEMATIC["13569"][2] == D.ENERGY_SYSTEMATIC["13753"][2] == 0.05
-    assert D.ENERGY_SYSTEMATIC_AS_SHAPE_ONLY
     for sub in ("O0475002", "O0475005", "O0475006", "O0732002", "O0732005", "O0732006"):
         assert sub in D.SET_ASIDE
     for sub in ("13587003", "13587007", "13587008", "13587009", "13742002"):

@@ -277,8 +277,7 @@ ADDED_ERRORS: dict[str, tuple[float, str]] = {
                                               "(<10 %) and charge-state distribution (<5 %), not in ERR-SYS"),
 }
 
-#: open question 4: sets resting on a reader (digitisation) error alone are dropped (21096003)
-DROP_READER_ONLY = True
+# open question 4: sets resting on a reader (digitisation) error alone are dropped (21096003; integral_curate._per_point)
 
 # -- Pruitt et al., PRC 102, 034601 (2020): water samples, run configurations ------------------------------------------
 #: water term citation (paper read 12-10): they subtracted literature hydrogen (Clement 1972, Abfalterer 2001); their
@@ -357,8 +356,8 @@ ENERGY_SYSTEMATIC: dict[str, tuple[float, float, float, str]] = {
     "13569": (100.0, 300.0, HIGH_E_DRIFT_FRACTION_ANALOG, _DRIFT.format(f"{100 * HIGH_E_DRIFT_FRACTION_ANALOG:g}")),
     "13753": (100.0, 300.0, HIGH_E_DRIFT_FRACTION_ANALOG, _DRIFT.format(f"{100 * HIGH_E_DRIFT_FRACTION_ANALOG:g}")),
 }
-#: review C (3): carried ONLY as a correlated shape component (normalization_components, kind "shape"), never in y_err
-ENERGY_SYSTEMATIC_AS_SHAPE_ONLY = True
+# review C (3): ENERGY_SYSTEMATIC is carried ONLY as a correlated shape component (normalization_components, kind
+# "shape"), never in y_err
 #: entry -> shape-mode group (the Pruitt entries use their run configuration, RUN_CONFIGURATION)
 DRIFT_GROUP = {"13569": "lanl_analog/high_energy_drift", "13753": "lanl_analog/high_energy_drift"}
 
