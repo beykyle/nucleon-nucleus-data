@@ -1,20 +1,15 @@
 #!/usr/bin/env python3
-"""Build the evaluated copies of the static corpora, and, with ``--elm``, re-correct ELM.
+"""Build the evaluated copies of the static corpora.
 
-- **The static tabulated corpora** (``spec.TABULATED``) are never changed. Each one registered with an evaluated
-  copy is copied to ``<corpus>_evaluated`` with the corrections applied (``author_errors.EVALUATED``); one not yet
-  built (no ``data/<corpus>``) is skipped.
-- **ELM**, only with ``--elm``, is corrected in place: each file, and its BibTeX, is read as it was at
-  ``--baseline`` (a git revision from before the corrections), so ELM can be re-corrected after a rule changes. A
-  file not in the baseline is left as it is. ELM's notebooks apply the same correction when they write
-  (``serialize.write_sector``), so after rebuilding ELM from them, do not pass ``--elm``: it would replace the
-  rebuild with the baseline's data.
+The static tabulated corpora (``spec.TABULATED``) are never changed. Each one registered with an evaluated copy is
+copied to ``<corpus>_evaluated`` with the corrections applied (``author_errors.EVALUATED``); one not yet built (no
+``data/<corpus>``) is skipped. (The ELM family is corrected when it is curated: ``serialize.evaluate``.)
 
 Nothing is written until every file has been processed. sm3 is corrected when it is built; rebuild it, and the
 manifests, afterwards::
 
     source scripts/setup_exfor_db.sh 2025
-    uv run python scripts/apply_author_errors.py [--elm] [--dry-run] [--report docs/AUTHOR_ERRORS_DIFF.md]
+    uv run python scripts/apply_author_errors.py [--dry-run] [--report docs/AUTHOR_ERRORS_DIFF.md]
     uv run python scripts/curate_sm3.py && uv run python scripts/build_manifests.py
 
 kduq_evaluated_direct is derived from kduq_evaluated: after rebuilding it, rerun ``scripts/talys_compound.py
@@ -28,16 +23,11 @@ import copy
 import json
 import re
 import shutil
-import subprocess
 from pathlib import Path
 
 import numpy as np
 
-from nn_corpora import author_errors, elm_evaluation, spec
-from periodictable import elements
-
-#: the last commit whose ELM data predates the author-error corrections
-BASELINE = "8d2e300"
+from nn_corpora import author_errors, spec
 
 HEADER = """# Author-uncertainty corrections: per-record changes
 
@@ -59,14 +49,6 @@ Totals: {totals}.
 def rel(d):
     y, e = np.abs(np.asarray(d["y"], float)), np.asarray(d["y_err"], float)
     return np.where(y > 0, e / np.where(y > 0, y, 1), np.nan)
-
-
-def baseline_text(path: Path, ref: str) -> str | None:
-    """The file as it was at git revision ``ref``, or None if it was not there."""
-    rel_path = path.resolve().relative_to(spec.DATA_DIR.parent.resolve())
-    out = subprocess.run(["git", "show", f"{ref}:{rel_path.as_posix()}"], capture_output=True, text=True,
-                         cwd=spec.DATA_DIR.parent)
-    return None if out.returncode else out.stdout
 
 
 def filter_bib(text: str, entries: set[str]) -> str:
@@ -105,33 +87,6 @@ class Report:
                                                 f"{fmt(f(b))} → {fmt(f(c))}", norm]) + " |")
 
 
-def correct_elm(baseline: str, report: Report, pending: dict) -> None:
-    for sector_dir in sorted(p for p in (spec.DATA_DIR / "elm").iterdir() if p.is_dir()):
-        kept_entries = set()
-        for path in sorted(sector_dir.glob("*.json")):
-            text = baseline_text(path, baseline)
-            if text is None:
-                print(f"{path.relative_to(spec.DATA_DIR)}: not in {baseline}, left as it is")
-                kept_entries |= {r["EXFORAccessionNumber"][:5] for r in json.loads(path.read_text())}
-                continue
-            out = []
-            for rec in json.loads(text):
-                before = copy.deepcopy(rec)
-                new = author_errors.correct(rec, "elm")
-                if new is not None:  # then the ELM calibration evaluation (excluded targets, error floor)
-                    sym, A = path.stem.split("_")
-                    new = elm_evaluation.evaluate(new, sector_dir.name, (int(A), elements.symbol(sym).number))
-                report.add("elm", sector_dir.name, before, new)
-                if new is not None:
-                    out.append(new)
-                    kept_entries.add(new["EXFORAccessionNumber"][:5])
-            pending[path] = json.dumps(out, indent=4) + "\n"
-        for bib in sector_dir.glob("*.bib"):
-            text = baseline_text(bib, baseline)
-            if text is not None:
-                pending[bib] = filter_bib(text, kept_entries)
-
-
 def evaluate_static(static: str, report: Report, pending: dict, replaced: list) -> None:
     """``data/<static>`` -> ``data/<static>_evaluated``: the same records, corrected."""
     evaluated = author_errors.EVALUATED[static]
@@ -167,14 +122,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--report", type=Path)
-    ap.add_argument("--elm", action="store_true",
-                    help="also re-correct ELM in place from --baseline (overwrites data/elm)")
-    ap.add_argument("--baseline", default=BASELINE, help="git revision of the uncorrected ELM data (default %(default)s)")
     a = ap.parse_args()
 
     report, pending, replaced = Report(), {}, []
-    if a.elm:
-        correct_elm(a.baseline, report, pending)
     for static in author_errors.EVALUATED:
         evaluate_static(static, report, pending, replaced)
 
@@ -193,9 +143,6 @@ def main():
         evaluated = ", ".join(f"**{e}**" for e in author_errors.EVALUATED.values())
         static = ", ".join(author_errors.EVALUATED)
         scope = [f"- {evaluated}, compared with the same record in the static corpus ({static}) it is derived from."]
-        if a.elm:
-            scope.insert(0, f"- **elm**, compared with the record as curated from EXFOR without them (git revision "
-                            f"`{a.baseline}`); sm3 takes most of its records from ELM, so the same changes reach it;")
         a.report.write_text(HEADER.format(scope="\n".join(scope) + "\n", totals=totals) + text)
     else:
         print(text)

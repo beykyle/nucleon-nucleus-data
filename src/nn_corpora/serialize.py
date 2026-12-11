@@ -120,6 +120,23 @@ def to_record(
     return Record(target=target, payload=payload)
 
 
+def evaluate(records: list[Record], corpus: str, sector: str) -> list[Record]:
+    """The evaluation stage, applied once to freshly curated records of one corpus-sector; returns the records kept.
+
+    1. ``author_errors.apply``, for the evaluated corpora (``author_errors.SCOPE``: the ELM family, sm3,
+       ``*_evaluated``): drops, author uncertainties, normalisations;
+    2. ``elm_evaluation.apply``, for the ELM family: excluded targets and records, points, added errors, the relative
+       error floor;
+    3. ``annotate.apply``: the ELM family's curation block (other corpora carry none).
+    """
+    from . import annotate, author_errors, elm_evaluation
+
+    records = author_errors.apply(records, corpus, sector)
+    records = elm_evaluation.apply(records, corpus, sector)
+    annotate.apply(records, corpus, sector)
+    return records
+
+
 def write_sector(
     records: list[Record],
     *,
@@ -128,18 +145,8 @@ def write_sector(
     bibtex: dict[str, str] | None = None,
     data_dir: Path = DATA_DIR,
 ) -> Path:
-    """Write one corpus-sector: ``<Target>.json`` per target, plus a ``.bib``.
-
-    Records of the evaluated corpora (``author_errors.SCOPE``: ELM, sm3, ``*_evaluated``) first pass through
-    ``author_errors.apply`` (drops, author uncertainties, normalisations); the static corpora are written as given.
-    """
-    from . import author_errors, elm_evaluation
-
-    from . import annotate
-
-    records = author_errors.apply(records, corpus, sector)
-    records = elm_evaluation.apply(records, corpus, sector)  # ELM only: excluded targets, relative error floor
-    annotate.apply(records, corpus, sector)  # ELM family: the curation block (quality, core, group, stratum)
+    """Write one corpus-sector as given: ``<Target>.json`` per target, plus a ``.bib``. Records of the evaluated corpora
+    pass through ``evaluate`` first, once, in the driver."""
     out = data_dir / corpus / sector
     out.mkdir(parents=True, exist_ok=True)
 

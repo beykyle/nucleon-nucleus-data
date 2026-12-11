@@ -1,5 +1,4 @@
 """The ELM calibration evaluation (src/nn_corpora/elm_evaluation.py) and the data it produced in data/elm."""
-import copy
 import json
 
 import numpy as np
@@ -30,10 +29,12 @@ def test_no_floor_on_analysing_powers():
     assert p["data"]["y_err"] == [0.0001, 0.0001] and "y_err_before_floor" not in p["data"]
 
 
-def test_idempotent():
-    p = elm_evaluation.evaluate(_payload([1.0], [0.001]), "elastic_diff_xs", (40, 20))
-    q = elm_evaluation.evaluate(copy.deepcopy(p), "elastic_diff_xs", (40, 20))
-    assert p == q
+def test_steps_recorded_in_the_chain():
+    p = elm_evaluation.evaluate(_payload([1.0, 2.0], [0.001, 0.1]), "elastic_diff_xs", (40, 20))
+    assert p["chain"] == [{"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": [0],
+                           "before": [0.001]}]
+    q = elm_evaluation.evaluate(_payload([0.1], [0.5]), "elastic_diff_xs", (40, 20))
+    assert "chain" not in q and elm_evaluation.MARK in q["notes"]  # nothing changed: no step
 
 
 def test_excluded_targets_dropped(monkeypatch):
@@ -49,7 +50,8 @@ def test_excluded_targets_dropped(monkeypatch):
 def test_revert_restores_the_published_errors():
     p = elm_evaluation.evaluate(_payload([1.0, 2.0], [0.001, 0.1]), "elastic_diff_xs", (40, 20))
     r = elm_evaluation.revert(p)
-    assert r["data"]["y_err"] == pytest.approx([0.001, 0.1]) and elm_evaluation.MARK not in r["notes"]
+    assert r["data"]["y_err"] == [0.001, 0.1] and elm_evaluation.MARK not in r["notes"]
+    assert r["chain"] == [] and "y_err_before_floor" not in r["data"]
 
 
 def _d0049008(x, y, e):
@@ -72,8 +74,8 @@ def test_d0049008_triplet_points_and_allowance():
     assert d["y_err"] == pytest.approx([np.hypot(0.18, 0.3), np.hypot(0.34, 0.6), np.hypot(0.07, 0.3),
                                         np.hypot(0.05, 0.3)])
     assert any("removed 2 point(s)" in n for n in p["notes"]) and any("added error 30 %" in n for n in p["notes"])
-    # idempotent, and other final states / energies of the subentry untouched
-    assert elm_evaluation.evaluate(copy.deepcopy(p), "charge_exchange", (26, 12)) == p
+    assert [s["op"] for s in p["chain"]] == ["drop", "error_add"] and p["chain"][0]["removed"] == [1, 2]
+    # other final states / energies of the subentry untouched
     q = _d0049008(x, y, e)
     q["ex_energy"] = 0.418
     assert elm_evaluation.evaluate(q, "charge_exchange", (26, 12))["data"]["x"] == x

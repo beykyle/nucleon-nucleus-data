@@ -128,8 +128,8 @@ def cells(sector: str) -> list:
                "against the count written."),
             code("n = ic.plot_records(result.records)\nassert n == len(result.records), (n, len(result.records))\n"
                  "print(f'plotted all {n} records')\nplt.show()"),
-            md("## Write\n\nThrough `serialize.write_sector` (the ELM evaluation: excluded targets, 2 % floor), one "
-               "corpus at a time; the curation log goes to `docs/elm_integral/` for the agreement report."
+            md("## Write\n\nThrough `serialize.evaluate` (the ELM evaluation: excluded targets, 2 % floor) and "
+               "`serialize.write_sector`, one corpus at a time; the curation log goes to `docs/elm_integral/` for the agreement report."
                + (" The actinide sigma_tot joins elm here only when `OUT_OF_DOMAIN_TO_TEST['deformed']` is off "
                   "(`ic.deformed_in_domain`)." if sector == "neutron_total" else "")),
             code(("recs_, bib_ = ic.deformed_in_domain()\nresult.records += recs_\nresult.bibtex.update(bib_)\n"
@@ -141,7 +141,8 @@ def cells(sector: str) -> list:
                  + "    if recs:\n"
                  "        bib = {e: b for e, b in result.bibtex.items() if any(r.payload['EXFORAccessionNumber'][:5] == e "
                  "for r in recs)}\n"
-                 "        out = serialize.write_sector(recs, corpus=corpus, sector=SECTOR, bibtex=bib)\n"
+                 "        out = serialize.write_sector(serialize.evaluate(recs, corpus, SECTOR), corpus=corpus, "
+                 "sector=SECTOR, bibtex=bib)\n"
                  "        print(f'wrote {len(recs)} records to {out}')\n"
                  "log = Path(spec.REPO_ROOT) / 'docs' / 'elm_integral'\nlog.mkdir(exist_ok=True)\n"
                  "(log / f'{SECTOR}_log.json').write_text(json.dumps({k: getattr(result, k) for k in ('screened', "
@@ -195,8 +196,8 @@ def holdout_cells() -> list:
                  "result.flagged += log_m\nprint(len(recs_m), 'records:', sorted({r.payload['target'] for r in recs_m}))"),
             code("recs = [r for r in result.records if r.payload['corpus'] == D.TEST_CORPUS]  # the switch: "
                  "OUT_OF_DOMAIN_TO_TEST['deformed']\n"
-                 "if recs:\n    out = serialize.write_sector(recs, corpus=D.TEST_CORPUS, sector='neutron_total', "
-                 "bibtex=result.bibtex)\n    print(f'wrote {len(recs)} records to {out}')\n"
+                 "if recs:\n    out = serialize.write_sector(serialize.evaluate(recs, D.TEST_CORPUS, 'neutron_total'), "
+                 "corpus=D.TEST_CORPUS, sector='neutron_total', bibtex=result.bibtex)\n    print(f'wrote {len(recs)} records to {out}')\n"
                  "else:\n    print('deformed actinides routed to elm (written by notebooks/elm/neutron_total.ipynb)')\n"
                  "log = Path(spec.REPO_ROOT) / 'docs' / 'elm_integral'\nlog.mkdir(exist_ok=True)\n"
                  "(log / 'elm_test_neutron_total_log.json').write_text(json.dumps({k: getattr(result, k) for k in "

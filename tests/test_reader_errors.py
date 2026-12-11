@@ -101,28 +101,31 @@ def test_doering_is_the_thesis_table():
     assert seen == 24, "12 Doering sets in each of elm and sm3"
 
 
-def assert_idempotent(corpus, rec):
-    before = json.dumps(rec, sort_keys=True)
-    assert json.dumps(ae.correct(json.loads(before), corpus), sort_keys=True) == before, rec["EXFORAccessionNumber"]
+def assert_fixed_point(corpus, rec):
+    """Correcting a corrected record again changes none of its data: the corrections are a fixed point."""
+    again = ae.correct(json.loads(json.dumps(rec)), corpus)
+    assert again is not None and again["data"] == rec["data"], rec["EXFORAccessionNumber"]
 
 
-def test_corrected_records_are_not_corrected_again():
-    """Records carrying MARK are returned as they are, without reading EXFOR."""
+def test_corrected_once():
+    """The evaluation stage runs once (serialize.evaluate): no record carries the author-error MARK twice."""
     seen = 0
     for corpus in CORRECTED:
         for _, rec in records(corpus):
-            if ae.MARK in rec["notes"]:
-                assert_idempotent(corpus, rec)
-                seen += 1
+            n = rec["notes"].count(ae.MARK)
+            assert n <= 1, (corpus, rec["EXFORAccessionNumber"])
+            seen += n
     assert seen
 
 
 @pytest.mark.slow
-def test_correction_is_idempotent():
-    """Every record, including those the rules leave unchanged (which correct() checks against EXFOR again)."""
+def test_correction_is_a_fixed_point():
+    """Every record of the evaluated static copies (no ELM floor after the corrections), including those the rules
+    leave unchanged (which correct() checks against EXFOR again)."""
     for corpus in CORRECTED:
-        for _, rec in records(corpus):
-            assert_idempotent(corpus, rec)
+        if corpus.endswith("_evaluated"):
+            for _, rec in records(corpus):
+                assert_fixed_point(corpus, rec)
 
 
 def test_fill_interpolates_and_extrapolates_flat():

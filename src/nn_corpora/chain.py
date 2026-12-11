@@ -422,8 +422,8 @@ class ErrorSet(_StoresBefore, Step):
 
 @dataclass(kw_only=True)
 class ErrorAdd(_StoresBefore, Step):
-    """Add an uncertainty in quadrature at ``idx``: ``sqrt(y_err^2 + added^2)`` with ``added`` absolute (one value,
-    or one per index), or ``frac * |y|`` if ``frac`` is given."""
+    """Add an uncertainty in quadrature at ``idx`` (``np.hypot(y_err, added)``): ``added`` absolute (one value, or one
+    per index), or ``frac * |y|`` if ``frac`` is given."""
 
     op = "error_add"
     stage: str = "evaluate"
@@ -438,7 +438,7 @@ class ErrorAdd(_StoresBefore, Step):
 
     def apply(self, p):
         e, i = p.y_err.copy(), np.asarray(self.idx, dtype=int)
-        e[i] = np.sqrt(e[i] ** 2 + self.term(p) ** 2)
+        e[i] = np.hypot(e[i], self.term(p))
         return replace(p, y_err=e)
 
     def __str__(self):
@@ -491,7 +491,7 @@ class Norm(Step):
 @dataclass(kw_only=True)
 class AddModel(Step):
     """Add ``sign * values`` (a model prediction at the points, e.g. the TALYS compound-elastic cross section) to the
-    values, and ``err_frac * values`` in quadrature to the uncertainties; ``model`` names the model and its version.
+    values, and ``err_frac * values`` in quadrature to the uncertainties (``sqrt(y_err^2 + (err_frac values)^2)``); ``model`` names the model and its version.
     The stored values are replayed, never recomputed."""
 
     op = "add_model"
@@ -504,7 +504,7 @@ class AddModel(Step):
 
     def apply(self, p):
         v = np.asarray(self.values, dtype=float)
-        return replace(p, y=p.y + self.sign * v, y_err=np.hypot(p.y_err, self.err_frac * v))
+        return replace(p, y=p.y + self.sign * v, y_err=np.sqrt(p.y_err ** 2 + (self.err_frac * v) ** 2))
 
     def undo(self, p):
         v = np.asarray(self.values, dtype=float)
@@ -519,7 +519,8 @@ class AddModel(Step):
 class Combine(Step):
     """Several data sets become one. ``inputs`` are the chains of the inputs (lists of step dicts), replayed and then
     combined by ``how``: ``merge`` concatenates them and sorts by x (stable), e.g. the pointers of one subentry that
-    are one measurement."""
+    are one measurement; ``replace`` takes x, y and y_err from its one input (another tabulation of the same data,
+    e.g. the authors' thesis table), keeping the normalisation and the other per-point arrays."""
 
     op = "combine"
     invertible = False
@@ -530,6 +531,8 @@ class Combine(Step):
         parts = [Chain.from_json(c).run() for c in self.inputs]
         if self.how == "merge":
             return self.merge(parts)
+        if self.how == "replace":
+            return replace(p, x=parts[0].x, y=parts[0].y, y_err=parts[0].y_err)
         raise NotImplementedError(f"combine {self.how!r}")
 
     @staticmethod
@@ -624,7 +627,16 @@ def read_exfor_entry(entry, quantity, reaction, settings, subentry, E, rank) -> 
     return measurement_points(ms[rank])
 
 
+def read_doering(subentry, scale) -> Points:
+    """Doering's thesis Table 5 for one subentry (``author_errors.doering_table``), in the record's units."""
+    from .author_errors import doering_table
+
+    t = doering_table()[subentry]
+    return Points([a for a, _, _ in t], [v * scale for _, v, _ in t], [v * scale * e / 100 for _, v, e in t])
+
+
 READERS["exfor_entry"] = read_exfor_entry
+READERS["doering"] = read_doering
 
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -682,6 +694,8 @@ def apply_to_payload(payload: dict, step: Step) -> Points:
     for key, a in old.aligned.items():
         if new.aligned.get(key) is not a:
             d[key] = new.aligned[key].tolist()
+    if new.norm != old.norm:
+        d["systematic_normalization_error"] = new.norm
     payload.setdefault("chain", []).append(step.to_dict())
     return old
 

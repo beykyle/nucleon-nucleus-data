@@ -13,7 +13,7 @@ curated together since stage 4 (D-5): notebooks/elm/{neutron_total,proton_reacti
 
 on spec.ELM_LIGHT_TARGETS, plus natural C, O, Ne, Si, S and Ar as their dominant isotope (>= 90 %; spec.ELM_LIGHT_NATURAL; other
 natural targets are not used). Decisions: nn_corpora.elm_light. Records pass through the author-error and ELM
-evaluations (serialize.write_sector). Writes data/elm_light/<sector>/ and docs/elm_light_curation_report.txt; with
+evaluations (serialize.evaluate). Writes data/elm_light/<sector>/ and docs/elm_light_curation_report.txt; with
 --plots, build/elm_light_plots.pdf (every angular distribution, for review; not committed).
 
     source scripts/setup_exfor_db.sh 2025
@@ -31,7 +31,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
-from nn_corpora import author_errors, elm_curate, elm_evaluation, elm_light, serialize, spec  # noqa: E402
+from nn_corpora import elm_curate, elm_light, serialize, spec  # noqa: E402
 from nn_corpora.elm_light import CORPUS, label  # noqa: E402
 
 SECTORS = ("elastic_diff_xs", "elastic_ay", "charge_exchange")
@@ -227,10 +227,9 @@ def main() -> None:
         else:
             results[sector] = curate_pn()
         res = results[sector]
-        # the evaluations write_sector applies (both idempotent), applied here so the report counts what is written
         n0 = len(res.records)
-        res.records = elm_evaluation.apply(author_errors.apply(res.records, CORPUS, sector), CORPUS, sector)
         elm_light.mark_lab_frame_excluded(res.records)  # review 12-10: new lab-frame sets excluded (quality status)
+        res.records = serialize.evaluate(res.records, CORPUS, sector)  # once, before the report counts them
         if len(res.records) < n0:
             res.dropped.append(f"{n0 - len(res.records)} record(s) removed by the author-error / ELM evaluations")
         print(compact_summary(res), flush=True)

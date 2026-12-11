@@ -17,8 +17,9 @@ calibration reading ``data/elm`` uses exactly this data:
    published errors do not carry. The errors before the allowance are kept in ``data["y_err_before_added_error"]``.
    ``revert`` does not undo these (they are calibration choices about the data, not the floor).
 
-Every record this step touches gets ``MARK`` as a note, and a record already carrying it is returned unchanged, so the
-step is idempotent. The audit behind these choices: elm/calibrations/elm_lane/DATA_AUDIT.md (2026-10-14).
+Each change is a step of the record's chain (``nn_corpora.chain``: Drop, ErrorAdd, ErrorFloor), and every record this
+evaluation sees gets ``MARK`` as a note. It runs once, in the evaluation stage (``serialize.evaluate``). The audit
+behind these choices: elm/calibrations/elm_lane/DATA_AUDIT.md (2026-10-14).
 """
 from __future__ import annotations
 
@@ -27,6 +28,7 @@ import copy
 import numpy as np
 
 from . import spec
+from .chain import Drop, ErrorAdd, ErrorFloor, apply_to_payload, chain_of, payload_points
 
 MARK = "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
 #: (A, Z) -> reason
@@ -95,21 +97,19 @@ def evaluate(payload: dict, sector: str, target: tuple[int, int]) -> dict | None
     """The evaluated payload, or None if the record is excluded."""
     if tuple(target) in EXCLUDED_TARGETS or excluded_record(payload):
         return None
-    if MARK in (payload.get("notes") or []):
-        return payload
     _exclude_points(payload)
     _add_errors(payload)
     if sector in FLOOR_SECTORS:
         data = payload["data"]
         y = np.asarray(data["y"], dtype=float)
         e = np.asarray(data["y_err"], dtype=float)
-        floor = REL_ERR_FLOOR * np.abs(y)
-        raised = e < floor
-        if raised.any():
+        raised = np.flatnonzero(e < REL_ERR_FLOOR * np.abs(y))
+        if raised.size:
+            apply_to_payload(payload, ErrorFloor(frac=REL_ERR_FLOOR, idx=raised.tolist(), before=e[raised].tolist(),
+                                                 reason="ELM calibration evaluation"))
             data["y_err_before_floor"] = e.tolist()
-            data["y_err"] = np.where(raised, floor, e).tolist()
             payload.setdefault("notes", []).append(
-                f"{FLOOR_NOTE} {100 * REL_ERR_FLOOR:g} % applied at {int(raised.sum())} of {y.size} points "
+                f"{FLOOR_NOTE} {100 * REL_ERR_FLOOR:g} % applied at {raised.size} of {y.size} points "
                 "(ELM calibration evaluation; errors before the floor in data.y_err_before_floor)")
     payload.setdefault("notes", []).append(MARK)
     return payload
@@ -138,9 +138,8 @@ def _exclude_points(payload: dict) -> None:
         if not hit.any():
             raise ValueError(f"{key}: no point at {a} deg to remove (EXFOR changed?)")
         drop |= hit
-    for k, v in list(data.items()):
-        if isinstance(v, list) and len(v) == x.size:
-            data[k] = [u for u, d in zip(v, drop) if not d]
+    apply_to_payload(payload, Drop(removed=np.flatnonzero(drop).tolist(), rule="EXCLUDED_POINTS", reason=why,
+                                   stage="evaluate"))
     payload.setdefault("notes", []).append(
         f"removed {int(drop.sum())} point(s) at {', '.join(f'{a:g}' for a in angles)} deg (ELM calibration "
         f"evaluation): {why}")
@@ -153,13 +152,13 @@ def _add_errors(payload: dict) -> None:
     lo, hi, frac, why = ADDED_ERRORS[key]
     data = payload["data"]
     x = np.asarray(data["x"], dtype=float)
-    y = np.asarray(data["y"], dtype=float)
     e = np.asarray(data["y_err"], dtype=float)
     on = (x >= lo) & (x <= hi)
     if not on.any():
         raise ValueError(f"{key}: no point in {lo}-{hi} deg for the added error (EXFOR changed?)")
+    idx = np.flatnonzero(on)
+    apply_to_payload(payload, ErrorAdd(idx=idx.tolist(), frac=frac, before=e[idx].tolist(), reason=why))
     data["y_err_before_added_error"] = e.tolist()
-    data["y_err"] = np.where(on, np.hypot(e, frac * np.abs(y)), e).tolist()
     payload.setdefault("notes", []).append(
         f"added error {100 * frac:g} % x |y| in quadrature at {int(on.sum())} of {x.size} points, {lo:g}-{hi:g} deg "
         f"(ELM calibration evaluation; errors before it in data.y_err_before_added_error): {why}")
@@ -189,10 +188,19 @@ def apply(records, corpus: str, sector: str):
 
 
 def revert(payload: dict) -> dict:
-    """A copy of an ELM record with this step undone (floor removed, its notes dropped), for derived corpora."""
+    """A copy of an ELM record with the error floor undone (the inverse of its ErrorFloor step, which leaves the chain;
+    the evaluation's notes dropped), for derived corpora."""
     p = copy.deepcopy(payload)
     data = p["data"]
-    if "y_err_before_floor" in data:
-        data["y_err"] = data.pop("y_err_before_floor")
+    chain = chain_of(p)
+    floors = [i for i, s in enumerate(chain) if s.op == "error_floor"]
+    if floors:
+        (i,) = floors
+        if i != len(chain) - 1:
+            raise ValueError(f"{p.get('EXFORAccessionNumber')}: steps after the error floor; cannot revert it alone")
+        before_floor = chain[i].undo(payload_points(p)).y_err
+        del data["y_err_before_floor"]
+        data["y_err"] = before_floor.tolist()
+        p["chain"] = p["chain"][:i]
     p["notes"] = [n for n in (p.get("notes") or []) if n != MARK and not str(n).startswith(FLOOR_NOTE)]
     return p

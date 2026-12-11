@@ -22,7 +22,8 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from nn_corpora import elm_curate, elm_evaluation, munge, serialize, sm3, spec  # noqa: E402
+from nn_corpora import annotate, author_errors, elm_curate, elm_evaluation, munge, serialize, sm3, spec  # noqa: E402
+from nn_corpora.chain import ErrorSet, Norm, apply_to_measurement  # noqa: E402
 
 DATA = ROOT / "data"
 PROJECTILE_TUPLE = {"proton": (1, 1), "neutron": (1, 0)}
@@ -71,8 +72,9 @@ def curated(pick: sm3.Pick, target) -> tuple[dict, str | None]:
     q, entry_id, entry, m = found[0]
     if pick.subentry in sm3.EXFOR_UNCERTAINTIES:
         frac, norm, text = sm3.EXFOR_UNCERTAINTIES[pick.subentry]
-        m.statistical_err = frac * np.abs(m.y)
-        m.systematic_norm_err = norm
+        apply_to_measurement(m, ErrorSet(idx=list(range(m.rows)), values=(frac * np.abs(m.y)).tolist(),
+                                         before=m.statistical_err.tolist(), reason=text))
+        apply_to_measurement(m, Norm(to=norm, before=float(m.systematic_norm_err), reason=text))
         munge.note(m, text)
     # keep only this measurement in the entry, then run the ELM munging and serialization
     entry.measurements[:] = [m]
@@ -92,17 +94,21 @@ def curated(pick: sm3.Pick, target) -> tuple[dict, str | None]:
 
 
 def main():
-    by_sector: dict[str, list[serialize.Record]] = {s: [] for s in sm3.SECTORS}
+    by_sector: dict[str, list[tuple[serialize.Record, bool]]] = {s: [] for s in sm3.SECTORS}
     bib: dict[str, dict[str, str]] = {s: {} for s in sm3.SECTORS}
     for target, picks in sm3.SELECTION.items():
         for pick in picks:
             rec, b = (curated if pick.source == "exfor" else copied)(pick, target)
-            by_sector[pick.sector].append(serialize.Record(target=target, payload=rec))
+            by_sector[pick.sector].append((serialize.Record(target=target, payload=rec), pick.source == "elm"))
             if b:
                 bib[pick.sector][pick.subentry[:5]] = b
             print(f"{serialize.target_filename(target):7s} {pick.sector:16s} {pick.projectile:8s} "
                   f"{pick.subentry} {pick.energy:7.3f}  {len(rec['data']['x']):3d} pts  from {pick.source}")
-    for sector, records in by_sector.items():
+    for sector, items in by_sector.items():
+        # the evaluation stage, once: a record copied from elm was evaluated there (its error floor reverted in
+        # ``copied``); the others get the author errors now. sm3 carries no curation block.
+        records = [r for r, from_elm in items if from_elm or author_errors.apply([r], "sm3", sector)]
+        annotate.apply(records, "sm3", sector)
         out = serialize.write_sector(records, corpus="sm3", sector=sector, bibtex=bib[sector])
         print(f"wrote {out} ({len(records)} measurements)")
     print("missing from EXFOR:", *sm3.MISSING, sep="\n  ")
