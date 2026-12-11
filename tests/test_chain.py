@@ -1,0 +1,159 @@
+"""Unit tests of nn_corpora.chain: every step applies, round-trips through its dict, and (if invertible) undoes."""
+
+import json
+
+import numpy as np
+import pytest
+
+from nn_corpora import chain as C
+
+
+def pts(n=6):
+    x = np.linspace(20.0, 150.0, n)
+    y = np.linspace(1.0, 0.1, n)
+    return C.Points(x, y, 0.01 + 0.05 * y, 0.05, {"x_err": np.full(n, 0.5)})
+
+
+def same(a, b, rtol=1e-12):
+    np.testing.assert_allclose(a.x, b.x, rtol=rtol)
+    np.testing.assert_allclose(a.y, b.y, rtol=rtol)
+    np.testing.assert_allclose(a.y_err, b.y_err, rtol=rtol)
+    assert a.norm == pytest.approx(b.norm)
+
+
+INVERTIBLE = [
+    C.Sort(order=[5, 4, 3, 2, 1, 0], key="x descending"),
+    C.Scale(factor=1e-3, what="units mb/sr → b/sr"),
+    C.Scale(factor=10.0, idx=[2], errors=False, reason="mistranscribed point"),
+    C.Frame(E=10.0, target=[40, 20], projectile=[1, 1], values=True),
+    C.Frame(E=30.0, target=[48, 20], projectile=[1, 1], ejectile=[1, 0], residual=[48, 21], Ex=7.17),
+    C.Frame(kind="relabel"),
+    C.Frame(kind="inverse_to_forward", target=[12, 6]),
+    C.Ratio(E=30.0, target=[208, 82], projectile=[1, 1]),
+    C.Norm(to=0.08, before=0.05, reason="author"),
+    C.Norm(to=0.05, before=0.0, default=True),
+]
+
+
+@pytest.mark.parametrize("step", INVERTIBLE, ids=lambda s: s.op + ":" + str(s))
+def test_apply_then_undo(step):
+    p = pts()
+    if isinstance(step, C.Norm):
+        p.norm = step.before
+    same(step.undo(step.apply(p)), p, rtol=1e-12)
+
+
+def error_steps(p):
+    i = [1, 3]
+    yield C.ErrorSet(idx=i, values=[0.2, 0.3], before=p.y_err[i].tolist(), source="paper")
+    yield C.ErrorAdd(idx=i, frac=0.1, before=p.y_err[i].tolist())
+    yield C.ErrorAdd(idx=i, added=[0.01, 0.02], before=p.y_err[i].tolist())
+    floor = 0.2 * np.abs(p.y)
+    j = np.flatnonzero(p.y_err < floor)
+    yield C.ErrorFloor(frac=0.2, idx=j.tolist(), before=p.y_err[j].tolist())
+    v = 0.1 * p.y
+    yield C.AddModel(values=v.tolist(), err_frac=0.3, model="TALYS CE", before=p.y_err.tolist())
+
+
+def test_error_steps_undo_exactly():
+    p = pts()
+    for step in error_steps(p):
+        q = step.apply(p)
+        assert not np.array_equal(q.y_err, p.y_err)
+        back = step.undo(q)
+        np.testing.assert_array_equal(back.y_err, p.y_err)  # exact: the step stores what it replaced
+        np.testing.assert_allclose(back.y, p.y, rtol=1e-15)
+
+
+def test_floor_raises_only_below():
+    p = pts()
+    s = C.ErrorFloor(frac=0.2)
+    q = s.apply(p)
+    assert np.all(q.y_err >= 0.2 * np.abs(p.y))
+    assert np.all((q.y_err == p.y_err) | (p.y_err < 0.2 * np.abs(p.y)))
+
+
+def test_drop_and_window():
+    p = pts()
+    d = C.Drop(removed=[0, 4], rule="x < 1 deg")
+    q = d.apply(p)
+    assert q.n == 4 and q.aligned["x_err"].size == 4
+    np.testing.assert_array_equal(q.x, np.delete(p.x, [0, 4]))
+    with pytest.raises(TypeError):
+        d.undo(q)
+    w = C.Window(lo=30.0, hi=120.0, removed=C.Window.removed_by(p.x, 30.0, 120.0))
+    q = w.apply(p)
+    assert np.all((q.x >= 30) & (q.x <= 120))
+    assert str(w) == "window 30–120 MeV"
+    assert str(C.Window(lo=2.0, removed=[])) == "window ≥ 2 MeV"
+
+
+def test_frame_lab_to_cm_matches_kinematics():
+    from nn_corpora import kinematics as kin
+
+    p = pts()
+    s = C.Frame(E=10.0, target=[40, 20], projectile=[1, 1], values=True)
+    q = s.apply(p)
+    ft = kin.frame_transform((40, 20), (1, 1), 10.0)
+    np.testing.assert_array_equal(q.x, kin.lab_to_cm_angle(p.x, ft))
+    np.testing.assert_array_equal(q.y, p.y * kin.dOmega_lab_dOmega_cm(q.x, ft))
+
+
+def test_round_matches_pandas_writer():
+    import pandas as pd
+
+    p = C.Points([24.60084081951234, 1.2345678e-7], [1.0 / 3.0, 2.0], [1e-12, 0.1], 0.05)
+    q = C.Round().apply(p)
+    ref = json.loads(pd.DataFrame([{"d": {"x": p.x.tolist()}}]).to_json(orient="records"))[0]["d"]["x"]
+    assert q.x.tolist() == ref
+    assert q.x[0] == 24.6008408195
+
+
+@pytest.mark.parametrize("step", INVERTIBLE + list(error_steps(pts())) + [
+    C.Drop(removed=[1]), C.Window(lo=1.0, hi=None, removed=[]), C.Round(),
+    C.Read(source="exfor_entry", subentry="12345002", args={"entry": "12345", "index": 0}),
+    C.Combine(how="merge", inputs=[[{"op": "read", "subentry": "1"}], [{"op": "read", "subentry": "2"}]],
+              result={"x": [1.0], "y": [2.0], "y_err": [0.1]}),
+], ids=lambda s: s.op)
+def test_dict_round_trip(step):
+    d = step.to_dict()
+    text = json.dumps(d)
+    back = C.Step.from_dict(json.loads(text))
+    assert back == step or back.to_dict() == d
+    assert type(back) is type(step)
+    assert str(back) == str(step)
+
+
+def test_to_dict_omits_defaults():
+    assert C.Ratio(E=1.0, target=[1, 1], projectile=[1, 1]).to_dict() == {
+        "op": "ratio", "E": 1.0, "target": [1, 1], "projectile": [1, 1]}
+    d = C.Scale(factor=2.0).to_dict()
+    assert d == {"op": "scale", "factor": 2.0}
+
+
+def test_norm_default_is_a_conversion():
+    assert C.Norm(to=0.05, default=True).stage == "convert"
+    assert C.Norm(to=0.05).stage == "curate"
+
+
+def test_chain_record_run_describe_json():
+    p = pts()
+    ch = C.Chain()
+    q = ch.record(C.Frame(E=10.0, target=[40, 20], projectile=[1, 1]), p)
+    q = ch.record(C.Drop(removed=[0], rule="test", reason="why"), q)
+    q = ch.record(C.ErrorFloor(frac=0.02, idx=[], before=[]), q)
+    same(ch.run(p), q)
+    back = C.Chain.from_json(json.loads(json.dumps(ch.to_json())))
+    same(back.run(p), q)
+    assert ch.describe() == ["drop 1 pt (test): why", "error floor 2 % (0 pt raised)"]
+    assert C.Chain(ch[2:]).undo(q).n == q.n
+
+
+def test_apply_to_payload_rewrites_only_changed_arrays():
+    payload = {"data": {"x": [1.0, 2.0], "y": [1.0, 2.0], "y_err": [0.001, 0.5], "x_err": [0.1, 0.1],
+                        "systematic_normalization_error": 0.05}}
+    x_before = payload["data"]["x"]
+    C.apply_to_payload(payload, C.ErrorFloor(frac=0.02, idx=[0], before=[0.001]))
+    assert payload["data"]["x"] is x_before
+    assert payload["data"]["y_err"] == [0.02, 0.5]
+    assert payload["chain"] == [{"op": "error_floor", "frac": 0.02, "idx": [0], "before": [0.001]}]

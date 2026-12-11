@@ -1,0 +1,615 @@
+"""Curation as an explicit chain of steps.
+
+Every change the curation makes to a data set's points (values, uncertainties, which points, their order, the
+normalisation uncertainty) is one :class:`Step`. The steps of a record form its :class:`Chain`, written to the record's
+``chain`` field, in order, from the :class:`Read` of the EXFOR data set to the last evaluation step. From that list one
+can
+
+- read what was done (``str(step)``: "frame lab → CM", "window 2–46 MeV", "error floor 2 %"; ``step.reason``: why);
+- rebuild the objects (``Chain.from_json``) and replay them (``Chain.run``; the ``Read`` needs the EXFOR database);
+- undo the steps that are invertible (``Step.undo``): every step that changes values or uncertainties stores what it
+  needs for that (a factor, the kinematics parameters, or the uncertainties ``before`` it at the points it changed).
+  Steps that discard information (``Drop``, ``Window``, ``Combine``) have no inverse; they record what they removed.
+
+Each step's ``apply`` holds the arithmetic the curation uses, so the curation code builds a step and applies it rather
+than doing the arithmetic itself (``apply_to_measurement``, ``apply_to_payload``). The stage of a step (``read``,
+``convert``, ``curate``, ``evaluate``, ``model``) says what kind of change it is; a review starts after ``convert``
+(units, frame, ratio to Rutherford, the default normalisation, the 10-decimal rounding of the JSON writer).
+
+Plain metadata (composition, normalisation components, regions, selection, the curation block) are not steps.
+"""
+
+from __future__ import annotations
+
+import json
+from dataclasses import MISSING, dataclass, field, fields, replace
+from typing import ClassVar
+
+import numpy as np
+
+STAGES = ("read", "convert", "curate", "evaluate", "model")
+
+#: op -> Step subclass, filled by ``Step.__init_subclass__``; how ``Step.from_dict`` finds the class
+STEPS: dict[str, type] = {}
+
+
+@dataclass
+class Points:
+    """The points of one data set: x, y, y_err, the normalisation uncertainty, and any other per-point arrays (x_err,
+    energy_resolution, ...) that must follow the points through drops and sorts."""
+
+    x: np.ndarray
+    y: np.ndarray
+    y_err: np.ndarray
+    norm: float = 0.0
+    aligned: dict[str, np.ndarray] = field(default_factory=dict)
+
+    def __post_init__(self):
+        self.x, self.y, self.y_err = (np.asarray(a, dtype=float) for a in (self.x, self.y, self.y_err))
+
+    @property
+    def n(self) -> int:
+        return self.x.size
+
+    def take(self, keep) -> "Points":
+        """The points selected by a boolean mask or an index array (in that order)."""
+        return replace(self, x=self.x[keep], y=self.y[keep], y_err=self.y_err[keep],
+                       aligned={k: np.asarray(v)[keep] for k, v in self.aligned.items()})
+
+
+def _jsonable(v):
+    if isinstance(v, np.ndarray):
+        return v.tolist()
+    if isinstance(v, (np.floating, np.integer)):
+        return v.item()
+    if isinstance(v, tuple):
+        return [_jsonable(x) for x in v]
+    if isinstance(v, list):
+        return [_jsonable(x) for x in v]
+    if isinstance(v, dict):
+        return {k: _jsonable(x) for k, x in v.items()}
+    return v
+
+
+@dataclass(kw_only=True)
+class Step:
+    """One change to the points. Subclasses set ``op`` and ``invertible``, define ``apply`` (and ``undo`` if
+    invertible) and ``__str__``. Fields are the step's parameters; ``to_dict`` writes those that differ from their
+    defaults."""
+
+    op: ClassVar[str] = ""
+    invertible: ClassVar[bool] = True
+    stage: str = "curate"
+    reason: str = ""
+
+    def __init_subclass__(cls, **kw):
+        super().__init_subclass__(**kw)
+        if cls.op:
+            STEPS[cls.op] = cls
+
+    def apply(self, p: Points) -> Points:
+        raise NotImplementedError
+
+    def undo(self, p: Points) -> Points:
+        raise TypeError(f"{self.op} discards information and has no inverse")
+
+    def to_dict(self) -> dict:
+        out = {"op": self.op}
+        for f in fields(self):
+            v = getattr(self, f.name)
+            default = f.default if f.default is not MISSING else (
+                f.default_factory() if f.default_factory is not MISSING else MISSING)
+            if default is MISSING or not _same(v, default):
+                out[f.name] = _jsonable(v)
+        return out
+
+    @staticmethod
+    def from_dict(d: dict) -> "Step":
+        d = dict(d)
+        return STEPS[d.pop("op")](**d)
+
+    def describe(self) -> str:
+        return str(self) + (f": {self.reason}" if self.reason else "")
+
+
+def _same(a, b) -> bool:
+    if isinstance(a, np.ndarray) or isinstance(b, np.ndarray):
+        return False
+    return type(a) is type(b) and a == b
+
+
+def _idx(idx, n):
+    """Index array of the points a step touches: all of them when ``idx`` is None."""
+    return np.arange(n) if idx is None else np.asarray(idx, dtype=int)
+
+
+class Chain(list):
+    """The steps of one record, in order."""
+
+    def record(self, step: Step, p: Points) -> Points:
+        """Apply ``step`` to ``p``, append it, return the new points."""
+        p = step.apply(p)
+        self.append(step)
+        return p
+
+    def run(self, p: Points | None = None, start: int = 0, stop: int | None = None) -> Points:
+        """Replay steps ``start:stop`` from ``p`` (a chain that starts with its ``Read`` needs no ``p``)."""
+        for step in self[start:stop]:
+            p = step.apply(p)
+        return p
+
+    def undo(self, p: Points, start: int = 0) -> Points:
+        """Undo the steps after ``start`` (last first); every one of them must be invertible."""
+        for step in reversed(self[start:]):
+            p = step.undo(p)
+        return p
+
+    def to_json(self) -> list[dict]:
+        return [s.to_dict() for s in self]
+
+    @classmethod
+    def from_json(cls, items) -> "Chain":
+        return cls(Step.from_dict(d) for d in items or [])
+
+    def describe(self, stages=("curate", "evaluate", "model")) -> list[str]:
+        """One line per step of the given stages (default: what a review looks at, after read and convert)."""
+        return [s.describe() for s in self if s.stage in stages]
+
+
+# --------------------------------------------------------------------------------------------------------------------
+# the steps
+# --------------------------------------------------------------------------------------------------------------------
+
+#: Read.source -> function(**args) returning the Points of the data set as read; registered by the modules that read
+READERS: dict[str, object] = {}
+
+
+@dataclass(kw_only=True)
+class Read(Step):
+    """The head of a chain: which data set was read, and how (``source`` names a reader in ``READERS``, ``args`` its
+    keyword arguments: entry, subentry, reaction, quantity, parsing settings, the data set's index in the parse)."""
+
+    op = "read"
+    invertible = False
+    stage: str = "read"
+    source: str = "exfor_entry"
+    subentry: str = ""
+    args: dict = field(default_factory=dict)
+    chain_version: int = 1
+
+    def apply(self, p=None) -> Points:
+        return READERS[self.source](**self.args)
+
+    def __str__(self):
+        return f"read {self.subentry} ({self.source})"
+
+
+@dataclass(kw_only=True)
+class Drop(Step):
+    """Remove the points at ``removed`` (indices into the points as they were)."""
+
+    op = "drop"
+    invertible = False
+    removed: list = field(default_factory=list)
+    rule: str = ""
+
+    def apply(self, p):
+        keep = np.ones(p.n, dtype=bool)
+        keep[np.asarray(self.removed, dtype=int)] = False
+        return p.take(keep)
+
+    def __str__(self):
+        return f"drop {len(self.removed)} pt" + (f" ({self.rule})" if self.rule else "")
+
+
+@dataclass(kw_only=True)
+class Window(Step):
+    """Keep the points with ``lo <= x <= hi`` (either bound may be None); ``removed`` records which went."""
+
+    op = "window"
+    invertible = False
+    lo: float | None = None
+    hi: float | None = None
+    removed: list = field(default_factory=list)
+    units: str = "MeV"
+
+    def apply(self, p):
+        keep = np.ones(p.n, dtype=bool)
+        keep[np.asarray(self.removed, dtype=int)] = False
+        return p.take(keep)
+
+    @staticmethod
+    def removed_by(x, lo, hi) -> list[int]:
+        x = np.asarray(x, dtype=float)
+        keep = np.ones(x.size, dtype=bool)
+        if lo is not None:
+            keep &= x >= lo
+        if hi is not None:
+            keep &= x <= hi
+        return np.flatnonzero(~keep).tolist()
+
+    def __str__(self):
+        if self.hi is None:
+            return f"window ≥ {self.lo:g} {self.units}"
+        if self.lo is None:
+            return f"window ≤ {self.hi:g} {self.units}"
+        return f"window {self.lo:g}–{self.hi:g} {self.units}"
+
+
+@dataclass(kw_only=True)
+class Sort(Step):
+    """Reorder the points: ``order`` is the permutation (new position i takes old point order[i])."""
+
+    op = "sort"
+    order: list = field(default_factory=list)
+    key: str = "x"
+
+    def apply(self, p):
+        return p.take(np.asarray(self.order, dtype=int))
+
+    def undo(self, p):
+        return p.take(np.argsort(np.asarray(self.order, dtype=int)))
+
+    def __str__(self):
+        return f"sort by {self.key}"
+
+
+@dataclass(kw_only=True)
+class Scale(Step):
+    """Multiply values (and, if ``errors``, uncertainties) by ``factor``, at ``idx`` (None: every point)."""
+
+    op = "scale"
+    factor: float = 1.0
+    idx: list | None = None
+    errors: bool = True
+    what: str = ""
+
+    def apply(self, p):
+        if self.idx is None:
+            return replace(p, y=p.y * self.factor, y_err=p.y_err * self.factor if self.errors else p.y_err)
+        y, e, i = p.y.copy(), p.y_err.copy(), _idx(self.idx, p.n)
+        y[i] *= self.factor
+        if self.errors:
+            e[i] *= self.factor
+        return replace(p, y=y, y_err=e)
+
+    def undo(self, p):
+        if self.idx is None:
+            return replace(p, y=p.y / self.factor, y_err=p.y_err / self.factor if self.errors else p.y_err)
+        y, e, i = p.y.copy(), p.y_err.copy(), _idx(self.idx, p.n)
+        y[i] /= self.factor
+        if self.errors:
+            e[i] /= self.factor
+        return replace(p, y=y, y_err=e)
+
+    def __str__(self):
+        at = "" if self.idx is None else f" at {len(self.idx)} pt"
+        return f"scale ×{self.factor:g}{at}" + (f" ({self.what})" if self.what else "")
+
+
+@dataclass(kw_only=True)
+class Frame(Step):
+    """Change of frame.
+
+    ``kind="lab_to_cm"``: angles lab → CM (if ``angles``) and, for cross sections given in the lab frame (if
+    ``values``), values and uncertainties times the solid-angle Jacobian dOmega_lab/dOmega_cm at the CM angle;
+    relativistic two-body kinematics at lab energy ``E`` for ``projectile + target -> ejectile + residual(Ex)``.
+    ``kind="relabel"``: angles taken as CM without conversion (EXFOR's frame code is wrong; nothing changes).
+    ``kind="inverse_to_forward"``: x from beam energy per nucleon (inverse kinematics) to the equal-velocity proton
+    energy on the nucleus (A, Z) at rest (``target``).
+    """
+
+    op = "frame"
+    stage: str = "convert"
+    kind: str = "lab_to_cm"
+    E: float = 0.0
+    target: list | None = None
+    projectile: list | None = None
+    ejectile: list | None = None
+    residual: list | None = None
+    Ex: float = 0.0
+    angles: bool = True
+    values: bool = False
+
+    def _ft(self):
+        from . import kinematics as kin
+
+        return kin.frame_transform(tuple(self.target), tuple(self.projectile), float(self.E),
+                                   None if self.ejectile is None else tuple(self.ejectile),
+                                   None if self.residual is None else tuple(self.residual), float(self.Ex))
+
+    def apply(self, p):
+        from . import kinematics as kin
+
+        if self.kind == "relabel":
+            return p
+        if self.kind == "inverse_to_forward":
+            from .integral_curate import equivalent_proton_energy
+
+            return replace(p, x=equivalent_proton_energy(p.x, *self.target))
+        ft = self._ft()
+        x = kin.lab_to_cm_angle(p.x, ft) if self.angles else p.x
+        if not self.values:
+            return replace(p, x=x)
+        J = kin.dOmega_lab_dOmega_cm(x, ft)
+        return replace(p, x=x, y=p.y * J, y_err=p.y_err * J)
+
+    def undo(self, p):
+        from . import kinematics as kin
+
+        if self.kind == "relabel":
+            return p
+        if self.kind == "inverse_to_forward":
+            from .integral_curate import equivalent_proton_energy
+
+            return replace(p, x=p.x / equivalent_proton_energy(np.ones(1), *self.target)[0])
+        ft = self._ft()
+        y, e = p.y, p.y_err
+        if self.values:
+            J = kin.dOmega_lab_dOmega_cm(p.x, ft)
+            y, e = y / J, e / J
+        return replace(p, x=kin.cm_to_lab_angle(p.x, ft) if self.angles else p.x, y=y, y_err=e)
+
+    def __str__(self):
+        if self.kind == "relabel":
+            return "frame: angles taken as CM (EXFOR codes them lab)"
+        if self.kind == "inverse_to_forward":
+            return "frame: inverse → forward kinematics (equal-velocity proton energy)"
+        what = ("angles" if self.angles else "") + (" and values (×J)" if self.values else "")
+        return f"frame lab → CM ({what.strip().removeprefix('and ')})"
+
+
+@dataclass(kw_only=True)
+class Ratio(Step):
+    """Divide values and uncertainties by the Rutherford cross section (b/sr; semi-relativistic kinematics at lab
+    energy ``E``) at each CM angle."""
+
+    op = "ratio"
+    stage: str = "convert"
+    E: float = 0.0
+    target: list | None = None
+    projectile: list | None = None
+
+    def _sigma(self, x):
+        from . import kinematics as kin
+
+        ch = kin.elastic_kinematics(tuple(self.target), tuple(self.projectile), float(self.E))
+        return kin.rutherford_xs_b_per_sr(x, ch)
+
+    def apply(self, p):
+        s = self._sigma(p.x)
+        return replace(p, y=p.y / s, y_err=p.y_err / s)
+
+    def undo(self, p):
+        s = self._sigma(p.x)
+        return replace(p, y=p.y * s, y_err=p.y_err * s)
+
+    def __str__(self):
+        return "ratio to Rutherford"
+
+
+class _StoresBefore:
+    """Mixin for the uncertainty steps: ``undo`` restores ``before`` at ``idx``."""
+
+    def undo(self, p):
+        e = p.y_err.copy()
+        e[np.asarray(self.idx, dtype=int)] = self.before
+        return replace(p, y_err=e)
+
+
+@dataclass(kw_only=True)
+class ErrorSet(_StoresBefore, Step):
+    """Replace the uncertainties at ``idx`` by ``values`` (one value for all, or one per index)."""
+
+    op = "error_set"
+    idx: list = field(default_factory=list)
+    values: list | float = 0.0
+    before: list = field(default_factory=list)
+    source: str = ""
+
+    def apply(self, p):
+        e = p.y_err.copy()
+        e[np.asarray(self.idx, dtype=int)] = self.values
+        return replace(p, y_err=e)
+
+    def __str__(self):
+        return f"set uncertainty at {len(self.idx)} pt" + (f" ({self.source})" if self.source else "")
+
+
+@dataclass(kw_only=True)
+class ErrorAdd(_StoresBefore, Step):
+    """Add an uncertainty in quadrature at ``idx``: ``sqrt(y_err^2 + added^2)`` with ``added`` absolute (one value,
+    or one per index), or ``frac * |y|`` if ``frac`` is given."""
+
+    op = "error_add"
+    stage: str = "evaluate"
+    idx: list = field(default_factory=list)
+    added: list | float | None = None
+    frac: float | None = None
+    before: list = field(default_factory=list)
+
+    def term(self, p):
+        i = np.asarray(self.idx, dtype=int)
+        return self.frac * np.abs(p.y[i]) if self.frac is not None else np.asarray(self.added, dtype=float)
+
+    def apply(self, p):
+        e, i = p.y_err.copy(), np.asarray(self.idx, dtype=int)
+        e[i] = np.sqrt(e[i] ** 2 + self.term(p) ** 2)
+        return replace(p, y_err=e)
+
+    def __str__(self):
+        what = f"{100 * self.frac:g} %" if self.frac is not None else "absolute"
+        return f"add {what} uncertainty in quadrature at {len(self.idx)} pt"
+
+
+@dataclass(kw_only=True)
+class ErrorFloor(_StoresBefore, Step):
+    """Raise uncertainties below ``frac * |y|`` to it; ``idx`` / ``before``: the points raised and their uncertainty."""
+
+    op = "error_floor"
+    stage: str = "evaluate"
+    frac: float = 0.0
+    idx: list = field(default_factory=list)
+    before: list = field(default_factory=list)
+
+    def apply(self, p):
+        floor = self.frac * np.abs(p.y)
+        return replace(p, y_err=np.where(p.y_err < floor, floor, p.y_err))
+
+    def __str__(self):
+        return f"error floor {100 * self.frac:g} % ({len(self.idx)} pt raised)"
+
+
+@dataclass(kw_only=True)
+class Norm(Step):
+    """Set the normalisation uncertainty (fraction) to ``to``; ``before`` is what it was. ``default=True`` marks the
+    default assigned where none is reported (a conversion, not a curation decision)."""
+
+    op = "norm"
+    to: float = 0.0
+    before: float = 0.0
+    default: bool = False
+
+    def __post_init__(self):
+        if self.default and self.stage == "curate":
+            self.stage = "convert"
+
+    def apply(self, p):
+        return replace(p, norm=self.to)
+
+    def undo(self, p):
+        return replace(p, norm=self.before)
+
+    def __str__(self):
+        return f"normalisation {100 * self.to:g} %" + (" (default)" if self.default else "")
+
+
+@dataclass(kw_only=True)
+class AddModel(Step):
+    """Add ``sign * values`` (a model prediction at the points, e.g. the TALYS compound-elastic cross section) to the
+    values, and ``err_frac * values`` in quadrature to the uncertainties; ``model`` names the model and its version.
+    The stored values are replayed, never recomputed."""
+
+    op = "add_model"
+    stage: str = "model"
+    values: list = field(default_factory=list)
+    sign: float = -1.0
+    err_frac: float = 0.0
+    model: str = ""
+    before: list = field(default_factory=list)
+
+    def apply(self, p):
+        v = np.asarray(self.values, dtype=float)
+        return replace(p, y=p.y + self.sign * v, y_err=np.hypot(p.y_err, self.err_frac * v))
+
+    def undo(self, p):
+        v = np.asarray(self.values, dtype=float)
+        return replace(p, y=p.y - self.sign * v, y_err=np.asarray(self.before, dtype=float))
+
+    def __str__(self):
+        return f"{'subtract' if self.sign < 0 else 'add'} {self.model}" + (
+            f" (± {100 * self.err_frac:g} % of it)" if self.err_frac else "")
+
+
+@dataclass(kw_only=True)
+class Combine(Step):
+    """Several data sets become one (``how``: merge, average, replace). ``inputs`` are the chains of the inputs
+    (lists of step dicts); ``result`` holds the combined points, since the combination is not a function of one
+    input."""
+
+    op = "combine"
+    invertible = False
+    how: str = "merge"
+    inputs: list = field(default_factory=list)
+    result: dict = field(default_factory=dict)
+
+    def apply(self, p=None):
+        r = self.result
+        return Points(r["x"], r["y"], r["y_err"], r.get("norm", 0.0),
+                      {k: np.asarray(v) for k, v in r.get("aligned", {}).items()})
+
+    def __str__(self):
+        return f"{self.how} {len(self.inputs)} data sets" if self.inputs else self.how
+
+
+@dataclass(kw_only=True)
+class Round(Step):
+    """Round every number to ``decimals`` decimal places as the JSON writer of the angular records does (pandas
+    ``to_json``, double_precision 10); a hidden side effect of the writer, made visible."""
+
+    op = "round"
+    stage: str = "convert"
+    decimals: int = 10
+
+    def apply(self, p):
+        import pandas as pd
+
+        cols = {"x": p.x.tolist(), "y": p.y.tolist(), "y_err": p.y_err.tolist(), "norm": float(p.norm),
+                **{k: np.asarray(v).tolist() for k, v in p.aligned.items()}}
+        r = json.loads(pd.DataFrame([{"d": cols}]).to_json(orient="records", double_precision=self.decimals))[0]["d"]
+        return Points(r["x"], r["y"], r["y_err"], r["norm"], {k: np.asarray(r[k], dtype=float) for k in p.aligned})
+
+    def undo(self, p):  # rounding is not invertible; within 1e-10 relative, the identity is its inverse
+        return p
+
+    def __str__(self):
+        return f"round to {self.decimals} decimals (JSON writer)"
+
+
+# --------------------------------------------------------------------------------------------------------------------
+# applying steps to the two containers the curation works on
+# --------------------------------------------------------------------------------------------------------------------
+
+def measurement_points(m) -> Points:
+    """Points of an ``exfor_tools`` distribution (x, x_err, y, statistical_err, systematic_norm_err)."""
+    return Points(m.x, m.y, m.statistical_err, float(m.systematic_norm_err), {"x_err": np.asarray(m.x_err)})
+
+
+def apply_to_measurement(m, step: Step) -> None:
+    """Apply ``step`` to an ``exfor_tools`` distribution in place and append it to the distribution's ``chain``."""
+    old = measurement_points(m)
+    new = step.apply(old)
+    if new.x is not old.x:
+        m.x = new.x
+    if new.y is not old.y:
+        m.y = new.y
+    if new.y_err is not old.y_err:
+        m.statistical_err = new.y_err
+    if new.aligned["x_err"] is not old.aligned["x_err"]:
+        m.x_err = new.aligned["x_err"]
+    if new.norm != old.norm:
+        m.systematic_norm_err = new.norm
+    m.rows = int(new.n)
+    m.chain.append(step)
+
+
+#: per-point arrays of a record's ``data`` besides x, y, y_err
+_SCALARS = ("systematic_normalization_error", "systematic_offset_error")
+
+
+def payload_points(payload: dict) -> Points:
+    d = payload["data"]
+    n = len(d["x"])
+    aligned = {k: np.asarray(v) for k, v in d.items()
+               if k not in ("x", "y", "y_err") and isinstance(v, list) and len(v) == n}
+    return Points(d["x"], d["y"], d["y_err"], float(d.get("systematic_normalization_error", 0.0)), aligned)
+
+
+def apply_to_payload(payload: dict, step: Step) -> Points:
+    """Apply ``step`` to a record's ``data`` in place (only the arrays it changes are rewritten) and append it to the
+    record's ``chain``. Returns the points before the step."""
+    d = payload["data"]
+    old = payload_points(payload)
+    new = step.apply(old)
+    for key, a, b in (("x", old.x, new.x), ("y", old.y, new.y), ("y_err", old.y_err, new.y_err)):
+        if a is not b:
+            d[key] = b.tolist()
+    for key, a in old.aligned.items():
+        if new.aligned.get(key) is not a:
+            d[key] = new.aligned[key].tolist()
+    payload.setdefault("chain", []).append(step.to_dict())
+    return old
+
+
+def chain_of(payload: dict) -> Chain:
+    return Chain.from_json(payload.get("chain"))
