@@ -57,6 +57,31 @@ class Points:
                        aligned={k: np.asarray(v)[keep] for k, v in self.aligned.items()})
 
 
+#: point-index fields, written as runs ("801-2046,2050") so a window over thousands of points stays one short string
+INDEX_FIELDS = ("removed", "order", "idx")
+
+
+def runs(idx) -> str:
+    """"0-3,7,9-10" for [0, 1, 2, 3, 7, 9, 10]: ascending runs of consecutive indices, in the list's order."""
+    out, idx = [], [int(i) for i in idx]
+    k = 0
+    while k < len(idx):
+        j = k
+        while j + 1 < len(idx) and idx[j + 1] == idx[j] + 1:
+            j += 1
+        out.append(str(idx[k]) if j == k else f"{idx[k]}-{idx[j]}")
+        k = j + 1
+    return ",".join(out)
+
+
+def unruns(text: str) -> list[int]:
+    out = []
+    for part in filter(None, text.split(",")):
+        a, _, b = part.partition("-")
+        out += list(range(int(a), int(b or a) + 1))
+    return out
+
+
 def _jsonable(v):
     if isinstance(v, np.ndarray):
         return v.tolist()
@@ -100,12 +125,12 @@ class Step:
             default = f.default if f.default is not MISSING else (
                 f.default_factory() if f.default_factory is not MISSING else MISSING)
             if default is MISSING or not _same(v, default):
-                out[f.name] = _jsonable(v)
+                out[f.name] = runs(v) if f.name in INDEX_FIELDS and v is not None else _jsonable(v)
         return out
 
     @staticmethod
     def from_dict(d: dict) -> "Step":
-        d = dict(d)
+        d = {k: unruns(v) if k in INDEX_FIELDS and isinstance(v, str) else v for k, v in d.items()}
         return STEPS[d.pop("op")](**d)
 
     def describe(self) -> str:

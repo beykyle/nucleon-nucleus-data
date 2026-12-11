@@ -46,6 +46,7 @@ are left out. `nn_corpora.chain` holds the step classes: `Chain.from_json(record
 | `model` | `add_model` (TALYS compound elastic subtracted from or added to the data, with its uncertainty) |
 
 Steps that change values (`frame`, `ratio`, `scale`, `sort`, `error_*`, `norm`, `add_model`) store what they need to
-be undone exactly; steps that discard (`window`, `drop`) list the removed point indices and why; `combine` holds the
+be undone exactly; steps that discard (`window`, `drop`) list the removed point indices and why (point indices,
+`removed`, `idx` and `order`, are written as runs: `"801-2046,2050"`); `combine` holds the
 chains of its inputs. `scripts/check_chain.py [--replay] [--inverse]` checks the chains of a data tree. The legacy
 fields (`y_err_before_floor`, `y_err_before_added_error`, `y_measured`, `curation_notes`) are still written.

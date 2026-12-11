@@ -155,7 +155,7 @@ def test_apply_to_payload_rewrites_only_changed_arrays():
     C.apply_to_payload(payload, C.ErrorFloor(frac=0.02, idx=[0], before=[0.001]))
     assert payload["data"]["x"] is x_before
     assert payload["data"]["y_err"] == [0.02, 0.5]
-    assert payload["chain"] == [{"op": "error_floor", "frac": 0.02, "idx": [0], "before": [0.001]}]
+    assert payload["chain"] == [{"op": "error_floor", "frac": 0.02, "idx": "0", "before": [0.001]}]
 
 
 def test_combine_merge_replays_inputs():
@@ -185,3 +185,14 @@ def test_combine_replace_keeps_norm_and_other_arrays():
     q = C.Combine(how="replace", inputs=[[C.Read(source="test").to_dict()]]).apply(p)
     assert q.y.tolist() == [1.0, 2.0, 3.0] and q.norm == 0.07 and q.aligned["x_err"] is p.aligned["x_err"]
     del C.READERS["test"]
+
+
+@pytest.mark.parametrize("idx", [[], [5], [0, 1, 2, 3, 7, 9, 10], [3, 2, 1], list(range(801, 2047))])
+def test_index_runs_round_trip(idx):
+    assert C.unruns(C.runs(idx)) == idx
+
+
+def test_index_fields_written_as_runs():
+    d = C.Window(lo=2.0, removed=list(range(10)) + [12]).to_dict()
+    assert d["removed"] == "0-9,12"
+    assert C.Step.from_dict(d).removed == list(range(10)) + [12]
