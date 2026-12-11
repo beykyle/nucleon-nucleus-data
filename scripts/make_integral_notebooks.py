@@ -7,7 +7,12 @@ notebooks/elm_test/{neutron_total,proton_reaction_inverse}.ipynb) with one struc
 
 then build the agreement report: ``uv run python scripts/elm_integral_agreement.py``. Regenerating overwrites hand
 edits; the judgements live in src/nn_corpora/elm_integral.py, not in the notebooks.
+
+``--no-e-low-write-cut`` writes notebooks for the scratch build that refreshes ``elm_integral.E_LOW_TABLE``: their
+setup cell sets ``elm_integral.E_LOW_WRITE_CUT = False`` (every point written down to the floor). Never commit data
+built with them; regenerate without the flag afterwards.
 """
+import argparse
 from pathlib import Path
 
 import nbformat as nbf
@@ -44,7 +49,12 @@ reaction (sigma_R) or an interaction (sigma_I) cross section. Up to 300 MeV per 
 }
 
 
-def cells(sector: str) -> list:
+#: appended to the setup cell by --no-e-low-write-cut
+NO_E_LOW_WRITE_CUT = ("\nD.E_LOW_WRITE_CUT = False  # scratch E_low refresh build (--no-e-low-write-cut): never commit "
+                      "data built with it off")
+
+
+def cells(sector: str, setup: str = "") -> list:
     md, code = nbf.v4.new_markdown_cell, nbf.v4.new_code_cell
     inverse = sector == "proton_reaction_inverse"
     out = [md(INTRO[sector]),
@@ -52,7 +62,7 @@ def cells(sector: str) -> list:
                 "import numpy as np\nfrom matplotlib import pyplot as plt\n\n"
                 "from nn_corpora import elm_integral as D\nfrom nn_corpora import fluctuation, integral_curate as ic, "
                 "serialize, spec\n\n"
-                f"SECTOR = {sector!r}\nresult = ic.IntegralResult(SECTOR)")]
+                f"SECTOR = {sector!r}\nresult = ic.IntegralResult(SECTOR)" + setup)]
     if inverse:
         out += [md("## Query\n\nEvery heavy beam (A >= 9) on 1-H-1 / natural H in the EXFOR index; the entries of "
                    "`elm_integral.INVERSE_ENTRIES` are read, the rest screened with the reason (TCC charge-changing, "
@@ -163,12 +173,12 @@ normalisations as for every sigma_tot set (Lisowski 0.7 %, Bowen 1 %, others 5 %
 curated."""
 
 
-def holdout_cells() -> list:
+def holdout_cells(setup: str = "") -> list:
     md, code = nbf.v4.new_markdown_cell, nbf.v4.new_code_cell
     return [md(HOLDOUT_INTRO),
             code("%matplotlib inline\nimport json\nfrom pathlib import Path\n\nimport numpy as np\n"
                  "from matplotlib import pyplot as plt\n\nfrom nn_corpora import elm_integral as D\n"
-                 "from nn_corpora import fluctuation, integral_curate as ic, serialize, spec"),
+                 "from nn_corpora import fluctuation, integral_curate as ic, serialize, spec" + setup),
             md("## Fluctuations: where can the window start?\n\nResidual fluctuation of the 5 %-of-E Lorentz "
                "average about a smooth local reference, beyond statistics, for every dense set (>= 20 points "
                "between 1 and 300 MeV)."),
@@ -205,14 +215,18 @@ def holdout_cells() -> list:
 
 
 def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--no-e-low-write-cut", action="store_true",
+                    help="notebooks for the scratch E_low refresh build (elm_integral.E_LOW_WRITE_CUT = False)")
+    setup = NO_E_LOW_WRITE_CUT if ap.parse_args().no_e_low_write_cut else ""
     nb = nbf.v4.new_notebook()
-    nb.cells = holdout_cells()
+    nb.cells = holdout_cells(setup)
     nb.metadata["kernelspec"] = {"display_name": "Python 3", "language": "python", "name": "python3"}
     (ROOT / "notebooks" / "elm_test").mkdir(exist_ok=True)
     nbf.write(nb, ROOT / "notebooks" / "elm_test" / "neutron_total.ipynb")
     for sector in INTRO:
         nb = nbf.v4.new_notebook()
-        nb.cells = cells(sector)
+        nb.cells = cells(sector, setup)
         nb.metadata["kernelspec"] = {"display_name": "Python 3", "language": "python", "name": "python3"}
         path = ROOT / "notebooks" / ("elm_test" if sector == "proton_reaction_inverse" else "elm") / f"{sector}.ipynb"
         nbf.write(nb, path)

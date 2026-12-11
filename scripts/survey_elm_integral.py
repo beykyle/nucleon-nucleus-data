@@ -31,12 +31,13 @@ def code(A, Z):
     return f"{s}-{A}" if A else f"{s}-0"
 
 
-heavy = {t: b for t, b in spec.BETA2_BY_TARGET.items()}
+heavy = spec.ELM_CANDIDATE_TARGETS
+inside = set(spec.elm_targets())
 light = set(spec.ELM_LIGHT_TARGETS) | {(40, 20)}
 naturals = {(0, Z) for (_, Z) in list(heavy) + list(light)}
 targets = {}
-for t, b in heavy.items():
-    targets[t] = "heavy" + ("" if b < spec.MAX_BETA2 and t != (148, 62) else " (excluded: beta2/148Sm)")
+for t in heavy:
+    targets[t] = "heavy" + ("" if t in inside else " (excluded: rotor)")
 for t in spec.ELM_LIGHT_TARGETS:
     targets[t] = "light"
 for t in naturals:

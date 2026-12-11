@@ -112,10 +112,10 @@ def test_shane_48ca_enrichment_from_enr_codes(sigtot):
 
 
 def test_natural_calcium_as_40ca_with_its_composition(sigtot):
-    """review B item 7 (switch NATURAL_CA_AS_40CA): natural Ca written next to 40Ca, full natural composition, used."""
+    """Natural Ca in its own Ca_0 file (Kyle 12-10 (C); review B item 7 first wrote it next to 40Ca), full natural
+    composition, used."""
     (p,) = _rec(sigtot, "14269004")
-    want = "Ca-40" if D.NATURAL_CA_AS_40CA else "Ca-0"
-    assert p["target"] == want and p["natural_target"] and p["composition"]["kind"] == "natural"
+    assert p["target"] == "Ca-0" and p["natural_target"] and p["composition"]["kind"] == "natural"
     assert sum(f for _, _, f in p["composition"]["isotopes"]) == pytest.approx(1.0)
     assert p["selection"]["default_use"] is True  # Kyle 12-10: known mixtures are used with their weights
 
@@ -324,8 +324,6 @@ def test_paper_enrichments(sigtot, lead):
     assert g["composition"]["kind"] == "isotopic" and "Table I" in g["composition"]["note"]
     assert sum(f for *_, f in g["composition"]["isotopes"]) == pytest.approx(1.0, abs=2e-4)
     assert g["selection"]["default_use"] is True
-    for sub in ("10468002", "10468005", "10639005", "12215003"):
-        assert sub not in D.ENRICHMENT_NOT_FOUND
     fowler = [r.payload for r in lead.records if r.payload["EXFORAccessionNumber"] == "12215003"]
     for p in fowler:
         assert dict((a, f) for a, _, f in p["composition"]["isotopes"])[208] == 0.9975
@@ -368,7 +366,7 @@ def test_heavy_limits_from_the_averaging_e_low_table():
                     ((206, 82), 1.28), ((0, 40), 0.64), ((124, 50), 2.56)):  # 12-11 refresh (natCa own group)
         v, why, det = ic.low_energy_limit(t, [])
         assert det["default_use_from_MeV"] == want and v == pytest.approx(max(want / 2, D.E_FLOOR_MEV))
-    assert D.E_LOW_REFRESH_1211 and D.NATCA_AT_40CA_VALUE and D.E_LOW_WRITE_CUT and "12-11" in D.E_LOW_TABLE_SOURCE
+    assert D.NATCA_AT_40CA_VALUE and D.E_LOW_WRITE_CUT and "12-11" in D.E_LOW_TABLE_SOURCE
     v, why, det = ic.low_energy_limit((88, 38), [])
     assert det["E_low_MeV"] is None and v == 0.12 and det["default_use_from_MeV"] == 3.0
 
@@ -400,7 +398,6 @@ def test_rapaport_enrichment_from_the_paper():
     """Kyle 12-10: Rapaport 10817002-005 enrichment > 90 % (NPA 341, 56, p. 57); no longer unknown."""
     for k in (2, 3, 4, 5):
         sub = f"108170{k:02d}"
-        assert sub not in D.ENRICHMENT_NOT_FOUND
         assert D.COMPOSITION_OVERRIDES[sub]["lower_bound"] == 0.90
 
 

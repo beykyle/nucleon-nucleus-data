@@ -1,9 +1,9 @@
 # ELM-family record schema: quality, core, domain, split metadata (Kyle 12-10)
 
 nnd curates and annotates. Calibrations make the train / hold-out split. No record carries a split role, and nnd
-ships no split manifest. The stage-4 split tool (`src/nn_corpora/split.py`, `scripts/make_split.py`) is still in
-the repository as a standalone utility for the B2 port, but the build no longer runs it. Its last report is
-`docs/split/SPLIT_V4_REPORT.md` (historical).
+ships no split manifest. The stage-4 split tool (`src/nn_corpora/split.py`, `scripts/make_split.py`) was removed
+(chain refactor C2; it is in the git history for the B2 port). Its last report is `docs/split/SPLIT_V4_REPORT.md`
+(historical).
 
 Scope: every record of `spec.ELM_CORPORA` = `elm`, `elm_light`, `elm_test`, including the `*_direct` copies.
 `serialize.write_sector` writes the block through `nn_corpora.annotate`. Briefly (a full docs consolidation comes later):

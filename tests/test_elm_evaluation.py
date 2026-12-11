@@ -38,8 +38,8 @@ def test_steps_recorded_in_the_chain():
 
 
 def test_excluded_targets_dropped(monkeypatch):
-    """The mechanism (under the old "beta2" rule 148Sm was excluded; the rotor rule, Kyle 12-11, excludes none)."""
-    assert spec.ELM_DOMAIN_RULE != "rotor" or not elm_evaluation.EXCLUDED_TARGETS
+    """The mechanism (148Sm was excluded under the old beta2 cut; the rotor rule, Kyle 12-11, excludes none)."""
+    assert not elm_evaluation.EXCLUDED_TARGETS
     monkeypatch.setitem(elm_evaluation.EXCLUDED_TARGETS, (148, 62), "test")
     r = [Record(target=(148, 62), payload=_payload([1.0], [0.1])), Record(target=(208, 82), payload=_payload([1.0], [0.1]))]
     out = elm_evaluation.apply(r, "elm", "elastic_diff_xs")

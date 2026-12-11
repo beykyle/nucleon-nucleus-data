@@ -97,7 +97,7 @@ def local_ratio(a: dict, b: dict, emin: float = 0.0):
 
 
 def elm_domain_targets() -> set[tuple[int, int]]:
-    t = set(spec.BETA2_BY_TARGET) | set(spec.ELM_LIGHT_TARGETS)
+    t = set(spec.ELM_CANDIDATE_TARGETS) | set(spec.ELM_LIGHT_TARGETS)
     return t | {(0, Z) for _, Z in t}
 
 

@@ -21,7 +21,7 @@ def test_table_values_and_source():
 
 
 def test_every_elm_family_isotope_has_an_r42():
-    targets = set(spec.BETA2_BY_TARGET) | set(spec.ELM_LIGHT_TARGETS) | set(D.HOLDOUT_TARGETS)
+    targets = set(spec.ELM_CANDIDATE_TARGETS) | set(spec.ELM_LIGHT_TARGETS) | set(D.HOLDOUT_TARGETS)
     for Z in {z for _, z in targets}:
         targets |= {(A, z) for A, z, _ in ic.natural_abundances(Z)}
     for A, Z in targets:
@@ -47,7 +47,7 @@ def test_the_deformed_targets_are_rotors():
 
 
 def test_routing_follows_the_rule():
-    assert D.DEFORMED_BY_ROTOR_RULE and D.ROTOR_RULE_CORPORA == ("elm",)
+    assert D.ROTOR_RULE_CORPORA == ("elm",)
     assert set(D.DEFORMED_TARGETS) == {(0, 62)} and "R4/2" in D.DEFORMED_TARGETS[(0, 62)]
     # elm_light is not ruled (light nuclei "deformed or not", Kyle 11-10): 12C and 24Mg are rotors by R4/2
     assert rotor.is_rotor((12, 6)) and rotor.is_rotor((24, 12))
@@ -55,18 +55,12 @@ def test_routing_follows_the_rule():
     # Kyle 12-11: the rotor rule REPLACES the beta2 cut: 42Ca, 44Ca, 148Sm (not rotors) are ELM targets
     from nn_corpora import elm_evaluation
 
-    assert spec.ELM_DOMAIN_RULE == "rotor"
     for t in ((42, 20), (44, 20), (148, 62)):
         assert not rotor.is_rotor(t) and t in spec.elm_targets() and D.query_targets()[t] == "elm"
     assert not elm_evaluation.EXCLUDED_TARGETS
-    assert set(spec.elm_targets()) == set(spec.BETA2_BY_TARGET)  # no candidate is a rotor
+    assert set(spec.elm_targets()) == set(spec.ELM_CANDIDATE_TARGETS)  # no candidate is a rotor
     assert spec.ELM_EX_IAS[(42, 20)] == 0.0 and spec.ELM_EX_IAS[(44, 20)] == 2.779
     assert {(42, 20), (44, 20)} <= set(spec.elm_pn_targets())
-
-
-def test_beta2_rule_switch_restores_the_cut(monkeypatch):
-    monkeypatch.setattr(spec, "ELM_DOMAIN_RULE", "beta2")
-    assert (42, 20) not in spec.elm_targets() and (44, 20) not in spec.elm_targets()
 
 
 def test_rotor_flag_in_elm_light_and_dicello_flags():

@@ -61,7 +61,7 @@ def isotopes() -> list[tuple[int, int]]:
     their elements (natural samples)."""
     from nn_corpora.composition import natural_abundances
 
-    out = set(spec.BETA2_BY_TARGET) | set(spec.ELM_LIGHT_TARGETS) | set(D.HOLDOUT_TARGETS)
+    out = set(spec.ELM_CANDIDATE_TARGETS) | set(spec.ELM_LIGHT_TARGETS) | set(D.HOLDOUT_TARGETS)
     for Z in {z for _, z in out}:
         out |= {(a, z) for a, z, _ in natural_abundances(Z)}
     return sorted(out, key=lambda t: (t[1], t[0]))

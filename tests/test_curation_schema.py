@@ -213,7 +213,6 @@ def test_review_g_fixes_in_the_written_data():
 
 def test_core_adopted_1210():
     """Kyle 12-10: adopted core subentries carry their reason; 13569012 is not core; the 48Ca-only reasons hold."""
-    assert D.ADOPT_CORE_1210
     for e, (subs, why) in D._CORE_ADOPTED.items():
         for s in subs.split():
             assert D.core_reason(s) and s[:5] == e
@@ -233,7 +232,6 @@ def test_core_is_a_curated_list_with_pruitt_1211():
     doc = (Path(spec.REPO_ROOT) / "scripts" / "core_scan.py").read_text()
     assert "HELPER ONLY" in doc and "does not define core" in doc
     assert "core_scan" not in inspect.getsource(annotate)  # annotate reads CORE only
-    assert D.PRUITT_CORE
     want = {"14661002", "14661003", "14661004", "14661006", "14661008", "14661009", "14661010", "14661014",
             "14661015"}
     assert set(D.PRUITT_CORE_SUBENTRIES) == want

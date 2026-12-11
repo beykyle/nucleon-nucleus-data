@@ -175,9 +175,9 @@ def test_16o_28si_evaluation_sets_and_pruitt_water_components():
 
 def test_pruitt_energy_systematic_and_run_configuration():
     """Pruitt 2020 / review C (3): the > 100 MeV drift only as a correlated shape component per run configuration
-    (switch PRUITT_HIGH_E_FRACTION, 0.09 or the paper's 0.05), not in y_err; run configuration metadata."""
+    (HIGH_E_DRIFT_FRACTION_PRUITT, 0.09; the paper's estimate is 0.05), not in y_err; run configuration metadata."""
     e0, e1, f1, _ = D.ENERGY_SYSTEMATIC["14661"]
-    assert f1 == D.PRUITT_HIGH_E_FRACTION and D.PRUITT_HIGH_E_FRACTION in (0.09, 0.05)
+    assert f1 == D.HIGH_E_DRIFT_FRACTION_PRUITT == 0.09
     seen = 0
     for p, r in records(("neutron_total",)):
         if not r["EXFORAccessionNumber"].startswith("14661"):
@@ -213,7 +213,7 @@ def test_review_c_interim_switches():
         if sub.startswith("13766"):
             assert r["norm_group"] == sub
         if sub in ("14661010", "14661009"):
-            assert r["selection"]["default_use"] is (not D.PRUITT_WATER_HOLDOUT)
+            assert r["selection"]["default_use"] is True  # Kyle 12-10 (D): the water samples in training
     assert "13569010" in D.FLAGGED
 
 

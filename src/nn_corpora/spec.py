@@ -245,23 +245,15 @@ def group_by_entry(rows: list[SpecRow]) -> dict[tuple[tuple[int, int], str], lis
 # ELM corpus
 # ---------------------------------------------------------------------------
 
-# Targets and quadrupole deformations as used by the ELM curation notebooks. The
-# corpus is restricted to near-spherical nuclei, where a spherical optical model is
-# defensible; the cut drops 42Ca and 44Ca.
-BETA2_BY_TARGET: dict[tuple[int, int], float] = {
-    (48, 20): 0.1074, (44, 20): 0.251, (42, 20): 0.2454, (40, 20): 0.11712,
-    (64, 28): 0.1583,
-    (86, 38): 0.1444, (88, 38): 0.1153,
-    (90, 40): 0.091911, (92, 40): 0.1014, (94, 40): 0.08810, (96, 40): 0.0604,
-    (92, 42): 0.1093, (94, 42): 0.1511,
-    (112, 50): 0.123,  # B(E2)up 0.242(8) e2b2, Kumar et al. PRC 81, 024306 (2010); Raman convention R0 = 1.2 A^1/3
-    (116, 50): 0.111715, (118, 50): 0.110122, (120, 50): 0.107110,
-    (122, 50): 0.102811, (124, 50): 0.0095216,
-    (138, 56): 0.0938,
-    (144, 62): 0.088, (148, 62): 0.142,
-    (206, 82): 0.03235, (208, 82): 0.056314,
-}
-MAX_BETA2 = 0.16
+#: the ELM isotopes (elastic, A_y, (p,n), sigma_tot, sigma_R); spec.elm_targets keeps those inside the domain. The
+#: domain rule (Kyle 12-11) is the rotor rule (nn_corpora.rotor: R4/2 = E(4+)/E(2+) < elm_integral.ROTOR_R42_MIN from
+#: RIPL-3); it replaced the beta2 < 0.16 cut, so 42Ca (R4/2 1.81), 44Ca (1.97) and 148Sm (2.15) are ELM targets. None
+#: of these is a rotor at present
+ELM_CANDIDATE_TARGETS: tuple[tuple[int, int], ...] = (
+    (48, 20), (44, 20), (42, 20), (40, 20), (64, 28), (86, 38), (88, 38), (90, 40), (92, 40), (94, 40), (96, 40),
+    (92, 42), (94, 42), (112, 50), (116, 50), (118, 50), (120, 50), (122, 50), (124, 50), (138, 56), (144, 62),
+    (148, 62), (206, 82), (208, 82),
+)
 
 ELM_ELASTIC_EINC_RANGE = (0.0, 200.0)  # from 0 MeV since 2026-10-14: compound elastic is subtracted (TALYS)
 ELM_PN_EINC_RANGE = (5.0, 200.0)
@@ -327,20 +319,11 @@ def elm_light_pn_targets() -> list[tuple[int, int]]:
     return [t for t in ELM_LIGHT_TARGETS if t in ELM_LIGHT_EX_IAS]
 
 
-#: the ELM domain rule (Kyle 12-11): "rotor" (nn_corpora.rotor: not a rotor, R4/2 = E(4+)/E(2+) <
-#: elm_integral.ROTOR_R42_MIN from RIPL-3) REPLACES the beta2 cut; BETA2_BY_TARGET stays as the candidate list (its
-#: values a record only). "beta2" restores the cut (beta2 < MAX_BETA2, and elm_evaluation's 148Sm exclusion). Under the
-#: rotor rule 42Ca (R4/2 1.81), 44Ca (1.97) and 148Sm (2.15) are ELM targets
-ELM_DOMAIN_RULE = "rotor"
-
-
 def elm_targets() -> list[tuple[int, int]]:
-    """ELM elastic/Ay targets: the candidates of BETA2_BY_TARGET inside the domain (ELM_DOMAIN_RULE)."""
-    if ELM_DOMAIN_RULE == "rotor":
-        from . import rotor
+    """ELM elastic/Ay targets: the candidates of ELM_CANDIDATE_TARGETS that are not rotors (Kyle 12-11)."""
+    from . import rotor
 
-        return [t for t in BETA2_BY_TARGET if not rotor.is_rotor(t)]
-    return [t for t, beta2 in BETA2_BY_TARGET.items() if beta2 < MAX_BETA2]
+    return [t for t in ELM_CANDIDATE_TARGETS if not rotor.is_rotor(t)]
 
 
 def elm_pn_targets() -> list[tuple[int, int]]:
