@@ -216,11 +216,7 @@
    "reaction P,TOT: process TOT is not curated (P,TOT: widths/attenuation; TCC: charge-changing)"
   ]
  ],
- "excluded": [
-  "C0462002 (Ca_42): excluded: beta2 >= 0.16 (not an ELM target)",
-  "C0462003 (Ca_44): excluded: beta2 >= 0.16 (not an ELM target)",
-  "C1863003 (Ca_44): excluded: beta2 >= 0.16 (not an ELM target)"
- ],
+ "excluded": [],
  "dropped": [
   "E2041002#1 (Si_0): no stated uncertainty",
   "E2041002#2 (Si_0): no stated uncertainty",
@@ -231,6 +227,7 @@
   "C1232003 (C_0): no point at or below 300 MeV",
   "C1232007 (Pb_0): no point at or below 300 MeV",
   "C1863002 (Ca_40): no point at or below 300 MeV",
+  "C1863003 (Ca_44): no point at or below 300 MeV",
   "C1863004 (Ca_48): no point at or below 300 MeV",
   "C2651003 (O_0): no point at or below 300 MeV",
   "C2651009 (Pb_0): no point at or below 300 MeV",
