@@ -122,6 +122,17 @@ MANUAL_DROPS: dict[str, str] = {
     "C0796002": "28Si(p,p) 180 MeV, the same data as C0152002 (Chen et al., PRC 41, 2514 (1990), compiled twice)",
     "C0796003": "28Si Ay 180 MeV, the same data as C0152004 (Chen et al., PRC 41, 2514 (1990), compiled twice)",
 }
+#: review G (12-10): the sets EXFOR names as superseding an SPSDD drop (elm_integral.SPSDD_KNOWN) were dropped here as
+#: duplicates of the superseded ones; with the superseded sets gone (DROP_SPSDD) they are kept: Haouat 22544002 (12C n
+#: el 8-14.5 MeV) and Chiba 22160005 (12C n el 28.2 MeV)
+KEEP_SPSDD_SUPERSEDING = True
+if KEEP_SPSDD_SUPERSEDING:
+    from . import elm_integral as _D
+
+    if _D.DROP_SPSDD:
+        for _sup, _in in _D.SPSDD_KNOWN.values():
+            if _sup:
+                MANUAL_DROPS.pop(_sup, None)
 
 #: (subentry, energy MeV) -> reason: single records dropped as possible duplicates (Kyle, 2026-11-10: "drop all possible
 #: dups"). Every pair the near-duplicate report flagged (different EXFOR entries, same target/projectile/sector, energies
@@ -645,6 +656,16 @@ LAB_FRAME_EXCLUDED: dict[str, str] = {
 }
 
 
+#: Kyle 12-10 (held item 3): E0823003-006 back to use, flagged (nothing wrong was found; there is no comparison set)
+LAB_FRAME_USE_FLAGGED: dict[str, str] = {}
+E0823_TO_USE = True
+if E0823_TO_USE:
+    for _k in [k for k in LAB_FRAME_EXCLUDED if k.startswith("E0823")]:
+        LAB_FRAME_EXCLUDED.pop(_k)
+        LAB_FRAME_USE_FLAGGED[_k] = ("no same-energy comparison: 28Si(p,p) 45-60 MeV, lab frame (newly readable with the "
+                                    "x4i3 fix), frame handled; no other 28Si(p,p) set within 3 % in energy (Kyle 12-10)")
+
+
 def mark_lab_frame_excluded(records) -> None:
     """selection.default_use False (curation status "excluded") for LAB_FRAME_EXCLUDED records."""
     for r in records:
@@ -653,3 +674,6 @@ def mark_lab_frame_excluded(records) -> None:
         if why:
             p["selection"] = {"default_use": False, "reasons": [
                 f"excluded: {why} (review 12-10)"], "flags": []}
+        flag = LAB_FRAME_USE_FLAGGED.get(p.get("EXFORAccessionNumber"))
+        if flag:
+            p["selection"] = {"default_use": True, "reasons": [], "flags": [flag]}

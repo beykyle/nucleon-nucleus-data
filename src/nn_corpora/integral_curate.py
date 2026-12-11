@@ -1468,7 +1468,7 @@ def _record(s: IntegralSet, limits: dict | None = None) -> serialize.Record:
         data["bin_width"] = _list(val * s.x if kind == "relative" else np.full(s.n, val))
     corpus = D.corpus_of(s.file_target)
     out_of_domain = "inverse-kinematics" if s.kinematics == "inverse" else (
-        "deformed" if sector == D.HOLDOUT_SECTOR else None)
+        "deformed" if sector == D.HOLDOUT_SECTOR or tuple(s.file_target) in D.DEFORMED_TARGETS else None)
     payload = {
         "type": "CS", "EXFORAccessionNumber": s.subentry, "source": s.citation, "x_units": "MeV", "y_units": "b",
         "data": data, "corpus": corpus, "sector": sector, "projectile": projectile,
@@ -1527,10 +1527,10 @@ def _record(s: IntegralSet, limits: dict | None = None) -> serialize.Record:
                                                                    " (thickness not stated: tau = ln 2 assumed)")), **ss})
     if s.natural_target:
         payload["natural_target"] = True
-    if out_of_domain and D.OUT_OF_DOMAIN_TO_TEST[out_of_domain]:  # Kyle 12-10: out-of-domain data in elm_test
-        payload["corpus"] = D.TEST_CORPUS
-        payload["out_of_domain"] = out_of_domain
-        payload["out_of_domain_reason"] = D.OUT_OF_DOMAIN[out_of_domain]
+    payload["corpus"], ood = D.route(out_of_domain, corpus)  # Kyle 12-10: out-of-domain data in elm_test (switch)
+    if ood:
+        payload["out_of_domain"] = ood
+        payload["out_of_domain_reason"] = D.OUT_OF_DOMAIN[ood]
     if s.kinematics == "inverse":
         process = s.reaction.split(",")[-1]
         payload["inverse_kinematics"] = True
@@ -1881,7 +1881,7 @@ def curate_holdout() -> IntegralResult:
             result.excluded.append(f"{s.key} ({_label(t)}): {D.HOLDOUT_EXCLUDED[s.subentry]}")
             continue
         if s.subentry == D.HOLDOUT_REFERENCE.get(t):
-            s.notes.append(f"hold-out reference set (Lisowski et al. 2024); {D.HOLDOUT_E_MIN_REASON}")
+            s.notes.append(f"reference set (Lisowski et al. 2024); {D.HOLDOUT_E_MIN_REASON}")
         else:
             if m.sum() < D.HOLDOUT_MIN_POINTS:
                 result.dropped.append(f"{s.key} ({_label(t)}): {int(m.sum())} point(s) in {D.HOLDOUT_E_MIN:g}-"
@@ -1911,11 +1911,29 @@ def curate_holdout() -> IntegralResult:
         r.payload["regions"] = {"low_energy_limit_MeV": D.HOLDOUT_E_MIN, "smooth_min_MeV": D.HOLDOUT_E_MIN,
                                 "limit_reason": D.HOLDOUT_E_MIN_REASON,
                                 "limit_details": {"holdout_e_min_MeV": D.HOLDOUT_E_MIN, "floor_MeV": D.E_FLOOR_MEV},
-                                "note": f"hold-out window starts at {D.HOLDOUT_E_MIN:g} MeV"}
+                                "note": f"the actinide window starts at {D.HOLDOUT_E_MIN:g} MeV"}
     result.flagged += apply_selection(result.records)
     for r in result.records:  # elm_test keeps elm's sector structure: the actinide sigma_tot is sector neutron_total
         r.payload["sector"] = "neutron_total"
     return result
+
+
+def deformed_from_main(sector: str = "neutron_total") -> tuple[list[serialize.Record], dict[str, str], list[str]]:
+    """(records, bibtex, log) of the deformed targets of the main query (elm_integral.DEFORMED_TARGETS: natural Sm),
+    curated exactly as the main sector (curate_sector), routed by D.route: the elm_test notebook writes those that go to
+    elm_test; the main notebook skips them."""
+    res = curate_sector(sector, list(D.DEFORMED_TARGETS))
+    recs = [r for r in res.records if r.payload["corpus"] == D.TEST_CORPUS]
+    return recs, dict(res.bibtex), list(res.flagged)
+
+
+def deformed_in_domain() -> tuple[list[serialize.Record], dict[str, str]]:
+    """(records, bibtex) of the actinide sigma_tot routed to elm (OUT_OF_DOMAIN_TO_TEST["deformed"] False), for the elm
+    neutron_total notebook to write with its sector; nothing while the switch sends them to elm_test (no query then)."""
+    if D.OUT_OF_DOMAIN_TO_TEST["deformed"]:
+        return [], {}
+    res = curate_holdout()
+    return [r for r in res.records if r.payload["corpus"] != D.TEST_CORPUS], dict(res.bibtex)
 
 
 # ---------------------------------------------------------------------------

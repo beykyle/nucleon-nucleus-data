@@ -10,8 +10,9 @@ what a calibration needs to make any split itself (docs/RECORD_SCHEMA.md):
     range (``selection.default_use_e_range_MeV``).
 ``curation.core``, ``curation.core_reason``
     ``elm_integral.CORE`` (criteria ``elm_integral.CORE_CRITERIA``): accurate, precise and/or uniquely covering.
-``curation.group``, ``curation.group_kind``
-    the split unit: the normalisation group (``norm_group``) where the record has one, else its EXFOR entry.
+``curation.group``
+    the split unit: the whole EXFOR entry (Kyle 12-10; review G). The normalisation group stays its own field
+    (``norm_group``), which can be finer (13569 per target, 13766 per run).
 ``curation.stratum``
     ``sector`` (the source sector: ``*_direct`` copies share it), ``a_tier`` (``A_TIERS`` / ``Z_TIERS``),
     ``energy_bands`` covered (``E_BANDS``, with the point count in each) and ``energy_band_majority``.
@@ -33,7 +34,7 @@ A_TIERS = (("12C", 12, 12), ("light", 1, 39), ("Ca", 40, 50), ("Ni-Sr", 51, 99),
 Z_TIERS = (("12C", 6, 6), ("light", 1, 19), ("Ca", 20, 20), ("Ni-Sr", 21, 39), ("Zr-Sn", 40, 50), ("heavy", 51, 120))
 #: lab energy bands (MeV); for inverse kinematics the equal-velocity proton energy (the record's x)
 E_BANDS = ((0.0, 10.0), (10.0, 30.0), (30.0, 80.0), (80.0, 1e9))
-VERSION = 1
+VERSION = 2  # review G: group = entry; never core in elm_test
 
 
 def a_tier(A: int, Z: int) -> str:
@@ -61,14 +62,12 @@ def energies(p: dict) -> np.ndarray:
     return np.asarray(p["data"]["x"], float)
 
 
-def group_of(p: dict) -> tuple[str, str]:
-    """(group key, kind): the normalisation group, else the EXFOR entry."""
-    if p.get("norm_group"):
-        return str(p["norm_group"]), "norm_group"
-    return str(p["EXFORAccessionNumber"])[:5], "entry"
+def group_of(p: dict) -> str:
+    """The split unit: the record's whole EXFOR entry (Kyle 12-10)."""
+    return str(p["EXFORAccessionNumber"])[:5]
 
 
-def block(p: dict, sector: str, target: tuple[int, int]) -> dict:
+def block(p: dict, sector: str, target: tuple[int, int], corpus: str | None = None) -> dict:
     from . import elm_integral as D
 
     sel = p.get("selection")
@@ -81,8 +80,7 @@ def block(p: dict, sector: str, target: tuple[int, int]) -> dict:
         counts[b] = counts.get(b, 0) + 1
     order = [e_band(lo) for lo, _ in E_BANDS]
     bands = {b: counts[b] for b in order if b in counts}
-    group, kind = group_of(p)
-    core = D.core_reason(p["EXFORAccessionNumber"])
+    core = None if corpus == D.TEST_CORPUS else D.core_reason(p["EXFORAccessionNumber"])  # never core in elm_test
     flags = []
     if p.get("value_frame_unresolved"):
         flags.append(f"value_frame_unresolved: {p['value_frame_unresolved']}")
@@ -93,7 +91,7 @@ def block(p: dict, sector: str, target: tuple[int, int]) -> dict:
         "status": "use" if use else "excluded",
         "reasons": [] if use else list(sel.get("reasons") or ["not stated"]),
         "core": core is not None, "core_reason": core,
-        "group": group, "group_kind": kind,
+        "group": group_of(p),
         "stratum": {"sector": sector.removesuffix("_direct"), "a_tier": a_tier(*target),
                     "energy_bands": bands, "energy_band_majority": max(bands, key=bands.get) if bands else None},
         "flags": flags,
@@ -109,4 +107,4 @@ def apply(records, corpus: str, sector: str) -> None:
             r.payload.pop("curation", None)
         return
     for r in records:
-        r.payload["curation"] = block(r.payload, sector, tuple(r.target))
+        r.payload["curation"] = block(r.payload, sector, tuple(r.target), corpus)

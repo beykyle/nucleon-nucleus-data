@@ -193,8 +193,8 @@ def test_pruitt_energy_systematic_and_run_configuration():
 
 def test_review_c_interim_switches():
     """Review C: 208Pb low energies not used by default (now the E_low table, 1.28 MeV); Pruitt water samples in
-    training (Kyle 12-10, D); Harvey 13766 groups per subentry; Finlay 13569012 excluded (renormalised, composition
-    unknown; Kyle 12-10: was hold-out shape-only), 3 % normalisation; 13569010 caveat flagged."""
+    training (Kyle 12-10, D); Harvey 13766 groups per subentry; Finlay 13569012 used (Kyle 12-10: the only isotopic
+    90Zr sigma_tot above 10 MeV) with 3 % (+) 4 % normalisation, not core; 13569010 caveat flagged."""
     lo = D.E_LOW_TABLE[(208, 82)][0]
     for p, r in records(("neutron_total",), ("elm",)):
         sub = r["EXFORAccessionNumber"]
@@ -203,10 +203,10 @@ def test_review_c_interim_switches():
         if sub.startswith("13766"):
             assert r["norm_group"] == sub
         if sub == "13569012":
-            assert r["selection"]["default_use"] is False and "shape_only" not in r["selection"]
-            assert D.QUALITY_EXCLUDED["13569012"] in r["selection"]["reasons"]
-            assert r["curation"]["status"] == "excluded"
-            assert r["data"]["systematic_normalization_error"] == 0.03
+            assert r["selection"]["default_use"] is True and "shape_only" not in r["selection"]
+            assert r["curation"]["status"] == "use" and not r["curation"]["core"]
+            assert r["composition"]["kind"] == "isotopic" and r["composition"]["assumed_enrichment"]
+            assert r["data"]["systematic_normalization_error"] == pytest.approx(float(np.hypot(0.03, 0.04)))
     for p, r in records(("neutron_total",), ("elm_light",)):
         sub = r["EXFORAccessionNumber"]
         if sub.startswith("13766"):
@@ -346,6 +346,10 @@ def test_review_1210_rebuild_in_the_written_data():
                     if sub in elm_light.LAB_FRAME_EXCLUDED:
                         assert r["selection"]["default_use"] is False
                         n += 1
+                    if sub in elm_light.LAB_FRAME_USE_FLAGGED:  # Kyle 12-10: E0823003-006 used, flagged
+                        assert r["selection"]["default_use"] is True and r["curation"]["status"] == "use"
+                        assert r["selection"]["flags"][0].startswith("no same-energy comparison")
+                        n += 1
                     if sub.startswith("20007") or sub == "22075177":  # returned after the lab-frame fix (12-10)
                         assert r.get("selection", {}).get("default_use", True) is not False, sub
                         assert any("Jacobian" in x for x in r["notes"]), sub
@@ -366,3 +370,11 @@ def test_horen_206pb_trim_and_offset_term():
     for sub in ("10047091", "11497030"):  # the covering sets stay in use above the cut
         (o,) = [x for p, x in records(("neutron_total",), ("elm",)) if x["EXFORAccessionNumber"] == sub]
         assert o["selection"]["default_use"] is True and o["selection"]["default_use_e_range_MeV"][1] is None
+
+
+def test_natural_sm_sigtot_in_elm_test():
+    """Kyle 12-10: natural Sm sigma_tot (~49 % 152/154Sm) is out of domain ("deformed"), in elm_test/neutron_total."""
+    assert not (spec.DATA_DIR / "elm" / "neutron_total" / "Sm_0.json").exists()
+    recs = [r for p, r in records(("neutron_total",), (D.TEST_CORPUS,)) if r["target"] == "Sm-0"]
+    assert len(recs) >= 5 and all(r["out_of_domain"] == "deformed" and r["sector"] == "neutron_total" for r in recs)
+    assert all("regions" in r and r["regions"]["low_energy_limit_MeV"] < D.HOLDOUT_E_MIN for r in recs)  # main curation

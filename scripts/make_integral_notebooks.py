@@ -129,9 +129,16 @@ def cells(sector: str) -> list:
             code("n = ic.plot_records(result.records)\nassert n == len(result.records), (n, len(result.records))\n"
                  "print(f'plotted all {n} records')\nplt.show()"),
             md("## Write\n\nThrough `serialize.write_sector` (the ELM evaluation: excluded targets, 2 % floor), one "
-               "corpus at a time; the curation log goes to `docs/elm_integral/` for the agreement report."),
-            code("for corpus, recs in ic.records_by_corpus(result).items():\n"
-                 "    if recs:\n"
+               "corpus at a time; the curation log goes to `docs/elm_integral/` for the agreement report."
+               + (" The actinide sigma_tot joins elm here only when `OUT_OF_DOMAIN_TO_TEST['deformed']` is off "
+                  "(`ic.deformed_in_domain`)." if sector == "neutron_total" else "")),
+            code(("recs_, bib_ = ic.deformed_in_domain()\nresult.records += recs_\nresult.bibtex.update(bib_)\n"
+                  if sector == "neutron_total" else "") +
+                 "for corpus, recs in ic.records_by_corpus(result).items():\n"
+                 + ("" if inverse else "    if corpus == D.TEST_CORPUS:  # deformed targets: written by "
+                    "notebooks/elm_test/neutron_total.ipynb (ic.deformed_from_main)\n"
+                    "        print(f'{len(recs)} records routed to {corpus}: not written here')\n        continue\n")
+                 + "    if recs:\n"
                  "        bib = {e: b for e, b in result.bibtex.items() if any(r.payload['EXFORAccessionNumber'][:5] == e "
                  "for r in recs)}\n"
                  "        out = serialize.write_sector(recs, corpus=corpus, sector=SECTOR, bibtex=bib)\n"
@@ -181,8 +188,16 @@ def holdout_cells() -> list:
             code("n = ic.plot_records(result.records)\nassert n == len(result.records)\nprint(f'plotted all {n} "
                  "records')\nplt.show()"),
             md("## Write"),
-            code("out = serialize.write_sector(result.records, corpus=D.TEST_CORPUS, sector='neutron_total', "
-                 "bibtex=result.bibtex)\nprint(f'wrote {len(result.records)} records to {out}')\n"
+            md("## Deformed targets of the main query\n\nNatural Sm (`elm_integral.DEFORMED_TARGETS`) is curated as "
+               "every sigma_tot set (`ic.deformed_from_main`, the same steps as notebooks/elm/neutron_total.ipynb) "
+               "and written here."),
+            code("recs_m, bib_m, log_m = ic.deformed_from_main()\nresult.records += recs_m\nresult.bibtex.update(bib_m)\n"
+                 "result.flagged += log_m\nprint(len(recs_m), 'records:', sorted({r.payload['target'] for r in recs_m}))"),
+            code("recs = [r for r in result.records if r.payload['corpus'] == D.TEST_CORPUS]  # the switch: "
+                 "OUT_OF_DOMAIN_TO_TEST['deformed']\n"
+                 "if recs:\n    out = serialize.write_sector(recs, corpus=D.TEST_CORPUS, sector='neutron_total', "
+                 "bibtex=result.bibtex)\n    print(f'wrote {len(recs)} records to {out}')\n"
+                 "else:\n    print('deformed actinides routed to elm (written by notebooks/elm/neutron_total.ipynb)')\n"
                  "log = Path(spec.REPO_ROOT) / 'docs' / 'elm_integral'\nlog.mkdir(exist_ok=True)\n"
                  "(log / 'elm_test_neutron_total_log.json').write_text(json.dumps({k: getattr(result, k) for k in "
                  "('screened', 'excluded', 'dropped', 'repaired', 'flagged')}, indent=1) + '\\n')")]

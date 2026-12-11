@@ -61,6 +61,12 @@ EXCLUDED_POINTS: dict[tuple, tuple[tuple[float, ...], str]] = {
                                                 "3+ value there), so any 3+ yield is inside the IAS; unresolved "
                                                 "5+ / 0+ / 3+ triplet, see the added-error note"),
 }
+# review G (12-10): Clark 208Pb(p,p) 21 MeV, the point EXFOR flags (FLAG 1: "Compiler believe that this angle must be
+# 69.32, because angular step in this region is 2.5 degrees. But B. Clark suggested the absence of a misprint"): off the
+# 2.5-deg lab grid in both frames and ~12 % (~5 sigma) above its neighbours
+EXCLUDED_POINTS[("O0287011", 21.0, None)] = ((63.92,), (
+    "EXFOR FLAG 1 on this point (compiler: the angle should be 69.32 deg; B. Clark: no misprint); off the paper's "
+    "2.5-deg lab grid in both frames and ~12 % (~5 sigma) above its neighbours: removed (review G)"))
 #: (subentry, energy MeV, ex_energy MeV or None) -> (theta_min, theta_max deg CM, fraction, reason): an allowance
 #: fraction x |y| added in quadrature to y_err at theta_min <= theta <= theta_max
 ADDED_ERRORS: dict[tuple, tuple[float, float, float, str]] = {

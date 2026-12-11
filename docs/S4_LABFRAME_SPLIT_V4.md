@@ -28,6 +28,7 @@ Kyle's go (coordinator, 12-10): (A) split v4 with a stratified hash; (B) the lab
   entry text and the papers (25 papers downloaded to nucleon_nucleus_data/papers; Elsevier DOIs in
   `docs/labframe/elsevier_dois.tsv`).
   - Value frame: **86 CM, 43 unresolved, none LAB.** Unresolved DATA with ANG-CM is taken as CM (noted on the record).
+    Since review F the records carry `value_frame_unresolved`; 42 of the 43 are in the data (11286004 is an SPSDD drop).
   - **Clark O0287012/016** (p + 208Pb, heavy training in stage 1): coded lab ANG, but the angles were already CM. Every
     point is the CM image of the paper's 2.5° lab grid within 0.04°. Before this fix the angles were converted twice
     (≤ 0.3°). `frames.ANGLE_FRAME` now overrides the coding.

@@ -353,7 +353,7 @@ HOLDOUT_TARGETS = {(232, 90): "232Th", (238, 92): "238U"}
 HOLDOUT_NATURAL_AS_ISOTOPE = {(0, 90): (232, 90), (0, 92): (238, 92)}
 HOLDOUT_E_MIN = 10.0
 HOLDOUT_E_MIN_REASON = (
-    "Kyle: start at about 10-20 MeV. The fluctuation analysis (notebooks/elm/neutron_total_holdout.ipynb) gives a "
+    "Kyle: start at about 10-20 MeV. The fluctuation analysis (notebooks/elm_test/neutron_total.ipynb) gives a "
     "residual fluctuation of the 5 %-of-E Lorentz average <= 0.4 % in every dense 232Th/238U set from about 2 MeV "
     "up, so fluctuations do not force a later start; the lowest start in Kyle's window keeps the most data. The "
     "10-20 MeV window itself rests on model scope (deformation / coupled channels, fission), not on fluctuations")
@@ -1433,9 +1433,10 @@ OUT_OF_DOMAIN_TO_TEST: dict[str, bool] = {"deformed": True, "inverse-kinematics"
 #: docs/EXFOR_ERRORS_FOR_NRDC.md). False keeps them
 DROP_EXFOR_ERRORS = True
 EXFOR_ERRORS: dict[str, str] = {
-    "T0108009": ("EXFOR energy error: EN 134.7 MeV, but the paper (Schwandt et al., PRC 26, 55 (1982)) gives the "
-                 "120Sn(p,p) data at 104 MeV; the values duplicate T0152006 (120Sn at 104 MeV, kept). Dropped (review F "
-                 "item 1; for the NRDC)"),
+    "T0108009": ("EXFOR energy error: EN 134.7 MeV, but the paper (Schwandt et al., PRC 26, 55 (1982), abstract: "
+                 "'120Sn(p,p), E = 104 MeV'; no 120Sn at 134.7 MeV) has 120Sn only at 104 MeV; the 17 values are those of "
+                 "T0152006 (Kailas et al., PRC 29, 2075 (1984), EN 103.5 MeV, kept), and the last error is 0.0073 mb/sr "
+                 "where T0152006 has 0.073 (a typo). Dropped (review F item 1, review G; for the NRDC)"),
 }
 
 # -- Review F (3): EXFOR STATUS SPSDD (superseded) ----------------------------------------------------------------------
@@ -1451,8 +1452,8 @@ SPSDD_DROP_CORPORA = ("elm", "elm_light", "elm_test")
 #: drops each
 SPSDD_KNOWN: dict[str, tuple[str | None, bool]] = {
     "11286004": ("11286003", True), "11287006": ("11287003", True), "21984054": ("22188045", True),
-    "21984089": ("22157033", True), "20302002": ("20302008", True), "20559003": ("22544002", False),
-    "22160002": ("22160005", False), "11256011": (None, False), "11256018": (None, False),
+    "21984089": ("22157033", True), "20302002": ("20302008", True), "20559003": ("22544002", True),
+    "22160002": ("22160005", True), "11256011": (None, False), "11256018": (None, False),
 }
 if DROP_SPSDD:  # Fossan 1961 natO 11256018 was a set-aside 16O evaluation entry; it is no longer written
     for _spec in EVAL_SETS.values():
@@ -1482,23 +1483,24 @@ ANGULAR_OUT_OF_DOMAIN: dict[str, str] = {"T0112003": "odd-A", "T0112004": "odd-A
 # -- core (Kyle 12-10 design) -------------------------------------------------------------------------------------------
 #: a record is ``core`` if it is accurate (agrees with independent sets within its stated errors), precise (small,
 #: documented errors) and/or uniquely covers a region of the energy - A - Z space no other default-use set reaches.
-#: A calibration's split pins core records (with their groups) to training. Keys: subentry (8 characters) or entry (5);
-#: every entry has its reason. Status (use / excluded) is separate: an excluded core record is not used
+#: A calibration's split pins core records (with their groups) to training. Keys: subentries (8 characters; review G:
+#: entry keys flagged unintended subentries); every entry has its reason. Status (use / excluded) is separate: an
+#: excluded core record is not used. Never set on elm_test records (annotate.block)
 CORE_CRITERIA = ("accurate (agrees with independent sets within its stated errors), precise (small, documented "
                  "errors), and/or uniquely covering a region of the energy - A - Z space (no other default-use set "
                  "there)")
 CORE: dict[str, str] = {
-    "14269": "Shane et al. (sigma_tot): the only 48Ca sigma_tot above 10 MeV and 40Ca above 80 MeV (unique coverage; "
-             "review C anchor)",
-    "13735": "Carlton et al. (ORELA 208Pb sigma_tot): dense, precise, the low-energy 208Pb reference (Kyle 12-10 (I) "
-             "anchor)",
-    "13569010": "Finlay et al. 1993 40Ca sigma_tot (LANSCE): the 40Ca reference to 600 MeV, 3 % normalisation "
-                "(review C anchor)",
+    "14269003": "Shane et al. 48Ca sigma_tot: the only 48Ca sigma_tot above 10 MeV (unique coverage; review C anchor)",
+    "13735002": "Carlton et al. (ORELA 208Pb sigma_tot): dense, precise, the low-energy 208Pb reference (Kyle 12-10 (I) "
+                "anchor)",
+    "13569010": "Finlay et al. 1993 40Ca sigma_tot (LANSCE): the 40Ca reference to 600 MeV and the only 40Ca sigma_tot "
+                "above 80 MeV (unique coverage), 3 % normalisation (review C anchor)",
     **{s: f"12C sigma_tot evaluation member ({EVAL_12C}): {note}" for s, (_, note) in EVAL_12C_MEMBERS.items()},
     **{s: f"{spec_['name']} member: {note}" for spec_ in EVAL_SETS.values()
        for s, (_, note) in spec_["members"].items()},
 }
-#: proposals for Kyle, NOT applied (each with its reason; switch on by moving into CORE)
+#: proposals for Kyle, NOT applied (each with its reason; adopting one means listing its subentries in CORE, which takes
+#: subentry keys only; the core_scan.py threshold is in docs/elm_integral/core_scan.md)
 #: (unique coverage from build/s4/scripts_g/core_scan.py: the only used group of a corpus / sector / target / energy-band
 #: cell at the 12-10 head)
 CORE_PROPOSED: dict[str, str] = {
@@ -1511,7 +1513,7 @@ CORE_PROPOSED: dict[str, str] = {
     "D0356": "Auce et al. 2005 sigma_R(p) 23-180 MeV, 1-4 % (ERR-SYS documented): the most precise sigma_R set over A",
     "14303": "Mueller et al. 48Ca(n,n) 12-17 MeV: the only 48Ca neutron elastic (isovector lever): unique coverage",
     "13946": "Osborne et al. 40Ca(n,n) 30-80 and > 80 MeV: the only high-energy neutron elastic on 40Ca: unique coverage",
-    "O0239": "Lombardi et al. 48Ca(p,p) A_y 10-30 MeV: the only 48Ca proton A_y: unique coverage",
+    "O0239": "Lombardi et al. 48Ca(p,p) A_y: the only 48Ca proton A_y at 10-30 MeV: unique coverage",
     "O0178": "Doering et al. (p,n) IAS on 90Zr (30-80 MeV) and 48Ca: the only (p,n) IAS there: unique coverage",
     "D0049": "Carlson et al. (p,n) IAS at 22.8 MeV on 26Mg, 40Ar, 118Sn, 96Zr, ...: the only (p,n) IAS on several "
              "targets at 10-30 MeV: unique coverage",
@@ -1519,8 +1521,15 @@ CORE_PROPOSED: dict[str, str] = {
 
 
 def core_reason(subentry: str) -> str | None:
-    """Why a record of ``subentry`` is core, or None."""
-    return CORE.get(str(subentry)[:8]) or CORE.get(str(subentry)[:5])
+    """Why a record of ``subentry`` is core, or None (subentry keys only)."""
+    return CORE.get(str(subentry)[:8])
+
+
+def route(out_of_domain: str | None, corpus: str) -> tuple[str, str | None]:
+    """(corpus, out_of_domain or None) of a record: elm_test iff its reason is switched on in OUT_OF_DOMAIN_TO_TEST."""
+    if out_of_domain and OUT_OF_DOMAIN_TO_TEST[out_of_domain]:
+        return TEST_CORPUS, out_of_domain
+    return corpus, None
 
 
 def drop_reason(subentry: str, corpus: str) -> str | None:
@@ -1566,3 +1575,70 @@ if HOREN_OFFSET is not None:
         ("10896", 0.05, "the set's normalisation (default 5 %, none stated)"),
         ("10896002/offset", HOREN_OFFSET, "observed -8 % offset against the other 206Pb sets at 0.6-3.25 MeV "
                                           "(median -0.078 over 123 points): " + _HOREN_WHY)]
+
+
+# -- review G (12-10) ---------------------------------------------------------------------------------------------------
+#: Horen 10896002: the effective thickness is stated in EXFOR METHOD (not SAMPLE), so the self-shielding term used
+#: tau = ln 2; and the cross sections are R-matrix fits to the transmission, not the transmission data (flag)
+THICKNESS_OVERRIDE["10896002"] = {
+    "atoms_per_b": 0.0989, "all_atoms_per_b": [0.0989],
+    "source": "EXFOR 10896002 METHOD: 'Effective purity of sample is >99.5% 206Pb, effective thickness is "
+              "0.0989-atoms/barn' (compensated 206Pb sample above 70 keV; below, 0.0257 atoms/b per the paper p. 479); "
+              "review G"}
+FLAGGED["10896002"] = ("R-matrix derived: EXFOR METHOD 'Cross sections derived from data using R-matrix least squares "
+                       "fit' (Horen et al., PRC 20, 478 (1979)); the paper analyses 85-605 keV only (review G)")
+
+
+# -- Kyle 12-10 decisions on the held items (relayed by the coordinator after review G) -------------------------------
+#: (1) core adopted, per subentry, the subentries that carry the stated reason (CORE_PROPOSED kept as the record)
+_CORE_ADOPTED: dict[str, tuple[str, str]] = {
+    "14261": ("14261002 14261003", "Harvey (ORELA) 86Sr sigma_tot: the only 86Sr sigma_tot: unique coverage"),
+    "14303": ("14303004 14303005", "Mueller et al. 48Ca(n,n): the only 48Ca neutron elastic (isovector lever): unique"),
+    "13946": ("13946003", "Osborne et al. 40Ca(n,n): the only neutron elastic on 40Ca above 30 MeV: unique coverage"),
+    "O0178": ("O0178006 O0178007 O0178008 O0178009 O0178010 O0178011",
+              "Doering et al. (p,n) IAS on 48Ca and 90Zr: the only (p,n) IAS there at 30-80 MeV: unique coverage"),
+    "D0049": ("D0049008 D0049011 D0049024 D0049031",
+              "Carlson et al. (p,n) IAS at 22.8 MeV: the only (p,n) IAS on 26Mg, 40Ar, 96Zr and 118Sn: unique coverage"),
+    "13569": ("13569014 13569018", "Finlay et al. 1993 (LANSCE) sigma_tot (Kyle 12-10: the whole entry but 13569012): "
+                                   "1-2 % to 600 MeV; the only 208Pb sigma_tot above 80 MeV: accurate, precise, unique"),
+    "13753": ("13753010 13753012 13753014 13753021 13753023 13753028",
+              "Abfalterer et al. 2001 (LANSCE) sigma_tot, per subentry (never elm_test): ~1 % from 5 to 560 MeV, the "
+              "high-energy reference with Finlay: accurate, precise"),
+    "D0356": ("D0356002 D0356003 D0356005 D0356006", "Auce et al. 2005 sigma_R(p) 23-180 MeV: precise (1-4 %, "
+                                                     "ERR-SYS documented)"),
+    "O0239": ("O0239015 O0239017 O0239019", "Lombardi et al. 48Ca(p,p) A_y: the only 48Ca A_y at 10-30 MeV: unique"),
+}
+ADOPT_CORE_1210 = True
+if ADOPT_CORE_1210:
+    for _e, (_subs, _why) in _CORE_ADOPTED.items():
+        for _s in _subs.split():
+            CORE.setdefault(_s, _why)
+
+#: (4) Finlay 13569012 90Zr back to use (the only isotopic 90Zr sigma_tot above 10 MeV), not core. Normalisation: the
+#: authors' 3 % for renormalised cases (AUTHOR_NORM, p. 241) (+) a 4 % term (COMPOSITION_NORM) for the -2.5 %
+#: renormalisation to ENDF/B-VI (taken whole as 1 sigma) and the unstated enrichment of the ZrO2 sample (other Zr
+#: isotopes differ from 90Zr by <= ~4 % in sigma_tot above 5 MeV (A^(2/3)); at an assumed >= 80 % 90Zr that is
+#: <= ~1 %; the oxygen subtraction adds ~1-2 %): sqrt(2.5^2 + 2^2 + 1^2) ~ 3.4 %, rounded up to 4 %; total 5 %
+FINLAY_90ZR_USE = True
+FINLAY_90ZR_EXTRA_NORM = 0.04
+if FINLAY_90ZR_USE:
+    QUALITY_EXCLUDED.pop("13569012", None)
+    ENRICHMENT_NOT_FOUND.pop("13569012", None)
+    COMPOSITION_OVERRIDES["13569012"] = {
+        "kind": "isotopic", "isotopes": [[90, 40, None]], "lower_bound": 0.80, "assumed_enrichment": True,
+        "source": "Finlay et al., PRC 47, 237 (1993): 'ZrO2 sample enriched in 90Zr', no number (Kyle 12-10)",
+        "note": "enrichment not stated; assumed >= 80 % 90Zr; the composition uncertainty is in the normalisation "
+                "(COMPOSITION_NORM, FINLAY_90ZR_EXTRA_NORM)"}
+    COMPOSITION_NORM["13569012"] = (FINLAY_90ZR_EXTRA_NORM, (
+        "renormalised -2.5 % to ENDF/B-VI by the authors (taken as 1 sigma) and unstated 90Zr enrichment of the ZrO2 "
+        "sample (other isotopes and O subtraction): 4 % in quadrature with the authors' 3 % (Kyle 12-10)"))
+    FLAGGED["13569012"] = ("assumed_enrichment + author_renormalised: Finlay 90Zr (ZrO2, enrichment not stated, "
+                           "renormalised -2.5 % to ENDF/B-VI); 5 % total normalisation (Kyle 12-10)")
+
+#: (5) deformed natural targets of the elm sigma_tot query: to elm_test with out_of_domain "deformed". natSm: 152Sm
+#: (26.7 %) and 154Sm (22.7 %) are rotors (beta2 ~0.3); with 150Sm ~57 % of the sample has beta2 >= 0.16
+DEFORMED_TARGETS: dict[tuple[int, int], str] = {
+    (0, 62): "natural Sm: ~49 % 152Sm / 154Sm (beta2 ~0.3), deformed (Kyle 12-10)",
+}
+OUT_OF_DOMAIN["deformed"] = ("deformed target (232Th, 238U, natural U; natural Sm, ~49 % 152/154Sm): a spherical "
+                             "optical model is not adequate (Kyle 12-09, 12-10); an extrapolation test")

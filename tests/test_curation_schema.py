@@ -19,15 +19,16 @@ def _rec(sub="A0001002", energy=None, x=(1.0, 20.0, 50.0), **kw):
 def test_block_status_group_stratum_and_core():
     b = annotate.block(_rec(), "neutron_total", (208, 82))
     assert b["status"] == "use" and b["reasons"] == [] and not b["core"]
-    assert (b["group"], b["group_kind"]) == ("A0001", "entry")
+    assert b["group"] == "A0001"
     assert b["stratum"] == {"sector": "neutron_total", "a_tier": "heavy", "energy_bands": {"0-10": 1, "10-30": 1,
                                                                                           "30-80": 1},
                             "energy_band_majority": "0-10"}
-    b = annotate.block(_rec("13735002", norm_group="13735", selection={"default_use": False, "reasons": ["r"],
-                                                                         "flags": ["f"]}),
+    b = annotate.block(_rec("13735002", norm_group="13735/x", selection={"default_use": False, "reasons": ["r"],
+                                                                           "flags": ["f"]}),
                        "neutron_total_direct", (12, 6))
     assert b["status"] == "excluded" and b["reasons"] == ["r"] and b["flags"] == ["f"]
-    assert b["core"] and "ORELA" in b["core_reason"] and b["group_kind"] == "norm_group"
+    assert b["core"] and "ORELA" in b["core_reason"] and b["group"] == "13735"  # the entry, not the norm group
+    assert not annotate.block(_rec("13735002"), "neutron_total", (208, 82), D.TEST_CORPUS)["core"]  # never in elm_test
     assert b["stratum"]["sector"] == "neutron_total" and b["stratum"]["a_tier"] == "12C"
     b = annotate.block(_rec(energy=45.0, x=(10, 20)), "elastic_diff_xs", (96, 40))
     assert b["stratum"]["energy_bands"] == {"30-80": 2} and b["stratum"]["a_tier"] == "Zr-Sn"
@@ -37,17 +38,22 @@ def test_block_status_group_stratum_and_core():
 
 
 def test_core_list_has_reasons_and_covers_the_anchors_and_evaluation_members():
-    assert all(why for why in D.CORE.values()) and all(len(k) in (5, 8) for k in D.CORE)
-    for k in ("14269", "13735", "13569010", *D.EVAL_12C_MEMBERS):
-        assert D.core_reason(k + ("002" if len(k) == 5 else "")), k
+    assert all(why for why in D.CORE.values()) and all(len(k) == 8 for k in D.CORE)  # review G: subentry keys
+    for k in ("14269003", "13735002", "13569010", *D.EVAL_12C_MEMBERS):
+        assert D.core_reason(k), k
+    assert D.core_reason("14269002") is None and D.core_reason("14269004") is None  # natC, natCa: not core
+    assert "only 40Ca sigma_tot above 80 MeV" in D.core_reason("13569010")
     for spec_ in D.EVAL_SETS.values():
         assert all(D.core_reason(s) for s in spec_["members"])
     assert all(why for why in D.CORE_PROPOSED.values()) and not set(D.CORE_PROPOSED) & set(D.CORE)
 
 
-def test_out_of_domain_reasons_and_switches():
+def test_out_of_domain_reasons_and_switches(monkeypatch):
     assert set(D.OUT_OF_DOMAIN) == set(D.OUT_OF_DOMAIN_TO_TEST) == {"deformed", "inverse-kinematics", "odd-A"}
-    assert "not yet" in D.OUT_OF_DOMAIN["odd-A"]
+    assert "not yet" in D.OUT_OF_DOMAIN["odd-A"] and "natural Sm" in D.OUT_OF_DOMAIN["deformed"]
+    assert D.route("deformed", "elm") == ("elm_test", "deformed") and D.route(None, "elm") == ("elm", None)
+    monkeypatch.setitem(D.OUT_OF_DOMAIN_TO_TEST, "deformed", False)
+    assert D.route("deformed", "elm") == ("elm", None)
 
 
 def test_spsdd_status_parser():
@@ -95,8 +101,9 @@ def test_every_elm_family_record_has_the_curation_block():
         if "selection" in r:
             assert r["selection"]["default_use"] in (True, False), (path, sub)
             assert (cur["status"] == "use") is r["selection"]["default_use"], (path, sub)
-        assert cur["core"] is (D.core_reason(sub) is not None) and cur["core_reason"] == D.core_reason(sub)
-        assert cur["group"] == (r.get("norm_group") or sub[:5])
+        want = None if c == D.TEST_CORPUS else D.core_reason(sub)
+        assert cur["core"] is (want is not None) and cur["core_reason"] == want
+        assert cur["group"] == sub[:5]
         st = cur["stratum"]
         assert st["sector"] == path.parent.name.removesuffix("_direct") and st["a_tier"] and st["energy_bands"]
         assert sum(st["energy_bands"].values()) == len(r["data"]["x"])
@@ -154,3 +161,61 @@ def test_derived_and_other_corpora_carry_no_curation_block():
     for c in ("sm3", "kduq", "kduq_evaluated_direct", "test"):
         for path in sorted((spec.DATA_DIR / c).glob("*/*.json")):
             assert not any("curation" in r for r in json.loads(path.read_text())), path
+
+
+def test_deformed_switch_end_to_end(monkeypatch):
+    """Review G (4): with OUT_OF_DOMAIN_TO_TEST["deformed"] off, the actinide records route to elm (D.route in
+    integral_curate._record) and the elm neutron_total notebook writes them (deformed_in_domain); on, nothing goes there
+    (and no query runs). curate_holdout is stubbed: its query is the slow part, its routing is D.route."""
+    import importlib.util
+    from types import SimpleNamespace
+
+    from nn_corpora import integral_curate as ic, serialize
+
+    called = []
+
+    def fake_holdout():
+        called.append(1)
+        corpus, ood = D.route("deformed", "elm")
+        p = {"corpus": corpus, "sector": "neutron_total", **({"out_of_domain": ood} if ood else {})}
+        return SimpleNamespace(records=[serialize.Record((232, 90), p)], bibtex={"14825": "@x"})
+
+    monkeypatch.setattr(ic, "curate_holdout", fake_holdout)
+    assert ic.deformed_in_domain() == ([], {}) and not called
+    monkeypatch.setitem(D.OUT_OF_DOMAIN_TO_TEST, "deformed", False)
+    recs, bib = ic.deformed_in_domain()
+    assert [r.payload["corpus"] for r in recs] == ["elm"] and bib and "out_of_domain" not in recs[0].payload
+    spec_ = importlib.util.spec_from_file_location("mkn", spec.REPO_ROOT / "scripts" / "make_integral_notebooks.py")
+    mkn = importlib.util.module_from_spec(spec_)
+    spec_.loader.exec_module(mkn)
+    assert any("ic.deformed_in_domain()" in c.source for c in mkn.cells("neutron_total"))
+    assert any("payload['corpus'] == D.TEST_CORPUS" in c.source for c in mkn.holdout_cells())
+
+
+@built
+def test_review_g_fixes_in_the_written_data():
+    from nn_corpora import elm_light
+
+    subs = {}
+    for c, path, r in records():
+        subs.setdefault(r["EXFORAccessionNumber"], []).append((c, path, r))
+    for sup in ("22544002", "22160005"):  # superseding sets restored (review G 1)
+        assert sup not in elm_light.MANUAL_DROPS and any(c == "elm_light" for c, _, _ in subs[sup]), sup
+    for c, path, r in subs["O0287011"]:  # the EXFOR-flagged point removed (review G 5)
+        assert not any(abs(x - 63.92) < 0.06 for x in r["data"]["x"])
+        assert any("EXFOR FLAG 1" in n for n in r["notes"])
+    (h,) = [r for c, p, r in subs["10896002"] if p.parent.name == "neutron_total"]
+    assert h["sample_thickness"]["atoms_per_b"] == 0.0989 and "METHOD" in h["sample_thickness"]["source"]
+    assert D.FLAGGED["10896002"] in h["selection"]["flags"]
+    for c, path, r in records((D.TEST_CORPUS,)):
+        assert r["curation"]["core"] is False
+
+
+def test_core_adopted_1210():
+    """Kyle 12-10: adopted core subentries carry their reason; 13569012 is not core; the 48Ca-only reasons hold."""
+    assert D.ADOPT_CORE_1210
+    for e, (subs, why) in D._CORE_ADOPTED.items():
+        for s in subs.split():
+            assert D.core_reason(s) and s[:5] == e
+    assert D.core_reason("13569012") is None and D.core_reason("O0239014") is None  # 48Ca dsigma: not in the reason
+    assert "only 48Ca A_y at 10-30 MeV" in D.core_reason("O0239015")
