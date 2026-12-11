@@ -15,7 +15,7 @@ dependencies = [
     "pandas>=2.0",
     "matplotlib>=3.7",
     "periodictable>=1.6",
-    "x4i3>=1.2.0",
+    "x4i3>=1.2.6",  # PyPI 1.2.6 carries the multi-line row fix ([0:66]); Kyle 12-11: the fork is dropped
 ]
 
 [project.optional-dependencies]
@@ -33,9 +33,9 @@ dev = [
 
 [tool.uv.sources]
 exfor-tools = { path = "external/exfor_tools", editable = true }
-# Kyle's x4i3 fork (12-10): exfor_section.py multi-line rows read [0:66] (upstream [0:67] shifts every row of a
-# multi-line DATA / COMMON table one column; design section 10 X11), master after PR #1 (merge of fix-multiline-row-columns a7cd216; same tree)
-x4i3 = { git = "https://github.com/beykyle/x4i3", rev = "c54a12928a59adb51137e32210eca60be4e7ed09" }
+# x4i3: PyPI >= 1.2.6 (Kyle 12-11), which contains the multi-line row fix of Kyle's former fork c54a129
+# (exfor_section.py [0:66]; design section 10 X11). The EXFOR database is never the bundled one: X43I_DATAPATH points at
+# a scratch copy of the 2025-12-31 release with its own index.
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/nn_corpora"]

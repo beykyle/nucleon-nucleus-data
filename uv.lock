@@ -647,7 +647,7 @@ requires-dist = [
     { name = "numpy", specifier = ">=1.21.5" },
     { name = "pandas" },
     { name = "periodictable", specifier = ">1.0" },
-    { name = "x4i3", specifier = ">=1.2.0" },
+    { name = "x4i3", specifier = ">=1.2.6" },
 ]
 
 [[package]]
@@ -1614,7 +1614,7 @@ requires-dist = [
     { name = "pandas", specifier = ">=2.0" },
     { name = "periodictable", specifier = ">=1.6" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=8.0" },
-    { name = "x4i3", git = "https://github.com/beykyle/x4i3?rev=c54a12928a59adb51137e32210eca60be4e7ed09" },
+    { name = "x4i3", specifier = ">=1.2.6" },
 ]
 provides-extras = ["dev"]
 
@@ -2918,9 +2918,13 @@ wheels = [
 
 [[package]]
 name = "x4i3"
-version = "1.2.5"
-source = { git = "https://github.com/beykyle/x4i3?rev=c54a12928a59adb51137e32210eca60be4e7ed09#c54a12928a59adb51137e32210eca60be4e7ed09" }
+version = "1.2.6"
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "requests" },
     { name = "tqdm" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/eb/08/c10b37c2a1265cd859c7f4675bfb50a2ead2ad7a8fdbd15318a10d4168a4/x4i3-1.2.6.tar.gz", hash = "sha256:e0940efeeb7d18d34ba6dcb01f546925e3b7267aa2f598c3df281f8bcb87a255", size = 246257, upload-time = "2026-12-10T16:00:06.083Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/07/1a/46859bb65fe51731db492e9843ac62cb7c0f0b4fca35985749192ab9a83f/x4i3-1.2.6-py3-none-any.whl", hash = "sha256:17769e44d8e30a08c1a28ea1677f9f8c6cfadcd8f3dbecd17afa9ec541ef962f", size = 270487, upload-time = "2026-12-10T16:00:04.795Z" },
 ]
