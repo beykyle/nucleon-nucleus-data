@@ -104,7 +104,9 @@ def apply(records, corpus: str, sector: str) -> None:
     """Set ``payload["curation"]`` on each serialize.Record of an ELM-family corpus (in place; idempotent)."""
     from . import spec
 
-    if corpus not in spec.ELM_CORPORA:
+    if corpus not in spec.ELM_CORPORA:  # a corpus derived from ELM records (sm3) does not carry their block
+        for r in records:
+            r.payload.pop("curation", None)
         return
     for r in records:
         r.payload["curation"] = block(r.payload, sector, tuple(r.target))

@@ -1454,6 +1454,10 @@ SPSDD_KNOWN: dict[str, tuple[str | None, bool]] = {
     "21984089": ("22157033", True), "20302002": ("20302008", True), "20559003": ("22544002", False),
     "22160002": ("22160005", False), "11256011": (None, False), "11256018": (None, False),
 }
+if DROP_SPSDD:  # Fossan 1961 natO 11256018 was a set-aside 16O evaluation entry; it is no longer written
+    for _spec in EVAL_SETS.values():
+        for _s in SPSDD_KNOWN:
+            _spec["set_aside"].pop(_s, None)
 
 # -- quality: hold-out-for-quality designations become exclusions (Kyle 12-10 design) ----------------------------------
 #: subentry -> reason: excluded (selection.default_use False). Replaces HOLDOUT_SHAPE_ONLY (review C (7))

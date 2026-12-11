@@ -168,7 +168,7 @@ def test_inverse_scope(inverse):
     assert entries <= set(D.INVERSE_ENTRIES)
     assert {"O1011", "E2616"} <= entries
     xe = [r.payload for r in inverse.records if r.payload["nucleus"] == "Xe-136"]
-    assert xe and xe[0]["corpus"] == "elm"
+    assert xe and xe[0]["corpus"] == "elm_test"  # Kyle 12-10: out-of-domain data in elm_test
     assert all(why for _, _, why in inverse.screened)
 
 
@@ -516,7 +516,7 @@ def test_kyle_1210_answers_switches():
 
 def test_unique_coverage_check():
     """Kyle 12-10: trims drop a set's energies only where another default-use set of the target covers them."""
-    assert D.DROP_ONLY_WHERE_COVERED and set(D.COVERAGE_CHECKED_TRIMS) == {"20742002", "20742003"}
+    assert D.DROP_ONLY_WHERE_COVERED and set(D.COVERAGE_CHECKED_TRIMS) == {"20742002", "20742003", "10896002"}
 
     class R:
         def __init__(self, sub, x, use=True):

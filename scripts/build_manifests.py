@@ -50,7 +50,7 @@ def sector_stats(corpus: str, sector: str) -> dict:
         for r in records:
             use[str((r.get("selection") or {}).get("default_use", True))] += 1
         stats["default_use"] = dict(sorted(use.items()))
-    if any("curation" in r for r in records):  # Kyle 12-10: quality status, core, out-of-domain (no split here)
+    if records and all("curation" in r for r in records):  # Kyle 12-10: quality status, core, out-of-domain (no split here)
         status = defaultdict(int)
         for r in records:
             status[r["curation"]["status"]] += 1

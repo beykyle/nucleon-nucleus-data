@@ -147,3 +147,10 @@ def test_clark_sets_are_not_converted_twice_and_unresolved_frames_are_flagged():
             assert r["value_frame_unresolved"].startswith("value frame unresolved"), (path, sub)
             assert any(f.startswith("value_frame_unresolved") for f in r["curation"]["flags"]), (path, sub)
     assert clark >= 5
+
+
+@built
+def test_derived_and_other_corpora_carry_no_curation_block():
+    for c in ("sm3", "kduq", "kduq_evaluated_direct", "test"):
+        for path in sorted((spec.DATA_DIR / c).glob("*/*.json")):
+            assert not any("curation" in r for r in json.loads(path.read_text())), path
