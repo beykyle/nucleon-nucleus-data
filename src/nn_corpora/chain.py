@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import json
 from dataclasses import MISSING, dataclass, field, fields, replace
+from functools import lru_cache
 from typing import ClassVar
 
 import numpy as np
@@ -669,14 +670,23 @@ def stamp(entry, settings: dict) -> None:
 
 def read_exfor_entry(entry, quantity, reaction, settings, subentry, E, rank) -> Points:
     """Re-parse the data set a ``stamp``ed Read names (needs the EXFOR database)."""
+    sets = _parse(entry, quantity, json.dumps(reaction, sort_keys=True), json.dumps(settings, sort_keys=True))
+    p = [p for sub, e, p in sets if sub == subentry and (E is None or e == E)][rank]
+    return replace(p, x=p.x.copy(), y=p.y.copy(), y_err=p.y_err.copy(),
+                   aligned={k: np.array(v, copy=True) for k, v in p.aligned.items()})
+
+
+@lru_cache(maxsize=64)
+def _parse(entry, quantity, reaction: str, settings: str) -> list:
+    """[(subentry, incident energy, points)] of an EXFOR entry parsed as a Read's arguments say (the records of one
+    entry share the parse)."""
     from exfor_tools import ExforEntry
     from exfor_tools.reaction import Reaction
 
-    r = Reaction(**{k: tuple(v) if isinstance(v, list) else v for k, v in reaction.items()})
-    e = ExforEntry(entry, r, quantity, **_settings(settings))
-    ms = [m for m in e.measurements
-          if str(m.subentry) == subentry and (E is None or float(m.Einc) == E)]
-    return measurement_points(ms[rank])
+    r = Reaction(**{k: tuple(v) if isinstance(v, list) else v for k, v in json.loads(reaction).items()})
+    e = ExforEntry(entry, r, quantity, **_settings(json.loads(settings)))
+    return [(str(m.subentry), float(m.Einc) if hasattr(m, "Einc") else None, measurement_points(m))
+            for m in e.measurements]
 
 
 def read_doering(subentry, scale) -> Points:
