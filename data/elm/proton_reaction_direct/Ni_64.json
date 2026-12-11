@@ -98,6 +98,24 @@
             "reasons": [],
             "flags": [],
             "evaluation_sets": {}
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "O0081",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "proton_reaction",
+                "a_tier": "Ni-Sr",
+                "energy_bands": {
+                    "30-80": 2
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": []
         }
     }
 ]

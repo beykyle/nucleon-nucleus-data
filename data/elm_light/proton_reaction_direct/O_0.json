@@ -368,6 +368,25 @@
             "reasons": [],
             "flags": [],
             "evaluation_sets": {}
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C1862",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "proton_reaction",
+                "a_tier": "light",
+                "energy_bands": {
+                    "10-30": 11,
+                    "30-80": 16
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": []
         }
     },
     {
@@ -488,6 +507,26 @@
                 "isotope_coded_no_stated_composition: natural (no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (Kyle 12-10: 98 % rule accepted, silent C / O recoded as natural, X_0 file, composition weights)); docs/S4_ISOTOPE_CODED_REPORT.md"
             ],
             "evaluation_sets": {}
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "O0247",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "proton_reaction",
+                "a_tier": "light",
+                "energy_bands": {
+                    ">80": 1
+                },
+                "energy_band_majority": ">80"
+            },
+            "flags": [
+                "isotope_coded_no_stated_composition: natural (no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (Kyle 12-10: 98 % rule accepted, silent C / O recoded as natural, X_0 file, composition weights)); docs/S4_ISOTOPE_CODED_REPORT.md"
+            ]
         }
     },
     {
@@ -1328,6 +1367,25 @@
             "reasons": [],
             "flags": [],
             "evaluation_sets": {}
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "O0330",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "proton_reaction",
+                "a_tier": "light",
+                "energy_bands": {
+                    "10-30": 24,
+                    "30-80": 50
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": []
         }
     },
     {
@@ -1444,6 +1502,26 @@
                 "isotope_coded_no_stated_composition: natural (EXFOR SAMPLE: 62.0 mg/cm2 SiO2 (a natural chemical form: inference that the isotopic composition is natural)); docs/S4_ISOTOPE_CODED_REPORT.md"
             ],
             "evaluation_sets": {}
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "O0579",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "proton_reaction",
+                "a_tier": "light",
+                "energy_bands": {
+                    "30-80": 1
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": [
+                "isotope_coded_no_stated_composition: natural (EXFOR SAMPLE: 62.0 mg/cm2 SiO2 (a natural chemical form: inference that the isotopic composition is natural)); docs/S4_ISOTOPE_CODED_REPORT.md"
+            ]
         }
     }
 ]

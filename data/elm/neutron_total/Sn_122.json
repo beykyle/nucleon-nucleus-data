@@ -78,6 +78,25 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.08, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "10817",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "Zr-Sn",
+                "energy_bands": {
+                    "0-10": 15,
+                    "10-30": 6
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -180,6 +199,24 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.08, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "12791",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "Zr-Sn",
+                "energy_bands": {
+                    "0-10": 39
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -273,6 +310,24 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.08, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "13148",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "Zr-Sn",
+                "energy_bands": {
+                    "0-10": 3701
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -355,6 +410,24 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.08, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "40813",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "Zr-Sn",
+                "energy_bands": {
+                    "10-30": 1
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
         }
     },
     {
@@ -455,6 +528,24 @@
             "flags": ["isotope_coded_no_stated_composition: isotopic (assay from sibling subentry 41005035 (EXFOR SAMPLE '(50-SN-122,ENR=0.957) Metal sample of 95.7% enrichment'; same entry, same metal samples: inference, Kyle 12-10)); docs/S4_ISOTOPE_CODED_REPORT.md", "assay from sibling subentry 41005035: 122Sn 95.7 % (Kyle 12-10)"],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.08, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "41005",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "Zr-Sn",
+                "energy_bands": {
+                    "0-10": 15
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": ["isotope_coded_no_stated_composition: isotopic (assay from sibling subentry 41005035 (EXFOR SAMPLE '(50-SN-122,ENR=0.957) Metal sample of 95.7% enrichment'; same entry, same metal samples: inference, Kyle 12-10)); docs/S4_ISOTOPE_CODED_REPORT.md", "assay from sibling subentry 41005035: 122Sn 95.7 % (Kyle 12-10)"]
         }
     }
 ]

@@ -61,6 +61,24 @@
             "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)"],
             "flags": ["isotope_coded_no_stated_composition: not_reviewed (); docs/S4_ISOTOPE_CODED_REPORT.md"],
             "evaluation_sets": {}
+        },
+        "curation": {
+            "version": 1,
+            "status": "excluded",
+            "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)"],
+            "core": false,
+            "core_reason": null,
+            "group": "O0150",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "proton_reaction",
+                "a_tier": "Ca",
+                "energy_bands": {
+                    "10-30": 1
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": ["isotope_coded_no_stated_composition: not_reviewed (); docs/S4_ISOTOPE_CODED_REPORT.md"]
         }
     },
     {
@@ -121,6 +139,25 @@
             "reasons": [],
             "flags": [],
             "evaluation_sets": {}
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "O0330",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "proton_reaction",
+                "a_tier": "Ca",
+                "energy_bands": {
+                    "10-30": 1,
+                    "30-80": 5
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": []
         }
     },
     {
@@ -187,6 +224,24 @@
             "reasons": [],
             "flags": ["isotope_coded_no_stated_composition: isotopic (Dicello et al., PRC 2, 488 (1970), p. 490: foils from ORNL, 99.97 % 40Ca); docs/S4_ISOTOPE_CODED_REPORT.md"],
             "evaluation_sets": {}
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "O0341",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "proton_reaction",
+                "a_tier": "Ca",
+                "energy_bands": {
+                    "10-30": 17
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": ["isotope_coded_no_stated_composition: isotopic (Dicello et al., PRC 2, 488 (1970), p. 490: foils from ORNL, 99.97 % 40Ca); docs/S4_ISOTOPE_CODED_REPORT.md"]
         }
     }
 ]

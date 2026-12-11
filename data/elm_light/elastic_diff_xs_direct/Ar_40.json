@@ -193,7 +193,25 @@
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "14371",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "Ca",
+                "energy_bands": {
+                    "0-10": 17
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -443,7 +461,25 @@
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11418",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "Ca",
+                "energy_bands": {
+                    "10-30": 23
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -968,7 +1004,25 @@
             "relative error floor 2 % applied at 2 of 48 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C1329",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "Ca",
+                "energy_bands": {
+                    "10-30": 48
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -1603,7 +1657,25 @@
             "relative error floor 2 % applied at 19 of 59 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C1329",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "Ca",
+                "energy_bands": {
+                    "10-30": 59
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -2248,7 +2320,25 @@
             "relative error floor 2 % applied at 4 of 60 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C1329",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "Ca",
+                "energy_bands": {
+                    "10-30": 60
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -2913,7 +3003,25 @@
             "relative error floor 2 % applied at 16 of 62 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C1329",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "Ca",
+                "energy_bands": {
+                    "30-80": 62
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -3618,7 +3726,25 @@
             "relative error floor 2 % applied at 22 of 66 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C1329",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "Ca",
+                "energy_bands": {
+                    "30-80": 66
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -4254,7 +4380,25 @@
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C1329",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "Ca",
+                "energy_bands": {
+                    "30-80": 66
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -4593,7 +4737,25 @@
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C1329",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "Ca",
+                "energy_bands": {
+                    "30-80": 33
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -4878,6 +5040,24 @@
             "relative error floor 2 % applied at 18 of 24 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "E0166",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "Ca",
+                "energy_bands": {
+                    "30-80": 24
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": []
+        }
     }
 ]

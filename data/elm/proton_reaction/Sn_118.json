@@ -67,6 +67,25 @@
             "reasons": [],
             "flags": ["composition_corrected_by_authors: Carlson et al., Can. J. Phys. 73, 512 (1995) (paper not obtained): EXFOR C0424001 CORRECTION 'Corrected for ... isotopic impurities': 'Corrected for ... isotopic impurities'"],
             "evaluation_sets": {}
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0424",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "proton_reaction",
+                "a_tier": "Zr-Sn",
+                "energy_bands": {
+                    "10-30": 2,
+                    "30-80": 5
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": ["composition_corrected_by_authors: Carlson et al., Can. J. Phys. 73, 512 (1995) (paper not obtained): EXFOR C0424001 CORRECTION 'Corrected for ... isotopic impurities': 'Corrected for ... isotopic impurities'"]
         }
     },
     {
@@ -133,6 +152,24 @@
             "reasons": [],
             "flags": ["composition_corrected_by_authors: Dicello & Igo, PR 157, 1001 (1967), p. 1013: '(sigma_R)corr, which is the value of (sigma_R)av corrected for isotope impurities in the targets' (EXFOR C1217001: 'Data corrected for samples impurities'): '(sigma_R)corr ... corrected for isotope impurities in the targets'"],
             "evaluation_sets": {}
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C1217",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "proton_reaction",
+                "a_tier": "Zr-Sn",
+                "energy_bands": {
+                    "10-30": 1
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": ["composition_corrected_by_authors: Dicello & Igo, PR 157, 1001 (1967), p. 1013: '(sigma_R)corr, which is the value of (sigma_R)av corrected for isotope impurities in the targets' (EXFOR C1217001: 'Data corrected for samples impurities'): '(sigma_R)corr ... corrected for isotope impurities in the targets'"]
         }
     },
     {
@@ -193,6 +230,24 @@
             "reasons": [],
             "flags": [],
             "evaluation_sets": {}
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "O0579",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "proton_reaction",
+                "a_tier": "Zr-Sn",
+                "energy_bands": {
+                    "30-80": 1
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": []
         }
     }
 ]

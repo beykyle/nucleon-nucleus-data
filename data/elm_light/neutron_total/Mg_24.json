@@ -93,6 +93,24 @@
             "reasons": [],
             "flags": [],
             "evaluation_sets": {}
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "20662",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 1600
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     }
 ]

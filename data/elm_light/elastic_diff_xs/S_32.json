@@ -74,7 +74,25 @@
             "measured on a natural S target; treated as S-32 (94.99% abundant)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "20019",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 16
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -148,7 +166,25 @@
             "measured on a natural S target; treated as S-32 (94.99% abundant)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "20019",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 15
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -234,7 +270,25 @@
             "relative error floor 2 % applied at 3 of 13 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11538",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 13
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -308,7 +362,25 @@
             "measured on a natural S target; treated as S-32 (94.99% abundant)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "20019",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 15
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -367,7 +439,25 @@
             "measured on a natural S target; treated as S-32 (94.99% abundant)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "20341",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 7
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -426,7 +516,25 @@
             "measured on a natural S target; treated as S-32 (94.99% abundant)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "20341",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 7
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -503,7 +611,25 @@
             "measured on a natural S target; treated as S-32 (94.99% abundant)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "20019",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 16
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -587,7 +713,25 @@
             "relative error floor 2 % applied at 3 of 13 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "20343",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 13
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -664,7 +808,25 @@
             "measured on a natural S target; treated as S-32 (94.99% abundant)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "20019",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 16
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -748,7 +910,25 @@
             "measured on a natural S target (EXFOR SAMPLE; coded as the isotope); treated as S-32 (94.99% abundant)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "E2211",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 13
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -806,7 +986,25 @@
             "measured on a natural S target (EXFOR SAMPLE; coded as the isotope); treated as S-32 (94.99% abundant)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "40618",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 9
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -906,7 +1104,25 @@
             "measured on a natural S target (EXFOR SAMPLE; coded as the isotope); treated as S-32 (94.99% abundant)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "E2211",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 17
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -1006,7 +1222,25 @@
             "measured on a natural S target (EXFOR SAMPLE; coded as the isotope); treated as S-32 (94.99% abundant)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "E2211",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 17
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -1106,7 +1340,25 @@
             "measured on a natural S target (EXFOR SAMPLE; coded as the isotope); treated as S-32 (94.99% abundant)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "E2211",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 17
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -1173,7 +1425,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "F0869",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 13
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -1227,7 +1497,25 @@
         "notes": [
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "F0869",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 9
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -1323,7 +1611,25 @@
             "measured on a natural S target (EXFOR SAMPLE; coded as the isotope); treated as S-32 (94.99% abundant)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "E2211",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 16
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -1377,7 +1683,25 @@
         "notes": [
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "F0869",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 9
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -1431,7 +1755,25 @@
         "notes": [
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "F0869",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 9
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -1485,7 +1827,25 @@
         "notes": [
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "F0869",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 9
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -1539,7 +1899,25 @@
         "notes": [
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "F0869",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 9
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -1593,7 +1971,25 @@
         "notes": [
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "F0869",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 9
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -1677,7 +2073,25 @@
             "relative error floor 2 % applied at 2 of 13 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "20343",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 13
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -1756,7 +2170,25 @@
             "measured on a natural S target (EXFOR SAMPLE; coded as the isotope); treated as S-32 (94.99% abundant)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "21046",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 16
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -1810,7 +2242,25 @@
         "notes": [
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "F0869",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 9
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -1896,7 +2346,25 @@
             "measured on a natural S target; treated as S-32 (94.99% abundant)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "20019",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 19
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -1973,7 +2441,25 @@
             "measured on a natural S target (EXFOR SAMPLE; coded as the isotope); treated as S-32 (94.99% abundant)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "21490",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 16
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -2027,7 +2513,25 @@
         "notes": [
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "F0869",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 9
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -2111,7 +2615,25 @@
             "relative error floor 2 % applied at 2 of 13 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "20343",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 13
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -2174,7 +2696,25 @@
             "measured on a natural S target; treated as S-32 (94.99% abundant)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "32001",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 8
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -2260,7 +2800,25 @@
             "measured on a natural S target; treated as S-32 (94.99% abundant)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "20019",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 19
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -2348,7 +2906,25 @@
             "relative error floor 2 % applied at 9 of 14 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "12704",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -2452,7 +3028,25 @@
             "relative error floor 2 % applied at 4 of 18 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "14345",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 18
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -2538,7 +3132,25 @@
             "relative error floor 2 % applied at 2 of 13 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "10263",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 13
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -2622,7 +3234,25 @@
             "relative error floor 2 % applied at 1 of 13 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "20343",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 13
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -2681,7 +3311,25 @@
             "measured on a natural S target; treated as S-32 (94.99% abundant)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "32001",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 7
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -2767,7 +3415,25 @@
             "measured on a natural S target; treated as S-32 (94.99% abundant)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "20019",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 19
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -2826,7 +3492,25 @@
             "measured on a natural S target; treated as S-32 (94.99% abundant)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "32001",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 7
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -2920,7 +3604,25 @@
             "relative error floor 2 % applied at 1 of 15 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "10263",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 15
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -3033,7 +3735,25 @@
             "measured on a natural S target (EXFOR SAMPLE; coded as the isotope); treated as S-32 (94.99% abundant)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "21773",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 28
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -3158,7 +3878,25 @@
             "measured on a natural S target (EXFOR SAMPLE; coded as the isotope); treated as S-32 (94.99% abundant)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "14345",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 32
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -3221,7 +3959,25 @@
             "measured on a natural S target; treated as S-32 (94.99% abundant)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "32001",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "10-30": 8
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -3284,7 +4040,25 @@
             "measured on a natural S target; treated as S-32 (94.99% abundant)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "32001",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "10-30": 8
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -3430,7 +4204,25 @@
             "measured on a natural S target; treated as S-32 (94.99% abundant)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "10633",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "10-30": 29
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -3519,7 +4311,25 @@
             "measured on a natural S target (EXFOR SAMPLE; coded as the isotope); treated as S-32 (94.99% abundant)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "14345",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "10-30": 20
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -3635,7 +4445,25 @@
             "measured on a natural S target (EXFOR SAMPLE; coded as the isotope); treated as S-32 (94.99% abundant)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "14345",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "10-30": 29
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -3718,7 +4546,25 @@
             "measured on a natural S target; treated as S-32 (94.99% abundant)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11486",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "10-30": 18
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -3790,7 +4636,28 @@
             "measured on a natural S target; treated as S-32 (94.99% abundant)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, As 11527006: no statement; 2-3 decimal cosines; sibling 11527005 coded DATA-CM. [EXFOR text; 10.1016/0029-5582(65)90372-x not obtained]",
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11527",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "10-30": 14
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": [
+                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, As 11527006: no statement; 2-3 decimal cosines; sibling 11527005 coded DATA-CM. [EXFOR text; 10.1016/0029-5582(65)90372-x not obtained]"
+            ]
+        }
     },
     {
         "type": "ECS",
@@ -3854,7 +4721,25 @@
             "measured on a natural S target; treated as S-32 (94.99% abundant)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11568",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "10-30": 11
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -3924,7 +4809,25 @@
             "measured on a natural S target; treated as S-32 (94.99% abundant)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "40793",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "10-30": 13
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -4019,7 +4922,25 @@
             "measured on a natural S target; treated as S-32 (94.99% abundant)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11286",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "10-30": 22
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -4087,7 +5008,25 @@
             "measured on a natural S target; treated as S-32 (94.99% abundant)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "21663",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "10-30": 13
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -4146,7 +5085,25 @@
             "measured on a natural S target (EXFOR SAMPLE; coded as the isotope); treated as S-32 (94.99% abundant)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "21614",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "10-30": 7
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -4213,7 +5170,28 @@
             "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES)",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (62PADUA, priv. comm.) no statement; grid test inconclusive (3/13 given, 1/13 inverted). [EXFOR text]",
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "21524",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "10-30": 13
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": [
+                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (62PADUA, priv. comm.) no statement; grid test inconclusive (3/13 given, 1/13 inverted). [EXFOR text]"
+            ]
+        }
     },
     {
         "type": "ECS",
@@ -4283,7 +5261,25 @@
             "measured on a natural S target (EXFOR SAMPLE; coded as the isotope); treated as S-32 (94.99% abundant)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "21101",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "10-30": 13
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -4332,7 +5328,25 @@
             "measured on a natural S target; treated as S-32 (94.99% abundant)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "30611",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "10-30": 6
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -4442,7 +5456,25 @@
             "measured on a natural S target (EXFOR SAMPLE; coded as the isotope); treated as S-32 (94.99% abundant)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "21773",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "10-30": 27
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -4606,7 +5638,25 @@
             "relative error floor 2 % applied at 5 of 33 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "14345",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "10-30": 33
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -4713,7 +5763,25 @@
             "measured on a natural S target (EXFOR SAMPLE; coded as the isotope); treated as S-32 (94.99% abundant)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "14345",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "10-30": 26
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -4789,7 +5857,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0618",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "10-30": 16
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -4977,7 +6063,25 @@
             "relative error floor 2 % applied at 8 of 39 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "14345",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "10-30": 39
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -5063,7 +6167,25 @@
             "measured on a natural S target; treated as S-32 (94.99% abundant)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "10697",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "10-30": 19
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -5157,7 +6279,25 @@
             "measured on a natural S target (EXFOR SAMPLE; coded as the isotope); treated as S-32 (94.99% abundant)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "21628",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "10-30": 21
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -5341,7 +6481,25 @@
             "relative error floor 2 % applied at 3 of 30 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "22048",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "10-30": 30
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -5531,7 +6689,25 @@
             "assigned a default normalisation uncertainty of 5%, none reported",
             "relative error floor 2 % applied at 5 of 40 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "13125",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "10-30": 40
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -5617,7 +6793,25 @@
             "measured on a natural S target; treated as S-32 (94.99% abundant)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "10697",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "10-30": 19
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -5706,7 +6900,25 @@
             "measured on a natural S target; treated as S-32 (94.99% abundant)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "12871",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "30-80": 20
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -5786,7 +6998,25 @@
             "measured on a natural S target; treated as S-32 (94.99% abundant)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "12871",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "30-80": 17
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -5885,6 +7115,24 @@
             "measured on a natural S target (EXFOR SAMPLE; coded as the isotope); treated as S-32 (94.99% abundant)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "E0926",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "30-80": 23
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": []
+        }
     }
 ]

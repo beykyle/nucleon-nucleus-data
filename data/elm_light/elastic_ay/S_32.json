@@ -92,7 +92,25 @@
             "measured on a natural S target (EXFOR SAMPLE; coded as the isotope); treated as S-32 (94.99% abundant)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "14345",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_ay",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 22
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "APower",
@@ -157,7 +175,25 @@
             "measured on a natural S target; treated as S-32 (94.99% abundant)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "O0439",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_ay",
+                "a_tier": "light",
+                "energy_bands": {
+                    "10-30": 12
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
+        }
     },
     {
         "type": "APower",
@@ -243,7 +279,25 @@
             "measured on a natural S target (EXFOR SAMPLE; coded as the isotope); treated as S-32 (94.99% abundant)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "14345",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_ay",
+                "a_tier": "light",
+                "energy_bands": {
+                    "10-30": 19
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
+        }
     },
     {
         "type": "APower",
@@ -320,7 +374,25 @@
             "measured on a natural S target (EXFOR SAMPLE; coded as the isotope); treated as S-32 (94.99% abundant)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "14345",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_ay",
+                "a_tier": "light",
+                "energy_bands": {
+                    "10-30": 16
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
+        }
     },
     {
         "type": "APower",
@@ -403,7 +475,25 @@
             "measured on a natural S target (EXFOR SAMPLE; coded as the isotope); treated as S-32 (94.99% abundant)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "14345",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_ay",
+                "a_tier": "light",
+                "energy_bands": {
+                    "10-30": 18
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
+        }
     },
     {
         "type": "APower",
@@ -493,7 +583,25 @@
             "measured on a natural S target; treated as S-32 (94.99% abundant)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "O0459",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_ay",
+                "a_tier": "light",
+                "energy_bands": {
+                    "10-30": 20
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
+        }
     },
     {
         "type": "APower",
@@ -591,6 +699,24 @@
             "measured on a natural S target (EXFOR SAMPLE; coded as the isotope); treated as S-32 (94.99% abundant)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
         ],
-        "natural_target": true
+        "natural_target": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "E0926",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_ay",
+                "a_tier": "light",
+                "energy_bands": {
+                    "30-80": 23
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": []
+        }
     }
 ]

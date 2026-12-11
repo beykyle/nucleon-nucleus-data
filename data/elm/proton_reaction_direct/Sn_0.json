@@ -143,6 +143,26 @@
                 "two Cu-absorber cuts per energy in EXFOR: the 0-absorber value kept (ROW_SELECT)"
             ],
             "evaluation_sets": {}
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "O0213",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "proton_reaction",
+                "a_tier": "Zr-Sn",
+                "energy_bands": {
+                    ">80": 1
+                },
+                "energy_band_majority": ">80"
+            },
+            "flags": [
+                "two Cu-absorber cuts per energy in EXFOR: the 0-absorber value kept (ROW_SELECT)"
+            ]
         }
     },
     {
@@ -282,6 +302,24 @@
             "reasons": [],
             "flags": [],
             "evaluation_sets": {}
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "O0340",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "proton_reaction",
+                "a_tier": "Zr-Sn",
+                "energy_bands": {
+                    ">80": 1
+                },
+                "energy_band_majority": ">80"
+            },
+            "flags": []
         }
     },
     {
@@ -428,6 +466,26 @@
             ],
             "flags": [],
             "evaluation_sets": {}
+        },
+        "curation": {
+            "version": 1,
+            "status": "excluded",
+            "reasons": [
+                "Meyer (O0475), newly readable with the x4i3 fix: sigma_R ~30 % low for Sn, ~12 % for Pb, C 0.20 b vs 0.29-0.31 b of the other sets (A-K review; Kyle 12-10: set aside)"
+            ],
+            "core": false,
+            "core_reason": null,
+            "group": "O0475",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "proton_reaction",
+                "a_tier": "Zr-Sn",
+                "energy_bands": {
+                    "30-80": 1
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": []
         }
     },
     {
@@ -574,6 +632,26 @@
             ],
             "flags": [],
             "evaluation_sets": {}
+        },
+        "curation": {
+            "version": 1,
+            "status": "excluded",
+            "reasons": [
+                "Gooding (O0732), newly readable with the x4i3 fix: sigma_R(Sn) > sigma_R(Pb), unphysical (A-K review; Kyle 12-10: set aside)"
+            ],
+            "core": false,
+            "core_reason": null,
+            "group": "O0732",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "proton_reaction",
+                "a_tier": "Zr-Sn",
+                "energy_bands": {
+                    "30-80": 1
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": []
         }
     },
     {
@@ -727,6 +805,27 @@
                 "newly readable with the x4i3 fix (Wilkins & Igo 1963, 10 MeV): reviewed 12-10; Ni agrees with D0314006 within 2-7 %, others without a neighbour; errors 6-14 % (Pb 68 %)"
             ],
             "evaluation_sets": {}
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "O0741",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "proton_reaction",
+                "a_tier": "Zr-Sn",
+                "energy_bands": {
+                    "0-10": 1,
+                    "10-30": 1
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": [
+                "newly readable with the x4i3 fix (Wilkins & Igo 1963, 10 MeV): reviewed 12-10; Ni agrees with D0314006 within 2-7 %, others without a neighbour; errors 6-14 % (Pb 68 %)"
+            ]
         }
     }
 ]

@@ -7,6 +7,10 @@
     },
     "sectors": {
         "charge_exchange": {
+            "core_records": 0,
+            "curation_status": {
+                "use": 14
+            },
             "data_points": 185,
             "entries": [
                 "C2615",
@@ -14,6 +18,7 @@
                 "E1667",
                 "E2092"
             ],
+            "groups": 4,
             "measurements": 14,
             "targets": [
                 "Ar-40",
@@ -30,6 +35,10 @@
             ]
         },
         "elastic_ay": {
+            "core_records": 0,
+            "curation_status": {
+                "use": 505
+            },
             "data_points": 8121,
             "entries": [
                 "10248",
@@ -106,6 +115,7 @@
                 "O2257",
                 "T0108"
             ],
+            "groups": 73,
             "measurements": 505,
             "targets": [
                 "Ar-40",
@@ -127,10 +137,15 @@
             ]
         },
         "elastic_diff_xs": {
-            "data_points": 49254,
+            "core_records": 0,
+            "curation_status": {
+                "excluded": 5,
+                "use": 4660
+            },
+            "data_points": 48952,
             "default_use": {
                 "False": 5,
-                "True": 4680
+                "True": 4660
             },
             "entries": [
                 "10027",
@@ -215,7 +230,6 @@
                 "20496",
                 "20498",
                 "20502",
-                "20559",
                 "20751",
                 "20969",
                 "20981",
@@ -242,7 +256,6 @@
                 "22121",
                 "22127",
                 "22157",
-                "22160",
                 "22188",
                 "22284",
                 "22404",
@@ -349,7 +362,8 @@
                 "T0106",
                 "T0108"
             ],
-            "measurements": 4685,
+            "groups": 213,
+            "measurements": 4665,
             "targets": [
                 "Ar-40",
                 "C-12",
@@ -374,10 +388,15 @@
             ]
         },
         "elastic_diff_xs_direct": {
-            "data_points": 49254,
+            "core_records": 0,
+            "curation_status": {
+                "excluded": 5,
+                "use": 4660
+            },
+            "data_points": 48952,
             "default_use": {
                 "False": 5,
-                "True": 4680
+                "True": 4660
             },
             "entries": [
                 "10027",
@@ -462,7 +481,6 @@
                 "20496",
                 "20498",
                 "20502",
-                "20559",
                 "20751",
                 "20969",
                 "20981",
@@ -489,7 +507,6 @@
                 "22121",
                 "22127",
                 "22157",
-                "22160",
                 "22188",
                 "22284",
                 "22404",
@@ -596,7 +613,8 @@
                 "T0106",
                 "T0108"
             ],
-            "measurements": 4685,
+            "groups": 213,
+            "measurements": 4665,
             "targets": [
                 "Ar-40",
                 "C-12",
@@ -623,13 +641,18 @@
         "neutron_total": {
             "composition_kinds": {
                 "isotopic": 6,
-                "natural": 270,
+                "natural": 267,
                 "unknown": 3
             },
-            "data_points": 128875,
+            "core_records": 23,
+            "curation_status": {
+                "excluded": 6,
+                "use": 270
+            },
+            "data_points": 128358,
             "default_use": {
                 "False": 6,
-                "True": 273
+                "True": 270
             },
             "entries": [
                 "10012",
@@ -804,6 +827,7 @@
                 "41250",
                 "41382"
             ],
+            "groups": 174,
             "isotopes_in_samples": [
                 "6-12",
                 "6-13",
@@ -825,7 +849,7 @@
                 "18-36",
                 "18-40"
             ],
-            "measurements": 279,
+            "measurements": 276,
             "targets": [
                 "Ar-0",
                 "C-0",
@@ -851,6 +875,11 @@
             "composition_kinds": {
                 "isotopic": 5,
                 "natural": 30
+            },
+            "core_records": 0,
+            "curation_status": {
+                "excluded": 2,
+                "use": 33
             },
             "data_points": 289,
             "default_use": {
@@ -884,6 +913,7 @@
                 "O1946",
                 "O1947"
             ],
+            "groups": 25,
             "isotopes_in_samples": [
                 "6-12",
                 "6-13",
@@ -921,6 +951,11 @@
                 "isotopic": 5,
                 "natural": 30
             },
+            "core_records": 0,
+            "curation_status": {
+                "excluded": 2,
+                "use": 33
+            },
             "data_points": 289,
             "default_use": {
                 "False": 2,
@@ -953,6 +988,7 @@
                 "O1946",
                 "O1947"
             ],
+            "groups": 25,
             "isotopes_in_samples": [
                 "6-12",
                 "6-13",
@@ -977,107 +1013,6 @@
                 "Ne-20",
                 "O-0",
                 "Si-0"
-            ],
-            "types": [
-                "CS"
-            ],
-            "units": [
-                "b"
-            ]
-        },
-        "proton_reaction_inverse": {
-            "composition_kinds": {
-                "isotopic": 38
-            },
-            "data_points": 68,
-            "default_use": {
-                "holdout_only": 38
-            },
-            "entries": [
-                "E2018",
-                "E2174",
-                "E2350",
-                "E2437",
-                "E2474",
-                "E2669",
-                "E2707",
-                "E2710",
-                "E2720",
-                "E2794",
-                "O1011"
-            ],
-            "isotopes_in_samples": [
-                "3-9",
-                "3-11",
-                "4-9",
-                "4-10",
-                "4-11",
-                "4-14",
-                "5-13",
-                "5-14",
-                "5-15",
-                "5-17",
-                "6-15",
-                "6-16",
-                "6-19",
-                "6-20",
-                "6-22",
-                "9-17",
-                "9-21",
-                "9-22",
-                "9-23",
-                "9-24",
-                "10-17",
-                "10-23",
-                "10-24",
-                "10-25",
-                "10-26",
-                "11-25",
-                "11-26",
-                "11-27",
-                "11-28",
-                "11-29",
-                "12-29",
-                "12-30",
-                "12-31",
-                "12-32"
-            ],
-            "measurements": 38,
-            "targets": [
-                "B-13",
-                "B-14",
-                "B-15",
-                "B-17",
-                "Be-10",
-                "Be-11",
-                "Be-14",
-                "Be-9",
-                "C-15",
-                "C-16",
-                "C-19",
-                "C-20",
-                "C-22",
-                "F-17",
-                "F-21",
-                "F-22",
-                "F-23",
-                "F-24",
-                "Li-11",
-                "Li-9",
-                "Mg-29",
-                "Mg-30",
-                "Mg-31",
-                "Mg-32",
-                "Na-25",
-                "Na-26",
-                "Na-27",
-                "Na-28",
-                "Na-29",
-                "Ne-17",
-                "Ne-23",
-                "Ne-24",
-                "Ne-25",
-                "Ne-26"
             ],
             "types": [
                 "CS"

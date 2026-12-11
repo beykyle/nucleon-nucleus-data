@@ -62,6 +62,24 @@
             "reasons": [],
             "flags": [],
             "evaluation_sets": {}
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "D0356",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "proton_reaction",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    ">80": 6
+                },
+                "energy_band_majority": ">80"
+            },
+            "flags": []
         }
     },
     {
@@ -122,6 +140,24 @@
             "reasons": [],
             "flags": [],
             "evaluation_sets": {}
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "O0081",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "proton_reaction",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "30-80": 4
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": []
         }
     },
     {
@@ -186,6 +222,24 @@
             "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)"],
             "flags": ["isotope_coded_no_stated_composition: not_reviewed (); docs/S4_ISOTOPE_CODED_REPORT.md"],
             "evaluation_sets": {}
+        },
+        "curation": {
+            "version": 1,
+            "status": "excluded",
+            "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)"],
+            "core": false,
+            "core_reason": null,
+            "group": "O0150",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "proton_reaction",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "10-30": 1
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": ["isotope_coded_no_stated_composition: not_reviewed (); docs/S4_ISOTOPE_CODED_REPORT.md"]
         }
     },
     {
@@ -247,6 +301,25 @@
             "reasons": [],
             "flags": [],
             "evaluation_sets": {}
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "O0330",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "proton_reaction",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "10-30": 3,
+                    "30-80": 6
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": []
         }
     },
     {
@@ -307,6 +380,24 @@
             "reasons": [],
             "flags": [],
             "evaluation_sets": {}
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "O0579",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "proton_reaction",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "30-80": 1
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": []
         }
     },
     {
@@ -367,6 +458,24 @@
             "reasons": [],
             "flags": [],
             "evaluation_sets": {}
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "O0743",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "proton_reaction",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "30-80": 1
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": []
         }
     }
 ]

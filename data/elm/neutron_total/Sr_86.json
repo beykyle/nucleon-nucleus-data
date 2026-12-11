@@ -93,6 +93,24 @@
             "reasons": [],
             "flags": [],
             "evaluation_sets": {}
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "14261",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "Ni-Sr",
+                "energy_bands": {
+                    "0-10": 5113
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -190,6 +208,24 @@
             "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)"],
             "flags": ["isotope_coded_no_stated_composition: exclude (Harvey 1998 (86Sr), private communication: thickness only); docs/S4_ISOTOPE_CODED_REPORT.md"],
             "evaluation_sets": {}
+        },
+        "curation": {
+            "version": 1,
+            "status": "excluded",
+            "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)"],
+            "core": false,
+            "core_reason": null,
+            "group": "14261",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "Ni-Sr",
+                "energy_bands": {
+                    "0-10": 5523
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": ["isotope_coded_no_stated_composition: exclude (Harvey 1998 (86Sr), private communication: thickness only); docs/S4_ISOTOPE_CODED_REPORT.md"]
         }
     }
 ]

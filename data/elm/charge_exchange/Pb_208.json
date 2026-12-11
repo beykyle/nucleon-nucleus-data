@@ -47,7 +47,25 @@
             "normalisation uncertainty 25.0 % from the authors: Carlson et al., NPA 249 (1975) 29, p.36: absolute cross sections +-25 % for 208Pb",
             "author-errors v4 (docs/AUTHOR_UNCERTAINTIES.md)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "D0049",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "charge_exchange",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "10-30": 6
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -206,7 +224,25 @@
             "normalisation uncertainty 11.2 % from the authors: Doering: neutron-detection efficiency about 10 % (+) target thickness, beam integration and neutron attenuation, less than 5 %",
             "author-errors v4 (docs/AUTHOR_UNCERTAINTIES.md)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "O0178",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "charge_exchange",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "10-30": 32
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -249,7 +285,25 @@
             "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics, Ex = 15.164 MeV)",
             "lab-frame cross sections and uncertainties multiplied by the solid-angle Jacobian dOmega_lab/dOmega_cm (relativistic two-body kinematics, Ex = 15.164 MeV; J = 0.9842 to 0.9878): EXFOR DATA with lab angles",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "O0090",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "charge_exchange",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "30-80": 5
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -324,7 +378,25 @@
         "notes": [
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "E2092",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "charge_exchange",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "30-80": 15
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -484,7 +556,25 @@
             "normalisation uncertainty 11.2 % from the authors: Doering: neutron-detection efficiency about 10 % (+) target thickness, beam integration and neutron attenuation, less than 5 %",
             "author-errors v4 (docs/AUTHOR_UNCERTAINTIES.md)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "O0178",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "charge_exchange",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "30-80": 32
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -647,7 +737,25 @@
             "normalisation uncertainty 11.2 % from the authors: Doering: neutron-detection efficiency about 10 % (+) target thickness, beam integration and neutron attenuation, less than 5 %",
             "author-errors v4 (docs/AUTHOR_UNCERTAINTIES.md)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "O0178",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "charge_exchange",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "30-80": 32
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -699,6 +807,24 @@
             "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics, Ex = 15.164 MeV)",
             "lab-frame cross sections and uncertainties multiplied by the solid-angle Jacobian dOmega_lab/dOmega_cm (relativistic two-body kinematics, Ex = 15.164 MeV; J = 0.9873 to 0.9936): EXFOR DATA with lab angles",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "O0090",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "charge_exchange",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "30-80": 8
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": []
+        }
     }
 ]

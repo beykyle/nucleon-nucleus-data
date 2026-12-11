@@ -90,6 +90,24 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [3.0, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "excluded",
+            "reasons": ["144Sm Macklin 1993 thick reprocessed Sm2O3 sample: the oxygen (1.5 O / Sm) appears not subtracted (inference: 16O 434 keV resonance at full size in the companion runs; +4.6-6.2 b over the thin run 13587007 ~ 1.5 sigma(16O)); not usable without an oxygen subtraction (G; Kyle 12-10: drop)", "low-energy default limit 3 MeV (no usable low-energy average at f = 0.05 (top bin fails at 21 %: the Macklin sets need curation (G)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV)"],
+            "core": false,
+            "core_reason": null,
+            "group": "13587",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "0-10": 199
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -183,6 +201,24 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [3.0, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "excluded",
+            "reasons": ["144Sm Macklin 1993 thin capture disk (0.00161 atoms/b): per-point errors ~100 %, below 0.2 MeV only, in resolved resonances (averaging REPORT: E_low none) (G; Kyle 12-10: drop)", "low-energy default limit 3 MeV (no usable low-energy average at f = 0.05 (top bin fails at 21 %: the Macklin sets need curation (G)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV)"],
+            "core": false,
+            "core_reason": null,
+            "group": "13587",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "0-10": 2784
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -276,6 +312,24 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [3.0, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "excluded",
+            "reasons": ["144Sm Macklin 1993 thick Sm2O3 run: 4.6-6.2 b above 13587007 at 20-190 keV (ratio 0.94 -> 0.57), the 16O resonances at 0.434, 1.0, 1.31 MeV present: oxygen not subtracted (inference); EXFOR 96.47 % vs the paper's compensated 99.61 % (G; Kyle 12-10: drop)", "low-energy default limit 3 MeV (no usable low-energy average at f = 0.05 (top bin fails at 21 %: the Macklin sets need curation (G)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV)"],
+            "core": false,
+            "core_reason": null,
+            "group": "13587",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "0-10": 7288
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -369,6 +423,25 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [3.0, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "excluded",
+            "reasons": ["144Sm Macklin 1993 thick Sm2O3 run: as 13587008, and 13 b at 10-23 MeV against 5.1 b at 14.2 MeV (40302009): unreliable above ~3 MeV (G; Kyle 12-10: drop)", "low-energy default limit 3 MeV (no usable low-energy average at f = 0.05 (top bin fails at 21 %: the Macklin sets need curation (G)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV)"],
+            "core": false,
+            "core_reason": null,
+            "group": "13587",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "0-10": 8249,
+                    "10-30": 16
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -453,6 +526,24 @@
             "flags": ["isotope_coded_no_stated_composition: exclude (Dyumin 1973: oxides converted to fluorides, no enrichment stated); docs/S4_ISOTOPE_CODED_REPORT.md"],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [3.0, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "excluded",
+            "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)", "low-energy default limit 3 MeV (no usable low-energy average at f = 0.05 (top bin fails at 21 %: the Macklin sets need curation (G)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV)"],
+            "core": false,
+            "core_reason": null,
+            "group": "40302",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "10-30": 1
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": ["isotope_coded_no_stated_composition: exclude (Dyumin 1973: oxides converted to fluorides, no enrichment stated); docs/S4_ISOTOPE_CODED_REPORT.md"]
         }
     }
 ]

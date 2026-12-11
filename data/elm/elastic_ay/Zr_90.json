@@ -151,7 +151,25 @@
             "removed 16 row(s) with a blank value (EXFOR rows that belong to another data set (pointer) of the same subentry)",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "O0393",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_ay",
+                "a_tier": "Zr-Sn",
+                "energy_bands": {
+                    "0-10": 42
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "APower",
@@ -268,7 +286,25 @@
         "notes": [
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0893",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_ay",
+                "a_tier": "Zr-Sn",
+                "energy_bands": {
+                    "10-30": 30
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
+        }
     },
     {
         "type": "APower",
@@ -405,7 +441,25 @@
         "notes": [
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "O0392",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_ay",
+                "a_tier": "Zr-Sn",
+                "energy_bands": {
+                    "10-30": 27
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
+        }
     },
     {
         "type": "APower",
@@ -529,7 +583,25 @@
         "target": "Zr-90",
         "notes": [
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "O0208",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_ay",
+                "a_tier": "Zr-Sn",
+                "energy_bands": {
+                    "30-80": 24
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": []
+        }
     },
     {
         "type": "APower",
@@ -646,7 +718,25 @@
         "notes": [
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "O0788",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_ay",
+                "a_tier": "Zr-Sn",
+                "energy_bands": {
+                    "30-80": 30
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": []
+        }
     },
     {
         "type": "APower",
@@ -751,7 +841,25 @@
         "notes": [
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "E0166",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_ay",
+                "a_tier": "Zr-Sn",
+                "energy_bands": {
+                    "30-80": 26
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": []
+        }
     },
     {
         "type": "APower",
@@ -856,7 +964,25 @@
         "notes": [
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "O0032",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_ay",
+                "a_tier": "Zr-Sn",
+                "energy_bands": {
+                    "30-80": 26
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": []
+        }
     },
     {
         "type": "APower",
@@ -955,7 +1081,25 @@
         "notes": [
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "T0108",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_ay",
+                "a_tier": "Zr-Sn",
+                "energy_bands": {
+                    "30-80": 24
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": []
+        }
     },
     {
         "type": "APower",
@@ -1069,7 +1213,25 @@
         "notes": [
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "T0108",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_ay",
+                "a_tier": "Zr-Sn",
+                "energy_bands": {
+                    ">80": 29
+                },
+                "energy_band_majority": ">80"
+            },
+            "flags": []
+        }
     },
     {
         "type": "APower",
@@ -1216,7 +1378,25 @@
         "notes": [
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "T0108",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_ay",
+                "a_tier": "Zr-Sn",
+                "energy_bands": {
+                    ">80": 40
+                },
+                "energy_band_majority": ">80"
+            },
+            "flags": []
+        }
     },
     {
         "type": "APower",
@@ -1324,6 +1504,24 @@
         "notes": [
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "T0108",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_ay",
+                "a_tier": "Zr-Sn",
+                "energy_bands": {
+                    ">80": 27
+                },
+                "energy_band_majority": ">80"
+            },
+            "flags": []
+        }
     }
 ]

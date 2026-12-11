@@ -99,6 +99,25 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "10033",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 2535,
+                    "10-30": 166
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -193,6 +212,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "10037",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 2
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": ["isotope_coded_no_stated_composition: natural (no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (Kyle 12-10: 98 % rule accepted, silent C / O recoded as natural, X_0 file, composition weights)); docs/S4_ISOTOPE_CODED_REPORT.md"]
         }
     },
     {
@@ -283,6 +320,25 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "10047",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 93,
+                    "10-30": 34
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -388,6 +444,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "10050",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 456
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -493,6 +567,25 @@
                     "alternative_note": "Kellie 1979 (NBS) or Perey 1972 (ORELA) + Clement 1970 (RPI): use one of the two (light audit 12-09)"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": true,
+            "core_reason": "12C sigma_tot evaluation member (12C-sigtot-evaluation-2026-12-09): Clement et al. 1970 (RPI), with Perey 1972; alternative to Kellie 1979",
+            "group": "10122",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 1072,
+                    "10-30": 271
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -595,6 +688,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "10225",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 287
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -697,6 +808,25 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "10225",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 238,
+                    "10-30": 4
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -799,6 +929,25 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "10225",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 123,
+                    "10-30": 10
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -886,6 +1035,25 @@
                     "reason": "pre-1980 40-190 MeV cyclotron / synchrocyclotron points (sparse sets, <= 30 points, first energy >= 20 MeV, reaching into 40-190 MeV): -2 to -8 % vs LANSCE (Bubb 1974 +4-5 %)"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "10230",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "10-30": 2,
+                    "30-80": 6
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": []
         }
     },
     {
@@ -990,6 +1158,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "10338",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -1095,6 +1281,25 @@
                     "alternative_note": "Kellie 1979 (NBS) or Perey 1972 (ORELA) + Clement 1970 (RPI): use one of the two (light audit 12-09)"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": true,
+            "core_reason": "12C sigma_tot evaluation member (12C-sigtot-evaluation-2026-12-09): Perey et al. 1972 (ORELA), with Clement 1970; alternative to Kellie 1979",
+            "group": "10377",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 3098,
+                    "10-30": 223
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -1182,6 +1387,25 @@
                     "reason": "pre-1980 40-190 MeV cyclotron / synchrocyclotron points (sparse sets, <= 30 points, first energy >= 20 MeV, reaching into 40-190 MeV): -2 to -8 % vs LANSCE (Bubb 1974 +4-5 %)"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "10379",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "10-30": 2,
+                    "30-80": 3
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": []
         }
     },
     {
@@ -1269,6 +1493,25 @@
                     "reason": "pre-1980 40-190 MeV cyclotron / synchrocyclotron points (sparse sets, <= 30 points, first energy >= 20 MeV, reaching into 40-190 MeV): -2 to -8 % vs LANSCE (Bubb 1974 +4-5 %)"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "10379",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "10-30": 2,
+                    "30-80": 2
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
         }
     },
     {
@@ -1356,6 +1599,25 @@
                     "reason": "pre-1980 40-190 MeV cyclotron / synchrocyclotron points (sparse sets, <= 30 points, first energy >= 20 MeV, reaching into 40-190 MeV): -2 to -8 % vs LANSCE (Bubb 1974 +4-5 %)"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "10379",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "10-30": 3,
+                    "30-80": 5
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": []
         }
     },
     {
@@ -1458,6 +1720,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "10395",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 95
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -1563,6 +1843,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "10474",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 45
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -1654,6 +1952,26 @@
                     "alternative_note": "Kellie 1979 (NBS) or Perey 1972 (ORELA) + Clement 1970 (RPI): use one of the two (light audit 12-09)"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": true,
+            "core_reason": "12C sigma_tot evaluation member (12C-sigtot-evaluation-2026-12-09): Kellie et al. 1979 (NBS); alternative to Perey 1972 + Clement 1970 ('Kellie or Perey + Clement'): use one of the two",
+            "group": "10888",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 139,
+                    "10-30": 119,
+                    "30-80": 22
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -1760,6 +2078,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "10935",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 33
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -1846,6 +2182,25 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11031",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "10-30": 4,
+                    "30-80": 1
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
         }
     },
     {
@@ -1935,6 +2290,24 @@
                     "reason": "pre-1980 40-190 MeV cyclotron / synchrocyclotron points (sparse sets, <= 30 points, first energy >= 20 MeV, reaching into 40-190 MeV): -2 to -8 % vs LANSCE (Bubb 1974 +4-5 %)"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11039",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "30-80": 1
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": []
         }
     },
     {
@@ -2022,6 +2395,24 @@
                     "reason": "pre-1970 single-point measurements near 14 MeV (<= 3 points, 13.5-15 MeV): mostly low by 4-17 % (poor-geometry transmission, light audit)"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11041",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "10-30": 1
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
         }
     },
     {
@@ -2126,6 +2517,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11048",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 47
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -2216,6 +2625,24 @@
                     "reason": "pre-1970 single-point measurements near 14 MeV (<= 3 points, 13.5-15 MeV): mostly low by 4-17 % (poor-geometry transmission, light audit)"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11053",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "10-30": 1
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
         }
     },
     {
@@ -2302,6 +2729,24 @@
                     "reason": "pre-1970 single-point measurements near 14 MeV (<= 3 points, 13.5-15 MeV): mostly low by 4-17 % (poor-geometry transmission, light audit)"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11057",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "10-30": 1
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
         }
     },
     {
@@ -2391,6 +2836,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11059",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 1
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -2481,6 +2944,25 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11060",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 4,
+                    "10-30": 5
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
         }
     },
     {
@@ -2570,6 +3052,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11068",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "10-30": 3
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
         }
     },
     {
@@ -2657,6 +3157,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11074",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "10-30": 8
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
         }
     },
     {
@@ -2759,6 +3277,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11080",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 1
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -2849,6 +3385,25 @@
                     "reason": "pre-1980 40-190 MeV cyclotron / synchrocyclotron points (sparse sets, <= 30 points, first energy >= 20 MeV, reaching into 40-190 MeV): -2 to -8 % vs LANSCE (Bubb 1974 +4-5 %)"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11081",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "30-80": 1,
+                    ">80": 1
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": []
         }
     },
     {
@@ -2937,6 +3492,25 @@
                     "reason": "pre-1980 40-190 MeV cyclotron / synchrocyclotron points (sparse sets, <= 30 points, first energy >= 20 MeV, reaching into 40-190 MeV): -2 to -8 % vs LANSCE (Bubb 1974 +4-5 %)"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11088",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "30-80": 4,
+                    ">80": 8
+                },
+                "energy_band_majority": ">80"
+            },
+            "flags": []
         }
     },
     {
@@ -3026,6 +3600,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11093",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 91
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -3116,6 +3708,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11108",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "10-30": 5
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
         }
     },
     {
@@ -3202,6 +3812,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11138",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "10-30": 1
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
         }
     },
     {
@@ -3304,6 +3932,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11140",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 12
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -3405,6 +4051,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11141",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 4
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -3496,6 +4160,24 @@
                     "reason": "pre-1980 40-190 MeV cyclotron / synchrocyclotron points (sparse sets, <= 30 points, first energy >= 20 MeV, reaching into 40-190 MeV): -2 to -8 % vs LANSCE (Bubb 1974 +4-5 %)"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11146",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    ">80": 1
+                },
+                "energy_band_majority": ">80"
+            },
+            "flags": []
         }
     },
     {
@@ -3585,6 +4267,24 @@
                     "reason": "pre-1980 40-190 MeV cyclotron / synchrocyclotron points (sparse sets, <= 30 points, first energy >= 20 MeV, reaching into 40-190 MeV): -2 to -8 % vs LANSCE (Bubb 1974 +4-5 %)"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11151",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    ">80": 7
+                },
+                "energy_band_majority": ">80"
+            },
+            "flags": []
         }
     },
     {
@@ -3675,6 +4375,25 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11155",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 2,
+                    "10-30": 5
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
         }
     },
     {
@@ -3766,6 +4485,24 @@
                     "reason": "pre-1980 40-190 MeV cyclotron / synchrocyclotron points (sparse sets, <= 30 points, first energy >= 20 MeV, reaching into 40-190 MeV): -2 to -8 % vs LANSCE (Bubb 1974 +4-5 %)"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11174",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    ">80": 1
+                },
+                "energy_band_majority": ">80"
+            },
+            "flags": []
         }
     },
     {
@@ -3856,6 +4593,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11175",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    ">80": 1
+                },
+                "energy_band_majority": ">80"
+            },
+            "flags": []
         }
     },
     {
@@ -3946,6 +4701,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11176",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    ">80": 1
+                },
+                "energy_band_majority": ">80"
+            },
+            "flags": []
         }
     },
     {
@@ -4032,6 +4805,24 @@
                     "reason": "pre-1980 40-190 MeV cyclotron / synchrocyclotron points (sparse sets, <= 30 points, first energy >= 20 MeV, reaching into 40-190 MeV): -2 to -8 % vs LANSCE (Bubb 1974 +4-5 %)"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11177",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    ">80": 3
+                },
+                "energy_band_majority": ">80"
+            },
+            "flags": []
         }
     },
     {
@@ -4132,6 +4923,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11178",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 1
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -4222,6 +5031,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11221",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 35
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -4322,6 +5149,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11244",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 2
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -4411,95 +5256,25 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
-        }
-    },
-    {
-        "type": "CS",
-        "EXFORAccessionNumber": "11256011",
-        "source": "D.B.Fossan, R.L.Walter, et al., Physical Review 123, 209 (1961);  Data taken from the EXFOR database, file EXFOR 11256001 dated 6108, retrieved from the IAEA Nuclear Data Services website.",
-        "x_units": "MeV",
-        "y_units": "b",
-        "data": {
-            "x": [4.52, 4.59, 4.69, 4.78, 4.87, 4.92, 4.94, 4.95, 4.95, 4.95, 4.97, 4.97, 4.98, 5.02, 5.07, 5.14, 5.2, 5.27, 5.32, 5.34, 5.36, 5.37, 5.38, 5.39, 5.41, 5.43, 5.48, 5.53, 5.6, 5.66, 5.72, 5.8, 5.86, 5.94, 5.99, 6.06, 6.12, 6.2, 6.23, 6.25, 6.28, 6.3, 6.34, 6.38, 6.4, 6.42, 6.49, 6.53, 6.54, 6.57, 6.59, 6.61, 6.67, 6.73, 6.79, 6.86, 6.92, 6.97, 7.04, 7.08, 7.15, 7.2, 7.23, 7.27, 7.3, 7.34, 7.36, 7.42, 7.5, 7.57, 7.62, 7.65, 7.67, 7.68, 7.7, 7.72, 7.73, 7.74, 7.74, 7.77, 7.8, 7.84, 7.87, 7.9, 7.97, 8.02, 8.06, 8.11, 8.14, 8.19, 8.22, 8.26, 8.3, 8.35, 8.43, 8.49, 8.54, 8.62, 8.7, 8.76, 8.82, 8.91, 8.98, 9.04, 9.11, 9.18, 9.26, 9.33, 9.4, 9.48, 9.53, 9.6, 9.68, 9.76, 9.82, 9.91, 9.98, 10.06, 10.13, 10.2, 10.28, 10.36, 10.44, 10.48, 10.56, 10.62, 10.7, 10.77, 10.84, 10.92, 10.98, 11.07, 11.15, 11.22, 11.31, 11.39, 11.46, 11.54, 11.62, 11.7, 11.79, 11.87, 11.95, 12.0, 12.04, 12.08, 12.12, 12.19, 12.26, 12.34, 12.43, 12.5, 12.59, 12.67, 12.75, 12.84, 12.92, 12.98, 13.04, 13.13, 13.21, 13.29, 13.39, 13.48, 13.58, 13.68, 13.75, 13.84, 13.92, 13.99, 14.06, 14.14, 14.23, 14.3, 14.38, 14.44, 14.51, 14.56, 14.66, 14.74, 14.78, 14.86, 14.92, 14.98, 15.04, 15.1, 15.16, 15.22, 15.3, 15.37, 15.42, 15.5, 15.56, 15.64, 15.7, 15.77, 15.84, 15.91],
-            "y": [1.64, 1.57, 1.44, 1.34, 1.27, 1.26, 1.3, 1.44, 1.48, 1.58, 1.34, 1.24, 1.21, 1.2, 1.16, 1.12, 1.12, 1.08, 1.05, 1.34, 1.75, 1.97, 1.62, 1.4, 1.24, 1.16, 1.12, 1.08, 1.09, 1.08, 1.08, 1.05, 1.05, 1.07, 1.1, 1.09, 1.13, 1.22, 1.48, 1.85, 2.65, 2.47, 1.55, 1.28, 1.13, 1.08, 1.05, 1.0, 0.91, 0.73, 0.68, 0.73, 0.83, 0.84, 0.82, 0.8, 0.78, 0.76, 0.75, 0.75, 0.76, 0.86, 0.96, 1.19, 1.48, 1.72, 1.74, 1.71, 1.72, 1.67, 1.66, 1.79, 1.86, 2.09, 2.13, 2.28, 2.32, 2.26, 2.18, 2.17, 2.06, 1.97, 1.92, 1.84, 1.78, 1.84, 1.86, 1.75, 1.62, 1.46, 1.3, 1.2, 1.17, 1.12, 1.08, 1.05, 1.08, 1.06, 1.04, 1.02, 1.04, 1.06, 1.06, 1.15, 1.26, 1.28, 1.32, 1.28, 1.25, 1.21, 1.2, 1.21, 1.24, 1.2, 1.19, 1.19, 1.16, 1.14, 1.13, 1.11, 1.11, 1.14, 1.16, 1.23, 1.28, 1.33, 1.39, 1.4, 1.44, 1.5, 1.52, 1.53, 1.51, 1.4, 1.4, 1.38, 1.36, 1.3, 1.3, 1.32, 1.37, 1.37, 1.42, 1.48, 1.52, 1.53, 1.45, 1.42, 1.35, 1.35, 1.35, 1.34, 1.34, 1.4, 1.34, 1.38, 1.4, 1.4, 1.45, 1.45, 1.44, 1.38, 1.36, 1.42, 1.4, 1.35, 1.35, 1.34, 1.31, 1.32, 1.34, 1.32, 1.28, 1.3, 1.29, 1.34, 1.32, 1.34, 1.35, 1.38, 1.42, 1.46, 1.44, 1.42, 1.43, 1.42, 1.43, 1.43, 1.51, 1.5, 1.45, 1.48, 1.46, 1.48, 1.48, 1.51, 1.52, 1.52],
-            "y_err": [0.049199999999999994, 0.0471, 0.0432, 0.0402, 0.038099999999999995, 0.0378, 0.03900000000000001, 0.0432, 0.0444, 0.047400000000000005, 0.0402, 0.0372, 0.0363, 0.036000000000000004, 0.0348, 0.033600000000000005, 0.033600000000000005, 0.0324, 0.0315, 0.0402, 0.052500000000000005, 0.0591, 0.048600000000000004, 0.041999999999999996, 0.0372, 0.0348, 0.033600000000000005, 0.0324, 0.0327, 0.0324, 0.0324, 0.0315, 0.0315, 0.032100000000000004, 0.033, 0.0327, 0.0339, 0.036599999999999994, 0.0444, 0.05550000000000001, 0.0795, 0.07410000000000001, 0.0465, 0.038400000000000004, 0.0339, 0.0324, 0.0315, 0.03, 0.0273, 0.0219, 0.0204, 0.0219, 0.0249, 0.0252, 0.024599999999999997, 0.024, 0.0234, 0.0228, 0.0225, 0.0225, 0.0228, 0.0258, 0.0288, 0.035699999999999996, 0.0444, 0.0516, 0.052199999999999996, 0.0513, 0.0516, 0.0501, 0.0498, 0.0537, 0.0558, 0.06269999999999999, 0.0639, 0.06839999999999999, 0.0696, 0.0678, 0.0654, 0.0651, 0.0618, 0.0591, 0.0576, 0.0552, 0.0534, 0.0552, 0.0558, 0.052500000000000005, 0.048600000000000004, 0.0438, 0.03900000000000001, 0.036000000000000004, 0.03509999999999999, 0.033600000000000005, 0.0324, 0.0315, 0.0324, 0.0318, 0.0312, 0.030600000000000002, 0.0312, 0.0318, 0.0318, 0.0345, 0.0378, 0.038400000000000004, 0.039599999999999996, 0.038400000000000004, 0.037500000000000006, 0.0363, 0.036000000000000004, 0.0363, 0.0372, 0.036000000000000004, 0.035699999999999996, 0.035699999999999996, 0.0348, 0.034199999999999994, 0.0339, 0.0333, 0.0333, 0.034199999999999994, 0.0348, 0.0369, 0.038400000000000004, 0.039900000000000005, 0.0417, 0.041999999999999996, 0.0432, 0.045, 0.0456, 0.0459, 0.0453, 0.041999999999999996, 0.041999999999999996, 0.0414, 0.0408, 0.03900000000000001, 0.03900000000000001, 0.039599999999999996, 0.0411, 0.0411, 0.0426, 0.0444, 0.0456, 0.0459, 0.0435, 0.0426, 0.04050000000000001, 0.04050000000000001, 0.04050000000000001, 0.0402, 0.0402, 0.041999999999999996, 0.0402, 0.0414, 0.041999999999999996, 0.041999999999999996, 0.0435, 0.0435, 0.0432, 0.0414, 0.0408, 0.0426, 0.041999999999999996, 0.04050000000000001, 0.04050000000000001, 0.0402, 0.0393, 0.039599999999999996, 0.0402, 0.039599999999999996, 0.038400000000000004, 0.03900000000000001, 0.0387, 0.0402, 0.039599999999999996, 0.0402, 0.04050000000000001, 0.0414, 0.0426, 0.0438, 0.0432, 0.0426, 0.0429, 0.0426, 0.0429, 0.0429, 0.0453, 0.045, 0.0435, 0.0444, 0.0438, 0.0444, 0.0444, 0.0453, 0.0456, 0.0456],
-            "x_err": [0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025],
-            "systematic_normalization_error": 0.05,
-            "energy_resolution": [0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0075, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.0225, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025, 0.025]
         },
-        "corpus": "elm_light",
-        "sector": "neutron_total",
-        "projectile": "neutron",
-        "target": "C-0",
-        "notes": ["measured on a natural C target; kept as the natural element (composition block gives the isotopes)", "19 of 217 point(s) in 2.08-4.5 MeV removed: 12C: resonances from the 2.08 MeV resonance to about 4.5 MeV (the 5 %-of-E average fluctuates 4-16 %, review B); smooth potential scattering below 2.08 MeV is kept. Bookkeeping: the light calibration windows start at 10-14 MeV", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
-        "error_roles": {
-            "DATA-ERR": "total"
-        },
-        "norm_err_source": "default 5 % (none stated)",
-        "norm_group": "11256",
-        "normalization_components": [
-            {
-                "group": "11256",
-                "fraction": 0.05,
-                "reason": "the set's normalisation",
-                "kind": "scale"
-            }
-        ],
-        "composition": {
-            "kind": "natural",
-            "isotopes": [
-                [12, 6, 0.9894],
-                [13, 6, 0.010599999999999998]
-            ],
-            "fraction_err": null,
-            "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
-            "other_elements": "",
-            "note": "",
-            "composition_corrected_by_authors": null
-        },
-        "digitized": false,
-        "exfor": {
-            "reaction": "N,TOT",
-            "quantity": "SIG",
-            "author": "D.B.FOSSAN",
-            "year": "1961",
-            "institute": "(1USAWIS)",
-            "facility": "",
-            "exfor_target": "C-0"
-        },
-        "energy_resolution_source": "EN-RSL (full width, halved)",
-        "regions": {
-            "low_energy_limit_MeV": 0.01,
-            "smooth_min_MeV": 10.0,
-            "limit_reason": "12C: smooth potential scattering below the first resonance (2.08 MeV); keV data kept (review A default b), the 2.08-4.5 MeV resonances excluded (EXCLUDED_BANDS_MEV)",
-            "limit_details": {
-                "floor_MeV": 0.01,
-                "base_MeV": 0.01,
-                "boundary_MeV": null,
-                "fluctuation_threshold": 0.25
-            },
-            "excluded_band_MeV": [2.08, 4.5],
-            "excluded_band_reason": "12C: resonances from the 2.08 MeV resonance to about 4.5 MeV (the 5 %-of-E average fluctuates 4-16 %, review B); smooth potential scattering below 2.08 MeV is kept. Bookkeeping: the light calibration windows start at 10-14 MeV",
-            "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
-        },
-        "sample_thickness": {
-            "atoms_per_b": null,
-            "all_atoms_per_b": [],
-            "source": "not stated in EXFOR SAMPLE (atoms/b)"
-        },
-        "natural_target": true,
-        "selection": {
-            "default_use": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
             "reasons": [],
-            "flags": [],
-            "evaluation_sets": {
-                "12C-sigtot-evaluation-2026-12-09": {
-                    "status": "not_selected",
-                    "e_range_MeV": null,
-                    "reason": "not in the accepted 12C evaluation set"
-                }
-            }
+            "core": false,
+            "core_reason": null,
+            "group": "11256",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 41,
+                    "10-30": 82
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
         }
     },
     {
@@ -4589,6 +5364,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11256",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 75
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -4693,6 +5486,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11284",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 56
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -4797,6 +5608,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11284",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 68
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -4901,6 +5730,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11284",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 52
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -5004,6 +5851,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11284",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 353
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -5107,6 +5972,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11284",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 283
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -5200,6 +6083,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11288",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "10-30": 49
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": ["isotope_coded_no_stated_composition: natural (no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (Kyle 12-10: 98 % rule accepted, silent C / O recoded as natural, X_0 file, composition weights)); docs/S4_ISOTOPE_CODED_REPORT.md"]
         }
     },
     {
@@ -5303,6 +6204,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11319",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 13
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -5393,6 +6312,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11320",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "10-30": 6
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
         }
     },
     {
@@ -5501,6 +6438,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11326",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 660
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": ["isotope_coded_no_stated_composition: natural (Huddleston et al., PR 117, 1055 (1960), p. 1055: pile-grade graphite); docs/S4_ISOTOPE_CODED_REPORT.md"]
         }
     },
     {
@@ -5609,6 +6564,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11327",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 103
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": ["isotope_coded_no_stated_composition: natural (no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (Kyle 12-10: 98 % rule accepted, silent C / O recoded as natural, X_0 file, composition weights)); docs/S4_ISOTOPE_CODED_REPORT.md"]
         }
     },
     {
@@ -5699,6 +6672,25 @@
                     "reason": "pre-1980 40-190 MeV cyclotron / synchrocyclotron points (sparse sets, <= 30 points, first energy >= 20 MeV, reaching into 40-190 MeV): -2 to -8 % vs LANSCE (Bubb 1974 +4-5 %)"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11338",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "30-80": 15,
+                    ">80": 12
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": []
         }
     },
     {
@@ -5800,6 +6792,26 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11353",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 584,
+                    "10-30": 114,
+                    "30-80": 32
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -5888,6 +6900,24 @@
                     "reason": "pre-1970 single-point measurements near 14 MeV (<= 3 points, 13.5-15 MeV): mostly low by 4-17 % (poor-geometry transmission, light audit)"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "12069",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "10-30": 1
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
         }
     },
     {
@@ -5983,6 +7013,24 @@
                     "reason": "pre-1970 single-point measurements near 14 MeV (<= 3 points, 13.5-15 MeV): mostly low by 4-17 % (poor-geometry transmission, light audit)"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "12524",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "10-30": 1
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": ["isotope_coded_no_stated_composition: natural (Coon et al., PR 88, 562 (1952), p. 563: graphite, O2 gas and H2O samples); docs/S4_ISOTOPE_CODED_REPORT.md"]
         }
     },
     {
@@ -6075,6 +7123,25 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "12640",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 3,
+                    "10-30": 7
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": ["isotope_coded_no_stated_composition: natural (Sleator, PR 72, 207 (1947), p. 211: National Carbon graphite); docs/S4_ISOTOPE_CODED_REPORT.md"]
         }
     },
     {
@@ -6167,6 +7234,24 @@
                     "reason": "pre-1970 single-point measurements near 14 MeV (<= 3 points, 13.5-15 MeV): mostly low by 4-17 % (poor-geometry transmission, light audit)"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "12641",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "10-30": 1
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
         }
     },
     {
@@ -6271,6 +7356,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "12644",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 6
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -6377,6 +7480,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "12715",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 3
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -6480,6 +7601,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "12791",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 31
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -6567,6 +7706,25 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "12839",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "10-30": 4,
+                    "30-80": 7
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": []
         }
     },
     {
@@ -6658,6 +7816,25 @@
                     "reason": "Poenitz et al. 1983 (ANL), 5-20 MeV structure"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": true,
+            "core_reason": "12C sigma_tot evaluation member (12C-sigtot-evaluation-2026-12-09): Poenitz et al. 1983 (ANL), 5-20 MeV structure",
+            "group": "12853",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 66,
+                    "10-30": 28
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": ["self_shielding_corrected_by_authors: EXFOR 12853001 CORRECTION: 'THE DATA WERE CORRECTED FOR DEAD-TIME, BACKGROUND AND RESONANCE SELF-SHIELDING' (Poenitz & Whalen)"]
         }
     },
     {
@@ -6761,6 +7938,27 @@
                     "set_aside_reason": "Larson et al. 1980 (ORELA) above 70 MeV: -10 % at 75-80 MeV"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": true,
+            "core_reason": "12C sigma_tot evaluation member (12C-sigtot-evaluation-2026-12-09): Larson et al. 1980 (ORELA), below 70 MeV (set aside above)",
+            "group": "12882",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 196,
+                    "10-30": 152,
+                    "30-80": 79,
+                    ">80": 1
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -6848,6 +8046,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "12916",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "30-80": 1
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": []
         }
     },
     {
@@ -6936,6 +8152,24 @@
                     "reason": "pre-1980 40-190 MeV cyclotron / synchrocyclotron points (sparse sets, <= 30 points, first energy >= 20 MeV, reaching into 40-190 MeV): -2 to -8 % vs LANSCE (Bubb 1974 +4-5 %)"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "13038",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    ">80": 7
+                },
+                "energy_band_majority": ">80"
+            },
+            "flags": []
         }
     },
     {
@@ -7037,6 +8271,27 @@
                     "reason": "Finlay et al. 1993 (LANSCE/WNR)"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": true,
+            "core_reason": "12C sigma_tot evaluation member (12C-sigtot-evaluation-2026-12-09): Finlay et al. 1993 (LANSCE/WNR)",
+            "group": "13569/C_0",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 64,
+                    "10-30": 110,
+                    "30-80": 98,
+                    ">80": 132
+                },
+                "energy_band_majority": ">80"
+            },
+            "flags": []
         }
     },
     {
@@ -7136,6 +8391,27 @@
                     "reason": "Abfalterer et al. 2001 (LANSCE/WNR)"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": true,
+            "core_reason": "12C sigma_tot evaluation member (12C-sigtot-evaluation-2026-12-09): Abfalterer et al. 2001 (LANSCE/WNR)",
+            "group": "13753",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 64,
+                    "10-30": 110,
+                    "30-80": 98,
+                    ">80": 132
+                },
+                "energy_band_majority": ">80"
+            },
+            "flags": []
         }
     },
     {
@@ -7236,6 +8512,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "13759",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 661
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -7336,6 +8630,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "13761",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 41
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -7436,6 +8748,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "13761",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 31
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -7537,6 +8867,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "13773",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 1444
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -7639,6 +8987,25 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "13794",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 1267,
+                    "10-30": 84
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -7732,6 +9099,24 @@
                     "reason": "pre-1980 40-190 MeV cyclotron / synchrocyclotron points (sparse sets, <= 30 points, first energy >= 20 MeV, reaching into 40-190 MeV): -2 to -8 % vs LANSCE (Bubb 1974 +4-5 %)"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "13850",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    ">80": 1
+                },
+                "energy_band_majority": ">80"
+            },
+            "flags": ["isotope_coded_no_stated_composition: natural (Carpenter, PR 114, 510 (1959), p. 513: bulk high-purity elements); docs/S4_ISOTOPE_CODED_REPORT.md"]
         }
     },
     {
@@ -7832,6 +9217,27 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "14031",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 3,
+                    "10-30": 1,
+                    "30-80": 5,
+                    ">80": 6
+                },
+                "energy_band_majority": ">80"
+            },
+            "flags": []
         }
     },
     {
@@ -7934,6 +9340,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "14154",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 19
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -8023,6 +9447,26 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": true,
+            "core_reason": "Shane et al. (sigma_tot): the only 48Ca sigma_tot above 10 MeV and 40Ca above 80 MeV (unique coverage; review C anchor)",
+            "group": "14269",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "10-30": 10,
+                    "30-80": 14,
+                    ">80": 18
+                },
+                "energy_band_majority": ">80"
+            },
+            "flags": []
         }
     },
     {
@@ -8126,6 +9570,25 @@
                     "reason": "Rapp et al. 2012 (RPI), 5-20 MeV structure"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": true,
+            "core_reason": "12C sigma_tot evaluation member (12C-sigtot-evaluation-2026-12-09): Rapp et al. 2012 (RPI), 5-20 MeV structure",
+            "group": "14349",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 4704,
+                    "10-30": 415
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -8229,6 +9692,25 @@
                     "reason": "Rapp et al. 2012 (RPI), 5-20 MeV structure"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": true,
+            "core_reason": "12C sigma_tot evaluation member (12C-sigtot-evaluation-2026-12-09): Rapp et al. 2012 (RPI), 5-20 MeV structure",
+            "group": "14349",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 4639,
+                    "10-30": 415
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -8333,6 +9815,25 @@
                 }
             },
             "default_use_e_range_MeV": [0.8, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": true,
+            "core_reason": "12C sigma_tot evaluation member (12C-sigtot-evaluation-2026-12-09): Rapp et al. 2012 (RPI), 5-20 MeV structure",
+            "group": "14349",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 3194,
+                    "10-30": 415
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -8443,6 +9944,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "14356",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 49
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -8547,6 +10066,27 @@
                     "reason": "Pruitt et al. 2020 (LANSCE)"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": true,
+            "core_reason": "12C sigma_tot evaluation member (12C-sigtot-evaluation-2026-12-09): Pruitt et al. 2020 (LANSCE)",
+            "group": "14661",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 134,
+                    "10-30": 114,
+                    "30-80": 59,
+                    ">80": 42
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": ["Pruitt run configuration not stated in the paper: own 9 % high-energy drift mode 14661/config_not_stated (review 12-10; for Kyle)"]
         }
     },
     {
@@ -8647,6 +10187,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "14785",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 1
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -8736,6 +10294,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "20204",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "10-30": 19
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
         }
     },
     {
@@ -8824,6 +10400,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "20240",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "10-30": 44
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
         }
     },
     {
@@ -8910,110 +10504,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
-        }
-    },
-    {
-        "type": "CS",
-        "EXFORAccessionNumber": "20302002",
-        "source": "K.Nishimura, Y.Yamanouti, et al., Report other than progress report: JAERI-M-6883  (1977);  Data taken from the EXFOR database, file EXFOR 20302001 dated 1977, retrieved from the IAEA Nuclear Data Services website.",
-        "x_units": "MeV",
-        "y_units": "b",
-        "data": {
-            "x": [0.0108, 0.0194, 0.0243, 0.0305, 0.0411, 0.0474, 0.0579, 0.0595, 0.0671, 0.0778, 0.0871, 0.0972, 0.1036, 0.1154, 0.1271, 0.1455, 0.152, 0.1551, 0.1647, 0.1763, 0.1849, 0.2053, 0.2268, 0.2485],
-            "y": [4.73, 4.57, 4.69, 4.58, 4.54, 4.52, 4.54, 4.53, 4.54, 4.54, 4.56, 4.4, 4.37, 4.33, 4.33, 4.3, 4.34, 4.17, 4.21, 4.22, 4.07, 3.99, 3.94, 4.02],
-            "y_err": [0.09460000000000002, 0.09140000000000001, 0.12, 0.1, 0.1, 0.0904, 0.0908, 0.11, 0.0908, 0.0908, 0.09119999999999999, 0.08800000000000001, 0.09, 0.1, 0.0866, 0.09, 0.0868, 0.0834, 0.09, 0.0844, 0.08140000000000001, 0.07980000000000001, 0.0788, 0.0804],
-            "x_err": [0.0025, 0.0025, 0.0025, 0.0025, 0.0025, 0.0025, 0.0025, 0.0025, 0.0025, 0.0025, 0.0025, 0.0025, 0.0025, 0.0025, 0.0025, 0.0025, 0.0025, 0.0025, 0.0025, 0.0025, 0.0025, 0.0025, 0.0025, 0.0025],
-            "systematic_normalization_error": 0.05,
-            "energy_resolution": [0.0025, 0.0025, 0.0025, 0.0025, 0.0025, 0.0025, 0.0025, 0.0025, 0.0025, 0.0025, 0.0025, 0.0025, 0.0025, 0.0025, 0.0025, 0.0025, 0.0025, 0.0025, 0.0025, 0.0025, 0.0025, 0.0025, 0.0025, 0.0025],
-            "y_err_before_floor": [0.09, 0.08, 0.12, 0.1, 0.1, 0.07, 0.05, 0.11, 0.06, 0.06, 0.05, 0.05, 0.09, 0.1, 0.05, 0.09, 0.06, 0.08, 0.09, 0.05, 0.08, 0.06, 0.07, 0.06]
         },
-        "corpus": "elm_light",
-        "sector": "neutron_total",
-        "projectile": "neutron",
-        "target": "C-0",
-        "notes": ["measured on a natural C target; kept as the natural element (composition block gives the isotopes)", "relative error floor 2 % applied at 16 of 24 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
-        "error_roles": {
-            "DATA-ERR": "total"
-        },
-        "norm_err_source": "default 5 % (none stated)",
-        "norm_group": "20302",
-        "normalization_components": [
-            {
-                "group": "20302",
-                "fraction": 0.05,
-                "reason": "the set's normalisation",
-                "kind": "scale"
-            },
-            {
-                "group": "20302002/self_shielding",
-                "reason": "resonance-region self-shielding: tau(E) s(E)",
-                "fraction": 0.0177848,
-                "kind": "shape",
-                "form": "tabulated",
-                "E_MeV": [0.012074767078498866, 0.018866823560154476, 0.023583529450193097, 0.029479411812741368, 0.03684926476592671, 0.046061580957408386, 0.057576976196760485, 0.07197122024595061, 0.08996402530743826, 0.11245503163429782, 0.14056878954287227, 0.17571098692859036, 0.2196387336607379, 0.2745484170759224],
-                "fraction_profile": [0.0177848, 0.017183200000000003, 0.0176344, 0.0172208, 0.017070400000000003, 0.0169952, 0.0170516, 0.017070400000000003, 0.016844800000000004, 0.016356, 0.0162244, 0.0158296, 0.0149084, 0.015115199999999997],
-                "zero_mean": true,
-                "thickness_atoms_per_b": 0.094,
-                "tau_assumed": null,
-                "sign": "transmission data are biased low by the shielding; carried as a zero-mean 1-sigma mode of this size",
-                "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; elm_integral section F"
-            }
-        ],
-        "composition": {
-            "kind": "natural",
-            "isotopes": [
-                [12, 6, 0.9894],
-                [13, 6, 0.010599999999999998]
-            ],
-            "fraction_err": null,
-            "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
-            "other_elements": "",
-            "note": "",
-            "composition_corrected_by_authors": null
-        },
-        "digitized": false,
-        "exfor": {
-            "reaction": "N,TOT",
-            "quantity": "SIG",
-            "author": "K.Nishimura",
-            "year": "1977",
-            "institute": "(2JPNJAE)",
-            "facility": "(VDG,2JPNJAE) JAERI 5.5-MV Van de Graaff accelerator",
-            "exfor_target": "C-0"
-        },
-        "energy_resolution_source": "EN-RSL (full width, halved)",
-        "regions": {
-            "low_energy_limit_MeV": 0.01,
-            "smooth_min_MeV": 10.0,
-            "limit_reason": "12C: smooth potential scattering below the first resonance (2.08 MeV); keV data kept (review A default b), the 2.08-4.5 MeV resonances excluded (EXCLUDED_BANDS_MEV)",
-            "limit_details": {
-                "floor_MeV": 0.01,
-                "base_MeV": 0.01,
-                "boundary_MeV": null,
-                "fluctuation_threshold": 0.25
-            },
-            "excluded_band_MeV": [2.08, 4.5],
-            "excluded_band_reason": "12C: resonances from the 2.08 MeV resonance to about 4.5 MeV (the 5 %-of-E average fluctuates 4-16 %, review B); smooth potential scattering below 2.08 MeV is kept. Bookkeeping: the light calibration windows start at 10-14 MeV",
-            "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
-        },
-        "sample_thickness": {
-            "atoms_per_b": 0.094,
-            "all_atoms_per_b": [0.094],
-            "source": "EXFOR SAMPLE text"
-        },
-        "natural_target": true,
-        "selection": {
-            "default_use": true,
+        "curation": {
+            "version": 1,
+            "status": "use",
             "reasons": [],
-            "flags": [],
-            "evaluation_sets": {
-                "12C-sigtot-evaluation-2026-12-09": {
-                    "status": "not_selected",
-                    "e_range_MeV": null,
-                    "reason": "not in the accepted 12C evaluation set"
-                }
-            }
+            "core": false,
+            "core_reason": null,
+            "group": "20288",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 33
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -9123,6 +10631,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "20302",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 24
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": ["isotope_coded_no_stated_composition: natural (EXFOR SAMPLE: reactor-grade graphite, 9.984 atoms/b (a natural chemical form: inference that the isotopic composition is natural)); docs/S4_ISOTOPE_CODED_REPORT.md"]
         }
     },
     {
@@ -9212,6 +10738,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "20325",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "10-30": 22
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
         }
     },
     {
@@ -9301,6 +10845,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "20325",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "10-30": 5
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
         }
     },
     {
@@ -9402,6 +10964,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "20420",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 1
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -9507,6 +11087,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "20480",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 21
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -9598,6 +11196,26 @@
                 }
             },
             "default_use_e_range_MeV": [null, 18.0]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "20742",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 8447,
+                    "10-30": 7213,
+                    "30-80": 310
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -9690,6 +11308,24 @@
                     "reason": "pre-1970 single-point measurements near 14 MeV (<= 3 points, 13.5-15 MeV): mostly low by 4-17 % (poor-geometry transmission, light audit)"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "20907",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "10-30": 1
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
         }
     },
     {
@@ -9796,6 +11432,26 @@
                     "reason": "Uttley et al. 1964 (Harwell linac): +8.5 % (truncated windows) to +13.6 % (pointwise) vs Abfalterer at 6-30 MeV; outlier"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "20909",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 593,
+                    "10-30": 17,
+                    "30-80": 4
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": ["isotope_coded_no_stated_composition: natural (EXFOR SAMPLE: reactor-grade graphite (a natural chemical form: inference that the isotopic composition is natural)); docs/S4_ISOTOPE_CODED_REPORT.md"]
         }
     },
     {
@@ -9904,6 +11560,25 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "20910",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 183,
+                    "10-30": 68
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": ["isotope_coded_no_stated_composition: natural (no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (Kyle 12-10: 98 % rule accepted, silent C / O recoded as natural, X_0 file, composition weights)); docs/S4_ISOTOPE_CODED_REPORT.md"]
         }
     },
     {
@@ -9997,6 +11672,25 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "21044",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 52,
+                    "10-30": 43
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": ["isotope_coded_no_stated_composition: natural (EXFOR SAMPLE: reactor-quality graphite cylinders (a natural chemical form: inference that the isotopic composition is natural)); docs/S4_ISOTOPE_CODED_REPORT.md"]
         }
     },
     {
@@ -10103,6 +11797,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "21096",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 43
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": ["isotope_coded_no_stated_composition: natural (EXFOR SAMPLE: reactor-grade graphite, 'about 1.1 percent of C-13 in the graphite' (a natural chemical form: inference that the isotopic composition is natural)); docs/S4_ISOTOPE_CODED_REPORT.md"]
         }
     },
     {
@@ -10198,6 +11910,26 @@
                     "reason": "Bowen et al. 1961 (Harwell cyclotron), 16-118 MeV"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": true,
+            "core_reason": "12C sigma_tot evaluation member (12C-sigtot-evaluation-2026-12-09): Bowen et al. 1961 (Harwell cyclotron), 16-118 MeV",
+            "group": "21103",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "10-30": 28,
+                    "30-80": 28,
+                    ">80": 8
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": ["isotope_coded_no_stated_composition: natural (no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (Kyle 12-10: 98 % rule accepted, silent C / O recoded as natural, X_0 file, composition weights)); docs/S4_ISOTOPE_CODED_REPORT.md"]
         }
     },
     {
@@ -10293,6 +12025,24 @@
                     "reason": "pre-1970 single-point measurements near 14 MeV (<= 3 points, 13.5-15 MeV): mostly low by 4-17 % (poor-geometry transmission, light audit)"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "21257",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "10-30": 1
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": ["isotope_coded_no_stated_composition: natural (no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (Kyle 12-10: 98 % rule accepted, silent C / O recoded as natural, X_0 file, composition weights)); docs/S4_ISOTOPE_CODED_REPORT.md"]
         }
     },
     {
@@ -10398,6 +12148,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "21364",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 5
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": ["isotope_coded_no_stated_composition: natural (EXFOR SAMPLE: graphite in brass cylinders (a natural chemical form: inference that the isotopic composition is natural)); docs/S4_ISOTOPE_CODED_REPORT.md"]
         }
     },
     {
@@ -10491,6 +12259,25 @@
                     "reason": "pre-1980 40-190 MeV cyclotron / synchrocyclotron points (sparse sets, <= 30 points, first energy >= 20 MeV, reaching into 40-190 MeV): -2 to -8 % vs LANSCE (Bubb 1974 +4-5 %)"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "21378",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "30-80": 5,
+                    ">80": 6
+                },
+                "energy_band_majority": ">80"
+            },
+            "flags": ["isotope_coded_no_stated_composition: natural (no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (Kyle 12-10: 98 % rule accepted, silent C / O recoded as natural, X_0 file, composition weights)); docs/S4_ISOTOPE_CODED_REPORT.md"]
         }
     },
     {
@@ -10600,6 +12387,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "21864",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 1
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": ["isotope_coded_no_stated_composition: natural (EXFOR SAMPLE: reactor-grade graphite (a natural chemical form: inference that the isotopic composition is natural)); docs/S4_ISOTOPE_CODED_REPORT.md"]
         }
     },
     {
@@ -10694,6 +12499,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "22075",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "10-30": 1
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": ["isotope_coded_no_stated_composition: natural (Takahashi 1987 (OKTAVIAN), single 14.1 MeV point, composition not stated: silent carbon sample, natural (Kyle 12-10: silent C / O recoded as natural)); docs/S4_ISOTOPE_CODED_REPORT.md"]
         }
     },
     {
@@ -10780,6 +12603,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "22117",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    ">80": 8
+                },
+                "energy_band_majority": ">80"
+            },
+            "flags": []
         }
     },
     {
@@ -10881,6 +12722,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "22184",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 3353
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -10975,6 +12834,24 @@
                     "reason": "pre-1970 single-point measurements near 14 MeV (<= 3 points, 13.5-15 MeV): mostly low by 4-17 % (poor-geometry transmission, light audit)"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "22573",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "10-30": 1
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": ["isotope_coded_no_stated_composition: natural (EXFOR SAMPLE: REACTION coded 6-C-12 = 6-C-0 (a natural chemical form: inference that the isotopic composition is natural)); docs/S4_ISOTOPE_CODED_REPORT.md"]
         }
     },
     {
@@ -11081,6 +12958,25 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "23755",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 2758,
+                    "10-30": 37
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -11167,6 +13063,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "30049",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 28
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -11260,6 +13174,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "30113",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "10-30": 1
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": ["isotope_coded_no_stated_composition: natural (EXFOR SAMPLE: solid graphite (a natural chemical form: inference that the isotopic composition is natural)); docs/S4_ISOTOPE_CODED_REPORT.md"]
         }
     },
     {
@@ -11349,6 +13281,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "30173",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "10-30": 21
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
         }
     },
     {
@@ -11453,6 +13403,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "30297",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 17
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -11563,6 +13531,25 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "30305",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 6,
+                    "10-30": 4
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": ["isotope_coded_no_stated_composition: natural (EXFOR SAMPLE: graphite cylinder (a natural chemical form: inference that the isotopic composition is natural)); docs/S4_ISOTOPE_CODED_REPORT.md"]
         }
     },
     {
@@ -11655,6 +13642,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "30764",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "10-30": 2
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": ["isotope_coded_no_stated_composition: natural (no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (Kyle 12-10: 98 % rule accepted, silent C / O recoded as natural, X_0 file, composition weights)); docs/S4_ISOTOPE_CODED_REPORT.md"]
         }
     },
     {
@@ -11761,6 +13766,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "31457",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 2
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": ["isotope_coded_no_stated_composition: natural (EXFOR SAMPLE: nuclear-grade graphite (a natural chemical form: inference that the isotopic composition is natural)); docs/S4_ISOTOPE_CODED_REPORT.md"]
         }
     },
     {
@@ -11853,6 +13876,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "31807",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "10-30": 1
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": ["isotope_coded_no_stated_composition: natural (EXFOR SAMPLE: element, 2.25 g/cm3 (graphite) (a natural chemical form: inference that the isotopic composition is natural)); docs/S4_ISOTOPE_CODED_REPORT.md"]
         }
     },
     {
@@ -11955,6 +13996,25 @@
                     "reason": "Liu et al. 2019 (CSNS Back-n): level +5-6 % vs the consensus, unexplained"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "32807",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 307,
+                    "10-30": 13
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -12057,6 +14117,25 @@
                     "reason": "Liu et al. 2019 (CSNS Back-n): level +5-6 % vs the consensus, unexplained"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "32807",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 63,
+                    "10-30": 13
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -12165,6 +14244,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "40482",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 11
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": ["isotope_coded_no_stated_composition: natural (no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (Kyle 12-10: 98 % rule accepted, silent C / O recoded as natural, X_0 file, composition weights)); docs/S4_ISOTOPE_CODED_REPORT.md"]
         }
     },
     {
@@ -12251,6 +14348,24 @@
                     "reason": "pre-1970 single-point measurements near 14 MeV (<= 3 points, 13.5-15 MeV): mostly low by 4-17 % (poor-geometry transmission, light audit)"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "40709",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "10-30": 1
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
         }
     },
     {
@@ -12341,6 +14456,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "41250",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "10-30": 1
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
         }
     },
     {
@@ -12449,6 +14582,24 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "41382",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 4
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": ["isotope_coded_no_stated_composition: natural (no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (Kyle 12-10: 98 % rule accepted, silent C / O recoded as natural, X_0 file, composition weights)); docs/S4_ISOTOPE_CODED_REPORT.md"]
         }
     }
 ]

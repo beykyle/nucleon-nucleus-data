@@ -96,6 +96,25 @@
             "reasons": [],
             "flags": [],
             "evaluation_sets": {}
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11106",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 8,
+                    "10-30": 4
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -195,6 +214,24 @@
             "reasons": [],
             "flags": [],
             "evaluation_sets": {}
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "20202",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 49
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -296,6 +333,25 @@
             "reasons": [],
             "flags": [],
             "evaluation_sets": {}
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "23755",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 456,
+                    "10-30": 37
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     }
 ]

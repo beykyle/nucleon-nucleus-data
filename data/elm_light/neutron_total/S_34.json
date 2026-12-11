@@ -91,6 +91,24 @@
             "reasons": ["34S Carlton 1984 (ORELA) covers 0.48-1.54 MeV only, below the light calibration windows (A-K review: out of default training unless the light windows reach below 1.5 MeV)"],
             "flags": [],
             "evaluation_sets": {}
+        },
+        "curation": {
+            "version": 1,
+            "status": "excluded",
+            "reasons": ["34S Carlton 1984 (ORELA) covers 0.48-1.54 MeV only, below the light calibration windows (A-K review: out of default training unless the light windows reach below 1.5 MeV)"],
+            "core": false,
+            "core_reason": null,
+            "group": "12886",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 1799
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     }
 ]

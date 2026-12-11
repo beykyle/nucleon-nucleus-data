@@ -97,6 +97,24 @@
             "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)"],
             "flags": ["isotope_coded_no_stated_composition: exclude (Newson et al., Ann. Phys. 8, 211 (1959) (Elsevier, unavailable)); docs/S4_ISOTOPE_CODED_REPORT.md"],
             "evaluation_sets": {}
+        },
+        "curation": {
+            "version": 1,
+            "status": "excluded",
+            "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)"],
+            "core": false,
+            "core_reason": null,
+            "group": "11452",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "Zr-Sn",
+                "energy_bands": {
+                    "0-10": 24
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": ["isotope_coded_no_stated_composition: exclude (Newson et al., Ann. Phys. 8, 211 (1959) (Elsevier, unavailable)); docs/S4_ISOTOPE_CODED_REPORT.md"]
         }
     },
     {
@@ -196,6 +214,24 @@
             "reasons": [],
             "flags": [],
             "evaluation_sets": {}
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "40617",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "Zr-Sn",
+                "energy_bands": {
+                    "0-10": 4
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -297,6 +333,24 @@
             "reasons": [],
             "flags": ["isotope_coded_no_stated_composition: isotopic (EXFOR SAMPLE: ZrO2, Zr-94 92.20 % (full assay)); docs/S4_ISOTOPE_CODED_REPORT.md"],
             "evaluation_sets": {}
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "40935",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "Zr-Sn",
+                "energy_bands": {
+                    "0-10": 55
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": ["isotope_coded_no_stated_composition: isotopic (EXFOR SAMPLE: ZrO2, Zr-94 92.20 % (full assay)); docs/S4_ISOTOPE_CODED_REPORT.md"]
         }
     }
 ]

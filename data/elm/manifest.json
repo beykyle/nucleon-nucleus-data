@@ -7,6 +7,10 @@
     },
     "sectors": {
         "charge_exchange": {
+            "core_records": 0,
+            "curation_status": {
+                "use": 30
+            },
             "data_points": 614,
             "entries": [
                 "C0134",
@@ -17,6 +21,7 @@
                 "O0138",
                 "O0178"
             ],
+            "groups": 7,
             "measurements": 30,
             "targets": [
                 "Ca-48",
@@ -38,6 +43,10 @@
             ]
         },
         "elastic_ay": {
+            "core_records": 0,
+            "curation_status": {
+                "use": 108
+            },
             "data_points": 3076,
             "entries": [
                 "12783",
@@ -81,6 +90,7 @@
                 "T0108",
                 "T0152"
             ],
+            "groups": 40,
             "measurements": 108,
             "targets": [
                 "Ba-138",
@@ -109,7 +119,11 @@
             ]
         },
         "elastic_diff_xs": {
-            "data_points": 11880,
+            "core_records": 0,
+            "curation_status": {
+                "use": 579
+            },
+            "data_points": 11863,
             "entries": [
                 "10277",
                 "10391",
@@ -203,7 +217,8 @@
                 "T0108",
                 "T0152"
             ],
-            "measurements": 580,
+            "groups": 91,
+            "measurements": 579,
             "targets": [
                 "Ba-138",
                 "Ca-40",
@@ -235,7 +250,11 @@
             ]
         },
         "elastic_diff_xs_direct": {
-            "data_points": 11880,
+            "core_records": 0,
+            "curation_status": {
+                "use": 579
+            },
+            "data_points": 11863,
             "entries": [
                 "10277",
                 "10391",
@@ -329,7 +348,8 @@
                 "T0108",
                 "T0152"
             ],
-            "measurements": 580,
+            "groups": 91,
+            "measurements": 579,
             "targets": [
                 "Ba-138",
                 "Ca-40",
@@ -368,11 +388,15 @@
                 "natural": 224,
                 "unknown": 12
             },
+            "core_records": 4,
+            "curation_status": {
+                "excluded": 17,
+                "use": 296
+            },
             "data_points": 171393,
             "default_use": {
-                "False": 16,
-                "True": 296,
-                "holdout_only": 1
+                "False": 17,
+                "True": 296
             },
             "entries": [
                 "10007",
@@ -510,6 +534,7 @@
                 "41311",
                 "41518"
             ],
+            "groups": 137,
             "isotopes_in_samples": [
                 "20-40",
                 "20-42",
@@ -604,47 +629,17 @@
                 "b"
             ]
         },
-        "neutron_total_holdout": {
-            "composition_kinds": {
-                "isotopic": 6,
-                "natural": 3
-            },
-            "data_points": 1124,
-            "default_use": {
-                "holdout_only": 9
-            },
-            "entries": [
-                "10047",
-                "10279",
-                "10280",
-                "13753",
-                "14825",
-                "21103"
-            ],
-            "isotopes_in_samples": [
-                "90-232",
-                "92-235",
-                "92-238"
-            ],
-            "measurements": 9,
-            "targets": [
-                "Th-232",
-                "U-0",
-                "U-238"
-            ],
-            "types": [
-                "CS"
-            ],
-            "units": [
-                "b"
-            ]
-        },
         "proton_reaction": {
             "composition_kinds": {
                 "enriched": 2,
                 "isotopic": 31,
                 "natural": 29,
                 "unknown": 3
+            },
+            "core_records": 0,
+            "curation_status": {
+                "excluded": 7,
+                "use": 58
             },
             "data_points": 170,
             "default_use": {
@@ -677,6 +672,7 @@
                 "O0743",
                 "O1947"
             ],
+            "groups": 24,
             "isotopes_in_samples": [
                 "20-40",
                 "20-42",
@@ -752,6 +748,11 @@
                 "natural": 29,
                 "unknown": 3
             },
+            "core_records": 0,
+            "curation_status": {
+                "excluded": 7,
+                "use": 58
+            },
             "data_points": 170,
             "default_use": {
                 "False": 7,
@@ -783,6 +784,7 @@
                 "O0743",
                 "O1947"
             ],
+            "groups": 24,
             "isotopes_in_samples": [
                 "20-40",
                 "20-42",
@@ -843,31 +845,6 @@
                 "Zr-92",
                 "Zr-94",
                 "Zr-96"
-            ],
-            "types": [
-                "CS"
-            ],
-            "units": [
-                "b"
-            ]
-        },
-        "proton_reaction_inverse": {
-            "composition_kinds": {
-                "isotopic": 1
-            },
-            "data_points": 1,
-            "default_use": {
-                "holdout_only": 1
-            },
-            "entries": [
-                "E2616"
-            ],
-            "isotopes_in_samples": [
-                "54-136"
-            ],
-            "measurements": 1,
-            "targets": [
-                "Xe-136"
             ],
             "types": [
                 "CS"

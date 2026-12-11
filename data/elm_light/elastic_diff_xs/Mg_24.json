@@ -69,7 +69,25 @@
             "assigned a default normalisation uncertainty of 5%, none reported",
             "relative error floor 2 % applied at 4 of 10 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "40043",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 10
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -129,7 +147,25 @@
         "notes": [
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "30463",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 11
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -201,7 +237,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -273,7 +327,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -345,7 +417,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -417,7 +507,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -486,7 +594,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 13
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -558,7 +684,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -630,7 +774,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -702,7 +864,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -774,7 +954,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -843,7 +1041,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 13
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -915,7 +1131,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -987,7 +1221,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -1056,7 +1308,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 13
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -1128,7 +1398,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -1200,7 +1488,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -1272,7 +1578,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -1344,7 +1668,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -1416,7 +1758,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -1488,7 +1848,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -1557,7 +1935,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 13
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -1626,7 +2022,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 13
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -1698,7 +2112,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -1770,7 +2202,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -1842,7 +2292,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -1914,7 +2382,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -1983,7 +2469,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 13
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -2055,7 +2559,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -2127,7 +2649,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -2199,7 +2739,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -2271,7 +2829,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -2340,7 +2916,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 13
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -2412,7 +3006,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -2484,7 +3096,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -2553,7 +3183,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 13
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -2622,7 +3270,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 13
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -2694,7 +3360,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -2763,7 +3447,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 13
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -2832,7 +3534,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 13
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -2904,7 +3624,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -2976,7 +3714,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -3048,7 +3804,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -3120,7 +3894,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -3192,7 +3984,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -3264,7 +4074,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -3336,7 +4164,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -3405,7 +4251,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 13
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -3477,7 +4341,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -3549,7 +4431,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -3621,7 +4521,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -3693,7 +4611,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -3765,7 +4701,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -3837,7 +4791,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -3909,7 +4881,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -3981,7 +4971,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -4053,7 +5061,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -4125,7 +5151,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -4197,7 +5241,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -4269,7 +5331,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -4341,7 +5421,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -4413,7 +5511,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -4482,7 +5598,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 13
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -4554,7 +5688,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -4626,7 +5778,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -4695,7 +5865,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 13
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -4764,7 +5952,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 13
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -4836,7 +6042,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -4905,7 +6129,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 13
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -4977,7 +6219,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -5049,7 +6309,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -5121,7 +6399,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -5193,7 +6489,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -5265,7 +6579,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -5337,7 +6669,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -5409,7 +6759,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -5481,7 +6849,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -5550,7 +6936,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 13
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -5622,7 +7026,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -5691,7 +7113,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 13
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -5763,7 +7203,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -5835,7 +7293,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -5904,7 +7380,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 13
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -5973,7 +7467,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 13
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -6045,7 +7557,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -6117,7 +7647,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -6186,7 +7734,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 13
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -6258,7 +7824,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -6330,7 +7914,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -6402,7 +8004,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -6471,7 +8091,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 13
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -6543,7 +8181,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -6615,7 +8271,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -6687,7 +8361,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -6759,7 +8451,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -6831,7 +8541,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -6903,7 +8631,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -6975,7 +8721,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -7047,7 +8811,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -7119,7 +8901,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -7191,7 +8991,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -7263,7 +9081,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -7335,7 +9171,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -7407,7 +9261,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -7479,7 +9351,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -7551,7 +9441,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -7623,7 +9531,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -7695,7 +9621,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0075",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 14
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -7758,7 +9702,25 @@
         "notes": [
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "D0889",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 12
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -7873,7 +9835,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "F1277",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 29
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -7949,7 +9929,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0618",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "10-30": 16
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -8133,7 +10131,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0623",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "10-30": 52
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -8320,7 +10336,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0623",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "10-30": 53
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -8495,7 +10529,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0623",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "30-80": 49
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -8670,7 +10722,25 @@
             "assigned a default normalisation uncertainty of 5%, none reported",
             "relative error floor 2 % applied at 19 of 36 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C1206",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "30-80": 36
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -8860,7 +10930,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0623",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "30-80": 54
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -9047,7 +11135,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0623",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "30-80": 53
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -9231,7 +11337,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0623",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "30-80": 52
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -9442,7 +11566,25 @@
             "assigned a default normalisation uncertainty of 5%, none reported",
             "relative error floor 2 % applied at 34 of 45 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "D0294",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "30-80": 45
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -9581,7 +11723,25 @@
             "assigned a default normalisation uncertainty of 5%, none reported",
             "relative error floor 2 % applied at 23 of 27 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "E0166",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "30-80": 27
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -9657,7 +11817,25 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "E0926",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    "30-80": 16
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS_Rutherford",
@@ -9737,6 +11915,24 @@
             "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "T0108",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_diff_xs",
+                "a_tier": "light",
+                "energy_bands": {
+                    ">80": 17
+                },
+                "energy_band_majority": ">80"
+            },
+            "flags": []
+        }
     }
 ]

@@ -120,6 +120,27 @@
             "flags": ["composition_corrected_by_authors: Pruitt et al., PRC 102, 034601 (2020), p. 6: 'the cross section for 64Ni was corrected for the isotopic enrichment of our sample (92.2%) using our measured natNi cross section'"],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [3.25, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "14661",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "Ni-Sr",
+                "energy_bands": {
+                    "0-10": 274,
+                    "10-30": 114,
+                    "30-80": 59,
+                    ">80": 42
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": ["composition_corrected_by_authors: Pruitt et al., PRC 102, 034601 (2020), p. 6: 'the cross section for 64Ni was corrected for the isotopic enrichment of our sample (92.2%) using our measured natNi cross section'"]
         }
     },
     {
@@ -202,6 +223,24 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [3.25, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "40813",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "Ni-Sr",
+                "energy_bands": {
+                    "10-30": 1
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
         }
     }
 ]

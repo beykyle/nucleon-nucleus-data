@@ -81,6 +81,24 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "10020",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "10-30": 1
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
         }
     },
     {
@@ -182,6 +200,25 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "10047",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "0-10": 195,
+                    "10-30": 36
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -281,6 +318,25 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "10069",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "0-10": 3288,
+                    "10-30": 166
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -380,6 +436,24 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "10225",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "0-10": 218
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -479,6 +553,24 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "10225",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "0-10": 216
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -565,6 +657,24 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11039",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "30-80": 1
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": []
         }
     },
     {
@@ -649,6 +759,24 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11041",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "10-30": 1
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
         }
     },
     {
@@ -732,6 +860,24 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11057",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "10-30": 1
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
         }
     },
     {
@@ -819,6 +965,25 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11060",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "0-10": 3,
+                    "10-30": 6
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
         }
     },
     {
@@ -905,6 +1070,24 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11068",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "10-30": 1
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
         }
     },
     {
@@ -992,6 +1175,25 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11081",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "30-80": 1,
+                    ">80": 1
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": []
         }
     },
     {
@@ -1077,6 +1279,25 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11088",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "30-80": 4,
+                    ">80": 8
+                },
+                "energy_band_majority": ">80"
+            },
+            "flags": []
         }
     },
     {
@@ -1164,6 +1385,24 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11108",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "10-30": 4
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
         }
     },
     {
@@ -1261,6 +1500,24 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11136",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "0-10": 1
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -1349,6 +1606,24 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11146",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    ">80": 1
+                },
+                "energy_band_majority": ">80"
+            },
+            "flags": []
         }
     },
     {
@@ -1436,6 +1711,25 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11155",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "0-10": 2,
+                    "10-30": 3
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
         }
     },
     {
@@ -1524,6 +1818,24 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11174",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    ">80": 1
+                },
+                "energy_band_majority": ">80"
+            },
+            "flags": []
         }
     },
     {
@@ -1611,6 +1923,24 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11175",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    ">80": 1
+                },
+                "energy_band_majority": ">80"
+            },
+            "flags": []
         }
     },
     {
@@ -1698,6 +2028,24 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11176",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    ">80": 1
+                },
+                "energy_band_majority": ">80"
+            },
+            "flags": []
         }
     },
     {
@@ -1782,6 +2130,24 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11177",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    ">80": 4
+                },
+                "energy_band_majority": ">80"
+            },
+            "flags": []
         }
     },
     {
@@ -1879,6 +2245,24 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11178",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "0-10": 1
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -1966,6 +2350,24 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11320",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "10-30": 6
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
         }
     },
     {
@@ -2066,6 +2468,24 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11327",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "0-10": 145
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -2151,6 +2571,24 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11472",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    ">80": 1
+                },
+                "energy_band_majority": ">80"
+            },
+            "flags": []
         }
     },
     {
@@ -2235,6 +2673,24 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11482",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "0-10": 40
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -2337,6 +2793,24 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11497",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "0-10": 167
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -2421,6 +2895,24 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11505",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "0-10": 1
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -2506,6 +2998,24 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11514",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    ">80": 6
+                },
+                "energy_band_majority": ">80"
+            },
+            "flags": []
         }
     },
     {
@@ -2607,6 +3117,25 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11522",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "0-10": 346,
+                    "10-30": 1
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -2704,6 +3233,24 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11599",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "0-10": 3
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -2791,6 +3338,24 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11733",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "10-30": 1
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
         }
     },
     {
@@ -2878,6 +3443,24 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11794",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "10-30": 1
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
         }
     },
     {
@@ -2978,6 +3561,24 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "12200",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "0-10": 78
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -3064,6 +3665,24 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "12524",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "10-30": 1
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
         }
     },
     {
@@ -3148,6 +3767,25 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "12839",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "10-30": 1,
+                    "30-80": 3
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": []
         }
     },
     {
@@ -3246,6 +3884,26 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "12882",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "0-10": 453,
+                    "10-30": 153,
+                    "30-80": 79
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -3342,6 +4000,27 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "13753",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "0-10": 64,
+                    "10-30": 110,
+                    "30-80": 98,
+                    ">80": 132
+                },
+                "energy_band_majority": ">80"
+            },
+            "flags": []
         }
     },
     {
@@ -3427,6 +4106,24 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "13850",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    ">80": 1
+                },
+                "energy_band_majority": ">80"
+            },
+            "flags": []
         }
     },
     {
@@ -3541,6 +4238,27 @@
             "flags": ["Pruitt run configuration not stated in the paper: own 9 % high-energy drift mode 14661/config_not_stated (review 12-10; for Kyle)"],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "14661",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "0-10": 274,
+                    "10-30": 114,
+                    "30-80": 59,
+                    ">80": 42
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": ["Pruitt run configuration not stated in the paper: own 9 % high-energy drift mode 14661/config_not_stated (review 12-10; for Kyle)"]
         }
     },
     {
@@ -3628,6 +4346,24 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "20204",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "10-30": 19
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
         }
     },
     {
@@ -3712,6 +4448,24 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "20359",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "0-10": 1
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -3812,6 +4566,24 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "20479",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "0-10": 175
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -3911,6 +4683,24 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "20664",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "0-10": 1
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -3998,6 +4788,26 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "21103",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "10-30": 28,
+                    "30-80": 28,
+                    ">80": 8
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
         }
     },
     {
@@ -4082,6 +4892,24 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "21103",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    ">80": 1
+                },
+                "energy_band_majority": ">80"
+            },
+            "flags": []
         }
     },
     {
@@ -4166,6 +4994,24 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "21263",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "10-30": 1
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
         }
     },
     {
@@ -4251,6 +5097,25 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "21378",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "30-80": 7,
+                    ">80": 7
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": []
         }
     },
     {
@@ -4335,6 +5200,24 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "22117",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    ">80": 8
+                },
+                "energy_band_majority": ">80"
+            },
+            "flags": []
         }
     },
     {
@@ -4419,6 +5302,24 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "30037",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "10-30": 10
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
         }
     },
     {
@@ -4502,6 +5403,24 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "30049",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "0-10": 21
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -4587,6 +5506,24 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "30141",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "10-30": 1
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
         }
     },
     {
@@ -4671,6 +5608,24 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "30764",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "10-30": 2
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
         }
     },
     {
@@ -4755,6 +5710,24 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "31318",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "10-30": 1
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
         }
     },
     {
@@ -4839,6 +5812,24 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "31807",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "10-30": 1
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
         }
     },
     {
@@ -4938,6 +5929,25 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "32825",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "0-10": 1,
+                    "10-30": 1
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -5039,6 +6049,24 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "40082",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "0-10": 11
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -5127,6 +6155,24 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "40307",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "0-10": 1
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -5210,6 +6256,24 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "40709",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "10-30": 1
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
         }
     },
     {
@@ -5295,6 +6359,24 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "40813",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "10-30": 1
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
         }
     },
     {
@@ -5381,6 +6463,24 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "41311",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "0-10": 1
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -5480,6 +6580,27 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "41518",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "0-10": 351,
+                    "10-30": 46,
+                    "30-80": 24,
+                    ">80": 13
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     }
 ]

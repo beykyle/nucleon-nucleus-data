@@ -110,6 +110,24 @@
             "reasons": [],
             "flags": [],
             "evaluation_sets": {}
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "D0534",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "proton_reaction",
+                "a_tier": "Zr-Sn",
+                "energy_bands": {
+                    "0-10": 1
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -224,6 +242,24 @@
             "reasons": [],
             "flags": [],
             "evaluation_sets": {}
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "O0340",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "proton_reaction",
+                "a_tier": "Zr-Sn",
+                "energy_bands": {
+                    ">80": 1
+                },
+                "energy_band_majority": ">80"
+            },
+            "flags": []
         }
     },
     {
@@ -352,6 +388,26 @@
                 "newly readable with the x4i3 fix (Wilkins & Igo 1963, 10 MeV): reviewed 12-10; Ni agrees with D0314006 within 2-7 %, others without a neighbour; errors 6-14 % (Pb 68 %)"
             ],
             "evaluation_sets": {}
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "O0741",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "proton_reaction",
+                "a_tier": "Zr-Sn",
+                "energy_bands": {
+                    "10-30": 2
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": [
+                "newly readable with the x4i3 fix (Wilkins & Igo 1963, 10 MeV): reviewed 12-10; Ni agrees with D0314006 within 2-7 %, others without a neighbour; errors 6-14 % (Pb 68 %)"
+            ]
         }
     }
 ]

@@ -301,7 +301,8 @@
             "derived from the kduq corpus",
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)",
             "derived from the kduq_evaluated corpus"
-        ]
+        ],
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR no statement; angles do not map to a round grid either way. Paper NPA438,187 not obtained. [EXFOR text; 10.1016/0375-9474(85)90124-1]"
     },
     {
         "type": "ECS",
@@ -533,7 +534,8 @@
             "derived from the kduq corpus",
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)",
             "derived from the kduq_evaluated corpus"
-        ]
+        ],
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR no statement; angles do not map to a round grid either way. Paper NPA438,187 not obtained. [EXFOR text; 10.1016/0375-9474(85)90124-1]"
     },
     {
         "type": "ECS",
@@ -819,7 +821,8 @@
             "derived from the kduq corpus",
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)",
             "derived from the kduq_evaluated corpus"
-        ]
+        ],
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR no statement; angles do not map to a round grid either way. Paper NPA438,187 not obtained. [EXFOR text; 10.1016/0375-9474(85)90124-1]"
     },
     {
         "type": "ECS",
@@ -1114,7 +1117,8 @@
             "derived from the kduq corpus",
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)",
             "derived from the kduq_evaluated corpus"
-        ]
+        ],
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR no statement; angles do not map to a round grid either way. Paper NPA438,187 not obtained. [EXFOR text; 10.1016/0375-9474(85)90124-1]"
     },
     {
         "type": "ECS",

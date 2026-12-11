@@ -83,7 +83,25 @@
             "normalisation uncertainty 11.0 % from the authors: Carlson et al., NPA 249 (1975) 29, p.36: error bars are relative only; absolute cross sections +-11 %",
             "author-errors v4 (docs/AUTHOR_UNCERTAINTIES.md)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "D0049",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "charge_exchange",
+                "a_tier": "Ca",
+                "energy_bands": {
+                    "10-30": 18
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -146,6 +164,24 @@
         "notes": [
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "E1667",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "charge_exchange",
+                "a_tier": "Ca",
+                "energy_bands": {
+                    "30-80": 11
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": []
+        }
     }
 ]

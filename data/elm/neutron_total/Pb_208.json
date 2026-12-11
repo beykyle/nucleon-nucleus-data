@@ -96,6 +96,25 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [1.28, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "10047",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "0-10": 195,
+                    "10-30": 36
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -196,6 +215,24 @@
             "flags": ["isotope_coded_no_stated_composition: exclude (Day & Levin 1965, private communication: nothing stated); docs/S4_ISOTOPE_CODED_REPORT.md"],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [1.28, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "excluded",
+            "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)", "low-energy default limit 1.28 MeV (E_low = 1.28 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.64 MeV (one factor-2 bin below), used by default from E_low)"],
+            "core": false,
+            "core_reason": null,
+            "group": "12191",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "0-10": 3
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": ["isotope_coded_no_stated_composition: exclude (Day & Levin 1965, private communication: nothing stated); docs/S4_ISOTOPE_CODED_REPORT.md"]
         }
     },
     {
@@ -295,6 +332,24 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [1.28, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "12215",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "0-10": 536
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -396,6 +451,27 @@
             "flags": ["composition_corrected_by_authors: Finlay et al., PRC 47, 237 (1993), p. 240: 'the R206 sample was the proper 'sample-out' compensator to obtain a true measure of sigma_T(208Pb)'", "208Pb by the difference of matched R206 and R208 + natural-Pb samples (COMPOSITION_OVERRIDES); DATA-ERR is 0.008-0.03 % of the value, implausibly small for a difference measurement (review B item 8): the 0.5 % normalisation and the evaluation's statistical floor dominate"],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [1.28, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "13569/Pb_208",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "0-10": 64,
+                    "10-30": 110,
+                    "30-80": 98,
+                    ">80": 132
+                },
+                "energy_band_majority": ">80"
+            },
+            "flags": ["composition_corrected_by_authors: Finlay et al., PRC 47, 237 (1993), p. 240: 'the R206 sample was the proper 'sample-out' compensator to obtain a true measure of sigma_T(208Pb)'", "208Pb by the difference of matched R206 and R208 + natural-Pb samples (COMPOSITION_OVERRIDES); DATA-ERR is 0.008-0.03 % of the value, implausibly small for a difference measurement (review B item 8): the 0.5 % normalisation and the evaluation's statistical floor dominate"]
         }
     },
     {
@@ -501,6 +577,26 @@
             "flags": ["assumed_enrichment: ORNL isotope-program 208Pb sample, enrichment not stated: assumed >= 99 % 208Pb (Kyle 12-10); composition systematic 0.1 % in the normalisation (COMPOSITION_NORM); low-energy detector / background systematic 10 % below 1.5 MeV vs Carlton 13735002 (LOW_E_SET_SYSTEMATIC)"],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [1.28, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "13732",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "0-10": 2467,
+                    "10-30": 77,
+                    "30-80": 36
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": ["assumed_enrichment: ORNL isotope-program 208Pb sample, enrichment not stated: assumed >= 99 % 208Pb (Kyle 12-10); composition systematic 0.1 % in the normalisation (COMPOSITION_NORM); low-energy detector / background systematic 10 % below 1.5 MeV vs Carlton 13735002 (LOW_E_SET_SYSTEMATIC)"]
         }
     },
     {
@@ -597,6 +693,25 @@
             "flags": ["assumed_enrichment: ORNL isotope-program 208Pb sample, enrichment not stated: assumed >= 99 % 208Pb (Kyle 12-10); composition systematic 0.1 % in the normalisation (COMPOSITION_NORM)"],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [1.28, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": true,
+            "core_reason": "Carlton et al. (ORELA 208Pb sigma_tot): dense, precise, the low-energy 208Pb reference (Kyle 12-10 (I) anchor)",
+            "group": "13735",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "0-10": 9081,
+                    "10-30": 30
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": ["assumed_enrichment: ORNL isotope-program 208Pb sample, enrichment not stated: assumed >= 99 % 208Pb (Kyle 12-10); composition systematic 0.1 % in the normalisation (COMPOSITION_NORM)"]
         }
     },
     {
@@ -701,6 +816,24 @@
             "flags": ["isotope_coded_no_stated_composition: isotopic (EXFOR SAMPLE: 'Pb-208 98 % purity'); docs/S4_ISOTOPE_CODED_REPORT.md"],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [1.28, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "40075",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "0-10": 1
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": ["isotope_coded_no_stated_composition: isotopic (EXFOR SAMPLE: 'Pb-208 98 % purity'); docs/S4_ISOTOPE_CODED_REPORT.md"]
         }
     },
     {
@@ -782,6 +915,24 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [1.28, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "40813",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "10-30": 1
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
         }
     },
     {
@@ -870,6 +1021,24 @@
             "flags": ["isotope_coded_no_stated_composition: isotopic (EXFOR SAMPLE: 'Pb-208 content is 98 %'); docs/S4_ISOTOPE_CODED_REPORT.md"],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [1.28, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "41307",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "0-10": 1
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": ["isotope_coded_no_stated_composition: isotopic (EXFOR SAMPLE: 'Pb-208 content is 98 %'); docs/S4_ISOTOPE_CODED_REPORT.md"]
         }
     },
     {
@@ -958,6 +1127,24 @@
             "flags": ["isotope_coded_no_stated_composition: isotopic (EXFOR SAMPLE: 'Pb-208 content is 98 %'); docs/S4_ISOTOPE_CODED_REPORT.md"],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [1.28, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "41307",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "heavy",
+                "energy_bands": {
+                    "0-10": 1
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": ["isotope_coded_no_stated_composition: isotopic (EXFOR SAMPLE: 'Pb-208 content is 98 %'); docs/S4_ISOTOPE_CODED_REPORT.md"]
         }
     }
 ]

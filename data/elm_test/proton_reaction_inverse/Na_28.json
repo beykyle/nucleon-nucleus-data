@@ -1,0 +1,85 @@
+[
+    {
+        "type": "CS",
+        "EXFORAccessionNumber": "O1011021",
+        "source": "A.De Vismes, P.Roussel-Chomaz, et al., Nuclear Physics, Section A 706, 295 (2002);  Data taken from the EXFOR database, file EXFOR O1011001 dated 2002, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "MeV",
+        "y_units": "b",
+        "data": {
+            "x": [38.78997359203317],
+            "y": [0.8280000000000001],
+            "y_err": [0.047],
+            "energy_per_nucleon": [38.5],
+            "systematic_normalization_error": 0.05
+        },
+        "corpus": "elm_test",
+        "sector": "proton_reaction_inverse",
+        "projectile": "proton",
+        "target": "Na-28",
+        "notes": ["x is the equal-velocity proton energy on the nucleus at rest; the beam energy per nucleon is in data.energy_per_nucleon", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "error_model": "per-point = ERR-T (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-T: total}",
+        "error_roles": {
+            "ERR-T": "total"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "O1011",
+        "normalization_components": [
+            {
+                "group": "O1011",
+                "fraction": 0.05,
+                "reason": "the set's normalisation",
+                "kind": "scale"
+            }
+        ],
+        "composition": {
+            "kind": "isotopic",
+            "isotopes": [
+                [28, 11, 1.0]
+            ],
+            "fraction_err": null,
+            "source": "inverse kinematics: a separated secondary beam of one nucleus",
+            "other_elements": "",
+            "note": "the target is hydrogen (CH2 or H2): the authors' carbon subtraction, if any, as published"
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "11-NA-28,NON",
+            "quantity": "SIG",
+            "author": "A.De Vismes",
+            "year": "2002",
+            "institute": "(2FR GAN) DSM/CEA,IN2P3/CNRS (2GRCGRC) The University of Ioannina (2FR SAC) CEA/DSM/DAPNIA/SPhN (2FR CAE) and LPC.IN2P3/CNRS,ISMRa (1CANMCG) Department of physics (2FR BRC) CEA/DAM/DPTA/SPN (4ZZZDUB) Flerov's Laboratory (3RUMRUM) Institute of Atomic Physics, Bucharest. (2UK SUR) Department of physics (2SPNSPN) University of Santiago de Compostela. (3CZRUJF) (3BZLUSP)",
+            "facility": "(ACCEL,2FR GAN) GANIL accelerator complex.",
+            "exfor_target": "Na-28"
+        },
+        "out_of_domain": "inverse-kinematics",
+        "out_of_domain_reason": "rare-isotope beam on hydrogen (inverse kinematics; decision 1): outside the stable targets the model is calibrated on; an extrapolation test",
+        "inverse_kinematics": true,
+        "nucleus": "Na-28",
+        "measured_quantity": "sigma_R",
+        "energy_per_nucleon_source": "EXFOR incident energy per nucleon (MEV/A, or the total beam energy divided by A; exfor_tools.parsing.parse_inc_energy)",
+        "selection": {
+            "default_use": true,
+            "reasons": [],
+            "flags": [],
+            "evaluation_sets": {}
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "O1011",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "proton_reaction_inverse",
+                "a_tier": "light",
+                "energy_bands": {
+                    "30-80": 1
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": []
+        }
+    }
+]

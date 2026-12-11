@@ -81,6 +81,25 @@
             "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)"],
             "flags": ["isotope_coded_no_stated_composition: exclude (18O: composition not stated (BAPS abstract / NP 64, 343 unavailable / Helv. Phys. Acta; D2-18O vessels without assay)); docs/S4_ISOTOPE_CODED_REPORT.md"],
             "evaluation_sets": {}
+        },
+        "curation": {
+            "version": 1,
+            "status": "excluded",
+            "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)"],
+            "core": false,
+            "core_reason": null,
+            "group": "11370",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 2,
+                    "10-30": 2
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": ["isotope_coded_no_stated_composition: exclude (18O: composition not stated (BAPS abstract / NP 64, 343 unavailable / Helv. Phys. Acta; D2-18O vessels without assay)); docs/S4_ISOTOPE_CODED_REPORT.md"]
         }
     },
     {
@@ -165,6 +184,25 @@
             "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)"],
             "flags": ["isotope_coded_no_stated_composition: exclude (18O: composition not stated (BAPS abstract / NP 64, 343 unavailable / Helv. Phys. Acta; D2-18O vessels without assay)); docs/S4_ISOTOPE_CODED_REPORT.md"],
             "evaluation_sets": {}
+        },
+        "curation": {
+            "version": 1,
+            "status": "excluded",
+            "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)"],
+            "core": false,
+            "core_reason": null,
+            "group": "11382",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 11,
+                    "10-30": 4
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": ["isotope_coded_no_stated_composition: exclude (18O: composition not stated (BAPS abstract / NP 64, 343 unavailable / Helv. Phys. Acta; D2-18O vessels without assay)); docs/S4_ISOTOPE_CODED_REPORT.md"]
         }
     },
     {
@@ -272,6 +310,27 @@
             "reasons": [],
             "flags": ["Pruitt water sample (Kyle 12-10): in training with a 1 % entry term (14661) and a 5 % water term (14661/water, shared by 16O and 18O); 14661010 is -5.6 % from the accepted 16O members"],
             "evaluation_sets": {}
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "14661",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 238,
+                    "10-30": 127,
+                    "30-80": 66,
+                    ">80": 47
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": ["Pruitt water sample (Kyle 12-10): in training with a 1 % entry term (14661) and a 5 % water term (14661/water, shared by 16O and 18O); 14661010 is -5.6 % from the accepted 16O members"]
         }
     },
     {
@@ -356,6 +415,24 @@
             "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)"],
             "flags": ["isotope_coded_no_stated_composition: exclude (18O: composition not stated (BAPS abstract / NP 64, 343 unavailable / Helv. Phys. Acta; D2-18O vessels without assay)); docs/S4_ISOTOPE_CODED_REPORT.md"],
             "evaluation_sets": {}
+        },
+        "curation": {
+            "version": 1,
+            "status": "excluded",
+            "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)"],
+            "core": false,
+            "core_reason": null,
+            "group": "20907",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "light",
+                "energy_bands": {
+                    "10-30": 1
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": ["isotope_coded_no_stated_composition: exclude (18O: composition not stated (BAPS abstract / NP 64, 343 unavailable / Helv. Phys. Acta; D2-18O vessels without assay)); docs/S4_ISOTOPE_CODED_REPORT.md"]
         }
     },
     {
@@ -447,6 +524,24 @@
             "reasons": [],
             "flags": ["isotope_coded_no_stated_composition: author_corrected (EXFOR 21171001: gas 46.6 % 18O, 53.4 % 16O, 'CORRECTED FOR OTHER' isotopes); docs/S4_ISOTOPE_CODED_REPORT.md", "composition_corrected_by_authors: EXFOR 21171001: gas 46.6 % 18O, 53.4 % 16O, 'CORRECTED FOR OTHER' isotopes: 'CORRECTED FOR OTHER (isotopes) (EXFOR 21171001)'"],
             "evaluation_sets": {}
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "21171",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 32
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": ["isotope_coded_no_stated_composition: author_corrected (EXFOR 21171001: gas 46.6 % 18O, 53.4 % 16O, 'CORRECTED FOR OTHER' isotopes); docs/S4_ISOTOPE_CODED_REPORT.md", "composition_corrected_by_authors: EXFOR 21171001: gas 46.6 % 18O, 53.4 % 16O, 'CORRECTED FOR OTHER' isotopes: 'CORRECTED FOR OTHER (isotopes) (EXFOR 21171001)'"]
         }
     }
 ]

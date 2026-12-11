@@ -57,7 +57,25 @@
         "notes": [
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C2615",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "charge_exchange",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 10
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -117,7 +135,25 @@
         "notes": [
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C2615",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "charge_exchange",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 10
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -177,7 +213,25 @@
         "notes": [
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C2615",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "charge_exchange",
+                "a_tier": "light",
+                "energy_bands": {
+                    "10-30": 10
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -237,7 +291,25 @@
         "notes": [
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C2615",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "charge_exchange",
+                "a_tier": "light",
+                "energy_bands": {
+                    "10-30": 10
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -294,7 +366,25 @@
         "notes": [
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C2615",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "charge_exchange",
+                "a_tier": "light",
+                "energy_bands": {
+                    "10-30": 9
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -354,7 +444,25 @@
         "notes": [
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C2615",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "charge_exchange",
+                "a_tier": "light",
+                "energy_bands": {
+                    "10-30": 10
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -414,7 +522,25 @@
         "notes": [
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C2615",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "charge_exchange",
+                "a_tier": "light",
+                "energy_bands": {
+                    "10-30": 10
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -511,6 +637,24 @@
             "assigned a default normalisation uncertainty of 5%, none reported",
             "relative error floor 2 % applied at 3 of 16 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "E2092",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "charge_exchange",
+                "a_tier": "light",
+                "energy_bands": {
+                    "30-80": 16
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": []
+        }
     }
 ]

@@ -61,7 +61,25 @@
             "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "D5168",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_ay",
+                "a_tier": "Ni-Sr",
+                "energy_bands": {
+                    "0-10": 12
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "APower",
@@ -173,7 +191,25 @@
             "removed 31 row(s) with a blank value (EXFOR rows that belong to another data set (pointer) of the same subentry)",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "O0393",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_ay",
+                "a_tier": "Ni-Sr",
+                "energy_bands": {
+                    "0-10": 28
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
     },
     {
         "type": "APower",
@@ -319,7 +355,25 @@
             "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "D0286",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_ay",
+                "a_tier": "Ni-Sr",
+                "energy_bands": {
+                    "10-30": 29
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
+        }
     },
     {
         "type": "APower",
@@ -438,7 +492,25 @@
             "author uncertainty at 30 of 30 points without one in EXFOR (added in quadrature to the reader error): Wassenaar et al., JPG 15 (1989) 181, p.5: minimal errors 2 % (sigma), 0.01 (Ay); Ay 0.02",
             "author-errors v4 (docs/AUTHOR_UNCERTAINTIES.md)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "O0169",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_ay",
+                "a_tier": "Ni-Sr",
+                "energy_bands": {
+                    "10-30": 30
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
+        }
     },
     {
         "type": "APower",
@@ -603,7 +675,25 @@
         "notes": [
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "E0249",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_ay",
+                "a_tier": "Ni-Sr",
+                "energy_bands": {
+                    "30-80": 34
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": []
+        }
     },
     {
         "type": "APower",
@@ -732,7 +822,25 @@
         "notes": [
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "E1201",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_ay",
+                "a_tier": "Ni-Sr",
+                "energy_bands": {
+                    "30-80": 34
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": []
+        }
     },
     {
         "type": "APower",
@@ -861,6 +969,24 @@
         "notes": [
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "O0032",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "elastic_ay",
+                "a_tier": "Ni-Sr",
+                "energy_bands": {
+                    "30-80": 34
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": []
+        }
     }
 ]

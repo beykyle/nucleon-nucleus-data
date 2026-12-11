@@ -101,7 +101,25 @@
             "removed 2 point(s) at 18.28, 26.1 deg (ELM calibration evaluation): the 3+ (0.418 MeV) was not fitted at these angles (EXFOR tabulates no 3+ value there), so any 3+ yield is inside the IAS; unresolved 5+ / 0+ / 3+ triplet, see the added-error note",
             "added error 30 % x |y| in quadrature at 17 of 17 points, 0-180 deg (ELM calibration evaluation; errors before it in data.y_err_before_added_error): unresolved-triplet allowance 30 % at every angle: where fitted, the 3+ is 21-116 % of the IAS (24-49 % at 10-57 deg) and the 5+ 18-129 % (about equal to the IAS at 110-126 and 154 deg); the IAS is 0.32-0.68 of the triplet sum, least at back angles, so the partition is uncertain at the tens-of-per-cent level at all angles, most at back angles where the stated errors (5-14 %) are smallest. 30 % is the middle of the data check's 25-35 %. Carlson et al., NPA 249 (1975) 29 (EXFOR D0049008), 26Mg(p,n)26Al IAS (0.229 MeV) at 23 MeV: the IAS is one peak of a 5+ (g.s.) / 0+ (0.229) / 3+ (0.418) triplet spaced 229 and 189 keV, fitted at 50-200 keV resolution; EXFOR tabulates the three levels separately (Kyle, 2026-12-01; elm_lane_light_s1/runs/stage2L/DATA_CHECK_pn.md section 1 and REVIEW_nnd_pn_fixes.md M2)",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "D0049",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "charge_exchange",
+                "a_tier": "light",
+                "energy_bands": {
+                    "10-30": 17
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
+        }
     },
     {
         "type": "ECS",
@@ -204,6 +222,24 @@
             "merged 2 data sets (EXFOR pointers) of this subentry, each on the rows it fills, into one record: same quantity, energy and level, one normalisation",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
-        ]
+        ],
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "E1667",
+            "group_kind": "entry",
+            "stratum": {
+                "sector": "charge_exchange",
+                "a_tier": "light",
+                "energy_bands": {
+                    "30-80": 24
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": []
+        }
     }
 ]

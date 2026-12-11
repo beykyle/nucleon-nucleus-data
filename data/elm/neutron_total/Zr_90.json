@@ -92,6 +92,24 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "10225",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "Zr-Sn",
+                "energy_bands": {
+                    "0-10": 358
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -187,6 +205,24 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "10225",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "Zr-Sn",
+                "energy_bands": {
+                    "0-10": 356
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -284,6 +320,24 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "10338",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "Zr-Sn",
+                "energy_bands": {
+                    "0-10": 18
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -383,6 +437,24 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "10468",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "Zr-Sn",
+                "energy_bands": {
+                    "0-10": 129
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -476,12 +548,32 @@
             "source": "EXFOR SAMPLE text"
         },
         "selection": {
-            "default_use": "holdout_only",
-            "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)", "Finlay et al. 1993 90Zr (ZrO2): renormalised by -2.5 % to ENDF/B-VI and composition unknown: kept out of training; hold-out, shape only, 3 % normalisation (review C)", "low-energy default limit 0.64 MeV (E_low = 0.64 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.32 MeV (one factor-2 bin below), used by default from E_low)"],
+            "default_use": false,
+            "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)", "Finlay et al. 1993 90Zr (ZrO2): renormalised by -2.5 % to ENDF/B-VI by the authors and the enrichment is not stated (composition unknown): excluded (was hold-out, shape only; Kyle 12-10)", "low-energy default limit 0.64 MeV (E_low = 0.64 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.32 MeV (one factor-2 bin below), used by default from E_low)"],
             "flags": ["isotope_coded_no_stated_composition: not_reviewed (); docs/S4_ISOTOPE_CODED_REPORT.md"],
             "evaluation_sets": {},
-            "shape_only": true,
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "excluded",
+            "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)", "Finlay et al. 1993 90Zr (ZrO2): renormalised by -2.5 % to ENDF/B-VI by the authors and the enrichment is not stated (composition unknown): excluded (was hold-out, shape only; Kyle 12-10)", "low-energy default limit 0.64 MeV (E_low = 0.64 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.32 MeV (one factor-2 bin below), used by default from E_low)"],
+            "core": false,
+            "core_reason": null,
+            "group": "13569/Zr_90",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "Zr-Sn",
+                "energy_bands": {
+                    "0-10": 64,
+                    "10-30": 110,
+                    "30-80": 98,
+                    ">80": 132
+                },
+                "energy_band_majority": ">80"
+            },
+            "flags": ["isotope_coded_no_stated_composition: not_reviewed (); docs/S4_ISOTOPE_CODED_REPORT.md"]
         }
     },
     {
@@ -576,6 +668,24 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "13736",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "Zr-Sn",
+                "energy_bands": {
+                    "0-10": 291
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -670,6 +780,24 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "13736",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "Zr-Sn",
+                "energy_bands": {
+                    "0-10": 1972
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -764,6 +892,24 @@
             "flags": [],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "40617",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "Zr-Sn",
+                "energy_bands": {
+                    "0-10": 4
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -865,6 +1011,24 @@
             "flags": ["isotope_coded_no_stated_composition: isotopic (EXFOR SAMPLE: ZrO2, Zr-90 97.20 % (full assay)); docs/S4_ISOTOPE_CODED_REPORT.md"],
             "evaluation_sets": {},
             "default_use_e_range_MeV": [0.64, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "40935",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "Zr-Sn",
+                "energy_bands": {
+                    "0-10": 55
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": ["isotope_coded_no_stated_composition: isotopic (EXFOR SAMPLE: ZrO2, Zr-90 97.20 % (full assay)); docs/S4_ISOTOPE_CODED_REPORT.md"]
         }
     }
 ]

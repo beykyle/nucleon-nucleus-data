@@ -82,7 +82,7 @@ stage-1 heavy 6f9ace3,10817005,,Sn-124,0,59,5.049,26.0,0.05,default 5 % (none st
 stage-1 heavy 6f9ace3,10817020,,Sn-0,0,21,5.049,26.0,0.05,default 5 % (none stated),new,,,,,,,,
 stage-1 heavy 6f9ace3,10884005,,C-12,0,1937,1.2011,13.882,0.023727621035409346,"author: EXFOR constant column(s) ERR-SYS, ERR-1, ERR-2, ERR-3, ERR-4",new,,,,,,,,
 stage-1 heavy 6f9ace3,10888004,,C-0,0,280,4.518,40.06,0.05,default 5 % (none stated),new,,,,,,,,
-stage-1 heavy 6f9ace3,10896002,,Pb-206,0,14035,0.37704,9.405999999999999,0.05,default 5 % (none stated),new,,,,,,,,
+stage-1 heavy 6f9ace3,10896002,,Pb-206,0,14035,0.37704,9.405999999999999,0.09433981132056604,"components: 10896 5 % (the set's normalisation (default 5 %, none stated)); 10896002/offset 8 % (observed -8 % offset against the other 206Pb sets at 0.6-3.25 MeV (median -0.078 over 123 points): Horen et al. 1979 206Pb (paper range 85-605 keV; EXFOR data to 9.4 MeV from D. Wiarda 1999, no stated limit): a steady -8 % offset against Hicks / Day / Foster / Carlson at 0.6-3.25 MeV, then a progressive departure to -30 % at 9 MeV (build/s4/scripts_g/horen.py; Kyle deck review 12-10))",new,,,,,,,,
 stage-1 heavy 6f9ace3,10935010,,C-0,0,33,0.048,4.807,0.05,default 5 % (none stated),new,,,,,,,,
 stage-1 heavy 6f9ace3,11031003,,C-0,0,5,19.58,30.46,0.05,default 5 % (none stated),new,,,,,,,,
 stage-1 heavy 6f9ace3,11039007,,C-0,0,1,42.0,42.0,0.05,default 5 % (none stated),new,,,,,,,,
@@ -197,10 +197,8 @@ stage-1 heavy 6f9ace3,11220025,,Sn-0,0,8,9.003,14.012,0.05,default 5 % (none sta
 stage-1 heavy 6f9ace3,11221003,,C-0,0,35,4.53,8.09,0.05,default 5 % (none stated),new,,,,,,,,
 stage-1 heavy 6f9ace3,11244004,,C-0,0,2,0.0175,0.051,0.05,default 5 % (none stated),new,,,,,,,,
 stage-1 heavy 6f9ace3,11256010,,C-0,0,123,7.211,15.99,0.05,default 5 % (none stated),new,,,,,,,,
-stage-1 heavy 6f9ace3,11256011,,C-0,0,198,4.52,15.91,0.05,default 5 % (none stated),new,,,,,,,,
 stage-1 heavy 6f9ace3,11256012,,C-0,0,75,4.527,7.916,0.05,default 5 % (none stated),new,,,,,,,,
 stage-1 heavy 6f9ace3,11256017,,O-0,0,295,4.507,15.91,0.05,default 5 % (none stated),new,,,,,,,,
-stage-1 heavy 6f9ace3,11256018,,O-0,0,295,4.5,15.83,0.05,default 5 % (none stated),new,,,,,,,,
 stage-1 heavy 6f9ace3,11265003,,Mg-0,0,1,2.503,2.503,0.05,default 5 % (none stated),new,,,,,,,,
 stage-1 heavy 6f9ace3,11284002,,C-0,0,56,0.2,0.65,0.05,default 5 % (none stated),new,,,,,,,,
 stage-1 heavy 6f9ace3,11284003,,C-0,0,68,0.011,0.3,0.05,default 5 % (none stated),new,,,,,,,,
@@ -350,7 +348,7 @@ stage-1 heavy 6f9ace3,13569003,,C-0,0,404,5.29253,297.772,0.005,author: EXFOR ER
 stage-1 heavy 6f9ace3,13569005,,O-0,0,404,5.29253,297.772,0.005,author: EXFOR ERR-ANALYS (13569005): 'NORMALIZATION UNCERTAINTY IS <0.5%',new,,,,,,,,
 stage-1 heavy 6f9ace3,13569009,,Si-0,0,404,5.29253,297.772,0.005,author: EXFOR ERR-ANALYS (13569009): 'NORMALIZATION UNCERTAINTY IS <0.5%',new,,,,,,,,
 stage-1 heavy 6f9ace3,13569010,Ca-40,Ca-40,364,404,5.29253,297.772,0.03,"author: Finlay et al., PRC 47, 237 (1993), p. 241/243: renormalised cases (Ca +2 % to ORNL, Zr, N) carry a 3 % normalisation uncertainty",in both,,,5.29253,199.602,0.03,364,0.0,1.0
-stage-1 heavy 6f9ace3,13569012,Zr-90,Zr-90,364,404,5.29253,297.772,0.03,"author: Finlay et al., PRC 47, 237 (1993), p. 241: renormalised cases (Ca, Zr, N) carry a 3 % normalisation uncertainty",in both,holdout_only,"Finlay et al. 1993 90Zr (ZrO2): renormalised by -2.5 % to ENDF/B-VI and composition unknown: kept out of training; hold-out, shape only, 3 % normalisation (review C); composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION); low-energy default limit 0.64 MeV (E_low = 0.64 MeV (f = ",5.29253,199.602,0.03,364,0.0,1.0
+stage-1 heavy 6f9ace3,13569012,Zr-90,Zr-90,364,404,5.29253,297.772,0.03,"author: Finlay et al., PRC 47, 237 (1993), p. 241: renormalised cases (Ca, Zr, N) carry a 3 % normalisation uncertainty",in both,False,"Finlay et al. 1993 90Zr (ZrO2): renormalised by -2.5 % to ENDF/B-VI by the authors and the enrichment is not stated (composition unknown): excluded (was hold-out, shape only; Kyle 12-10); composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION); low-energy default limit 0.64 MeV (E",5.29253,199.602,0.03,364,0.0,1.0
 stage-1 heavy 6f9ace3,13569014,,Sn-0,0,404,5.29253,297.772,0.005,author: EXFOR ERR-ANALYS (13569014): 'NORMALIZATION UNCERTAINTY IS <0.5%',new,,,,,,,,
 stage-1 heavy 6f9ace3,13569018,Pb-208,Pb-208,364,404,5.29253,297.772,0.005099019513592785,"author: Finlay et al., PRC 47, 237 (1993): ERR-ANALYS normalisation < 0.5 % (+) 0.1 % unfolding (compensating-sample method, p. 238: agreement with the enriched sample 'to better than three significant figures'); method: R208 + natural Pb measured against the matched R206 compensator (Table I thicknesses)",in both,,,5.29253,199.602,0.005,364,0.0,1.0
 stage-1 heavy 6f9ace3,13587003,,Sm-144,0,199,0.013047999999999999,0.032657,0.05,default 5 % (none stated),new,False,144Sm Macklin 1993 thick reprocessed Sm2O3 sample: the oxygen (1.5 O / Sm) appears not subtracted (inference: 16O 434 keV resonance at full size in the companion runs; +4.6-6.2 b over the thin run 13587007 ~ 1.5 sigma(16O)); not usable without an oxygen subtraction (G; Kyle 12-10: drop); low-energy ,,,,,,
@@ -427,7 +425,6 @@ stage-1 heavy 6f9ace3,20288002,,C-0,0,33,4.52,5.07,0.05,default 5 % (none stated
 stage-1 heavy 6f9ace3,20288003,,O-0,0,35,4.508,5.07,0.05,default 5 % (none stated),new,,,,,,,,
 stage-1 heavy 6f9ace3,20292002,,Si-0,0,59,3.051,5.048,0.05,default 5 % (none stated),new,,,,,,,,
 stage-1 heavy 6f9ace3,20292008,,S-0,0,59,3.051,5.048,0.05,default 5 % (none stated),new,,,,,,,,
-stage-1 heavy 6f9ace3,20302002,,C-0,0,24,0.0108,0.2485,0.05,default 5 % (none stated),new,,,,,,,,
 stage-1 heavy 6f9ace3,20302008,,C-0,0,24,0.011,0.249,0.05,default 5 % (none stated),new,,,,,,,,
 stage-1 heavy 6f9ace3,20325002,,C-0,0,22,12.53,12.95,0.05,default 5 % (none stated),new,,,,,,,,
 stage-1 heavy 6f9ace3,20325003,,C-0,0,5,13.0,17.0,0.05,default 5 % (none stated),new,,,,,,,,

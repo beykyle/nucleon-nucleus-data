@@ -99,6 +99,24 @@
             "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)"],
             "flags": ["isotope_coded_no_stated_composition: exclude (Lambropoulos 1973 / Smith 1975 (ANL, Mo oxides): composition not stated in EXFOR; NPA papers (Elsevier) unavailable; ANL-NDM-7 (OSTI) may give it); docs/S4_ISOTOPE_CODED_REPORT.md"],
             "evaluation_sets": {}
+        },
+        "curation": {
+            "version": 1,
+            "status": "excluded",
+            "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)"],
+            "core": false,
+            "core_reason": null,
+            "group": "10277",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "Zr-Sn",
+                "energy_bands": {
+                    "0-10": 594
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": ["isotope_coded_no_stated_composition: exclude (Lambropoulos 1973 / Smith 1975 (ANL, Mo oxides): composition not stated in EXFOR; NPA papers (Elsevier) unavailable; ANL-NDM-7 (OSTI) may give it); docs/S4_ISOTOPE_CODED_REPORT.md"]
         }
     },
     {
@@ -197,6 +215,24 @@
             "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)"],
             "flags": ["isotope_coded_no_stated_composition: exclude (Lambropoulos 1973 / Smith 1975 (ANL, Mo oxides): composition not stated in EXFOR; NPA papers (Elsevier) unavailable; ANL-NDM-7 (OSTI) may give it); docs/S4_ISOTOPE_CODED_REPORT.md"],
             "evaluation_sets": {}
+        },
+        "curation": {
+            "version": 1,
+            "status": "excluded",
+            "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)"],
+            "core": false,
+            "core_reason": null,
+            "group": "10524",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "Zr-Sn",
+                "energy_bands": {
+                    "0-10": 88
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": ["isotope_coded_no_stated_composition: exclude (Lambropoulos 1973 / Smith 1975 (ANL, Mo oxides): composition not stated in EXFOR; NPA papers (Elsevier) unavailable; ANL-NDM-7 (OSTI) may give it); docs/S4_ISOTOPE_CODED_REPORT.md"]
         }
     },
     {
@@ -291,6 +327,24 @@
             "reasons": [],
             "flags": [],
             "evaluation_sets": {}
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "40617",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "Zr-Sn",
+                "energy_bands": {
+                    "0-10": 54
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     }
 ]

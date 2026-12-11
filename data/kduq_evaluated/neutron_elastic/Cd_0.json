@@ -1634,7 +1634,8 @@
             "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES)",
             "assigned a default normalisation uncertainty of 5%, none reported",
             "derived from the kduq corpus"
-        ]
+        ],
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR no statement. COS-CM column gives round angles 7.99,10.00,15.01,20.00,25.00,30.00 (26/26 within 0.06 deg of 0.5-deg grid); CM images of round lab angles would be offset by 0.1-0.3 deg for Cd. Angles look LAB coded COS-CM. [EXFOR text; NP15,155 (10.1016/0029-5582(60)90294-7) not obtained]"
     },
     {
         "type": "ECS",

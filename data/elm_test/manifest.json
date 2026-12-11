@@ -1,0 +1,165 @@
+{
+    "corpus": "elm_test",
+    "provenance": {
+        "exfor_database": "X4-2025-12-31",
+        "exfor_tools_version": "1.4.dev7+gecb8ac72e",
+        "x4i3_version": "1.2.5"
+    },
+    "sectors": {
+        "neutron_total": {
+            "composition_kinds": {
+                "isotopic": 6,
+                "natural": 3
+            },
+            "core_records": 0,
+            "curation_status": {
+                "use": 9
+            },
+            "data_points": 1124,
+            "default_use": {
+                "True": 9
+            },
+            "entries": [
+                "10047",
+                "10279",
+                "10280",
+                "13753",
+                "14825",
+                "21103"
+            ],
+            "groups": 6,
+            "isotopes_in_samples": [
+                "90-232",
+                "92-235",
+                "92-238"
+            ],
+            "measurements": 9,
+            "out_of_domain": {
+                "deformed": 9
+            },
+            "targets": [
+                "Th-232",
+                "U-0",
+                "U-238"
+            ],
+            "types": [
+                "CS"
+            ],
+            "units": [
+                "b"
+            ]
+        },
+        "proton_reaction_inverse": {
+            "composition_kinds": {
+                "isotopic": 39
+            },
+            "core_records": 0,
+            "curation_status": {
+                "use": 39
+            },
+            "data_points": 69,
+            "default_use": {
+                "True": 39
+            },
+            "entries": [
+                "E2018",
+                "E2174",
+                "E2350",
+                "E2437",
+                "E2474",
+                "E2616",
+                "E2669",
+                "E2707",
+                "E2710",
+                "E2720",
+                "E2794",
+                "O1011"
+            ],
+            "groups": 12,
+            "isotopes_in_samples": [
+                "3-9",
+                "3-11",
+                "4-9",
+                "4-10",
+                "4-11",
+                "4-14",
+                "5-13",
+                "5-14",
+                "5-15",
+                "5-17",
+                "6-15",
+                "6-16",
+                "6-19",
+                "6-20",
+                "6-22",
+                "9-17",
+                "9-21",
+                "9-22",
+                "9-23",
+                "9-24",
+                "10-17",
+                "10-23",
+                "10-24",
+                "10-25",
+                "10-26",
+                "11-25",
+                "11-26",
+                "11-27",
+                "11-28",
+                "11-29",
+                "12-29",
+                "12-30",
+                "12-31",
+                "12-32",
+                "54-136"
+            ],
+            "measurements": 39,
+            "out_of_domain": {
+                "inverse-kinematics": 39
+            },
+            "targets": [
+                "B-13",
+                "B-14",
+                "B-15",
+                "B-17",
+                "Be-10",
+                "Be-11",
+                "Be-14",
+                "Be-9",
+                "C-15",
+                "C-16",
+                "C-19",
+                "C-20",
+                "C-22",
+                "F-17",
+                "F-21",
+                "F-22",
+                "F-23",
+                "F-24",
+                "Li-11",
+                "Li-9",
+                "Mg-29",
+                "Mg-30",
+                "Mg-31",
+                "Mg-32",
+                "Na-25",
+                "Na-26",
+                "Na-27",
+                "Na-28",
+                "Na-29",
+                "Ne-17",
+                "Ne-23",
+                "Ne-24",
+                "Ne-25",
+                "Ne-26",
+                "Xe-136"
+            ],
+            "types": [
+                "CS"
+            ],
+            "units": [
+                "b"
+            ]
+        }
+    }
+}

@@ -6,9 +6,9 @@ EXFOR X4-2025-12-31; exfor_tools 1.4.dev7+gecb8ac72e (from /mnt/ffs24/home/beyer
 
 | target | nn | pp | nAy | pAy | pn | σtot | σR |
 |---|---|---|---|---|---|---|---|
-| C_12 | 776/8719 | 297/5717 | 151/1211 | 89/2329 | — | — | — |
+| C_12 | 757/8427 | 297/5717 | 151/1211 | 89/2329 | — | — | — |
 | C_14 | — | 1/21 | — | 15/210 | 8/85 | — | — |
-| O_16 | 115/2050 | 223/2515 | 14/161 | 29/763 | — | — | — |
+| O_16 | 114/2040 | 223/2515 | 14/161 | 29/763 | — | — | — |
 | O_18 | 43/484 | 14/236 | — | — | — | — | — |
 | Ne_20 | 2/37 | 22/455 | — | 3/53 | — | — | — |
 | Mg_24 | 2/21 | 120/1973 | 1/10 | 114/1613 | — | — | — |
@@ -21,8 +21,8 @@ EXFOR X4-2025-12-31; exfor_tools 1.4.dev7+gecb8ac72e (from /mnt/ffs24/home/beyer
 
 elm_light/elastic_diff_xs
   targets                12
-  measurements           4685
-  data points            49254
+  measurements           4665
+  data points            48952
   excluded
     dXS/dA O0553: ratio to Rutherford does not go to 1 at low angle
     dXS/dRuth E0120: no uncertainties
@@ -216,6 +216,23 @@ elm_light/elastic_diff_xs
     21043002: one or more uncertainties below the dXS/dA floor 1e-09
     21043002: one or more uncertainties below the dXS/dA floor 1e-09
     21043002: one or more uncertainties below the dXS/dA floor 1e-09
+    21984054: superseded in EXFOR (STATUS SPSDD, superseded by 22188045): dropped (review F item 3, elm_integral.DROP_SPSDD)
+    21984054: superseded in EXFOR (STATUS SPSDD, superseded by 22188045): dropped (review F item 3, elm_integral.DROP_SPSDD)
+    22160002: superseded in EXFOR (STATUS SPSDD, superseded by 22160005): dropped (review F item 3, elm_integral.DROP_SPSDD)
+    20559003: superseded in EXFOR (STATUS SPSDD, superseded by 22544002): dropped (review F item 3, elm_integral.DROP_SPSDD)
+    20559003: superseded in EXFOR (STATUS SPSDD, superseded by 22544002): dropped (review F item 3, elm_integral.DROP_SPSDD)
+    20559003: superseded in EXFOR (STATUS SPSDD, superseded by 22544002): dropped (review F item 3, elm_integral.DROP_SPSDD)
+    20559003: superseded in EXFOR (STATUS SPSDD, superseded by 22544002): dropped (review F item 3, elm_integral.DROP_SPSDD)
+    20559003: superseded in EXFOR (STATUS SPSDD, superseded by 22544002): dropped (review F item 3, elm_integral.DROP_SPSDD)
+    20559003: superseded in EXFOR (STATUS SPSDD, superseded by 22544002): dropped (review F item 3, elm_integral.DROP_SPSDD)
+    20559003: superseded in EXFOR (STATUS SPSDD, superseded by 22544002): dropped (review F item 3, elm_integral.DROP_SPSDD)
+    20559003: superseded in EXFOR (STATUS SPSDD, superseded by 22544002): dropped (review F item 3, elm_integral.DROP_SPSDD)
+    20559003: superseded in EXFOR (STATUS SPSDD, superseded by 22544002): dropped (review F item 3, elm_integral.DROP_SPSDD)
+    20559003: superseded in EXFOR (STATUS SPSDD, superseded by 22544002): dropped (review F item 3, elm_integral.DROP_SPSDD)
+    20559003: superseded in EXFOR (STATUS SPSDD, superseded by 22544002): dropped (review F item 3, elm_integral.DROP_SPSDD)
+    20559003: superseded in EXFOR (STATUS SPSDD, superseded by 22544002): dropped (review F item 3, elm_integral.DROP_SPSDD)
+    20559003: superseded in EXFOR (STATUS SPSDD, superseded by 22544002): dropped (review F item 3, elm_integral.DROP_SPSDD)
+    20559003: superseded in EXFOR (STATUS SPSDD, superseded by 22544002): dropped (review F item 3, elm_integral.DROP_SPSDD)
     20710002: one or more uncertainties below the dXS/dA floor 1e-09
     20710002: one or more uncertainties below the dXS/dA floor 1e-09
     22098003: one or more uncertainties below the dXS/dA floor 1e-09
@@ -232,13 +249,16 @@ elm_light/elastic_diff_xs
     14205006: one or more uncertainties below the dXS/dA floor 1e-09
     14205007: one or more uncertainties below the dXS/dA floor 1e-09
     20163005: one or more uncertainties below the dXS/dA floor 1e-09
+    21984089: superseded in EXFOR (STATUS SPSDD, superseded by 22157033): dropped (review F item 3, elm_integral.DROP_SPSDD)
     20907009: one or more uncertainties below the dXS/dA floor 1e-09
     20907023: one or more uncertainties below the dXS/dA floor 1e-09
     20599015: one or more uncertainties below the dXS/dA floor 1e-09
     21773022: one or more uncertainties below the dXS/dA floor 1e-09
     22701008: one or more uncertainties below the dXS/dA floor 1e-09
+    11287006: superseded in EXFOR (STATUS SPSDD, superseded by 11287003): dropped (review F item 3, elm_integral.DROP_SPSDD)
     11319002: one or more uncertainties below the dXS/dA floor 1e-09
     40711002: one or more uncertainties below the dXS/dA floor 1e-09
+    11286004: superseded in EXFOR (STATUS SPSDD, superseded by 11286003): dropped (review F item 3, elm_integral.DROP_SPSDD)
     20286002: one or more uncertainties below the dXS/dA floor 1e-09
     20286002: one or more uncertainties below the dXS/dA floor 1e-09
     20286002: one or more uncertainties below the dXS/dA floor 1e-09
@@ -1365,7 +1385,7 @@ elm_light/charge_exchange
 
 ## same target/projectile/sector/energy, different EXFOR entries
 
-  (9041 further pairs judged distinct: elm_light.near_duplicates)
+  (8953 further pairs judged distinct: elm_light.near_duplicates)
 
 ## (p,n) records whose final state is not tabulated within 50 keV of the IAS
 
@@ -1378,4 +1398,4 @@ elm_light/charge_exchange
 
   none
 
-5204 records; 0 likely-duplicate pairs to review
+5184 records; 0 likely-duplicate pairs to review

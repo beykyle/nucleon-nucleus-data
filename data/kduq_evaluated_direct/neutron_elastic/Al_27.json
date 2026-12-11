@@ -3970,6 +3970,7 @@
             "derived from the kduq corpus",
             "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)",
             "derived from the kduq_evaluated corpus"
-        ]
+        ],
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (Phil. Mag. 1,1003) no statement; cosines invert to round lab 15,12.5,10,8,7,6,5,4 (10/12). [EXFOR text]"
     }
 ]

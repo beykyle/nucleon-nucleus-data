@@ -89,6 +89,25 @@
                     "reason": "not in 28Si-sigtot-evaluation-2026-12-10"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "10012",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 171,
+                    "10-30": 140
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -196,6 +215,25 @@
                     "reason": "not in 28Si-sigtot-evaluation-2026-12-10"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "10047",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 209,
+                    "10-30": 34
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -301,6 +339,25 @@
                     "reason": "Schwartz et al. 1971 (NBS): +0.6 %"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": true,
+            "core_reason": "28Si-sigtot-evaluation-2026-12-10 member: Schwartz et al. 1971 (NBS): +0.6 %",
+            "group": "10070",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 1269,
+                    "10-30": 266
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -391,6 +448,25 @@
                     "reason": "not in 28Si-sigtot-evaluation-2026-12-10"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "10230",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "light",
+                "energy_bands": {
+                    "10-30": 1,
+                    "30-80": 6
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": []
         }
     },
     {
@@ -496,6 +572,26 @@
                     "reason": "not in 28Si-sigtot-evaluation-2026-12-10"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "10377",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 750,
+                    "10-30": 226,
+                    "30-80": 65
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -589,6 +685,25 @@
                     "reason": "not in 28Si-sigtot-evaluation-2026-12-10"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11060",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 2,
+                    "10-30": 5
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
         }
     },
     {
@@ -681,6 +796,24 @@
                     "reason": "not in 28Si-sigtot-evaluation-2026-12-10"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11068",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "light",
+                "energy_bands": {
+                    "10-30": 1
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
         }
     },
     {
@@ -771,6 +904,24 @@
                     "reason": "not in 28Si-sigtot-evaluation-2026-12-10"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11088",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "light",
+                "energy_bands": {
+                    ">80": 4
+                },
+                "energy_band_majority": ">80"
+            },
+            "flags": []
         }
     },
     {
@@ -864,6 +1015,24 @@
                     "reason": "not in 28Si-sigtot-evaluation-2026-12-10"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11108",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "light",
+                "energy_bands": {
+                    "10-30": 4
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
         }
     },
     {
@@ -970,6 +1139,24 @@
                     "reason": "not in 28Si-sigtot-evaluation-2026-12-10"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11136",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 1
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -1064,6 +1251,25 @@
                     "reason": "not in 28Si-sigtot-evaluation-2026-12-10"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "11497",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 278,
+                    "10-30": 228
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -1156,6 +1362,24 @@
                     "reason": "not in 28Si-sigtot-evaluation-2026-12-10"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "12524",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "light",
+                "energy_bands": {
+                    "10-30": 1
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
         }
     },
     {
@@ -1248,6 +1472,24 @@
                     "reason": "not in 28Si-sigtot-evaluation-2026-12-10"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "12524",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "light",
+                "energy_bands": {
+                    "10-30": 1
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
         }
     },
     {
@@ -1352,6 +1594,26 @@
                     "reason": "Larson et al. 1980 (ORELA): +1.4 % vs Finlay"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": true,
+            "core_reason": "28Si-sigtot-evaluation-2026-12-10 member: Larson et al. 1980 (ORELA): +1.4 % vs Finlay",
+            "group": "12882",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 453,
+                    "10-30": 153,
+                    "30-80": 79
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -1456,6 +1718,27 @@
                     "reason": "Finlay et al. 1993 (LANSCE/WNR): reference"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": true,
+            "core_reason": "28Si-sigtot-evaluation-2026-12-10 member: Finlay et al. 1993 (LANSCE/WNR): reference",
+            "group": "13569/Si_0",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 64,
+                    "10-30": 110,
+                    "30-80": 98,
+                    ">80": 132
+                },
+                "energy_band_majority": ">80"
+            },
+            "flags": []
         }
     },
     {
@@ -1560,6 +1843,25 @@
                     "reason": "Harvey et al. 1977 (ORELA): -0.1 %"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": true,
+            "core_reason": "28Si-sigtot-evaluation-2026-12-10 member: Harvey et al. 1977 (ORELA): -0.1 %",
+            "group": "13766002",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 3027,
+                    "10-30": 77
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": ["duplicate 14203002 (identical values) dropped; this one kept"]
         }
     },
     {
@@ -1665,6 +1967,25 @@
                 }
             },
             "default_use_e_range_MeV": [3.26, null]
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": true,
+            "core_reason": "28Si-sigtot-evaluation-2026-12-10 member: Harvey et al. 1977 (ORELA): +3.4 %",
+            "group": "13766003",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 3315,
+                    "10-30": 137
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": ["duplicate 14203003 (identical values) dropped; this one kept", "member outside +-3 % of Finlay: median local ratio 1.034 over 1234 common energies (5-20 MeV 1.034; eval_16o_28si.md); flagged, not dropped (Kyle 12-10)"]
         }
     },
     {
@@ -1760,6 +2081,24 @@
                     "reason": "not in 28Si-sigtot-evaluation-2026-12-10"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "excluded",
+            "reasons": ["Mishra et al. (natSi): digitised curve (STATUS CURVE) from a 1991 level-density paper; median 0.78 of its 15 overlapping sets above 5 MeV (review default d, 12-09)"],
+            "core": false,
+            "core_reason": null,
+            "group": "14170",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 16
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": ["isotope_coded_no_stated_composition: natural (Mishra et al., PRC 44, 2419 (1991), p. 2420: 'The sample used was natural silicon'); docs/S4_ISOTOPE_CODED_REPORT.md"]
         }
     },
     {
@@ -1853,6 +2192,24 @@
                     "reason": "not in 28Si-sigtot-evaluation-2026-12-10"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "20171",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 63
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -1942,6 +2299,24 @@
                     "reason": "not in 28Si-sigtot-evaluation-2026-12-10"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "20292",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 59
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -2034,6 +2409,24 @@
                     "reason": "not in 28Si-sigtot-evaluation-2026-12-10"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "20325",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "light",
+                "energy_bands": {
+                    "10-30": 22
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
         }
     },
     {
@@ -2127,6 +2520,24 @@
                     "reason": "not in 28Si-sigtot-evaluation-2026-12-10"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "20325",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "light",
+                "energy_bands": {
+                    "10-30": 5
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
         }
     },
     {
@@ -2235,6 +2646,24 @@
                     "reason": "not in 28Si-sigtot-evaluation-2026-12-10"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "20480",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 652
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -2339,6 +2768,26 @@
                     "reason": "not in 28Si-sigtot-evaluation-2026-12-10"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "20955",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 1818,
+                    "10-30": 547,
+                    "30-80": 22
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -2446,6 +2895,24 @@
                     "reason": "not in 28Si-sigtot-evaluation-2026-12-10"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "20973",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 63
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -2540,6 +3007,24 @@
                     "reason": "not in 28Si-sigtot-evaluation-2026-12-10"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "20978",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 122
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -2644,6 +3129,24 @@
                     "reason": "not in 28Si-sigtot-evaluation-2026-12-10"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "21042",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 98
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -2748,6 +3251,24 @@
                     "reason": "duplicate compilation of 22072010 (Weigmann 1987)"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "excluded",
+            "reasons": ["duplicate compilation of Weigmann et al. 1987 (PRC 36, 585; Geel, 0.07356 atoms/b): 99.3 % of its y values are identical to 22072010 (28Si evaluation member): dropped (review 12-10)"],
+            "core": false,
+            "core_reason": null,
+            "group": "22027",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 5522
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -2853,6 +3374,25 @@
                     "reason": "Weigmann et al. 1987 (Geel): -1.4 %"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": true,
+            "core_reason": "28Si-sigtot-evaluation-2026-12-10 member: Weigmann et al. 1987 (Geel): -1.4 %",
+            "group": "22072",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 4546,
+                    "10-30": 602
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": ["near-duplicate 22052003 (82 % identical values) dropped; this one kept"]
         }
     },
     {
@@ -2944,6 +3484,24 @@
                     "reason": "not in 28Si-sigtot-evaluation-2026-12-10"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "30113",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "light",
+                "energy_bands": {
+                    "10-30": 1
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
         }
     },
     {
@@ -3035,6 +3593,24 @@
                     "reason": "not in 28Si-sigtot-evaluation-2026-12-10"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "30149",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 1
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
         }
     },
     {
@@ -3127,6 +3703,24 @@
                     "reason": "not in 28Si-sigtot-evaluation-2026-12-10"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "31847",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "light",
+                "energy_bands": {
+                    "10-30": 1
+                },
+                "energy_band_majority": "10-30"
+            },
+            "flags": []
         }
     }
 ]

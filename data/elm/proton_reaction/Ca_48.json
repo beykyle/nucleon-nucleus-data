@@ -57,6 +57,25 @@
             "reasons": [],
             "flags": [],
             "evaluation_sets": {}
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0462",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "proton_reaction",
+                "a_tier": "Ca",
+                "energy_bands": {
+                    "10-30": 2,
+                    "30-80": 5
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": []
         }
     }
 ]

@@ -139,6 +139,25 @@
             "reasons": [],
             "flags": [],
             "evaluation_sets": {}
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0215",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "proton_reaction",
+                "a_tier": "light",
+                "energy_bands": {
+                    "10-30": 2,
+                    "30-80": 3
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": []
         }
     }
 ]

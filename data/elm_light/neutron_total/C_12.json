@@ -108,6 +108,25 @@
                     "reason": "not in the accepted 12C evaluation set"
                 }
             }
+        },
+        "curation": {
+            "version": 1,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "10884",
+            "group_kind": "norm_group",
+            "stratum": {
+                "sector": "neutron_total",
+                "a_tier": "12C",
+                "energy_bands": {
+                    "0-10": 1670,
+                    "10-30": 267
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": ["composition_corrected_by_authors: Auchampaugh et al. 1979, EXFOR 10884005 CORRECTION: 'Corrected for minor isotopic impurities in sample'"]
         }
     }
 ]
