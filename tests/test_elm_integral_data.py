@@ -8,7 +8,7 @@ import pytest
 from nn_corpora import elm_integral as D
 from nn_corpora import spec
 
-INTEGRAL = ("neutron_total", "proton_reaction", "proton_reaction_inverse", D.HOLDOUT_SECTOR)
+INTEGRAL = ("neutron_total", "proton_reaction", "proton_reaction_inverse")
 
 
 def records(sectors=INTEGRAL, corpora=spec.ELM_CORPORA):
@@ -19,20 +19,18 @@ def records(sectors=INTEGRAL, corpora=spec.ELM_CORPORA):
                     yield path, r
 
 
-pytestmark = pytest.mark.skipif(not (spec.DATA_DIR / "elm" / D.HOLDOUT_SECTOR).is_dir(),
+pytestmark = pytest.mark.skipif(not (spec.DATA_DIR / D.TEST_CORPUS / "neutron_total").is_dir(),
                                 reason="integral sectors not built")
 
 
 def test_every_record_has_a_selection_block():
     for path, r in records():
         sel = r["selection"]
-        assert sel["default_use"] in (True, False, "holdout_only"), path
+        assert sel["default_use"] in (True, False), path  # Kyle 12-10: no "holdout_only"
         if sel["default_use"] is not True:
             assert sel["reasons"], (path, r["EXFORAccessionNumber"])
         if r["composition"]["kind"] == "unknown" and D.EXCLUDE_UNKNOWN_COMPOSITION:
-            # review C (7): a hold-out shape-only set is not training either
-            assert sel["default_use"] is False or (r["EXFORAccessionNumber"] in D.HOLDOUT_SHAPE_ONLY
-                                                   and sel["default_use"] == "holdout_only")
+            assert sel["default_use"] is False
 
 
 def test_flagged_keys_match_records_and_carry_the_flag():
@@ -77,8 +75,10 @@ def test_12c_evaluation_set():
             assert D.EVAL_12C not in r["selection"]["evaluation_sets"]
 
 
-def test_actinide_holdout():
-    recs = list(records((D.HOLDOUT_SECTOR,), ("elm",)))
+def test_actinide_sigtot_in_elm_test():
+    """Kyle 12-10: the deformed actinides are elm_test/neutron_total (out_of_domain "deformed"), not an elm sector."""
+    assert not (spec.DATA_DIR / "elm" / D.HOLDOUT_SECTOR).exists()
+    recs = list(records(("neutron_total",), (D.TEST_CORPUS,)))
     assert {p.stem for p, _ in recs} <= {"Th_232", "U_238", "U_0"} and {"Th_232", "U_238"} <= {p.stem for p, _ in recs}
     subs = {r["EXFORAccessionNumber"] for _, r in recs}
     assert set(D.HOLDOUT_REFERENCE.values()) <= subs and {"13753029", "13753030"} <= subs
@@ -86,12 +86,13 @@ def test_actinide_holdout():
     for _, r in recs:
         x = np.asarray(r["data"]["x"])
         assert x.min() >= D.HOLDOUT_E_MIN and x.max() <= D.E_MAX
-        assert r["selection"]["default_use"] == "holdout_only"
+        assert r["selection"]["default_use"] in (True, False) and r["out_of_domain"] == "deformed"
+        assert r["corpus"] == D.TEST_CORPUS and r["sector"] == "neutron_total"
         # review B item 12: the neutron_total region keys
         assert {"low_energy_limit_MeV", "smooth_min_MeV", "limit_reason", "limit_details"} <= set(r["regions"])
     assert not set(D.HOLDOUT_EXCLUDED) & subs
-    # never in the training sectors
-    for _, r in records(("neutron_total",), ("elm",)):
+    # never in elm / elm_light
+    for _, r in records(("neutron_total",), ("elm", "elm_light")):
         assert r["target"] not in ("Th-232", "U-238", "Th-0", "U-0")
 
 
@@ -107,7 +108,9 @@ def test_angular_selection_keys_match_records():
                     have.add((s, r["EXFORAccessionNumber"], r.get("energy")))
     for sector, sub, energy, action, why in D.ANGULAR_SELECTION:
         assert why
-        if action == "add_holdout":
+        assert action in ("drop", "flag", "elm_test:odd-A"), action  # Kyle 12-10: no "add_holdout"
+        if action.startswith("elm_test:"):
+            assert D.ANGULAR_OUT_OF_DOMAIN[sub] == action.split(":")[1] and "elm_test" in why
             assert any(k[1] == sub for k in errors.entry_data_sets(sub[:5])), sub
             continue
         assert any(s == sector and r == sub and (energy is None or abs(e - energy) < 1e-6)
@@ -122,7 +125,7 @@ def test_known_compositions_are_used_and_weights_resolve():
     for path, r in records(("neutron_total", "proton_reaction")):
         kind = r["composition"]["kind"]
         if kind == "unknown":
-            assert r["selection"]["default_use"] is False or r["EXFORAccessionNumber"] in D.HOLDOUT_SHAPE_ONLY
+            assert r["selection"]["default_use"] is False
             continue
         if r["selection"]["default_use"] is True:
             w = C.weights(r, min_fraction=D.CALIBRATION_MIN_FRACTION, remainder=D.CALIBRATION_REMAINDER)
@@ -137,7 +140,7 @@ def test_pn_high_energy_records_match_exfor():
     from nn_corpora import errors
 
     for sector, sub, energy, action, ex, why in D.PN_HIGH_ENERGY:
-        assert why and action in ("add_candidate", "add_holdout", "needs_paper")
+        assert why and action in ("add_candidate", "needs_paper")  # Kyle 12-10: no "add_holdout"
         (ds,) = [v for k, v in errors.entry_data_sets(sub[:5]).items() if k[1] == sub]
         labels = list(ds.labels)
         en = labels.index("EN")
@@ -190,8 +193,8 @@ def test_pruitt_energy_systematic_and_run_configuration():
 
 def test_review_c_interim_switches():
     """Review C: 208Pb low energies not used by default (now the E_low table, 1.28 MeV); Pruitt water samples in
-    training (Kyle 12-10, D); Harvey 13766 groups per subentry; Finlay 13569012 hold-out shape-only at 3 %; 13569010
-    caveat flagged."""
+    training (Kyle 12-10, D); Harvey 13766 groups per subentry; Finlay 13569012 excluded (renormalised, composition
+    unknown; Kyle 12-10: was hold-out shape-only), 3 % normalisation; 13569010 caveat flagged."""
     lo = D.E_LOW_TABLE[(208, 82)][0]
     for p, r in records(("neutron_total",), ("elm",)):
         sub = r["EXFORAccessionNumber"]
@@ -200,7 +203,9 @@ def test_review_c_interim_switches():
         if sub.startswith("13766"):
             assert r["norm_group"] == sub
         if sub == "13569012":
-            assert r["selection"]["default_use"] == "holdout_only" and r["selection"]["shape_only"]
+            assert r["selection"]["default_use"] is False and "shape_only" not in r["selection"]
+            assert D.QUALITY_EXCLUDED["13569012"] in r["selection"]["reasons"]
+            assert r["curation"]["status"] == "excluded"
             assert r["data"]["systematic_normalization_error"] == 0.03
     for p, r in records(("neutron_total",), ("elm_light",)):
         sub = r["EXFORAccessionNumber"]
@@ -230,13 +235,13 @@ def test_kyle_1210_late_decisions_in_the_written_data():
     """Kyle 12-10 (late): natural targets in X_0 files (C); Pruitt water in training with the 5 % water group (D);
     zero-mean drift modes for Pruitt run configurations and the LANSCE analog family (E); thickness metadata and
     thin-sample preference (F); the per-set low-energy systematic of Harvey 13732002 (H)."""
-    for path, r in records(("neutron_total", "proton_reaction", D.HOLDOUT_SECTOR)):
+    for path, r in records(("neutron_total", "proton_reaction")):
         if r["target"].endswith("-0"):
             assert path.stem.endswith("_0"), path
         if r["composition"]["kind"] == "natural" and r["target"] not in ("Th-232",):
             assert r["target"].endswith("-0"), (path, r["EXFORAccessionNumber"])
     groups = {}
-    for path, r in records(("neutron_total", D.HOLDOUT_SECTOR)):
+    for path, r in records(("neutron_total",)):
         sub = r["EXFORAccessionNumber"]
         assert "sample_thickness" in r and "source" in r["sample_thickness"], (path, sub)
         for c in r["normalization_components"]:
@@ -338,7 +343,7 @@ def test_review_1210_rebuild_in_the_written_data():
             for path in sorted((spec.DATA_DIR / c / s).glob("*.json")):
                 for r in json.loads(path.read_text()):
                     sub = r["EXFORAccessionNumber"]
-                    if sub in elm_light.LAB_FRAME_HOLDOUT:
+                    if sub in elm_light.LAB_FRAME_EXCLUDED:
                         assert r["selection"]["default_use"] is False
                         n += 1
                     if sub.startswith("20007") or sub == "22075177":  # returned after the lab-frame fix (12-10)

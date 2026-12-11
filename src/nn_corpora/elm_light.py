@@ -633,8 +633,9 @@ def near_duplicates(records) -> list[tuple[str, str]]:
 #: to default-use sets of the same target at the same energy) Kyle's rule "if sane, return them to default use":
 #: 20007002-032 (12C n 0.5-2 MeV; vs 10394002 / 14784003 / 11214010 / 11269002 the cos-theta slope of the log ratio
 #: falls from ~+0.25 to ~+0.1, scatter from ~15 % to ~6 %) and 22075177 (12C n 14.1 MeV; median slope +0.33 -> +0.16)
-#: are returned. Still held out (not frame related, or not checkable):
-LAB_FRAME_HOLDOUT: dict[str, str] = {
+#: are returned. Still excluded (Kyle 12-10 design: a quality status, never "hold-out"; not frame related, or not
+#: checkable):
+LAB_FRAME_EXCLUDED: dict[str, str] = {
     "22075202": ("28Si n elastic 14.1 MeV (newly readable with the x4i3 fix): after the lab-frame fix it still "
                  "scatters by ~50 % (log ratio sd 0.55) and sits 20-35 % below the other 14 MeV 28Si sets; set quality, "
                  "not the frame"),
@@ -644,11 +645,11 @@ LAB_FRAME_HOLDOUT: dict[str, str] = {
 }
 
 
-def mark_lab_frame_holdout(records) -> None:
-    """selection.default_use False for LAB_FRAME_HOLDOUT records (the reader filters on it)."""
+def mark_lab_frame_excluded(records) -> None:
+    """selection.default_use False (curation status "excluded") for LAB_FRAME_EXCLUDED records."""
     for r in records:
         p = r.payload if hasattr(r, "payload") else r
-        why = LAB_FRAME_HOLDOUT.get(p.get("EXFORAccessionNumber"))
+        why = LAB_FRAME_EXCLUDED.get(p.get("EXFORAccessionNumber"))
         if why:
             p["selection"] = {"default_use": False, "reasons": [
-                f"{why} (review 12-10)"], "flags": []}
+                f"excluded: {why} (review 12-10)"], "flags": []}

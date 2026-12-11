@@ -158,7 +158,8 @@ def test_inverse_kinematics_energies(inverse):
     np.testing.assert_allclose(p["data"]["energy_per_nucleon"], en[keep])
     np.testing.assert_allclose(p["data"]["x"], ic.equivalent_proton_energy(en[keep], 17, 9))
     assert p["inverse_kinematics"] and p["nucleus"] == "F-17" and p["measured_quantity"] == "sigma_R"
-    assert p["corpus"] == "elm_light" and p["sector"] == "proton_reaction_inverse"
+    assert p["corpus"] == "elm_test" and p["sector"] == "proton_reaction_inverse"  # Kyle 12-10: out of domain
+    assert p["out_of_domain"] == "inverse-kinematics" and p["out_of_domain_reason"]
     assert np.all(np.asarray(p["data"]["x"]) > en[keep])  # m_p > M/A for 17F
 
 

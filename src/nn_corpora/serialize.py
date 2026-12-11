@@ -40,7 +40,6 @@ EXPECTED_TYPES = {
     "proton_ay": {"APower"},
     "proton_reaction": {"CS"},
     "proton_reaction_inverse": {"CS"},
-    "neutron_total_holdout": {"CS"},
     # ELM sectors
     "elastic_diff_xs": {"ECS", "ECS_Rutherford"},
     "elastic_ay": {"APower"},
@@ -56,7 +55,6 @@ EXPECTED_UNITS = {
     "proton_ay": {"no-dim"},
     "proton_reaction": {"b"},
     "proton_reaction_inverse": {"b"},
-    "neutron_total_holdout": {"b"},
     "elastic_diff_xs": {"b/sr", "no-dim"},
     "elastic_ay": {"no-dim"},
     "charge_exchange": {"b/sr"},
@@ -107,6 +105,9 @@ def to_record(
     payload["target"] = get_exfor_particle_symbol(*target)
     notes = getattr(measurement, "notes", None) or []
     payload["notes"] = list(notes) if isinstance(notes, list) else [notes]
+    unresolved = getattr(measurement, "value_frame_unresolved", None)
+    if unresolved:  # review F: the value frame could not be resolved; taken as CM (frames.unresolved_reason)
+        payload["value_frame_unresolved"] = unresolved
     bound = getattr(measurement, "summed_excitation_max_mev", None)
     if bound is not None:
         payload["summed_excitation_max_MeV"] = bound
@@ -129,8 +130,11 @@ def write_sector(
     """
     from . import author_errors, elm_evaluation
 
+    from . import annotate
+
     records = author_errors.apply(records, corpus, sector)
     records = elm_evaluation.apply(records, corpus, sector)  # ELM only: excluded targets, relative error floor
+    annotate.apply(records, corpus, sector)  # ELM family: the curation block (quality, core, group, stratum)
     out = data_dir / corpus / sector
     out.mkdir(parents=True, exist_ok=True)
 
@@ -157,7 +161,7 @@ def write_sector(
 #: sectors written with each list of numbers (or strings) on one line: the angle-integrated sectors hold up to tens of
 #: thousands of points per record (stage-4 D-5: sigma_tot down to the resolved-resonance limit), where one number per
 #: line would multiply the file size; same JSON, same records
-COMPACT_SECTORS = {"neutron_total", "proton_reaction", "proton_reaction_inverse", "neutron_total_holdout"}
+COMPACT_SECTORS = {"neutron_total", "proton_reaction", "proton_reaction_inverse"}
 
 
 def dumps_compact_arrays(obj) -> str:

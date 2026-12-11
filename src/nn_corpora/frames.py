@@ -45,11 +45,26 @@ VALUE_FRAME: dict[str, tuple[str, str]] = {
 ANGLE_FRAME: dict[str, tuple[str, str]] = {
     s: ("CM", "the angles are the CM images of the paper's 2.5-deg lab grid (PRC 10, 307: 'in 2.5 deg steps between "
               "15 and 167.5 deg (lab)'); EXFOR codes them lab ANG") for s in ("O0287012", "O0287016")}
+#: review F item 2: the other Clark-collection sets O0287011 / 013 / 014 / 015 / 017 (21-47.3 MeV) are coded the same
+#: way; their angles invert (relativistic CM -> lab) onto the 2.5-deg lab grid within 0.063 deg at every point but one
+#: (O0287011 63.92 deg CM, lab 63.67: off-grid in both frames). Value frame CM as for 012 / 016 (frame_verdicts.tsv)
+CLARK_ALL = ("O0287011", "O0287012", "O0287013", "O0287014", "O0287015", "O0287016", "O0287017")
+ANGLE_FRAME.update({s: ANGLE_FRAME["O0287012"] for s in CLARK_ALL})
 
 #: frame assumed for values coded DATA (lab) whose angles are coded CM, where VALUE_FRAME has no verdict
 AMBIGUOUS_DATA_WITH_CM_ANGLES = "CM"
 
 INVARIANT_QUANTITIES = ("dXS/dRuth", "Ay")
+
+
+def unresolved_reason(subentry: str, why: str) -> str:
+    """The ``value_frame_unresolved`` flag of a record whose value frame neither EXFOR nor the paper / entry-text check
+    resolves (review F: kept as CM, flagged, a calibration may test its sensitivity)."""
+    v = _verdicts().get(str(subentry)[:8])
+    base = f"value frame unresolved, taken as {AMBIGUOUS_DATA_WITH_CM_ANGLES}: {why}"
+    if v is None:
+        return base + " (no paper / entry-text verdict)"
+    return base + f"; check ({VERDICTS}): {v['confidence']} confidence, {v['evidence']} [{v['source']}]"
 
 
 def value_frame(measurement) -> tuple[str, str]:

@@ -1,0 +1,110 @@
+"""The ``curation`` block of every ELM-family record (Kyle 12-10, design: nnd curates and annotates; calibrations split).
+
+nnd does not assign a train / hold-out role. Each record of ``spec.ELM_CORPORA`` (elm, elm_light, elm_test) carries
+what a calibration needs to make any split itself (docs/RECORD_SCHEMA.md):
+
+``curation.status``
+    ``"use"`` or ``"excluded"``; ``curation.reasons`` lists why a record is excluded (empty when used). It mirrors
+    ``selection.default_use`` (True / False) where the record has a selection block (angle-integrated sectors and the
+    elm_light lab-frame exclusions); records without one are used. A used record may still be restricted to an energy
+    range (``selection.default_use_e_range_MeV``).
+``curation.core``, ``curation.core_reason``
+    ``elm_integral.CORE`` (criteria ``elm_integral.CORE_CRITERIA``): accurate, precise and/or uniquely covering.
+``curation.group``, ``curation.group_kind``
+    the split unit: the normalisation group (``norm_group``) where the record has one, else its EXFOR entry.
+``curation.stratum``
+    ``sector`` (the source sector: ``*_direct`` copies share it), ``a_tier`` (``A_TIERS`` / ``Z_TIERS``),
+    ``energy_bands`` covered (``E_BANDS``, with the point count in each) and ``energy_band_majority``.
+``curation.flags``
+    review flags a calibration may act on (``value_frame_unresolved``; the selection flags of integral records).
+
+Records of elm_test also carry ``out_of_domain`` (a key of ``elm_integral.OUT_OF_DOMAIN``) and its reason. The tiers
+and bands are the stage-4 split's (the B2 split tool ports them); the 12C tier is its own, and the Ni-Sr / Zr-Sn
+overlap at A = 90-99 is resolved by Z (Z >= 40 is Zr-Sn).
+"""
+from __future__ import annotations
+
+import numpy as np
+
+#: (name, A_min, A_max); 12C its own tier; Ni-Sr ends where Zr-Sn begins by Z (Z >= 40 is Zr-Sn)
+A_TIERS = (("12C", 12, 12), ("light", 1, 39), ("Ca", 40, 50), ("Ni-Sr", 51, 99), ("Zr-Sn", 90, 130),
+           ("heavy", 131, 260))
+#: natural element (A = 0): tier by Z
+Z_TIERS = (("12C", 6, 6), ("light", 1, 19), ("Ca", 20, 20), ("Ni-Sr", 21, 39), ("Zr-Sn", 40, 50), ("heavy", 51, 120))
+#: lab energy bands (MeV); for inverse kinematics the equal-velocity proton energy (the record's x)
+E_BANDS = ((0.0, 10.0), (10.0, 30.0), (30.0, 80.0), (80.0, 1e9))
+VERSION = 1
+
+
+def a_tier(A: int, Z: int) -> str:
+    if A == 0:
+        return next(n for n, lo, hi in Z_TIERS if lo <= Z <= hi)
+    if A == 12 and Z == 6:
+        return "12C"
+    for n, lo, hi in A_TIERS[1:]:
+        if lo <= A <= hi and not (n == "Ni-Sr" and Z >= 40):
+            return n
+    return "heavy"
+
+
+def e_band(e: float) -> str:
+    for lo, hi in E_BANDS:
+        if lo <= e < hi:
+            return f"{lo:g}-{hi:g}" if hi < 1e9 else f">{lo:g}"
+    return "?"
+
+
+def energies(p: dict) -> np.ndarray:
+    """One energy per point: the incident energy of an angular record, x of an energy distribution."""
+    if p.get("energy") is not None:
+        return np.full(len(p["data"]["x"]), float(p["energy"]))
+    return np.asarray(p["data"]["x"], float)
+
+
+def group_of(p: dict) -> tuple[str, str]:
+    """(group key, kind): the normalisation group, else the EXFOR entry."""
+    if p.get("norm_group"):
+        return str(p["norm_group"]), "norm_group"
+    return str(p["EXFORAccessionNumber"])[:5], "entry"
+
+
+def block(p: dict, sector: str, target: tuple[int, int]) -> dict:
+    from . import elm_integral as D
+
+    sel = p.get("selection")
+    use = True if sel is None else sel.get("default_use", True)
+    if use not in (True, False):
+        raise ValueError(f"{p['EXFORAccessionNumber']}: selection.default_use {use!r} (only True / False exist)")
+    counts: dict[str, int] = {}
+    for e in energies(p):
+        b = e_band(e)
+        counts[b] = counts.get(b, 0) + 1
+    order = [e_band(lo) for lo, _ in E_BANDS]
+    bands = {b: counts[b] for b in order if b in counts}
+    group, kind = group_of(p)
+    core = D.core_reason(p["EXFORAccessionNumber"])
+    flags = []
+    if p.get("value_frame_unresolved"):
+        flags.append(f"value_frame_unresolved: {p['value_frame_unresolved']}")
+    if sel:
+        flags += list(sel.get("flags") or [])
+    return {
+        "version": VERSION,
+        "status": "use" if use else "excluded",
+        "reasons": [] if use else list(sel.get("reasons") or ["not stated"]),
+        "core": core is not None, "core_reason": core,
+        "group": group, "group_kind": kind,
+        "stratum": {"sector": sector.removesuffix("_direct"), "a_tier": a_tier(*target),
+                    "energy_bands": bands, "energy_band_majority": max(bands, key=bands.get) if bands else None},
+        "flags": flags,
+    }
+
+
+def apply(records, corpus: str, sector: str) -> None:
+    """Set ``payload["curation"]`` on each serialize.Record of an ELM-family corpus (in place; idempotent)."""
+    from . import spec
+
+    if corpus not in spec.ELM_CORPORA:
+        return
+    for r in records:
+        r.payload["curation"] = block(r.payload, sector, tuple(r.target))

@@ -153,6 +153,41 @@ class TestFrames:
         assert m.x_units == "CM-degrees" and any("taken as CM" in n for n in m.notes)
         assert any("frame of the values checked" in n for n in m.notes)
 
+    @pytest.mark.parametrize("sub", ["O0287011", "O0287013", "O0287014", "O0287015", "O0287017"])
+    def test_clark_override_covers_every_clark_set(self, sub):
+        """Review F item 2: O0287011-017 are all CM angles coded lab: no second conversion, no Jacobian."""
+        from nn_corpora import frames
+
+        assert frames.ANGLE_FRAME[sub][0] == "CM" and frames.VALUE_FRAME[sub][0] == "CM"
+        m = FakeMeasurement([15.08, 90.4], [1.0, 0.5], x_units="LAB-degrees", y_frame="LAB", y_label="DATA")
+        m.subentry = sub
+        munge.to_cm_degrees(m, (208, 82), (1, 1))
+        np.testing.assert_array_equal(m.x, [15.08, 90.4])
+        np.testing.assert_array_equal(m.y, [1.0, 0.5])
+        assert not any("Jacobian" in n or "converted scattering angles" in n for n in m.notes)
+
+    def test_clark_angles_are_cm_images_of_the_lab_grid(self):
+        """Review F item 2: the CM -> lab images of the first Clark angles fall on the paper's 2.5-deg lab grid."""
+        for E, angles in ((21.0, [15.08, 20.11, 22.62]), (47.3, [15.04, 17.55, 20.06])):
+            lab = kin.cm_to_lab_angle(angles, kin.frame_transform((208, 82), (1, 1), E))
+            assert np.all(np.abs(lab - 2.5 * np.round(lab / 2.5)) < 0.05)
+        assert np.all(np.abs(np.array([17.60, 20.11, 22.62]) - [17.5, 20.0, 22.5]) > 0.1)  # the EXFOR angles are not
+
+    def test_unresolved_value_frame_is_kept_as_cm_and_flagged(self):
+        """Review F item 4: DATA with ANG-CM and no verdict: CM, unchanged values, flag value_frame_unresolved (with
+        the verdict table's evidence where it has a row)."""
+        from nn_corpora import frames, serialize
+
+        m = FakeMeasurement([30.0, 60.0], [1.0, 0.5], y_frame="LAB", y_label="DATA")
+        munge.to_cm_degrees(m, (12, 6), (1, 0))
+        np.testing.assert_array_equal(m.y, [1.0, 0.5])
+        assert m.value_frame_unresolved.startswith("value frame unresolved, taken as CM")
+        m.subentry = "12191011"
+        assert "low confidence" in frames.unresolved_reason("12191011", "x")
+        resolved = FakeMeasurement([30.0, 60.0], [1.0, 0.5])
+        munge.to_cm_degrees(resolved, (12, 6), (1, 0))
+        assert getattr(resolved, "value_frame_unresolved", None) is None
+
     def test_unknown_value_frame_is_rejected(self):
         m = FakeMeasurement([30.0], [1.0], x_units="LAB-degrees", y_frame=None, y_label=None)
         with pytest.raises(ValueError, match="frame of the values"):

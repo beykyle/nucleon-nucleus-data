@@ -91,6 +91,8 @@ def to_cm_degrees(measurement, target: tuple[int, int], projectile: tuple[int, i
     if not (lab_angles or lab_values):
         if "inconsistent" in why:
             note(measurement, why)
+            # review F: kept as CM, flagged (no hold-out); the paper / entry-text verdict where there is one
+            measurement.value_frame_unresolved = frames.unresolved_reason(sub, why)
         if frame == "CM":
             measurement.y_frame, measurement.y_label = "CM", None
         return

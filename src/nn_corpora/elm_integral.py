@@ -1403,3 +1403,117 @@ _ic("natural", "O0475002 O0732002", "carbon coded 12C, composition not stated: s
 for _s in ("14661014", "14661015"):
     FLAGGED[_s] = ("Pruitt run configuration not stated in the paper: own 9 % high-energy drift mode "
                    "14661/config_not_stated (review 12-10; for Kyle)")
+
+
+# ---------------------------------------------------------------------------
+# Kyle 12-10 (design): nnd curates and annotates; calibrations split. Review F (CURATION_REVIEW_F_20261210) fixes.
+# Every record of the ELM-family corpora carries a ``curation`` block (nn_corpora.annotate): quality status (use /
+# excluded with reasons), ``core`` with its reason, the split-ready group key and stratum. There is no train / hold-out
+# role in nnd: the split is the calibration's (B2 / elm split tool); the documented default for elm_test is never train.
+# ---------------------------------------------------------------------------
+
+#: the corpus for out-of-domain data (Kyle 12-10, refining the design): curated and evaluated exactly as elm /
+#: elm_light (same sectors, error treatment), written to data/elm_test with the reason per record (``out_of_domain``)
+TEST_CORPUS = "elm_test"
+#: out-of-domain reason -> why. A record leaves elm / elm_light for elm_test iff its reason is switched on in
+#: OUT_OF_DOMAIN_TO_TEST; "odd-A" is "not yet" (if the training domain extends to odd-A, switch it off and the sets
+#: move back)
+OUT_OF_DOMAIN: dict[str, str] = {
+    "deformed": "deformed actinide (232Th, 238U, natural U): a spherical optical model is not adequate (Kyle 12-09); "
+                "an extrapolation test",
+    "inverse-kinematics": "rare-isotope beam on hydrogen (inverse kinematics; decision 1): outside the stable targets "
+                          "the model is calibrated on; an extrapolation test",
+    "odd-A": "odd-A target: not yet in the model's domain (Kyle 12-10); returns to elm / elm_light if the training "
+             "domain extends to odd-A",
+}
+OUT_OF_DOMAIN_TO_TEST: dict[str, bool] = {"deformed": True, "inverse-kinematics": True, "odd-A": True}
+
+# -- Review F (1): EXFOR errors -----------------------------------------------------------------------------------------
+#: subentry -> reason: dropped from every evaluated corpus as an EXFOR compilation error (for the NRDC list,
+#: docs/EXFOR_ERRORS_FOR_NRDC.md). False keeps them
+DROP_EXFOR_ERRORS = True
+EXFOR_ERRORS: dict[str, str] = {
+    "T0108009": ("EXFOR energy error: EN 134.7 MeV, but the paper (Schwandt et al., PRC 26, 55 (1982)) gives the "
+                 "120Sn(p,p) data at 104 MeV; the values duplicate T0152006 (120Sn at 104 MeV, kept). Dropped (review F "
+                 "item 1; for the NRDC)"),
+}
+
+# -- Review F (3): EXFOR STATUS SPSDD (superseded) ----------------------------------------------------------------------
+#: drop every record whose subentry (or its entry's common subentry) carries EXFOR STATUS (SPSDD[,superseding]):
+#: superseded data must not be used next to the data that replace them. Applied to the ELM-family corpora
+#: (SPSDD_DROP_CORPORA) at query time (integral_curate.apply_exclusions) and at write time (author_errors.drop_reason);
+#: the reproduction corpora (kduq, chuq, test, sm3) keep the published selection (none of them holds an SPSDD subentry
+#: at 12-10). False keeps them
+DROP_SPSDD = True
+SPSDD_DROP_CORPORA = ("elm", "elm_light", "elm_test")
+#: the SPSDD subentries of the 12-10 corpora (scan of every corpus, build/s4/scripts_g/spsdd_scan.py), with the
+#: superseding subentry EXFOR names (None: not named) and whether that one is in the corpus; a test checks the rule
+#: drops each
+SPSDD_KNOWN: dict[str, tuple[str | None, bool]] = {
+    "11286004": ("11286003", True), "11287006": ("11287003", True), "21984054": ("22188045", True),
+    "21984089": ("22157033", True), "20302002": ("20302008", True), "20559003": ("22544002", False),
+    "22160002": ("22160005", False), "11256011": (None, False), "11256018": (None, False),
+}
+
+# -- quality: hold-out-for-quality designations become exclusions (Kyle 12-10 design) ----------------------------------
+#: subentry -> reason: excluded (selection.default_use False). Replaces HOLDOUT_SHAPE_ONLY (review C (7))
+QUALITY_EXCLUDED: dict[str, str] = {
+    "13569012": ("Finlay et al. 1993 90Zr (ZrO2): renormalised by -2.5 % to ENDF/B-VI by the authors and the "
+                 "enrichment is not stated (composition unknown): excluded (was hold-out, shape only; Kyle 12-10)"),
+}
+HOLDOUT_SHAPE_ONLY.clear()
+#: D-6 high-energy (p,n) recorded as "add_holdout" for having 2-4 points (C0132009-011): not a quality reason; they are
+#: candidates like the rest (a split may hold them out)
+PN_HIGH_ENERGY = tuple((sec, sub, e, "add_candidate" if act == "add_holdout" else act, ex,
+                        why.replace(": too few points to train, hold-out", ": 2 points (a split may hold it out)"))
+                       for sec, sub, e, act, ex, why in PN_HIGH_ENERGY)
+#: Hansen 197Au / 209Bi (p,n) IAS: odd-A, recorded for D-7 into elm_test (out_of_domain "odd-A")
+ANGULAR_SELECTION = tuple((sec, sub, e, "elm_test:odd-A" if act == "add_holdout" else act,
+                           why.replace("; odd-A; hold-out only.", "; odd-A: elm_test (out_of_domain 'odd-A').")
+                           .replace("(PAR,DA; IAS-NUMB=0); odd-A; hold-out only.",
+                                    "(PAR,DA; IAS-NUMB=0); odd-A: elm_test (out_of_domain 'odd-A')."))
+                          for sec, sub, e, act, why in ANGULAR_SELECTION)
+ANGULAR_OUT_OF_DOMAIN: dict[str, str] = {"T0112003": "odd-A", "T0112004": "odd-A"}
+
+# -- core (Kyle 12-10 design) -------------------------------------------------------------------------------------------
+#: a record is ``core`` if it is accurate (agrees with independent sets within its stated errors), precise (small,
+#: documented errors) and/or uniquely covers a region of the energy - A - Z space no other default-use set reaches.
+#: A calibration's split pins core records (with their groups) to training. Keys: subentry (8 characters) or entry (5);
+#: every entry has its reason. Status (use / excluded) is separate: an excluded core record is not used
+CORE_CRITERIA = ("accurate (agrees with independent sets within its stated errors), precise (small, documented "
+                 "errors), and/or uniquely covering a region of the energy - A - Z space (no other default-use set "
+                 "there)")
+CORE: dict[str, str] = {
+    "14269": "Shane et al. (sigma_tot): the only 48Ca sigma_tot above 10 MeV and 40Ca above 80 MeV (unique coverage; "
+             "review C anchor)",
+    "13735": "Carlton et al. (ORELA 208Pb sigma_tot): dense, precise, the low-energy 208Pb reference (Kyle 12-10 (I) "
+             "anchor)",
+    "13569010": "Finlay et al. 1993 40Ca sigma_tot (LANSCE): the 40Ca reference to 600 MeV, 3 % normalisation "
+                "(review C anchor)",
+    **{s: f"12C sigma_tot evaluation member ({EVAL_12C}): {note}" for s, (_, note) in EVAL_12C_MEMBERS.items()},
+    **{s: f"{spec_['name']} member: {note}" for spec_ in EVAL_SETS.values()
+       for s, (_, note) in spec_["members"].items()},
+}
+#: proposals for Kyle, NOT applied (each with its reason; switch on by moving into CORE)
+CORE_PROPOSED: dict[str, str] = {}
+
+
+def core_reason(subentry: str) -> str | None:
+    """Why a record of ``subentry`` is core, or None."""
+    return CORE.get(str(subentry)[:8]) or CORE.get(str(subentry)[:5])
+
+
+def drop_reason(subentry: str, corpus: str) -> str | None:
+    """Why a record of ``subentry`` is dropped from ``corpus`` by the review-F rules (EXFOR errors, SPSDD), or None."""
+    sub = str(subentry)[:8]
+    if DROP_EXFOR_ERRORS and sub in EXFOR_ERRORS:
+        return EXFOR_ERRORS[sub]
+    if DROP_SPSDD and corpus in SPSDD_DROP_CORPORA:
+        from . import x4text
+
+        sup, by = x4text.superseded(sub)
+        if sup:
+            return (f"superseded in EXFOR (STATUS SPSDD, "
+                    + (f"superseded by {by}" if by else "the superseding subentry not named") + "): dropped (review F "
+                    "item 3, elm_integral.DROP_SPSDD)")
+    return None

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Write the three angle-integrated ELM notebooks (notebooks/elm/{neutron_total,proton_reaction,
-proton_reaction_inverse}.ipynb) with one structure; execute them with
+"""Write the angle-integrated ELM notebooks (notebooks/elm/{neutron_total,proton_reaction}.ipynb and the out-of-domain
+notebooks/elm_test/{neutron_total,proton_reaction_inverse}.ipynb) with one structure; execute them with
 
     source scripts/setup_exfor_db.sh 2025
     uv run jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 notebooks/elm/<name>.ipynb
@@ -36,8 +36,9 @@ query). Up to 300 MeV. Compound elastic for `proton_reaction_direct`: `scripts/t
     "proton_reaction_inverse": """# ELM and ELM-light: proton reaction cross sections in inverse kinematics
 
 $\\sigma_R(p)$ measured with a rare-isotope beam on a hydrogen target (decision 1): de Vismes et al. (GANIL, O1011),
-the RIKEN/HIMAC B, Be, C, Li, Ne, F sets and 136Xe at 168 MeV/u. A separate sector, `proton_reaction_inverse`,
-hold-out / extrapolation by default. Each record keeps the beam energy per nucleon (`data.energy_per_nucleon`) and
+the RIKEN/HIMAC B, Be, C, Li, Ne, F sets and 136Xe at 168 MeV/u. Out of the model's domain (rare isotopes): written
+to the `elm_test` corpus, sector `proton_reaction_inverse`, `out_of_domain: "inverse-kinematics"` (Kyle 12-10; an
+extrapolation test, never training by default). Each record keeps the beam energy per nucleon (`data.energy_per_nucleon`) and
 uses the equal-velocity proton energy on the nucleus at rest as `x`; `measured_quantity` says whether the code is a
 reaction (sigma_R) or an interaction (sigma_I) cross section. Up to 300 MeV per nucleon.""",
 }
@@ -141,10 +142,11 @@ def cells(sector: str) -> list:
     return out
 
 
-HOLDOUT_INTRO = """# ELM: neutron total cross sections of 232Th and 238U (hold-out only)
+HOLDOUT_INTRO = """# ELM-test: neutron total cross sections of 232Th and 238U (out of domain: deformed)
 
-Deformed actinides, curated for hold-out / extrapolation tests only, never training (Kyle 12-09): sector
-`neutron_total_holdout` in `data/elm`. Reference: Lisowski et al. 2024 (EXFOR 14825; 232Th 14825002, 238U 14825005;
+Deformed actinides, outside the spherical model's domain (Kyle 12-09): curated as every sigma_tot set and written to
+the `elm_test` corpus, sector `neutron_total`, `out_of_domain: "deformed"` (Kyle 12-10; an extrapolation test, never
+training by default). Reference: Lisowski et al. 2024 (EXFOR 14825; 232Th 14825002, 238U 14825005;
 237Np and 235U of the same entry are not queried), with Abfalterer 2001 (13753) and any other dense set (>= 20
 points) whose median local ratio to the reference over their common energies is within 3 %. Window 10-300 MeV;
 the start is justified by the fluctuation analysis below (`elm_integral.HOLDOUT_E_MIN_REASON`). Per-entry
@@ -159,7 +161,7 @@ def holdout_cells() -> list:
             code("%matplotlib inline\nimport json\nfrom pathlib import Path\n\nimport numpy as np\n"
                  "from matplotlib import pyplot as plt\n\nfrom nn_corpora import elm_integral as D\n"
                  "from nn_corpora import fluctuation, integral_curate as ic, serialize, spec"),
-            md("## Fluctuations: where can the hold-out start?\n\nResidual fluctuation of the 5 %-of-E Lorentz "
+            md("## Fluctuations: where can the window start?\n\nResidual fluctuation of the 5 %-of-E Lorentz "
                "average about a smooth local reference, beyond statistics, for every dense set (>= 20 points "
                "between 1 and 300 MeV)."),
             code("for t in [(232, 90), (238, 92), (0, 92)]:\n"
@@ -179,10 +181,10 @@ def holdout_cells() -> list:
             code("n = ic.plot_records(result.records)\nassert n == len(result.records)\nprint(f'plotted all {n} "
                  "records')\nplt.show()"),
             md("## Write"),
-            code("out = serialize.write_sector(result.records, corpus='elm', sector=D.HOLDOUT_SECTOR, "
+            code("out = serialize.write_sector(result.records, corpus=D.TEST_CORPUS, sector='neutron_total', "
                  "bibtex=result.bibtex)\nprint(f'wrote {len(result.records)} records to {out}')\n"
                  "log = Path(spec.REPO_ROOT) / 'docs' / 'elm_integral'\nlog.mkdir(exist_ok=True)\n"
-                 "(log / f'{D.HOLDOUT_SECTOR}_log.json').write_text(json.dumps({k: getattr(result, k) for k in "
+                 "(log / 'elm_test_neutron_total_log.json').write_text(json.dumps({k: getattr(result, k) for k in "
                  "('screened', 'excluded', 'dropped', 'repaired', 'flagged')}, indent=1) + '\\n')")]
 
 
@@ -190,12 +192,13 @@ def main() -> None:
     nb = nbf.v4.new_notebook()
     nb.cells = holdout_cells()
     nb.metadata["kernelspec"] = {"display_name": "Python 3", "language": "python", "name": "python3"}
-    nbf.write(nb, ROOT / "notebooks" / "elm" / "neutron_total_holdout.ipynb")
+    (ROOT / "notebooks" / "elm_test").mkdir(exist_ok=True)
+    nbf.write(nb, ROOT / "notebooks" / "elm_test" / "neutron_total.ipynb")
     for sector in INTRO:
         nb = nbf.v4.new_notebook()
         nb.cells = cells(sector)
         nb.metadata["kernelspec"] = {"display_name": "Python 3", "language": "python", "name": "python3"}
-        path = ROOT / "notebooks" / "elm" / f"{sector}.ipynb"
+        path = ROOT / "notebooks" / ("elm_test" if sector == "proton_reaction_inverse" else "elm") / f"{sector}.ipynb"
         nbf.write(nb, path)
         print("wrote", path)
 

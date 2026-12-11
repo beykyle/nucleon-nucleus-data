@@ -97,3 +97,28 @@ def err_analys(subentry: str) -> dict[str, str]:
 def is_reader(label: str, descriptions: dict[str, str]) -> bool:
     """A data-point reader (digitisation) uncertainty column: ERR-DIG, or described as one in ERR-ANALYS."""
     return label == "ERR-DIG" or bool(READER.search(descriptions.get(label, "")))
+
+
+#: EXFOR STATUS code for superseded data: ``(SPSDD)`` or ``(SPSDD,<superseding subentry>)`` (LEXFOR, STATUS)
+_SPSDD = re.compile(r"\(SPSDD(?:,\s*([A-Z0-9]+))?\)")
+
+
+def spsdd_in(status_lines) -> tuple[bool, str | None]:
+    """(superseded?, superseding subentry or None) from the lines of a STATUS keyword."""
+    m = _SPSDD.search(" ".join(status_lines))
+    return (False, None) if m is None else (True, m.group(1))
+
+
+def superseded(subentry: str) -> tuple[bool, str | None]:
+    """Whether EXFOR marks ``subentry`` superseded (STATUS SPSDD in its own BIB or the entry's common subentry 001),
+    and the superseding subentry when EXFOR names it. An entry missing from the database reads as not superseded."""
+    entry = subentry[:5]
+    try:
+        subs = subentries(entry)
+    except FileNotFoundError:
+        return False, None
+    for sub in (subentry[:8], f"{entry}001"):
+        hit = spsdd_in(bib_lines(subs.get(sub, ())).get("STATUS", []))
+        if hit[0]:
+            return hit
+    return False, None

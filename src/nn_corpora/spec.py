@@ -277,8 +277,9 @@ ELM_EX_IAS: dict[tuple[int, int], float] = {
 }
 ELM_IAS_WINDOW = 0.3
 #: corpora curated and evaluated the ELM way (elm_curate, author errors, elm_evaluation, TALYS compound elastic):
-#: ELM (A >= 40) and ELM-light (even-even 12 <= A <= 40, below)
-ELM_CORPORA = ("elm", "elm_light")
+#: ELM (A >= 40), ELM-light (even-even 12 <= A <= 40, below) and ELM-test (out-of-domain data curated the same way:
+#: deformed actinide sigma_tot, inverse-kinematics rare isotopes, odd-A; elm_integral.OUT_OF_DOMAIN, Kyle 12-10)
+ELM_CORPORA = ("elm", "elm_light", "elm_test")
 
 
 # ---------------------------------------------------------------------------

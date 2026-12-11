@@ -561,6 +561,8 @@ def apply_exclusions(result: IntegralResult) -> None:
                 break
         if why is None and s.kinematics == "forward":
             why = D.excluded_target(s.nucleus)
+        if why is None:  # review F: EXFOR errors and EXFOR STATUS SPSDD, before any selection sees the set
+            why = D.drop_reason(s.subentry, D.TEST_CORPUS if s.kinematics == "inverse" else D.corpus_of(s.nucleus))
         if why is not None:
             result.excluded.append(f"{s.key} ({_label(s.nucleus)}): {why}")
         else:
@@ -1465,6 +1467,8 @@ def _record(s: IntegralSet, limits: dict | None = None) -> serialize.Record:
         kind, val, _ = D.AUTHOR_BIN_WIDTH[s.entry]
         data["bin_width"] = _list(val * s.x if kind == "relative" else np.full(s.n, val))
     corpus = D.corpus_of(s.file_target)
+    out_of_domain = "inverse-kinematics" if s.kinematics == "inverse" else (
+        "deformed" if sector == D.HOLDOUT_SECTOR else None)
     payload = {
         "type": "CS", "EXFORAccessionNumber": s.subentry, "source": s.citation, "x_units": "MeV", "y_units": "b",
         "data": data, "corpus": corpus, "sector": sector, "projectile": projectile,
@@ -1523,6 +1527,10 @@ def _record(s: IntegralSet, limits: dict | None = None) -> serialize.Record:
                                                                    " (thickness not stated: tau = ln 2 assumed)")), **ss})
     if s.natural_target:
         payload["natural_target"] = True
+    if out_of_domain and D.OUT_OF_DOMAIN_TO_TEST[out_of_domain]:  # Kyle 12-10: out-of-domain data in elm_test
+        payload["corpus"] = D.TEST_CORPUS
+        payload["out_of_domain"] = out_of_domain
+        payload["out_of_domain_reason"] = D.OUT_OF_DOMAIN[out_of_domain]
     if s.kinematics == "inverse":
         process = s.reaction.split(",")[-1]
         payload["inverse_kinematics"] = True
@@ -1737,12 +1745,8 @@ def apply_selection(records) -> list[str]:
         sub = p["EXFORAccessionNumber"]
         key = sub + (f"#{p['pointer']}" if p.get("pointer") else "")
         sel = {"default_use": True, "reasons": [], "flags": [], "evaluation_sets": {}}
-        if p["sector"] == D.HOLDOUT_SECTOR:
-            sel["default_use"] = "holdout_only"
-            sel["reasons"].append("deformed actinide: hold-out / extrapolation only, never training (Kyle 12-09)")
-        elif p["sector"] == "proton_reaction_inverse":
-            sel["default_use"] = "holdout_only"
-            sel["reasons"].append("inverse kinematics: hold-out / extrapolation by default (decision 1)")
+        # out-of-domain records (elm_test) carry payload["out_of_domain"]; their selection is the same quality status
+        # as any other record's (Kyle 12-10: no hold-out-only value)
         if p["composition"]["kind"] == "unknown" and D.EXCLUDE_UNKNOWN_COMPOSITION:
             sel["default_use"] = False
             sel["reasons"].append("composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)")
@@ -1779,10 +1783,10 @@ def apply_selection(records) -> list[str]:
                 hi = min(x for x in (hi, old[1]) if x is not None) if (hi is not None or old[1] is not None) else None
             sel["default_use_e_range_MeV"] = [lo, hi]
             sel["reasons"].append(why)
-        if sub in D.HOLDOUT_SHAPE_ONLY:  # review C (7)
-            sel["default_use"] = "holdout_only"
-            sel["shape_only"] = True
-            sel["reasons"].append(D.HOLDOUT_SHAPE_ONLY[sub])
+        if sub in D.QUALITY_EXCLUDED:  # Kyle 12-10: quality cases are excluded, never held out
+            sel["default_use"] = False
+            sel["reasons"].append(D.QUALITY_EXCLUDED[sub])
+            log.append(f"excluded {key} ({p['target']}): {D.QUALITY_EXCLUDED[sub]}")
         if sub in D.SET_ASIDE:
             sel["default_use"] = False
             sel["reasons"].append(D.SET_ASIDE[sub])
@@ -1909,6 +1913,8 @@ def curate_holdout() -> IntegralResult:
                                 "limit_details": {"holdout_e_min_MeV": D.HOLDOUT_E_MIN, "floor_MeV": D.E_FLOOR_MEV},
                                 "note": f"hold-out window starts at {D.HOLDOUT_E_MIN:g} MeV"}
     result.flagged += apply_selection(result.records)
+    for r in result.records:  # elm_test keeps elm's sector structure: the actinide sigma_tot is sector neutron_total
+        r.payload["sector"] = "neutron_total"
     return result
 
 
@@ -1968,7 +1974,7 @@ def curate_sector(sector: str, targets=None) -> IntegralResult:
 
 
 def records_by_corpus(result: IntegralResult) -> dict[str, list[serialize.Record]]:
-    out: dict[str, list] = {"elm": [], "elm_light": []}
+    out: dict[str, list] = {"elm": [], "elm_light": [], D.TEST_CORPUS: []}
     for r in result.records:
         out[r.payload["corpus"]].append(r)
     return out

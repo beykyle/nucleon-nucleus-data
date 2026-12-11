@@ -1,5 +1,10 @@
 # Split v4 (stratified hash): train / hold-out by points, sets and groups
 
+> **Historical (12-10).** Kyle 12-10 (design): the train / hold-out split is not fixed in nnd. The manifest this report
+> describes was removed from the repository at the schema change (it is in git history at f8b6a58); the split moves to
+> the calibration (B2 split tool, ported from `src/nn_corpora/split.py`, which the build no longer runs). nnd records
+> carry the split-ready metadata instead (`curation` block, docs/RECORD_SCHEMA.md).
+
 Manifest `docs/split/split_manifest.json` (version 4, draw stratified_hash, seed s4-2026-12, fraction 0.2, max 0.4, point cap 100) compared with `git:3dd5ff5:docs/split/split_manifest.json` (v3, draw per_group_hash) and the stage-1 final runs (union over runs).
 
 Each cell: train / hold-out. Points and sets (records) are default-use records of the current data tree; the comparison applies each scheme's role of the record's group (v3) or subentry (stage 1) to the same records. Stratum = the group's stratum (A tier / energy band; the stratum's sector in parentheses when a group is drawn in another sector). Stage-1 roles exist for elm / elm_light elastic, (p,n) and sigma_tot only (stage 1 used no sigma_R or A_y).
