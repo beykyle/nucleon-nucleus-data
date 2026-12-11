@@ -728,6 +728,10 @@ PN_HIGH_ENERGY: tuple[tuple[str, str, float, str, float | None, str], ...] = (
      "88Sr(p,n)88Y IAS (E-EXC 7.25) at 135 MeV, 3 angles from 0.2 deg; Anderson et al. (1991); ERR-1 12 %"),
     ("charge_exchange", "C0132011", 135.0, "add_holdout", 8.9,
      "144Sm(p,n)144Eu IAS (E-EXC 8.9) at 135 MeV, 4 angles from 0.1 deg; Anderson et al. (1991); ERR-1 12 %"),
+    ("charge_exchange", "C0132008", 135.0, "add_candidate", 0.0,
+     "42Ca(p,n)42Sc IAS (the 0+ ground state, E-LVL 0.0) at 135 MeV, 4 angles 0-18.8 deg (lab ANG); Anderson et al., "
+     "PRC 43, 1630 (1991); DATA-ERR 'no details given', ERR-1 12 %; parse fails like C0132009-011 (ERR-1 / DATA-ERR "
+     "ambiguity); 42Ca joined ELM with the rotor rule (Kyle 12-11)"),
     *(("charge_exchange", f"C08300{k:02d}", 134.0, "needs_paper", None,
        f"{t}(p,n) at 134 MeV (Flanders thesis / BAPS 17, 787 (1986)): 2-3 angles (0.3-8 deg) for 12-15 states; the "
        "IAS row is not identified in EXFOR (no LEVEL-PROP); read the thesis before use")
@@ -990,6 +994,7 @@ _ic("exclude", "10277002 10277006 10524006", "Lambropoulos 1973 / Smith 1975 (AN
                                              "in EXFOR; NPA papers (Elsevier) unavailable; ANL-NDM-7 (OSTI) may give it")
 _ic("exclude", "12191006 12191010", "Day & Levin 1965, private communication: nothing stated")
 _ic("exclude", "40302009", "Dyumin 1973: oxides converted to fluorides, no enrichment stated")
+_ic("exclude", "40302010", "Dyumin 1973 (148Sm, natural abundance 11.25 %): same entry and SAMPLE text as 40302009, oxides converted to fluorides, no enrichment stated (Kyle 12-11: reviewed exclusion)")
 _ic("exclude", "14121002", "Koehler 1997: 'isotopically enriched samples', percentage not stated")
 _ic("exclude", "41005027 41005028 41005029 41005030 41005031",
     "Musaelyan 1989: nothing in the total subentries (the elastic subentries 41005032-036 give metal samples of "
@@ -1746,6 +1751,9 @@ if E_LOW_REFRESH_1211:
         (112, 50): (3.89, 0.01, "refreshed 12-11: unchanged (data start)"),
         (120, 50): (0.04, 0.0149, "refreshed 12-11: unchanged"),
         (122, 50): (0.08, 0.0267, "refreshed 12-11: unchanged (0.16 with the envelope, within +-1 bin)"),
+        (44, 20): (2.94, 0.243, "12-11 (rotor rule brings 44Ca): Foster 10047103 (2.27-14.9 MeV), the only 44Ca set; "
+                                "2.56-5.12 MeV bin 3.3 +- 1.0 % (envelope 4.3 %), 5.12-10.2 1.0 %: the walk reaches the "
+                                "data start, raised to the first edge-trimmed average 2.94 MeV"),
         (124, 50): (2.56, 0.0284, "refreshed 12-11 with Carlton 13605002 written again: its 0.16-0.32 MeV bin "
                                   "fluctuates 9.2 +- 1.5 %; gap 0.32-2.56 MeV: unchanged"),
         (0, 50): (0.02, 0.010, "refreshed 12-11: unchanged"),
@@ -1778,10 +1786,11 @@ _DICELLO_SURF = ("low_E_sharp_surface: the authors' fits (PRC 4, 1130; sigma_R c
 DICELLO_ERR3_NOTE = ("ERR-3 (25 % of the C/O forward-angle correction, < 30 deg lab) is part of the authors' relative "
                      "errors, not in EXFOR's O0253017 (ERR-1 2 %, ERR-2 5 %, ERR-DIG 3 %); correction <~ 1 %, so "
                      "~0.1-0.3 % of sigma: negligible, no numeric change (Kyle 12-11)")
-#: subentry -> flags (curation.flags). O0341002 is the 40Ca sigma_R companion; O0341003 (natC) is not flagged
+#: subentry -> flags (curation.flags). O0341003 is the 40Ca sigma_R companion (EXFOR REACTION 20-CA-40(P,NON)); O0341002
+#: (12C, elm_light) is not flagged
 CURATION_FLAGS: dict[str, list[str]] = {
     "O0253017": [_DICELLO_CE, _DICELLO_SURF, "ERR-3 note: " + DICELLO_ERR3_NOTE],
-    "O0341002": [_DICELLO_CE, _DICELLO_SURF],
+    "O0341003": [_DICELLO_CE, _DICELLO_SURF],
 }
 
 

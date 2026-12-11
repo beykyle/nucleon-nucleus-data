@@ -233,8 +233,15 @@ WIDE_IAS_WINDOW_ENTRIES = {
 }
 WIDE_IAS_WINDOW = 0.5
 
-#: E1667 carries a duplicate empty measurement ahead of the real one.
-MEASUREMENT_DROPS = (("E1667", 0, "duplicate/blank measurement within the entry"),)
+#: subentry -> reason: duplicate versions removed after the query (elm_curate.drop_subentries). E1667 (Jon et al.,
+#: PRC 56, 900 (1997), (p,n) IAS at 35 MeV) holds each Ca target twice: the authors' table recompiled in 2008 (E1667012
+#: 42Ca, 013 44Ca, 014 48Ca; ANG-CM, DATA-CM, DATA-ERR; data from H. Orihara) and the 2000 NRDF conversion (015, 016,
+#: 017; DATA with +-DATA-ERR). The old rule (drop the entry's measurement 0 as "duplicate/blank") removed the 2008 tables,
+#: which are not blank, and E1667016 does not parse ("Invalid x data!"), which took 013 with it for 44Ca. Kyle 12-11:
+#: keep the 2008 tables, drop the NRDF duplicates (48Ca: E1667017 -> E1667014)
+SUBENTRY_DROPS: dict[str, str] = {
+    s: (f"E1667 2000 NRDF duplicate of the authors' 2008 table {k} (Kyle 12-11: keep the 2008 recompilation)")
+    for s, k in (("E1667015", "E1667012"), ("E1667016", "E1667013"), ("E1667017", "E1667014"))}
 
 #: The floor below which a reported uncertainty is treated as absent, per quantity.
 #: Looser for the dimensionless analyzing power than for cross sections.

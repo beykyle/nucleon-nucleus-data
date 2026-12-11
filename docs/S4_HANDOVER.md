@@ -378,8 +378,8 @@ What 29ce6a6 does:
 - 12C and 24Mg are flagged `rotor_R42` in elm_light (`ROTOR_FLAG_ELM_LIGHT`, `ROTOR_FLAG_NOTES`;
   `elm_integral.extra_flags`, called from `annotate.block`). The rule itself is still not applied to elm_light.
 - `NATCA_AT_40CA_VALUE = True`: natCa E_low is 2.56 MeV.
-- Dicello flags via `CURATION_FLAGS`: O0253017 and O0341002 carry `compound_elastic_check` and
-  `low_E_sharp_surface`. O0253017 also has the ERR-3 note (`DICELLO_ERR3_NOTE`). O0341003 (natC) is not flagged.
+- Dicello flags via `CURATION_FLAGS`: O0253017 and O0341003 (40Ca; O0341002 is 12C) carry `compound_elastic_check` and
+  `low_E_sharp_surface`. O0253017 also has the ERR-3 note (`DICELLO_ERR3_NOTE`). O0341002 (12C) is not flagged.
 - Tests: `tests/test_rotor.py`, covering the rule, the switch, the flags and the written data.
 
 EXFOR index survey on the scratch index (x4i3 `db.query`), entries per sector for the new targets:

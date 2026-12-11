@@ -68,6 +68,9 @@ DROP_FLAGGED = {
     "O1199008", "O1199009",
     # entering ELM with its 0 MeV window and 112Sn (2026-10-14); EXFOR only, the publications not checked
     "F1407013", "O1823002", "F0930002",
+    # entering ELM with the rotor rule (Kyle 12-11): Bane et al., NPA 116, 580 (1968), 42Ca / 44Ca(p,p) at 22.85 MeV,
+    # STATUS CURVE (CAJaD), DATA-ERR "data-point reader uncertainty"; EXFOR only, the publication not checked
+    "O0440002", "O0440004",
 }
 #: Fulmer et al. 61.4 MeV elastic is in EXFOR twice: figure digitisations (STATUS CURVE, reader errors only) and the
 #: authors' tables (O0211012/015/016/017). ELM carried both; the digitisations are removed, and only the tables kept.

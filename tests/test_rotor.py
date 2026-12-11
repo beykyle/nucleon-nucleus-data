@@ -80,12 +80,12 @@ def test_rotor_flag_in_elm_light_and_dicello_flags():
         f = [x for x in D.extra_flags("X0000002", t, "elm_light") if x.startswith("rotor_R42")]
         assert len(f) == 1 and ("alpha-cluster" in f[0] if t[1] == 6 else "deformed" in f[0])
     assert not D.extra_flags("X0000002", (16, 8), "elm_light") and not D.extra_flags("X0000002", (40, 20), "elm")
-    for s in ("O0253017", "O0341002"):
+    for s in ("O0253017", "O0341003"):
         fl = D.extra_flags(s, (40, 20), "elm")
         assert any(x.startswith("compound_elastic_check") for x in fl)
         assert any(x.startswith("low_E_sharp_surface") for x in fl)
     assert any("ERR-3" in x for x in D.extra_flags("O0253017", (40, 20), "elm"))
-    assert not D.extra_flags("O0341003", (0, 6), "elm")
+    assert not [f for f in D.extra_flags("O0341002", (0, 6), "elm_light") if not f.startswith("rotor_R42")]  # 12C: no Dicello flag
     assert D.NATCA_AT_40CA_VALUE and D.E_LOW_TABLE[(0, 20)][0] == 2.56
 
 
@@ -99,7 +99,32 @@ def test_written_data_hold_no_rotor_in_elm():
     assert sm and all(r["out_of_domain"] == "deformed" and "R4/2" in r["out_of_domain_reason"] for r in sm)
     for c, sec, stem, sub, flag in (("elm_light", "neutron_total", "C_0", None, "rotor_R42"),
                                     ("elm", "elastic_diff_xs", "Ca_40", "O0253017", "compound_elastic_check"),
-                                    ("elm", "proton_reaction", "Ca_40", "O0341002", "low_E_sharp_surface")):
+                                    ("elm", "proton_reaction", "Ca_40", "O0341003", "low_E_sharp_surface")):
         recs = json.loads((DATA / c / sec / f"{stem}.json").read_text())
         recs = [r for r in recs if sub is None or r["EXFORAccessionNumber"] == sub]
         assert recs and all(any(f.startswith(flag) for f in r["curation"]["flags"]) for r in recs)
+
+
+def test_new_targets_curation_1211():
+    """Kyle 12-11 (rotor rule round): E1667 keeps the 2008 author tables; C0132008 recorded for D-6; 148Sm 40302010 a
+    reviewed exclusion; 44Ca E_low from the averaging method; Bane O0440002/004 reader-only, dropped."""
+    from nn_corpora import author_errors, elm
+
+    assert set(elm.SUBENTRY_DROPS) == {"E1667015", "E1667016", "E1667017"} and not hasattr(elm, "MEASUREMENT_DROPS")
+    assert any(r[1] == "C0132008" and r[3] == "add_candidate" and r[4] == 0.0 for r in D.PN_HIGH_ENERGY)
+    assert D.ISOTOPE_CODED["40302010"]["action"] == "exclude"
+    assert D.E_LOW_TABLE[(44, 20)][0] == 2.94
+    assert {"O0440002", "O0440004"} <= author_errors.DROP_FLAGGED
+
+
+def test_new_targets_written_1211():
+    def subs(c, sec, stem):
+        p = DATA / c / sec / f"{stem}.json"
+        return {r["EXFORAccessionNumber"] for r in json.loads(p.read_text())} if p.exists() else set()
+
+    assert "E1667012" in subs("elm", "charge_exchange", "Ca_42") and "E1667015" not in subs("elm", "charge_exchange", "Ca_42")
+    assert "E1667013" in subs("elm", "charge_exchange", "Ca_44")
+    assert subs("elm", "charge_exchange", "Ca_48") >= {"E1667014"} and "E1667017" not in subs("elm", "charge_exchange", "Ca_48")
+    for t in ("Ca_42", "Ca_44", "Sm_148"):
+        assert subs("elm", "elastic_diff_xs", t) and subs("elm", "elastic_diff_xs_direct", t)
+    assert not {"O0440002", "O0440004"} & (subs("elm", "elastic_diff_xs", "Ca_42") | subs("elm", "elastic_diff_xs", "Ca_44"))

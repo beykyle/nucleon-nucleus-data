@@ -5,6 +5,8 @@ import json
 import numpy as np
 import pytest
 
+from periodictable import elements
+
 from nn_corpora import author_errors, elm_evaluation, spec
 from nn_corpora.serialize import Record
 
@@ -34,7 +36,10 @@ def test_idempotent():
     assert p == q
 
 
-def test_excluded_targets_dropped():
+def test_excluded_targets_dropped(monkeypatch):
+    """The mechanism (under the old "beta2" rule 148Sm was excluded; the rotor rule, Kyle 12-11, excludes none)."""
+    assert spec.ELM_DOMAIN_RULE != "rotor" or not elm_evaluation.EXCLUDED_TARGETS
+    monkeypatch.setitem(elm_evaluation.EXCLUDED_TARGETS, (148, 62), "test")
     r = [Record(target=(148, 62), payload=_payload([1.0], [0.1])), Record(target=(208, 82), payload=_payload([1.0], [0.1]))]
     out = elm_evaluation.apply(r, "elm", "elastic_diff_xs")
     assert [x.target for x in out] == [(208, 82)]
@@ -111,7 +116,7 @@ def test_elm_data_carry_the_evaluation():
             continue
         n += 1
         assert elm_evaluation.MARK in rec.get("notes", []), path
-        assert not path.stem.startswith("Sm_148"), path
+        assert not any(path.stem == f"{elements[Z].symbol}_{A}" for A, Z in elm_evaluation.EXCLUDED_TARGETS), path
         assert not str(rec["EXFORAccessionNumber"]).startswith("C0622"), path
         assert elm_evaluation.excluded_record(rec) is None, (path, rec["EXFORAccessionNumber"], rec.get("energy"))
         if path.parent.name in elm_evaluation.FLOOR_SECTORS:

@@ -197,6 +197,32 @@ def exclude_entries(data: dict, quantity: str, exclusions: dict[str, str],
                     result.excluded.append(f"{quantity} {entry_id}: {reason}")
 
 
+def drop_subentries(data: dict, quantity: str, drops: dict[str, str], result: ElmSectorResult) -> None:
+    """Remove the measurements of the subentries in ``drops`` (subentry -> reason). An entry that failed only because
+    of dropped subentries is returned to the parsed entries with its other measurements (exfor_tools files a whole entry
+    as failed when one subentry fails)."""
+    for target, multi in data.items():
+        entries = multi.data[quantity]
+        for entry_id in list(entries.failed_parses):
+            ent = entries.failed_parses[entry_id]
+            failed = set(getattr(ent, "failed_parses_by_subentry", {}) or {})
+            if failed and failed <= set(drops) and getattr(ent, "measurements", None):
+                for sub in sorted(failed):
+                    result.excluded.append(f"{quantity} {sub} ({target}): {drops[sub]} (did not parse)")
+                ent.failed_parses_by_subentry = {}
+                ent.failed_parses = {}
+                entries.entries[entry_id] = ent
+                del entries.failed_parses[entry_id]
+        for entry_id, ent in list(entries.entries.items()):
+            keep = [m for m in ent.measurements if m.subentry not in drops]
+            for m in ent.measurements:
+                if m.subentry in drops:
+                    result.excluded.append(f"{quantity} {m.subentry} ({target}): {drops[m.subentry]}")
+            ent.measurements = keep
+            if not keep:
+                del entries.entries[entry_id]
+
+
 def apply_point_fixes(data: dict, result: ElmSectorResult) -> None:
     """Correct individual points that the ELM notebooks identify as mistranscribed."""
     for fix in elm.POINT_FIXES:
