@@ -1,0 +1,80 @@
+[
+    {
+        "type": "CS",
+        "EXFORAccessionNumber": "C0462002",
+        "source": "R.F.Carlson, A.J.Cox, et al., Physical Review, Part C, Nuclear Physics 49, 3090 (1994);  Data taken from the EXFOR database, file EXFOR C0462001 dated 199406, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "MeV",
+        "y_units": "b",
+        "data": {
+            "x": [20.8, 24.8, 29.7, 34.8, 39.7, 44.9, 47.8],
+            "y": [0.966, 0.969, 0.934, 0.916, 0.892, 0.839, 0.8260000000000001],
+            "y_err": [0.023, 0.032, 0.026000000000000002, 0.025, 0.023, 0.02, 0.026000000000000002],
+            "x_err": [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
+            "systematic_normalization_error": 0.05
+        },
+        "corpus": "elm",
+        "sector": "proton_reaction",
+        "projectile": "proton",
+        "target": "Ca-42",
+        "notes": ["elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
+        "error_roles": {
+            "DATA-ERR": "total"
+        },
+        "norm_err_source": "default 5 % (none stated)",
+        "norm_group": "C0462",
+        "normalization_components": [
+            {
+                "group": "C0462",
+                "fraction": 0.05,
+                "reason": "the set's normalisation",
+                "kind": "scale"
+            }
+        ],
+        "composition": {
+            "kind": "isotopic",
+            "isotopes": [
+                [42, 20, 0.9370999999999999]
+            ],
+            "fraction_err": null,
+            "source": "EXFOR SAMPLE text",
+            "other_elements": "",
+            "note": "42Ca 0.9371; the remainder not itemised",
+            "composition_corrected_by_authors": null
+        },
+        "digitized": false,
+        "exfor": {
+            "reaction": "P,NON",
+            "quantity": "SIG",
+            "author": "R.F.CARLSON",
+            "year": "1994",
+            "institute": "(1USARDL,1CANMNA)",
+            "facility": "(CYCLO,1CANMNA) The sector-focused syclotron.",
+            "exfor_target": "Ca-42"
+        },
+        "selection": {
+            "default_use": true,
+            "reasons": [],
+            "flags": [],
+            "evaluation_sets": {}
+        },
+        "curation": {
+            "version": 2,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "C0462",
+            "stratum": {
+                "sector": "proton_reaction",
+                "a_tier": "Ca",
+                "energy_bands": {
+                    "10-30": 3,
+                    "30-80": 4
+                },
+                "energy_band_majority": "30-80"
+            },
+            "flags": []
+        }
+    }
+]

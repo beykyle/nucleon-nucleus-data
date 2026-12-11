@@ -2,16 +2,16 @@
     "corpus": "elm",
     "provenance": {
         "exfor_database": "X4-2025-12-31",
-        "exfor_tools_version": "1.4.dev7+gecb8ac72e",
-        "x4i3_version": "1.2.5"
+        "exfor_tools_version": "1.4.dev17+gdc1fbee1a",
+        "x4i3_version": "1.2.6"
     },
     "sectors": {
         "charge_exchange": {
             "core_records": 8,
             "curation_status": {
-                "use": 30
+                "use": 32
             },
-            "data_points": 614,
+            "data_points": 647,
             "entries": [
                 "C0134",
                 "D0049",
@@ -22,8 +22,10 @@
                 "O0178"
             ],
             "groups": 7,
-            "measurements": 30,
+            "measurements": 32,
             "targets": [
+                "Ca-42",
+                "Ca-44",
                 "Ca-48",
                 "Ni-64",
                 "Pb-208",
@@ -45,9 +47,9 @@
         "elastic_ay": {
             "core_records": 3,
             "curation_status": {
-                "use": 108
+                "use": 117
             },
-            "data_points": 3076,
+            "data_points": 3322,
             "entries": [
                 "12783",
                 "12785",
@@ -63,6 +65,7 @@
                 "C0893",
                 "C1099",
                 "D0286",
+                "D0289",
                 "D0334",
                 "D5168",
                 "E0166",
@@ -90,16 +93,19 @@
                 "T0108",
                 "T0152"
             ],
-            "groups": 40,
-            "measurements": 108,
+            "groups": 41,
+            "measurements": 117,
             "targets": [
                 "Ba-138",
                 "Ca-40",
+                "Ca-42",
+                "Ca-44",
                 "Ca-48",
                 "Mo-92",
                 "Ni-64",
                 "Pb-208",
                 "Sm-144",
+                "Sm-148",
                 "Sn-116",
                 "Sn-118",
                 "Sn-120",
@@ -121,16 +127,18 @@
         "elastic_diff_xs": {
             "core_records": 10,
             "curation_status": {
-                "use": 579
+                "use": 608
             },
-            "data_points": 11862,
+            "data_points": 12885,
             "entries": [
                 "10277",
                 "10391",
                 "10468",
                 "10524",
+                "10528",
                 "10621",
                 "10633",
+                "10718",
                 "10729",
                 "10770",
                 "10817",
@@ -184,12 +192,14 @@
                 "C2165",
                 "C2174",
                 "D0286",
+                "D0289",
                 "D0295",
                 "D5152",
                 "E0166",
                 "E1201",
                 "E1677",
                 "E2042",
+                "F1100",
                 "F1134",
                 "O0124",
                 "O0142",
@@ -197,6 +207,7 @@
                 "O0208",
                 "O0211",
                 "O0239",
+                "O0246",
                 "O0253",
                 "O0287",
                 "O0302",
@@ -217,17 +228,20 @@
                 "T0108",
                 "T0152"
             ],
-            "groups": 91,
-            "measurements": 579,
+            "groups": 96,
+            "measurements": 608,
             "targets": [
                 "Ba-138",
                 "Ca-40",
+                "Ca-42",
+                "Ca-44",
                 "Ca-48",
                 "Mo-92",
                 "Mo-94",
                 "Ni-64",
                 "Pb-206",
                 "Pb-208",
+                "Sm-148",
                 "Sn-112",
                 "Sn-116",
                 "Sn-118",
@@ -252,16 +266,18 @@
         "elastic_diff_xs_direct": {
             "core_records": 10,
             "curation_status": {
-                "use": 579
+                "use": 608
             },
-            "data_points": 11862,
+            "data_points": 12885,
             "entries": [
                 "10277",
                 "10391",
                 "10468",
                 "10524",
+                "10528",
                 "10621",
                 "10633",
+                "10718",
                 "10729",
                 "10770",
                 "10817",
@@ -315,12 +331,14 @@
                 "C2165",
                 "C2174",
                 "D0286",
+                "D0289",
                 "D0295",
                 "D5152",
                 "E0166",
                 "E1201",
                 "E1677",
                 "E2042",
+                "F1100",
                 "F1134",
                 "O0124",
                 "O0142",
@@ -328,6 +346,7 @@
                 "O0208",
                 "O0211",
                 "O0239",
+                "O0246",
                 "O0253",
                 "O0287",
                 "O0302",
@@ -348,17 +367,20 @@
                 "T0108",
                 "T0152"
             ],
-            "groups": 91,
-            "measurements": 579,
+            "groups": 96,
+            "measurements": 608,
             "targets": [
                 "Ba-138",
                 "Ca-40",
+                "Ca-42",
+                "Ca-44",
                 "Ca-48",
                 "Mo-92",
                 "Mo-94",
                 "Ni-64",
                 "Pb-206",
                 "Pb-208",
+                "Sm-148",
                 "Sn-112",
                 "Sn-116",
                 "Sn-118",
@@ -384,19 +406,19 @@
             "composition_kinds": {
                 "compound": 4,
                 "enriched": 10,
-                "isotopic": 64,
-                "natural": 217,
-                "unknown": 11
+                "isotopic": 66,
+                "natural": 218,
+                "unknown": 12
             },
             "core_records": 17,
             "curation_status": {
-                "excluded": 16,
-                "use": 290
+                "excluded": 17,
+                "use": 293
             },
-            "data_points": 162598,
+            "data_points": 165082,
             "default_use": {
-                "False": 16,
-                "True": 290
+                "False": 17,
+                "True": 293
             },
             "entries": [
                 "10020",
@@ -413,6 +435,7 @@
                 "10468",
                 "10524",
                 "10593",
+                "10615",
                 "10639",
                 "10721",
                 "10817",
@@ -438,6 +461,7 @@
                 "11308",
                 "11320",
                 "11327",
+                "11377",
                 "11378",
                 "11452",
                 "11472",
@@ -531,7 +555,7 @@
                 "41311",
                 "41518"
             ],
-            "groups": 131,
+            "groups": 133,
             "isotopes_in_samples": [
                 "20-40",
                 "20-42",
@@ -577,16 +601,18 @@
                 "56-137",
                 "56-138",
                 "62-144",
+                "62-148",
                 "82-204",
                 "82-206",
                 "82-207",
                 "82-208"
             ],
-            "measurements": 306,
+            "measurements": 310,
             "targets": [
                 "Ba-0",
                 "Ca-0",
                 "Ca-40",
+                "Ca-44",
                 "Ca-48",
                 "Mo-0",
                 "Mo-92",
@@ -597,6 +623,7 @@
                 "Pb-206",
                 "Pb-208",
                 "Sm-144",
+                "Sm-148",
                 "Sn-0",
                 "Sn-112",
                 "Sn-116",
@@ -622,19 +649,19 @@
         "proton_reaction": {
             "composition_kinds": {
                 "enriched": 2,
-                "isotopic": 31,
+                "isotopic": 33,
                 "natural": 29,
                 "unknown": 3
             },
             "core_records": 3,
             "curation_status": {
                 "excluded": 7,
-                "use": 58
+                "use": 60
             },
-            "data_points": 170,
+            "data_points": 184,
             "default_use": {
                 "False": 7,
-                "True": 58
+                "True": 60
             },
             "entries": [
                 "C0424",
@@ -701,10 +728,12 @@
                 "82-207",
                 "82-208"
             ],
-            "measurements": 65,
+            "measurements": 67,
             "targets": [
                 "Ca-0",
                 "Ca-40",
+                "Ca-42",
+                "Ca-44",
                 "Ca-48",
                 "Mo-0",
                 "Ni-0",
@@ -734,19 +763,19 @@
         "proton_reaction_direct": {
             "composition_kinds": {
                 "enriched": 2,
-                "isotopic": 31,
+                "isotopic": 33,
                 "natural": 29,
                 "unknown": 3
             },
             "core_records": 3,
             "curation_status": {
                 "excluded": 7,
-                "use": 58
+                "use": 60
             },
-            "data_points": 170,
+            "data_points": 184,
             "default_use": {
                 "False": 7,
-                "True": 58
+                "True": 60
             },
             "entries": [
                 "C0424",
@@ -813,10 +842,12 @@
                 "82-207",
                 "82-208"
             ],
-            "measurements": 65,
+            "measurements": 67,
             "targets": [
                 "Ca-0",
                 "Ca-40",
+                "Ca-42",
+                "Ca-44",
                 "Ca-48",
                 "Mo-0",
                 "Ni-0",
