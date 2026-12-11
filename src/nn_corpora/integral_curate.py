@@ -35,6 +35,7 @@ import numpy as np
 
 from . import elm_integral as D
 from . import errors, serialize, spec, x4text
+from .chain import Chain, Combine, Drop, ErrorAdd, ErrorSet, Frame, Norm, Points, Read, Sort, Window
 from .fluctuation import log_bins
 
 M_PROTON = 938.27208816  # MeV (CODATA 2018)
@@ -94,6 +95,9 @@ class IntegralSet:
     notes: list = field(default_factory=list)
     #: [(group, fraction, reason)]: normalisation contributions; groups shared across records are correlated
     norm_components: list = field(default_factory=list)
+    #: the arguments of read_set that read this set (the chain's Read), and the chain of steps
+    read_args: dict = field(default_factory=dict)
+    chain: Chain = field(default_factory=Chain)
 
     @property
     def key(self) -> str:
@@ -102,6 +106,20 @@ class IntegralSet:
     @property
     def n(self) -> int:
         return 0 if self.x is None else int(self.x.size)
+
+    def points(self) -> Points:
+        return Points(self.x, self.y, self.y_err, self.norm_err or 0.0)
+
+    def apply(self, step) -> None:
+        """Apply a step that changes values, uncertainties or the normalisation, and append it to the chain."""
+        p = step.apply(self.points())
+        self.y, self.y_err, self.norm_err = p.y, p.y_err, p.norm
+        self.chain.append(step)
+
+    def cut(self, keep: np.ndarray, step) -> None:
+        """Keep the points ``keep`` (``select``) and append the Drop or Window ``step`` that records it."""
+        self.chain.append(step)
+        self.select(keep)
 
     def select(self, keep: np.ndarray) -> None:
         keep = np.asarray(keep, bool)
@@ -305,7 +323,6 @@ def _quantity_reason(q: tuple[str, ...]) -> str | None:
 
 #: EXFOR data-error labels (errors of the data column; MISC-ERR, TEMP-ERR, ANG-ERR and EN-* are other columns')
 _DATA_ERR = re.compile(r"^([+-]?DATA-ERR\d*|[+-]?ERR-T|ERR-S|ERR-SYS|ERR-DIG|ERR-\d+)$")
-_EN_UNITS = {"EV": 1e-6, "KEV": 1e-3, "MEV": 1.0, "GEV": 1e3, "MILLI-EV": 1e-9}
 
 
 def _bib(entry: str, subentry: str) -> dict:
@@ -345,7 +362,7 @@ def _energy_columns(ds, x_mev: np.ndarray):
         v = np.array([np.nan if r[i] is None else float(r[i]) for r in ds.data])
         if u == "PER-CENT":
             return None  # relative to EN; handled by caller
-        return v * _EN_UNITS[u] if u in _EN_UNITS else None
+        return v * x4text.TO_MEV[u] if u in x4text.TO_MEV else None
 
     res, res_lab = None, None
     for lab, factor in (("EN-RSL-HW", 1.0), ("EN-RSL", 0.5), ("EN-RSL-FW", 0.5), ("EN-RES", 0.5)):
@@ -355,7 +372,7 @@ def _energy_columns(ds, x_mev: np.ndarray):
                 en = labels.index("EN") if "EN" in labels else None
                 if en is None:
                     continue
-                e = np.array([np.nan if r[en] is None else float(r[en]) for r in ds.data]) * _EN_UNITS.get(units[en], np.nan)
+                e = np.array([np.nan if r[en] is None else float(r[en]) for r in ds.data]) * x4text.TO_MEV.get(units[en], np.nan)
                 v = e * np.array([np.nan if r[i] is None else float(r[i]) for r in ds.data]) / 100.0
             else:
                 v = col(i)
@@ -461,7 +478,18 @@ def read_set(sector: str, entry: str, subentry: str, pointer: str, nucleus, reac
     s.citation = _citation(entry)
     if subentry in D.QUANTITY_EXCEPTIONS:
         s.notes.append(f"quantity {','.join(q)} taken: {D.QUANTITY_EXCEPTIONS[subentry]}")
+    s.read_args = {"sector": sector, "entry": entry, "subentry": subentry, "pointer": pointer,
+                   "nucleus": list(nucleus), "reaction": reaction, "raw": raw}
     return s
+
+
+def read_integral(sector, entry, subentry, pointer, nucleus, reaction, raw) -> Points:
+    """Replay of an integral set's Read: ``read_set`` and the per-point uncertainty (``_per_point``)."""
+    result = IntegralResult(sector)
+    s = read_set(sector, entry, subentry, pointer, tuple(nucleus), reaction, result, raw=raw)
+    if s is None or _per_point(s)[0] is not None:
+        raise LookupError(f"{subentry}#{pointer}: not readable now ({result.screened})")
+    return s.points()
 
 
 @lru_cache(maxsize=None)
@@ -657,13 +685,24 @@ def _hypot(arrs, n):
 
 
 def _classify(s: IntegralSet) -> str | None:
+    why, parts = _per_point(s)
+    if why is not None:
+        return why
+    s.chain = Chain([Read(source="integral_set", args=s.read_args, reason=parts[0] if parts else "")])
+    return _evaluate_errors(s, parts)
+
+
+def _per_point(s: IntegralSet) -> tuple[str | None, list[str]]:
+    """(why the set has no usable uncertainty, or None; the error-model parts): the rows with a value, the roles of the
+    error columns, the per-point uncertainty they make (or the paper's, PAPER_ERRORS) and its statistical part, and the
+    points without one removed. Together with read_set, the set as read (its chain's Read)."""
     # blank values: rows of another pointer of the subentry, or empty rows
     blank_y = ~np.isfinite(s.y)
     if blank_y.any():
         s.select(~blank_y)
         s.notes.append(f"removed {int(blank_y.sum())} row(s) with a blank value")
     if s.n == 0:
-        return "no values"
+        return "no values", []
     s.roles = default_roles(s)
     s.digitized = bool(re.search(r"CURVE", s.status)) or "reader" in s.roles.values() or \
         bool(re.search(r"digiti[sz]", s.history, re.I))
@@ -710,12 +749,9 @@ def _classify(s: IntegralSet) -> str | None:
             by_role["norm"], by_role["norm_component"] = [], []
             parts.append("the only stated error is constant: used per point (no statistical error tabulated)")
         if total is None and stat is None and sysp is None:
-            if reader is not None and D.DROP_READER_ONLY:
-                return "only a reader (digitisation) error: no author uncertainty (docs/AUTHOR_UNCERTAINTIES.md)"
             if reader is not None:
-                sysp = reader
-                parts.append("only a reader (digitisation) error: used per point (elm_integral.DROP_READER_ONLY off)")
-            return "no stated uncertainty"
+                return "only a reader (digitisation) error: no author uncertainty (docs/AUTHOR_UNCERTAINTIES.md)", []
+            return "no stated uncertainty", []
         if total is not None:
             missing = np.all(blanks["total"], axis=0)
             per_point = total
@@ -745,7 +781,7 @@ def _classify(s: IntegralSet) -> str | None:
         s.y_err_sys_point = sysp
     bad = missing | ~np.isfinite(per_point) | (per_point <= 0)
     if bad.all():
-        return "no point carries an uncertainty"
+        return "no point carries an uncertainty", []
     if bad.any():
         s.notes.append(f"removed {int(bad.sum())} of {n} point(s) without an uncertainty")
         keep = ~bad
@@ -755,6 +791,11 @@ def _classify(s: IntegralSet) -> str | None:
         if s.y_err_sys_point is not None and s.y_err_sys_point.size == n:
             s.y_err_sys_point = s.y_err_sys_point[keep]
     s.y_err, s.y_err_stat = per_point, stat
+    return None, parts
+
+
+def _evaluate_errors(s: IntegralSet, parts: list[str]) -> None:
+    """The normalisation and the per-point terms beyond the columns, as chain steps; the error model text."""
     # normalisation: the authors' (table), else stated in ERR-ANALYS, else EXFOR's constant columns, else default
     norm, src = None, ""
     for key in (s.key, s.subentry, s.entry):
@@ -784,11 +825,14 @@ def _classify(s: IntegralSet) -> str | None:
         frac, why = D.COMPOSITION_NORM[s.subentry]
         norm, src = float(np.hypot(norm, frac)), f"{src} (+) {100 * frac:g} % composition: {why}"
         s.norm_components = [(norm_group(s), float(np.hypot(s.norm_components[0][1], frac)), src)]
-    s.norm_err, s.norm_err_source = norm, src
+    s.apply(Norm(to=norm, before=0.0, default=src.startswith("default"), reason=src))
+    s.norm_err_source = src
     if s.subentry in D.NORM_IN_POINT_ERROR:
         before = s.y_err.copy()
         floor = np.minimum(before, 0.02 * np.abs(s.y))
-        s.y_err = np.maximum(np.sqrt(np.maximum(before ** 2 - (norm * s.y) ** 2, 0.0)), floor)
+        s.apply(ErrorSet(idx=list(range(s.n)), before=before.tolist(), source="published error (-) normalisation",
+                         values=np.maximum(np.sqrt(np.maximum(before ** 2 - (norm * s.y) ** 2, 0.0)), floor).tolist(),
+                         reason="the stated normalisation is inside the published per-point error"))
         parts.append(f"the stated {100 * norm:g} % normalisation removed from the combined per-point error in "
                      f"quadrature, not below min(published error, 2 % of the value) (resulting median "
                      f"{np.median(s.y_err / s.y):.2%})")
@@ -796,12 +840,12 @@ def _classify(s: IntegralSet) -> str | None:
             s.y_err_stat = s.y_err.copy()
     if s.subentry in D.ADDED_ERRORS:  # review bug 9
         frac, why = D.ADDED_ERRORS[s.subentry]
-        s.y_err = np.hypot(s.y_err, frac * np.abs(s.y))
+        s.apply(ErrorAdd(idx=list(range(s.n)), frac=frac, before=s.y_err.tolist(), stage="curate", reason=why))
         parts.append(f"{100 * frac:.3g} % added in quadrature per point: {why}")
     if s.entry in D.ENERGY_SYSTEMATIC:  # Pruitt above 100 MeV (12-10): energy-dependent, correlated within the set
         e0, e1, f1, why = D.ENERGY_SYSTEMATIC[s.entry]
         frac = f1 * np.clip((s.x - e0) / (e1 - e0), 0.0, None)
-        if np.any(frac > 0) and D.ENERGY_SYSTEMATIC_AS_SHAPE_ONLY:  # review C: a shape component only
+        if np.any(frac > 0):  # review C: a shape component only, not in y_err
             if s.entry in D.DRIFT_GROUP:  # Kyle 12-10 (E): one mode shared by the LANSCE analog family
                 grp = D.DRIFT_GROUP[s.entry]
             else:
@@ -812,12 +856,6 @@ def _classify(s: IntegralSet) -> str | None:
                 "zero_mean": True}))
             parts.append(f"energy-dependent drift above {e0:g} MeV (linear to {100 * f1:g} % at {e1:g} MeV) carried "
                          f"only as the correlated zero-mean shape component {grp} (not in y_err)")
-        elif np.any(frac > 0):
-            sys_e = frac * np.abs(s.y)
-            s.y_err = np.hypot(s.y_err, sys_e)
-            s.y_err_sys_point = sys_e if s.y_err_sys_point is None else np.hypot(s.y_err_sys_point, sys_e)
-            parts.append(f"energy-dependent systematic above {e0:g} MeV, linear to {100 * f1:g} % at {e1:g} MeV, in "
-                         f"quadrature (also in y_err_sys_point): {why}")
     if s.subentry in D.LOW_E_SET_SYSTEMATIC and np.any(s.x < D.LOW_E_SET_SYSTEMATIC[s.subentry][0]):  # (H)
         emax, f, why = D.LOW_E_SET_SYSTEMATIC[s.subentry]
         s.norm_components.append((f"{s.subentry}/low_energy", f, why, {
@@ -846,25 +884,13 @@ def average_pointers(result: IntegralResult) -> None:
             continue
         sets.sort(key=lambda s: s.pointer)
         base = sets[0]
-        common = base.x
-        for o in sets[1:]:
-            if o.x.size != base.x.size or not np.allclose(o.x, base.x, rtol=1e-9, atol=0):
-                common = np.intersect1d(common, o.x)
-        ys, ws = [], []
-        for o in sets:
-            idx = np.searchsorted(o.x, common)
-            ys.append(o.y[idx])
-            ws.append(1.0 / o.y_err[idx] ** 2)
-        ys, ws = np.array(ys), np.array(ws)
-        mean = np.sum(ws * ys, axis=0) / np.sum(ws, axis=0)
-        stat = 1.0 / np.sqrt(np.sum(ws, axis=0))
-        half_spread = 0.5 * (ys.max(axis=0) - ys.min(axis=0))
-        idx = np.searchsorted(base.x, common)
-        base.select(np.isin(np.arange(base.n), idx))
-        base.y = mean
-        base.y_err_stat = stat
-        base.y_err_sys_point = half_spread
-        base.y_err = np.hypot(stat, half_spread)
+        avg, keep = Combine.average([o.points() for o in sets])
+        base.chain = Chain([Combine(how="average", inputs=[o.chain.to_json() for o in sets],
+                                    reason=D.POINTER_AVERAGE[sub])])
+        base.select(keep)
+        base.y, base.y_err = avg.y, avg.y_err
+        base.y_err_stat, base.y_err_sys_point = avg.aligned["y_err_stat"], avg.aligned["y_err_sys_point"]
+        mean, half_spread, common = avg.y, avg.aligned["y_err_sys_point"], avg.x
         base.columns = []
         pointers = ", ".join(o.pointer for o in sets)
         base.pointer = ""
@@ -1395,13 +1421,15 @@ def to_records(result: IntegralResult) -> None:
 
 
 def _window(s: IntegralSet, result: IntegralResult) -> str | None:
+    units = "MeV/u" if s.kinematics == "inverse" else "MeV"
     keep = s.x <= D.E_MAX
     if not keep.any():
         return f"no point at or below {D.E_MAX:g} MeV{'/u' if s.kinematics == 'inverse' else ''}"
     if not keep.all():
         s.notes.append(f"{int((~keep).sum())} of {s.n} point(s) above {D.E_MAX:g} MeV"
                        f"{' per nucleon' if s.kinematics == 'inverse' else ''} removed")
-        s.select(keep)
+        s.cut(keep, Window(hi=D.E_MAX, removed=np.flatnonzero(~keep).tolist(), units=units,
+                           reason="the curated energy range (elm_integral.E_MAX)"))
     if s.subentry in D.POINT_ENERGY_MAX:
         emax, why = D.POINT_ENERGY_MAX[s.subentry]
         k = s.x <= emax
@@ -1410,7 +1438,7 @@ def _window(s: IntegralSet, result: IntegralResult) -> str | None:
         if not k.all():
             s.notes.append(f"points above {emax:g} MeV removed ({int((~k).sum())} of {s.n}): {why}")
             result.repaired.append(f"{s.key}: {int((~k).sum())} of {s.n} points above {emax:g} MeV removed")
-            s.select(k)
+            s.cut(k, Window(hi=emax, removed=np.flatnonzero(~k).tolist(), units=units, reason=why))
     nonpos = s.y <= 0
     if nonpos.any():
         # kept (review bug 2): dropping them biases energy averages upward; the likelihood is Gaussian in sigma
@@ -1423,7 +1451,7 @@ def _window(s: IntegralSet, result: IntegralResult) -> str | None:
             return f"every point below the low-energy limit {limit:.4g} MeV ({why})"
         if low.any():
             s.notes.append(f"{int(low.sum())} of {s.n} point(s) below {limit:.4g} MeV removed: {why}")
-            s.select(~low)
+            s.cut(~low, Window(lo=limit, removed=np.flatnonzero(low).tolist(), reason=why))
         band = D.EXCLUDED_BANDS_MEV.get(tuple(s.file_target))
         if band is not None:  # review B item 6: resonances between smooth regions (12C 2.08-4.5 MeV)
             lo, hi, bwhy = band
@@ -1432,9 +1460,10 @@ def _window(s: IntegralSet, result: IntegralResult) -> str | None:
                 return f"every point in the excluded band {lo:g}-{hi:g} MeV ({bwhy})"
             if inb.any():
                 s.notes.append(f"{int(inb.sum())} of {s.n} point(s) in {lo:g}-{hi:g} MeV removed: {bwhy}")
-                s.select(~inb)
+                s.cut(~inb, Drop(removed=np.flatnonzero(inb).tolist(), rule=f"band {lo:g}-{hi:g} MeV", reason=bwhy))
     order = np.argsort(s.x, kind="stable")
     if np.any(np.diff(s.x) < 0):
+        s.chain.append(Sort(order=order.tolist()))
         for attr in ("x", "x_err", "y", "energy_resolution", "bin_width", "y_err", "y_err_stat", "y_err_sys_point"):
             v = getattr(s, attr)
             if v is not None:
@@ -1451,10 +1480,11 @@ def _record(s: IntegralSet, limits: dict | None = None) -> serialize.Record:
     sector = s.sector
     projectile = "neutron" if sector.startswith("neutron") else "proton"
     data: dict = {"x": _list(s.x), "y": _list(s.y), "y_err": _list(s.y_err)}
+    chain = Chain(s.chain)
     if s.kinematics == "inverse":
         A, Z = s.nucleus
         data["energy_per_nucleon"] = _list(s.x)
-        data["x"] = _list(equivalent_proton_energy(s.x, A, Z))
+        data["x"] = _list(chain.record(Frame(kind="inverse_to_forward", target=[A, Z]), s.points()).x)
         if s.x_err is not None and np.any(np.isfinite(s.x_err)) and np.nanmax(s.x_err) > 0:
             data["x_err"] = _list(equivalent_proton_energy(np.nan_to_num(s.x_err), A, Z))
     elif s.x_err is not None and np.any(np.isfinite(s.x_err)) and np.nanmax(np.abs(np.nan_to_num(s.x_err))) > 0:
@@ -1492,11 +1522,6 @@ def _record(s: IntegralSet, limits: dict | None = None) -> serialize.Record:
     payload["composition"] = s.composition
     if s.subentry in D.RUN_CONFIGURATION:
         payload["run_configuration"] = dict(D.RUN_CONFIGURATION[s.subentry])
-    if s.entry in D.ENERGY_SYSTEMATIC and not D.ENERGY_SYSTEMATIC_AS_SHAPE_ONLY:
-        e0, e1, f1, why = D.ENERGY_SYSTEMATIC[s.entry]
-        payload["energy_dependent_systematic"] = {"form": "linear above E0", "E0_MeV": e0, "E1_MeV": e1,
-                                                  "fraction_at_E1": f1, "correlated": "within the set",
-                                                  "reason": why}
     payload["digitized"] = bool(s.digitized)
     payload["exfor"] = {"reaction": s.reaction, "quantity": ",".join(s.quantity), "author": s.author,
                         "year": s.year, "institute": s.institute, "facility": s.facility,
@@ -1545,6 +1570,7 @@ def _record(s: IntegralSet, limits: dict | None = None) -> serialize.Record:
                                                "divided by A; exfor_tools.parsing.parse_inc_energy)"
         payload["notes"].append("x is the equal-velocity proton energy on the nucleus at rest; the beam energy per "
                                 "nucleon is in data.energy_per_nucleon")
+    payload["chain"] = chain.to_json()
     return serialize.Record(target=tuple(s.file_target), payload=payload)
 
 
@@ -1907,7 +1933,8 @@ def curate_holdout() -> IntegralResult:
                            f"{ratio.size} common energies (+-2 % windows, overlap only)")
             result.repaired.append(f"{s.key} ({_label(t)}): taken, median ratio to the reference {med:.4f} "
                                    f"({ratio.size} energies)")
-        s.select(m)
+        s.cut(m, Window(lo=D.HOLDOUT_E_MIN, hi=D.E_MAX, removed=np.flatnonzero(~m).tolist(),
+                        reason=D.HOLDOUT_E_MIN_REASON))
         s.notes.append(f"restricted to {D.HOLDOUT_E_MIN:g}-{D.E_MAX:g} MeV: {D.HOLDOUT_E_MIN_REASON}")
         keep.append(s)
     result.sets = keep

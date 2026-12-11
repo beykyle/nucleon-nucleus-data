@@ -519,7 +519,8 @@ class AddModel(Step):
 class Combine(Step):
     """Several data sets become one. ``inputs`` are the chains of the inputs (lists of step dicts), replayed and then
     combined by ``how``: ``merge`` concatenates them and sorts by x (stable), e.g. the pointers of one subentry that
-    are one measurement; ``replace`` takes x, y and y_err from its one input (another tabulation of the same data,
+    are one measurement; ``average`` takes the weighted mean on their common x (``Combine.average``), e.g. pointers
+    measured on two samples in one run; ``replace`` takes x, y and y_err from its one input (another tabulation of the same data,
     e.g. the authors' thesis table), keeping the normalisation and the other per-point arrays."""
 
     op = "combine"
@@ -531,9 +532,35 @@ class Combine(Step):
         parts = [Chain.from_json(c).run() for c in self.inputs]
         if self.how == "merge":
             return self.merge(parts)
+        if self.how == "average":
+            return self.average(parts)[0]
         if self.how == "replace":
             return replace(p, x=parts[0].x, y=parts[0].y, y_err=parts[0].y_err)
         raise NotImplementedError(f"combine {self.how!r}")
+
+    @staticmethod
+    def average(parts: list[Points]) -> tuple[Points, np.ndarray]:
+        """(points, which points of the first part they are): the 1/y_err^2-weighted mean of the parts on the x they
+        share, y_err = statistical (+) half the spread of the parts, also kept as the aligned y_err_stat and
+        y_err_sys_point; the normalisation and other per-point arrays of the first part."""
+        base = parts[0]
+        common = base.x
+        for o in parts[1:]:
+            if o.x.size != base.x.size or not np.allclose(o.x, base.x, rtol=1e-9, atol=0):
+                common = np.intersect1d(common, o.x)
+        ys, ws = [], []
+        for o in parts:
+            idx = np.searchsorted(o.x, common)
+            ys.append(o.y[idx])
+            ws.append(1.0 / o.y_err[idx] ** 2)
+        ys, ws = np.array(ys), np.array(ws)
+        mean = np.sum(ws * ys, axis=0) / np.sum(ws, axis=0)
+        stat = 1.0 / np.sqrt(np.sum(ws, axis=0))
+        half_spread = 0.5 * (ys.max(axis=0) - ys.min(axis=0))
+        keep = np.isin(np.arange(base.n), np.searchsorted(base.x, common))
+        q = base.take(keep)
+        return replace(q, y=mean, y_err=np.hypot(stat, half_spread),
+                       aligned={**q.aligned, "y_err_stat": stat, "y_err_sys_point": half_spread}), keep
 
     @staticmethod
     def merge(parts: list[Points]) -> Points:
@@ -635,8 +662,16 @@ def read_doering(subentry, scale) -> Points:
     return Points([a for a, _, _ in t], [v * scale for _, v, _ in t], [v * scale * e / 100 for _, v, e in t])
 
 
+def read_integral_set(**args) -> Points:
+    """An angle-integrated data set as ``integral_curate`` reads it (``integral_curate.read_integral``)."""
+    from .integral_curate import read_integral
+
+    return read_integral(**args)
+
+
 READERS["exfor_entry"] = read_exfor_entry
 READERS["doering"] = read_doering
+READERS["integral_set"] = read_integral_set
 
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -668,10 +703,6 @@ def apply_to_measurement(m, step: Step) -> Points:
     m.rows = int(new.n)
     m.chain.append(step)
     return old
-
-
-#: per-point arrays of a record's ``data`` besides x, y, y_err
-_SCALARS = ("systematic_normalization_error", "systematic_offset_error")
 
 
 def payload_points(payload: dict) -> Points:

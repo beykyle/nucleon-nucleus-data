@@ -166,3 +166,22 @@ def test_combine_merge_replays_inputs():
     assert q.x.tolist() == [10.0, 20.0, 30.0, 30.0] and q.y.tolist() == [1.0, 4.0, 3.0, 8.0]
     assert q.aligned["x_err"].size == 4
     del C.READERS["test"]
+
+
+def test_combine_average_weighted_mean_on_common_points():
+    a = C.Points([1.0, 2.0, 3.0], [10.0, 20.0, 30.0], [1.0, 1.0, 1.0], 0.05)
+    b = C.Points([2.0, 3.0], [22.0, 30.0], [2.0, 1.0], 0.05)
+    q, keep = C.Combine.average([a, b])
+    assert keep.tolist() == [False, True, True] and q.x.tolist() == [2.0, 3.0]
+    np.testing.assert_allclose(q.y, [(20 + 22 / 4) / 1.25, 30.0])
+    np.testing.assert_allclose(q.aligned["y_err_stat"], [1 / np.sqrt(1.25), 1 / np.sqrt(2)])
+    np.testing.assert_allclose(q.aligned["y_err_sys_point"], [1.0, 0.0])
+    np.testing.assert_allclose(q.y_err, np.hypot(q.aligned["y_err_stat"], q.aligned["y_err_sys_point"]))
+
+
+def test_combine_replace_keeps_norm_and_other_arrays():
+    C.READERS["test"] = lambda: C.Points([5.0, 6.0, 7.0], [1.0, 2.0, 3.0], [0.1, 0.2, 0.3])
+    p = C.Points([5.0, 6.0], [9.0, 9.0], [9.0, 9.0], 0.07, {"x_err": np.zeros(2)})
+    q = C.Combine(how="replace", inputs=[[C.Read(source="test").to_dict()]]).apply(p)
+    assert q.y.tolist() == [1.0, 2.0, 3.0] and q.norm == 0.07 and q.aligned["x_err"] is p.aligned["x_err"]
+    del C.READERS["test"]
