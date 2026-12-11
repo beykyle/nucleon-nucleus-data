@@ -268,3 +268,21 @@ Kyle's go (coordinator, 12-10):
   b269087, src/scripts/tests from 3901312); refresh its src the same way (`git checkout <commit> -- src scripts tests`)
   before using it for a K-only diff.
 - Rules: no session links in commits, never commit PDFs, never write under the shared EXFOR tree or calibrations/elm_lane*.
+
+## Fifth agent (12-10, evening): split v4 and the lab-frame fix done
+
+- Report: `docs/S4_LABFRAME_SPLIT_V4.md`; split tables `docs/split/SPLIT_V4_REPORT.md` (`scripts/split_report.py`).
+- Code: `split.py` (DRAW stratified_hash, v4), `kinematics.frame_transform` / `lab_to_cm_angle` / `dOmega_lab_dOmega_cm`,
+  `frames.py` (+ `docs/labframe/frame_verdicts.tsv`), `munge.to_cm_degrees`, `elm_curate.channel_kwargs`,
+  `elm_light.LAB_FRAME_HOLDOUT` (5 left), `author_errors.FRAME_TOL` 8.
+- exfor_tools submodule pinned to branch `value-frame` (ecb8ac7, pushed to beykyle/exfor_tools; PR not opened: body
+  draft `build/s4/scripts_f/exfor_tools_value_frame_PR.md`). The submodule's git-ignored `__version__.py` was edited to
+  1.4.dev7+gecb8ac72e (reinstalling the editable package does the same).
+- Rebuild: `build/s4/rebuild_wt.slurm fix WT` runs a scratch worktree (`/mnt/gs21/scratch/beyerkyl/nnd-s4-lab`) with
+  `PYTHONPATH=$WT/src:<home>/external/exfor_tools/src`; commit there and cherry-pick here. Diff:
+  `build/s4/scripts_f/diff_frame.py REV DIR [--list]`; hold-out check `build/s4/scripts_f/labholdout_check.py`.
+- jitr cross-check needs jitr lab-cm-jacobian (8f45176 API); a copy is at `/mnt/gs21/scratch/beyerkyl/jitr_8f45176/src`
+  (`PYTHONPATH=... pytest tests/test_kinematics.py`).
+- Open for Kyle: the 43 unresolved value frames (taken as CM), the suspect angle codings (11286004, 20265003, 11465007,
+  12191007/011), T0152006 = T0108009 at different energies, elm neutron_total 34 % hold-out by raw points (draw on
+  capped points), E0823 / 22075202 still held out.
