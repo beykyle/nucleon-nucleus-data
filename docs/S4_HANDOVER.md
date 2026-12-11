@@ -286,3 +286,27 @@ Kyle's go (coordinator, 12-10):
 - Open for Kyle: the 43 unresolved value frames (taken as CM), the suspect angle codings (11286004, 20265003, 11465007,
   12191007/011), T0152006 = T0108009 at different energies, elm neutron_total 34 % hold-out by raw points (draw on
   capped points), E0823 / 22075202 still held out.
+
+## Sixth agent (12-10, night): no split in nnd, curation block, elm_test, review F, Horen
+
+- Kyle 12-10 (design): nnd curates and annotates; calibrations split. Schema: `docs/RECORD_SCHEMA.md`
+  (`nn_corpora.annotate`, written by `serialize.write_sector` for elm / elm_light / elm_test; sm3 strips it).
+  `selection.default_use` is True / False only. The split manifest is gone from docs and the build; `split.py`,
+  `make_split.py` and `split_report.py` are untouched standalone utilities (B2 ports them). `docs/split/SPLIT_V4_REPORT.md`
+  is marked historical.
+- elm_test corpus (coordinator refinement): `data/elm_test/{neutron_total,proton_reaction_inverse}` (actinide sigma_tot,
+  inverse kinematics), `out_of_domain` per record, README from `build_manifests.py`; Hansen T0112003/004 (odd-A) are
+  recorded for D-7 (`ANGULAR_SELECTION` action `elm_test:odd-A`). Notebooks: `notebooks/elm_test/`.
+- Switches (elm_integral, last sections): `CORE` / `CORE_CRITERIA` / `CORE_PROPOSED` (9 proposals, not applied),
+  `OUT_OF_DOMAIN(_TO_TEST)`, `QUALITY_EXCLUDED` (13569012), `DROP_EXFOR_ERRORS` (T0108009), `DROP_SPSDD` (9 subentries,
+  `x4text.superseded`), `HOREN_206PB_MAX_MEV` 3.25 + `HOREN_OFFSET` 0.08; frames `CLARK_ALL`; `value_frame_unresolved`
+  (munge / serialize / `frames.unresolved_reason`); elm_light `LAB_FRAME_EXCLUDED` (was `LAB_FRAME_HOLDOUT`).
+- Rebuild: `build/s4/rebuild_g.slurm fix WT` (regenerates the integral notebooks, cleans the old sector dirs, no
+  split, jitr frame tests at the end) then `build/s4/finish_g.slurm WT` (sm3, manifests, suite). Scratch WT
+  `/mnt/gs21/scratch/beyerkyl/nnd-s4-lab`. Diff vs f8b6a58: `build/s4/scripts_g/diff_g.py OLD NEW [--list]` (old tree
+  extracted to `/mnt/gs21/scratch/beyerkyl/s4g/old`). Scans: `build/s4/scripts_g/{spsdd_scan,clark_grid,horen,core_scan}.py`.
+- exfor_tools `value-frame` at 1d8b399 (pointer variant 10685003, -MEAN/-APRX labels, 10807016 two value columns);
+  PR body draft `build/s4/scripts_f/exfor_tools_value_frame_PR.md`; Kyle opens the PR.
+- Open for Kyle: CORE_PROPOSED; E0823003-006 excluded only for lacking a comparison set (use?); Horen below 3.25 MeV
+  (keep with the 8 % term, or drop: Hicks covers 0.4-4 MeV sparsely); 22160005 / 22544002 (the superseding sets of
+  22160002 / 20559003) are not in elm_light; Horen's stated thickness (0.0989 atoms/b) is not parsed (tau = ln 2 assumed).

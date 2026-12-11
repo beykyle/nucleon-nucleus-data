@@ -1,0 +1,30 @@
+# ELM-family record schema: quality, core, domain, split metadata (Kyle 12-10)
+
+nnd curates and annotates. Calibrations make the train / hold-out split. No record carries a split role, and nnd
+ships no split manifest. The stage-4 split tool (`src/nn_corpora/split.py`, `scripts/make_split.py`) is still in
+the repository as a standalone utility for the B2 port, but the build no longer runs it. Its last report is
+`docs/split/SPLIT_V4_REPORT.md` (historical).
+
+Scope: every record of `spec.ELM_CORPORA` = `elm`, `elm_light`, `elm_test`, including the `*_direct` copies.
+`serialize.write_sector` writes the block through `nn_corpora.annotate`. Briefly (a full docs consolidation comes later):
+
+| field | meaning |
+|---|---|
+| `curation.status` | `"use"` or `"excluded"`. It mirrors `selection.default_use`, which is now only `true` / `false` (`"holdout_only"` no longer exists). Records without a `selection` block (most angular records) are used. A used record may still be limited to an energy range (`selection.default_use_e_range_MeV`). |
+| `curation.reasons` | Why the record is excluded (empty when it is used). A quality problem is a reason to exclude, never a reason to hold out. |
+| `curation.core`, `curation.core_reason` | `elm_integral.CORE`, with criteria `elm_integral.CORE_CRITERIA`: accurate, precise and/or uniquely covering a region of E–A–Z. A calibration's split should pin core records (and their groups) to training. Proposals that are not applied are in `elm_integral.CORE_PROPOSED`. |
+| `curation.group`, `curation.group_kind` | The split unit: `norm_group` where the record has one (`"norm_group"`), else the EXFOR entry (`"entry"`). Keep a group whole. |
+| `curation.stratum` | `sector` (the source sector, so `*_direct` copies share it), `a_tier` (12C, light, Ca, Ni-Sr, Zr-Sn, heavy; natural targets by Z), `energy_bands` (points per band: 0-10, 10-30, 30-80, >80 MeV; for inverse kinematics, the equal-velocity proton energy) and `energy_band_majority`. |
+| `curation.flags` | Review flags: `value_frame_unresolved: ...` and, for integral records, the `selection.flags`. |
+| `value_frame_unresolved` | Top level, on any corpus. EXFOR codes the values `DATA` with `ANG-CM`, and neither the entry text nor the paper settles the frame. The values are taken as CM and the reason is given (verdict table `docs/labframe/frame_verdicts.tsv`). A calibration may test its sensitivity to these sets. |
+| `out_of_domain`, `out_of_domain_reason` | Only in `elm_test`: `"deformed"`, `"inverse-kinematics"` or `"odd-A"` (`elm_integral.OUT_OF_DOMAIN`). |
+
+`elm_test` holds data outside the model's domain, curated, error-treated and evaluated exactly like `elm` /
+`elm_light`, with the same sectors (`neutron_total`, `proton_reaction_inverse`; `charge_exchange` once the Hansen
+(p,n) sets are curated at D-7). `data/elm_test/README.md` lists every set and why it is out of domain. The documented
+default is an extrapolation test, never training. A reason switched off in `elm_integral.OUT_OF_DOMAIN_TO_TEST`
+moves its sets back: "odd-A" is "not yet" in the domain. `elm` and `elm_light` hold only in-domain data, and every
+used record in them is valid for either training or hold-out.
+
+Drops (records not written; listed in the curation logs): `elm_integral.EXFOR_ERRORS` (T0108009, see
+`docs/EXFOR_ERRORS_FOR_NRDC.md`) and the EXFOR STATUS SPSDD rule (`elm_integral.DROP_SPSDD`, ELM family only).

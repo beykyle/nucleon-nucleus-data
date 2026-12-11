@@ -145,6 +145,10 @@ stay readable by `AngularDistribution.from_dataframe` and
   rather than as resolved elastic scattering, and this is that bound. The published
   corpora count them as elastic; the field is there so a consumer can decide whether to.
   See [Quasi-elastic data sets](#quasi-elastic-data-sets).
+- ELM family (`elm`, `elm_light`, `elm_test`): a `curation` block (quality status use / excluded with reasons,
+  `core`, the split group and stratum), `value_frame_unresolved` where EXFOR's value frame could not be resolved, and
+  in `elm_test` the `out_of_domain` reason. nnd assigns no train / hold-out role: see
+  [docs/RECORD_SCHEMA.md](docs/RECORD_SCHEMA.md).
 
 ```json
 {
@@ -291,8 +295,9 @@ python scripts/extract_corpus_tables.py     # PDF -> spec/*.csv
 uv run pytest --nbmake notebooks/           # execute every notebook, rewriting data/
 #   or, without the plots, per tabulated corpus: uv run python scripts/curate_corpus.py kduq
 python scripts/refresh_known_missing.py     # regenerate the allowlist after review
-#   ELM / ELM-light neutron total, proton reaction (+ inverse kinematics): notebooks/elm/{neutron_total,proton_reaction,
-#   proton_reaction_inverse}.ipynb (scripts/make_integral_notebooks.py), then scripts/elm_integral_agreement.py
+#   ELM / ELM-light neutron total, proton reaction: notebooks/elm/{neutron_total,proton_reaction}.ipynb; out of domain
+#   (corpus elm_test: actinide sigma_tot, inverse kinematics): notebooks/elm_test/{neutron_total,proton_reaction_inverse}.ipynb
+#   (scripts/make_integral_notebooks.py), then scripts/elm_integral_agreement.py. Record schema: docs/RECORD_SCHEMA.md
 uv run python scripts/talys_compound.py build   # optional: TALYS (submodule, ~9 GB) for the compound elastic
 #   or point NN_TALYS_DIR at an existing TALYS build (e.g. another worktree's external/talys)
 uv run python scripts/talys_compound.py run --sector elastic_diff_xs   # and --sector proton_reaction

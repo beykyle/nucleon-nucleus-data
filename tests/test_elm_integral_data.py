@@ -165,7 +165,7 @@ def test_16o_28si_evaluation_sets_and_pruitt_water_components():
         comps = [c for c in r["normalization_components"] if c["kind"] == "scale"]
         assert r["data"]["systematic_normalization_error"] == pytest.approx(
             float(np.sqrt(sum(c["fraction"] ** 2 for c in comps))))
-        if r["EXFORAccessionNumber"] in D.NORM_COMPONENTS:
+        if r["EXFORAccessionNumber"] in ("14661010", "14661009"):  # (NORM_COMPONENTS also holds Horen's offset term)
             assert [c["group"] for c in comps] == ["14661", "14661/water"]
             assert comps[1]["fraction"] == D.WATER_TERM and r["selection"]["default_use"] is True
         elif r["EXFORAccessionNumber"].startswith("14661"):  # the other Pruitt targets: entry term only

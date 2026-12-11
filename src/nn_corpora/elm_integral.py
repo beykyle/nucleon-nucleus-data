@@ -1499,7 +1499,23 @@ CORE: dict[str, str] = {
        for s, (_, note) in spec_["members"].items()},
 }
 #: proposals for Kyle, NOT applied (each with its reason; switch on by moving into CORE)
-CORE_PROPOSED: dict[str, str] = {}
+#: (unique coverage from build/s4/scripts_g/core_scan.py: the only used group of a corpus / sector / target / energy-band
+#: cell at the 12-10 head)
+CORE_PROPOSED: dict[str, str] = {
+    "14261": "Harvey (ORELA) 86Sr sigma_tot: the only 86Sr sigma_tot (5113 points, 0-10 MeV): unique coverage",
+    "13569": "Finlay et al. 1993 (LANSCE) sigma_tot, all used subentries (13569012 stays excluded): 1-2 % to 600 MeV on "
+             "many targets, the 16O / 28Si / 40Ca references; the only 208Pb sigma_tot above 80 MeV: accurate, precise, "
+             "unique",
+    "13753": "Abfalterer et al. 2001 (LANSCE) sigma_tot: ~1 % from 5 to 560 MeV across A, the high-energy reference with "
+             "Finlay: accurate, precise",
+    "D0356": "Auce et al. 2005 sigma_R(p) 23-180 MeV, 1-4 % (ERR-SYS documented): the most precise sigma_R set over A",
+    "14303": "Mueller et al. 48Ca(n,n) 12-17 MeV: the only 48Ca neutron elastic (isovector lever): unique coverage",
+    "13946": "Osborne et al. 40Ca(n,n) 30-80 and > 80 MeV: the only high-energy neutron elastic on 40Ca: unique coverage",
+    "O0239": "Lombardi et al. 48Ca(p,p) A_y 10-30 MeV: the only 48Ca proton A_y: unique coverage",
+    "O0178": "Doering et al. (p,n) IAS on 90Zr (30-80 MeV) and 48Ca: the only (p,n) IAS there: unique coverage",
+    "D0049": "Carlson et al. (p,n) IAS at 22.8 MeV on 26Mg, 40Ar, 118Sn, 96Zr, ...: the only (p,n) IAS on several "
+             "targets at 10-30 MeV: unique coverage",
+}
 
 
 def core_reason(subentry: str) -> str | None:

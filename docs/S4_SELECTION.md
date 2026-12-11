@@ -27,8 +27,8 @@ Defaults that wait on Kyle's answers are one-line switches there. Records carry 
 | raw-file search (design §9 step 5) | `integral_curate.raw_reactions` | REACTION fields of subentries the x4i3 index lacks; read from the .x4 file, or reported when x4i3 cannot parse it (BrokenNumberError) |
 | Pruitt 14661 normalisation 1 % | `AUTHOR_NORM` | per entry (Kyle 12-09) |
 | Lisowski 14825 0.7 %, Bowen 21103 1 % | `AUTHOR_NORM` | the authors' stated systematics |
-| inverse kinematics (σ_R(p) of rare isotopes, 136Xe) | sector `proton_reaction_inverse` | `default_use: holdout_only` (decision 1) |
-| 232Th, 238U σ_tot | sector `neutron_total_holdout` | `default_use: holdout_only`, 10–300 MeV (`HOLDOUT_*`) |
+| inverse kinematics (σ_R(p) of rare isotopes, 136Xe) | corpus `elm_test`, sector `proton_reaction_inverse` | `out_of_domain: inverse-kinematics` (Kyle 12-10; was `holdout_only`, decision 1) |
+| 232Th, 238U σ_tot | corpus `elm_test`, sector `neutron_total` | `out_of_domain: deformed`, 10–300 MeV (`HOLDOUT_*`; Kyle 12-10, was sector `neutron_total_holdout`) |
 
 ### 12C σ_tot evaluation set (accepted by Kyle 12-09)
 
@@ -107,9 +107,9 @@ These supersede rows above where they differ. Switches in `elm_integral` (each o
 | Pruitt > 100 MeV drift | `PRUITT_HIGH_E_FRACTION = 0.09` (alternative 0.05, the paper), `ENERGY_SYSTEMATIC_AS_SHAPE_ONLY` | only a correlated shape component `<run configuration>/high_energy_drift` in `normalization_components` (`kind: shape`); not in y_err |
 | Harvey 13766002 / 003 | `NORM_GROUP_BY_SUBENTRY` | separate normalisation groups (different runs and thicknesses) |
 | C0136002 forward points (0.30°, 4.05°) | `ANGULAR_MISSING_ERRORS` | D-7 rule: the set's median relative ERR-S, flagged |
-| Finlay 13569012 | `HOLDOUT_SHAPE_ONLY`, `AUTHOR_NORM` 3 % | `default_use: holdout_only`, `shape_only: true` |
+| Finlay 13569012 | `QUALITY_EXCLUDED`, `AUTHOR_NORM` 3 % | `default_use: false` (Kyle 12-10: excluded, renormalised + composition unknown; was hold-out shape-only) |
 | Finlay 13569010 | `FLAGGED` | caveat: "corrected for uncertain isotopic composition" (+2 %), read under the ≥ natural rule |
-| D-2 split v2 | `nn_corpora.split` | anchors pinned to training (14269, Finlay 40Ca, 12C/16O/28Si members); capped points (100 per group) in the draw; one group key across corpora and sectors |
+| D-2 split v2 | `nn_corpora.split` | superseded (Kyle 12-10): no split in nnd; the anchors are `elm_integral.CORE`; records carry group / stratum metadata (docs/RECORD_SCHEMA.md) |
 
 ## Kyle 12-10 (late) decisions A–K (each a switch in `elm_integral`, last section; details and audit in `docs/S4_ISOTOPE_CODED_REPORT.md`)
 

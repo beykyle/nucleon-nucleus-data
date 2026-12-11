@@ -1,0 +1,30 @@
+# EXFOR errors for the NRDC (collected from the stage-4 curation)
+
+This list goes to the NRDC through the coordinator. Each item is handled in nnd by a switch that has its reason.
+Nothing is patched silently. Older items are in `docs/ELM_INTEGRAL_CURATION_DESIGN.md` (rows N9, N11, X11).
+
+| subentry | error | source | nnd handling |
+|---|---|---|---|
+| T0108009 | **Energy.** EN is 134.7 MeV, but the values are the 120Sn(p,p) data at 104 MeV. They duplicate T0152006 (120Sn, 104 MeV). | Schwandt et al., PRC 26, 55 (1982); review F (12-10) | Dropped (`elm_integral.EXFOR_ERRORS`). T0152006 is kept. |
+| O0287011–O0287017 | **Angle frame.** The angles are coded `ANG` (lab), but they are the CM images of the paper's 2.5° lab grid. The value frame is CM. | PRC 10, 307 ("2.5 deg steps between 15 and 167.5 deg (lab)"); `docs/labframe/frame_verdicts.tsv` | `frames.ANGLE_FRAME` / `VALUE_FRAME` (12-10; review F item 2 added 011, 013, 014, 015 and 017) |
+| O0325005 | The 19F values are for the teflon molecule. | design N9 | Excluded |
+| F1089011 | 18O `(P,NON),PAR` is inelastic scattering, not σ_R. | design N9 | Excluded |
+| 40617008 | The SAMPLE code is `(40-ZR-100,ENR=0.922)`, but the text gives Zr-94 at 92.2 %. | design N11 | `COMPOSITION_OVERRIDES` |
+| 13569018 | The SAMPLE abundances are 75.53 % / 54.4 %; the paper's Table II gives 72.53 % / 52.4 %. DATA-ERR is implausibly small. | design N11 | The composition comes from the thicknesses. |
+
+## Superseded subentries (STATUS SPSDD)
+
+These are not EXFOR errors; the list is here for completeness. The ELM family drops them (`elm_integral.DROP_SPSDD`).
+EXFOR does not name the superseding subentry for 11256011 and 11256018 (Fossan 1961, C and O σ_tot).
+
+| dropped | superseded by (EXFOR STATUS) | superseding set in the corpus |
+|---|---|---|
+| 11286004 (12C n el 14.1 MeV) | 11286003 | yes |
+| 11287006 (12C n el 6.04 MeV) | 11287003 | yes |
+| 21984054 (12C n el 14.2 / 18.2 MeV) | 22188045 | yes |
+| 21984089 (16O n el 14.2 MeV) | 22157033 | yes |
+| 20302002 (natC sigma_tot) | 20302008 | yes |
+| 20559003 (12C n el 8-14.5 MeV, 14 energies) | 22544002 | no |
+| 22160002 (12C n el 28.15 MeV) | 22160005 | no |
+| 11256011 (natC sigma_tot, Fossan 1961) | not named | — |
+| 11256018 (natO sigma_tot, Fossan 1961; a set-aside 16O evaluation entry) | not named | — |
