@@ -550,7 +550,8 @@ class Combine(Step):
     combined by ``how``: ``merge`` concatenates them and sorts by x (stable), e.g. the pointers of one subentry that
     are one measurement; ``average`` takes the weighted mean on their common x (``Combine.average``), e.g. pointers
     measured on two samples in one run; ``replace`` takes x, y and y_err from its one input (another tabulation of the same data,
-    e.g. the authors' thesis table), keeping the normalisation and the other per-point arrays."""
+    e.g. the authors' thesis table), keeping the normalisation; the record's other per-point arrays (e.g. x_err) belong
+    to the replaced points and go with them (the input's own, if it has any, come instead)."""
 
     op = "combine"
     invertible = False
@@ -564,7 +565,7 @@ class Combine(Step):
         if self.how == "average":
             return self.average(parts)[0]
         if self.how == "replace":
-            return replace(p, x=parts[0].x, y=parts[0].y, y_err=parts[0].y_err)
+            return replace(p, x=parts[0].x, y=parts[0].y, y_err=parts[0].y_err, aligned=dict(parts[0].aligned))
         raise NotImplementedError(f"combine {self.how!r}")
 
     @staticmethod
@@ -734,8 +735,8 @@ def apply_to_measurement(m, step: Step) -> Points:
         m.y = new.y
     if new.y_err is not old.y_err:
         m.statistical_err = new.y_err
-    if new.aligned["x_err"] is not old.aligned["x_err"]:
-        m.x_err = new.aligned["x_err"]
+    if new.aligned.get("x_err") is not old.aligned["x_err"]:
+        m.x_err = new.aligned.get("x_err", np.zeros(new.n))
     if new.norm != old.norm:
         m.systematic_norm_err = new.norm
     m.rows = int(new.n)
@@ -761,7 +762,9 @@ def apply_to_payload(payload: dict, step: Step) -> Points:
         if a is not b:
             d[key] = b.tolist()
     for key, a in old.aligned.items():
-        if new.aligned.get(key) is not a:
+        if key not in new.aligned:
+            del d[key]
+        elif new.aligned[key] is not a:
             d[key] = new.aligned[key].tolist()
     if new.norm != old.norm:
         d["systematic_normalization_error"] = new.norm

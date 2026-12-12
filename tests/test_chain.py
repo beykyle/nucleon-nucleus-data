@@ -179,11 +179,11 @@ def test_combine_average_weighted_mean_on_common_points():
     np.testing.assert_allclose(q.y_err, np.hypot(q.aligned["y_err_stat"], q.aligned["y_err_sys_point"]))
 
 
-def test_combine_replace_keeps_norm_and_other_arrays():
+def test_combine_replace_keeps_norm_not_the_replaced_points_arrays():
     C.READERS["test"] = lambda: C.Points([5.0, 6.0, 7.0], [1.0, 2.0, 3.0], [0.1, 0.2, 0.3])
     p = C.Points([5.0, 6.0], [9.0, 9.0], [9.0, 9.0], 0.07, {"x_err": np.zeros(2)})
     q = C.Combine(how="replace", inputs=[[C.Read(source="test").to_dict()]]).apply(p)
-    assert q.y.tolist() == [1.0, 2.0, 3.0] and q.norm == 0.07 and q.aligned["x_err"] is p.aligned["x_err"]
+    assert q.y.tolist() == [1.0, 2.0, 3.0] and q.norm == 0.07 and q.aligned == {}
     del C.READERS["test"]
 
 
@@ -267,3 +267,13 @@ def test_marks_record_an_evaluation_once():
     C.unmark(p, "a v1")
     C.unmark(p, "b v2")
     assert "evaluations" not in p
+
+
+def test_replace_takes_the_per_point_arrays_with_the_points(monkeypatch):
+    """F5: a record replaced by another tabulation (the Doering table) loses the per-point arrays of the replaced
+    points (x_err of 33 EXFOR points stayed on 32 Doering rows)."""
+    monkeypatch.setitem(C.READERS, "test", lambda: C.Points([5.0, 6.0], [1.0, 2.0], [0.1, 0.2]))
+    rec = {"data": {"x": [1.0, 2.0, 3.0], "y": [1.0, 1.0, 1.0], "y_err": [0.1] * 3, "x_err": [0.5] * 3,
+                    "systematic_normalization_error": 0.1}}
+    C.apply_to_payload(rec, C.Combine(how="replace", inputs=[[C.Read(source="test").to_dict()]]))
+    assert rec["data"] == {"x": [5.0, 6.0], "y": [1.0, 2.0], "y_err": [0.1, 0.2], "systematic_normalization_error": 0.1}
