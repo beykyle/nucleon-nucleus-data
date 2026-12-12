@@ -43,7 +43,7 @@ from pathlib import Path
 import numpy as np
 
 from . import spec, x4text
-from .chain import Combine, ErrorAdd, ErrorSet, Norm, Read, apply_to_payload, mark
+from .chain import Combine, ErrorAdd, ErrorSet, Norm, Read, apply_to_payload, exfor_units_factor, mark
 from .errors import candidate_labels, entry_data_sets
 
 MARK = "author-errors v4"  # docs/AUTHOR_UNCERTAINTIES.md
@@ -437,38 +437,31 @@ def match(x, ex_angles) -> np.ndarray:
     return out
 
 
-def unit_factor(p: ExforPoints, idx, y, is_ay) -> tuple[np.ndarray, np.ndarray]:
-    """(factor, consistent): EXFOR absolute uncertainties at rows ``idx`` times ``factor`` are in the units of a
-    record with values ``y``; ``consistent`` marks the points whose value is EXFOR's.
+def unit_factor(p: ExforPoints, idx, y, is_ay, payload: dict, x=None) -> tuple[np.ndarray, np.ndarray]:
+    """(factor, consistent): EXFOR absolute uncertainties at rows ``idx`` times ``factor`` are in the units of the
+    record ``payload`` (values ``y`` at its angles ``x``, default all its points); ``consistent`` marks the points
+    whose value is EXFOR's.
 
-    Analysing powers are absolute in both (factor 1); a point is consistent where the values agree. For cross
-    sections the factor is the ratio of the record's value to EXFOR's (units, a ratio to Rutherford), which a line in
-    log sin(theta/2) describes (slope 0, or about 4 for a ratio to Rutherford). A point off that line by more than a
-    factor 3 is a value the curation rescaled (``elm.POINT_FIXES``, e.g. 12701005 by 10) while keeping EXFOR's
-    absolute error; it takes the line's factor.
-    """
+    The factor is exact, from the record's chain (``chain.exfor_units_factor``: unit scales, the solid-angle Jacobian
+    of lab-frame values, the ratio to Rutherford), at the record's angles. Point fixes (``elm.POINT_FIXES``, e.g.
+    12701005 by 10) are not in it: such a value keeps EXFOR's absolute error, converted like its neighbours. A point
+    is consistent where its value is within a factor 3 of EXFOR's value times the factor (analysing powers: absolute
+    in both, factor 1, consistent where the values agree)."""
     y = np.asarray(y, dtype=float)
     ex = p.data[idx]
     if is_ay:
         return np.ones(len(y)), np.abs(y - ex) <= np.maximum(1e-3, 0.01 * np.abs(ex))
-    lu = np.log(np.abs(y) / np.where(ex != 0, np.abs(ex), np.nan))
-    with np.errstate(divide="ignore"):
-        ls = np.log(np.sin(np.radians(np.asarray([p.angles[i] for i in idx], dtype=float)) / 2))
-    ok = np.isfinite(lu) & np.isfinite(ls)
-    for _ in range(2):
-        if ok.sum() < 2:
-            break
-        with np.errstate(invalid="ignore"):
-            fit = np.polyval(np.polyfit(ls[ok], lu[ok], 1), ls)
-        ok = np.isfinite(lu) & (np.abs(lu - fit) <= np.log(3.0))
-    if ok.sum() >= 2:
-        lu = np.where(ok | ~np.isfinite(fit), lu, fit)
-    return np.exp(lu), ok
+    factor = exfor_units_factor(payload, np.asarray(payload["data"]["x"] if x is None else x, dtype=float))
+    if factor is None:
+        raise ValueError(f"{payload.get('EXFORAccessionNumber')}: no EXFOR read in the chain to take the units from")
+    with np.errstate(divide="ignore", invalid="ignore"):
+        ok = np.abs(np.log(np.abs(y) / (np.abs(ex) * factor))) <= np.log(3.0)
+    return factor, ok
 
 
-def to_record(vals, p: ExforPoints, idx, y, is_ay) -> np.ndarray:
-    """EXFOR absolute uncertainties at rows ``idx``, in the units of a record with values ``y`` (``unit_factor``)."""
-    return np.asarray(vals, dtype=float) * unit_factor(p, idx, y, is_ay)[0]
+def to_record(vals, p: ExforPoints, idx, y, is_ay, payload: dict) -> np.ndarray:
+    """EXFOR absolute uncertainties at rows ``idx``, in the units of the record ``payload`` (``unit_factor``)."""
+    return np.asarray(vals, dtype=float) * unit_factor(p, idx, y, is_ay, payload)[0]
 
 
 def audit_record(rec: dict) -> dict | None:
@@ -501,7 +494,7 @@ def audit_record(rec: dict) -> dict | None:
     unused = []
     if p.author and hit.all() and sub[:8] not in doering_table():
         y = np.asarray(rec["data"]["y"], dtype=float)
-        factor, ok = unit_factor(p, idx, y, is_ay)
+        factor, ok = unit_factor(p, idx, y, is_ay, rec)
         ok &= np.array([np.sum(x == v) == 1 for v in x])
         if sub[:8] in PERCENT_ERR:  # the column is per cent of the value (PERCENT_ERR), not in the data's units
             author = p.author[PERCENT_ERR[sub[:8]][0]][idx] / 100.0 * np.abs(y)
@@ -685,7 +678,7 @@ def correct(payload: dict, corpus: str) -> dict | None:
         if not (author > 0).all():
             raise ValueError(f"{sub} at {energy} MeV: no {'+'.join(per_point)} at "
                              f"{list(x[author <= 0])} deg")
-        new = to_record(np.hypot(p.reader[idx], author), p, idx, y, is_ay)
+        new = to_record(np.hypot(p.reader[idx], author), p, idx, y, is_ay, payload)
         # a record already carrying these columns (to rounding, or from a source with slightly different values,
         # e.g. Test's 22987) is left as it is
         if not np.allclose(new, ye, rtol=0.05, atol=0):
@@ -716,10 +709,10 @@ def correct(payload: dict, corpus: str) -> dict | None:
             blank = ~p.has_author[idx]
             # EXFOR's reader error, not the record's y_err: the record may already hold an author error EXFOR files
             # as a constant ERR-n column (e.g. O0253 ERR-1 "relative uncertainties" 2 %), which would count twice
-            reader = to_record(p.reader[idx], p, idx, y, is_ay)
+            reader = to_record(p.reader[idx], p, idx, y, is_ay, payload)
             # where EXFOR has the authors' error the record must carry it (the curation may have taken the reader's)
             exfor_author = to_record(np.max(list(p.author.values()) or [np.zeros(len(p.angles))], axis=0)[idx],
-                                     p, idx, y, is_ay)
+                                     p, idx, y, is_ay, payload)
         low = ~blank & (ye < 0.95 * exfor_author)
         new = ye.copy()
         if blank.any():

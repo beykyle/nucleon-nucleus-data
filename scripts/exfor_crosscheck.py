@@ -192,7 +192,7 @@ def infer_columns(rec: dict, sub: str) -> dict:
     # scaled by the point's own ratio of values, so a value the curation rescaled is compared with its error rescaled
     with np.errstate(divide="ignore", invalid="ignore"):
         own = np.abs(y / p.data[idx])
-    factor = np.where(np.isfinite(own) & (own > 0) & (not is_ay), own, author_errors.unit_factor(p, idx, y, is_ay)[0])
+    factor = np.where(np.isfinite(own) & (own > 0) & (not is_ay), own, author_errors.unit_factor(p, idx, y, is_ay, rec, x[hit])[0])
     cols = {lab: author_errors._absolute(ds, lab, rows, p.data)[idx] * factor for lab in errs}
     tol = np.maximum(0.02 * ye, 2e-4 if is_ay else 0.0)
     best = ((), 0)

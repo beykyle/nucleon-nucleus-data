@@ -887,3 +887,29 @@ def unmark(payload: dict, name: str) -> None:
         payload["evaluations"] = marks
     else:
         payload.pop("evaluations", None)
+
+
+def exfor_units_factor(payload: dict, x) -> np.ndarray | None:
+    """The factor taking a value (or absolute uncertainty) in EXFOR's units to the record's at its CM angles ``x``:
+    the product of the chain's whole-record scales (units, transcription factors), the solid-angle Jacobian of a
+    Frame step that converted lab-frame values, and 1 / the Rutherford cross section of a Ratio step. Point scales
+    (``idx``: point fixes) are not in it. Exact: the same functions the steps applied. None if the chain does not
+    start from an EXFOR read (a Combine replace, e.g. the Doering table); a merge of pointers takes its first input's
+    reading."""
+    steps = list(chain_of(payload))
+    if steps and isinstance(steps[0], Combine):
+        if steps[0].how != "merge":
+            return None
+        steps = list(Chain.from_json(steps[0].inputs[0])) + steps[1:]
+    if not steps or not isinstance(steps[0], Read) or steps[0].source != "exfor_entry":
+        return None
+    x = np.asarray(x, dtype=float)
+    f = np.ones(x.size)
+    for s in steps:
+        if isinstance(s, Scale) and s.idx is None and s.errors:
+            f = f * s.factor
+        elif isinstance(s, Frame) and s.kind == "lab_to_cm" and s.values:
+            f = f * s.jacobian(x)
+        elif isinstance(s, Ratio):
+            f = f / s._sigma(x)
+    return f

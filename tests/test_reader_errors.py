@@ -241,14 +241,26 @@ def test_missing_exfor_entry_raises():
 
 
 def test_unit_factor_keeps_exfor_error_of_a_rescaled_point():
-    """A value the curation rescaled (elm.POINT_FIXES) keeps EXFOR's absolute error, converted like its neighbours."""
+    """A value the curation rescaled (elm.POINT_FIXES) keeps EXFOR's absolute error, converted like its neighbours:
+    the factor is the chain's (units, Jacobian, ratio to Rutherford), never the point fix's."""
     th = np.array([20.0, 30.0, 40.0, 50.0, 60.0])
     ex = np.array([100.0, 50.0, 1.0, 10.0, 5.0])  # EXFOR's third value is 10x too small
     p = ae.ExforPoints(th, ex, np.zeros(5), {}, [])
     idx = np.arange(5)
     y = 1e-3 * ex * np.array([1, 1, 10, 1, 1])  # mb -> b, with the third value fixed
-    factor, ok = ae.unit_factor(p, idx, y, False)
-    assert np.allclose(factor, 1e-3) and list(ok) == [True, True, False, True, True]
+    rec = {"EXFORAccessionNumber": "X0000002", "data": {"x": th.tolist(), "y": y.tolist()},
+           "chain": [chain.Read(args={"subentry": "X0000002"}).to_dict(),
+                     chain.Scale(factor=1e-3, stage="convert", what="units mb/sr -> b/sr").to_dict(),
+                     chain.Scale(factor=10.0, idx=[2], reason="point fix").to_dict()]}
+    factor, ok = ae.unit_factor(p, idx, y, False, rec)
+    assert np.all(factor == 1e-3) and list(ok) == [True, True, False, True, True]
+    ratio = chain.Ratio(E=30.0, target=[208, 82], projectile=[1, 1])
+    rec["chain"].append(ratio.to_dict())
+    factor, _ = ae.unit_factor(p, idx, y, False, rec)
+    assert np.all(factor == 1e-3 / ratio._sigma(th))
+    rec["chain"][0] = chain.Combine(how="replace", inputs=[[]]).to_dict()
+    with pytest.raises(ValueError):
+        ae.unit_factor(p, idx, y, False, rec)
 
 
 # -- data-set selection, the audit, and the scripts --------------------------------------------------------------
