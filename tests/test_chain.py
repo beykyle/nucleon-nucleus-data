@@ -200,3 +200,26 @@ def test_index_fields_written_as_runs():
 
 def test_descending_runs():
     assert C.runs([5, 4, 3, 2, 9, 10]) == "5-2,9-10"
+
+
+def test_read_args_the_record_holds_are_left_out_and_put_back():
+    read = C.Read(args={"entry": "O0123", "subentry": "O0123002", "E": 30.0, "quantity": "dXS/dA", "rank": 0})
+    rec = {"EXFORAccessionNumber": "O0123002", "energy": 30.0, "chain": [read.to_dict(), {"op": "round"}]}
+    slim = C.slim_reads(rec)
+    assert slim[0]["args"] == {"quantity": "dXS/dA", "rank": 0} and slim[1] == {"op": "round"}
+    assert C.chain_of({**rec, "chain": slim})[0].args == read.args
+    rec2 = {**rec, "energy": 30.000000001}  # not the Read's energy: kept
+    assert C.slim_reads(rec2)[0]["args"]["E"] == 30.0
+
+
+def test_records_written_one_step_per_line():
+    from nn_corpora import serialize
+
+    rec = {"EXFORAccessionNumber": "O0123002", "energy": 30.0, "data": {"x": [1.0, 2.0]},
+           "chain": [C.Read(args={"subentry": "O0123002", "rank": 0}).to_dict(), {"op": "round"}]}
+    for sector in ("elastic", "neutron_total"):
+        text = serialize.dumps_records([rec], sector)
+        lines = [ln.strip() for ln in text.splitlines()]
+        assert '{"op": "read", "args": {"rank": 0}},' in lines
+        assert '{"op": "round"}' in lines
+        assert json.loads(text)[0]["chain"][1] == {"op": "round"}

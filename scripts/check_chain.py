@@ -4,7 +4,8 @@ usage: python scripts/check_chain.py [DATA_DIR] [--replay] [--inverse] [--worker
 
 Always (no EXFOR needed):
 - every record has a chain, which starts with a Read (or a Combine of read chains);
-- the chain round-trips through the step classes: ``Chain.from_json(chain).to_json() == chain``.
+- the chain round-trips through the step classes (``chain_of``, which completes the Read from the record, then
+  ``to_json`` and ``slim_reads``, as the writer does).
 
 ``--replay`` (needs the EXFOR database: export X43I_DATAPATH first): replaying the chain from its Read reproduces the
 record's x, y, y_err and normalisation exactly.
@@ -64,8 +65,8 @@ def check_file(path: str, replay: bool, inverse: bool) -> tuple[Counter, list[st
             continue
         if items[0]["op"] not in ("read", "combine"):
             bad.append(f"{where}: chain starts with {items[0]['op']}")
-        ch = C.Chain.from_json(items)
-        if json.loads(json.dumps(ch.to_json())) != items:
+        ch = C.chain_of(rec)
+        if json.loads(json.dumps(C.slim_reads({**rec, "chain": ch.to_json()}))) != items:
             bad.append(f"{where}: chain does not round-trip")
         n["steps"] += len(ch)
         if not (replay or inverse):

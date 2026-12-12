@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from nn_corpora.chain import STAGES, Chain  # noqa: E402
+from nn_corpora.chain import STAGES, chain_of  # noqa: E402
 
 
 def records(data: Path, corpus: str, keys: list[str]):
@@ -39,7 +39,7 @@ def main(argv=None) -> None:
     stages = STAGES if a.all_stages else ("curate", "evaluate", "model")
     shown = skipped = 0
     for path, rec in records(a.data, a.corpus, a.keys):
-        lines = Chain.from_json(rec.get("chain")).describe(stages)
+        lines = chain_of(rec).describe(stages)
         if not lines:
             skipped += 1
             continue

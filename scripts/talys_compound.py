@@ -53,7 +53,7 @@ import numpy as np
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "src"))
-from nn_corpora import spec  # noqa: E402
+from nn_corpora import serialize, spec  # noqa: E402
 from nn_corpora.chain import AddModel, apply_to_payload  # noqa: E402
 
 #: the TALYS checkout (git submodule); NN_TALYS_DIR points at a built one elsewhere, e.g. another worktree's
@@ -392,7 +392,7 @@ def apply(args) -> None:
                 rec["notes"].append(f"derived from the {args.corpus} corpus")
             out.append(rec)
             n_rec += 1
-        (dst / path.name).write_text(json.dumps(out, indent=4) + "\n")
+        (dst / path.name).write_text(serialize.dumps_records(out, dst_sector))
     for bib in src.glob("*.bib"):
         shutil.copy(bib, dst / f"{dst_sector}.bib")
     print(f"wrote {dst} ({n_rec} records)")
@@ -415,7 +415,7 @@ def copy(args) -> None:
             rec.setdefault("notes", []).append(note)
             out.append(rec)
             n_rec += 1
-        (dst / path.name).write_text(json.dumps(out, indent=4) + "\n")
+        (dst / path.name).write_text(serialize.dumps_records(out, args.sector))
     for bib in src.glob("*.bib"):
         shutil.copy(bib, dst / bib.name)
     print(f"wrote {dst} ({n_rec} records)")

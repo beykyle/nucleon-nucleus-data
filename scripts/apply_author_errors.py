@@ -27,7 +27,7 @@ from pathlib import Path
 
 import numpy as np
 
-from nn_corpora import author_errors, spec
+from nn_corpora import author_errors, serialize, spec
 
 HEADER = """# Author-uncertainty corrections: per-record changes
 
@@ -111,7 +111,7 @@ def evaluate_static(static: str, report: Report, pending: dict, replaced: list) 
                     after = new
                 report.add(evaluated, sector_dir.name, before, after)
             if out:
-                pending[dst_root / sector_dir.name / path.name] = json.dumps(out, indent=4) + "\n"
+                pending[dst_root / sector_dir.name / path.name] = serialize.dumps_records(out, sector_dir.name)
         for bib in sector_dir.glob("*.bib"):
             text = filter_bib(bib.read_text(), kept_entries)
             if text:

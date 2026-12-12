@@ -24,6 +24,7 @@ These fields are added, because the ELM corpus format cannot express them:
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -157,11 +158,10 @@ def write_sector(
     for record in records:
         by_target.setdefault(record.target, []).append(record.payload)
 
-    compact = sector in COMPACT_SECTORS
     for target, payloads in sorted(by_target.items()):
         payloads.sort(key=lambda p: (p.get("energy", 0.0), p["EXFORAccessionNumber"]))
         path = out / f"{target_filename(target)}.json"
-        path.write_text((dumps_compact_arrays(payloads) if compact else json.dumps(payloads, indent=4)) + "\n")
+        path.write_text(dumps_records(payloads, sector))
 
     if bibtex:
         entries = [b for _, b in sorted(bibtex.items()) if b]
@@ -176,6 +176,29 @@ def write_sector(
 COMPACT_SECTORS = {"neutron_total", "proton_reaction", "proton_reaction_inverse"}
 
 
+def dumps_records(payloads: list[dict], sector: str) -> str:
+    """The text of a data file: the records indented as ``json.dumps(indent=4)`` (lists of numbers on one line in
+    ``COMPACT_SECTORS``), each step of a record's ``chain`` on one line, the Read's arguments the record holds left out
+    (``chain.slim_reads``; ``chain.chain_of`` puts them back)."""
+    from .chain import slim_reads
+
+    steps: list[str] = []
+
+    def mark(p):
+        if "chain" not in p:
+            return p
+        keys = []
+        for s in slim_reads(p):
+            keys.append(f"@@STEP{len(steps)}@@")
+            steps.append(json.dumps(s))
+        return {**p, "chain": keys}
+
+    marked = [mark(p) for p in payloads]
+    text = dumps_compact_arrays(marked) if sector in COMPACT_SECTORS else json.dumps(marked, indent=4)
+    text = re.sub(r'"@@STEP(\d+)@@"', lambda m: steps[int(m.group(1))], text)
+    return text + "\n"
+
+
 def dumps_compact_arrays(obj) -> str:
     """JSON indented like ``json.dumps(obj, indent=4)``, except that lists of scalars stay on one line."""
     placeholders: dict[str, str] = {}
@@ -184,7 +207,8 @@ def dumps_compact_arrays(obj) -> str:
         if isinstance(o, dict):
             return {k: walk(v) for k, v in o.items()}
         if isinstance(o, list):
-            if all(v is None or isinstance(v, (int, float, str, bool)) for v in o) and len(o) > 0:
+            if (all(v is None or isinstance(v, (int, float, str, bool)) for v in o) and len(o) > 0
+                    and not str(o[0]).startswith("@@STEP")):  # chain steps: one per line (dumps_records)
                 key = f"@@ARRAY{len(placeholders)}@@"
                 placeholders[key] = json.dumps(o, separators=(", ", ": "))
                 return key

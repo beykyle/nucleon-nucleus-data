@@ -769,5 +769,29 @@ def apply_to_payload(payload: dict, step: Step) -> Points:
     return old
 
 
+def _from_record(payload: dict) -> dict:
+    """The Read arguments a record already holds: its subentry, entry and incident energy."""
+    sub = str(payload.get("EXFORAccessionNumber", ""))
+    return {"subentry": sub, "entry": sub[:5], "E": payload.get("energy")}
+
+
+def slim_reads(payload: dict) -> list:
+    """The record's chain as written: the Read's arguments the record already holds are left out (``chain_of`` puts
+    them back)."""
+    items = list(payload.get("chain") or [])
+    if items and items[0].get("op") == "read" and "args" in items[0]:
+        derived = _from_record(payload)
+        args = {k: v for k, v in items[0]["args"].items() if not (k in derived and v == derived[k])}
+        items[0] = {**items[0], "args": args}
+    return items
+
+
 def chain_of(payload: dict) -> Chain:
-    return Chain.from_json(payload.get("chain"))
+    """The record's chain as step objects, the Read's arguments completed from the record."""
+    items = list(payload.get("chain") or [])
+    if items and items[0].get("op") == "read" and "args" in items[0]:
+        source = items[0].get("source", "exfor_entry")
+        derived = _from_record(payload)
+        keys = ("subentry", "entry", "E") if source == "exfor_entry" else ("subentry", "entry")
+        items[0] = {**items[0], "args": {**{k: derived[k] for k in keys}, **items[0]["args"]}}
+    return Chain.from_json(items)
