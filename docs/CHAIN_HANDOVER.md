@@ -157,3 +157,13 @@ step would give +19 %; see the final report for the breakdown and proposals.
   5.393 MeV, elm_light O_16) replays ...158 on some nodes, ...157 on others; builds could flip it the same way.
 - F9 a default normalisation with a composition term added (e.g. 208Pb sigma_tot 5.001 %) is labelled stage
   convert (hidden by trace); arguably curate.
+
+## Kyle 12-12 round (in progress): E_low exclusion (A) and author errors folded into read / curate (B)
+- A: aeec770 (integral_curate.e_low, elm_evaluation.below_e_low), build wt18 slurm 22785640.
+- B: 878c463 (author_errors.read_rule / read_errors / curate; decisions.drop_reason; corpus.curate(evaluated=True);
+  scripts/apply_author_errors.py deleted), build wt19 slurm 22785906. Gate: diff_chain --numeric wt18/data vs
+  wt19/data. Dev-node checks (12-12): chuq / chuq_evaluated and elm elastic_ay / charge_exchange 0 numeric change
+  except chuq_evaluated O0091023 24.6 MeV point 19 (0.01 -> hypot(0.01, author)); 8 chuq Ay sets the static rule drops
+  are kept out of the evaluated copy (corpus.curate keep=).
+- rebuild_build.slurm skips scripts/apply_author_errors.py when absent (backup rebuild_build.slurm.bak_1212).
+- Tools: scratch s5/ (py.sh wrapper exports X43I_DATAPATH; tools/taskA_table.py, tools/ae_list.py).
