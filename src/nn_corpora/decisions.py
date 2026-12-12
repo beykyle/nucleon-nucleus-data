@@ -175,12 +175,12 @@ DROP_MISCOMPILED = {
 }
 
 
-def drop_reason(subentry: str, corpus: str) -> str | None:
-    """Why a subentry is removed from a corpus (angular and integral sectors alike), or None if it is kept. First the
-    review-F rules (``EXFOR_ERRORS``; EXFOR STATUS SPSDD in ``SPSDD_DROP_CORPORA``), then the reader-error cleaning
-    (``DROP_FLAGGED``, ``DROP_DUPLICATES``) and the inconsistent or miscompiled sets. Only the evaluated corpora
-    (``author_errors.SCOPE``) drop; it is applied where the records are built (elm_curate.finalize,
-    integral_curate.apply_exclusions, corpus.curate for the evaluated copies)."""
+def drop_rule(subentry: str, corpus: str) -> tuple[str, str, str] | None:
+    """(register, key, reason) of the rule that removes a subentry from a corpus (angular and integral sectors
+    alike), or None if it is kept. In order: EXFOR compilation errors (``EXFOR_ERRORS``), EXFOR STATUS SPSDD (in
+    ``SPSDD_DROP_CORPORA``), the reader-error cleaning (``DROP_FLAGGED``, ``DROP_DUPLICATES``) and the inconsistent
+    or miscompiled sets. Only the evaluated corpora (``author_errors.SCOPE``) drop; applied where the records are built
+    (elm_curate.finalize, integral_curate.apply_exclusions, corpus.curate for the evaluated copies)."""
     from .author_errors import SCOPE
     from . import x4text
 
@@ -210,6 +210,12 @@ def drop_reason(subentry: str, corpus: str) -> str | None:
         if key in DROP_MISCOMPILED:
             return "decisions.DROP_MISCOMPILED", key, DROP_MISCOMPILED[key]
     return None
+
+
+def drop_reason(subentry: str, corpus: str) -> str | None:
+    """Why a subentry is removed from a corpus, or None if it is kept (``drop_rule``)."""
+    rule = drop_rule(subentry, corpus)
+    return None if rule is None else rule[2]
 
 
 #: the SPSDD subentries of the 12-10 corpora (scan of every corpus, build/s4/scripts_g/spsdd_scan.py), with the
@@ -429,10 +435,10 @@ DRIFT_GROUP = {"13569": "lanl_analog/high_energy_drift", "13753": "lanl_analog/h
 #: subentry -> (E_max MeV, fraction, reason): a set-specific systematic below E_max, a zero-mean shape component
 #: (kind "shape", form "step below E_max"), so B2 can let the two sets disagree there without moving the rest
 LOW_E_SET_SYSTEMATIC: dict[str, tuple[float, float, str]] = {
-    "13732002": (1.5, 0.10, "Harvey 1999 (ORELA, 208Pb) is ~10 % above Carlton 13735002 at 0.6-1.1 MeV (averaging "
-                            "REPORT): different detectors (NE110 vs 6Li glass), similar thickness (0.169 vs 0.186 "
+    "13732002": (1.5, 0.10, "Harvey 1999 (ORELA, 208Pb) is ~10 % above Carlton 13735002 at 0.6-1.1 MeV (5 %-of-E "
+                            "averages): different detectors (NE110 vs 6Li glass), similar thickness (0.169 vs 0.186 "
                             "atoms/b): a detector / background systematic, not self-shielding"),
-    "10721002": (2.5, 0.08, "Johnson 1973 (ORNL, Ca) is 6-11 % above Perey / Schwartz at 0.6-2.5 MeV (averaging REPORT); "
+    "10721002": (2.5, 0.08, "Johnson 1973 (ORNL, Ca) is 6-11 % above Perey / Schwartz at 0.6-2.5 MeV (5 %-of-E averages); "
                             "cause not identified"),
 }
 
@@ -577,9 +583,8 @@ E_LOW_TABLE: dict[tuple[int, int], tuple[float | None, float, str]] = {
                             "2.56-5.12 MeV bin 3.3 +- 1.0 % (envelope 4.3 %), 5.12-10.2 1.0 %: the walk reaches the "
                             "data start, raised to the first edge-trimmed average 2.94 MeV"),
 }
-E_LOW_TABLE_SOURCE = ("diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head "
-                      "(build with every point to the floor; f = 0.05, k = 5, X = 5 %; "
-                      "docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin")
+E_LOW_TABLE_SOURCE = ("5 %-of-E averages of the dense sigma_tot sets, from a build with every point written to the "
+                      "10 keV floor (f = 0.05, k = 5, X = 5 %); read +-1 factor-2 bin; per target: evidence/e_low.md")
 #: True: a target of E_LOW_TABLE is written from E_low / 2 (the guard when E_low is None). False: written from the
 #: floor (E_FLOOR_MEV), default-use limits unchanged; only for the scratch build that refreshes E_LOW_TABLE (a refresh
 #: cannot walk below what is written): scripts/build.py --no-e-low-write-cut. Never commit data
@@ -1031,27 +1036,27 @@ FLAGGED: dict[str, str] = {
 #: subentry -> reason: kept in the corpus, excluded by default (selection.default_use = False)
 SET_ASIDE: dict[str, str] = {
     "14170002": ("Mishra et al. (natSi): digitised curve (STATUS CURVE) from a 1991 level-density paper; median 0.78 "
-                 "of its 15 overlapping sets above 5 MeV (review default d, 12-09)"),
+                 "of its 15 overlapping sets above 5 MeV"),
     # G. 88Sr and 144Sm (Kyle 12-10: drop if not usable): 144Sm sigma_tot dropped (every Macklin set); 88Sr set aside
     "13742002": ("88Sr Koehler 2000 (ORELA): ends at 0.171 MeV, in resolved resonances (D0 = 23.7 keV: I = 0.05 E covers "
-                 "5 D0 only above ~2.4 MeV); no usable average (averaging REPORT, E_low none). 88Sr is served by the "
-                 "natural Sr sets (Sr_0, 82.6 % 88Sr) with composition weights (G)"),
+                 "5 D0 only above ~2.4 MeV); no usable 5 %-of-E average. 88Sr is served by the "
+                 "natural Sr sets (Sr_0, 82.6 % 88Sr) with composition weights"),
     "13587003": ("144Sm Macklin 1993 thick reprocessed Sm2O3 sample: the oxygen (1.5 O / Sm) appears not subtracted "
                  "(inference: 16O 434 keV resonance at full size in the companion runs; +4.6-6.2 b over the thin run "
-                 "13587007 ~ 1.5 sigma(16O)); not usable without an oxygen subtraction (G; Kyle 12-10: drop)"),
+                 "13587007 ~ 1.5 sigma(16O)); not usable without an oxygen subtraction"),
     "13587008": ("144Sm Macklin 1993 thick Sm2O3 run: 4.6-6.2 b above 13587007 at 20-190 keV (ratio 0.94 -> 0.57), the "
                  "16O resonances at 0.434, 1.0, 1.31 MeV present: oxygen not subtracted (inference); EXFOR 96.47 % vs the "
-                 "paper's compensated 99.61 % (G; Kyle 12-10: drop)"),
+                 "paper's compensated 99.61 %"),
     "13587009": ("144Sm Macklin 1993 thick Sm2O3 run: as 13587008, and 13 b at 10-23 MeV against 5.1 b at 14.2 MeV "
-                 "(40302009): unreliable above ~3 MeV (G; Kyle 12-10: drop)"),
+                 "(40302009): unreliable above ~3 MeV"),
     "13587007": ("144Sm Macklin 1993 thin capture disk (0.00161 atoms/b): per-point errors ~100 %, below 0.2 MeV only, in "
-                 "resolved resonances (averaging REPORT: E_low none) (G; Kyle 12-10: drop)"),
+                 "resolved resonances (no usable 5 %-of-E average)"),
     # sets newly readable with the x4i3 fix: reviewed before training (Kyle 12-10)
     **{s: ("Meyer (O0475), newly readable with the x4i3 fix: sigma_R ~30 % low for Sn, ~12 % for Pb, C "
-           "0.20 b vs 0.29-0.31 b of the other sets (A-K review; Kyle 12-10: set aside)")
+           "0.20 b vs 0.29-0.31 b of the other sets")
        for s in ("O0475002", "O0475005", "O0475006")},
     **{s: ("Gooding (O0732), newly readable with the x4i3 fix: sigma_R(Sn) > sigma_R(Pb), unphysical "
-           "(A-K review; Kyle 12-10: set aside)")
+           "")
        for s in ("O0732002", "O0732005", "O0732006")},
     # Weigmann 1987 (Geel) natSi is compiled twice (22027002 and 22072010: same paper PRC 36, 585, same 0.07356
     # atoms/b sample); the "2-5 % low at 3-6 MeV" is the accepted 28Si member 22072010's -1.4 % to -3 % offset

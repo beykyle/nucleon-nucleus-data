@@ -185,26 +185,38 @@ def _add_errors(payload: dict) -> None:
     apply_to_payload(payload, ErrorAdd(idx=idx.tolist(), frac=frac, before=e[idx].tolist(), reason=why))
 
 
-def excluded_record(payload: dict) -> str | None:
+def excluded_rule(payload: dict) -> tuple[str, str, str] | None:
+    """(register, key, reason) of the rule that removes a record from the ELM calibrations, or None."""
     sub, energy = str(payload.get("EXFORAccessionNumber", ""))[:8], payload.get("energy")
     if sub in EXCLUDED_SUBENTRIES:
-        return EXCLUDED_SUBENTRIES[sub]
+        return "elm_evaluation.EXCLUDED_SUBENTRIES", sub, EXCLUDED_SUBENTRIES[sub]
     for (s, e), why in EXCLUDED_RECORDS.items():
         if s == sub and energy is not None and abs(float(energy) - e) < 1e-3:
-            return why
+            return "elm_evaluation.EXCLUDED_RECORDS", str((s, e)), why
     return None
+
+
+def excluded_record(payload: dict) -> str | None:
+    rule = excluded_rule(payload)
+    return None if rule is None else rule[2]
 
 
 def apply(records, corpus: str, sector: str):
     """Evaluate a sector's records (serialize.Record) of an ELM-family corpus; excluded records removed."""
     if corpus not in spec.ELM_CORPORA:
         return records
+    from . import exclusions
+
     out = []
     for r in records:
+        rule = excluded_rule(r.payload)
         p = evaluate(r.payload, sector, r.target)
         if p is not None:
             r.payload = p
             out.append(r)
+        else:
+            exclusions.exclude_payload(corpus, sector, r.payload, rule[2], stage="evaluate", register=rule[0],
+                                       key=rule[1])
     return out
 
 

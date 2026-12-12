@@ -9,7 +9,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 
-from . import author_errors, decisions, munge, report, retrieve, serialize
+from . import author_errors, decisions, exclusions, munge, report, retrieve, serialize
 from .spec import SECTORS, load_sector
 
 #: Sectors whose data are stored as a ratio to Rutherford, whatever EXFOR reports.
@@ -79,6 +79,14 @@ def curate(
     name = author_errors.EVALUATED[corpus] if evaluated else corpus
     result = SectorResult(data=data, name=name)
     result.applied_overrides = retrieve.apply_overrides(data)
+    # every spec row ends as data sets read, or as a row that did not resolve (left out at the read)
+    for outcome in data.unresolved:
+        row = outcome.row
+        exclusions.exclude(name, sector, outcome.reason, stage="read", read=True, subentry=row.subentry,
+                           entry=row.subentry[:5], target=_symbol(row), projectile=row.projectile,
+                           energy=row.energy_mev, category=report.categorize(outcome.reason),
+                           spec_row=row_identity(row))
+    exclusions.count(name, sector, read=data.n_measurements)
 
     for entry_id, measurements in data.measurements.items():
         exfor_entry = data.entries[entry_id]
@@ -91,6 +99,13 @@ def curate(
                 why = f"not in the static {corpus} corpus (the evaluated copy holds only its records)"
             if why is not None:
                 result.dropped.append((measurement.spec_row, measurement.subentry, why))
+                rule = decisions.drop_rule(str(measurement.subentry), name)
+                row = measurement.spec_row
+                stage = "convert" if rule is None and not why.startswith("not in the static") else "curate"
+                exclusions.exclude_measurement(
+                    name, sector, measurement, why, target=_symbol(row), projectile=row.projectile, stage=stage,
+                    category="dropped-in-cleaning", spec_row=row_identity(row),
+                    **({"register": rule[0], "key": rule[1]} if rule else {}))
                 continue
             author_errors.check_read(measurement)
             kept.append(measurement)
@@ -105,6 +120,16 @@ def curate(
         data.measurements[entry_id] = kept
 
     return result
+
+
+def _symbol(row) -> str:
+    return serialize.get_exfor_particle_symbol(row.target_A, row.target_Z)
+
+
+def row_identity(row) -> dict:
+    """The identity of a spec row (its known-missing key fields: the spec's target label)."""
+    return {"subentry": row.subentry, "target": row.target_label, "projectile": row.projectile,
+            "energy": row.energy_mev, **({"pointer": row.pointer} if row.pointer else {})}
 
 
 def record_key(measurement) -> tuple:

@@ -20,13 +20,15 @@ import numpy as np
 from exfor_tools import curate as exfor_curate
 from exfor_tools.reaction import Reaction
 
-from . import author_errors, decisions, elm, errors, munge, retrieve, serialize, spec, x4text
+from . import author_errors, decisions, elm, errors, exclusions, munge, retrieve, serialize, spec, x4text
 from .chain import Chain, Combine, ErrorSet, Scale, apply_to_measurement, measurement_points, stamp
 
 
 @dataclass
 class ElmSectorResult:
     sector: str
+    #: the corpus written (spec.ELM_CORPORA): where the data sets left out are recorded (nn_corpora.exclusions)
+    corpus: str = "elm"
     data: dict = field(default_factory=dict)
     records: list[serialize.Record] = field(default_factory=list)
     excluded: list[str] = field(default_factory=list)
@@ -39,9 +41,28 @@ class ElmSectorResult:
     def n_points(self) -> int:
         return sum(len(r.payload["data"]["x"]) for r in self.records)
 
+    def read_sets(self, data: dict, projectile: str | None = None) -> int:
+        """Count the data sets of a query as read (each measurement of a parsed entry, each entry that failed to
+        parse as one) and record the entries exfor_tools could not parse at all; call once per query, after the
+        read-stage repairs. Returns the count."""
+        n = 0
+        for target, multi in data.items():
+            for quantity, entries in multi.data.items():
+                n += sum(len(e.measurements) for e in entries.entries.values()) + len(entries.failed_parses)
+            for entry_id, why in sorted(getattr(multi, "unparseable", {}).items()):
+                exclusions.entry_level(self.corpus, self.sector, entry_id, f"exfor_tools cannot parse the entry ({why})",
+                                       stage="read", target=target, projectile=projectile, read=True)
+        exclusions.count(self.corpus, self.sector, read=n)
+        return n
+
+    def exclude(self, m, reason: str, *, target=None, projectile=None, **kw) -> None:
+        """Record a measurement left out (``exclusions.exclude_measurement``)."""
+        exclusions.exclude_measurement(self.corpus, self.sector, m, reason, target=target, projectile=projectile,
+                                       **kw)
+
     def summary(self) -> str:
         lines = [
-            f"elm/{self.sector}",
+            f"{self.corpus}/{self.sector}",
             f"  targets                {len(self.data)}",
             f"  measurements           {len(self.records)}",
             f"  data points            {self.n_points}",
@@ -86,6 +107,7 @@ def _query_screened(reaction, quantities, settings, vocal):
     import re
 
     disclude = set(settings.get("disclude", ()))
+    found: dict[str, str] = {}
     while True:
         try:
             out = exfor_curate.MultiQuantityReactionData(reaction, quantities=quantities,
@@ -96,13 +118,14 @@ def _query_screened(reaction, quantities, settings, vocal):
                 for entry in (*entries.entries.values(), *entries.failed_parses.values()):
                     stamp(entry, entries.settings, evaluated=True)
             out.settings = dict(settings)
+            out.unparseable = found  # entries this query left out (ElmSectorResult.read_sets records them)
             return out
         except Exception as e:  # noqa: BLE001 - exfor_tools re-raises "Error while parsing Entry: <entry>"
             m = re.search(r"Error while parsing Entry: (\w+)", str(e))
             if m is None or m.group(1) in disclude:
                 raise
             disclude.add(m.group(1))
-            UNPARSEABLE_ENTRIES[m.group(1)] = f"{type(e.__cause__ or e).__name__}: {e.__cause__ or e}"
+            UNPARSEABLE_ENTRIES[m.group(1)] = found[m.group(1)] = f"{type(e.__cause__ or e).__name__}: {e.__cause__ or e}"
 
 
 def query_pn(targets, einc_range, ias_window: float, vocal: bool = False, ex_ias: dict | None = None) -> dict:
@@ -150,6 +173,9 @@ def readd_entry(data: dict, target: tuple[int, int], entry_id: str, result: ElmS
     stamp(entry, kwargs, evaluated=True)
     if not entry.measurements:
         result.dropped.append(f"{entry_id}: re-add produced no measurements")
+        exclusions.entry_level(result.corpus, result.sector, entry_id, "re-added by hand, but no measurement within "
+                               "the energy and excitation windows", stage="read", target=target, projectile="proton",
+                               quantity="dXS/dA", read=True)
         return
     data[target].data["dXS/dA"].entries[entry_id] = entry
     result.repaired.append(f"{entry_id} re-added for {A}/{Z}: {reason}")
@@ -182,19 +208,27 @@ def reparse(entries, entry_id: str, parsing_kwargs: dict) -> bool:
     return True
 
 
-def exclude_entries(data: dict, quantity: str, exclusions: dict[str, str],
-                    result: ElmSectorResult) -> None:
-    """Remove entries the ELM notebooks reject, recording the reason."""
+def exclude_entries(data: dict, quantity: str, excluded: dict[str, str], result: ElmSectorResult,
+                    register: str = "", projectile: str | None = None) -> None:
+    """Remove the entries ``excluded`` names (entry -> reason), recording each data set left out (``register``: the
+    decision table the reasons come from)."""
     for target, multi in data.items():
         entries = multi.data[quantity]
-        for entry_id, reason in exclusions.items():
+        for entry_id, reason in excluded.items():
+            if entry_id in entries.entries:
+                for m in entries.entries[entry_id].measurements:
+                    result.exclude(m, reason, target=target, projectile=projectile, register=register, key=entry_id)
+            elif entry_id in entries.failed_parses:
+                exclusions.entry_level(result.corpus, result.sector, entry_id, reason, target=target,
+                                       projectile=projectile, quantity=quantity, register=register, key=entry_id)
             for store in (entries.entries, entries.failed_parses):
                 if entry_id in store:
                     del store[entry_id]
                     result.excluded.append(f"{quantity} {entry_id}: {reason}")
 
 
-def drop_subentries(data: dict, quantity: str, drops: dict[str, str], result: ElmSectorResult) -> None:
+def drop_subentries(data: dict, quantity: str, drops: dict[str, str], result: ElmSectorResult,
+                    register: str = "", projectile: str | None = None) -> None:
     """Remove the measurements of the subentries in ``drops`` (subentry -> reason). An entry that failed only because
     of dropped subentries is returned to the parsed entries with its other measurements (exfor_tools files a whole entry
     as failed when one subentry fails)."""
@@ -204,8 +238,14 @@ def drop_subentries(data: dict, quantity: str, drops: dict[str, str], result: El
             ent = entries.failed_parses[entry_id]
             failed = set(getattr(ent, "failed_parses_by_subentry", {}) or {})
             if failed and failed <= set(drops) and getattr(ent, "measurements", None):
+                # counted as one data set when read: now its measurements and its failed subentries
+                exclusions.count(result.corpus, result.sector, read=len(ent.measurements) + len(failed) - 1)
                 for sub in sorted(failed):
                     result.excluded.append(f"{quantity} {sub} ({target}): {drops[sub]} (did not parse)")
+                    exclusions.exclude(result.corpus, result.sector, f"{drops[sub]} (did not parse)",
+                                       register=register, key=sub, subentry=sub, entry=sub[:5],
+                                       target=exclusions._target_label(target), projectile=projectile,
+                                       quantity=quantity)
                 ent.failed_parses_by_subentry = {}
                 ent.failed_parses = {}
                 entries.entries[entry_id] = ent
@@ -215,6 +255,8 @@ def drop_subentries(data: dict, quantity: str, drops: dict[str, str], result: El
             for m in ent.measurements:
                 if m.subentry in drops:
                     result.excluded.append(f"{quantity} {m.subentry} ({target}): {drops[m.subentry]}")
+                    result.exclude(m, drops[m.subentry], target=target, projectile=projectile, register=register,
+                                   key=m.subentry)
             ent.measurements = keep
             if not keep:
                 del entries.entries[entry_id]
@@ -271,7 +313,11 @@ def apply_repairs(data: dict, result: ElmSectorResult) -> None:
     if into is None or source is None:
         return
     m, err = into.measurements[0], source.measurements[0].statistical_err
-    apply_to_measurement(m, ErrorSet(idx=list(range(m.rows)), values=err.tolist(), source=str(t["from"]),
+    for other in source.measurements:
+        result.exclude(other, f"the same data as {t['into']} at another normalisation: its uncertainties are taken "
+                       f"into {t['into']}, which is kept", target=t["target"], register="elm.UNCERTAINTY_TRANSPLANT",
+                       key=str(t["from"]))
+    apply_to_measurement(m, ErrorSet(idx=list(range(m.rows)), values=err.tolist(), from_subentry=str(t["from"]),
                                      before=m.statistical_err.tolist(), reason=t["note"]))
     munge.note(m, t["note"])
     del entries[t["from"]]
@@ -286,6 +332,11 @@ def finalize(data: dict, sector: str, projectile: str, result: ElmSectorResult,
         raise ValueError(f"{corpus!r} is not an ELM-family corpus")
     for target, multi in data.items():
         for quantity, entries in multi.data.items():
+            for entry_id, entry in sorted(entries.failed_parses.items()):
+                why = getattr(entry, "failed_parses", None) or getattr(entry, "failed_parses_by_subentry", None)
+                exclusions.entry_level(result.corpus, result.sector, entry_id,
+                                       "the entry does not parse (exfor_tools)" + (f": {_short(why)}" if why else ""),
+                                       stage="read", target=target, projectile=projectile, quantity=quantity)
             for entry_id, entry in entries.entries.items():
                 citation = entry.meta.citation() if entry.meta is not None else ""
                 merge_pointer_sets(entry, result)
@@ -299,6 +350,10 @@ def finalize(data: dict, sector: str, projectile: str, result: ElmSectorResult,
                                             min_err=elm.MIN_STAT_ERR, default_norm_err=default_norm_err))
                     if why is not None:
                         result.dropped.append(f"{measurement.subentry}: {why}")
+                        rule = decisions.drop_rule(str(measurement.subentry), corpus)
+                        result.exclude(measurement, why, target=target, projectile=projectile,
+                                       stage="curate" if rule else "convert",
+                                       **({"register": rule[0], "key": rule[1]} if rule else {}))
                         entry.measurements.remove(measurement)
                         continue
                     # ELM queries EXFOR directly rather than row by row, so the
@@ -315,6 +370,13 @@ def finalize(data: dict, sector: str, projectile: str, result: ElmSectorResult,
                         result.bibtex[entry_id] = entry.bibtex()
                     except Exception:  # noqa: BLE001 - a missing citation is not fatal
                         result.bibtex[entry_id] = None
+
+
+def _short(why) -> str:
+    """A failed parse's message, one line."""
+    if isinstance(why, dict):
+        why = "; ".join(f"{k}: {v}" for k, v in sorted(why.items()))
+    return " ".join(str(why).split())[:200]
 
 
 def _flag_summed_scattering(measurement, entry_id: str) -> None:
@@ -444,6 +506,7 @@ def merge_pointer_sets(entry, result: ElmSectorResult) -> None:
                           "into one record: same quantity, energy and level, one normalisation")
         for m in ms[1:]:
             entry.measurements.remove(m)
+        exclusions.count(result.corpus, result.sector, combined=len(ms) - 1)
         result.repaired.append(f"{key[0]}: {len(ms)} pointer data sets at {key[2]:g} MeV merged into one record "
                                f"({first.rows} points)")
 

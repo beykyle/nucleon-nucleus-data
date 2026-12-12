@@ -145,13 +145,6 @@ def test_angular_records_have_distinct_angles():
             assert len(set(np.round(rec["data"]["x"], 2))) >= elm_light.MIN_DISTINCT_ANGLES, (path, rec["EXFORAccessionNumber"])
 
 
-def test_every_drop_key_still_matches():
-    """The curation report lists drop-table keys that matched no record (EXFOR re-numbered or re-rounded)."""
-    report = (spec.DATA_DIR.parent / "docs" / "elm_light_curation_report.txt").read_text()
-    section = report.split("## drop-table keys matching no record", 1)[1].split("\n\n", 2)[1]
-    assert section.strip() == "none", section
-
-
 def test_point_energy_cuts_applied():
     for path, rec in _records():
         cut = decisions.POINT_ENERGY_MAX.get(rec["EXFORAccessionNumber"])

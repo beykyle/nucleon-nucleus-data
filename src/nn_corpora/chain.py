@@ -654,6 +654,26 @@ class Round(Step):
         return f"round to {self.decimals} decimals (JSON writer)"
 
 
+@dataclass(kw_only=True)
+class Exclude(Step):
+    """The whole data set is left out of the corpus: the last step of an entry of ``data/<corpus>/excluded.json``
+    (``nn_corpora.exclusions``). ``register`` and ``key``: the decision table that holds the decision and its key,
+    where one does (``elm.EXCLUDED_NN``, ``"10817"``); a rule applied to every data set (no uncertainty, too few
+    points) has none."""
+
+    op = "exclude"
+    invertible = False
+    register: str = ""
+    key: str = ""
+
+    def apply(self, p):
+        return p if p is None else p.take(np.zeros(p.n, dtype=bool))
+
+    def __str__(self):
+        where = f" ({self.register}" + (f" {self.key}" if self.key else "") + ")" if self.register else ""
+        return "exclude the data set" + where
+
+
 # --------------------------------------------------------------------------------------------------------------------
 # reading: the head of every chain of an EXFOR angular or tabulated-corpus data set
 # --------------------------------------------------------------------------------------------------------------------

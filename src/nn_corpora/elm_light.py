@@ -20,6 +20,7 @@ from collections import defaultdict
 import numpy as np
 
 from . import composition, elm, elm_curate, errors, serialize, spec, x4text
+from . import exclusions as _exclusions
 
 CORPUS = "elm_light"
 
@@ -457,6 +458,14 @@ def exclude_pn_by_target(pn: dict, result) -> None:
         if multi is None:
             continue
         store = multi.data["dXS/dA"]
+        if entry_id in store.entries:
+            for m in store.entries[entry_id].measurements:
+                result.exclude(m, reason, target=target, projectile="proton", register="elm_light.EXCLUDED_PN_BY_TARGET",
+                               key=f"{label(target)} {entry_id}")
+        elif entry_id in store.failed_parses:
+            _exclusions.entry_level(result.corpus, result.sector, entry_id, reason, target=target, projectile="proton",
+                                    quantity="dXS/dA", register="elm_light.EXCLUDED_PN_BY_TARGET",
+                                    key=f"{label(target)} {entry_id}")
         for s in (store.entries, store.failed_parses):
             if entry_id in s:
                 del s[entry_id]
@@ -504,6 +513,8 @@ def drop_pn_not_ias(records, result) -> list:
         key = (p["EXFORAccessionNumber"], p.get("energy"), p.get("ex_energy"))
         if key in PN_NOT_IAS_RECORDS:
             result.excluded.append(f"{key[0]} ({label(r.target)} {key[1]} MeV, Ex {key[2]}): {PN_NOT_IAS_RECORDS[key]}")
+            _exclusions.exclude_payload(result.corpus, result.sector, p, PN_NOT_IAS_RECORDS[key],
+                                        register="elm_light.PN_NOT_IAS_RECORDS", key=str(key))
         else:
             keep.append(r)
     return keep
@@ -552,9 +563,11 @@ def apply_natural_samples(records, result) -> list:
             continue
         ab = _DOMINANT[Z][1]
         if ab < spec.ELM_LIGHT_NATURAL_MIN:
+            why = (f"natural sample (EXFOR SAMPLE), {ab:.1%} {label(r.target)}: below the "
+                   f"{spec.ELM_LIGHT_NATURAL_MIN:.0%} natural-target threshold")
             result.dropped.append(f"{r.payload['EXFORAccessionNumber']} ({label(r.target)} {r.payload.get('energy')}): "
-                                  f"natural sample (EXFOR SAMPLE), {ab:.1%} {label(r.target)}: below the "
-                                  f"{spec.ELM_LIGHT_NATURAL_MIN:.0%} natural-target threshold")
+                                  + why)
+            _exclusions.exclude_payload(result.corpus, result.sector, r.payload, why)
             continue
         r.payload["natural_target"] = True
         r.payload.setdefault("notes", []).append(composition.natural_note(
@@ -570,22 +583,26 @@ def apply_manual_drops(records, result) -> list:
         sub = r.payload["EXFORAccessionNumber"]
         rec_key = next((k for k in MANUAL_RECORD_DROPS
                         if k[0] == sub and "energy" in r.payload and abs(float(r.payload["energy"]) - k[1]) < 1e-6), None)
+        vkey = (sub, r.payload.get("energy"), (r.payload["data"]["y"] or [None])[0])
         if sub in MANUAL_DROPS:
-            result.dropped.append(f"{sub} ({label(r.target)} {r.payload.get('energy')}): {MANUAL_DROPS[sub]}")
+            why, reg, key = MANUAL_DROPS[sub], "MANUAL_DROPS", sub
         elif rec_key is not None:
-            result.dropped.append(f"{sub} ({label(r.target)} {r.payload['energy']}): {MANUAL_RECORD_DROPS[rec_key]}")
-        elif (sub, r.payload.get("energy"), (r.payload["data"]["y"] or [None])[0]) in VALUE_KEYED_DROPS:
-            why = VALUE_KEYED_DROPS[(sub, r.payload.get("energy"), r.payload["data"]["y"][0])]
-            result.dropped.append(f"{sub} ({label(r.target)} {r.payload.get('energy')}): {why}")
+            why, reg, key = MANUAL_RECORD_DROPS[rec_key], "MANUAL_RECORD_DROPS", str(rec_key)
+        elif vkey in VALUE_KEYED_DROPS:
+            why, reg, key = VALUE_KEYED_DROPS[vkey], "VALUE_KEYED_DROPS", str(vkey)
         elif "energy" in r.payload and len(set(np.round(r.payload["data"]["x"], 2))) < MIN_DISTINCT_ANGLES:
-            result.dropped.append(f"{sub} ({label(r.target)} {r.payload['energy']}): only "
-                                  f"{len(set(np.round(r.payload['data']['x'], 2)))} distinct angles")
+            why, reg, key = (f"only {len(set(np.round(r.payload['data']['x'], 2)))} distinct angles (fewer than "
+                             f"{MIN_DISTINCT_ANGLES})"), "", ""
         elif _reader_key(r) is not None:
             key = _reader_key(r)
-            why = READER_ONLY_DROPS.get(key) or BELOW_AUTHOR_DROPS[key]
-            result.dropped.append(f"{sub} ({label(r.target)} {r.payload.get('energy')}): dropped for now: {why}")
+            reg = "READER_ONLY_DROPS" if key in READER_ONLY_DROPS else "BELOW_AUTHOR_DROPS"
+            why, key = READER_ONLY_DROPS.get(key) or BELOW_AUTHOR_DROPS[key], str(key)
         else:
             keep.append(r)
+            continue
+        result.dropped.append(f"{sub} ({label(r.target)} {r.payload.get('energy')}): {why}")
+        _exclusions.exclude_payload(result.corpus, result.sector, r.payload, why, stage="curate",
+                                    register=f"elm_light.{reg}" if reg else "", key=key)
     return keep
 
 
