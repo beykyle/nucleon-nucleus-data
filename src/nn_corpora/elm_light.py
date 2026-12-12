@@ -122,12 +122,12 @@ MANUAL_DROPS: dict[str, str] = {
     "C0796002": "28Si(p,p) 180 MeV, the same data as C0152002 (Chen et al., PRC 41, 2514 (1990), compiled twice)",
     "C0796003": "28Si Ay 180 MeV, the same data as C0152004 (Chen et al., PRC 41, 2514 (1990), compiled twice)",
 }
-#: review G (12-10): the sets EXFOR names as superseding an SPSDD drop (elm_integral.SPSDD_KNOWN) were dropped here as
+#: review G (12-10): the sets EXFOR names as superseding an SPSDD drop (decisions.SPSDD_KNOWN) were dropped here as
 #: duplicates of the superseded ones; with the superseded sets gone (DROP_SPSDD) they are kept: Haouat 22544002 (12C n
 #: el 8-14.5 MeV) and Chiba 22160005 (12C n el 28.2 MeV)
 KEEP_SPSDD_SUPERSEDING = True
 if KEEP_SPSDD_SUPERSEDING:
-    from . import elm_integral as _D
+    from . import decisions as _D
 
     if _D.DROP_SPSDD:
         for _sup, _in in _D.SPSDD_KNOWN.values():

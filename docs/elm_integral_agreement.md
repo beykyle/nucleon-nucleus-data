@@ -759,7 +759,7 @@ none
 
 ## 12C sigma_tot evaluation set (accepted by Kyle 12-09)
 
-Dense sets (>= 30 points above 5 MeV) against Abfalterer 2001 (13753007), median local ratio over the common energies only (+-2 % truncated windows; full-range Lorentz weights made a false +2-3 % facility step). Per-entry normalisations (`norm`): the authors' where stated, else 5 %; no facility-level terms. Status from `elm_integral.EVAL_12C_*`, carried in each record's `selection.evaluation_sets`.
+Dense sets (>= 30 points above 5 MeV) against Abfalterer 2001 (13753007), median local ratio over the common energies only (+-2 % truncated windows; full-range Lorentz weights made a false +2-3 % facility step). Per-entry normalisations (`norm`): the authors' where stated, else 5 %; no facility-level terms. Status from `decisions.EVAL_12C_*`, carried in each record's `selection.evaluation_sets`.
 
 | set | author | year | status | norm | ratio overlap | n overlap | ratio 6-30 MeV | n 6-30 MeV | facility |
 |---|---|---|---|---|---|---|---|---|---|

@@ -2,7 +2,7 @@
 import pytest
 
 from nn_corpora import composition as C
-from nn_corpora import elm_integral as D
+from nn_corpora import decisions as D
 from nn_corpora.serialize import parse_target_symbol
 
 

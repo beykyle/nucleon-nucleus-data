@@ -7,7 +7,7 @@ with its type (ENDF/B-VIII.1 MF2 MT151, as shipped with TALYS, structure/resfile
     NN_RIPL3_DIR=~/nook/data/ripl3/resonances NN_TALYS_DIR=/path/to/talys uv run python scripts/make_resonance_limits.py
 
 Numbers only (no evaluated files are copied); the Nook and TALYS commits and the RIPL-3 file md5 are in the header. Used by
-integral_curate.low_energy_limit (elm_integral: E_FLOOR_MEV, LEVEL_SPACINGS, AVERAGING_FRACTION, SMOOTH_POTENTIAL).
+integral_curate.low_energy_limit (decisions: E_FLOOR_MEV, LEVEL_SPACINGS, AVERAGING_FRACTION, SMOOTH_POTENTIAL).
 """
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
-from nn_corpora import elm_integral as D  # noqa: E402
+from nn_corpora import decisions as D  # noqa: E402
 from nn_corpora import spec  # noqa: E402
 
 TALYS = Path(os.environ.get("NN_TALYS_DIR", REPO / "external" / "talys"))

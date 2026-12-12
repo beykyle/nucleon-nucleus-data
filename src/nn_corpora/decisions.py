@@ -1,6 +1,7 @@
-"""ELM angle-integrated sectors: the curation decisions, as data, each with its reason.
+"""The curation decisions, as data, each with its reason (formerly ``elm_integral``; renamed 12-12).
 
-sigma_tot(n) (``neutron_total``), sigma_R(p) on the target nucleus (``proton_reaction``) and sigma_R(p) measured in
+Mostly the ELM angle-integrated sectors, plus the drops every ELM-family sector reads (EXFOR errors, STATUS SPSDD,
+out of domain). sigma_tot(n) (``neutron_total``), sigma_R(p) on the target nucleus (``proton_reaction``) and sigma_R(p) measured in
 inverse kinematics, a rare-isotope beam on a hydrogen target (``proton_reaction_inverse``), for the ELM (Z >= 20)
 and ELM-light (Z <= 18) corpora. The route is the one of the other ELM sectors: an EXFOR query
 (:mod:`nn_corpora.integral_curate`, re-exported by :mod:`nn_corpora.elm_curate`) plus the recorded judgements here,
@@ -155,7 +156,7 @@ def drop_reason(subentry: str, corpus: str) -> str | None:
         if sup:
             return ("superseded in EXFOR (STATUS SPSDD, "
                     + (f"superseded by {by}" if by else "the superseding subentry not named") + "): dropped (review F "
-                    "item 3, elm_integral.DROP_SPSDD)")
+                    "item 3, decisions.DROP_SPSDD)")
     return None
 
 
@@ -389,7 +390,7 @@ SELF_SHIELDING_S: tuple[tuple[float, float], ...] = ((1.63, 0.04), (3.26, 0.024)
 SELF_SHIELDING_DEFAULT_TAU = float(np.log(2.0))
 SELF_SHIELDING_CAP = 0.30
 SELF_SHIELDING_SOURCE = ("thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series "
-                         "Salah 12940004-009 as a check; elm_integral section F")
+                         "Salah 12940004-009 as a check; decisions section F")
 #: prefer thin samples in training (rule fixed 12-10: stated thickness, used siblings only, energy overlap): a set is
 #: "thicker" when its STATED areal density exceeds that of a used, overlapping sibling by more than
 #: THIN_PREFERRED_MIN_RATIO, and the extra shielding at 1 MeV, (n - n_thin) x sigma(thin sibling, overlap) x s(1 MeV),
@@ -402,13 +403,13 @@ THICKNESS_OVERRIDE: dict[str, dict] = {
     "20302008": {"atoms_per_b": round(1.0 / 9.984, 5), "all_atoms_per_b": [round(1.0 / 9.984, 5)],
                  "source": "EXFOR SAMPLE '9.984 atoms/barn, ... 1.18 cm in thick, reactor grade' (graphite): 1.18 cm "
                            "x ~1.7 g/cm3 is ~0.10 atoms/b, so 9.984 is the inverse thickness in b/atom (inference; "
-                           "elm_integral.THICKNESS_OVERRIDE)"},
+                           "decisions.THICKNESS_OVERRIDE)"},
     # review 12-10: the SAMPLE values are b/atom (same misreading as 20302008): C 4.91 and 3.20 b/atom -> 0.204 and
     # 0.3125 atoms/b (2.54 cm diameter graphite cylinders; CH2 19.23 / 12.83 and CH 8.10 / 6.50 are b/atom too)
     "12715003": {
         "atoms_per_b": round(1 / 3.20, 4), "all_atoms_per_b": [round(1 / 4.91, 4), round(1 / 3.20, 4)],
         "source": "EXFOR 12715001 SAMPLE 'C 4.91 AND 3.20 ATOMS/B' read as inverse thicknesses (b/atom; as 20302008): "
-                  "0.204 and 0.3125 atoms/b, the larger used (review 12-10; elm_integral.THICKNESS_OVERRIDE)"},
+                  "0.204 and 0.3125 atoms/b, the larger used (review 12-10; decisions.THICKNESS_OVERRIDE)"},
     # review G: Horen's effective thickness is stated in EXFOR METHOD (not SAMPLE), so the self-shielding term used
     # tau = ln 2
     "10896002": {
@@ -745,7 +746,7 @@ COMPOSITION_OVERRIDES: dict[str, dict] = {
 }
 #: subentry -> (fraction, reason): a composition systematic added in quadrature to the normalisation
 COMPOSITION_NORM: dict[str, tuple[float, str]] = {
-    **{k: (0.001, "<= 1 % other Pb isotopes (natPb / 208Pb corpus ratio, elm_integral note)")
+    **{k: (0.001, "<= 1 % other Pb isotopes (natPb / 208Pb corpus ratio, decisions note)")
        for k in ("13735002", "13732002")},
     "13569012": (FINLAY_90ZR_EXTRA_NORM, (
         "renormalised -2.5 % to ENDF/B-VI by the authors (taken as 1 sigma) and unstated 90Zr enrichment of the ZrO2 "
@@ -1153,7 +1154,7 @@ for _e, (_subs, _why) in _CORE_ADOPTED.items():
 #: Kyle 12-11 (b): Pruitt 14661 is core (every used subentry in elm / elm_light, never elm_test); a subentry already
 #: core (14661014, a 12C evaluation member) keeps that reason
 _PRUITT = ("Pruitt et al. 2020 (LANSCE, EXFOR 14661): modern, well documented (shared entry normalisation, run-"
-           "configuration drift modes, water term; elm_integral, the Pruitt and high-energy drift sections), 2.5-300 MeV")
+           "configuration drift modes, water term; decisions, the Pruitt and high-energy drift sections), 2.5-300 MeV")
 PRUITT_CORE_SUBENTRIES: dict[str, str] = {
     "14661006": "the only isotopic 64Ni sigma_tot above ~20 MeV (to 290 MeV): unique coverage",
     "14661004": "the only isotopic 112Sn sigma_tot (3.9-300 MeV): unique coverage",

@@ -18,7 +18,7 @@ Per record (`composition`):
 | `other_elements` | compound samples (oxides, water, Zircaloy): what the authors subtracted, or did not |
 
 `selection.default_use` is `False` for natural-element records (`Ca-0`, `Pb-0`, …) until the model below exists
-(`elm_integral.EXCLUDE_NATURAL_ELEMENT`). Light natural elements ≥ 90 % one isotope (C, O, Ne, Si, S, Ar) keep the
+(`decisions.EXCLUDE_NATURAL_ELEMENT`). Light natural elements ≥ 90 % one isotope (C, O, Ne, Si, S, Ar) keep the
 stage-1 convention (the dominant isotope, `natural_target: true`); a calibration may instead model them as
 composites with the same machinery. Manifests list `composition_kinds` and `isotopes_in_samples` per sector, so a
 calibration knows which isotopes its inputs tables (E_F, r_ch, masses, …) must cover.

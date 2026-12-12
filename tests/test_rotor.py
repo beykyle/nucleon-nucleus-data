@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from nn_corpora import elm_integral as D
+from nn_corpora import decisions as D
 from nn_corpora import integral_curate as ic
 from nn_corpora import rotor, spec
 

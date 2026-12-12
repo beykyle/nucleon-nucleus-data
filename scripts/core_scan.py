@@ -1,6 +1,6 @@
 """HELPER ONLY: lists core CANDIDATES by unique coverage; it does not define core (Kyle 12-11).
 
-Core (elm_integral.CORE, criteria elm_integral.CORE_CRITERIA) is a curated, best-judgement list -- "what we don't want
+Core (decisions.CORE, criteria decisions.CORE_CRITERIA) is a curated, best-judgement list -- "what we don't want
 to miss in our model" -- with a reason per subentry; no threshold makes a record core. This script only helps the
 curator find candidates: cells = (corpus, sector, target, projectile, energy band, or all bands with LEVEL
 "observable"); an EXFOR entry uniquely covers a cell if it is the only used entry with points there, counting only

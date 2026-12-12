@@ -56,12 +56,12 @@ total uncertainty for entry 10817 (§4.2).
 - **Angle-integrated sectors** (since stage 4, D-5): curated from scratch from an EXFOR query over every ELM and
   ELM-light target and natural element, in `notebooks/elm/{neutron_total,proton_reaction}.ipynb` (out-of-domain data:
   `notebooks/elm_test/{neutron_total,proton_reaction_inverse}.ipynb`, corpus `elm_test`; docs/RECORD_SCHEMA.md)
-  (`nn_corpora.integral_curate`; decisions with reasons in `nn_corpora.elm_integral`; design
+  (`nn_corpora.integral_curate`; decisions with reasons in `nn_corpora.decisions`; design
   [ELM_INTEGRAL_CURATION_DESIGN.md](ELM_INTEGRAL_CURATION_DESIGN.md); agreement with the kduq/test tables and the
   earlier corpora in [elm_integral_agreement.md](elm_integral_agreement.md)). This replaced
   `scripts/curate_elm_integral.py` (the supplement tables' subentries plus the hand-added `ELM_ADDED_ROWS`).
   - Energies to 300 MeV (calibration windows stay at 200 MeV until the D-6 checks); down to each target's
-    resolved-resonance limit (`elm_integral.RESOLVED_MAX_MEV`, from `nn_corpora.fluctuation.boundary`), with no
+    resolved-resonance limit (`decisions.RESOLVED_MAX_MEV`, from `nn_corpora.fluctuation.boundary`), with no
     thinning. The residual fluctuation of the energy-averaged data is an uncertainty the calibration computes
     (`nn_corpora.fluctuation`), not a reason to drop data.
   - Every error column is classified (stat, sys_point, total, norm, ...); the per-point rule is the Read step's reason

@@ -147,7 +147,7 @@ def eval_12c_section(out_dir: Path) -> list[str]:
     its status in the accepted evaluation set."""
     import numpy as np
 
-    from nn_corpora import elm_integral as D
+    from nn_corpora import decisions as D
 
     recs = [p for p in R.load_corpus(ROOT / "data", "elm_light", "neutron_total") if p["target"] in ("C-12", "C-0")]  # natural C in C_0 (Kyle 12-10, C)
     ref = next(p for p in recs if p["EXFORAccessionNumber"] == "13753007")
@@ -178,7 +178,7 @@ def eval_12c_section(out_dir: Path) -> list[str]:
            "Dense sets (>= 30 points above 5 MeV) against Abfalterer 2001 (13753007), median local ratio over the common "
            "energies only (+-2 % truncated windows; full-range Lorentz weights made a false +2-3 % facility step). "
            "Per-entry normalisations (`norm`): the authors' where stated, else 5 %; no facility-level terms. Status "
-           "from `elm_integral.EVAL_12C_*`, carried in each record's `selection.evaluation_sets`.", ""]
+           "from `decisions.EVAL_12C_*`, carried in each record's `selection.evaluation_sets`.", ""]
     out += R.md_table(rows, ["set", "author", "year", "status", "norm", "ratio overlap", "n overlap", "ratio 6-30 MeV",
                              "n 6-30 MeV", "facility"]) + [""]
     sa = [p for p in recs if (p.get("selection") or {}).get("evaluation_sets", {}).get(D.EVAL_12C, {}).get("status") == "set_aside"]

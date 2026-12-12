@@ -140,7 +140,7 @@ def test_integral_normalisations_and_systematics():
         for key in (sub, sub[:5]):
             if key in author_errors.NORM:
                 # the integral curation's own value where it adds to the authors' (13569018: + 0.1 % unfolding)
-                from nn_corpora import elm_integral as D
+                from nn_corpora import decisions as D
 
                 want = D.AUTHOR_NORM[sub][0] if sub in D.AUTHOR_NORM else author_errors.NORM[key][0]
                 if sub in D.COMPOSITION_NORM:  # an added composition term (13569012, Kyle 12-10)

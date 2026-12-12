@@ -7,7 +7,7 @@ import os
 
 import pytest
 
-from nn_corpora import annotate, elm_integral as D, spec, x4text
+from nn_corpora import annotate, decisions as D, spec, x4text
 
 
 # -- unit ----------------------------------------------------------------------------------------------------------------

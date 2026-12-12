@@ -9,7 +9,7 @@ Sectors, as the ELM corpus (notebooks/elm):
 
 The angle-integrated sectors (neutron_total, proton_reaction, proton_reaction_inverse) of ELM and ELM-light are
 curated together since stage 4 (D-5): notebooks/elm/{neutron_total,proton_reaction,proton_reaction_inverse}.ipynb
-(nn_corpora.integral_curate, decisions in nn_corpora.elm_integral).
+(nn_corpora.integral_curate, decisions in nn_corpora.decisions).
 
 on spec.ELM_LIGHT_TARGETS, plus natural C, O, Ne, Si, S and Ar as their dominant isotope (>= 90 %; spec.ELM_LIGHT_NATURAL; other
 natural targets are not used). Decisions: nn_corpora.elm_light. Records pass through the author-error and ELM

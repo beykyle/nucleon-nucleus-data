@@ -2,7 +2,7 @@
 
 The ELM-notebook route (design ``docs/ELM_INTEGRAL_CURATION_DESIGN.md``): an EXFOR query over every ELM and ELM-light
 target and its natural element (and, for the inverse sector, every rare-isotope beam on hydrogen in
-``elm_integral.INVERSE_ENTRIES``), then the judgements of :mod:`nn_corpora.elm_integral` applied in order, each one
+``decisions.INVERSE_ENTRIES``), then the judgements of :mod:`nn_corpora.decisions` applied in order, each one
 reported. The functions are re-exported by :mod:`nn_corpora.elm_curate`; the notebooks
 ``notebooks/elm/{neutron_total,proton_reaction,proton_reaction_inverse}.ipynb`` call them.
 
@@ -11,13 +11,13 @@ Order (one ``IntegralResult`` collects what each step did):
 1. ``query_integral`` / ``query_inverse``: candidate subentries from the EXFOR index (forward codes N,TOT; P,NON,
    P,R, P,ABS, P,INT; inverse 1-H-1(beam,NON|R|ABS|INT)), each data set read from x4i3 (one per pointer), screened
    by reaction and quantity (only SIG and SIG,,EXP), parsed with *every* error column kept and labelled.
-2. ``apply_exclusions``: ``elm_integral.EXCLUDED`` and targets the ELM evaluation excludes.
+2. ``apply_exclusions``: ``decisions.EXCLUDED`` and targets the ELM evaluation excludes.
 3. ``classify_errors``: each column gets a role (stat, sys_point, total, norm, norm_component, component, reader),
-   from the label, the ERR-ANALYS text and ``elm_integral.ERROR_ROLES``; the per-point error, statistical part,
+   from the label, the ERR-ANALYS text and ``decisions.ERROR_ROLES``; the per-point error, statistical part,
    per-point systematic and normalisation follow. The per-point error is the Read step's reason, the normalisation a
    Norm step; ``error_model`` keeps only the remarks no step or field carries (e.g. a constant component removed into
    the normalisation), and is left out where there are none.
-4. ``average_pointers``: ``elm_integral.POINTER_AVERAGE``.
+4. ``average_pointers``: ``decisions.POINTER_AVERAGE``.
 5. ``assign_composition``: the ``composition`` block (design 7.1) from EXFOR SAMPLE / ENR= codes, or natural
    abundances (periodictable: CIAAW abundances, AME2020 masses).
 6. ``to_records``: units b and lab MeV (inverse: the equal-velocity proton energy, with the energy per nucleon kept),
@@ -35,7 +35,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import elm_integral as D
+from . import decisions as D
 from . import errors, serialize, spec, x4text
 from . import composition as C
 from .composition import natural_abundances, natural_source
@@ -560,7 +560,7 @@ def query_integral(sector: str, targets=None, result: IntegralResult | None = No
 
 
 def query_inverse(result: IntegralResult | None = None) -> IntegralResult:
-    """Every inverse-kinematics data set (beam on hydrogen) of the entries in elm_integral.INVERSE_ENTRIES; the other
+    """Every inverse-kinematics data set (beam on hydrogen) of the entries in decisions.INVERSE_ENTRIES; the other
     index rows are screened with the reason."""
     result = result or IntegralResult("proton_reaction_inverse")
     for (sub, ptr), info in sorted(inverse_candidates().items()):
@@ -568,7 +568,7 @@ def query_inverse(result: IntegralResult | None = None) -> IntegralResult:
         if sub[:5] not in D.INVERSE_ENTRIES:
             rx = info["reaction"]
             why = ("TCC: total charge-changing, not sigma_R" if rx.endswith(",TCC") else
-                   "not in the inverse-kinematics scope (elm_integral.INVERSE_ENTRIES, decision 1)")
+                   "not in the inverse-kinematics scope (decisions.INVERSE_ENTRIES, decision 1)")
             result.screened.append((key, _label(info["target"]), why))
             continue
         s = read_set("proton_reaction_inverse", sub[:5], sub, ptr, info["target"], info["reaction"], result)
@@ -620,7 +620,7 @@ def _is_constant_relative(v: np.ndarray, y: np.ndarray, blank: np.ndarray) -> fl
 
 
 def default_roles(s: IntegralSet) -> dict[str, str]:
-    """Role of each error column from its label and ERR-ANALYS text, overridden by elm_integral.ERROR_ROLES."""
+    """Role of each error column from its label and ERR-ANALYS text, overridden by decisions.ERROR_ROLES."""
     def data_err_is_stat(lab):
         desc = s.err_analys.get(lab, "")
         return bool(_STAT.search(desc)) and not _NOT_ONLY_STAT.search(desc)
@@ -961,7 +961,7 @@ def composition(s: IntegralSet) -> dict:
         block.update(kind="isotopic", isotopes=[[A, Z, 1.0]], fraction_err=None,
                      composition_corrected_by_authors={k: corr[k] for k in ("quote", "source", "systematic")},
                      note=(f"corrected to pure {A}{_symbol(Z)} by the authors ({corr['source']}): no composition "
-                           "weights (elm_integral.AUTHOR_CORRECTED)" + (f"; {corr['note']}" if corr.get("note") else "")))
+                           "weights (decisions.AUTHOR_CORRECTED)" + (f"; {corr['note']}" if corr.get("note") else "")))
         block.pop("lower_bound", None)
         if "isotope_coded" in block:
             block["isotope_coded"] = {"action": "author_corrected", "source": corr["source"]}
@@ -976,7 +976,7 @@ def composition(s: IntegralSet) -> dict:
 
 
 def _isotope_coded(s: IntegralSet, other: str) -> dict | None:
-    """Kyle 12-10 (A): the paper / EXFOR-text decision for an isotope-coded sample (elm_integral.ISOTOPE_CODED)."""
+    """Kyle 12-10 (A): the paper / EXFOR-text decision for an isotope-coded sample (decisions.ISOTOPE_CODED)."""
     A, Z = s.nucleus
     dec = D.ISOTOPE_CODED.get(s.subentry)
     if dec is None:
@@ -1024,7 +1024,7 @@ def _composition(s: IntegralSet) -> dict:
             if k in override:
                 block[k] = override[k]
         block["source"] = override.get("source", "EXFOR SAMPLE / METHOD text, read by hand "
-                                                 "(elm_integral.COMPOSITION_OVERRIDES)")
+                                                 "(decisions.COMPOSITION_OVERRIDES)")
         return block
     if A == 0:
         return {"kind": "natural", "isotopes": natural_abundances(Z), "fraction_err": None,
@@ -1053,7 +1053,7 @@ def _composition(s: IntegralSet) -> dict:
             low, src = D.ENRICHMENT[key]
             return {"kind": "isotopic" if low >= D.ISOTOPIC_MIN else "enriched", "isotopes": [[A, Z, None]],
                     "fraction_err": None, "source": src, "other_elements": other, "lower_bound": low,
-                    "note": f"{A}{_symbol(Z)} at least {low:.0%} (elm_integral.ENRICHMENT)"}
+                    "note": f"{A}{_symbol(Z)} at least {low:.0%} (decisions.ENRICHMENT)"}
     frac = None
     for m in _PCT_ISO.finditer(text):
         if int(m.group(2)) == A and m.group(3).lower() == _symbol(Z).lower():
@@ -1076,11 +1076,11 @@ def _composition(s: IntegralSet) -> dict:
                 "other_elements": other, "note": f"EXFOR codes the sample as {A}{_symbol(Z)}; SAMPLE says natural",
                 "recoded_from": [A, Z]}
     nat = {a: f for a, _, f in natural_abundances(Z)}.get(A, 0.0)
-    # Kyle 12-10 (A): no ">= natural abundance" rule; decided per record from its paper (elm_integral.ISOTOPE_CODED)
+    # Kyle 12-10 (A): no ">= natural abundance" rule; decided per record from its paper (decisions.ISOTOPE_CODED)
     return {"kind": "unknown", "isotopes": [[A, Z, None]], "fraction_err": None, "source": "none stated",
             "other_elements": other, "isotope_coded": {"action": "not_reviewed", "source": ""},
             "note": (f"EXFOR codes {A}{_symbol(Z)} and states no composition (natural abundance {nat:.4g}); not in "
-                     "elm_integral.ISOTOPE_CODED: unknown until its paper is read")}
+                     "decisions.ISOTOPE_CODED: unknown until its paper is read")}
 
 
 
@@ -1128,7 +1128,7 @@ def _shielding_s(E: np.ndarray) -> np.ndarray:
 
 
 def self_shielding(x, y, thickness: dict, e_max: float) -> dict | None:
-    """The shape component of the resonance-region self-shielding (elm_integral section F), or None above it."""
+    """The shape component of the resonance-region self-shielding (decisions section F), or None above it."""
     x, y = np.asarray(x, float), np.asarray(y, float)
     m = (x < min(e_max, D.SELF_SHIELDING_S[-1][0])) & np.isfinite(y)
     if not m.any():
@@ -1219,11 +1219,11 @@ def resonance_table() -> dict[tuple[int, int], dict]:
 
 def low_energy_limit(target: tuple[int, int], sets) -> tuple[float, str, dict]:
     """(limit MeV, reason, details) below which a target's sigma_tot points are not written (review default b):
-    the floor (elm_integral.E_FLOOR_MEV, 10 keV); then, unless the target is a smooth-potential case (12C), the lower
+    the floor (decisions.E_FLOOR_MEV, 10 keV); then, unless the target is a smooth-potential case (12C), the lower
     of (a) the energy where the averaging width AVERAGING_FRACTION * E covers LEVEL_SPACINGS s-wave spacings D0
     (RIPL-3) and (b) the top of the evaluated resolved-resonance range (ENDF/B-VIII.1, LRU = 1), whichever exist; then fluctuation.boundary on the data
     above that, if it is higher. A natural target uses its most abundant isotope. Manual overrides:
-    elm_integral.RESOLVED_MAX_MEV."""
+    decisions.RESOLVED_MAX_MEV."""
     from . import fluctuation
 
     t = tuple(target)
@@ -1237,7 +1237,7 @@ def low_energy_limit(target: tuple[int, int], sets) -> tuple[float, str, dict]:
         if not D.E_LOW_WRITE_CUT:  # diagnostic build (E_low refresh): every point to the floor, limits unchanged
             cut = D.E_FLOOR_MEV
             use = smooth if e_low is None else e_low
-            why = (f"E_low refresh build (elm_integral.E_LOW_WRITE_CUT off): written from the floor "
+            why = (f"E_low refresh build (decisions.E_LOW_WRITE_CUT off): written from the floor "
                    f"{D.E_FLOOR_MEV:g} MeV, used by default from {use:g} MeV")
         elif e_low is None:
             cut, use = max(guard, D.E_FLOOR_MEV), smooth
@@ -1334,7 +1334,7 @@ def _window(s: IntegralSet, result: IntegralResult) -> str | None:
         return f"no point at or below {D.E_MAX:g} MeV{'/u' if s.kinematics == 'inverse' else ''}"
     if not keep.all():
         s.cut(keep, Window(hi=D.E_MAX, removed=np.flatnonzero(~keep).tolist(), units=units,
-                           reason="the curated energy range (elm_integral.E_MAX)"))
+                           reason="the curated energy range (decisions.E_MAX)"))
     if s.subentry in D.POINT_ENERGY_MAX:
         emax, why = D.POINT_ENERGY_MAX[s.subentry]
         k = s.x <= emax
@@ -1482,7 +1482,7 @@ def _in_range(x, rng):
 
 
 def eval_12c_status(payload: dict) -> dict:
-    """Membership of a 12C sigma_tot record in the accepted 12C evaluation set (elm_integral.EVAL_12C_*).
+    """Membership of a 12C sigma_tot record in the accepted 12C evaluation set (decisions.EVAL_12C_*).
 
     status: "member" (with e_range_MeV, optional set_aside_e_range_MeV and the alternative group it belongs to),
     "set_aside" or "not_selected" (review B item 10: no status of a non-member starts with "member")."""
@@ -1539,9 +1539,9 @@ def _resonance_span(p: dict) -> tuple[float, float] | None:
 def _thicker_samples(records) -> dict[str, str]:
     """subentry -> reason, for sigma_tot sets with a thinner sibling (Kyle 12-10, F; fixed after the A-K review):
     siblings are sets of the same entry and target that are themselves used by default, compared by their STATED
-    thickness (atoms/b in EXFOR SAMPLE or elm_integral.THICKNESS_OVERRIDE; never a thickness derived from sigma), and
+    thickness (atoms/b in EXFOR SAMPLE or decisions.THICKNESS_OVERRIDE; never a thickness derived from sigma), and
     only when their default-use spans overlap in the resonance region. A set is "thicker" when its stated thickness
-    exceeds the thinner sibling's by more than elm_integral.THIN_PREFERRED_MIN_RATIO."""
+    exceeds the thinner sibling's by more than decisions.THIN_PREFERRED_MIN_RATIO."""
     groups: dict = {}
     for r in records:
         p = r.payload
@@ -1748,7 +1748,7 @@ def apply_selection(records) -> list[str]:
 
 def curate_holdout() -> IntegralResult:
     """232Th and 238U sigma_tot (and their natural elements, >= 99 % one isotope), 10-300 MeV, the reference set and
-    the dense sets that agree with it over their common energies; sector elm_integral.HOLDOUT_SECTOR."""
+    the dense sets that agree with it over their common energies; sector decisions.HOLDOUT_SECTOR."""
     from . import integral_report as R
 
     result = IntegralResult(D.HOLDOUT_SECTOR)
@@ -1823,7 +1823,7 @@ def curate_holdout() -> IntegralResult:
 
 
 def deformed_from_main(sector: str = "neutron_total") -> tuple[list[serialize.Record], dict[str, str], list[str]]:
-    """(records, bibtex, log) of the deformed targets of the main query (elm_integral.DEFORMED_TARGETS: natural Sm),
+    """(records, bibtex, log) of the deformed targets of the main query (decisions.DEFORMED_TARGETS: natural Sm),
     curated exactly as the main sector (curate_sector), routed by D.route: the elm_test notebook writes those that go to
     elm_test; the main notebook skips them."""
     res = curate_sector(sector, list(D.DEFORMED_TARGETS))
@@ -1846,7 +1846,7 @@ def deformed_in_domain() -> tuple[list[serialize.Record], dict[str, str]]:
 
 
 def reader_point_errors(subentry: str) -> dict:
-    """Per-point errors of a figure scan in elm_integral.ANGULAR_ERRORS (Hansen T0112003/004), from the EXFOR table:
+    """Per-point errors of a figure scan in decisions.ANGULAR_ERRORS (Hansen T0112003/004), from the EXFOR table:
     the authors' uncertainty (DATA-ERR where tabulated, the larger of -/+; else the paper's forward / backward
     statement), the reader uncertainty only where there is none, in quadrature with the angle-reader error propagated
     through the angular distribution (|dsigma/dtheta| x angle_err_deg, central differences on the tabulated points);

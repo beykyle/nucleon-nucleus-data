@@ -14,7 +14,7 @@ Nothing is renormalised silently (review B, 12-10):
   for the remainder to be filled (``remainder="natural"``: the element's unlisted isotopes in their natural
   proportions), which is recorded in ``filled`` / ``filled_fraction`` and the note;
 - isotopes below ``min_fraction`` (library default 0; the calibration setting is
-  ``elm_integral.CALIBRATION_MIN_FRACTION``) are left out, the rest scaled up, and the amount left out is recorded in
+  ``decisions.CALIBRATION_MIN_FRACTION``) are left out, the rest scaled up, and the amount left out is recorded in
   ``dropped`` / ``dropped_fraction``.
 """
 from __future__ import annotations
@@ -54,10 +54,10 @@ class CompositionInvalid(ValueError):
 
 def natural_abundances(Z: int) -> list[list]:
     """[[A, Z, atom fraction], ...] of the natural element (periodictable: CIAAW representative abundances, or
-    elm_integral.NATURAL_ABUNDANCE_SUPPLEMENT). The one table of the corpora (integral_curate, rotor, weights)."""
+    decisions.NATURAL_ABUNDANCE_SUPPLEMENT). The one table of the corpora (integral_curate, rotor, weights)."""
     from periodictable import elements
 
-    from . import elm_integral as D
+    from . import decisions as D
 
     if Z in D.NATURAL_ABUNDANCE_SUPPLEMENT:
         return [[A, Z, f] for A, f in D.NATURAL_ABUNDANCE_SUPPLEMENT[Z][0]]
@@ -80,7 +80,7 @@ def natural_note(symbol: str, A: int = 0, abundance: float | None = None, coded_
 def natural_source(Z: int | None = None) -> str:
     import periodictable
 
-    from . import elm_integral as D
+    from . import decisions as D
 
     if Z in D.NATURAL_ABUNDANCE_SUPPLEMENT:
         return D.NATURAL_ABUNDANCE_SUPPLEMENT[Z][1]

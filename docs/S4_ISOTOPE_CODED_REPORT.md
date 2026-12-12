@@ -1,6 +1,6 @@
 # Stage-4 integral curation: Kyle's 12-10 (late) decisions A–K — report (2026-12-10)
 
-Branch `s4-integral-curation`. Switches: `src/nn_corpora/elm_integral.py`, last section ("Kyle 12-10 (late) decisions
+Branch `s4-integral-curation`. Switches: `src/nn_corpora/decisions.py`, last section ("Kyle 12-10 (late) decisions
 A-K"); summary table in `docs/S4_SELECTION.md`, last section. Papers were read from the local collection
 `nucleon_nucleus_data/papers/` (git-ignored; 33 APS PDFs added there 12-10 with CATALOG rows). Quotes are short and
 verbatim; *inference* marks what the source does not state. Agent work files (paper-check TSVs):
@@ -484,7 +484,7 @@ below E_low / 2). Default use False -> True: 11497030, 11794007, 40075008, 40935
 14661009/010, 21171004; True -> False: 13587003/007/008/009 (144Sm), 13742002 (88Sr). Total cc7a731 -> this head:
 `rebuild_1210/total_diff_vs_cc7a731.txt`. Default-use points per target: `default_use_points.md`.
 
-**Kyle's answers, each a switch in `elm_integral.py` (last section) with tests:**
+**Kyle's answers, each a switch in `decisions.py` (last section) with tests:**
 - Johnson 10721002 -> Ca_0, natural, composition-weighted, 8 % shape step below 2.5 MeV (`JOHNSON_AS_NATURAL_CA`).
 - Musaelyan 41005027-031 -> sibling assays 41005032-036 (97.8 / 98.5 / 99.6 / 95.7 / 97.2 %), flagged "assay from
   sibling subentry" (`MUSAELYAN_SIBLING_ASSAY`, `SIBLING_ASSAY`).

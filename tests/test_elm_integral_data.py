@@ -1,11 +1,11 @@
-"""The written integral sectors carry the stage-4 selection decisions (nn_corpora.elm_integral), and every decision
+"""The written integral sectors carry the stage-4 selection decisions (nn_corpora.decisions), and every decision
 key still matches a record (EXFOR renumbering would otherwise silently disable it)."""
 import json
 
 import numpy as np
 import pytest
 
-from nn_corpora import elm_integral as D
+from nn_corpora import decisions as D
 from nn_corpora import annotate, spec
 
 INTEGRAL = ("neutron_total", "proton_reaction", "proton_reaction_inverse")
@@ -359,7 +359,7 @@ def test_review_1210_rebuild_in_the_written_data():
 
 def test_horen_206pb_trim_and_offset_term():
     """Kyle deck review 12-10: Horen 10896002 not used above HOREN_206PB_MAX_MEV (covered by Foster / Carlson); the
-    steady -8 % offset below carried as a second scale term (switches in elm_integral, last section)."""
+    steady -8 % offset below carried as a second scale term (switches in decisions, last section)."""
     (r,) = [r for p, r in records(("neutron_total",), ("elm",)) if r["EXFORAccessionNumber"] == "10896002"]
     lo, hi = annotate.selection(r)["default_use_e_range_MeV"]
     assert hi == D.HOREN_206PB_MAX_MEV == 3.25 and lo >= 0.07

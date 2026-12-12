@@ -6,10 +6,10 @@ notebooks/elm_test/{neutron_total,proton_reaction_inverse}.ipynb) with one struc
     uv run jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 notebooks/elm/<name>.ipynb
 
 then build the agreement report: ``uv run python scripts/elm_integral_agreement.py``. Regenerating overwrites hand
-edits; the judgements live in src/nn_corpora/elm_integral.py, not in the notebooks.
+edits; the judgements live in src/nn_corpora/decisions.py, not in the notebooks.
 
-``--no-e-low-write-cut`` writes notebooks for the scratch build that refreshes ``elm_integral.E_LOW_TABLE``: their
-setup cell sets ``elm_integral.E_LOW_WRITE_CUT = False`` (every point written down to the floor). Never commit data
+``--no-e-low-write-cut`` writes notebooks for the scratch build that refreshes ``decisions.E_LOW_TABLE``: their
+setup cell sets ``decisions.E_LOW_WRITE_CUT = False`` (every point written down to the floor). Never commit data
 built with them; regenerate without the flag afterwards.
 """
 import argparse
@@ -25,10 +25,10 @@ INTRO = {
 $\\sigma_\\mathrm{tot}(n)$ on every ELM (Z >= 20) and ELM-light (Z <= 18) target and their natural elements, curated
 from scratch from an EXFOR query (stage-4 item D-5; design `docs/ELM_INTEGRAL_CURATION_DESIGN.md`), replacing
 `scripts/curate_elm_integral.py` and the integral path of `scripts/curate_elm_light.py`. The judgements are data in
-`src/nn_corpora/elm_integral.py`, each with its reason; this notebook applies them in order and shows every one.
+`src/nn_corpora/decisions.py`, each with its reason; this notebook applies them in order and shows every one.
 
 Energies: up to 300 MeV (calibration windows stay at 200 MeV until the D-6 checks); down to a per-target low-energy
-limit (section below: the global floor `elm_integral.E_FLOOR_MEV`, 10 keV, the level spacing D0 and the evaluated
+limit (section below: the global floor `decisions.E_FLOOR_MEV`, 10 keV, the level spacing D0 and the evaluated
 resolved range, then the data). Above it
 the resonances are smoothed by the calibration's Lorentz average and their residual fluctuation is an uncertainty
 (`nn_corpora.fluctuation`), not a reason to drop data.""",
@@ -61,12 +61,12 @@ def cells(sector: str, setup: str = "") -> list:
     out = [md(INTRO[sector]),
            code("%matplotlib inline\nimport json\nfrom collections import Counter\nfrom pathlib import Path\n\n"
                 "import numpy as np\nfrom matplotlib import pyplot as plt\n\n"
-                "from nn_corpora import elm_integral as D\nfrom nn_corpora import annotate, chain, fluctuation, "
+                "from nn_corpora import decisions as D\nfrom nn_corpora import annotate, chain, fluctuation, "
                 "integral_curate as ic, serialize, spec\n\n"
                 f"SECTOR = {sector!r}\nresult = ic.IntegralResult(SECTOR)" + setup)]
     if inverse:
         out += [md("## Query\n\nEvery heavy beam (A >= 9) on 1-H-1 / natural H in the EXFOR index; the entries of "
-                   "`elm_integral.INVERSE_ENTRIES` are read, the rest screened with the reason (TCC charge-changing, "
+                   "`decisions.INVERSE_ENTRIES` are read, the rest screened with the reason (TCC charge-changing, "
                    "WID, out of scope)."),
                 code("ic.query_inverse(result)\nprint(len(result.sets), 'data sets read')\n"
                      "print(Counter(why.split(':')[0] for _, _, why in result.screened).most_common())")]
@@ -82,12 +82,12 @@ def cells(sector: str, setup: str = "") -> list:
                 code("ic.query_integral(SECTOR, targets, result)\nprint(len(result.sets), 'data sets read')\n"
                      "print(Counter(why.split(':')[0] for _, _, why in result.screened).most_common())")]
     out += [code("for key, t, why in result.screened:\n    print(f'  {key:12s} {t:8s} {why}')"),
-            md("## Exclusions\n\n`elm_integral.EXCLUDED` (withheld Finlay sets, Dyumin 40585, the SiO2 set 10377008, "
+            md("## Exclusions\n\n`decisions.EXCLUDED` (withheld Finlay sets, Dyumin 40585, the SiO2 set 10377008, "
                "the teflon 19F set) and targets the ELM evaluation excludes (`elm_evaluation.EXCLUDED_TARGETS`, none since "
                "the rotor rule)."),
             code("ic.apply_exclusions(result)\nprint('\\n'.join(result.excluded) or 'none')"),
             md("## Errors\n\nEvery error column gets a role (stat, sys_point, total, norm, norm_component, component, "
-               "reader) from its label and the ERR-ANALYS text, with the overrides of `elm_integral.ERROR_ROLES`. "
+               "reader) from its label and the ERR-ANALYS text, with the overrides of `decisions.ERROR_ROLES`. "
                "Normalisation: the authors' (`AUTHOR_NORM`, or a number stated in ERR-ANALYS), else EXFOR's constant "
                "columns, else 5 %. Sets resting on a reader error alone, or with no uncertainty, are dropped."),
             code("ic.classify_errors(result)\nprint('\\n'.join(result.dropped) or 'nothing dropped')\n"
@@ -105,7 +105,7 @@ def cells(sector: str, setup: str = "") -> list:
                  "print('\\n'.join(result.flagged) or 'no flags')")]
     if sector == "neutron_total":
         out += [md("## Low-energy limits (decision 3; review defaults b and B6)\n\nPer file target: no point below "
-                   "the global floor `elm_integral.E_FLOOR_MEV` (10 keV); above that, the lower of "
+                   "the global floor `decisions.E_FLOOR_MEV` (10 keV); above that, the lower of "
                    "(a) the energy where a 5 %-of-E average covers 5 s-wave spacings D0 (RIPL-3) and (b) the top of "
                    "the ENDF/B-VIII.1 resolved-resonance range (both from TALYS, `external/resonance_limits.csv`; for a "
                    "light target an LRU = 0 range below 20 MeV counts as structure: 18O 3.15 MeV); manual limits in "
@@ -120,7 +120,7 @@ def cells(sector: str, setup: str = "") -> list:
                + ", normalisation groups."),
             code("ic.to_records(result)\nprint(result.summary())"),
             md("## Selection (stage-4 items 3-4)\n\nNothing is removed here: each record gets `selection` "
-               "(`default_use` with reasons, review `flags`, evaluation-set membership) from `elm_integral` "
+               "(`default_use` with reasons, review `flags`, evaluation-set membership) from `decisions` "
                "(`FLAGGED`, unknown compositions excluded, `SET_ASIDE`, the evaluation sets)."),
             code("log = ic.apply_selection(result.records)\nresult.flagged += log\nprint('\\n'.join(log) or 'no flags')\n"
                  "print(Counter(str(annotate.default_use(r.payload)) for r in result.records))")]
@@ -169,7 +169,7 @@ the `elm_test` corpus, sector `neutron_total`, `out_of_domain: "deformed"` (Kyle
 training by default). Reference: Lisowski et al. 2024 (EXFOR 14825; 232Th 14825002, 238U 14825005;
 237Np and 235U of the same entry are not queried), with Abfalterer 2001 (13753) and any other dense set (>= 20
 points) whose median local ratio to the reference over their common energies is within 3 %. Window 10-300 MeV;
-the start is justified by the fluctuation analysis below (`elm_integral.HOLDOUT_E_MIN_REASON`). Per-entry
+the start is justified by the fluctuation analysis below (`decisions.HOLDOUT_E_MIN_REASON`). Per-entry
 normalisations as for every sigma_tot set (Lisowski 0.7 %, Bowen 1 %, others 5 % unless stated). Natural Th and U
 (>= 99 % one isotope) are written as the isotope with `natural_target`. Actinide elastic and sigma_R(p) are not
 curated."""
@@ -179,7 +179,7 @@ def holdout_cells(setup: str = "") -> list:
     md, code = nbf.v4.new_markdown_cell, nbf.v4.new_code_cell
     return [md(HOLDOUT_INTRO),
             code("%matplotlib inline\nimport json\nfrom pathlib import Path\n\nimport numpy as np\n"
-                 "from matplotlib import pyplot as plt\n\nfrom nn_corpora import elm_integral as D\n"
+                 "from matplotlib import pyplot as plt\n\nfrom nn_corpora import decisions as D\n"
                  "from nn_corpora import fluctuation, integral_curate as ic, serialize, spec" + setup),
             md("## Fluctuations: where can the window start?\n\nResidual fluctuation of the 5 %-of-E Lorentz "
                "average about a smooth local reference, beyond statistics, for every dense set (>= 20 points "
@@ -201,7 +201,7 @@ def holdout_cells(setup: str = "") -> list:
             code("n = ic.plot_records(result.records)\nassert n == len(result.records)\nprint(f'plotted all {n} "
                  "records')\nplt.show()"),
             md("## Write"),
-            md("## Deformed targets of the main query\n\nNatural Sm (`elm_integral.DEFORMED_TARGETS`) is curated as "
+            md("## Deformed targets of the main query\n\nNatural Sm (`decisions.DEFORMED_TARGETS`) is curated as "
                "every sigma_tot set (`ic.deformed_from_main`, the same steps as notebooks/elm/neutron_total.ipynb) "
                "and written here."),
             code("recs_m, bib_m, log_m = ic.deformed_from_main()\nresult.records += recs_m\nresult.bibtex.update(bib_m)\n"
@@ -219,7 +219,7 @@ def holdout_cells(setup: str = "") -> list:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--no-e-low-write-cut", action="store_true",
-                    help="notebooks for the scratch E_low refresh build (elm_integral.E_LOW_WRITE_CUT = False)")
+                    help="notebooks for the scratch E_low refresh build (decisions.E_LOW_WRITE_CUT = False)")
     setup = NO_E_LOW_WRITE_CUT if ap.parse_args().no_e_low_write_cut else ""
     nb = nbf.v4.new_notebook()
     nb.cells = holdout_cells(setup)

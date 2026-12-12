@@ -74,8 +74,8 @@ def sector_stats(corpus: str, sector: str) -> dict:
 
 
 def write_elm_test_readme() -> None:
-    """data/elm_test/README.md: why each set is out of the model's domain (elm_integral.OUT_OF_DOMAIN), from the files."""
-    from nn_corpora import elm_integral as D
+    """data/elm_test/README.md: why each set is out of the model's domain (decisions.OUT_OF_DOMAIN), from the files."""
+    from nn_corpora import decisions as D
 
     root = spec.DATA_DIR / D.TEST_CORPUS
     rows = []
@@ -89,10 +89,10 @@ def write_elm_test_readme() -> None:
              "kept apart so that `elm` and `elm_light` hold only in-domain data (Kyle 12-10). A calibration decides "
              "how to use them; the documented default is an extrapolation test, never training. Each record names "
              "its reason in `out_of_domain` (and `out_of_domain_reason`); a reason switched off in "
-             "`elm_integral.OUT_OF_DOMAIN_TO_TEST` moves its sets back to elm / elm_light.", "",
+             "`decisions.OUT_OF_DOMAIN_TO_TEST` moves its sets back to elm / elm_light.", "",
              "| out_of_domain | why |", "|---|---|"]
     lines += [f"| `{k}` | {v} |" for k, v in D.OUT_OF_DOMAIN.items()]
-    lines += ["", "Recorded, not yet curated (D-7, `elm_integral.ANGULAR_SELECTION`): "
+    lines += ["", "Recorded, not yet curated (D-7, `decisions.ANGULAR_SELECTION`): "
               + ", ".join(f"{s} (`{k}`)" for s, k in sorted(D.ANGULAR_OUT_OF_DOMAIN.items()))
               + " (Hansen et al., PRC 28, 1934 (1983), 197Au / 209Bi (p,n) IAS at 27 MeV).", "",
               "| out_of_domain | sector | target | subentry | points | status |", "|---|---|---|---|---|---|"]

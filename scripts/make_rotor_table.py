@@ -10,7 +10,7 @@ The first 2+ and first 4+ are the lowest levels whose ORIGINAL ENSDF spin-parity
 is 2+ or 4+, firm or tentative ("(2+)", "(4+)": flagged tentative); RIPL's own unique spin / parity columns are not
 used because RIPL infers unknown spins and draws unknown parities at random (levels readme). Odd-A and odd-odd isotopes
 have no R4/2 and are listed without one. Numbers only (no evaluated file is copied); the Nook commit and the md5 of each
-level file read are in the header. Used by nn_corpora.rotor (the elm_integral domain rule for "deformed", Kyle 12-11).
+level file read are in the header. Used by nn_corpora.rotor (the decisions domain rule for "deformed", Kyle 12-11).
 """
 from __future__ import annotations
 

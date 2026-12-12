@@ -12,23 +12,23 @@ Scope: every record of `spec.ELM_CORPORA` = `elm`, `elm_light`, `elm_test`, incl
 |---|---|
 | `curation.status` | `"use"` or `"excluded"`, set from the curation's selection (`default_use`, only `true` / `false`; `"holdout_only"` no longer exists). Records the curation does not select (most angular records) are used. A used record may still be limited to an energy range (`selection.default_use_e_range_MeV`). |
 | `curation.reasons` | Why the record is excluded (empty when it is used). A quality problem is a reason to exclude, never a reason to hold out. |
-| `curation.core`, `curation.core_reason` | `elm_integral.CORE` (subentry keys; never set on `elm_test`), with criteria `elm_integral.CORE_CRITERIA`: a curated, best-judgement list (Kyle 12-11: what we don't want our model to miss; accurate, precise and/or the only data in a region of E–A–Z), each subentry with its reason; no automatic threshold (`scripts/core_scan.py` only lists candidates). A calibration's split should pin core records (and their groups) to training. `elm_integral.CORE_PROPOSED` is the historical 12-10 proposal list. |
+| `curation.core`, `curation.core_reason` | `decisions.CORE` (subentry keys; never set on `elm_test`), with criteria `decisions.CORE_CRITERIA`: a curated, best-judgement list (Kyle 12-11: what we don't want our model to miss; accurate, precise and/or the only data in a region of E–A–Z), each subentry with its reason; no automatic threshold (`scripts/core_scan.py` only lists candidates). A calibration's split should pin core records (and their groups) to training. `decisions.CORE_PROPOSED` is the historical 12-10 proposal list. |
 | `curation.group` | The split unit: the whole EXFOR entry (Kyle 12-10; review G). Keep a group whole. The normalisation group stays its own top-level field (`norm_group`), which can be finer (13569 per target, 13766 per run). |
 | `curation.stratum` | `sector` (the source sector, so `*_direct` copies share it), `a_tier` (12C, light, Ca, Ni-Sr, Zr-Sn, heavy; natural targets by Z), `energy_bands` (points per band: 0-10, 10-30, 30-80, >80 MeV; for inverse kinematics, the equal-velocity proton energy) and `energy_band_majority`. |
-| `curation.flags` | Review flags: `value_frame_unresolved: ...`, the curation's selection flags (integral records, elm_light lab-frame sets) and `elm_integral.extra_flags` (rotor, Dicello). |
+| `curation.flags` | Review flags: `value_frame_unresolved: ...`, the curation's selection flags (integral records, elm_light lab-frame sets) and `decisions.extra_flags` (rotor, Dicello). |
 | `selection` | Only what `curation` does not hold (schema v2; `annotate.SELECTION_KEPT`): `default_use_e_range_MeV`, `evaluation_sets` (e.g. the 12C evaluation set) and a used record's `reasons` (remarks such as the low-energy default limit); left out when empty. `annotate.selection(record)` returns the full v1-style view (`default_use`, `reasons`, `flags`, ...). |
 | `value_frame_unresolved` | Top level, on any corpus. EXFOR codes the values `DATA` with `ANG-CM`, and neither the entry text nor the paper settles the frame. The values are taken as CM and the reason is given (verdict table `docs/labframe/frame_verdicts.tsv`). A calibration may test its sensitivity to these sets. |
-| `out_of_domain`, `out_of_domain_reason` | Only in `elm_test`: `"deformed"`, `"inverse-kinematics"` or `"odd-A"` (`elm_integral.OUT_OF_DOMAIN`). |
+| `out_of_domain`, `out_of_domain_reason` | Only in `elm_test`: `"deformed"`, `"inverse-kinematics"` or `"odd-A"` (`decisions.OUT_OF_DOMAIN`). |
 
 `elm_test` holds data outside the model's domain, curated, error-treated and evaluated exactly like `elm` /
 `elm_light`, with the same sectors (`neutron_total`, `proton_reaction_inverse`; `charge_exchange` once the Hansen
 (p,n) sets are curated at D-7). `data/elm_test/README.md` lists every set and why it is out of domain. The documented
-default is an extrapolation test, never training. A reason switched off in `elm_integral.OUT_OF_DOMAIN_TO_TEST`
+default is an extrapolation test, never training. A reason switched off in `decisions.OUT_OF_DOMAIN_TO_TEST`
 moves its sets back: "odd-A" is "not yet" in the domain. `elm` and `elm_light` hold only in-domain data, and every
 used record in them is valid for either training or hold-out.
 
-Drops (records not written; listed in the curation logs): `elm_integral.EXFOR_ERRORS` (T0108009, see
-`docs/EXFOR_ERRORS_FOR_NRDC.md`) and the EXFOR STATUS SPSDD rule (`elm_integral.DROP_SPSDD`, ELM family only).
+Drops (records not written; listed in the curation logs): `decisions.EXFOR_ERRORS` (T0108009, see
+`docs/EXFOR_ERRORS_FOR_NRDC.md`) and the EXFOR STATUS SPSDD rule (`decisions.DROP_SPSDD`, ELM family only).
 
 ## `chain`: how the record was made (every corpus)
 

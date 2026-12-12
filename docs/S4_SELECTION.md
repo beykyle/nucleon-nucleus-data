@@ -1,12 +1,12 @@
 # Stage-4 selection: drops, flags, additions (D-5 phase 2, items 3–4; for D-7)
 
-Every decision is data in `src/nn_corpora/elm_integral.py`, with its reason; this page lists them for review.
+Every decision is data in `src/nn_corpora/decisions.py`, with its reason; this page lists them for review.
 Defaults that wait on Kyle's answers are one-line switches there. Records carry the outcome in `selection`
 (`default_use`, `reasons`, `flags`, `evaluation_sets`); nothing is silently filtered.
 
 ## Integral sectors (applied in this branch)
 
-| what | where in `elm_integral` | effect |
+| what | where in `decisions` | effect |
 |---|---|---|
 | 10377008 (SiO2 filed as natSi) | `EXCLUDED` | dropped (also no longer matched by exfor_tools 5be41a9) |
 | Finlay 13569006/007/015/016 (withheld) | `EXCLUDED` | dropped |
@@ -73,7 +73,7 @@ Angular data in inverse kinematics (F0818002, 18O(p,p) at 43 MeV/A): dropped by 
 
 ## Review B fixes and Kyle's 12-10 decisions (applied in this branch)
 
-These supersede rows above where they differ. Switches in `elm_integral` (each one line).
+These supersede rows above where they differ. Switches in `decisions` (each one line).
 
 | what | where | effect |
 |---|---|---|
@@ -109,9 +109,9 @@ These supersede rows above where they differ. Switches in `elm_integral` (each o
 | C0136002 forward points (0.30°, 4.05°) | `ANGULAR_MISSING_ERRORS` | D-7 rule: the set's median relative ERR-S, flagged |
 | Finlay 13569012 | `QUALITY_EXCLUDED`, `AUTHOR_NORM` 3 % | `default_use: false` (Kyle 12-10: excluded, renormalised + composition unknown; was hold-out shape-only) |
 | Finlay 13569010 | `FLAGGED` | caveat: "corrected for uncertain isotopic composition" (+2 %), read under the ≥ natural rule |
-| D-2 split v2 | `nn_corpora.split` | superseded (Kyle 12-10): no split in nnd; the anchors are `elm_integral.CORE`; records carry group / stratum metadata (docs/RECORD_SCHEMA.md) |
+| D-2 split v2 | `nn_corpora.split` | superseded (Kyle 12-10): no split in nnd; the anchors are `decisions.CORE`; records carry group / stratum metadata (docs/RECORD_SCHEMA.md) |
 
-## Kyle 12-10 (late) decisions A–K (each a switch in `elm_integral`, last section; details and audit in `docs/S4_ISOTOPE_CODED_REPORT.md`)
+## Kyle 12-10 (late) decisions A–K (each a switch in `decisions`, last section; details and audit in `docs/S4_ISOTOPE_CODED_REPORT.md`)
 
 | what | where | effect |
 |---|---|---|
@@ -126,7 +126,7 @@ These supersede rows above where they differ. Switches in `elm_integral` (each o
 | J. RIPL-3 D0 | `scripts/make_resonance_limits.py`, `external/resonance_limits.csv` | D0 from Nook 7a911c5 `data/ripl3/resonances/resonances0.dat` (md5 in the header); the TALYS value kept as `D0_talys_eV`; only difference 115Sn (TALYS 46 eV, none in RIPL-3) |
 | K. x4i3 | — | waiting for Kyle's fork; nothing patched |
 
-## Kyle 12-11 decisions (each a switch in `elm_integral`, section "Kyle 12-11")
+## Kyle 12-11 decisions (each a switch in `decisions`, section "Kyle 12-11")
 
 | what | where | effect |
 |---|---|---|

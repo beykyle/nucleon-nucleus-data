@@ -246,7 +246,7 @@ def group_by_entry(rows: list[SpecRow]) -> dict[tuple[tuple[int, int], str], lis
 # ---------------------------------------------------------------------------
 
 #: the ELM isotopes (elastic, A_y, (p,n), sigma_tot, sigma_R); spec.elm_targets keeps those inside the domain. The
-#: domain rule (Kyle 12-11) is the rotor rule (nn_corpora.rotor: R4/2 = E(4+)/E(2+) < elm_integral.ROTOR_R42_MIN from
+#: domain rule (Kyle 12-11) is the rotor rule (nn_corpora.rotor: R4/2 = E(4+)/E(2+) < decisions.ROTOR_R42_MIN from
 #: RIPL-3); it replaced the beta2 < 0.16 cut, so 42Ca (R4/2 1.81), 44Ca (1.97) and 148Sm (2.15) are ELM targets. None
 #: of these is a rotor at present
 ELM_CANDIDATE_TARGETS: tuple[tuple[int, int], ...] = (
@@ -273,7 +273,7 @@ ELM_EX_IAS: dict[tuple[int, int], float] = {
 ELM_IAS_WINDOW = 0.3
 #: corpora curated and evaluated the ELM way (elm_curate, author errors, elm_evaluation, TALYS compound elastic):
 #: ELM (A >= 40), ELM-light (even-even 12 <= A <= 40, below) and ELM-test (out-of-domain data curated the same way:
-#: deformed actinide sigma_tot, inverse-kinematics rare isotopes, odd-A; elm_integral.OUT_OF_DOMAIN, Kyle 12-10)
+#: deformed actinide sigma_tot, inverse-kinematics rare isotopes, odd-A; decisions.OUT_OF_DOMAIN, Kyle 12-10)
 ELM_CORPORA = ("elm", "elm_light", "elm_test")
 
 
@@ -311,7 +311,7 @@ ELM_LIGHT_EX_IAS: dict[tuple[int, int], float] = {
 }
 ELM_LIGHT_ELASTIC_EINC_RANGE = ELM_ELASTIC_EINC_RANGE
 ELM_LIGHT_PN_EINC_RANGE = ELM_PN_EINC_RANGE
-ELM_LIGHT_INTEGRAL_EINC_RANGE = (0.1, 200.0)  # survey only (scripts/survey_elm_light.py); curation: elm_integral.E_MAX
+ELM_LIGHT_INTEGRAL_EINC_RANGE = (0.1, 200.0)  # survey only (scripts/survey_elm_light.py); curation: decisions.E_MAX
 
 
 def elm_light_pn_targets() -> list[tuple[int, int]]:

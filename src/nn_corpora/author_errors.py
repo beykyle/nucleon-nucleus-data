@@ -611,9 +611,9 @@ def drop_reason(subentry: str, corpus: str) -> str | None:
     """Why a subentry is removed from a corpus, or None if it is kept."""
     if corpus not in SCOPE:
         return None
-    from . import elm_integral
+    from . import decisions
 
-    why = elm_integral.drop_reason(subentry, corpus)  # review F: EXFOR errors, EXFOR STATUS SPSDD
+    why = decisions.drop_reason(subentry, corpus)  # review F: EXFOR errors, EXFOR STATUS SPSDD
     if why:
         return why
     if subentry[:8] in DROP_FLAGGED:

@@ -2,7 +2,7 @@
 
 Method: `diagnostics_s4/averaging/REPORT.md` revision 2 (reviewed, re-checked 12-10), unchanged. Inputs:
 
-- One scratch build of `notebooks/elm/neutron_total.ipynb` at 9a630f9 with `elm_integral.E_LOW_WRITE_CUT` off (env
+- One scratch build of `notebooks/elm/neutron_total.ipynb` at 9a630f9 with `decisions.E_LOW_WRITE_CUT` off (env
   `NN_E_LOW_WRITE_CUT=0`). Every point is written down to the 10 keV floor (slurm 22747255; worktree
   `/mnt/gs21/scratch/beyerkyl/nnd-s4-elow`, not committed). Before this, points were written only down to E_low / 2, so a
   refresh could not move a limit down. For example, 124Sn Carlton 13605002 at 0.16–0.32 MeV was not written.
@@ -43,5 +43,5 @@ The new table matches revision 2 except for 40Ca: its walk now passes 2.56–5.1
 the natural-Ca sets (Johnson 10721 and others) with 40Ca and got 5.4 ± 0.4 %. That is now natural Ca's own value. The two 12-10 lowerings (206Pb 0.754, natZr 0.471) came from the write cut. The walk ended at the lowest
 written point and passed it vacuously as "data start". With every point written, they return to 1.28 and 0.64.
 
-Applied as `elm_integral.E_LOW_TABLE` (section "E_low refresh at the final curation head", switch `E_LOW_REFRESH_1211`).
+Applied as `decisions.E_LOW_TABLE` (section "E_low refresh at the final curation head", switch `E_LOW_REFRESH_1211`).
 Points are written from E_low / 2 and used by default from E_low.

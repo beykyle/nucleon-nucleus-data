@@ -1,4 +1,4 @@
-"""The from-scratch integral curation (nn_corpora.integral_curate, decisions in nn_corpora.elm_integral).
+"""The from-scratch integral curation (nn_corpora.integral_curate, decisions in nn_corpora.decisions).
 
 Every expected number is read from the EXFOR database in the test (x4i3 tables, BIB text) or comes from a mock; no
 EXFOR value is copied into this file. Marked slow: they query the database.
@@ -8,7 +8,7 @@ import re
 import numpy as np
 import pytest
 
-from nn_corpora import elm_integral as D
+from nn_corpora import decisions as D
 from nn_corpora import chain, errors, integral_curate as ic, x4text
 
 pytestmark = pytest.mark.slow

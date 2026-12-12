@@ -10,7 +10,7 @@ what a calibration needs to make any split itself (docs/RECORD_SCHEMA.md):
     ``curation`` does not hold (``SELECTION_KEPT``): a used record's energy range (``default_use_e_range_MeV``) and
     remarks (``reasons``), and the evaluation-set memberships; a record whose curation is already set keeps it.
 ``curation.core``, ``curation.core_reason``
-    ``elm_integral.CORE`` (criteria ``elm_integral.CORE_CRITERIA``): accurate, precise and/or uniquely covering.
+    ``decisions.CORE`` (criteria ``decisions.CORE_CRITERIA``): accurate, precise and/or uniquely covering.
 ``curation.group``
     the split unit: the whole EXFOR entry (Kyle 12-10; review G). The normalisation group stays its own field
     (``norm_group``), which can be finer (13569 per target, 13766 per run).
@@ -20,7 +20,7 @@ what a calibration needs to make any split itself (docs/RECORD_SCHEMA.md):
 ``curation.flags``
     review flags a calibration may act on (``value_frame_unresolved``; the selection flags of integral records).
 
-Records of elm_test also carry ``out_of_domain`` (a key of ``elm_integral.OUT_OF_DOMAIN``) and its reason. The tiers
+Records of elm_test also carry ``out_of_domain`` (a key of ``decisions.OUT_OF_DOMAIN``) and its reason. The tiers
 and bands are the stage-4 split's (the B2 split tool ports them); the 12C tier is its own, and the Ni-Sr / Zr-Sn
 overlap at A = 90-99 is resolved by Z (Z >= 40 is Zr-Sn).
 """
@@ -71,7 +71,7 @@ def group_of(p: dict) -> str:
 
 
 def block(p: dict, sector: str, target: tuple[int, int], corpus: str | None = None) -> dict:
-    from . import elm_integral as D
+    from . import decisions as D
 
     sel, prev = p.get("selection"), p.get("curation")
     extra = D.extra_flags(p["EXFORAccessionNumber"], target, corpus)  # Kyle 12-11: rotor_R42, Dicello

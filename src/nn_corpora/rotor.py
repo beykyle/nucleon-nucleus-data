@@ -1,9 +1,9 @@
 """The domain rule for "deformed" (Kyle 12-11): a target is out of the spherical-model domain if it is a ROTOR,
-R4/2 = E(4+_1) / E(2+_1) >= elm_integral.ROTOR_R42_MIN (2.9, "about 3": the rigid-rotor limit is 10/3, a vibrator 2),
+R4/2 = E(4+_1) / E(2+_1) >= decisions.ROTOR_R42_MIN (2.9, "about 3": the rigid-rotor limit is 10/3, a vibrator 2),
 from an evaluated level table, not from memory and not from a B(E2)-derived beta2. The table is external/rotor_table.csv
 (RIPL-3 discrete levels, ENSDF 2021 cut, via Kyle's Nook repository; scripts/make_rotor_table.py).
 
-A natural target is a rotor if its rotor isotopes make up at least elm_integral.NATURAL_ROTOR_MIN_FRACTION of the
+A natural target is a rotor if its rotor isotopes make up at least decisions.NATURAL_ROTOR_MIN_FRACTION of the
 atoms (the corpora's abundances, composition.natural_abundances). Odd-A isotopes have no R4/2 and count as non-rotors there
 (natural Sm: 152Sm + 154Sm = 49.5 % of the atoms; 147Sm / 149Sm not counted)."""
 from __future__ import annotations
@@ -44,7 +44,7 @@ def r42(target: tuple[int, int]) -> float | None:
 def is_rotor(target: tuple[int, int]) -> bool:
     """True iff an isotope's R4/2 >= ROTOR_R42_MIN, or a natural element's rotor isotopes reach
     NATURAL_ROTOR_MIN_FRACTION of its atoms. KeyError if an even-even isotope is missing from the table."""
-    from . import elm_integral as D
+    from . import decisions as D
 
     A, Z = tuple(target)
     if A == 0:
@@ -70,7 +70,7 @@ def weighted_r42(Z: int) -> tuple[float, float]:
 
 def reason(target: tuple[int, int]) -> str:
     """One line: why a target is (or is not) a rotor, with the numbers."""
-    from . import elm_integral as D
+    from . import decisions as D
 
     A, Z = tuple(target)
     if A == 0:

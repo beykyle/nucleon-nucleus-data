@@ -96,7 +96,7 @@ Drivers: `notebooks/elm/{neutron_total,proton_reaction}`, `notebooks/elm_test/*`
 ## 3. Technical debt (delete / merge / keep)
 
 ### Delete (no output change; the gate proves it)
-- **`elm_integral.py` history overlays.** Many tables and switches are defined several times or toggled by switches that are always on.
+- **`decisions.py` history overlays.** Many tables and switches are defined several times or toggled by switches that are always on.
   - Redefined: `WATER_TERM`, `NORM_COMPONENTS` and `ENERGY_SYSTEMATIC` (three times each); `ANGULAR_SELECTION` and `PN_HIGH_ENERGY` (twice); `EXCLUDE_NATURAL_ELEMENT` and `EXCLUDE_ENRICHED_BELOW_ISOTOPIC` (twice); `PRUITT_WATER_HOLDOUT` (True, then False); `HEAVY_LIMIT_FROM_CALIBRATION_AVERAGING`; `CALIBRATION_MIN_FRACTION`; `PRUITT_HIGH_E_FRACTION`.
   - Always-on `if` switches: `RAISE_E_FLOOR_TO_10KEV`, `NATURAL_IN_OWN_FILE`, `JOHNSON_AS_NATURAL_CA`, `MUSAELYAN_SIBLING_ASSAY`, `SILENT_CO_AS_NATURAL`, `NEWLY_READABLE_REVIEWED`, `ADOPT_CORE_1210`, `FINLAY_90ZR_USE`, `PRUITT_CORE`, `DEFORMED_BY_ROTOR_RULE`, `E_LOW_REFRESH_1211`, `ROTOR_FLAG_ELM_LIGHT`, `HOREN_*`, `CIERJACKS_MAX_MEV`.
   - Fix: collapse each to its final value, one definition per table, with the reason kept in the comment.
@@ -131,11 +131,11 @@ Drivers: `notebooks/elm/{neutron_total,proton_reaction}`, `notebooks/elm_test/*`
   - The notes are written in four places: `integral_curate.assign_composition`, `curate_holdout`, `elm_light.mark_natural` and `elm_light.apply_natural_samples`. They become one helper.
   - The abundance code is in three places (`rotor.natural_abundances`, `integral_curate.natural_abundances`, `composition._natural`). It moves into `composition.py`, together with the SAMPLE-text and thickness parsing (`integral_curate` lines ~886–1170).
 - **Energy-unit maps:** `retrieve._TO_MEV`, `integral_curate._EN_UNITS`, `elm_curate._EN_SCALE` and `author_errors.energy_column` become one helper in `x4text`.
-- **Author normalisations.** The entries `D0356*`, `O0341`, `O0081` and `14661` are in both `author_errors.NORM`/`SYS_COLUMN` and `elm_integral.AUTHOR_NORM`. Merge them only if the reason strings are identical; otherwise list it as a follow-up.
+- **Author normalisations.** The entries `D0356*`, `O0341`, `O0081` and `14661` are in both `author_errors.NORM`/`SYS_COLUMN` and `decisions.AUTHOR_NORM`. Merge them only if the reason strings are identical; otherwise list it as a follow-up.
 - **Plotting:** `plotting.py` (works on `exfor_tools` objects), `integral_curate.plot_records` and `curate_elm_light.plot` become one plotting module that reads only JSON payloads.
 
 ### Keep as is
-`kinematics`, `frames` (verdict tables), `errors.resolve`, `x4text`, `retrieve`/`overrides` (static path), `composition.weights`, `fluctuation`, `rotor`, `report`, `integral_report`, `annotate`, and the `elm_integral` register once cleaned.
+`kinematics`, `frames` (verdict tables), `errors.resolve`, `x4text`, `retrieve`/`overrides` (static path), `composition.weights`, `fluctuation`, `rotor`, `report`, `integral_report`, `annotate`, and the `decisions` register once cleaned.
 
 ### Fields on records
 
@@ -264,7 +264,7 @@ nnd keeps σ_tot raw and records the averaging spec (f = 0.05, k = 5, guard 0.3E
 **C0 — baseline and tools.**
 - After the E1667 / x4i3 1.2.6 / `exfor_tools` dc1fbee round lands, run `rebuild_h.slurm` on a worktree under `/mnt/gs21/scratch/beyerkyl/chain/`. The output is the baseline data.
 - Add `build/s4/scripts_g/diff_chain.py`. It compares file by file and record by record in order, because `diff_g.py`'s dict key loses duplicate (subentry, energy) records. It does **not** skip `.curation`. It ignores only `.chain`, and exits non-zero on any difference.
-- Add `scripts/snapshot_register.py`: a repr dump of every public name in `elm_integral`, `elm`, `elm_light`, `author_errors`, `elm_evaluation` and `spec`.
+- Add `scripts/snapshot_register.py`: a repr dump of every public name in `decisions`, `elm`, `elm_light`, `author_errors`, `elm_evaluation` and `spec`.
 
 **C1 — `chain.py` and `tests/test_chain.py`.** Synthetic Points; dict round-trip; apply then undo within tolerance; the string formats. Gate: dev node, no EXFOR.
 
@@ -326,4 +326,4 @@ nnd keeps σ_tot raw and records the averaging spec (f = 0.05, k = 5, guard 0.3E
 - /mnt/home/beyerkyl/nnd-s4-integral/src/nn_corpora/serialize.py
 - /mnt/home/beyerkyl/nnd-s4-integral/src/nn_corpora/author_errors.py
 
-Also central: `/mnt/home/beyerkyl/nnd-s4-integral/src/nn_corpora/elm_evaluation.py`, `/mnt/home/beyerkyl/nnd-s4-integral/src/nn_corpora/elm_integral.py`, `/mnt/home/beyerkyl/nnd-s4-integral/scripts/talys_compound.py`, `/mnt/home/beyerkyl/nnd-s4-integral/build/s4/scripts_g/diff_g.py`, `/mnt/home/beyerkyl/nnd-s4-integral/build/s4/rebuild_h.slurm`.
+Also central: `/mnt/home/beyerkyl/nnd-s4-integral/src/nn_corpora/elm_evaluation.py`, `/mnt/home/beyerkyl/nnd-s4-integral/src/nn_corpora/decisions.py`, `/mnt/home/beyerkyl/nnd-s4-integral/scripts/talys_compound.py`, `/mnt/home/beyerkyl/nnd-s4-integral/build/s4/scripts_g/diff_g.py`, `/mnt/home/beyerkyl/nnd-s4-integral/build/s4/rebuild_h.slurm`.
