@@ -627,7 +627,7 @@
             "derived from the test corpus"
         ],
         "chain": [
-            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [208, 82], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [208, 82], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0, "errors": {"rule": "columns", "reader": [], "author": ["ERR-T"], "norm": [], "source": "EXFOR ERR-T", "reason": "ERR-T total (statistical, background subtraction, multiple scattering); ERR-S its statistical part"}}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },

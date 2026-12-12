@@ -88,10 +88,9 @@
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [118, 50], "projectile": [1, 1], "product": [1, 0], "residual": [118, 51]}, "settings": {"Einc_range": [5.0, 200.0], "Ex_range": [8.789, 9.789], "parsing_kwargs": {}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "norm", "stage": "evaluate", "reason": "Carlson et al., NPA 249 (1975) 29, p.36: error bars are relative only; absolute cross sections +-11 %", "to": 0.11, "before": 0.05}
+            {"op": "norm", "reason": "Carlson et al., NPA 249 (1975) 29, p.36: error bars are relative only; absolute cross sections +-11 %", "to": 0.11, "before": 0.05}
         ],
         "evaluations": [
-            "author-errors v4",
             "elm-evaluation v1"
         ],
         "curation": {

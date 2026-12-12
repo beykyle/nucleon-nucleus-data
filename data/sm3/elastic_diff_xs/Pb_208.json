@@ -1195,7 +1195,7 @@
             "copied from the elm corpus (elastic_diff_xs) for sm3 (DeVito et al.)"
         ],
         "chain": [
-            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [208, 82], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR1"], "statistical_err_treatment": "independent", "systematic_err_labels": ["DATA-ERR2"]}}, "rank": 0}}
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [208, 82], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR1"], "statistical_err_treatment": "independent", "systematic_err_labels": ["DATA-ERR2"]}}, "rank": 0, "errors": {"rule": "columns", "reader": [], "author": ["DATA-ERR1"], "norm": ["DATA-ERR2"], "source": "EXFOR DATA-ERR1", "reason": "DATA-ERR1 relative uncertainties; DATA-ERR2 normalization error"}}}
         ]
     },
     {
@@ -1747,7 +1747,7 @@
             "copied from the elm corpus (elastic_diff_xs) for sm3 (DeVito et al.)"
         ],
         "chain": [
-            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [208, 82], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR1"], "statistical_err_treatment": "independent", "systematic_err_labels": ["DATA-ERR2"]}}, "rank": 0}},
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [208, 82], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR1"], "statistical_err_treatment": "independent", "systematic_err_labels": ["DATA-ERR2"]}}, "rank": 0, "errors": {"rule": "columns", "reader": [], "author": ["DATA-ERR1"], "norm": ["DATA-ERR2"], "source": "EXFOR DATA-ERR1", "reason": "DATA-ERR1 relative uncertainties; DATA-ERR2 normalization error"}}},
             {"op": "scale", "reason": "2nd point increased by a factor of 10", "factor": 10.0, "idx": "1", "errors": false}
         ]
     },

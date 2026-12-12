@@ -106,12 +106,9 @@
             "derived from the chuq corpus"
         ],
         "chain": [
-            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [106, 48], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-DIG"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [106, 48], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-DIG"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0, "errors": {"rule": "per_paper", "reader": ["ERR-DIG"], "author": [], "source": "EXFOR reader (+) the authors' column where filled"}}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_set", "stage": "evaluate", "reason": "Petit et al., JPG 20 (1994) 1955: minimal error of 2 % assumed for cross section and analysing power", "idx": "0-26", "values": [0.0116619037896906, 0.0116619037896906, 0.0116619037896906, 0.0116619037896906, 0.0116619037896906, 0.0116619037896906, 0.0116619037896906, 0.0116619037896906, 0.0116619037896906, 0.0116619037896906, 0.0116619037896906, 0.0116619037896906, 0.0116619037896906, 0.0125475256524942, 0.015231546211727816, 0.0116619037896906, 0.015655401623720804, 0.0116619037896906, 0.012145517691724795, 0.016714065932620946, 0.0116619037896906, 0.01377534028617805, 0.016714065932620946, 0.0116619037896906, 0.014901328799808426, 0.018046617411581596, 0.014227086841655252], "before": [0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006], "source": "reader (+) the paper's author error"}
-        ],
-        "evaluations": [
-            "author-errors v4"
+            {"op": "error_add", "stage": "curate", "reason": "Petit et al., JPG 20 (1994) 1955: minimal error of 2 % assumed for cross section and analysing power", "idx": "0-26", "added": [0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01102, 0.013999999999999999, 0.01, 0.01446, 0.01, 0.01056, 0.015600000000000001, 0.01, 0.0124, 0.015600000000000001, 0.01, 0.013640000000000001, 0.01702, 0.0129], "before": [0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006]}
         ]
     }
 ]

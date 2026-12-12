@@ -79,12 +79,11 @@
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "product": [1, 0], "residual": [26, 13]}, "settings": {"Einc_range": [5.0, 200.0], "Ex_range": [-0.07169499999999998, 0.528305], "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 1}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "norm", "stage": "evaluate", "reason": "Carlson et al., NPA 249 (1975) 29, p.36: error bars are relative only; absolute cross sections +-11 %", "to": 0.11, "before": 0.05},
+            {"op": "norm", "reason": "Carlson et al., NPA 249 (1975) 29, p.36: error bars are relative only; absolute cross sections +-11 %", "to": 0.11, "before": 0.05},
             {"op": "drop", "stage": "evaluate", "reason": "the 3+ (0.418 MeV) was not fitted at these angles (EXFOR tabulates no 3+ value there), so any 3+ yield is inside the IAS; unresolved 5+ / 0+ / 3+ triplet, see the added-error note", "removed": "1-2", "rule": "EXCLUDED_POINTS"},
             {"op": "error_add", "reason": "unresolved-triplet allowance 30 % at every angle: where fitted, the 3+ is 21-116 % of the IAS (24-49 % at 10-57 deg) and the 5+ 18-129 % (about equal to the IAS at 110-126 and 154 deg); the IAS is 0.32-0.68 of the triplet sum, least at back angles, so the partition is uncertain at the tens-of-per-cent level at all angles, most at back angles where the stated errors (5-14 %) are smallest. 30 % is the middle of the data check's 25-35 %. Carlson et al., NPA 249 (1975) 29 (EXFOR D0049008), 26Mg(p,n)26Al IAS (0.229 MeV) at 23 MeV: the IAS is one peak of a 5+ (g.s.) / 0+ (0.229) / 3+ (0.418) triplet spaced 229 and 189 keV, fitted at 50-200 keV resolution; EXFOR tabulates the three levels separately (Kyle, 2026-12-01; elm_lane_light_s1/runs/stage2L/DATA_CHECK_pn.md section 1 and REVIEW_nnd_pn_fixes.md M2)", "idx": "0-16", "frac": 0.3, "before": [0.0001318, 0.000302, 0.000366, 0.000183, 7.8e-05, 4.33e-05, 3.9399999999999995e-05, 4.26e-05, 3.07e-05, 2.1600000000000003e-05, 1.85e-05, 2.6200000000000003e-05, 1.2200000000000002e-05, 2.01e-05, 2.02e-05, 1.8599999999999998e-05, 1.3729999999999999e-05]}
         ],
         "evaluations": [
-            "author-errors v4",
             "elm-evaluation v1"
         ],
         "curation": {

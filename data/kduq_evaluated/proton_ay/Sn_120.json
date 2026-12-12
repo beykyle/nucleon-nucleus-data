@@ -115,12 +115,9 @@
             "derived from the kduq corpus"
         ],
         "chain": [
-            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [120, 50], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-DIG"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [120, 50], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-DIG"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0, "errors": {"rule": "per_paper", "reader": ["ERR-DIG"], "author": [], "source": "EXFOR reader (+) the authors' column where filled"}}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_set", "stage": "evaluate", "reason": "Wassenaar et al., JPG 15 (1989) 181, p.5: minimal errors 2 % (sigma), 0.01 (Ay); Ay 0.02", "idx": "0-29", "values": [0.021540659228538015, 0.021540659228538015, 0.021540659228538015, 0.021540659228538015, 0.021540659228538015, 0.021540659228538015, 0.021540659228538015, 0.021540659228538015, 0.021540659228538015, 0.021540659228538015, 0.021540659228538015, 0.021540659228538015, 0.021540659228538015, 0.021540659228538015, 0.021540659228538015, 0.021540659228538015, 0.021540659228538015, 0.021540659228538015, 0.021540659228538015, 0.021540659228538015, 0.021540659228538015, 0.021540659228538015, 0.021540659228538015, 0.021540659228538015, 0.021540659228538015, 0.021540659228538015, 0.021540659228538015, 0.021540659228538015, 0.021540659228538015, 0.021540659228538015], "before": [0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008], "source": "reader (+) the paper's author error"}
-        ],
-        "evaluations": [
-            "author-errors v4"
+            {"op": "error_add", "stage": "curate", "reason": "Wassenaar et al., JPG 15 (1989) 181, p.5: minimal errors 2 % (sigma), 0.01 (Ay); Ay 0.02", "idx": "0-29", "added": [0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02], "before": [0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008]}
         ]
     },
     {
@@ -209,12 +206,9 @@
             "derived from the kduq corpus"
         ],
         "chain": [
-            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [120, 50], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-DIG"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [120, 50], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-DIG"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0, "errors": {"rule": "per_paper", "reader": ["ERR-DIG"], "author": [], "source": "EXFOR reader (+) the authors' column where filled"}}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_set", "stage": "evaluate", "reason": "Wassenaar et al., JPG 15 (1989) 181, p.5: minimal errors 2 % (sigma), 0.01 (Ay); Ay 0.02", "idx": "0-19", "values": [0.021540659228538015, 0.021540659228538015, 0.021540659228538015, 0.021540659228538015, 0.021540659228538015, 0.021540659228538015, 0.021540659228538015, 0.021540659228538015, 0.021540659228538015, 0.021540659228538015, 0.021540659228538015, 0.021540659228538015, 0.021540659228538015, 0.021540659228538015, 0.021540659228538015, 0.021540659228538015, 0.021540659228538015, 0.021540659228538015, 0.021540659228538015, 0.021540659228538015], "before": [0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008], "source": "reader (+) the paper's author error"}
-        ],
-        "evaluations": [
-            "author-errors v4"
+            {"op": "error_add", "stage": "curate", "reason": "Wassenaar et al., JPG 15 (1989) 181, p.5: minimal errors 2 % (sigma), 0.01 (Ay); Ay 0.02", "idx": "0-19", "added": [0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02], "before": [0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008, 0.008]}
         ]
     },
     {
@@ -345,13 +339,9 @@
             "derived from the kduq corpus"
         ],
         "chain": [
-            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [120, 50], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-DIG"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [120, 50], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-DIG"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0, "errors": {"rule": "author_column", "reader": ["ERR-DIG"], "column": "ERR-1", "ay": true, "absolute_factor": null, "source": "EXFOR reader (+) ERR-1", "reason": "the authors' errors; relabelled from ERR-T in 2023, absolute in data units"}}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_set", "stage": "evaluate", "reason": "the authors' errors; relabelled from ERR-T in 2023, absolute in data units", "idx": "0-33", "values": [0.025057733337235436, 0.025057733337235436, 0.025057733337235436, 0.021196060809196608, 0.01827922317824256, 0.01879409801786907, 0.019415652949936746, 0.020001831687050293, 0.02057036703610317, 0.035768590426503946, 0.05232762176900456, 0.04956552554259916, 0.04645838624933674, 0.043783016113557095, 0.040935314827175814, 0.04036081794265324, 0.03982012825970526, 0.03921186842016075, 0.03863741709793759, 0.048044900267364056, 0.059276234258544114, 0.06868770713243462, 0.07961815119682195, 0.08215790004394605, 0.08504799985484748, 0.08785055845443422, 0.0909158951999044, 0.10319657910981286, 0.11745851498133608, 0.13211699833424978, 0.14321009042661764, 0.14712158684190055, 0.15069782432422626, 0.15460934641864313], "before": [0.0017, 0.0017, 0.0017, 0.0017, 0.0017, 0.0017, 0.0017, 0.0017, 0.0017, 0.0017, 0.0017, 0.0017, 0.0017, 0.0017, 0.0017, 0.0017, 0.0017, 0.0017, 0.0017, 0.0017, 0.0017, 0.0017, 0.0017, 0.0017, 0.0017, 0.0017, 0.0017, 0.0017, 0.0017, 0.0017, 0.0017, 0.0017, 0.0017, 0.0017], "source": "EXFOR reader (+) ERR-1"},
-            {"op": "norm", "stage": "evaluate", "reason": "Fricke: beam polarisation (27.4 +- 0.5) %, including the uncertainty in P_C", "to": 0.018, "before": 0.05}
-        ],
-        "evaluations": [
-            "author-errors v4"
+            {"op": "norm", "reason": "Fricke: beam polarisation (27.4 +- 0.5) %, including the uncertainty in P_C", "to": 0.018, "before": 0.05}
         ]
     }
 ]

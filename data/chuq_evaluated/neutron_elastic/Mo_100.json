@@ -265,7 +265,7 @@
                 2.5,
                 2.5
             ],
-            "systematic_normalization_error": 0.035
+            "systematic_normalization_error": 0.034999999999999996
         },
         "corpus": "chuq_evaluated",
         "sector": "neutron_elastic",
@@ -275,13 +275,7 @@
             "derived from the chuq corpus"
         ],
         "chain": [
-            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [100, 42], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR1", "DATA-ERR2"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
-            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_set", "stage": "evaluate", "reason": "DATA-ERR1 relative uncertainties; DATA-ERR2 normalization error", "idx": "0-26", "values": [0.106, 0.0681, 0.039200000000000006, 0.016, 0.00797, 0.00386, 0.00413, 0.00367, 0.00259, 0.00275, 0.0016200000000000001, 0.000993, 0.000796, 0.00045000000000000004, 0.000247, 0.000213, 0.0003, 0.000356, 0.00039700000000000005, 0.000317, 0.000302, 0.000298, 0.00027200000000000005, 0.000395, 0.000335, 0.00011, 0.00034100000000000005], "before": [0.1624450030779648, 0.10271538845275327, 0.058093937936758946, 0.02233136051050182, 0.009228074135484609, 0.003918600199369668, 0.004241070391127692, 0.004249007612372565, 0.0037181612781050795, 0.0036956687094489406, 0.002486886190097971, 0.0015258346076819727, 0.0010574690645593374, 0.0005700017715761943, 0.0003016023136930484, 0.0002599996346151279, 0.00036639749248596116, 0.0004345333096840793, 0.0005028103753901665, 0.00048745367985071164, 0.0004641389904974587, 0.00042145331962745294, 0.00036163246428521875, 0.00044153178484113685, 0.00035948820300532814, 0.000116542910552294, 0.00036129458648725976], "source": "EXFOR DATA-ERR1"},
-            {"op": "norm", "stage": "evaluate", "reason": "EXFOR DATA-ERR2 (ERR-ANALYS: DATA-ERR1 relative uncertainties; DATA-ERR2 normalization error)", "to": 0.035, "before": 0.05}
-        ],
-        "evaluations": [
-            "author-errors v4"
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [100, 42], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR1", "DATA-ERR2"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0, "errors": {"rule": "columns", "reader": [], "author": ["DATA-ERR1"], "norm": ["DATA-ERR2"], "source": "EXFOR DATA-ERR1", "reason": "DATA-ERR1 relative uncertainties; DATA-ERR2 normalization error"}}}
         ]
     },
     {

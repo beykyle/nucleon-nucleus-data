@@ -72,8 +72,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "11392",
@@ -161,8 +163,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "11392",
@@ -281,8 +285,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "11401",
@@ -368,8 +374,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "40230",
@@ -488,8 +496,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "11401",
@@ -608,8 +618,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "11401",
@@ -844,8 +856,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "11401",
@@ -956,8 +970,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "11371",
@@ -1077,8 +1093,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "11371",
@@ -1199,8 +1217,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "11401",
@@ -1330,8 +1350,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "10028",
@@ -1566,8 +1588,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "20981",
@@ -1692,8 +1716,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "11371",
@@ -1814,8 +1840,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "11401",
@@ -2012,8 +2040,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "20981",
@@ -2204,8 +2234,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "20981",
@@ -2449,8 +2481,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "20751",
@@ -2689,8 +2723,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "20981",
@@ -3226,8 +3262,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "20751",
@@ -3466,8 +3504,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "20981",
@@ -3646,8 +3686,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "20981",
@@ -3889,8 +3931,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "11207",
@@ -4083,8 +4127,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "20981",
@@ -4214,8 +4260,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "10028",
@@ -4345,8 +4393,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "11419",
@@ -4561,8 +4611,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "20981",
@@ -4683,8 +4735,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "11207",
@@ -4816,8 +4870,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "11419",
@@ -5050,8 +5106,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "20981",
@@ -5181,8 +5239,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "10028",
@@ -5312,8 +5372,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "10028",
@@ -5443,8 +5505,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "11419",
@@ -5607,8 +5671,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "11207",
@@ -5849,8 +5915,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "20981",
@@ -5983,8 +6051,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "11207",
@@ -6116,8 +6186,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "11419",
@@ -6308,8 +6380,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "20981",
@@ -6454,8 +6528,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "11207",
@@ -6587,8 +6663,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "11419",
@@ -6869,8 +6947,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "20981",
@@ -7020,8 +7100,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "11207",
@@ -7153,8 +7235,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "11419",
@@ -7284,8 +7368,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "11419",
@@ -7415,8 +7501,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "11419",
@@ -7546,8 +7634,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "11419",
@@ -7810,8 +7900,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "20981",
@@ -7941,8 +8033,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "11419",
@@ -8072,8 +8166,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "11419",
@@ -8336,8 +8432,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "20981",
@@ -8564,8 +8662,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "11419",
@@ -8913,8 +9013,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "20981",
@@ -9626,8 +9728,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "11419",
@@ -9854,8 +9958,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "20981",
@@ -10567,8 +10673,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "11419",
@@ -11715,8 +11823,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "10276",
@@ -43680,7 +43790,7 @@
             "measured on a natural O target (EXFOR SAMPLE; coded as the isotope); treated as O-16 (99.76% abundant)"
         ],
         "chain": [
-            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [16, 8], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": ["ERR-1"]}}, "rank": 0}},
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [16, 8], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": ["ERR-1"]}}, "rank": 0, "errors": {"rule": "columns", "reader": [], "author": ["ERR-T"], "norm": ["ERR-1"], "source": "EXFOR ERR-T", "reason": "ERR-T reported by the authors; ERR-1 normalisation (target thickness)"}}},
             {"op": "ratio", "E": 30.3, "target": [16, 8], "projectile": [1, 1]},
             {"op": "add_model", "reason": "direct (shape) elastic = measured - TALYS compound elastic", "values": [0.00028583536763854403, 0.0004785698394799118, 0.0007183772843378132, 0.0010166737175452594, 0.001401753358510988, 0.0019097701819419171, 0.0025693744315136097, 0.003390972134628748, 0.00436701210992082, 0.0054807046749786505, 0.0067239952460538535, 0.008111060131727615, 0.009679444172317156, 0.011479729064039408, 0.013557975219916252, 0.01593883538457246, 0.01861496789879654, 0.021550053462311387, 0.0246991897587982, 0.02807349174966733, 0.031791723303138446, 0.035981800788086736, 0.04075893709401515, 0.046263055707360265, 0.052592385872711894, 0.05972241009728849, 0.06747317460393353, 0.07557071824353845, 0.08381339046886835, 0.0922754330619219, 0.10130600975669769, 0.11101897307653145, 0.12137707441463981, 0.13844459554219885, 0.17462795000996495, 0.2292575573014889], "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.48697327835886217, 0.7466778252092681, 0.9708581245666995, 1.0582196970523197, 1.0189370823024269, 1.1386135722567752, 0.8938781553634321, 0.8193643780464732, 0.7439671833684653, 0.7907820900208514, 0.8629948387978869, 1.0442286381100423, 0.92983988232664, 0.8764832200375772, 0.9612373107430311, 0.9180454044529626, 0.9018231360596407, 0.8777469868369645, 0.6769411661971028, 0.6653479311710798, 0.6334665899277035, 0.4814540754790914, 0.4898251843562698, 0.314273830967169, 0.3060366966095122, 0.2971769086627401, 0.2772554195454802, 0.2957901357290751, 0.34570934299806283, 0.3882347451913839, 0.46810213268110795, 0.5236805660818319, 0.5967816376258457, 0.6061321602432498, 0.6082328664043063, 0.5903524040249032]}
         ],

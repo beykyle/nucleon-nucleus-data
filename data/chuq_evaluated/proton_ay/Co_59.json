@@ -91,13 +91,9 @@
             "derived from the chuq corpus"
         ],
         "chain": [
-            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [59, 27], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-DIG"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [59, 27], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-DIG"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0, "errors": {"rule": "author_column", "reader": ["ERR-DIG"], "column": "ERR-1", "ay": true, "absolute_factor": null, "source": "EXFOR reader (+) ERR-1", "reason": "the authors' errors; relabelled from ERR-T in 2023, absolute in data units"}}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_set", "stage": "evaluate", "reason": "the authors' errors; relabelled from ERR-T in 2023, absolute in data units", "idx": "0-21", "values": [0.015990622251807463, 0.021959715627170303, 0.027352879190315597, 0.029775040783065573, 0.03184540783221342, 0.028385567265673643, 0.025057733337235436, 0.036167426150344704, 0.04773028388769545, 0.061106004949026495, 0.07501926419260589, 0.054374106399286304, 0.034142349069740355, 0.049020395485488664, 0.061423529693432635, 0.0724328235542856, 0.0841171801714727, 0.0902813130685383, 0.09551512969158342, 0.12664217984532777, 0.15230948755740725, 0.15230948755740725], "before": [0.0017, 0.0017, 0.0017, 0.0017, 0.0017, 0.0017, 0.0017, 0.0017, 0.0017, 0.0017, 0.0017, 0.0017, 0.0017, 0.0017, 0.0017, 0.0017, 0.0017, 0.0017, 0.0017, 0.0017, 0.0017, 0.0017], "source": "EXFOR reader (+) ERR-1"},
-            {"op": "norm", "stage": "evaluate", "reason": "Fricke: beam polarisation (27.4 +- 0.5) %, including the uncertainty in P_C", "to": 0.018, "before": 0.05}
-        ],
-        "evaluations": [
-            "author-errors v4"
+            {"op": "norm", "reason": "Fricke: beam polarisation (27.4 +- 0.5) %, including the uncertainty in P_C", "to": 0.018, "before": 0.05}
         ]
     },
     {

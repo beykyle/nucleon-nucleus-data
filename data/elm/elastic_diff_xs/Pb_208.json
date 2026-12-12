@@ -85,8 +85,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 1.28 MeV (decisions.E_LOW_TABLE, E_low 1.28 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "12191",
@@ -234,8 +236,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 1.28 MeV (decisions.E_LOW_TABLE, E_low 1.28 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "12191",
@@ -2462,13 +2466,12 @@
         "target": "Pb-208",
         "notes": [],
         "chain": [
-            {"op": "read", "args": {"quantity": "dXS/dRuth", "reaction": {"target": [208, 82], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR", "ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}}, "rank": 0}},
+            {"op": "read", "args": {"quantity": "dXS/dRuth", "reaction": {"target": [208, 82], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR", "ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}}, "rank": 0, "errors": {"rule": "per_paper", "reader": ["DATA-ERR"], "author": ["ERR-T"], "source": "EXFOR reader (+) the authors' column where filled"}}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_set", "stage": "evaluate", "reason": "Rathmell & Haeberli, NPA 178 (1972) 458: relative 0.5-3 %; Ay 0.002-0.01", "idx": "4-12", "values": [0.011152044655577738, 0.01077497215773665, 0.011488816301081672, 0.01078890170499296, 0.00931730781932206, 0.00811875760199798, 0.007923736492337437, 0.008210292321227058, 0.008275870044895581], "before": [0.004, 0.004, 0.004, 0.004, 0.004, 0.004, 0.004, 0.004, 0.004], "source": "reader (+) the paper's author error"},
+            {"op": "error_add", "stage": "curate", "reason": "Rathmell & Haeberli, NPA 178 (1972) 458: relative 0.5-3 %; Ay 0.002-0.01", "idx": "4-12", "added": [0.010409999999999999, 0.010005, 0.010769999999999998, 0.01002, 0.008415, 0.007064999999999999, 0.00684, 0.007169999999999999, 0.007245], "before": [0.004, 0.004, 0.004, 0.004, 0.004, 0.004, 0.004, 0.004, 0.004]},
             {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "1-2,4-12", "before": [0.018439088914585774, 0.01649242250247064, 0.011152044655577738, 0.01077497215773665, 0.011488816301081672, 0.01078890170499296, 0.00931730781932206, 0.00811875760199798, 0.007923736492337437, 0.008210292321227058, 0.008275870044895581]}
         ],
         "evaluations": [
-            "author-errors v4",
             "elm-evaluation v1"
         ],
         "curation": {
@@ -4512,7 +4515,7 @@
         "target": "Pb-208",
         "notes": [],
         "chain": [
-            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [208, 82], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR1"], "statistical_err_treatment": "independent", "systematic_err_labels": ["DATA-ERR2"]}}, "rank": 0}},
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [208, 82], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR1"], "statistical_err_treatment": "independent", "systematic_err_labels": ["DATA-ERR2"]}}, "rank": 0, "errors": {"rule": "columns", "reader": [], "author": ["DATA-ERR1"], "norm": ["DATA-ERR2"], "source": "EXFOR DATA-ERR1", "reason": "DATA-ERR1 relative uncertainties; DATA-ERR2 normalization error"}}},
             {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "10", "before": [0.00152]}
         ],
         "evaluations": [
@@ -4695,30 +4698,30 @@
                 0.044748662344218516
             ],
             "y_err": [
-                0.02631191273048395,
-                0.024276451547014487,
+                0.026311912730483954,
+                0.024276451547014494,
                 0.019126229848025218,
-                0.167490308673624,
+                0.016749030867362402,
                 0.013134587326141364,
                 0.01119260161490487,
                 0.010897346306034235,
-                0.009955270527632688,
+                0.009955270527632686,
                 0.010528509455479073,
-                0.01121667674652637,
-                0.011266401733805964,
+                0.011216676746526369,
+                0.011266401733805963,
                 0.012358969251940069,
                 0.011966062553868537,
-                0.012197471085630858,
-                0.011349856366708584,
+                0.012197471085630861,
+                0.011349856366708587,
                 0.009251658233891687,
                 0.00812669664392675,
                 0.005576254745159908,
-                0.004792436332256673,
+                0.004792436332256674,
                 0.00402556247110981,
-                0.004438262422632836,
-                0.005431181462534337,
-                0.00666027731928323,
-                0.008042451063222737,
+                0.004438262422632835,
+                0.0054311814625343366,
+                0.006660277319283228,
+                0.008042451063222735,
                 0.008347171747885409,
                 0.009239044989772736,
                 0.00918051487891637,
@@ -4726,47 +4729,47 @@
                 0.00634422552540366,
                 0.00487723950216636,
                 0.0035425838345198592,
-                0.002887058077044981,
-                0.003052639886466107,
+                0.0028870580770449816,
+                0.0030526398864661078,
                 0.0037395936831815073,
                 0.004756931045798124,
                 0.006066661815598481,
                 0.006745053186468041,
-                0.0070837121908048735,
-                0.007053235805879173,
-                0.006384640729029878,
+                0.007083712190804873,
+                0.007053235805879172,
+                0.006384640729029877,
                 0.0056396165757594185,
                 0.004564787119958723,
-                0.00297025774629366,
-                0.0024327294222362913,
+                0.0029702577462936606,
+                0.0024327294222362917,
                 0.002239546672103388,
                 0.002689960859592649,
                 0.0026272835103797985,
-                0.003276832977233518,
-                0.0037110257891568013,
+                0.0032768329772335184,
+                0.0037110257891568017,
                 0.0042213032779438745,
                 0.004567800225398675,
-                0.0046098223445345575,
-                0.004264287108674766,
+                0.004609822344534558,
+                0.004264287108674765,
                 0.003965654726692854,
-                0.0033176577725619657,
+                0.0033176577725619666,
                 0.0030521606728703883,
                 0.002685066930106616,
-                0.0022760891706979573,
+                0.002276089170697957,
                 0.0022316687368979524,
                 0.002352734850668389,
                 0.002732083076984501,
-                0.002778890443713802,
-                0.0032434191695610267,
-                0.0034384071938079364,
+                0.0027788904437138023,
+                0.003243419169561027,
+                0.003438407193807936,
                 0.003314693443436267,
-                0.00333821068410606,
+                0.0033382106841060603,
                 0.003094908910594992,
-                0.0030074915978752733,
-                0.00286648769576548,
+                0.0030074915978752738,
+                0.002866487695765481,
                 0.0030918999558682755,
                 0.003150239411333375,
-                0.003266652351127952
+                0.0032666523511279515
             ],
             "systematic_normalization_error": 0.01
         },
@@ -4778,13 +4781,11 @@
             "12th to last point decreased by a factor of 10"
         ],
         "chain": [
-            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [208, 82], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": ["ERR-1"]}}, "rank": 0}},
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [208, 82], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": ["ERR-1"]}}, "rank": 0, "errors": {"rule": "columns", "reader": [], "author": ["ERR-T"], "norm": ["ERR-1"], "source": "EXFOR ERR-T", "reason": "ERR-T reported by the authors; ERR-1 normalisation (target thickness)"}}},
             {"op": "scale", "reason": "12th to last point decreased by a factor of 10", "factor": 0.1, "idx": "3"},
-            {"op": "ratio", "E": 30.3, "target": [208, 82], "projectile": [1, 1]},
-            {"op": "error_set", "stage": "evaluate", "reason": "ERR-T reported by the authors; ERR-1 normalisation (target thickness)", "idx": "0-71", "values": [0.02631191273048395, 0.024276451547014487, 0.019126229848025218, 0.167490308673624, 0.013134587326141364, 0.01119260161490487, 0.010897346306034235, 0.009955270527632688, 0.010528509455479073, 0.01121667674652637, 0.011266401733805964, 0.012358969251940069, 0.011966062553868537, 0.012197471085630858, 0.011349856366708584, 0.009251658233891687, 0.00812669664392675, 0.005576254745159908, 0.004792436332256673, 0.00402556247110981, 0.004438262422632836, 0.005431181462534337, 0.00666027731928323, 0.008042451063222737, 0.008347171747885409, 0.009239044989772736, 0.00918051487891637, 0.007706827321526525, 0.00634422552540366, 0.00487723950216636, 0.0035425838345198592, 0.002887058077044981, 0.003052639886466107, 0.0037395936831815073, 0.004756931045798124, 0.006066661815598481, 0.006745053186468041, 0.0070837121908048735, 0.007053235805879173, 0.006384640729029878, 0.0056396165757594185, 0.004564787119958723, 0.00297025774629366, 0.0024327294222362913, 0.002239546672103388, 0.002689960859592649, 0.0026272835103797985, 0.003276832977233518, 0.0037110257891568013, 0.0042213032779438745, 0.004567800225398675, 0.0046098223445345575, 0.004264287108674766, 0.003965654726692854, 0.0033176577725619657, 0.0030521606728703883, 0.002685066930106616, 0.0022760891706979573, 0.0022316687368979524, 0.002352734850668389, 0.002732083076984501, 0.002778890443713802, 0.0032434191695610267, 0.0034384071938079364, 0.003314693443436267, 0.00333821068410606, 0.003094908910594992, 0.0030074915978752733, 0.00286648769576548, 0.0030918999558682755, 0.003150239411333375, 0.003266652351127952], "before": [0.026311912730483954, 0.024276451547014494, 0.019126229848025218, 0.016749030867362402, 0.013134587326141364, 0.01119260161490487, 0.010897346306034235, 0.009955270527632686, 0.010528509455479073, 0.011216676746526369, 0.011266401733805963, 0.012358969251940069, 0.011966062553868537, 0.012197471085630861, 0.011349856366708587, 0.009251658233891687, 0.00812669664392675, 0.005576254745159908, 0.004792436332256674, 0.00402556247110981, 0.004438262422632835, 0.0054311814625343366, 0.006660277319283228, 0.008042451063222735, 0.008347171747885409, 0.009239044989772736, 0.00918051487891637, 0.007706827321526525, 0.00634422552540366, 0.00487723950216636, 0.0035425838345198592, 0.0028870580770449816, 0.0030526398864661078, 0.0037395936831815073, 0.004756931045798124, 0.006066661815598481, 0.006745053186468041, 0.007083712190804873, 0.007053235805879172, 0.006384640729029877, 0.0056396165757594185, 0.004564787119958723, 0.0029702577462936606, 0.0024327294222362917, 0.002239546672103388, 0.002689960859592649, 0.0026272835103797985, 0.0032768329772335184, 0.0037110257891568017, 0.0042213032779438745, 0.004567800225398675, 0.004609822344534558, 0.004264287108674765, 0.003965654726692854, 0.0033176577725619666, 0.0030521606728703883, 0.002685066930106616, 0.002276089170697957, 0.0022316687368979524, 0.002352734850668389, 0.002732083076984501, 0.0027788904437138023, 0.003243419169561027, 0.003438407193807936, 0.003314693443436267, 0.0033382106841060603, 0.003094908910594992, 0.0030074915978752738, 0.002866487695765481, 0.0030918999558682755, 0.003150239411333375, 0.0032666523511279515], "source": "EXFOR ERR-T"}
+            {"op": "ratio", "E": 30.3, "target": [208, 82], "projectile": [1, 1]}
         ],
         "evaluations": [
-            "author-errors v4",
             "elm-evaluation v1"
         ],
         "curation": {
@@ -5190,26 +5191,26 @@
                 0.035376514320684324
             ],
             "y_err": [
-                0.3924598588399934,
+                0.05195032592632845,
                 0.07052122500378195,
-                0.06955266860920602,
-                0.06483826305668212,
+                0.069552668609206,
+                0.06483826305668211,
                 0.057877176550381805,
-                0.053119067704314155,
+                0.05311906770431415,
                 0.04830558700987487,
-                0.06909557699835507,
+                0.06909557699835508,
                 0.056563249767157084,
                 0.04976428775425997,
-                0.03896861140508171,
+                0.038968611405081705,
                 0.030213316786560734,
                 0.022237004971093922,
                 0.02216091865644992,
-                0.02008165298928482,
-                0.021933602993407724,
+                0.020081652989284823,
+                0.021933602993407728,
                 0.024397503507864824,
-                0.021090536938086008,
+                0.02109053693808601,
                 0.02164995763482125,
-                0.02617468388026754,
+                0.026174683880267537,
                 0.020016151287960044,
                 0.02068831304537682,
                 0.019294349950139424,
@@ -5218,13 +5219,13 @@
                 0.009101455623722193,
                 0.009205308007362547,
                 0.008485703704902653,
-                0.011701616324691546,
+                0.011701616324691544,
                 0.014386369512600436,
                 0.016209112222113287,
-                0.01760372423959823,
+                0.017603724239598228,
                 0.01820964891736472,
                 0.01647105300077181,
-                0.013196105615627743,
+                0.013196105615627741,
                 0.013093682795399079,
                 0.007970800438952173,
                 0.006336643233448404,
@@ -5337,14 +5338,13 @@
             "1st point decreased by a factor of 10"
         ],
         "chain": [
-            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [208, 82], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [208, 82], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0, "errors": {"rule": "per_paper", "reader": ["DATA-ERR"], "author": [], "source": "EXFOR reader (+) the authors' column where filled"}}},
             {"op": "scale", "reason": "1st point decreased by a factor of 10", "factor": 0.1, "idx": "0"},
             {"op": "ratio", "E": 30.8, "target": [208, 82], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_set", "stage": "evaluate", "reason": "Devins et al., NP 35 (1962) 617, p.619: absolute errors ~3.5 % forward to ~10 % at extreme backward angles", "idx": "0-66", "values": [0.3924598588399934, 0.07052122500378195, 0.06955266860920602, 0.06483826305668212, 0.057877176550381805, 0.053119067704314155, 0.04830558700987487, 0.06909557699835507, 0.056563249767157084, 0.04976428775425997, 0.03896861140508171, 0.030213316786560734, 0.022237004971093922, 0.02216091865644992, 0.02008165298928482, 0.021933602993407724, 0.024397503507864824, 0.021090536938086008, 0.02164995763482125, 0.02617468388026754, 0.020016151287960044, 0.02068831304537682, 0.019294349950139424, 0.01518103596839651, 0.013568079448512984, 0.009101455623722193, 0.009205308007362547, 0.008485703704902653, 0.011701616324691546, 0.014386369512600436, 0.016209112222113287, 0.01760372423959823, 0.01820964891736472, 0.01647105300077181, 0.013196105615627743, 0.013093682795399079, 0.007970800438952173, 0.006336643233448404, 0.005848801558281295, 0.00621992900789108, 0.0067409437147960315, 0.009581888317891595, 0.010383424599342828, 0.010063127503708424, 0.011790603558799084, 0.009206553313270825, 0.009922283059913177, 0.007747636960410361, 0.005426068168055984, 0.004108268172633415, 0.0033607680472076303, 0.002630228829470971, 0.003086253772861105, 0.0037507119994334287, 0.004503801321274017, 0.0063666144937893215, 0.006530647657548783, 0.0067271391713328525, 0.006499399114747155, 0.004353158664428142, 0.003343353846316376, 0.0020004902935355563, 0.002499103248304848, 0.003936877177148328, 0.004118126414878654, 0.004187117018281066, 0.0038101671983767804], "before": [0.039096604574581285, 0.05287286392303555, 0.05155604956773754, 0.047432250540034686, 0.04195733180016764, 0.038092522054972114, 0.03435179163473342, 0.04846663001471771, 0.03921307832336349, 0.034212150575082464, 0.02643472414506012, 0.02032628377144511, 0.014786530385070456, 0.014550231905911136, 0.013064113041052622, 0.01410077835407413, 0.01547382770641947, 0.013266416744072222, 0.013504448732355298, 0.016135340299673732, 0.01217865725980379, 0.012483730651598742, 0.011537678648473377, 0.008983277305175565, 0.007899509148835032, 0.0052703463952865955, 0.005274619615800062, 0.004823514225907736, 0.006565305996676429, 0.008006326350235566, 0.008920456541310084, 0.009611405044074718, 0.009818151691544954, 0.008784685884689615, 0.0069848009118737555, 0.006845673632663692, 0.004124079561493665, 0.0032542378971128307, 0.0029677338490860117, 0.0031321660831153614, 0.0033590334890550807, 0.004738312343445065, 0.005077804133552264, 0.004881642302839796, 0.005661055793423984, 0.004389161095064135, 0.004675860039504529, 0.0036229803875473298, 0.0025141915005249763, 0.0018907357490309813, 0.0015294701559953386, 0.0011858683515178197, 0.0013816576869656585, 0.0016615053615641245, 0.001979499736561697, 0.0027716749805744645, 0.0028235545321250452, 0.0028898678996526475, 0.002736910454824512, 0.0018019645340651641, 0.0013719846487285, 0.0008023494729227532, 0.0009871190721396992, 0.0015292953933205814, 0.0015668786182554684, 0.0015778177003851564, 0.001415060572827373], "source": "reader (+) the paper's author error"}
+            {"op": "error_add", "stage": "curate", "reason": "Devins et al., NP 35 (1962) 617, p.619: absolute errors ~3.5 % forward to ~10 % at extreme backward angles", "idx": "0-66", "added": [0.03420952900275862, 0.04666587014735938, 0.046685623736124816, 0.04420613039969555, 0.03986665114672546, 0.037021549363404196, 0.03396150979936627, 0.04924616265001853, 0.04076439270524653, 0.036138803089154375, 0.028631416908962776, 0.02235367306032187, 0.01660851917709234, 0.0167151747577462, 0.015251286412386688, 0.016800327082580828, 0.018862630609973827, 0.01639551570123278, 0.016921894989177254, 0.02060982459036617, 0.015884792089628775, 0.01649735632402485, 0.01546460188310733, 0.012237834037609197, 0.011031343305719029, 0.0074202387659881896, 0.007544274876953399, 0.0069814667427313785, 0.00968630898641439, 0.011952671924160009, 0.013533690336477354, 0.01474828804243236, 0.015336075477627747, 0.013932870517648868, 0.011195970687720184, 0.011161598526267772, 0.006820969682389035, 0.005437185225555785, 0.005039943994643475, 0.005373737292702975, 0.005844417523197206, 0.008328323953383631, 0.009057119387063267, 0.00879977860988661, 0.010342667914252413, 0.00809295303283501, 0.00875145896476723, 0.006848349551663094, 0.004808436010084609, 0.0036473258293726594, 0.0029925712872129516, 0.002347726548865656, 0.002759707300883214, 0.0033626240402678943, 0.004045467480336698, 0.005731631348454452, 0.005888709419827364, 0.0060747892928922275, 0.005895041137689234, 0.003962690269962708, 0.0030488806249723585, 0.001832538331885736, 0.0022958904553801998, 0.00362770692144774, 0.0038083929110026378, 0.003878458486193995, 0.0035376514320684324], "before": [0.039096604574581285, 0.05287286392303555, 0.05155604956773754, 0.047432250540034686, 0.04195733180016764, 0.038092522054972114, 0.03435179163473342, 0.04846663001471771, 0.03921307832336349, 0.034212150575082464, 0.02643472414506012, 0.02032628377144511, 0.014786530385070456, 0.014550231905911136, 0.013064113041052622, 0.01410077835407413, 0.01547382770641947, 0.013266416744072222, 0.013504448732355298, 0.016135340299673732, 0.01217865725980379, 0.012483730651598742, 0.011537678648473377, 0.008983277305175565, 0.007899509148835032, 0.0052703463952865955, 0.005274619615800062, 0.004823514225907736, 0.006565305996676429, 0.008006326350235566, 0.008920456541310084, 0.009611405044074718, 0.009818151691544954, 0.008784685884689615, 0.0069848009118737555, 0.006845673632663692, 0.004124079561493665, 0.0032542378971128307, 0.0029677338490860117, 0.0031321660831153614, 0.0033590334890550807, 0.004738312343445065, 0.005077804133552264, 0.004881642302839796, 0.005661055793423984, 0.004389161095064135, 0.004675860039504529, 0.0036229803875473298, 0.0025141915005249763, 0.0018907357490309813, 0.0015294701559953386, 0.0011858683515178197, 0.0013816576869656585, 0.0016615053615641245, 0.001979499736561697, 0.0027716749805744645, 0.0028235545321250452, 0.0028898678996526475, 0.002736910454824512, 0.0018019645340651641, 0.0013719846487285, 0.0008023494729227532, 0.0009871190721396992, 0.0015292953933205814, 0.0015668786182554684, 0.0015778177003851564, 0.001415060572827373]}
         ],
         "evaluations": [
-            "author-errors v4",
             "elm-evaluation v1"
         ],
         "curation": {
@@ -5717,7 +5717,7 @@
             "2nd point increased by a factor of 10"
         ],
         "chain": [
-            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [208, 82], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR1"], "statistical_err_treatment": "independent", "systematic_err_labels": ["DATA-ERR2"]}}, "rank": 0}},
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [208, 82], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR1"], "statistical_err_treatment": "independent", "systematic_err_labels": ["DATA-ERR2"]}}, "rank": 0, "errors": {"rule": "columns", "reader": [], "author": ["DATA-ERR1"], "norm": ["DATA-ERR2"], "source": "EXFOR DATA-ERR1", "reason": "DATA-ERR1 relative uncertainties; DATA-ERR2 normalization error"}}},
             {"op": "scale", "reason": "2nd point increased by a factor of 10", "factor": 10.0, "idx": "1", "errors": false},
             {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "9", "before": [0.0024900000000000005]}
         ],
@@ -6839,10 +6839,9 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [208, 82], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 61.4, "target": [208, 82], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "norm", "stage": "evaluate", "reason": "Fulmer: thickness 5 % (+) charge collection 10 %", "to": 0.1118033988749895, "before": 0.05}
+            {"op": "norm", "reason": "Fulmer: thickness 5 % (+) charge collection 10 %", "to": 0.1118033988749895, "before": 0.05}
         ],
         "evaluations": [
-            "author-errors v4",
             "elm-evaluation v1"
         ],
         "curation": {
@@ -7411,7 +7410,7 @@
         "target": "Pb-208",
         "notes": [],
         "chain": [
-            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [208, 82], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": ["DATA-ERR1"]}}, "rank": 0}},
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [208, 82], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": ["DATA-ERR1"]}}, "rank": 0, "errors": {"rule": "columns", "reader": [], "author": ["DATA-ERR"], "norm": ["DATA-ERR1"], "source": "EXFOR DATA-ERR", "reason": "DATA-ERR total relative uncertainty; DATA-ERR1 total systematic 8-10 %"}}},
             {"op": "ratio", "E": 80.0, "target": [208, 82], "projectile": [1, 1]},
             {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "7-10,16-19,22-28,30-48,50-54", "before": [0.0041780388170940715, 0.006505468120432397, 0.009111530041856207, 0.010482779745374598, 0.004360127192044033, 0.005923584921481524, 0.006713706956393381, 0.006133898553720557, 0.0010642590406743067, 0.0016397556514109492, 0.0026414270567778485, 0.0035458621780713523, 0.003830608449227599, 0.003832146855075103, 0.0031734311788356737, 0.0011486842447436894, 0.0009216568678561565, 0.0014813507441302069, 0.0017467011516933075, 0.0019387744682940278, 0.002030416508091277, 0.0018600525687074434, 0.001445878525019648, 0.0009966631749456212, 0.0006795248995309263, 0.0007615458897674019, 0.0010060836871813989, 0.001230456426636735, 0.0013187748079214522, 0.0012653201415178256, 0.001095685011514336, 0.0008063706082709294, 0.0005863779118987596, 0.0004301002425442969, 0.0005720403474074611, 0.0006216397853626786, 0.0006112021665177117, 0.0007454029048969337, 0.0007056750106246966]}
         ],
@@ -7726,13 +7725,11 @@
         "target": "Pb-208",
         "notes": [],
         "chain": [
-            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [208, 82], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": ["ERR-1", "ERR-2"]}}, "rank": 0}},
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [208, 82], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": ["ERR-1", "ERR-2"]}}, "rank": 0, "errors": {"rule": "columns", "reader": [], "author": ["ERR-T"], "norm": [], "source": "EXFOR ERR-T", "reason": "ERR-T total (statistical, background subtraction, multiple scattering); ERR-S its statistical part"}}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_set", "stage": "evaluate", "reason": "ERR-T total (statistical, background subtraction, multiple scattering); ERR-S its statistical part", "idx": "0-29", "values": [0.047, 0.028, 0.028, 0.018000000000000002, 0.015, 0.016, 0.01, 0.013000000000000001, 0.012, 0.0083, 0.012, 0.0070999999999999995, 0.0053, 0.0040999999999999995, 0.0034, 0.0027, 0.0024, 0.0022, 0.002, 0.0019, 0.0013000000000000002, 0.0013000000000000002, 0.001, 0.0013000000000000002, 0.0009000000000000001, 0.0007, 0.0007, 0.0005, 0.0004, 0.0005], "before": [0.04396, 0.023296000000000004, 0.018259, 0.013083000000000001, 0.01344, 0.01574, 0.008897, 0.010434000000000002, 0.00855, 0.006307, 0.0066, 0.005974, 0.004629599999999999, 0.003836, 0.0027613, 0.002064, 0.0020128000000000004, 0.0019462000000000001, 0.0017391000000000004, 0.0016287, 0.000912, 0.001032, 0.000885, 0.001144, 0.000748, 0.00063, 0.0005200000000000001, 0.00043000000000000004, 0.00033000000000000005, 0.000364], "source": "EXFOR ERR-T"},
             {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-1", "before": [0.047, 0.028]}
         ],
         "evaluations": [
-            "author-errors v4",
             "elm-evaluation v1"
         ],
         "curation": {
@@ -8068,7 +8065,7 @@
         "target": "Pb-208",
         "notes": [],
         "chain": [
-            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [208, 82], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": ["DATA-ERR1"]}}, "rank": 0}},
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [208, 82], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": ["DATA-ERR1"]}}, "rank": 0, "errors": {"rule": "columns", "reader": [], "author": ["DATA-ERR"], "norm": ["DATA-ERR1"], "source": "EXFOR DATA-ERR", "reason": "DATA-ERR total relative uncertainty; DATA-ERR1 total systematic 8-10 %"}}},
             {"op": "ratio", "E": 121.0, "target": [208, 82], "projectile": [1, 1]},
             {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "15-17,25-27,35-38", "before": [0.005797982047992005, 0.007162728584261535, 0.009444719282020026, 0.0040930830112165945, 0.0037129805185377083, 0.005747598426615258, 0.002665162165636253, 0.002697509870330887, 0.0026797512189390025, 0.002685090748199877]}
         ],
@@ -8341,14 +8338,14 @@
             ],
             "y_err": [
                 0.03643603863429723,
-                0.03207214083531064,
+                0.03207214083531063,
                 0.03624543160399666,
                 0.03350670953704646,
-                0.02727185325642539,
+                0.027271853256425387,
                 0.016226677447955883,
                 0.007860032012657454,
                 0.0057432907814248795,
-                0.006004121454467756,
+                0.006004121454467755,
                 0.006335175770252946,
                 0.009234409020614152,
                 0.010854568778168943,
@@ -8358,10 +8355,10 @@
                 0.018860064050792616,
                 0.011611980924889605,
                 0.005708178960053723,
-                0.003298003221647911,
+                0.0032980032216479113,
                 0.0033135527425408513,
-                0.0038562811814492988,
-                0.004926188538373253,
+                0.003856281181449299,
+                0.004926188538373252,
                 0.007253099100384608,
                 0.008441885052522333,
                 0.013437795636189742,
@@ -8369,10 +8366,10 @@
                 0.013171948988665269,
                 0.009394920204025152,
                 0.00631511187232657,
-                0.0038322045039376486,
-                0.002842552738719195,
+                0.003832204503937648,
+                0.0028425527387191955,
                 0.0033902971521092367,
-                0.0035598370895871066,
+                0.003559837089587107,
                 0.00398418853072994,
                 0.005693131036608941,
                 0.006219808357176288,
@@ -8393,7 +8390,7 @@
         "target": "Pb-208",
         "notes": [],
         "chain": [
-            {"op": "read", "args": {"quantity": "dXS/dRuth", "reaction": {"target": [208, 82], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR1", "ERR-DIG"], "statistical_err_treatment": "independent", "systematic_err_labels": ["DATA-ERR2"]}}, "rank": 0}}
+            {"op": "read", "args": {"quantity": "dXS/dRuth", "reaction": {"target": [208, 82], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR1", "ERR-DIG"], "statistical_err_treatment": "independent", "systematic_err_labels": ["DATA-ERR2"]}}, "rank": 0, "errors": {"rule": "columns", "reader": ["ERR-DIG"], "author": ["DATA-ERR1"], "norm": ["DATA-ERR2"], "source": "EXFOR ERR-DIG (+) DATA-ERR1", "reason": "DATA-ERR1 5 % for the relative, DATA-ERR2 7 % for the absolute cross sections"}}}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -8650,7 +8647,7 @@
         "target": "Pb-208",
         "notes": [],
         "chain": [
-            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [208, 82], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": ["DATA-ERR1"]}}, "rank": 0}},
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [208, 82], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": ["DATA-ERR1"]}}, "rank": 0, "errors": {"rule": "columns", "reader": [], "author": ["DATA-ERR"], "norm": ["DATA-ERR1"], "source": "EXFOR DATA-ERR", "reason": "DATA-ERR total relative uncertainty; DATA-ERR1 total systematic 8-10 %"}}},
             {"op": "ratio", "E": 160.0, "target": [208, 82], "projectile": [1, 1]},
             {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "7-9,16-18,22-23,30-42", "before": [0.004479886171498246, 0.00625596783936013, 0.008181203230132689, 0.0033860060582362505, 0.003885774473413387, 0.004317275082928179, 0.0007213200181707038, 0.0009552097535693638, 0.0006859802847694888, 0.0005221583834894114, 0.0005266170672009337, 0.0005776544092333918, 0.0006039324130434057, 0.0006149163666944227, 0.0005451907741831929, 0.0004463857233390571, 0.0003539732630206016, 0.0002923057541720371, 0.00028492463463066875, 0.00030616372969535647, 0.0003049954215846607]}
         ],
@@ -8852,7 +8849,7 @@
         "target": "Pb-208",
         "notes": [],
         "chain": [
-            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [208, 82], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": ["DATA-ERR1"]}}, "rank": 0}},
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [208, 82], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": ["DATA-ERR1"]}}, "rank": 0, "errors": {"rule": "columns", "reader": [], "author": ["DATA-ERR"], "norm": ["DATA-ERR1"], "source": "EXFOR DATA-ERR", "reason": "DATA-ERR total relative uncertainty; DATA-ERR1 total systematic 8-10 %"}}},
             {"op": "ratio", "E": 182.0, "target": [208, 82], "projectile": [1, 1]}
         ],
         "evaluations": [
@@ -9023,7 +9020,7 @@
         "target": "Pb-208",
         "notes": [],
         "chain": [
-            {"op": "read", "args": {"quantity": "dXS/dRuth", "reaction": {"target": [208, 82], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": ["ERR-1"]}}, "rank": 0}}
+            {"op": "read", "args": {"quantity": "dXS/dRuth", "reaction": {"target": [208, 82], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": ["ERR-1"]}}, "rank": 0, "errors": {"rule": "columns", "reader": [], "author": ["DATA-ERR"], "norm": ["ERR-1"], "source": "EXFOR DATA-ERR", "reason": "ERR-1 absolute uncertainty 8.3 % (calibration, target thickness)"}}}
         ],
         "evaluations": [
             "elm-evaluation v1"

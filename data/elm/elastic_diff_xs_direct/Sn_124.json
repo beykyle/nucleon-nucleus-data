@@ -70,8 +70,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 2.56 MeV (decisions.E_LOW_TABLE, E_low 2.56 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "41005",
@@ -157,8 +159,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 2.56 MeV (decisions.E_LOW_TABLE, E_low 2.56 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "41005",
@@ -244,8 +248,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 2.56 MeV (decisions.E_LOW_TABLE, E_low 2.56 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "41005",
@@ -343,8 +349,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 2.56 MeV (decisions.E_LOW_TABLE, E_low 2.56 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "41005",
@@ -430,8 +438,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 2.56 MeV (decisions.E_LOW_TABLE, E_low 2.56 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "41005",
@@ -523,8 +533,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 2.56 MeV (decisions.E_LOW_TABLE, E_low 2.56 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "41005",
@@ -628,8 +640,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 2.56 MeV (decisions.E_LOW_TABLE, E_low 2.56 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "41005",
@@ -845,11 +859,10 @@
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [124, 50], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_set", "stage": "evaluate", "reason": "Rapaport et al., NPA 341 (1980) 56, EXFOR ERR-ANALYS: total uncertainty (ERR-T) 5-15 %, not filed as a column; read as rising from 5 % forward to 15 % at the most backward angle", "idx": "0-27", "values": [0.18885000000000002, 0.1156162102146558, 0.05186629163582532, 0.01800436343449297, 0.0048044911176906, 0.005925427461139896, 0.011764729829755736, 0.014458012583271649, 0.013810547742413028, 0.010274278312361215, 0.006155939674315322, 0.0028207305699481863, 0.0012103638045891931, 0.0009014226498889711, 0.001305981125092524, 0.001997702442635085, 0.0026468923019985196, 0.0030748497409326422, 0.003000435233160622, 0.0022553097705403408, 0.0013815632864544783, 0.0007868449296817172, 0.0008899082161361954, 0.0015569596595114731, 0.002166559955588453, 0.0022898871206513695, 0.0018047797927461143, 0.0017279999999999997], "before": [0.113, 0.0645, 0.0307, 0.008830000000000001, 0.00222, 0.00259, 0.00488, 0.0057, 0.00519, 0.00369, 0.0021200000000000004, 0.00093, 0.00079, 0.00039000000000000005, 0.00054, 0.00075, 0.0007700000000000001, 0.00083, 0.00093, 0.00079, 0.00059, 0.00029, 0.00034, 0.00054, 0.00064, 0.0006500000000000001, 0.00051, 0.00047], "source": "the authors' total"},
+            {"op": "error_set", "reason": "Rapaport et al., NPA 341 (1980) 56, EXFOR ERR-ANALYS: total uncertainty (ERR-T) 5-15 %, not filed as a column; read as rising from 5 % forward to 15 % at the most backward angle", "idx": "0-27", "values": [0.18885000000000002, 0.1156162102146558, 0.05186629163582532, 0.01800436343449297, 0.0048044911176906, 0.005925427461139896, 0.011764729829755736, 0.014458012583271649, 0.013810547742413028, 0.010274278312361215, 0.006155939674315322, 0.0028207305699481863, 0.0012103638045891931, 0.0009014226498889711, 0.001305981125092524, 0.001997702442635085, 0.0026468923019985196, 0.0030748497409326422, 0.003000435233160622, 0.0022553097705403408, 0.0013815632864544783, 0.0007868449296817172, 0.0008899082161361954, 0.0015569596595114731, 0.002166559955588453, 0.0022898871206513695, 0.0018047797927461143, 0.0017279999999999997], "before": [0.113, 0.0645, 0.0307, 0.008830000000000001, 0.00222, 0.00259, 0.00488, 0.0057, 0.00519, 0.00369, 0.0021200000000000004, 0.00093, 0.00079, 0.00039000000000000005, 0.00054, 0.00075, 0.0007700000000000001, 0.00083, 0.00093, 0.00079, 0.00059, 0.00029, 0.00034, 0.00054, 0.00064, 0.0006500000000000001, 0.00051, 0.00047], "source": "the authors' total"},
             {"op": "add_model", "reason": "direct (shape) elastic = measured - TALYS compound elastic", "values": [6.13364140896378e-07, 4.79834714337826e-07, 3.7785818312712265e-07, 3.085007275151483e-07, 2.665382486710704e-07, 2.406857903388133e-07, 2.2142941547281457e-07, 2.0440840989313045e-07, 1.8945423882849612e-07, 1.7842704320501364e-07, 1.7142409406917952e-07, 1.669930686173354e-07, 1.631409557751755e-07, 1.5884287832797907e-07, 1.55222326614367e-07, 1.539707625196041e-07, 1.558123490806146e-07, 1.5968882712641191e-07, 1.6378018303568156e-07, 1.6761791123637466e-07, 1.723165321281213e-07, 1.799091345177234e-07, 1.9158712978783167e-07, 2.0634972105665405e-07, 2.2358771518572773e-07, 2.4331107189941626e-07, 2.7042882841489273e-07, 3.1288747358201586e-07], "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.18885000000000002, 0.1156162102146558, 0.05186629163582532, 0.01800436343449297, 0.0048044911176906, 0.005925427461139896, 0.011764729829755736, 0.014458012583271649, 0.013810547742413028, 0.010274278312361215, 0.006155939674315322, 0.0028207305699481863, 0.0012103638045891931, 0.0009014226498889711, 0.001305981125092524, 0.001997702442635085, 0.0026468923019985196, 0.0030748497409326422, 0.003000435233160622, 0.0022553097705403408, 0.0013815632864544783, 0.0007868449296817172, 0.0008899082161361954, 0.0015569596595114731, 0.002166559955588453, 0.0022898871206513695, 0.0018047797927461143, 0.0017279999999999997]}
         ],
         "evaluations": [
-            "author-errors v4",
             "elm-evaluation v1"
         ],
         "curation": {
@@ -1462,11 +1475,10 @@
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [124, 50], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_set", "stage": "evaluate", "reason": "Rapaport et al., NPA 341 (1980) 56, EXFOR ERR-ANALYS: total uncertainty (ERR-T) 5-15 %, not filed as a column; read as rising from 5 % forward to 15 % at the most backward angle", "idx": "7-8,10,12-17,19-22", "values": [0.004297107028753993, 0.0064970007987220435, 0.003266164536741214, 0.002618987220447284, 0.0032930351437699683, 0.002531461661341853, 0.002187939297124601, 0.0015122364217252395, 0.0013440575079872203, 0.001495761980830671, 0.0013180327476038339, 0.0008770495207667731, 0.0006048738019169328], "before": [0.0032, 0.00472, 0.00219, 0.00163, 0.00193, 0.00145, 0.0014399999999999999, 0.0011899999999999999, 0.00098, 0.00122, 0.0012, 0.0007199999999999999, 0.00058], "source": "the authors' total"},
+            {"op": "error_set", "reason": "Rapaport et al., NPA 341 (1980) 56, EXFOR ERR-ANALYS: total uncertainty (ERR-T) 5-15 %, not filed as a column; read as rising from 5 % forward to 15 % at the most backward angle", "idx": "7-8,10,12-17,19-22", "values": [0.004297107028753993, 0.0064970007987220435, 0.003266164536741214, 0.002618987220447284, 0.0032930351437699683, 0.002531461661341853, 0.002187939297124601, 0.0015122364217252395, 0.0013440575079872203, 0.001495761980830671, 0.0013180327476038339, 0.0008770495207667731, 0.0006048738019169328], "before": [0.0032, 0.00472, 0.00219, 0.00163, 0.00193, 0.00145, 0.0014399999999999999, 0.0011899999999999999, 0.00098, 0.00122, 0.0012, 0.0007199999999999999, 0.00058], "source": "the authors' total"},
             {"op": "add_model", "reason": "direct (shape) elastic = measured - TALYS compound elastic", "values": [1.487623615018048e-12, 1.0474407584572715e-12, 8.334358587585111e-13, 7.176640396849054e-13, 6.294629883022041e-13, 5.583232479552439e-13, 5.074167841934554e-13, 4.695196067635638e-13, 4.3799082775640496e-13, 4.144817020278731e-13, 3.9809967376318076e-13, 3.8426802660706467e-13, 3.7174495383390804e-13, 3.6409044938976696e-13, 3.627432203832735e-13, 3.6312599409722087e-13, 3.626897183460798e-13, 3.650305238926316e-13, 3.73533830122383e-13, 3.864384082188061e-13, 4.004221728085487e-13, 4.176890098994538e-13, 4.4249902001291504e-13, 4.736523289873502e-13, 5.657837070065782e-13], "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.168, 0.0438, 0.00554, 0.00386, 0.00455, 0.00157, 0.00223, 0.004297107028753993, 0.0064970007987220435, 0.0060999999999999995, 0.003266164536741214, 0.0021000000000000003, 0.002618987220447284, 0.0032930351437699683, 0.002531461661341853, 0.002187939297124601, 0.0015122364217252395, 0.0013440575079872203, 0.0016200000000000001, 0.001495761980830671, 0.0013180327476038339, 0.0008770495207667731, 0.0006048738019169328, 0.00086, 0.00099]}
         ],
         "evaluations": [
-            "author-errors v4",
             "elm-evaluation v1"
         ],
         "curation": {

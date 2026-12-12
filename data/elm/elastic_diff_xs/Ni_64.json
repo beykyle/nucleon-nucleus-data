@@ -59,8 +59,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 3.25 MeV (decisions.E_LOW_TABLE, E_low 3.25 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "40531",
@@ -135,8 +137,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 3.25 MeV (decisions.E_LOW_TABLE, E_low 3.25 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "40531",
@@ -211,8 +215,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 3.25 MeV (decisions.E_LOW_TABLE, E_low 3.25 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "40531",
@@ -287,8 +293,10 @@
         ],
         "curation": {
             "version": 2,
-            "status": "use",
-            "reasons": [],
+            "status": "excluded",
+            "reasons": [
+                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 3.25 MeV (decisions.E_LOW_TABLE, E_low 3.25 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+            ],
             "core": false,
             "core_reason": null,
             "group": "40531",

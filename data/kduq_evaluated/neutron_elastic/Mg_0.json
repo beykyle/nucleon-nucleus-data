@@ -621,13 +621,7 @@
             "derived from the kduq corpus"
         ],
         "chain": [
-            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 12], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR1", "DATA-ERR2"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
-            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_set", "stage": "evaluate", "reason": "DATA-ERR1 relative uncertainties; DATA-ERR2 normalization error", "idx": "0-28", "values": [0.032200000000000006, 0.013300000000000001, 0.00895, 0.0053300000000000005, 0.00276, 0.0016200000000000001, 0.00027100000000000003, 0.000199, 0.000455, 0.000848, 0.0010600000000000002, 0.0011200000000000001, 0.001, 0.000978, 0.00076, 0.000587, 0.000435, 0.000421, 0.0003, 0.000372, 0.000366, 0.000362, 0.000414, 0.00040899999999999997, 0.000423, 0.0005769999999999999, 0.000684, 0.00073, 0.000744], "before": [0.042811699128275676, 0.020462356908479532, 0.013751601370385922, 0.00819091449412091, 0.004162877485586142, 0.001976258487647808, 0.0003307976571863834, 0.00021453443196839058, 0.0006114379792750857, 0.0011673169406806363, 0.0014768212112507054, 0.0015615602525999438, 0.0013962289783556276, 0.0013641077312661195, 0.0010597085684281315, 0.0007981099939857913, 0.000591460533340983, 0.0004940511279462886, 0.0003444545653638517, 0.0004052066417274031, 0.0003980084225239461, 0.00039222694973701133, 0.0004501792003191618, 0.00045730944733845153, 0.00048580550439450556, 0.0006708936502904167, 0.0007988341645798582, 0.000848910413412393, 0.0008576515740672315], "source": "EXFOR DATA-ERR1"},
-            {"op": "norm", "stage": "evaluate", "reason": "EXFOR DATA-ERR2 (ERR-ANALYS: DATA-ERR1 relative uncertainties; DATA-ERR2 normalization error)", "to": 0.035, "before": 0.05}
-        ],
-        "evaluations": [
-            "author-errors v4"
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 12], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR1", "DATA-ERR2"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0, "errors": {"rule": "columns", "reader": [], "author": ["DATA-ERR1"], "norm": ["DATA-ERR2"], "source": "EXFOR DATA-ERR1", "reason": "DATA-ERR1 relative uncertainties; DATA-ERR2 normalization error"}}}
         ]
     },
     {

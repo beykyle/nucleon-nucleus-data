@@ -579,12 +579,11 @@
         "target": "Ca-40",
         "notes": [],
         "chain": [
-            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [40, 20], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [40, 20], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0, "errors": {"rule": "per_paper", "reader": ["DATA-ERR"], "author": [], "source": "EXFOR reader (+) the authors' column where filled"}}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_set", "stage": "evaluate", "reason": "Lombardi et al., NPA 188 (1972) 103: 2 % assigned (1 % statistical); Ay typical 0.02", "idx": "0-25", "values": [0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396], "before": [0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016], "source": "reader (+) the paper's author error"}
+            {"op": "error_add", "stage": "curate", "reason": "Lombardi et al., NPA 188 (1972) 103: 2 % assigned (1 % statistical); Ay typical 0.02", "idx": "0-25", "added": [0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02], "before": [0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016]}
         ],
         "evaluations": [
-            "author-errors v4",
             "elm-evaluation v1"
         ],
         "curation": {
@@ -849,12 +848,11 @@
         "target": "Ca-40",
         "notes": [],
         "chain": [
-            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [40, 20], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [40, 20], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0, "errors": {"rule": "per_paper", "reader": ["DATA-ERR"], "author": [], "source": "EXFOR reader (+) the authors' column where filled"}}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_set", "stage": "evaluate", "reason": "Lombardi et al., NPA 188 (1972) 103: 2 % assigned (1 % statistical); Ay typical 0.02", "idx": "0-27", "values": [0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396], "before": [0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016], "source": "reader (+) the paper's author error"}
+            {"op": "error_add", "stage": "curate", "reason": "Lombardi et al., NPA 188 (1972) 103: 2 % assigned (1 % statistical); Ay typical 0.02", "idx": "0-27", "added": [0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02], "before": [0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016]}
         ],
         "evaluations": [
-            "author-errors v4",
             "elm-evaluation v1"
         ],
         "curation": {
@@ -1147,12 +1145,11 @@
         "target": "Ca-40",
         "notes": [],
         "chain": [
-            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [40, 20], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [40, 20], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0, "errors": {"rule": "per_paper", "reader": ["DATA-ERR"], "author": [], "source": "EXFOR reader (+) the authors' column where filled"}}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_set", "stage": "evaluate", "reason": "Lombardi et al., NPA 188 (1972) 103: 2 % assigned (1 % statistical); Ay typical 0.02", "idx": "0-26", "values": [0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396], "before": [0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016], "source": "reader (+) the paper's author error"}
+            {"op": "error_add", "stage": "curate", "reason": "Lombardi et al., NPA 188 (1972) 103: 2 % assigned (1 % statistical); Ay typical 0.02", "idx": "0-26", "added": [0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02], "before": [0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016]}
         ],
         "evaluations": [
-            "author-errors v4",
             "elm-evaluation v1"
         ],
         "curation": {

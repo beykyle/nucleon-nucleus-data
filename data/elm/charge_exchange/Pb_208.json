@@ -46,10 +46,9 @@
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [208, 82], "projectile": [1, 1], "product": [1, 0], "residual": [208, 83]}, "settings": {"Einc_range": [5.0, 200.0], "Ex_range": [14.664, 15.664], "parsing_kwargs": {}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "norm", "stage": "evaluate", "reason": "Carlson et al., NPA 249 (1975) 29, p.36: absolute cross sections +-25 % for 208Pb", "to": 0.25, "before": 0.05}
+            {"op": "norm", "reason": "Carlson et al., NPA 249 (1975) 29, p.36: absolute cross sections +-25 % for 208Pb", "to": 0.25, "before": 0.05}
         ],
         "evaluations": [
-            "author-errors v4",
             "elm-evaluation v1"
         ],
         "curation": {
@@ -193,11 +192,10 @@
         ],
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [208, 82], "projectile": [1, 1], "product": [1, 0], "residual": [208, 83]}, "settings": {"Einc_range": [5.0, 200.0], "parsing_kwargs": {"statistical_err_labels": ["ERR-T", "DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": ["ERR-1"]}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
-            {"op": "combine", "stage": "evaluate", "reason": "Doering thesis (MSU 1974) Table 5", "how": "replace", "inputs": [[{"op": "read", "source": "doering", "args": {"subentry": "O0178017", "scale": 0.001}}]]},
-            {"op": "norm", "stage": "evaluate", "reason": "Doering: neutron-detection efficiency about 10 % (+) target thickness, beam integration and neutron attenuation, less than 5 %", "to": 0.1118033988749895, "before": 0.1}
+            {"op": "combine", "reason": "Doering thesis (MSU 1974) Table 5", "how": "replace", "inputs": [[{"op": "read", "source": "doering", "args": {"subentry": "O0178017", "scale": 0.001}}]]},
+            {"op": "norm", "reason": "Doering: neutron-detection efficiency about 10 % (+) target thickness, beam integration and neutron attenuation, less than 5 %", "to": 0.1118033988749895, "before": 0.1}
         ],
         "evaluations": [
-            "author-errors v4",
             "elm-evaluation v1"
         ],
         "curation": {
@@ -500,11 +498,10 @@
         ],
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [208, 82], "projectile": [1, 1], "product": [1, 0], "residual": [208, 83]}, "settings": {"Einc_range": [5.0, 200.0], "parsing_kwargs": {"statistical_err_labels": ["ERR-T", "DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": ["ERR-1"]}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
-            {"op": "combine", "stage": "evaluate", "reason": "Doering thesis (MSU 1974) Table 5", "how": "replace", "inputs": [[{"op": "read", "source": "doering", "args": {"subentry": "O0178016", "scale": 0.001}}]]},
-            {"op": "norm", "stage": "evaluate", "reason": "Doering: neutron-detection efficiency about 10 % (+) target thickness, beam integration and neutron attenuation, less than 5 %", "to": 0.1118033988749895, "before": 0.1}
+            {"op": "combine", "reason": "Doering thesis (MSU 1974) Table 5", "how": "replace", "inputs": [[{"op": "read", "source": "doering", "args": {"subentry": "O0178016", "scale": 0.001}}]]},
+            {"op": "norm", "reason": "Doering: neutron-detection efficiency about 10 % (+) target thickness, beam integration and neutron attenuation, less than 5 %", "to": 0.1118033988749895, "before": 0.1}
         ],
         "evaluations": [
-            "author-errors v4",
             "elm-evaluation v1"
         ],
         "curation": {
@@ -648,11 +645,10 @@
         ],
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [208, 82], "projectile": [1, 1], "product": [1, 0], "residual": [208, 83]}, "settings": {"Einc_range": [5.0, 200.0], "parsing_kwargs": {"statistical_err_labels": ["ERR-T", "DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": ["ERR-1"]}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
-            {"op": "combine", "stage": "evaluate", "reason": "Doering thesis (MSU 1974) Table 5", "how": "replace", "inputs": [[{"op": "read", "source": "doering", "args": {"subentry": "O0178015", "scale": 0.001}}]]},
-            {"op": "norm", "stage": "evaluate", "reason": "Doering: neutron-detection efficiency about 10 % (+) target thickness, beam integration and neutron attenuation, less than 5 %", "to": 0.1118033988749895, "before": 0.1}
+            {"op": "combine", "reason": "Doering thesis (MSU 1974) Table 5", "how": "replace", "inputs": [[{"op": "read", "source": "doering", "args": {"subentry": "O0178015", "scale": 0.001}}]]},
+            {"op": "norm", "reason": "Doering: neutron-detection efficiency about 10 % (+) target thickness, beam integration and neutron attenuation, less than 5 %", "to": 0.1118033988749895, "before": 0.1}
         ],
         "evaluations": [
-            "author-errors v4",
             "elm-evaluation v1"
         ],
         "curation": {

@@ -115,12 +115,9 @@
             "derived from the chuq corpus"
         ],
         "chain": [
-            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [110, 48], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-DIG"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [110, 48], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-DIG"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0, "errors": {"rule": "per_paper", "reader": ["ERR-DIG"], "author": [], "source": "EXFOR reader (+) the authors' column where filled"}}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_set", "stage": "evaluate", "reason": "Wassenaar et al., JPG 15 (1989) 181, p.5: minimal errors 2 % (sigma), 0.01 (Ay); Ay 0.02", "idx": "0-29", "values": [0.02118962010041709, 0.02118962010041709, 0.02118962010041709, 0.02118962010041709, 0.02118962010041709, 0.02118962010041709, 0.02118962010041709, 0.02118962010041709, 0.02118962010041709, 0.02118962010041709, 0.02118962010041709, 0.02118962010041709, 0.02118962010041709, 0.02118962010041709, 0.02118962010041709, 0.02118962010041709, 0.02118962010041709, 0.02118962010041709, 0.02118962010041709, 0.02118962010041709, 0.02118962010041709, 0.02118962010041709, 0.02118962010041709, 0.02118962010041709, 0.02118962010041709, 0.02118962010041709, 0.02118962010041709, 0.02118962010041709, 0.02118962010041709, 0.02118962010041709], "before": [0.007, 0.007, 0.007, 0.007, 0.007, 0.007, 0.007, 0.007, 0.007, 0.007, 0.007, 0.007, 0.007, 0.007, 0.007, 0.007, 0.007, 0.007, 0.007, 0.007, 0.007, 0.007, 0.007, 0.007, 0.007, 0.007, 0.007, 0.007, 0.007, 0.007], "source": "reader (+) the paper's author error"}
-        ],
-        "evaluations": [
-            "author-errors v4"
+            {"op": "error_add", "stage": "curate", "reason": "Wassenaar et al., JPG 15 (1989) 181, p.5: minimal errors 2 % (sigma), 0.01 (Ay); Ay 0.02", "idx": "0-29", "added": [0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02], "before": [0.007, 0.007, 0.007, 0.007, 0.007, 0.007, 0.007, 0.007, 0.007, 0.007, 0.007, 0.007, 0.007, 0.007, 0.007, 0.007, 0.007, 0.007, 0.007, 0.007, 0.007, 0.007, 0.007, 0.007, 0.007, 0.007, 0.007, 0.007, 0.007, 0.007]}
         ]
     },
     {
@@ -233,12 +230,9 @@
             "derived from the chuq corpus"
         ],
         "chain": [
-            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [110, 48], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-DIG"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [110, 48], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-DIG"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0, "errors": {"rule": "per_paper", "reader": ["ERR-DIG"], "author": [], "source": "EXFOR reader (+) the authors' column where filled"}}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_set", "stage": "evaluate", "reason": "Petit et al., JPG 20 (1994) 1955: minimal error of 2 % assumed for cross section and analysing power", "idx": "0-27", "values": [0.0116619037896906, 0.0116619037896906, 0.0116619037896906, 0.0116619037896906, 0.0116619037896906, 0.0116619037896906, 0.0116619037896906, 0.0116619037896906, 0.0116619037896906, 0.0116619037896906, 0.0116619037896906, 0.0116619037896906, 0.0116619037896906, 0.0116619037896906, 0.01313097102273857, 0.0116619037896906, 0.014372320619858159, 0.013077629754661202, 0.0116619037896906, 0.01410026950097054, 0.017088007490635063, 0.0116619037896906, 0.017839282496782207, 0.014263365661722342, 0.0116619037896906, 0.014681961721786364, 0.01677008050070124, 0.0116619037896906], "before": [0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006], "source": "reader (+) the paper's author error"}
-        ],
-        "evaluations": [
-            "author-errors v4"
+            {"op": "error_add", "stage": "curate", "reason": "Petit et al., JPG 20 (1994) 1955: minimal error of 2 % assumed for cross section and analysing power", "idx": "0-27", "added": [0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01168, 0.01, 0.01306, 0.01162, 0.01, 0.01276, 0.016, 0.01, 0.0168, 0.01294, 0.01, 0.0134, 0.01566, 0.01], "before": [0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006]}
         ]
     }
 ]

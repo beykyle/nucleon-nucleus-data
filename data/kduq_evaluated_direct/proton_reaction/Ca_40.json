@@ -80,10 +80,9 @@
         "chain": [
             {"op": "read", "args": {"quantity": "XS", "reaction": {"target": [40, 20], "projectile": [1, 1], "process": "non"}, "settings": {"elastic_only": false, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "norm", "stage": "evaluate", "reason": "Dicello & Igo, PRC 2, 488 (1970): ERR-1 elastic corrections 4 % (absolute) (+) ERR-2 average areal density 2 %", "to": 0.044721359549995794, "before": 0.05},
+            {"op": "norm", "reason": "Dicello & Igo, PRC 2, 488 (1970): ERR-1 elastic corrections 4 % (absolute) (+) ERR-2 average areal density 2 %", "to": 0.044721359549995794, "before": 0.05},
             {"op": "add_model", "reason": "reaction (OM) = measured nonelastic + TALYS compound elastic", "values": [0.047672, 0.0234434, 0.011684799999999999, 0.011684799999999999, 0.005903660000000001, 0.00586614, 0.004194689999999999, 0.00300215, 0.00300215, 0.0021735500000000002, 0.0015228, 0.000781061, 0.00039417600000000004, 0.000200601, 0.00010494499999999999, 5.5310400000000005e-05, 2.9187700000000002e-05], "sign": 1.0, "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.059000000000000004, 0.054, 0.063, 0.067, 0.046, 0.05, 0.044, 0.042, 0.047, 0.035, 0.039, 0.035, 0.034, 0.035, 0.033, 0.034, 0.032]}
-        ],
-        "evaluations": ["author-errors v4"]
+        ]
     },
     {
         "type": "CS",

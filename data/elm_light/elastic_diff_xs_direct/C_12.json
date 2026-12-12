@@ -112275,31 +112275,31 @@
             ],
             "y_err": [
                 0.010198699773514461,
-                0.021699699253652612,
+                0.021699699253652616,
                 0.04608331671675594,
                 0.07473973261759938,
-                0.11495937431128213,
+                0.11495937431128211,
                 0.16028229391483984,
                 0.21054596739270479,
-                0.23437934814799208,
+                0.2343793481479921,
                 0.24661527967492264,
                 0.22309442086266545,
                 0.14964293416192187,
                 0.13094420028913684,
                 0.17487203450932107,
-                0.2788534102554889,
-                0.4088296378301785,
+                0.2788534102554888,
+                0.40882963783017845,
                 0.6625186747303194,
                 0.866082957437675,
                 1.1552398143282527,
                 1.4918902515592947,
                 1.6856405794652414,
-                2.1956068655571586,
+                2.195606865557158,
                 2.6726536658110382,
                 2.9440723879042006,
                 3.2165285723475567,
-                3.5434216336171276,
-                3.9092171437737195,
+                3.543421633617128,
+                3.909217143773719,
                 4.337341436215918,
                 4.762155524123221,
                 5.122297691710911
@@ -112409,15 +112409,14 @@
         ],
         "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): medium confidence, EXFOR O1242001 COMMENT: \"All measured cross sections are presented as function of scattering angle (in centre of mass system) but it is unknown what frame was used for measured cross section (laboratory or C.-M. System).\"; paper text \"angular region 75-120 deg c.m.\". [EXFOR text; O1242.pdf]",
         "chain": [
-            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [12, 6], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["ERR-DIG"], "statistical_err_treatment": "independent", "systematic_err_labels": []}}, "rank": 0}},
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [12, 6], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["ERR-DIG"], "statistical_err_treatment": "independent", "systematic_err_labels": []}}, "rank": 0, "errors": {"rule": "per_paper", "reader": ["ERR-DIG"], "author": [], "source": "EXFOR reader (+) the authors' column where filled"}}},
             {"op": "ratio", "E": 7.0, "target": [12, 6], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_set", "stage": "evaluate", "reason": "Guratzsch et al., NPA 129 (1969) 405, p.409 Table 1 (12C): mean relative error 1.5 % (statistics, background, dead time), polarisation 3 % (absolute 0.03); EXFOR files both as constant ERR-n columns", "idx": "0-28", "values": [0.009710202483785114, 0.018307140665428802, 0.03380247911316784, 0.04469969316153075, 0.061335778826694894, 0.07413625877337482, 0.0908388854101692, 0.07974964237535166, 0.08491963954201463, 0.08177834434304297, 0.09391523370386844, 0.12309254593998045, 0.17361813084961955, 0.263267769264893, 0.34338037043487957, 0.487363058127691, 0.6007483291896192, 0.7644885025480799, 0.9845898631596757, 1.0859120583951671, 1.408781959496046, 1.6725229885700268, 1.8670971459040402, 2.0115818300634247, 2.193077718804692, 2.3471831311919447, 2.5710625809471988, 2.834439180475995, 3.0053312237051246], "before": [0.008133368497867045, 0.015334255019178285, 0.028313314704605307, 0.0374409366675327, 0.05137549831058914, 0.062097315958548435, 0.0760876130245663, 0.06679914554768436, 0.07112958996010685, 0.06849840781364994, 0.07866439495493517, 0.10310362087117156, 0.14542438620295445, 0.22051587334233755, 0.28761903702262387, 0.40822046199542744, 0.5031931665623172, 0.6403436708955556, 0.8247029029224253, 0.9095714473466241, 1.1800106979089553, 1.4009229786824429, 1.563900354736356, 1.684922257269137, 1.8369451369614649, 1.9660254634072118, 2.1535492629366106, 2.374156293661251, 2.517297279985372], "source": "reader (+) the paper's author error"},
-            {"op": "norm", "stage": "evaluate", "reason": "Guratzsch: absolute-value error 7 % (thickness, enrichment, geometry, current), Table 1", "to": 0.07, "before": 0.05},
-            {"op": "add_model", "reason": "direct (shape) elastic = measured - TALYS compound elastic", "values": [0.010395215135488115, 0.03883376943319862, 0.1044064964677693, 0.19966541632928625, 0.3240984071708989, 0.47368799949252005, 0.633139455261267, 0.7346478625790818, 0.7717782567925311, 0.6918848894028446, 0.3883431561409611, 0.14887014189761277, 0.06967967133115176, 0.3064003567847329, 0.7396064566778425, 1.4959509942168103, 2.079532891300006, 2.887013755270642, 3.7361883786388903, 4.297517583923545, 5.61349851170295, 6.948816422063038, 7.5876438100791574, 8.366331067430597, 9.27736013270315, 10.42044466198931, 11.643867217060706, 12.755861296813876, 13.826672242979425], "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.009710202483785114, 0.018307140665428802, 0.03380247911316784, 0.04469969316153075, 0.061335778826694894, 0.07413625877337482, 0.0908388854101692, 0.07974964237535166, 0.08491963954201463, 0.08177834434304297, 0.09391523370386844, 0.12309254593998045, 0.17361813084961955, 0.263267769264893, 0.34338037043487957, 0.487363058127691, 0.6007483291896192, 0.7644885025480799, 0.9845898631596757, 1.0859120583951671, 1.408781959496046, 1.6725229885700268, 1.8670971459040402, 2.0115818300634247, 2.193077718804692, 2.3471831311919447, 2.5710625809471988, 2.834439180475995, 3.0053312237051246]}
+            {"op": "error_add", "stage": "curate", "reason": "Guratzsch et al., NPA 129 (1969) 405, p.409 Table 1 (12C): mean relative error 1.5 % (statistics, background, dead time), polarisation 3 % (absolute 0.03); EXFOR files both as constant ERR-n columns", "idx": "0-28", "added": [0.005304370759478507, 0.0100006010994641, 0.018465205242133895, 0.024418002174477843, 0.03350575976777553, 0.04049824953818376, 0.04962235632036933, 0.04356466013979414, 0.046388863017461, 0.04467287466107605, 0.051302866274957726, 0.0672414918725032, 0.09484199100192682, 0.14381470000587232, 0.18757763284084167, 0.26623073608397446, 0.32816945645368517, 0.4176154375405797, 0.537849719297234, 0.5931987700086678, 0.7695721942884493, 0.9136454208798542, 1.0199350139584933, 1.0988623416972634, 1.1980076980183465, 1.2821905196133991, 1.404488649741268, 1.5483628002138594, 1.6417156173817644], "before": [0.008133368497867045, 0.015334255019178285, 0.028313314704605307, 0.0374409366675327, 0.05137549831058914, 0.062097315958548435, 0.0760876130245663, 0.06679914554768436, 0.07112958996010685, 0.06849840781364994, 0.07866439495493517, 0.10310362087117156, 0.14542438620295445, 0.22051587334233755, 0.28761903702262387, 0.40822046199542744, 0.5031931665623172, 0.6403436708955556, 0.8247029029224253, 0.9095714473466241, 1.1800106979089553, 1.4009229786824429, 1.563900354736356, 1.684922257269137, 1.8369451369614649, 1.9660254634072118, 2.1535492629366106, 2.374156293661251, 2.517297279985372]},
+            {"op": "norm", "reason": "Guratzsch: absolute-value error 7 % (thickness, enrichment, geometry, current), Table 1", "to": 0.07, "before": 0.05},
+            {"op": "add_model", "reason": "direct (shape) elastic = measured - TALYS compound elastic", "values": [0.010395215135488115, 0.03883376943319862, 0.1044064964677693, 0.19966541632928625, 0.3240984071708989, 0.47368799949252005, 0.633139455261267, 0.7346478625790818, 0.7717782567925311, 0.6918848894028446, 0.3883431561409611, 0.14887014189761277, 0.06967967133115176, 0.3064003567847329, 0.7396064566778425, 1.4959509942168103, 2.079532891300006, 2.887013755270642, 3.7361883786388903, 4.297517583923545, 5.61349851170295, 6.948816422063038, 7.5876438100791574, 8.366331067430597, 9.27736013270315, 10.42044466198931, 11.643867217060706, 12.755861296813876, 13.826672242979425], "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.009710202483785116, 0.018307140665428805, 0.03380247911316784, 0.04469969316153075, 0.06133577882669489, 0.07413625877337482, 0.0908388854101692, 0.07974964237535168, 0.08491963954201462, 0.08177834434304297, 0.09391523370386844, 0.12309254593998045, 0.17361813084961955, 0.2632677692648929, 0.3433803704348795, 0.487363058127691, 0.6007483291896192, 0.7644885025480798, 0.9845898631596756, 1.0859120583951671, 1.4087819594960458, 1.6725229885700268, 1.86709714590404, 2.0115818300634247, 2.1930777188046924, 2.347183131191944, 2.5710625809471983, 2.834439180475995, 3.005331223705124]}
         ],
         "evaluations": [
-            "author-errors v4",
             "elm-evaluation v1"
         ],
         "curation": {
@@ -124610,14 +124609,13 @@
         ],
         "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, Paper: 16 detectors between 30 and 160 deg; Fig.2 axis label unreadable in OCR; EXFOR (CURVE) by CAJAD. [O1367.pdf]",
         "chain": [
-            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [12, 6], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [12, 6], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0, "errors": {"rule": "per_paper", "reader": ["ERR-DIG"], "author": [], "source": "EXFOR reader (+) the authors' column where filled"}}},
             {"op": "ratio", "E": 9.95, "target": [12, 6], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_set", "stage": "evaluate", "reason": "Wienhard, Clausnitzer & Hartmann, Z. Phys. 256 (1972) 457, p.460: 5 % of sigma and 0.05 in A put into the phase-shift fit (no measured error stated; as Put, O0124)", "idx": "0-15", "values": [0.1004599072453849, 0.15249332102901392, 0.18352862464112976, 0.19388114635371204, 0.20592890732785302, 0.2308465361389232, 0.27804476761685926, 0.4716709596178996, 0.8408979015064952, 1.3733747140520973, 1.7834577734769994, 1.885543874849285, 1.6293299459582722, 1.1935464615363722, 0.8125951589209272, 0.5595125895963238], "before": [0.05168619586839355, 0.07845716640047483, 0.09442469837731302, 0.09975102685640788, 0.10594954874000884, 0.11876956299862307, 0.14305285275770707, 0.2426727066818376, 0.432638401073006, 0.7065954609912971, 0.9175814544381433, 0.9701043202823284, 0.8382833413864921, 0.6140745883660069, 0.4180767601457734, 0.2878668524555722], "source": "reader (+) the paper's author error"},
-            {"op": "add_model", "reason": "direct (shape) elastic = measured - TALYS compound elastic", "values": [0.33965305167947224, 0.7229497125081361, 0.9406688576823721, 1.0583319809229117, 0.9978872362467778, 0.6060829408916903, 0.39428940730992407, 2.1316437095294978, 4.300676643312455, 6.467407492316516, 8.113899065811003, 8.470612948267547, 7.6695288330974964, 6.852655423438106, 7.304119502998556, 9.402949410343902], "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.1004599072453849, 0.15249332102901392, 0.18352862464112976, 0.19388114635371204, 0.20592890732785302, 0.2308465361389232, 0.27804476761685926, 0.4716709596178996, 0.8408979015064952, 1.3733747140520973, 1.7834577734769994, 1.885543874849285, 1.6293299459582722, 1.1935464615363722, 0.8125951589209272, 0.5595125895963238]}
+            {"op": "error_add", "stage": "curate", "reason": "Wienhard, Clausnitzer & Hartmann, Z. Phys. 256 (1972) 457, p.460: 5 % of sigma and 0.05 in A put into the phase-shift fit (no measured error stated; as Put, O0124)", "idx": "0-15", "added": [0.08614365978065591, 0.13076194400079139, 0.1573744972955217, 0.16625171142734652, 0.17658258123334808, 0.19794927166437182, 0.2384214212628451, 0.404454511136396, 0.7210640017883434, 1.1776591016521618, 1.5293024240635722, 1.6168405338038807, 1.3971389023108203, 1.0234576472766783, 0.6967946002429557, 0.47977808742595374], "before": [0.05168619586839355, 0.07845716640047483, 0.09442469837731302, 0.09975102685640788, 0.10594954874000884, 0.11876956299862307, 0.14305285275770707, 0.2426727066818376, 0.432638401073006, 0.7065954609912971, 0.9175814544381433, 0.9701043202823284, 0.8382833413864921, 0.6140745883660069, 0.4180767601457734, 0.2878668524555722]},
+            {"op": "add_model", "reason": "direct (shape) elastic = measured - TALYS compound elastic", "values": [0.33965305167947224, 0.7229497125081361, 0.9406688576823721, 1.0583319809229117, 0.9978872362467778, 0.6060829408916903, 0.39428940730992407, 2.1316437095294978, 4.300676643312455, 6.467407492316516, 8.113899065811003, 8.470612948267547, 7.6695288330974964, 6.852655423438106, 7.304119502998556, 9.402949410343902], "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.1004599072453849, 0.15249332102901392, 0.18352862464112976, 0.19388114635371204, 0.20592890732785302, 0.2308465361389232, 0.27804476761685926, 0.4716709596178996, 0.8408979015064952, 1.3733747140520975, 1.7834577734769994, 1.885543874849285, 1.6293299459582722, 1.193546461536372, 0.8125951589209273, 0.5595125895963238]}
         ],
         "evaluations": [
-            "author-errors v4",
             "elm-evaluation v1"
         ],
         "curation": {
@@ -125845,14 +125843,13 @@
         ],
         "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, Paper: 16 detectors between 30 and 160 deg; Fig.2 axis label unreadable in OCR; EXFOR (CURVE) by CAJAD. [O1367.pdf]",
         "chain": [
-            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [12, 6], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [12, 6], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0, "errors": {"rule": "per_paper", "reader": ["ERR-DIG"], "author": [], "source": "EXFOR reader (+) the authors' column where filled"}}},
             {"op": "ratio", "E": 10.25, "target": [12, 6], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_set", "stage": "evaluate", "reason": "Wienhard, Clausnitzer & Hartmann, Z. Phys. 256 (1972) 457, p.460: 5 % of sigma and 0.05 in A put into the phase-shift fit (no measured error stated; as Put, O0124)", "idx": "0-15", "values": [0.18065787393311727, 0.27212473325677766, 0.2624320744747235, 0.22522161785819833, 0.21862319757564586, 0.2164962971221183, 0.21386983260759926, 0.3214651610136092, 0.6355713873006498, 0.9204797768635042, 1.4490493201475494, 2.0923698956839702, 2.996258381242767, 3.7096689800861955, 4.4016659072217035, 5.444305086059354], "before": [0.09294770932315002, 0.14000702020745998, 0.13502018840528573, 0.11587556641856346, 0.1124807071906633, 0.11138642593510649, 0.11003512109060543, 0.16539246085932832, 0.32699878103736885, 0.4735829381531496, 0.7455297246210572, 1.0765154301137392, 1.5415622193135552, 1.908608944295509, 2.2646384260756194, 2.8010718580300322], "source": "reader (+) the paper's author error"},
-            {"op": "add_model", "reason": "direct (shape) elastic = measured - TALYS compound elastic", "values": [0.37716037813177744, 0.7313236067375232, 0.9463915345346761, 1.0772493157033762, 0.9665551944720112, 0.6281439840544777, 0.5492520565189635, 2.4175696906739876, 5.0872748530124445, 6.700841606202428, 8.191542850824238, 8.566033043517963, 7.674717520529475, 6.577907286053888, 6.757882291104497, 8.845510689365586], "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.18065787393311727, 0.27212473325677766, 0.2624320744747235, 0.22522161785819833, 0.21862319757564586, 0.2164962971221183, 0.21386983260759926, 0.3214651610136092, 0.6355713873006498, 0.9204797768635042, 1.4490493201475494, 2.0923698956839702, 2.996258381242767, 3.7096689800861955, 4.4016659072217035, 5.444305086059354]}
+            {"op": "error_add", "stage": "curate", "reason": "Wienhard, Clausnitzer & Hartmann, Z. Phys. 256 (1972) 457, p.460: 5 % of sigma and 0.05 in A put into the phase-shift fit (no measured error stated; as Put, O0124)", "idx": "0-15", "added": [0.1549128488719167, 0.23334503367909998, 0.22503364734214293, 0.19312594403093908, 0.18746784531777216, 0.18564404322517747, 0.18339186848434239, 0.27565410143221386, 0.5449979683956148, 0.7893048969219161, 1.2425495410350953, 1.7941923835228986, 2.569270365522592, 3.181014907159182, 3.774397376792699, 4.66845309671672], "before": [0.09294770932315002, 0.14000702020745998, 0.13502018840528573, 0.11587556641856346, 0.1124807071906633, 0.11138642593510649, 0.11003512109060543, 0.16539246085932832, 0.32699878103736885, 0.4735829381531496, 0.7455297246210572, 1.0765154301137392, 1.5415622193135552, 1.908608944295509, 2.2646384260756194, 2.8010718580300322]},
+            {"op": "add_model", "reason": "direct (shape) elastic = measured - TALYS compound elastic", "values": [0.37716037813177744, 0.7313236067375232, 0.9463915345346761, 1.0772493157033762, 0.9665551944720112, 0.6281439840544777, 0.5492520565189635, 2.4175696906739876, 5.0872748530124445, 6.700841606202428, 8.191542850824238, 8.566033043517963, 7.674717520529475, 6.577907286053888, 6.757882291104497, 8.845510689365586], "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.18065787393311727, 0.27212473325677766, 0.2624320744747235, 0.22522161785819833, 0.21862319757564586, 0.2164962971221183, 0.2138698326075993, 0.3214651610136092, 0.6355713873006498, 0.9204797768635042, 1.4490493201475494, 2.0923698956839702, 2.996258381242767, 3.7096689800861955, 4.4016659072217035, 5.444305086059354]}
         ],
         "evaluations": [
-            "author-errors v4",
             "elm-evaluation v1"
         ],
         "curation": {
@@ -126162,15 +126159,14 @@
         "target": "C-12",
         "notes": [],
         "chain": [
-            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [12, 6], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [12, 6], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0, "errors": {"rule": "per_paper", "reader": ["ERR-DIG"], "author": [], "source": "EXFOR reader (+) the authors' column where filled"}}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 10.3, "target": [12, 6], "projectile": [1, 1], "values": true},
             {"op": "ratio", "E": 10.3, "target": [12, 6], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_set", "stage": "evaluate", "reason": "Wienhard, Clausnitzer & Hartmann, Z. Phys. 256 (1972) 457, p.460: 5 % of sigma and 0.05 in A put into the phase-shift fit (no measured error stated; as Put, O0124)", "idx": "0-4", "values": [0.2037150768930963, 0.20391883445421868, 0.6704021047157829, 1.506364948835795, 5.516838483728769], "before": [0.0215880622329501, 0.0733254191750673, 0.1697077159991513, 0.30651549075869927, 0.5961450469834185], "source": "reader (+) the paper's author error"},
+            {"op": "error_add", "stage": "curate", "reason": "Wienhard, Clausnitzer & Hartmann, Z. Phys. 256 (1972) 457, p.460: 5 % of sigma and 0.05 in A put into the phase-shift fit (no measured error stated; as Put, O0124)", "idx": "0-4", "added": [0.20256798395251507, 0.1902794627592997, 0.64856632131009, 1.4748503697006083, 5.484534432247452], "before": [0.0215880622329501, 0.0733254191750673, 0.1697077159991513, 0.30651549075869927, 0.5961450469834185]},
             {"op": "add_model", "reason": "direct (shape) elastic = measured - TALYS compound elastic", "values": [1.0735993716294003, 0.6002706979593386, 4.627196399151203, 8.187675612170874, 6.794298126747765], "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.2037150768930963, 0.20391883445421868, 0.6704021047157829, 1.506364948835795, 5.516838483728769]}
         ],
         "evaluations": [
-            "author-errors v4",
             "elm-evaluation v1"
         ],
         "curation": {
@@ -127973,15 +127969,14 @@
         "target": "C-12",
         "notes": [],
         "chain": [
-            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [12, 6], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [12, 6], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0, "errors": {"rule": "per_paper", "reader": ["ERR-DIG"], "author": [], "source": "EXFOR reader (+) the authors' column where filled"}}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 10.5, "target": [12, 6], "projectile": [1, 1], "values": true},
             {"op": "ratio", "E": 10.5, "target": [12, 6], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_set", "stage": "evaluate", "reason": "Wienhard, Clausnitzer & Hartmann, Z. Phys. 256 (1972) 457, p.460: 5 % of sigma and 0.05 in A put into the phase-shift fit (no measured error stated; as Put, O0124)", "idx": "0-4", "values": [0.12134883268453267, 0.7204858984271301, 1.3703719060983373, 5.94784676206604, 8.230655508456717], "before": [0.022430910958795864, 0.17633350439333872, 0.3184825764586674, 0.47875216710600604, 0.6194199517825313], "source": "reader (+) the paper's author error"},
+            {"op": "error_add", "stage": "curate", "reason": "Wienhard, Clausnitzer & Hartmann, Z. Phys. 256 (1972) 457, p.460: 5 % of sigma and 0.05 in A put into the phase-shift fit (no measured error stated; as Put, O0124)", "idx": "0-4", "added": [0.119257676597598, 0.6985745665716103, 1.3328495824795232, 5.928547669329376, 8.20731436111854], "before": [0.022430910958795864, 0.17633350439333872, 0.3184825764586674, 0.47875216710600604, 0.6194199517825313]},
             {"op": "add_model", "reason": "direct (shape) elastic = measured - TALYS compound elastic", "values": [1.0754050565431696, 4.720968616828981, 8.260303739508057, 7.533850064913832, 6.523042223563557], "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.12134883268453267, 0.7204858984271301, 1.3703719060983373, 5.94784676206604, 8.230655508456717]}
         ],
         "evaluations": [
-            "author-errors v4",
             "elm-evaluation v1"
         ],
         "curation": {
@@ -128740,15 +128735,14 @@
         "target": "C-12",
         "notes": [],
         "chain": [
-            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [12, 6], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [12, 6], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0, "errors": {"rule": "per_paper", "reader": ["ERR-DIG"], "author": [], "source": "EXFOR reader (+) the authors' column where filled"}}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 10.65, "target": [12, 6], "projectile": [1, 1], "values": true},
             {"op": "ratio", "E": 10.65, "target": [12, 6], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_set", "stage": "evaluate", "reason": "Wienhard, Clausnitzer & Hartmann, Z. Phys. 256 (1972) 457, p.460: 5 % of sigma and 0.05 in A put into the phase-shift fit (no measured error stated; as Put, O0124)", "idx": "0-4", "values": [0.31464739420944376, 0.38945094374734845, 1.1751927003925997, 3.514780508583592, 4.421359267375762], "before": [0.023073547464912695, 0.18138538781362573, 0.3276069731704387, 0.49246822262109513, 0.6371660823058869], "source": "reader (+) the paper's author error"},
-            {"op": "add_model", "reason": "direct (shape) elastic = measured - TALYS compound elastic", "values": [1.0767978481570515, 4.786840949390211, 8.308880421039092, 7.463044604760492, 6.332231796311368], "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.31464739420944376, 0.38945094374734845, 1.1751927003925997, 3.514780508583592, 4.421359267375762]}
+            {"op": "error_add", "stage": "curate", "reason": "Wienhard, Clausnitzer & Hartmann, Z. Phys. 256 (1972) 457, p.460: 5 % of sigma and 0.05 in A put into the phase-shift fit (no measured error stated; as Put, O0124)", "idx": "0-4", "added": [0.3138002455228127, 0.344632236845889, 1.1286060225721615, 3.4801087731890727, 4.375207098500424], "before": [0.023073547464912695, 0.18138538781362573, 0.3276069731704387, 0.49246822262109513, 0.6371660823058869]},
+            {"op": "add_model", "reason": "direct (shape) elastic = measured - TALYS compound elastic", "values": [1.0767978481570515, 4.786840949390211, 8.308880421039092, 7.463044604760492, 6.332231796311368], "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.31464739420944376, 0.3894509437473484, 1.1751927003925997, 3.514780508583592, 4.421359267375762]}
         ],
         "evaluations": [
-            "author-errors v4",
             "elm-evaluation v1"
         ],
         "curation": {
@@ -129281,7 +129275,7 @@
                 2.2819834393360834,
                 2.781056054550954,
                 3.0247690913599508,
-                3.4094893631435608,
+                3.409489363143561,
                 3.4496928218535174,
                 3.6793545303322026,
                 3.5512945825573916
@@ -129352,14 +129346,13 @@
         ],
         "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, Paper: 16 detectors between 30 and 160 deg; Fig.2 axis label unreadable in OCR; EXFOR (CURVE) by CAJAD. [O1367.pdf]",
         "chain": [
-            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [12, 6], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [12, 6], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0, "errors": {"rule": "per_paper", "reader": ["ERR-DIG"], "author": [], "source": "EXFOR reader (+) the authors' column where filled"}}},
             {"op": "ratio", "E": 10.7, "target": [12, 6], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_set", "stage": "evaluate", "reason": "Wienhard, Clausnitzer & Hartmann, Z. Phys. 256 (1972) 457, p.460: 5 % of sigma and 0.05 in A put into the phase-shift fit (no measured error stated; as Put, O0124)", "idx": "0-15", "values": [0.37687739146428806, 0.5529935275392616, 0.613660287028987, 0.5003348538101992, 0.30322540772637024, 0.15543219099751063, 0.05391717918753017, 0.27843502832257444, 0.6122852916016457, 0.8936283476812621, 1.2168860715223948, 1.5893481152685565, 2.5641613992706853, 2.956246561580761, 3.119182498008423, 2.334908606641159], "before": [0.19390181822497451, 0.28451282269784506, 0.31572561295085144, 0.25742015857779943, 0.1560081852129986, 0.07996920252501981, 0.027740159836609643, 0.14325364023430767, 0.31501818363975204, 0.45976799181172323, 0.6260827186371496, 0.8177128592024113, 1.3192501561558747, 1.5209763079305212, 1.6048061556291624, 1.2013005674280763], "source": "reader (+) the paper's author error"},
-            {"op": "add_model", "reason": "direct (shape) elastic = measured - TALYS compound elastic", "values": [0.35559410980110184, 0.7834351719868924, 0.976169091490089, 1.0820101539009483, 0.9745316187703826, 0.6168700083883373, 0.9652810004156505, 2.669668016032265, 4.773079126280951, 6.9991085096005055, 8.335640392308274, 8.578526566400026, 7.4905080942329825, 5.926388100211546, 6.504998338025271, 8.91932671271556], "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.37687739146428806, 0.5529935275392616, 0.613660287028987, 0.5003348538101992, 0.30322540772637024, 0.15543219099751063, 0.05391717918753017, 0.27843502832257444, 0.6122852916016457, 0.8936283476812621, 1.2168860715223948, 1.5893481152685565, 2.5641613992706853, 2.956246561580761, 3.119182498008423, 2.334908606641159]}
+            {"op": "error_add", "stage": "curate", "reason": "Wienhard, Clausnitzer & Hartmann, Z. Phys. 256 (1972) 457, p.460: 5 % of sigma and 0.05 in A put into the phase-shift fit (no measured error stated; as Put, O0124)", "idx": "0-15", "added": [0.3231696970416242, 0.4741880378297418, 0.5262093549180857, 0.42903359762966575, 0.2600136420216643, 0.13328200420836636, 0.04623359972768274, 0.23875606705717947, 0.5250303060662534, 0.7662799863528721, 1.0434711977285827, 1.3628547653373524, 2.1987502602597915, 2.534960513217536, 2.6746769260486047, 2.0021676123801275], "before": [0.19390181822497451, 0.28451282269784506, 0.31572561295085144, 0.25742015857779943, 0.1560081852129986, 0.07996920252501981, 0.027740159836609643, 0.14325364023430767, 0.31501818363975204, 0.45976799181172323, 0.6260827186371496, 0.8177128592024113, 1.3192501561558747, 1.5209763079305212, 1.6048061556291624, 1.2013005674280763]},
+            {"op": "add_model", "reason": "direct (shape) elastic = measured - TALYS compound elastic", "values": [0.35559410980110184, 0.7834351719868924, 0.976169091490089, 1.0820101539009483, 0.9745316187703826, 0.6168700083883373, 0.9652810004156505, 2.669668016032265, 4.773079126280951, 6.9991085096005055, 8.335640392308274, 8.578526566400026, 7.4905080942329825, 5.926388100211546, 6.504998338025271, 8.91932671271556], "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.37687739146428806, 0.5529935275392616, 0.613660287028987, 0.5003348538101992, 0.30322540772637024, 0.15543219099751063, 0.05391717918753017, 0.27843502832257444, 0.6122852916016457, 0.8936283476812621, 1.2168860715223948, 1.5893481152685565, 2.5641613992706858, 2.956246561580761, 3.119182498008423, 2.334908606641159]}
         ],
         "evaluations": [
-            "author-errors v4",
             "elm-evaluation v1"
         ],
         "curation": {
@@ -129444,15 +129437,14 @@
         "target": "C-12",
         "notes": [],
         "chain": [
-            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [12, 6], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [12, 6], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0, "errors": {"rule": "per_paper", "reader": ["ERR-DIG"], "author": [], "source": "EXFOR reader (+) the authors' column where filled"}}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 10.8, "target": [12, 6], "projectile": [1, 1], "values": true},
             {"op": "ratio", "E": 10.8, "target": [12, 6], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_set", "stage": "evaluate", "reason": "Wienhard, Clausnitzer & Hartmann, Z. Phys. 256 (1972) 457, p.460: 5 % of sigma and 0.05 in A put into the phase-shift fit (no measured error stated; as Put, O0124)", "idx": "0-4", "values": [0.25299721892770316, 0.10787766422310299, 0.7901193686006217, 1.531476667420944, 2.1042221531366314], "before": [0.02372518030178217, 0.08058429570288009, 0.18650799303969254, 0.336859103196388, 0.5063762905271099], "source": "reader (+) the paper's author error"},
+            {"op": "error_add", "stage": "curate", "reason": "Wienhard, Clausnitzer & Hartmann, Z. Phys. 256 (1972) 457, p.460: 5 % of sigma and 0.05 in A put into the phase-shift fit (no measured error stated; as Put, O0124)", "idx": "0-4", "added": [0.2518823308705874, 0.0717200231755633, 0.7677912380134011, 1.493970122675981, 2.0423843717926764], "before": [0.02372518030178217, 0.08058429570288009, 0.18650799303969254, 0.336859103196388, 0.5063762905271099]},
             {"op": "add_model", "reason": "direct (shape) elastic = measured - TALYS compound elastic", "values": [1.0772058542875105, 0.7852815385640726, 4.84504139957911, 8.345745417018138, 7.387390335590168], "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.25299721892770316, 0.10787766422310299, 0.7901193686006217, 1.531476667420944, 2.1042221531366314]}
         ],
         "evaluations": [
-            "author-errors v4",
             "elm-evaluation v1"
         ],
         "curation": {
@@ -149533,7 +149525,7 @@
             "measured on a natural C target (EXFOR SAMPLE; coded as the isotope); treated as C-12 (98.93% abundant)"
         ],
         "chain": [
-            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [12, 6], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": ["ERR-1"]}}, "rank": 0}},
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [12, 6], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": ["ERR-1"]}}, "rank": 0, "errors": {"rule": "columns", "reader": [], "author": ["ERR-T"], "norm": ["ERR-1"], "source": "EXFOR ERR-T", "reason": "ERR-T reported by the authors; ERR-1 normalisation (target thickness)"}}},
             {"op": "ratio", "E": 30.3, "target": [12, 6], "projectile": [1, 1]},
             {"op": "add_model", "reason": "direct (shape) elastic = measured - TALYS compound elastic", "values": [0.0022548457164871596, 0.0030191102150733287, 0.003899238213558959, 0.004891835384190757, 0.005996848615635652, 0.007219946802238618, 0.008573880807432478, 0.010078644926828709, 0.011760549877449688, 0.013650247617423169, 0.01578010999502966, 0.01818117659010818, 0.020879732132138534, 0.02389565888402684, 0.027240248183594884, 0.030919628402444974, 0.03493744941984803, 0.03929961776132818, 0.04400889838007115, 0.04906043125649952, 0.05444483002542689, 0.060156995130514035, 0.06619898377262018, 0.07258355929746171, 0.07933200307447558, 0.08647181941487983, 0.09403287971606696, 0.10204813447179213, 0.11054655737058132, 0.11955362608011479, 0.12908508021135173, 0.14973825695294735, 0.1608387246063478, 0.17242052959143006, 0.18443851719654286, 0.20947680144042802, 0.23499225505633822, 0.2594503817335615, 0.27103679001887065, 0.3043998890707764, 0.34001304162380774, 0.386746552516165, 0.43903429180362424, 0.4918427172992957, 0.5462800382519853, 0.5994895897175402, 0.6545941204279899, 0.7072193275950253], "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.24234936444207938, 0.3167609924236638, 0.37935406821530715, 0.461432744773863, 0.523215762042767, 0.5671794151367212, 0.595327682562574, 0.5925445962793465, 0.5792486281627494, 0.5766091815936354, 0.6317331239736781, 0.5474257174396172, 0.5311618893183695, 0.45647498233188016, 0.39748605848578605, 0.4120811539210559, 0.4188318922411758, 0.41092541459125703, 0.4486116808205041, 0.47651888065713904, 0.4684972080661579, 0.5154348873471111, 0.5938004621085606, 0.7594808423006082, 0.8406323833687445, 0.9385289478222918, 1.0533895436405303, 1.062023824823865, 1.0985668536804098, 1.0323515477170415, 1.0584745748377735, 1.0397873305093839, 1.0174098371666782, 0.9545532332792258, 0.9662754916364509, 0.8749479621864552, 0.8407168404198367, 0.8307166841829804, 0.803825365094226, 0.7217443489617174, 0.6307152273111528, 0.5988120770354192, 0.5331302217065156, 0.5135708805734416, 0.44911839596538883, 0.44228931000909927, 0.42425892565132856, 0.4112719691872225]}
         ],

@@ -1360,6 +1360,105 @@
     },
     {
         "type": "APower",
+        "energy": 8.58,
+        "energy_err": 0.0,
+        "energy_units": "MeV",
+        "EXFORAccessionNumber": "O0484002",
+        "source": "R.M.Prior, K.W.Corrigan, et al., Nuclear Physics, Section A 167, 143 (1971);  Data taken from the EXFOR database, file EXFOR O0484001 dated 1971, retrieved from the IAEA Nuclear Data Services website.",
+        "x_units": "CM-degrees",
+        "y_units": "no-dim",
+        "data": {
+            "x": [
+                36.2,
+                45.9,
+                56.7,
+                66.4,
+                77.2,
+                88.9,
+                102.6,
+                114.3,
+                122.1,
+                129.0,
+                138.8,
+                149.5
+            ],
+            "y": [
+                -0.261,
+                -0.312,
+                -0.13,
+                0.812,
+                0.65,
+                0.315,
+                -0.072,
+                -0.28,
+                -0.568,
+                -0.756,
+                -0.86,
+                -0.07
+            ],
+            "y_err": [
+                0.014,
+                0.014,
+                0.03,
+                0.02,
+                0.04,
+                0.017,
+                0.02,
+                0.03,
+                0.028,
+                0.014,
+                0.04,
+                0.03
+            ],
+            "x_err": [
+                1.4,
+                1.4,
+                1.4,
+                1.4,
+                1.4,
+                1.4,
+                1.4,
+                1.4,
+                1.4,
+                1.4,
+                1.4,
+                1.4
+            ],
+            "systematic_normalization_error": 0.09
+        },
+        "corpus": "elm_light",
+        "sector": "elastic_ay",
+        "projectile": "proton",
+        "target": "O-16",
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [16, 8], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}}, "rank": 0, "errors": {"rule": "author_column", "reader": [], "column": "ERR-S", "ay": true, "absolute_factor": null, "source": "EXFOR reader (+) ERR-S", "reason": "the authors' statistical bars, Prior et al., NPA 167 (1971) 143, p.145; DATA-ERR is the data-point reader uncertainty; ERR-S is blank where the bar is inside the symbol"}}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
+            {"op": "norm", "reason": "Prior: absolute beam-polarisation uncertainty < 0.05 at beam polarisations 0.4-0.7 (7-12 %)", "to": 0.09, "before": 0.05}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
+        "curation": {
+            "version": 2,
+            "status": "use",
+            "reasons": [],
+            "core": false,
+            "core_reason": null,
+            "group": "O0484",
+            "stratum": {
+                "sector": "elastic_ay",
+                "a_tier": "light",
+                "energy_bands": {
+                    "0-10": 12
+                },
+                "energy_band_majority": "0-10"
+            },
+            "flags": []
+        }
+    },
+    {
+        "type": "APower",
         "energy": 9.57,
         "energy_err": 0.0,
         "energy_units": "MeV",
@@ -1432,13 +1531,11 @@
         "target": "O-16",
         "notes": [],
         "chain": [
-            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [16, 8], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}}, "rank": 0}},
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [16, 8], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}}, "rank": 0, "errors": {"rule": "author_column", "reader": ["DATA-ERR"], "column": "ERR-S", "ay": true, "absolute_factor": null, "source": "EXFOR reader (+) ERR-S", "reason": "the authors' statistical bars, Prior et al., NPA 167 (1971) 143, p.145; DATA-ERR is the data-point reader uncertainty; ERR-S is blank where the bar is inside the symbol"}}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_set", "stage": "evaluate", "reason": "the authors' statistical bars, Prior et al., NPA 167 (1971) 143, p.145; DATA-ERR is the data-point reader uncertainty; ERR-S is blank where the bar is inside the symbol", "idx": "0-11", "values": [0.020518284528683192, 0.020518284528683192, 0.04237924020083418, 0.05192301994298868, 0.04237924020083418, 0.020518284528683192, 0.024413111231467405, 0.022022715545545243, 0.024413111231467405, 0.024413111231467405, 0.03130495168499706, 0.03130495168499706], "before": [0.014, 0.014, 0.014, 0.014, 0.014, 0.014, 0.014, 0.014, 0.014, 0.014, 0.014, 0.014], "source": "EXFOR reader (+) ERR-S"},
-            {"op": "norm", "stage": "evaluate", "reason": "Prior: absolute beam-polarisation uncertainty < 0.05 at beam polarisations 0.4-0.7 (7-12 %)", "to": 0.09, "before": 0.05}
+            {"op": "norm", "reason": "Prior: absolute beam-polarisation uncertainty < 0.05 at beam polarisations 0.4-0.7 (7-12 %)", "to": 0.09, "before": 0.05}
         ],
         "evaluations": [
-            "author-errors v4",
             "elm-evaluation v1"
         ],
         "curation": {
@@ -1674,13 +1771,11 @@
         "target": "O-16",
         "notes": [],
         "chain": [
-            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [16, 8], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}}, "rank": 0}},
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [16, 8], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}}, "rank": 0, "errors": {"rule": "author_column", "reader": ["DATA-ERR"], "column": "ERR-S", "ay": true, "absolute_factor": null, "source": "EXFOR reader (+) ERR-S", "reason": "the authors' statistical bars, Prior et al., NPA 167 (1971) 143, p.145; DATA-ERR is the data-point reader uncertainty; ERR-S is blank where the bar is inside the symbol"}}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_set", "stage": "evaluate", "reason": "the authors' statistical bars, Prior et al., NPA 167 (1971) 143, p.145; DATA-ERR is the data-point reader uncertainty; ERR-S is blank where the bar is inside the symbol", "idx": "0-20", "values": [0.02408318915758459, 0.02408318915758459, 0.02408318915758459, 0.02408318915758459, 0.0322490309931942, 0.023345235059857507, 0.0280178514522438, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.024839484696748442, 0.025612496949731396, 0.023345235059857507, 0.023345235059857507, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.0322490309931942], "before": [0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016], "source": "EXFOR reader (+) ERR-S"},
-            {"op": "norm", "stage": "evaluate", "reason": "Prior: absolute beam-polarisation uncertainty < 0.05 at beam polarisations 0.4-0.7 (7-12 %)", "to": 0.09, "before": 0.05}
+            {"op": "norm", "reason": "Prior: absolute beam-polarisation uncertainty < 0.05 at beam polarisations 0.4-0.7 (7-12 %)", "to": 0.09, "before": 0.05}
         ],
         "evaluations": [
-            "author-errors v4",
             "elm-evaluation v1"
         ],
         "curation": {
@@ -1876,13 +1971,11 @@
         "target": "O-16",
         "notes": [],
         "chain": [
-            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [16, 8], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}}, "rank": 0}},
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [16, 8], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}}, "rank": 0, "errors": {"rule": "author_column", "reader": ["DATA-ERR"], "column": "ERR-S", "ay": true, "absolute_factor": null, "source": "EXFOR reader (+) ERR-S", "reason": "the authors' statistical bars, Prior et al., NPA 167 (1971) 143, p.145; DATA-ERR is the data-point reader uncertainty; ERR-S is blank where the bar is inside the symbol"}}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_set", "stage": "evaluate", "reason": "the authors' statistical bars, Prior et al., NPA 167 (1971) 143, p.145; DATA-ERR is the data-point reader uncertainty; ERR-S is blank where the bar is inside the symbol", "idx": "0-16", "values": [0.023345235059857507, 0.023345235059857507, 0.023345235059857507, 0.0322490309931942, 0.0280178514522438, 0.025612496949731396, 0.0322490309931942, 0.030528675044947495, 0.023345235059857507, 0.0280178514522438, 0.0280178514522438, 0.034, 0.02262741699796952, 0.025612496949731396, 0.0280178514522438, 0.023345235059857507, 0.025612496949731396], "before": [0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016], "source": "EXFOR reader (+) ERR-S"},
-            {"op": "norm", "stage": "evaluate", "reason": "Prior: absolute beam-polarisation uncertainty < 0.05 at beam polarisations 0.4-0.7 (7-12 %)", "to": 0.09, "before": 0.05}
+            {"op": "norm", "reason": "Prior: absolute beam-polarisation uncertainty < 0.05 at beam polarisations 0.4-0.7 (7-12 %)", "to": 0.09, "before": 0.05}
         ],
         "evaluations": [
-            "author-errors v4",
             "elm-evaluation v1"
         ],
         "curation": {

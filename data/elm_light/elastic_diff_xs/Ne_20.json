@@ -1780,12 +1780,11 @@
         "target": "Ne-20",
         "notes": [],
         "chain": [
-            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [20, 10], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [20, 10], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0, "errors": {"rule": "per_paper", "reader": ["ERR-DIG"], "author": [], "source": "EXFOR reader (+) the authors' column where filled"}}},
             {"op": "ratio", "E": 5.2, "target": [20, 10], "projectile": [1, 1]},
-            {"op": "error_set", "stage": "evaluate", "reason": "Hulubei et al., NP 39 (1962) 686, p.688: relative errors < 5 % except at small angles, up to 15 % (read as below 45 deg c.m.); absolute 10 %", "idx": "0-13", "values": [0.1771761285024184, 0.10885318078443781, 0.02788608135114679, 0.0246831284307021, 0.030433732647767216, 0.04953589748186371, 0.0862439137458356, 0.12929836893182098, 0.17086940561664546, 0.21542517199938765, 0.2531098949217327, 0.27996740557138994, 0.3070511719119586, 0.30108945428938283], "before": [5.905870621976699e-05, 3.628439157901313e-05, 2.788606740811656e-05, 2.468311608914714e-05, 3.0433717430912304e-05, 4.953587271393354e-05, 8.624387062391105e-05, 0.00012929830428268498, 0.00017086932018200676, 0.00021542506428688245, 0.00025310976836688016, 0.0002799672655877921, 0.0003070510183864877, 0.00030108930374476864], "source": "reader (+) the paper's author error"}
+            {"op": "error_add", "stage": "curate", "reason": "Hulubei et al., NP 39 (1962) 686, p.688: relative errors < 5 % except at small angles, up to 15 % (read as below 45 deg c.m.); absolute 10 %", "idx": "0-13", "added": [0.17717611865930097, 0.10885317473703938, 0.02788606740811657, 0.024683116089147143, 0.030433717430912305, 0.049535872713933546, 0.08624387062391106, 0.129298304282685, 0.17086932018200673, 0.21542506428688243, 0.25310976836688015, 0.2799672655877921, 0.30705101838648774, 0.3010893037447686], "before": [5.905870621976699e-05, 3.628439157901313e-05, 2.788606740811656e-05, 2.468311608914714e-05, 3.0433717430912304e-05, 4.953587271393354e-05, 8.624387062391105e-05, 0.00012929830428268498, 0.00017086932018200676, 0.00021542506428688245, 0.00025310976836688016, 0.0002799672655877921, 0.0003070510183864877, 0.00030108930374476864]}
         ],
         "evaluations": [
-            "author-errors v4",
             "elm-evaluation v1"
         ],
         "curation": {
@@ -1957,12 +1956,11 @@
         "target": "Ne-20",
         "notes": [],
         "chain": [
-            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [20, 10], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [20, 10], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0, "errors": {"rule": "per_paper", "reader": ["ERR-DIG"], "author": [], "source": "EXFOR reader (+) the authors' column where filled"}}},
             {"op": "ratio", "E": 5.35, "target": [20, 10], "projectile": [1, 1]},
-            {"op": "error_set", "stage": "evaluate", "reason": "Hulubei et al., NP 39 (1962) 686, p.688: relative errors < 5 % except at small angles, up to 15 % (read as below 45 deg c.m.); absolute 10 %", "idx": "0-12", "values": [0.10123700370988734, 0.03718563804507115, 0.054470825297369366, 0.07518587792642523, 0.12925065459768412, 0.17558627013825331, 0.21161269621980078, 0.23326164851490838, 0.21740160949422938, 0.21999307210227112, 0.1992893646275276, 0.19975453556377568, 0.23009680695384263], "before": [3.3745666028536606e-05, 3.718561945226607e-05, 5.447079806197714e-05, 7.518584033351446e-05, 0.0001292505899724053, 0.0001755861823451841, 0.000211612590413532, 0.0002332615318841716, 0.0002174015007935061, 0.00021999296210581759, 0.00019928926498291997, 0.00019975443568658277, 0.0002300966919055255], "source": "reader (+) the paper's author error"}
+            {"op": "error_add", "stage": "curate", "reason": "Hulubei et al., NP 39 (1962) 686, p.688: relative errors < 5 % except at small angles, up to 15 % (read as below 45 deg c.m.); absolute 10 %", "idx": "0-12", "added": [0.10123699808560982, 0.03718561945226607, 0.054470798061977146, 0.07518584033351446, 0.1292505899724053, 0.17558618234518408, 0.21161259041353203, 0.2332615318841716, 0.21740150079350615, 0.21999296210581756, 0.19928926498292002, 0.1997544356865828, 0.23009669190552545], "before": [3.3745666028536606e-05, 3.718561945226607e-05, 5.447079806197714e-05, 7.518584033351446e-05, 0.0001292505899724053, 0.0001755861823451841, 0.000211612590413532, 0.0002332615318841716, 0.0002174015007935061, 0.00021999296210581759, 0.00019928926498291997, 0.00019975443568658277, 0.0002300966919055255]}
         ],
         "evaluations": [
-            "author-errors v4",
             "elm-evaluation v1"
         ],
         "curation": {
@@ -2049,12 +2047,11 @@
         "target": "Ne-20",
         "notes": [],
         "chain": [
-            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [20, 10], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [20, 10], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0, "errors": {"rule": "per_paper", "reader": ["ERR-DIG"], "author": [], "source": "EXFOR reader (+) the authors' column where filled"}}},
             {"op": "ratio", "E": 5.5, "target": [20, 10], "projectile": [1, 1]},
-            {"op": "error_set", "stage": "evaluate", "reason": "Hulubei et al., NP 39 (1962) 686, p.688: relative errors < 5 % except at small angles, up to 15 % (read as below 45 deg c.m.); absolute 10 %", "idx": "0-13", "values": [0.13962518500358828, 0.0665303213068588, 0.07714287919196895, 0.0843712166440416, 0.111889596746692, 0.1406393305787152, 0.20785011715661975, 0.2877943826609046, 0.3774736322974483, 0.4317526316658466, 0.5349534191264348, 0.6082296558890784, 0.6674258992584644, 0.7177645066343321], "before": [4.654172574887806e-05, 6.653028804172311e-05, 7.71428406205583e-05, 8.437117445846491e-05, 0.0001118895408019356, 0.00014063926025910265, 0.0002078500132316391, 0.00028779423876382123, 0.00037747344356077364, 0.0004317524157896927, 0.0005349531516499259, 0.0006082293517744785, 0.000667425565545765, 0.000717764147752348], "source": "reader (+) the paper's author error"}
+            {"op": "error_add", "stage": "curate", "reason": "Hulubei et al., NP 39 (1962) 686, p.688: relative errors < 5 % except at small angles, up to 15 % (read as below 45 deg c.m.); absolute 10 %", "idx": "0-13", "added": [0.1396251772466342, 0.0665302880417231, 0.07714284062055829, 0.08437117445846491, 0.11188954080193558, 0.14063926025910264, 0.20785001323163912, 0.2877942387638212, 0.37747344356077367, 0.43175241578969265, 0.5349531516499259, 0.6082293517744786, 0.667425565545765, 0.717764147752348], "before": [4.654172574887806e-05, 6.653028804172311e-05, 7.71428406205583e-05, 8.437117445846491e-05, 0.0001118895408019356, 0.00014063926025910265, 0.0002078500132316391, 0.00028779423876382123, 0.00037747344356077364, 0.0004317524157896927, 0.0005349531516499259, 0.0006082293517744785, 0.000667425565545765, 0.000717764147752348]}
         ],
         "evaluations": [
-            "author-errors v4",
             "elm-evaluation v1"
         ],
         "curation": {
@@ -2141,12 +2138,11 @@
         "target": "Ne-20",
         "notes": [],
         "chain": [
-            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [20, 10], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [20, 10], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0, "errors": {"rule": "per_paper", "reader": ["ERR-DIG"], "author": [], "source": "EXFOR reader (+) the authors' column where filled"}}},
             {"op": "ratio", "E": 5.64, "target": [20, 10], "projectile": [1, 1]},
-            {"op": "error_set", "stage": "evaluate", "reason": "Hulubei et al., NP 39 (1962) 686, p.688: relative errors < 5 % except at small angles, up to 15 % (read as below 45 deg c.m.); absolute 10 %", "idx": "0-13", "values": [0.07694897038152551, 0.06629581753378978, 0.04523679537213557, 0.06641348138160713, 0.104032697441378, 0.11698741069838658, 0.17453882612211144, 0.2254022303208724, 0.32434604248874177, 0.4231433472097224, 0.47596650611828706, 0.5166572800001674, 0.5673381124505605, 0.5034377525904805], "before": [2.5649655368861025e-05, 6.629578438590587e-05, 4.5236772753754844e-05, 6.641344817489135e-05, 0.00010403264542506829, 0.00011698735220472508, 0.0001745387388527638, 0.00022540211761984174, 0.00032434588031584217, 0.00042314313563820755, 0.0004759662681352125, 0.0005166570216717211, 0.000567337828781717, 0.000503437500871793], "source": "reader (+) the paper's author error"}
+            {"op": "error_add", "stage": "curate", "reason": "Hulubei et al., NP 39 (1962) 686, p.688: relative errors < 5 % except at small angles, up to 15 % (read as below 45 deg c.m.); absolute 10 %", "idx": "0-13", "added": [0.07694896610658307, 0.06629578438590587, 0.045236772753754845, 0.06641344817489135, 0.10403264542506829, 0.1169873522047251, 0.17453873885276383, 0.22540211761984175, 0.32434588031584216, 0.4231431356382075, 0.4759662681352125, 0.5166570216717211, 0.567337828781717, 0.503437500871793], "before": [2.5649655368861025e-05, 6.629578438590587e-05, 4.5236772753754844e-05, 6.641344817489135e-05, 0.00010403264542506829, 0.00011698735220472508, 0.0001745387388527638, 0.00022540211761984174, 0.00032434588031584217, 0.00042314313563820755, 0.0004759662681352125, 0.0005166570216717211, 0.000567337828781717, 0.000503437500871793]}
         ],
         "evaluations": [
-            "author-errors v4",
             "elm-evaluation v1"
         ],
         "curation": {
@@ -2239,12 +2235,11 @@
         "target": "Ne-20",
         "notes": [],
         "chain": [
-            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [20, 10], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [20, 10], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0, "errors": {"rule": "per_paper", "reader": ["ERR-DIG"], "author": [], "source": "EXFOR reader (+) the authors' column where filled"}}},
             {"op": "ratio", "E": 5.68, "target": [20, 10], "projectile": [1, 1]},
-            {"op": "error_set", "stage": "evaluate", "reason": "Hulubei et al., NP 39 (1962) 686, p.688: relative errors < 5 % except at small angles, up to 15 % (read as below 45 deg c.m.); absolute 10 %", "idx": "0-15", "values": [0.11237723192136742, 0.08199144379527674, 0.10726095068285961, 0.05237401918706648, 0.06226072070642181, 0.091145885828083, 0.13856999231108075, 0.19315677021493227, 0.21717496741941175, 0.24971233670683793, 0.22122728837175987, 0.2137300748363661, 0.19811796949700436, 0.20396347217705862, 0.19070925881092934, 0.21725324373953028], "before": [3.74590752260628e-05, 2.7330479746732304e-05, 3.5753648241306135e-05, 5.237399300007653e-05, 6.226068957608481e-05, 9.114584025517426e-05, 0.00013856992302613657, 0.0001931566736366196, 0.0002171748588320095, 0.00024971221185076325, 0.00022122717775819862, 0.00021372996797140882, 0.0001981178704380939, 0.00020396337019539903, 0.00019070916345637146, 0.00021725313511298985], "source": "reader (+) the paper's author error"}
+            {"op": "error_add", "stage": "curate", "reason": "Hulubei et al., NP 39 (1962) 686, p.688: relative errors < 5 % except at small angles, up to 15 % (read as below 45 deg c.m.); absolute 10 %", "idx": "0-15", "added": [0.11237722567818839, 0.08199143924019692, 0.10726094472391841, 0.05237399300007653, 0.062260689576084806, 0.09114584025517426, 0.13856992302613655, 0.1931566736366196, 0.2171748588320095, 0.24971221185076323, 0.22122717775819864, 0.21372996797140884, 0.1981178704380939, 0.20396337019539904, 0.19070916345637146, 0.21725313511298988], "before": [3.74590752260628e-05, 2.7330479746732304e-05, 3.5753648241306135e-05, 5.237399300007653e-05, 6.226068957608481e-05, 9.114584025517426e-05, 0.00013856992302613657, 0.0001931566736366196, 0.0002171748588320095, 0.00024971221185076325, 0.00022122717775819862, 0.00021372996797140882, 0.0001981178704380939, 0.00020396337019539903, 0.00019070916345637146, 0.00021725313511298985]}
         ],
         "evaluations": [
-            "author-errors v4",
             "elm-evaluation v1"
         ],
         "curation": {
@@ -2331,12 +2326,11 @@
         "target": "Ne-20",
         "notes": [],
         "chain": [
-            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [20, 10], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [20, 10], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0, "errors": {"rule": "per_paper", "reader": ["ERR-DIG"], "author": [], "source": "EXFOR reader (+) the authors' column where filled"}}},
             {"op": "ratio", "E": 5.78, "target": [20, 10], "projectile": [1, 1]},
-            {"op": "error_set", "stage": "evaluate", "reason": "Hulubei et al., NP 39 (1962) 686, p.688: relative errors < 5 % except at small angles, up to 15 % (read as below 45 deg c.m.); absolute 10 %", "idx": "0-13", "values": [0.08585644926075875, 0.06652870662381122, 0.07811160268208175, 0.08898376483642041, 0.13006331085556475, 0.1728615174500678, 0.24858394382388463, 0.2954088860511304, 0.299547519986567, 0.35227430476456845, 0.3472462018294717, 0.4223812557308301, 0.45894077329347205, 0.5384988369443306], "before": [2.8618814830318808e-05, 6.652867335948285e-05, 7.81115636263097e-05, 8.898372034457134e-05, 0.00013006324582395806, 0.00017286143101937393, 0.00024858381953200587, 0.00029540873834679813, 0.00029954737021291935, 0.00035227412862754814, 0.000347246028206501, 0.00042238104454036054, 0.0004589405438232575, 0.000538498567695114], "source": "reader (+) the paper's author error"}
+            {"op": "error_add", "stage": "curate", "reason": "Hulubei et al., NP 39 (1962) 686, p.688: relative errors < 5 % except at small angles, up to 15 % (read as below 45 deg c.m.); absolute 10 %", "idx": "0-13", "added": [0.0858564444909564, 0.06652867335948286, 0.07811156362630971, 0.08898372034457136, 0.1300632458239581, 0.1728614310193739, 0.24858381953200592, 0.29540873834679815, 0.29954737021291933, 0.35227412862754814, 0.34724602820650097, 0.42238104454036063, 0.4589405438232575, 0.5384985676951141], "before": [2.8618814830318808e-05, 6.652867335948285e-05, 7.81115636263097e-05, 8.898372034457134e-05, 0.00013006324582395806, 0.00017286143101937393, 0.00024858381953200587, 0.00029540873834679813, 0.00029954737021291935, 0.00035227412862754814, 0.000347246028206501, 0.00042238104454036054, 0.0004589405438232575, 0.000538498567695114]}
         ],
         "evaluations": [
-            "author-errors v4",
             "elm-evaluation v1"
         ],
         "curation": {
@@ -2420,12 +2414,11 @@
         "target": "Ne-20",
         "notes": [],
         "chain": [
-            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [20, 10], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [20, 10], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0, "errors": {"rule": "per_paper", "reader": ["ERR-DIG"], "author": [], "source": "EXFOR reader (+) the authors' column where filled"}}},
             {"op": "ratio", "E": 5.82, "target": [20, 10], "projectile": [1, 1]},
-            {"op": "error_set", "stage": "evaluate", "reason": "Hulubei et al., NP 39 (1962) 686, p.688: relative errors < 5 % except at small angles, up to 15 % (read as below 45 deg c.m.); absolute 10 %", "idx": "0-12", "values": [0.1295830569452854, 0.1052638537278343, 0.1055216476541812, 0.1411889289303472, 0.17951080304661138, 0.22602085545693948, 0.26801578493075606, 0.3268356831865404, 0.37041754489649575, 0.4627152763018415, 0.5197677090445418, 0.6230991480463245, 0.5919512912956681], "before": [4.3194349915409094e-05, 0.00010526380109594693, 0.00010552159489339694, 0.00014118885833593568, 0.00017951071329127717, 0.00022602074244659653, 0.0002680156509229641, 0.00032683551976882134, 0.0003704173596878622, 0.0004627150449443769, 0.0005197674491608823, 0.0006230988364969842, 0.0005919509953202445], "source": "reader (+) the paper's author error"}
+            {"op": "error_add", "stage": "curate", "reason": "Hulubei et al., NP 39 (1962) 686, p.688: relative errors < 5 % except at small angles, up to 15 % (read as below 45 deg c.m.); absolute 10 %", "idx": "0-12", "added": [0.12958304974622728, 0.10526380109594691, 0.10552159489339695, 0.1411888583359357, 0.17951071329127716, 0.2260207424465965, 0.2680156509229641, 0.32683551976882136, 0.3704173596878622, 0.4627150449443769, 0.5197674491608822, 0.6230988364969842, 0.5919509953202445], "before": [4.3194349915409094e-05, 0.00010526380109594693, 0.00010552159489339694, 0.00014118885833593568, 0.00017951071329127717, 0.00022602074244659653, 0.0002680156509229641, 0.00032683551976882134, 0.0003704173596878622, 0.0004627150449443769, 0.0005197674491608823, 0.0006230988364969842, 0.0005919509953202445]}
         ],
         "evaluations": [
-            "author-errors v4",
             "elm-evaluation v1"
         ],
         "curation": {
@@ -2509,12 +2502,11 @@
         "target": "Ne-20",
         "notes": [],
         "chain": [
-            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [20, 10], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [20, 10], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0, "errors": {"rule": "per_paper", "reader": ["ERR-DIG"], "author": [], "source": "EXFOR reader (+) the authors' column where filled"}}},
             {"op": "ratio", "E": 5.96, "target": [20, 10], "projectile": [1, 1]},
-            {"op": "error_set", "stage": "evaluate", "reason": "Hulubei et al., NP 39 (1962) 686, p.688: relative errors < 5 % except at small angles, up to 15 % (read as below 45 deg c.m.); absolute 10 %", "idx": "0-12", "values": [0.16297107847486597, 0.14074113155861884, 0.1055866127119503, 0.11468423290402831, 0.1538714041672693, 0.21935491607620064, 0.30760010418918915, 0.39662049034737556, 0.48443695018623123, 0.5249333587253316, 0.607426388537387, 0.6111757030043814, 0.5596016125344421], "before": [5.4323689806972646e-05, 0.00014074106118810582, 0.00010558655991868355, 0.00011468417556195484, 0.0001538713272316249, 0.0002193548063988248, 0.0003075999503892524, 0.0003966202920372791, 0.0004844367079679378, 0.0005249330962588491, 0.0006074260848244205, 0.000611175397416759, 0.0005596013327338456], "source": "reader (+) the paper's author error"}
+            {"op": "error_add", "stage": "curate", "reason": "Hulubei et al., NP 39 (1962) 686, p.688: relative errors < 5 % except at small angles, up to 15 % (read as below 45 deg c.m.); absolute 10 %", "idx": "0-12", "added": [0.1629710694209179, 0.14074106118810584, 0.10558655991868354, 0.11468417556195486, 0.15387132723162492, 0.21935480639882485, 0.3075999503892524, 0.3966202920372791, 0.4844367079679378, 0.5249330962588491, 0.6074260848244205, 0.6111753974167591, 0.5596013327338456], "before": [5.4323689806972646e-05, 0.00014074106118810582, 0.00010558655991868355, 0.00011468417556195484, 0.0001538713272316249, 0.0002193548063988248, 0.0003075999503892524, 0.0003966202920372791, 0.0004844367079679378, 0.0005249330962588491, 0.0006074260848244205, 0.000611175397416759, 0.0005596013327338456]}
         ],
         "evaluations": [
-            "author-errors v4",
             "elm-evaluation v1"
         ],
         "curation": {
@@ -2601,12 +2593,11 @@
         "target": "Ne-20",
         "notes": [],
         "chain": [
-            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [20, 10], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [20, 10], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0, "errors": {"rule": "per_paper", "reader": ["ERR-DIG"], "author": [], "source": "EXFOR reader (+) the authors' column where filled"}}},
             {"op": "ratio", "E": 6.1, "target": [20, 10], "projectile": [1, 1]},
-            {"op": "error_set", "stage": "evaluate", "reason": "Hulubei et al., NP 39 (1962) 686, p.688: relative errors < 5 % except at small angles, up to 15 % (read as below 45 deg c.m.); absolute 10 %", "idx": "0-13", "values": [0.0635762839069102, 0.0768890603057838, 0.04836788089933249, 0.09060728105774264, 0.12921768851457638, 0.1515783164335662, 0.18220418773606595, 0.22055508955388475, 0.2667742525404283, 0.3226683734467143, 0.3976299672036406, 0.541375007910117, 0.6662642241549489, 0.7213373768082808], "before": [2.1192093458298246e-05, 7.688902186128247e-05, 4.8367856715410174e-05, 9.06072357541361e-05, 0.00012921762390578055, 0.0001515782406444648, 0.00018220409663404042, 0.00022055497927642262, 0.00026677411915340205, 0.00032266821211264854, 0.0003976297683888061, 0.0005413747372228161, 0.0006662638910230866, 0.000721337016139863], "source": "reader (+) the paper's author error"}
+            {"op": "error_add", "stage": "curate", "reason": "Hulubei et al., NP 39 (1962) 686, p.688: relative errors < 5 % except at small angles, up to 15 % (read as below 45 deg c.m.); absolute 10 %", "idx": "0-13", "added": [0.06357628037489473, 0.07688902186128248, 0.04836785671541018, 0.0906072357541361, 0.12921762390578057, 0.15157824064446482, 0.1822040966340404, 0.22055497927642267, 0.26677411915340205, 0.32266821211264857, 0.3976297683888061, 0.541374737222816, 0.6662638910230867, 0.7213370161398629], "before": [2.1192093458298246e-05, 7.688902186128247e-05, 4.8367856715410174e-05, 9.06072357541361e-05, 0.00012921762390578055, 0.0001515782406444648, 0.00018220409663404042, 0.00022055497927642262, 0.00026677411915340205, 0.00032266821211264854, 0.0003976297683888061, 0.0005413747372228161, 0.0006662638910230866, 0.000721337016139863]}
         ],
         "evaluations": [
-            "author-errors v4",
             "elm-evaluation v1"
         ],
         "curation": {
@@ -2693,12 +2684,11 @@
         "target": "Ne-20",
         "notes": [],
         "chain": [
-            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [20, 10], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [20, 10], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0, "errors": {"rule": "per_paper", "reader": ["ERR-DIG"], "author": [], "source": "EXFOR reader (+) the authors' column where filled"}}},
             {"op": "ratio", "E": 6.23, "target": [20, 10], "projectile": [1, 1]},
-            {"op": "error_set", "stage": "evaluate", "reason": "Hulubei et al., NP 39 (1962) 686, p.688: relative errors < 5 % except at small angles, up to 15 % (read as below 45 deg c.m.); absolute 10 %", "idx": "0-13", "values": [0.07441331355293848, 0.0773122829702808, 0.053263328396976665, 0.08678012288935251, 0.08868220886904463, 0.12296233068541754, 0.13716062838263485, 0.18139785368891992, 0.26543913166188, 0.3514551618131838, 0.49024690018137396, 0.6781420865996706, 0.8804020696471794, 1.0049499485572284], "before": [2.4804436472955287e-05, 2.5770759558384778e-05, 5.326330176533244e-05, 8.67800794993236e-05, 8.868216452797343e-05, 0.0001229622692042983, 0.0001371605598023721, 0.0001813977629900611, 0.0002654389989424137, 0.0003514549860857347, 0.0004902466550581078, 0.0006781417475288816, 0.0008804016294464747, 0.001004949446082631], "source": "reader (+) the paper's author error"}
+            {"op": "error_add", "stage": "curate", "reason": "Hulubei et al., NP 39 (1962) 686, p.688: relative errors < 5 % except at small angles, up to 15 % (read as below 45 deg c.m.); absolute 10 %", "idx": "0-13", "added": [0.07441330941886586, 0.07731227867515432, 0.05326330176533244, 0.0867800794993236, 0.08868216452797345, 0.1229622692042983, 0.1371605598023721, 0.1813977629900611, 0.2654389989424137, 0.3514549860857347, 0.4902466550581077, 0.6781417475288816, 0.8804016294464747, 1.004949446082631], "before": [2.4804436472955287e-05, 2.5770759558384778e-05, 5.326330176533244e-05, 8.67800794993236e-05, 8.868216452797343e-05, 0.0001229622692042983, 0.0001371605598023721, 0.0001813977629900611, 0.0002654389989424137, 0.0003514549860857347, 0.0004902466550581078, 0.0006781417475288816, 0.0008804016294464747, 0.001004949446082631]}
         ],
         "evaluations": [
-            "author-errors v4",
             "elm-evaluation v1"
         ],
         "curation": {

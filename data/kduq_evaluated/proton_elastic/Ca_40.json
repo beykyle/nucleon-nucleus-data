@@ -716,10 +716,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [40, 20], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 61.4, "target": [40, 20], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "norm", "stage": "evaluate", "reason": "Fulmer: thickness 5 % (+) charge collection 10 %", "to": 0.1118033988749895, "before": 0.05}
-        ],
-        "evaluations": [
-            "author-errors v4"
+            {"op": "norm", "reason": "Fulmer: thickness 5 % (+) charge collection 10 %", "to": 0.1118033988749895, "before": 0.05}
         ]
     },
     {
@@ -1006,13 +1003,8 @@
             "derived from the kduq corpus"
         ],
         "chain": [
-            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [40, 20], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
-            {"op": "ratio", "E": 80.0, "target": [40, 20], "projectile": [1, 1]},
-            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "norm", "stage": "evaluate", "reason": "EXFOR DATA-ERR1 (ERR-ANALYS: DATA-ERR total relative uncertainty; DATA-ERR1 total systematic 8-10 %)", "to": 0.1, "before": 0.05}
-        ],
-        "evaluations": [
-            "author-errors v4"
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [40, 20], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0, "errors": {"rule": "columns", "reader": [], "author": ["DATA-ERR"], "norm": ["DATA-ERR1"], "source": "EXFOR DATA-ERR", "reason": "DATA-ERR total relative uncertainty; DATA-ERR1 total systematic 8-10 %"}}},
+            {"op": "ratio", "E": 80.0, "target": [40, 20], "projectile": [1, 1]}
         ]
     },
     {
@@ -1171,13 +1163,8 @@
             "derived from the kduq corpus"
         ],
         "chain": [
-            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [40, 20], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
-            {"op": "ratio", "E": 135.0, "target": [40, 20], "projectile": [1, 1]},
-            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "norm", "stage": "evaluate", "reason": "EXFOR DATA-ERR1 (ERR-ANALYS: DATA-ERR total relative uncertainty; DATA-ERR1 total systematic 8-10 %)", "to": 0.1, "before": 0.05}
-        ],
-        "evaluations": [
-            "author-errors v4"
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [40, 20], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0, "errors": {"rule": "columns", "reader": [], "author": ["DATA-ERR"], "norm": ["DATA-ERR1"], "source": "EXFOR DATA-ERR", "reason": "DATA-ERR total relative uncertainty; DATA-ERR1 total systematic 8-10 %"}}},
+            {"op": "ratio", "E": 135.0, "target": [40, 20], "projectile": [1, 1]}
         ]
     },
     {
@@ -1481,13 +1468,8 @@
             "derived from the kduq corpus"
         ],
         "chain": [
-            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [40, 20], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
-            {"op": "ratio", "E": 160.0, "target": [40, 20], "projectile": [1, 1]},
-            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "norm", "stage": "evaluate", "reason": "EXFOR DATA-ERR1 (ERR-ANALYS: DATA-ERR total relative uncertainty; DATA-ERR1 total systematic 8-10 %)", "to": 0.1, "before": 0.05}
-        ],
-        "evaluations": [
-            "author-errors v4"
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [40, 20], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0, "errors": {"rule": "columns", "reader": [], "author": ["DATA-ERR"], "norm": ["DATA-ERR1"], "source": "EXFOR DATA-ERR", "reason": "DATA-ERR total relative uncertainty; DATA-ERR1 total systematic 8-10 %"}}},
+            {"op": "ratio", "E": 160.0, "target": [40, 20], "projectile": [1, 1]}
         ]
     },
     {

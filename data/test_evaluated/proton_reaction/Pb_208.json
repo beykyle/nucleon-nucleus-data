@@ -20,8 +20,7 @@
         "chain": [
             {"op": "read", "args": {"quantity": "XS", "reaction": {"target": [208, 82], "projectile": [1, 1], "process": "non"}, "settings": {"elastic_only": false, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "norm", "stage": "evaluate", "reason": "Auce et al., PRC 71, 064606 (2005): ERR-SYS (thickness and uniformity of the targets, 1-4 %) 4 % (208Pb)", "to": 0.04, "before": 0.05}
-        ],
-        "evaluations": ["author-errors v4"]
+            {"op": "norm", "reason": "Auce et al., PRC 71, 064606 (2005): ERR-SYS (thickness and uniformity of the targets, 1-4 %) 4 % (208Pb)", "to": 0.04, "before": 0.05}
+        ]
     }
 ]

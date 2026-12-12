@@ -244,13 +244,12 @@
         "target": "Ca-44",
         "notes": [],
         "chain": [
-            {"op": "read", "args": {"quantity": "dXS/dRuth", "reaction": {"target": [44, 20], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "read", "args": {"quantity": "dXS/dRuth", "reaction": {"target": [44, 20], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0, "errors": {"rule": "per_paper", "reader": ["DATA-ERR"], "author": [], "source": "EXFOR reader (+) the authors' column where filled"}}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_set", "stage": "evaluate", "reason": "Lombardi et al., NPA 188 (1972) 103: 2 % assigned (1 % statistical); Ay typical 0.02", "idx": "0-27", "values": [0.02322898189762091, 0.02572196726535511, 0.026608036380011208, 0.028396682904874647, 0.027674110645149918, 0.028396682904874647, 0.02322898189762091, 0.022599150426509403, 0.018985478661334827, 0.017897497031708093, 0.0164, 0.0164, 0.016676030702778163, 0.017897497031708093, 0.02168708371358399, 0.025737630038525305, 0.03216224494652076, 0.03525927395735765, 0.03804773843476114, 0.03714283780219277, 0.033120990323358385, 0.02971534283833858, 0.024900730912967194, 0.0212602916254693, 0.020279339239728696, 0.018536709524616283, 0.01790646810512894, 0.018536709524616283], "before": [0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016], "source": "reader (+) the paper's author error"},
-            {"op": "norm", "stage": "evaluate", "reason": "Lombardi: 10 % (Rutherford normalisation at 4 MeV)", "to": 0.1, "before": 0.05}
+            {"op": "error_add", "stage": "curate", "reason": "Lombardi et al., NPA 188 (1972) 103: 2 % assigned (1 % statistical); Ay typical 0.02", "idx": "0-27", "added": [0.01684, 0.020139999999999998, 0.021259999999999998, 0.02346, 0.02258, 0.02346, 0.01684, 0.015960000000000002, 0.01022, 0.008020000000000001, 0.0036, 0.0036, 0.0047, 0.008020000000000001, 0.01464, 0.02016, 0.0279, 0.03142, 0.03452, 0.03352, 0.028999999999999998, 0.02504, 0.01908, 0.013999999999999999, 0.01246, 0.00936, 0.00804, 0.00936], "before": [0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016]},
+            {"op": "norm", "reason": "Lombardi: 10 % (Rutherford normalisation at 4 MeV)", "to": 0.1, "before": 0.05}
         ],
         "evaluations": [
-            "author-errors v4",
             "elm-evaluation v1"
         ],
         "curation": {
@@ -505,13 +504,12 @@
         "target": "Ca-44",
         "notes": [],
         "chain": [
-            {"op": "read", "args": {"quantity": "dXS/dRuth", "reaction": {"target": [44, 20], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "read", "args": {"quantity": "dXS/dRuth", "reaction": {"target": [44, 20], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0, "errors": {"rule": "per_paper", "reader": ["DATA-ERR"], "author": [], "source": "EXFOR reader (+) the authors' column where filled"}}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_set", "stage": "evaluate", "reason": "Lombardi et al., NPA 188 (1972) 103: 2 % assigned (1 % statistical); Ay typical 0.02", "idx": "0-25", "values": [0.02335401464416771, 0.02416037251368447, 0.02585582332860433, 0.027593216557697656, 0.029378012185986985, 0.02585582332860433, 0.02416037251368447, 0.01832130999683156, 0.015969671255226265, 0.015582310483365424, 0.017201639456749462, 0.02255184249678948, 0.03231260435186245, 0.040741801629284875, 0.04390202273244367, 0.04369532698126883, 0.040741801629284875, 0.03496135580894997, 0.02583953559954203, 0.018949839049448414, 0.01785223795494559, 0.019602663084387285, 0.02416037251368447, 0.029378012185986985, 0.03802372417320534, 0.04588125543182096], "before": [0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015], "source": "reader (+) the paper's author error"},
-            {"op": "norm", "stage": "evaluate", "reason": "Lombardi: 10 % (Rutherford normalisation at 4 MeV)", "to": 0.1, "before": 0.05}
+            {"op": "error_add", "stage": "curate", "reason": "Lombardi et al., NPA 188 (1972) 103: 2 % assigned (1 % statistical); Ay typical 0.02", "idx": "0-25", "added": [0.0179, 0.01894, 0.02106, 0.02316, 0.025259999999999998, 0.02106, 0.01894, 0.01052, 0.0054800000000000005, 0.00422, 0.00842, 0.01684, 0.028620000000000003, 0.03788, 0.041260000000000005, 0.04104, 0.03788, 0.03158, 0.02104, 0.01158, 0.00968, 0.012620000000000001, 0.01894, 0.025259999999999998, 0.034940000000000006, 0.04336], "before": [0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015, 0.015]},
+            {"op": "norm", "reason": "Lombardi: 10 % (Rutherford normalisation at 4 MeV)", "to": 0.1, "before": 0.05}
         ],
         "evaluations": [
-            "author-errors v4",
             "elm-evaluation v1"
         ],
         "curation": {
@@ -662,13 +660,12 @@
         "target": "Ca-44",
         "notes": [],
         "chain": [
-            {"op": "read", "args": {"quantity": "dXS/dRuth", "reaction": {"target": [44, 20], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "read", "args": {"quantity": "dXS/dRuth", "reaction": {"target": [44, 20], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0, "errors": {"rule": "per_paper", "reader": ["DATA-ERR"], "author": [], "source": "EXFOR reader (+) the authors' column where filled"}}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_set", "stage": "evaluate", "reason": "Lombardi et al., NPA 188 (1972) 103: 2 % assigned (1 % statistical); Ay typical 0.02", "idx": "0-25", "values": [0.04231359119715555, 0.04231359119715555, 0.04391280451075745, 0.04685466892423849, 0.05064310022105677, 0.05088940557719259, 0.04935956239676361, 0.04446500196783983, 0.04096949596956253, 0.04023475611955415, 0.040671483867692856, 0.043073894646293596, 0.050655368915841485, 0.05485664590548715, 0.0603725798686788, 0.05955312250419788, 0.0548703344258079, 0.050655368915841485, 0.043572909014661855, 0.04092671010477143, 0.04033916707122248, 0.04112191143417339, 0.04358084441586693, 0.04937128315124086, 0.0548703344258079, 0.06275898023390757], "before": [0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04], "source": "reader (+) the paper's author error"},
-            {"op": "norm", "stage": "evaluate", "reason": "Lombardi: 10 % (Rutherford normalisation at 4 MeV)", "to": 0.1, "before": 0.05}
+            {"op": "error_add", "stage": "curate", "reason": "Lombardi et al., NPA 188 (1972) 103: 2 % assigned (1 % statistical); Ay typical 0.02", "idx": "0-25", "added": [0.0138, 0.0138, 0.01812, 0.0244, 0.03106, 0.03146, 0.02892, 0.01942, 0.00886, 0.00434, 0.00736, 0.01598, 0.03108, 0.037540000000000004, 0.04522, 0.04412, 0.037559999999999996, 0.03108, 0.01728, 0.00866, 0.005220000000000001, 0.00954, 0.0173, 0.02894, 0.037559999999999996, 0.04836000000000001], "before": [0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04, 0.04]},
+            {"op": "norm", "reason": "Lombardi: 10 % (Rutherford normalisation at 4 MeV)", "to": 0.1, "before": 0.05}
         ],
         "evaluations": [
-            "author-errors v4",
             "elm-evaluation v1"
         ],
         "curation": {

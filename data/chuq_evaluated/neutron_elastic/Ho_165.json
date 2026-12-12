@@ -134,13 +134,7 @@
         ],
         "summed_excitation_max_MeV": 0.36,
         "chain": [
-            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [165, 67], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR1", "DATA-ERR2"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
-            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_set", "stage": "evaluate", "reason": "DATA-ERR1 relative uncertainties; DATA-ERR2 normalization error", "idx": "0-25", "values": [0.11800000000000001, 0.0615, 0.0334, 0.0081, 0.00639, 0.008050000000000002, 0.00973, 0.00809, 0.00467, 0.00233, 0.0013100000000000002, 0.00133, 0.00152, 0.0017800000000000001, 0.00168, 0.00149, 0.000982, 0.000647, 0.0005470000000000001, 0.000635, 0.000703, 0.000699, 0.0006670000000000001, 0.000607, 0.00039700000000000005, 0.000507], "before": [0.18117602048836376, 0.09452690741265156, 0.040779933867651136, 0.009887310048744298, 0.007801996683541977, 0.012368669704135528, 0.014950142148153643, 0.012434562678277031, 0.007179422609096083, 0.0035792821490488844, 0.002010100783542955, 0.0017693376189975728, 0.0020194972449845035, 0.0023658990051352575, 0.002233022190328614, 0.001978712712851464, 0.0013046199484907472, 0.0007897641483379706, 0.0006678993655484335, 0.0007751162815990901, 0.0008581208597860792, 0.000853438997527064, 0.000814177259569438, 0.0007411386931607337, 0.0004876705531401297, 0.0006190731479397245], "source": "EXFOR DATA-ERR1"},
-            {"op": "norm", "stage": "evaluate", "reason": "EXFOR DATA-ERR2 (ERR-ANALYS: DATA-ERR1 relative uncertainties; DATA-ERR2 normalization error)", "to": 0.035, "before": 0.05}
-        ],
-        "evaluations": [
-            "author-errors v4"
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [165, 67], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR1", "DATA-ERR2"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0, "errors": {"rule": "columns", "reader": [], "author": ["DATA-ERR1"], "norm": ["DATA-ERR2"], "source": "EXFOR DATA-ERR1", "reason": "DATA-ERR1 relative uncertainties; DATA-ERR2 normalization error"}}}
         ]
     }
 ]

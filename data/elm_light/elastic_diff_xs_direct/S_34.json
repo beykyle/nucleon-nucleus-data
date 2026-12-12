@@ -1723,13 +1723,13 @@
                 0.46845993309450185
             ],
             "y_err": [
-                0.21930812489181378,
+                0.21930812489181375,
                 0.1503401912028107,
-                0.06162851408522871,
+                0.061628514085228715,
                 0.044721889455288356,
                 0.14874023761017996,
                 0.29115330620854885,
-                0.6492303566676924,
+                0.6492303566676926,
                 0.6105436910263532,
                 0.22255879487754732,
                 0.05736597565082572,
@@ -1807,15 +1807,13 @@
         "target": "S-34",
         "notes": [],
         "chain": [
-            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [34, 16], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [34, 16], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0, "errors": {"rule": "per_cent", "column": "DATA-ERR", "factor": 0.001, "source": "EXFOR DATA-ERR as per cent", "reason": "Alarcon et al., PRC 31, 697 (1985), 34S(p,p) 29.8 MeV: DATA-ERR filed as MB/SR but the values are per cent (14.5, 11.1, ..., 9.1 against 1867 ... 0.33 mb/sr; read as mb/sr the error reaches 2700 % at 121 deg) (ELM-light review, 2026-11-11)"}}},
             {"op": "ratio", "E": 29.8, "target": [34, 16], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_set", "stage": "evaluate", "reason": "Alarcon et al., PRC 31, 697 (1985), 34S(p,p) 29.8 MeV: DATA-ERR filed as MB/SR but the values are per cent (14.5, 11.1, ..., 9.1 against 1867 ... 0.33 mb/sr; read as mb/sr the error reaches 2700 % at 121 deg) (ELM-light review, 2026-11-11)", "idx": "0-16", "values": [0.21930812489181334, 0.15034019120279873, 0.06162851408514873, 0.04472188945500348, 0.1487402376099826, 0.29115330620833885, 0.649230356667519, 0.6105436910260337, 0.2225587948751301, 0.05736597563604038, 0.29074752772822227, 0.09061893442149475, 0.10759612232930012, 0.13030465581349576, 0.08922237054297376, 0.07992364373268722, 0.04263200311184872], "before": [0.011746551949213355, 0.08690184462589523, 0.13695225352255275, 0.3194420675357391, 0.47980721809671806, 0.7661929110745758, 1.2730006993480765, 1.795716738311864, 3.3721029526534867, 1.1473195127208076, 6.607898357459597, 2.1074170795696454, 2.3390461375934812, 3.257616395337394, 4.695914239103883, 9.629354666588823, 12.91878882177234], "source": "EXFOR DATA-ERR as per cent"},
-            {"op": "norm", "stage": "evaluate", "reason": "Alarcon et al., PRC 31, 697 (1985): normalised to an optical-model value calculated at 15 deg (EXFOR MONITOR ... CALC), no absolute uncertainty given: 10 % (ELM-light review, 2026-11-11)", "to": 0.1, "before": 0.05},
-            {"op": "add_model", "reason": "direct (shape) elastic = measured - TALYS compound elastic", "values": [4.750279013103842e-08, 1.9991573883402274e-07, 3.3095124863357165e-07, 5.320848734347668e-07, 8.076832111832784e-07, 1.1656795828535663e-06, 1.5814347371256886e-06, 2.0821660976751724e-06, 3.4575859452854568e-06, 4.341468599135335e-06, 5.356935338017272e-06, 6.467230865715313e-06, 7.72099673553146e-06, 9.230378051659588e-06, 1.2983108621820246e-05, 1.765364267569528e-05, 2.361758515438925e-05], "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.21930812489181334, 0.15034019120279873, 0.06162851408514873, 0.04472188945500348, 0.1487402376099826, 0.29115330620833885, 0.649230356667519, 0.6105436910260337, 0.2225587948751301, 0.05736597563604038, 0.29074752772822227, 0.09061893442149475, 0.10759612232930012, 0.13030465581349576, 0.08922237054297376, 0.07992364373268722, 0.04263200311184872]}
+            {"op": "norm", "reason": "Alarcon et al., PRC 31, 697 (1985): normalised to an optical-model value calculated at 15 deg (EXFOR MONITOR ... CALC), no absolute uncertainty given: 10 % (ELM-light review, 2026-11-11)", "to": 0.1, "before": 0.05},
+            {"op": "add_model", "reason": "direct (shape) elastic = measured - TALYS compound elastic", "values": [4.750279013103842e-08, 1.9991573883402274e-07, 3.3095124863357165e-07, 5.320848734347668e-07, 8.076832111832784e-07, 1.1656795828535663e-06, 1.5814347371256886e-06, 2.0821660976751724e-06, 3.4575859452854568e-06, 4.341468599135335e-06, 5.356935338017272e-06, 6.467230865715313e-06, 7.72099673553146e-06, 9.230378051659588e-06, 1.2983108621820246e-05, 1.765364267569528e-05, 2.361758515438925e-05], "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.2193081248918133, 0.15034019120279873, 0.06162851408514874, 0.04472188945500348, 0.1487402376099826, 0.29115330620833885, 0.6492303566675192, 0.6105436910260337, 0.2225587948751301, 0.05736597563604037, 0.29074752772822227, 0.09061893442149475, 0.10759612232930012, 0.13030465581349576, 0.08922237054297376, 0.07992364373268722, 0.04263200311184872]}
         ],
         "evaluations": [
-            "author-errors v4",
             "elm-evaluation v1"
         ],
         "curation": {

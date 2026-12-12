@@ -4466,10 +4466,9 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [90, 40], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 61.4, "target": [90, 40], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "norm", "stage": "evaluate", "reason": "Fulmer: thickness 5 % (+) charge collection 10 %", "to": 0.1118033988749895, "before": 0.05}
+            {"op": "norm", "reason": "Fulmer: thickness 5 % (+) charge collection 10 %", "to": 0.1118033988749895, "before": 0.05}
         ],
         "evaluations": [
-            "author-errors v4",
             "elm-evaluation v1"
         ],
         "curation": {
@@ -4824,7 +4823,7 @@
             "frame of the values checked (12-10): values in the CM frame per T0101_PRC23_1023.pdf (medium confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)"
         ],
         "chain": [
-            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [90, 40], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": ["DATA-ERR1"]}}, "rank": 0}},
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [90, 40], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": ["DATA-ERR1"]}}, "rank": 0, "errors": {"rule": "columns", "reader": [], "author": ["DATA-ERR"], "norm": ["DATA-ERR1"], "source": "EXFOR DATA-ERR", "reason": "DATA-ERR total relative uncertainty; DATA-ERR1 total systematic 8-10 %"}}},
             {"op": "ratio", "E": 80.0, "target": [90, 40], "projectile": [1, 1]},
             {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "1-3,10,13-19,22-47", "before": [0.01441101375372518, 0.02236363745031728, 0.028832034171989554, 0.0017635505686332082, 0.013991476552466235, 0.01978733421992252, 0.023272130428540167, 0.02543569865601624, 0.028233969420928987, 0.027445206805366863, 0.02303936826343066, 0.005959086378441739, 0.006754921593542415, 0.007659301277194457, 0.010676008413828384, 0.010302470708111211, 0.014341646587073932, 0.01361930059740369, 0.012376266095012528, 0.00957049751221227, 0.008015600525436034, 0.0056897401370265, 0.004535159019712928, 0.004787860598542119, 0.005319521766401645, 0.005923932209532814, 0.00628573241570627, 0.006290947003665478, 0.005881776096471287, 0.005074805081116969, 0.004151277470820324, 0.003238676719415088, 0.002582656582773366, 0.0022719767711157505, 0.0026238410708227444, 0.0029643478632544107, 0.0035663845369362]}
         ],
@@ -5142,7 +5141,7 @@
             "frame of the values checked (12-10): values in the CM frame per T0101_PRC23_1023.pdf (medium confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)"
         ],
         "chain": [
-            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [90, 40], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": ["DATA-ERR1"]}}, "rank": 0}},
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [90, 40], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": ["DATA-ERR1"]}}, "rank": 0, "errors": {"rule": "columns", "reader": [], "author": ["DATA-ERR"], "norm": ["DATA-ERR1"], "source": "EXFOR DATA-ERR", "reason": "DATA-ERR total relative uncertainty; DATA-ERR1 total systematic 8-10 %"}}},
             {"op": "ratio", "E": 135.0, "target": [90, 40], "projectile": [1, 1]},
             {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0,15-18,28", "before": [0.01231847515059346, 0.012656246477444913, 0.015556372241829342, 0.016970317362798228, 0.022092336625657637, 0.007456288115273942]}
         ],
@@ -5349,7 +5348,7 @@
             "frame of the values checked (12-10): values in the CM frame per T0101_PRC23_1023.pdf (medium confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)"
         ],
         "chain": [
-            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [90, 40], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": ["DATA-ERR1"]}}, "rank": 0}},
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [90, 40], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": ["DATA-ERR1"]}}, "rank": 0, "errors": {"rule": "columns", "reader": [], "author": ["DATA-ERR"], "norm": ["DATA-ERR1"], "source": "EXFOR DATA-ERR", "reason": "DATA-ERR total relative uncertainty; DATA-ERR1 total systematic 8-10 %"}}},
             {"op": "ratio", "E": 160.0, "target": [90, 40], "projectile": [1, 1]},
             {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "1-2,8-10,14-31", "before": [0.012371277007730068, 0.020754476510381877, 0.009247492134115706, 0.012347349538444975, 0.017560790011630124, 0.0032419826435217632, 0.004238702154173351, 0.00514229763449449, 0.006302438003045154, 0.006856302891964455, 0.005499628308915489, 0.003721731368794267, 0.0024168909027993952, 0.0020100754787686866, 0.002028441568113069, 0.002020584081640131, 0.0018647588967702546, 0.0015454711335054878, 0.001248057014875445, 0.0010955917414092495, 0.0010067475585244267, 0.0010520281875257332, 0.000982517990377875]}
         ],

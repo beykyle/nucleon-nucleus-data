@@ -77485,35 +77485,35 @@
                 109.44770782545096
             ],
             "y_err": [
-                0.009710202483785114,
-                0.018307140665428802,
+                0.009710202483785116,
+                0.018307140665428805,
                 0.03380247911316784,
                 0.04469969316153075,
-                0.061335778826694894,
+                0.06133577882669489,
                 0.07413625877337482,
                 0.0908388854101692,
-                0.07974964237535166,
-                0.08491963954201463,
+                0.07974964237535168,
+                0.08491963954201462,
                 0.08177834434304297,
                 0.09391523370386844,
                 0.12309254593998045,
                 0.17361813084961955,
-                0.263267769264893,
-                0.34338037043487957,
+                0.2632677692648929,
+                0.3433803704348795,
                 0.487363058127691,
                 0.6007483291896192,
-                0.7644885025480799,
-                0.9845898631596757,
+                0.7644885025480798,
+                0.9845898631596756,
                 1.0859120583951671,
-                1.408781959496046,
+                1.4087819594960458,
                 1.6725229885700268,
-                1.8670971459040402,
+                1.86709714590404,
                 2.0115818300634247,
-                2.193077718804692,
-                2.3471831311919447,
-                2.5710625809471988,
+                2.1930777188046924,
+                2.347183131191944,
+                2.5710625809471983,
                 2.834439180475995,
-                3.0053312237051246
+                3.005331223705124
             ],
             "systematic_normalization_error": 0.07
         },
@@ -77526,14 +77526,13 @@
         ],
         "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): medium confidence, EXFOR O1242001 COMMENT: \"All measured cross sections are presented as function of scattering angle (in centre of mass system) but it is unknown what frame was used for measured cross section (laboratory or C.-M. System).\"; paper text \"angular region 75-120 deg c.m.\". [EXFOR text; O1242.pdf]",
         "chain": [
-            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [12, 6], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["ERR-DIG"], "statistical_err_treatment": "independent", "systematic_err_labels": []}}, "rank": 0}},
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [12, 6], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["ERR-DIG"], "statistical_err_treatment": "independent", "systematic_err_labels": []}}, "rank": 0, "errors": {"rule": "per_paper", "reader": ["ERR-DIG"], "author": [], "source": "EXFOR reader (+) the authors' column where filled"}}},
             {"op": "ratio", "E": 7.0, "target": [12, 6], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_set", "stage": "evaluate", "reason": "Guratzsch et al., NPA 129 (1969) 405, p.409 Table 1 (12C): mean relative error 1.5 % (statistics, background, dead time), polarisation 3 % (absolute 0.03); EXFOR files both as constant ERR-n columns", "idx": "0-28", "values": [0.009710202483785114, 0.018307140665428802, 0.03380247911316784, 0.04469969316153075, 0.061335778826694894, 0.07413625877337482, 0.0908388854101692, 0.07974964237535166, 0.08491963954201463, 0.08177834434304297, 0.09391523370386844, 0.12309254593998045, 0.17361813084961955, 0.263267769264893, 0.34338037043487957, 0.487363058127691, 0.6007483291896192, 0.7644885025480799, 0.9845898631596757, 1.0859120583951671, 1.408781959496046, 1.6725229885700268, 1.8670971459040402, 2.0115818300634247, 2.193077718804692, 2.3471831311919447, 2.5710625809471988, 2.834439180475995, 3.0053312237051246], "before": [0.008133368497867045, 0.015334255019178285, 0.028313314704605307, 0.0374409366675327, 0.05137549831058914, 0.062097315958548435, 0.0760876130245663, 0.06679914554768436, 0.07112958996010685, 0.06849840781364994, 0.07866439495493517, 0.10310362087117156, 0.14542438620295445, 0.22051587334233755, 0.28761903702262387, 0.40822046199542744, 0.5031931665623172, 0.6403436708955556, 0.8247029029224253, 0.9095714473466241, 1.1800106979089553, 1.4009229786824429, 1.563900354736356, 1.684922257269137, 1.8369451369614649, 1.9660254634072118, 2.1535492629366106, 2.374156293661251, 2.517297279985372], "source": "reader (+) the paper's author error"},
-            {"op": "norm", "stage": "evaluate", "reason": "Guratzsch: absolute-value error 7 % (thickness, enrichment, geometry, current), Table 1", "to": 0.07, "before": 0.05}
+            {"op": "error_add", "stage": "curate", "reason": "Guratzsch et al., NPA 129 (1969) 405, p.409 Table 1 (12C): mean relative error 1.5 % (statistics, background, dead time), polarisation 3 % (absolute 0.03); EXFOR files both as constant ERR-n columns", "idx": "0-28", "added": [0.005304370759478507, 0.0100006010994641, 0.018465205242133895, 0.024418002174477843, 0.03350575976777553, 0.04049824953818376, 0.04962235632036933, 0.04356466013979414, 0.046388863017461, 0.04467287466107605, 0.051302866274957726, 0.0672414918725032, 0.09484199100192682, 0.14381470000587232, 0.18757763284084167, 0.26623073608397446, 0.32816945645368517, 0.4176154375405797, 0.537849719297234, 0.5931987700086678, 0.7695721942884493, 0.9136454208798542, 1.0199350139584933, 1.0988623416972634, 1.1980076980183465, 1.2821905196133991, 1.404488649741268, 1.5483628002138594, 1.6417156173817644], "before": [0.008133368497867045, 0.015334255019178285, 0.028313314704605307, 0.0374409366675327, 0.05137549831058914, 0.062097315958548435, 0.0760876130245663, 0.06679914554768436, 0.07112958996010685, 0.06849840781364994, 0.07866439495493517, 0.10310362087117156, 0.14542438620295445, 0.22051587334233755, 0.28761903702262387, 0.40822046199542744, 0.5031931665623172, 0.6403436708955556, 0.8247029029224253, 0.9095714473466241, 1.1800106979089553, 1.4009229786824429, 1.563900354736356, 1.684922257269137, 1.8369451369614649, 1.9660254634072118, 2.1535492629366106, 2.374156293661251, 2.517297279985372]},
+            {"op": "norm", "reason": "Guratzsch: absolute-value error 7 % (thickness, enrichment, geometry, current), Table 1", "to": 0.07, "before": 0.05}
         ],
         "evaluations": [
-            "author-errors v4",
             "elm-evaluation v1"
         ],
         "curation": {
@@ -85485,12 +85484,12 @@
                 0.27804476761685926,
                 0.4716709596178996,
                 0.8408979015064952,
-                1.3733747140520973,
+                1.3733747140520975,
                 1.7834577734769994,
                 1.885543874849285,
                 1.6293299459582722,
-                1.1935464615363722,
-                0.8125951589209272,
+                1.193546461536372,
+                0.8125951589209273,
                 0.5595125895963238
             ],
             "systematic_normalization_error": 0.05
@@ -85504,13 +85503,12 @@
         ],
         "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, Paper: 16 detectors between 30 and 160 deg; Fig.2 axis label unreadable in OCR; EXFOR (CURVE) by CAJAD. [O1367.pdf]",
         "chain": [
-            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [12, 6], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [12, 6], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0, "errors": {"rule": "per_paper", "reader": ["ERR-DIG"], "author": [], "source": "EXFOR reader (+) the authors' column where filled"}}},
             {"op": "ratio", "E": 9.95, "target": [12, 6], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_set", "stage": "evaluate", "reason": "Wienhard, Clausnitzer & Hartmann, Z. Phys. 256 (1972) 457, p.460: 5 % of sigma and 0.05 in A put into the phase-shift fit (no measured error stated; as Put, O0124)", "idx": "0-15", "values": [0.1004599072453849, 0.15249332102901392, 0.18352862464112976, 0.19388114635371204, 0.20592890732785302, 0.2308465361389232, 0.27804476761685926, 0.4716709596178996, 0.8408979015064952, 1.3733747140520973, 1.7834577734769994, 1.885543874849285, 1.6293299459582722, 1.1935464615363722, 0.8125951589209272, 0.5595125895963238], "before": [0.05168619586839355, 0.07845716640047483, 0.09442469837731302, 0.09975102685640788, 0.10594954874000884, 0.11876956299862307, 0.14305285275770707, 0.2426727066818376, 0.432638401073006, 0.7065954609912971, 0.9175814544381433, 0.9701043202823284, 0.8382833413864921, 0.6140745883660069, 0.4180767601457734, 0.2878668524555722], "source": "reader (+) the paper's author error"}
+            {"op": "error_add", "stage": "curate", "reason": "Wienhard, Clausnitzer & Hartmann, Z. Phys. 256 (1972) 457, p.460: 5 % of sigma and 0.05 in A put into the phase-shift fit (no measured error stated; as Put, O0124)", "idx": "0-15", "added": [0.08614365978065591, 0.13076194400079139, 0.1573744972955217, 0.16625171142734652, 0.17658258123334808, 0.19794927166437182, 0.2384214212628451, 0.404454511136396, 0.7210640017883434, 1.1776591016521618, 1.5293024240635722, 1.6168405338038807, 1.3971389023108203, 1.0234576472766783, 0.6967946002429557, 0.47977808742595374], "before": [0.05168619586839355, 0.07845716640047483, 0.09442469837731302, 0.09975102685640788, 0.10594954874000884, 0.11876956299862307, 0.14305285275770707, 0.2426727066818376, 0.432638401073006, 0.7065954609912971, 0.9175814544381433, 0.9701043202823284, 0.8382833413864921, 0.6140745883660069, 0.4180767601457734, 0.2878668524555722]}
         ],
         "evaluations": [
-            "author-errors v4",
             "elm-evaluation v1"
         ],
         "curation": {
@@ -86243,7 +86241,7 @@
                 0.22522161785819833,
                 0.21862319757564586,
                 0.2164962971221183,
-                0.21386983260759926,
+                0.2138698326075993,
                 0.3214651610136092,
                 0.6355713873006498,
                 0.9204797768635042,
@@ -86265,13 +86263,12 @@
         ],
         "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, Paper: 16 detectors between 30 and 160 deg; Fig.2 axis label unreadable in OCR; EXFOR (CURVE) by CAJAD. [O1367.pdf]",
         "chain": [
-            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [12, 6], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [12, 6], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0, "errors": {"rule": "per_paper", "reader": ["ERR-DIG"], "author": [], "source": "EXFOR reader (+) the authors' column where filled"}}},
             {"op": "ratio", "E": 10.25, "target": [12, 6], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_set", "stage": "evaluate", "reason": "Wienhard, Clausnitzer & Hartmann, Z. Phys. 256 (1972) 457, p.460: 5 % of sigma and 0.05 in A put into the phase-shift fit (no measured error stated; as Put, O0124)", "idx": "0-15", "values": [0.18065787393311727, 0.27212473325677766, 0.2624320744747235, 0.22522161785819833, 0.21862319757564586, 0.2164962971221183, 0.21386983260759926, 0.3214651610136092, 0.6355713873006498, 0.9204797768635042, 1.4490493201475494, 2.0923698956839702, 2.996258381242767, 3.7096689800861955, 4.4016659072217035, 5.444305086059354], "before": [0.09294770932315002, 0.14000702020745998, 0.13502018840528573, 0.11587556641856346, 0.1124807071906633, 0.11138642593510649, 0.11003512109060543, 0.16539246085932832, 0.32699878103736885, 0.4735829381531496, 0.7455297246210572, 1.0765154301137392, 1.5415622193135552, 1.908608944295509, 2.2646384260756194, 2.8010718580300322], "source": "reader (+) the paper's author error"}
+            {"op": "error_add", "stage": "curate", "reason": "Wienhard, Clausnitzer & Hartmann, Z. Phys. 256 (1972) 457, p.460: 5 % of sigma and 0.05 in A put into the phase-shift fit (no measured error stated; as Put, O0124)", "idx": "0-15", "added": [0.1549128488719167, 0.23334503367909998, 0.22503364734214293, 0.19312594403093908, 0.18746784531777216, 0.18564404322517747, 0.18339186848434239, 0.27565410143221386, 0.5449979683956148, 0.7893048969219161, 1.2425495410350953, 1.7941923835228986, 2.569270365522592, 3.181014907159182, 3.774397376792699, 4.66845309671672], "before": [0.09294770932315002, 0.14000702020745998, 0.13502018840528573, 0.11587556641856346, 0.1124807071906633, 0.11138642593510649, 0.11003512109060543, 0.16539246085932832, 0.32699878103736885, 0.4735829381531496, 0.7455297246210572, 1.0765154301137392, 1.5415622193135552, 1.908608944295509, 2.2646384260756194, 2.8010718580300322]}
         ],
         "evaluations": [
-            "author-errors v4",
             "elm-evaluation v1"
         ],
         "curation": {
@@ -86470,14 +86467,13 @@
         "target": "C-12",
         "notes": [],
         "chain": [
-            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [12, 6], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [12, 6], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0, "errors": {"rule": "per_paper", "reader": ["ERR-DIG"], "author": [], "source": "EXFOR reader (+) the authors' column where filled"}}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 10.3, "target": [12, 6], "projectile": [1, 1], "values": true},
             {"op": "ratio", "E": 10.3, "target": [12, 6], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_set", "stage": "evaluate", "reason": "Wienhard, Clausnitzer & Hartmann, Z. Phys. 256 (1972) 457, p.460: 5 % of sigma and 0.05 in A put into the phase-shift fit (no measured error stated; as Put, O0124)", "idx": "0-4", "values": [0.2037150768930963, 0.20391883445421868, 0.6704021047157829, 1.506364948835795, 5.516838483728769], "before": [0.0215880622329501, 0.0733254191750673, 0.1697077159991513, 0.30651549075869927, 0.5961450469834185], "source": "reader (+) the paper's author error"}
+            {"op": "error_add", "stage": "curate", "reason": "Wienhard, Clausnitzer & Hartmann, Z. Phys. 256 (1972) 457, p.460: 5 % of sigma and 0.05 in A put into the phase-shift fit (no measured error stated; as Put, O0124)", "idx": "0-4", "added": [0.20256798395251507, 0.1902794627592997, 0.64856632131009, 1.4748503697006083, 5.484534432247452], "before": [0.0215880622329501, 0.0733254191750673, 0.1697077159991513, 0.30651549075869927, 0.5961450469834185]}
         ],
         "evaluations": [
-            "author-errors v4",
             "elm-evaluation v1"
         ],
         "curation": {
@@ -87591,14 +87587,13 @@
         "target": "C-12",
         "notes": [],
         "chain": [
-            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [12, 6], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [12, 6], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0, "errors": {"rule": "per_paper", "reader": ["ERR-DIG"], "author": [], "source": "EXFOR reader (+) the authors' column where filled"}}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 10.5, "target": [12, 6], "projectile": [1, 1], "values": true},
             {"op": "ratio", "E": 10.5, "target": [12, 6], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_set", "stage": "evaluate", "reason": "Wienhard, Clausnitzer & Hartmann, Z. Phys. 256 (1972) 457, p.460: 5 % of sigma and 0.05 in A put into the phase-shift fit (no measured error stated; as Put, O0124)", "idx": "0-4", "values": [0.12134883268453267, 0.7204858984271301, 1.3703719060983373, 5.94784676206604, 8.230655508456717], "before": [0.022430910958795864, 0.17633350439333872, 0.3184825764586674, 0.47875216710600604, 0.6194199517825313], "source": "reader (+) the paper's author error"}
+            {"op": "error_add", "stage": "curate", "reason": "Wienhard, Clausnitzer & Hartmann, Z. Phys. 256 (1972) 457, p.460: 5 % of sigma and 0.05 in A put into the phase-shift fit (no measured error stated; as Put, O0124)", "idx": "0-4", "added": [0.119257676597598, 0.6985745665716103, 1.3328495824795232, 5.928547669329376, 8.20731436111854], "before": [0.022430910958795864, 0.17633350439333872, 0.3184825764586674, 0.47875216710600604, 0.6194199517825313]}
         ],
         "evaluations": [
-            "author-errors v4",
             "elm-evaluation v1"
         ],
         "curation": {
@@ -88055,7 +88050,7 @@
             ],
             "y_err": [
                 0.31464739420944376,
-                0.38945094374734845,
+                0.3894509437473484,
                 1.1751927003925997,
                 3.514780508583592,
                 4.421359267375762
@@ -88068,14 +88063,13 @@
         "target": "C-12",
         "notes": [],
         "chain": [
-            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [12, 6], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [12, 6], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0, "errors": {"rule": "per_paper", "reader": ["ERR-DIG"], "author": [], "source": "EXFOR reader (+) the authors' column where filled"}}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 10.65, "target": [12, 6], "projectile": [1, 1], "values": true},
             {"op": "ratio", "E": 10.65, "target": [12, 6], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_set", "stage": "evaluate", "reason": "Wienhard, Clausnitzer & Hartmann, Z. Phys. 256 (1972) 457, p.460: 5 % of sigma and 0.05 in A put into the phase-shift fit (no measured error stated; as Put, O0124)", "idx": "0-4", "values": [0.31464739420944376, 0.38945094374734845, 1.1751927003925997, 3.514780508583592, 4.421359267375762], "before": [0.023073547464912695, 0.18138538781362573, 0.3276069731704387, 0.49246822262109513, 0.6371660823058869], "source": "reader (+) the paper's author error"}
+            {"op": "error_add", "stage": "curate", "reason": "Wienhard, Clausnitzer & Hartmann, Z. Phys. 256 (1972) 457, p.460: 5 % of sigma and 0.05 in A put into the phase-shift fit (no measured error stated; as Put, O0124)", "idx": "0-4", "added": [0.3138002455228127, 0.344632236845889, 1.1286060225721615, 3.4801087731890727, 4.375207098500424], "before": [0.023073547464912695, 0.18138538781362573, 0.3276069731704387, 0.49246822262109513, 0.6371660823058869]}
         ],
         "evaluations": [
-            "author-errors v4",
             "elm-evaluation v1"
         ],
         "curation": {
@@ -88427,7 +88421,7 @@
                 0.8936283476812621,
                 1.2168860715223948,
                 1.5893481152685565,
-                2.5641613992706853,
+                2.5641613992706858,
                 2.956246561580761,
                 3.119182498008423,
                 2.334908606641159
@@ -88443,13 +88437,12 @@
         ],
         "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, Paper: 16 detectors between 30 and 160 deg; Fig.2 axis label unreadable in OCR; EXFOR (CURVE) by CAJAD. [O1367.pdf]",
         "chain": [
-            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [12, 6], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [12, 6], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0, "errors": {"rule": "per_paper", "reader": ["ERR-DIG"], "author": [], "source": "EXFOR reader (+) the authors' column where filled"}}},
             {"op": "ratio", "E": 10.7, "target": [12, 6], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_set", "stage": "evaluate", "reason": "Wienhard, Clausnitzer & Hartmann, Z. Phys. 256 (1972) 457, p.460: 5 % of sigma and 0.05 in A put into the phase-shift fit (no measured error stated; as Put, O0124)", "idx": "0-15", "values": [0.37687739146428806, 0.5529935275392616, 0.613660287028987, 0.5003348538101992, 0.30322540772637024, 0.15543219099751063, 0.05391717918753017, 0.27843502832257444, 0.6122852916016457, 0.8936283476812621, 1.2168860715223948, 1.5893481152685565, 2.5641613992706853, 2.956246561580761, 3.119182498008423, 2.334908606641159], "before": [0.19390181822497451, 0.28451282269784506, 0.31572561295085144, 0.25742015857779943, 0.1560081852129986, 0.07996920252501981, 0.027740159836609643, 0.14325364023430767, 0.31501818363975204, 0.45976799181172323, 0.6260827186371496, 0.8177128592024113, 1.3192501561558747, 1.5209763079305212, 1.6048061556291624, 1.2013005674280763], "source": "reader (+) the paper's author error"}
+            {"op": "error_add", "stage": "curate", "reason": "Wienhard, Clausnitzer & Hartmann, Z. Phys. 256 (1972) 457, p.460: 5 % of sigma and 0.05 in A put into the phase-shift fit (no measured error stated; as Put, O0124)", "idx": "0-15", "added": [0.3231696970416242, 0.4741880378297418, 0.5262093549180857, 0.42903359762966575, 0.2600136420216643, 0.13328200420836636, 0.04623359972768274, 0.23875606705717947, 0.5250303060662534, 0.7662799863528721, 1.0434711977285827, 1.3628547653373524, 2.1987502602597915, 2.534960513217536, 2.6746769260486047, 2.0021676123801275], "before": [0.19390181822497451, 0.28451282269784506, 0.31572561295085144, 0.25742015857779943, 0.1560081852129986, 0.07996920252501981, 0.027740159836609643, 0.14325364023430767, 0.31501818363975204, 0.45976799181172323, 0.6260827186371496, 0.8177128592024113, 1.3192501561558747, 1.5209763079305212, 1.6048061556291624, 1.2013005674280763]}
         ],
         "evaluations": [
-            "author-errors v4",
             "elm-evaluation v1"
         ],
         "curation": {
@@ -88512,14 +88505,13 @@
         "target": "C-12",
         "notes": [],
         "chain": [
-            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [12, 6], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [12, 6], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0, "errors": {"rule": "per_paper", "reader": ["ERR-DIG"], "author": [], "source": "EXFOR reader (+) the authors' column where filled"}}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 10.8, "target": [12, 6], "projectile": [1, 1], "values": true},
             {"op": "ratio", "E": 10.8, "target": [12, 6], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_set", "stage": "evaluate", "reason": "Wienhard, Clausnitzer & Hartmann, Z. Phys. 256 (1972) 457, p.460: 5 % of sigma and 0.05 in A put into the phase-shift fit (no measured error stated; as Put, O0124)", "idx": "0-4", "values": [0.25299721892770316, 0.10787766422310299, 0.7901193686006217, 1.531476667420944, 2.1042221531366314], "before": [0.02372518030178217, 0.08058429570288009, 0.18650799303969254, 0.336859103196388, 0.5063762905271099], "source": "reader (+) the paper's author error"}
+            {"op": "error_add", "stage": "curate", "reason": "Wienhard, Clausnitzer & Hartmann, Z. Phys. 256 (1972) 457, p.460: 5 % of sigma and 0.05 in A put into the phase-shift fit (no measured error stated; as Put, O0124)", "idx": "0-4", "added": [0.2518823308705874, 0.0717200231755633, 0.7677912380134011, 1.493970122675981, 2.0423843717926764], "before": [0.02372518030178217, 0.08058429570288009, 0.18650799303969254, 0.336859103196388, 0.5063762905271099]}
         ],
         "evaluations": [
-            "author-errors v4",
             "elm-evaluation v1"
         ],
         "curation": {
@@ -101543,7 +101535,7 @@
             "measured on a natural C target (EXFOR SAMPLE; coded as the isotope); treated as C-12 (98.93% abundant)"
         ],
         "chain": [
-            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [12, 6], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": ["ERR-1"]}}, "rank": 0}},
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [12, 6], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": ["ERR-1"]}}, "rank": 0, "errors": {"rule": "columns", "reader": [], "author": ["ERR-T"], "norm": ["ERR-1"], "source": "EXFOR ERR-T", "reason": "ERR-T reported by the authors; ERR-1 normalisation (target thickness)"}}},
             {"op": "ratio", "E": 30.3, "target": [12, 6], "projectile": [1, 1]}
         ],
         "natural_target": true,

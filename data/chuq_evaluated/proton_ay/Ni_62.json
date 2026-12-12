@@ -91,7 +91,7 @@
                 0.020591260281974,
                 0.020591260281974,
                 0.020591260281974,
-                0.01,
+                0.01019803902718557,
                 0.03162277660168379,
                 0.03162277660168379,
                 0.050990195135927854,
@@ -113,13 +113,9 @@
             "derived from the chuq corpus"
         ],
         "chain": [
-            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [62, 28], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-DIG"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [62, 28], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-DIG"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0, "errors": {"rule": "per_paper", "reader": ["ERR-DIG"], "author": ["DATA-ERR"], "source": "EXFOR reader (+) the authors' column where filled"}}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_set", "stage": "evaluate", "reason": "Van Hall et al., NPA 291 (1977) 63: 3 % (Fe), 2 % (Ni) assigned; Ay 0.02 (figures)", "idx": "0-8,10-15", "values": [0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897], "before": [0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01], "source": "reader (+) the paper's author error"},
-            {"op": "error_set", "stage": "evaluate", "idx": "9,16-18,20-28", "values": [0.020591260281974, 0.020591260281974, 0.020591260281974, 0.020591260281974, 0.03162277660168379, 0.03162277660168379, 0.050990195135927854, 0.04123105625617661, 0.04123105625617661, 0.030675723300355937, 0.030675723300355937, 0.026, 0.026], "before": [0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01], "source": "reader (+) EXFOR's author error"}
-        ],
-        "evaluations": [
-            "author-errors v4"
+            {"op": "error_add", "stage": "curate", "reason": "Van Hall et al., NPA 291 (1977) 63: 3 % (Fe), 2 % (Ni) assigned; Ay 0.02 (figures)", "idx": "0-8,10-15", "added": [0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02], "before": [0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01]}
         ]
     },
     {

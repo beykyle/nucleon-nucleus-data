@@ -8,7 +8,7 @@ EXFOR X4-2025-12-31; exfor_tools 1.4.dev17+gdc1fbee1a (from /mnt/ffs24/home/beye
 |---|---|---|---|---|---|---|---|
 | C_12 | 765/8548 | 297/5717 | 151/1211 | 89/2329 | — | — | — |
 | C_14 | — | 1/21 | — | 15/210 | 8/85 | — | — |
-| O_16 | 114/2040 | 223/2515 | 14/161 | 29/763 | — | — | — |
+| O_16 | 114/2040 | 223/2515 | 14/161 | 30/775 | — | — | — |
 | O_18 | 43/484 | 14/236 | — | — | — | — | — |
 | Ne_20 | 2/37 | 22/455 | — | 3/53 | — | — | — |
 | Mg_24 | 2/21 | 120/1973 | 1/10 | 114/1613 | — | — | — |
@@ -1033,8 +1033,8 @@ elm_light/elastic_diff_xs
 
 elm_light/elastic_ay
   targets                12
-  measurements           505
-  data points            8121
+  measurements           506
+  data points            8133
   repaired
     Ay 10337 (C_12): supplement rule preference:DATA-ERR -> ['DATA-ERR']
     Ay 13017 (C_12): supplement rule preference:DATA-ERR -> ['DATA-ERR']
@@ -1098,7 +1098,6 @@ elm_light/elastic_ay
     O0216002: one or more data points carry no uncertainty
     C2713005: one or more data points carry no uncertainty
     O0434005: one or more data points carry no uncertainty
-    O0484002: one or more data points carry no uncertainty
     F0819004: one or more data points carry no uncertainty
     C1426005: one or more data points carry no uncertainty
     E0823007: one or more data points carry no uncertainty
@@ -1390,4 +1389,4 @@ elm_light/charge_exchange
 
   none
 
-5192 records; 0 likely-duplicate pairs to review
+5193 records; 0 likely-duplicate pairs to review
