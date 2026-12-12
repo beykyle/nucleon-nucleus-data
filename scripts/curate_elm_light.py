@@ -169,47 +169,16 @@ def counts_table(results) -> list[str]:
 def plot(records, path: Path) -> None:
     import matplotlib
     matplotlib.use("Agg")
-    import numpy as np
     from matplotlib import pyplot as plt
     from matplotlib.backends.backend_pdf import PdfPages
 
-    groups = defaultdict(list)
-    for r in records:
-        groups[(r.target[1], r.target[0], r.payload["sector"], r.payload["projectile"])].append(r.payload)
+    from nn_corpora import plotting
+
     path.parent.mkdir(parents=True, exist_ok=True)
     with PdfPages(path) as pdf:
-        for (Z, A, sector, proj), L in sorted(groups.items()):
-            integral = sector in ("neutron_total", "proton_reaction")
-            L = sorted(L, key=lambda p: (float(p.get("energy", 0)), p["EXFORAccessionNumber"]))
-            per = 40 if integral else 12
-            for start in range(0, len(L), per):
-                chunk = L[start:start + per]
-                fig, ax = plt.subplots(figsize=(7, 9))
-                for k, p in enumerate(chunk):
-                    x, y, e = (np.asarray(p["data"][c], dtype=float) for c in ("x", "y", "y_err"))
-                    s = 1.0 if integral else 10.0 ** (-k) if sector != "elastic_ay" else None
-                    if sector == "elastic_ay":
-                        ax.errorbar(x, y - 2 * k, e, fmt=".", ms=3, lw=0.8)
-                        ax.annotate(f"{p['energy']:g} {p['EXFORAccessionNumber']}", (x[-1], y[-1] - 2 * k),
-                                    fontsize=6)
-                    else:
-                        ax.errorbar(x, y * s, e * s, fmt=".", ms=2 if integral else 3, lw=0.6,
-                                    label=p["EXFORAccessionNumber"] if integral else None)
-                        if not integral:
-                            ax.annotate(f"{p['energy']:g} MeV {p['EXFORAccessionNumber']}", (x[-1], y[-1] * s),
-                                        fontsize=6)
-                if integral:
-                    ax.set_xscale("log")
-                    ax.legend(fontsize=5, ncol=3)
-                    ax.set_xlabel("E (MeV)")
-                elif sector != "elastic_ay":
-                    ax.set_yscale("log")
-                    ax.set_xlabel(r"$\theta_{cm}$ (deg)")
-                else:
-                    ax.set_xlabel(r"$\theta_{cm}$ (deg)")
-                ax.set_title(f"{label((A, Z))} {proj} {sector} ({start + 1}-{start + len(chunk)} of {len(L)})")
-                pdf.savefig(fig)
-                plt.close(fig)
+        for fig, _ in plotting.record_figures(records):
+            pdf.savefig(fig)
+            plt.close(fig)
 
 
 def main() -> None:

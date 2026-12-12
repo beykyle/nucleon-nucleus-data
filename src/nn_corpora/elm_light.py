@@ -19,7 +19,7 @@ from collections import defaultdict
 
 import numpy as np
 
-from . import elm, elm_curate, errors, serialize, spec, x4text
+from . import composition, elm, elm_curate, errors, serialize, spec, x4text
 
 CORPUS = "elm_light"
 
@@ -486,9 +486,8 @@ def mark_natural(records) -> None:
     abundance = {iso: ab for iso, ab in spec.ELM_LIGHT_NATURAL.values()}
     for rec in records:
         rec.payload["natural_target"] = True
-        rec.payload.setdefault("notes", []).append(
-            f"measured on a natural {rec.payload['target'].split('-')[0]} target; treated as "
-            f"{rec.payload['target']} ({abundance[rec.target]:.2%} abundant)")
+        rec.payload.setdefault("notes", []).append(composition.natural_note(
+            rec.payload["target"].split("-")[0], rec.target[0], abundance[rec.target]))
 
 
 def _reader_key(r):
@@ -561,9 +560,8 @@ def apply_natural_samples(records, result) -> list:
                                   f"{spec.ELM_LIGHT_NATURAL_MIN:.0%} natural-target threshold")
             continue
         r.payload["natural_target"] = True
-        r.payload.setdefault("notes", []).append(
-            f"measured on a natural {r.payload['target'].split('-')[0]} target (EXFOR SAMPLE; coded as the isotope); "
-            f"treated as {r.payload['target']} ({ab:.2%} abundant)")
+        r.payload.setdefault("notes", []).append(composition.natural_note(
+            r.payload["target"].split("-")[0], A, ab, coded_as_isotope=True))
         keep.append(r)
     return keep
 

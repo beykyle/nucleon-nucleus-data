@@ -67,6 +67,16 @@ def natural_abundances(Z: int) -> list[list]:
     return [[A, z, f / tot] for A, z, f in iso]
 
 
+def natural_note(symbol: str, A: int = 0, abundance: float | None = None, coded_as_isotope: bool = False,
+                 block: bool = False) -> str:
+    """The one note of a record measured on a natural target (every writer: integral_curate, elm_light):
+    kept as the natural element (``A`` 0) or treated as its dominant isotope ``A`` (``abundance``); whether EXFOR codes
+    the sample as the isotope (SAMPLE text); whether the record's ``composition`` block lists the isotopes."""
+    out = f"measured on a natural {symbol} target" + (" (EXFOR SAMPLE; coded as the isotope)" if coded_as_isotope else "")
+    out += f"; treated as {symbol}-{A} ({abundance:.2%} abundant)" if A else "; kept as the natural element"
+    return out + ("; the composition block gives the isotopes" if block else "")
+
+
 def natural_source(Z: int | None = None) -> str:
     import periodictable
 

@@ -37,6 +37,7 @@ import numpy as np
 
 from . import elm_integral as D
 from . import errors, serialize, spec, x4text
+from . import composition as C
 from .composition import natural_abundances, natural_source
 from .chain import Chain, Combine, Drop, ErrorAdd, ErrorSet, Frame, Norm, Points, Read, Sort, Window
 from .fluctuation import log_bins
@@ -1163,12 +1164,8 @@ def assign_composition(result: IntegralResult) -> None:
             s.file_target, s.natural_target = (0, Z), True
         else:
             s.file_target = s.nucleus
-        if s.natural_target:
-            el = _symbol(Z)
-            iso = s.file_target
-            s.notes.append(f"measured on a natural {el} target" + (
-                f"; treated as {iso[0]}{el} (natural abundance >= 90 %; composition block gives the isotopes)"
-                if iso[0] else "; kept as the natural element (composition block gives the isotopes)"))
+        if s.natural_target:  # file_target is (0, Z): kept as the natural element
+            s.notes.append(C.natural_note(_symbol(Z), block=True))
         if "recoded_from" in s.composition:
             result.repaired.append(f"{s.key}: EXFOR codes {A}{_symbol(Z)}, SAMPLE says natural: recoded as natural "
                                    f"{_symbol(Z)} (file {_label(s.file_target)})")
@@ -1769,8 +1766,7 @@ def curate_holdout() -> IntegralResult:
             s.notes = [n for n in s.notes if not n.startswith("measured on a natural")]
             A = s.file_target[0]
             frac = {a: f for a, _, f in s.composition["isotopes"]}.get(A, 0.0)
-            s.notes.append(f"measured on a natural {_symbol(s.nucleus[1])} target; treated as {A}"
-                           f"{_symbol(s.nucleus[1])} ({frac:.2%} abundant; composition block gives the isotopes)")
+            s.notes.append(C.natural_note(_symbol(s.nucleus[1]), A, frac, block=True))
         elif s.nucleus in D.HOLDOUT_NATURAL_OWN_FILE:  # Kyle 12-10 (C): natural U in U_0
             s.file_target, s.natural_target = s.nucleus, True
         else:
@@ -1906,27 +1902,9 @@ def records_by_corpus(result: IntegralResult) -> dict[str, list[serialize.Record
     return out
 
 
-def plot_records(records, per_figure: int = 1, show_resolved: bool = False):
-    """One figure per file target, every record drawn; returns the number of records plotted."""
-    import matplotlib.pyplot as plt
+def plot_records(records) -> int:
+    """Every record drawn (``plotting.record_figures``: one figure per corpus, target, sector); returns the number of
+    records plotted."""
+    from . import plotting
 
-    by: dict = {}
-    for r in records:
-        by.setdefault((r.payload["corpus"], tuple(r.target)), []).append(r.payload)
-    n = 0
-    for (corpus, t), payloads in sorted(by.items(), key=lambda kv: (kv[0][1][1], kv[0][1][0])):
-        fig, ax = plt.subplots(figsize=(8, 4.5))
-        for p in sorted(payloads, key=lambda p: (p["data"]["x"][0], p["EXFORAccessionNumber"])):
-            d = p["data"]
-            ax.errorbar(d["x"], d["y"], d["y_err"], fmt=".", ms=2, lw=0.5,
-                        label=f"{p['EXFORAccessionNumber']}{'#' + p['pointer'] if p.get('pointer') else ''} "
-                              f"{p['exfor']['author']} {p['exfor']['year']}")
-            n += 1
-        ax.set_xscale("log")
-        ax.set_xlabel("lab energy (MeV)")
-        ax.set_ylabel("cross section (b)")
-        ax.set_title(f"{corpus}: {payloads[0]['sector']} on {payloads[0]['target']} ({len(payloads)} data sets)")
-        if len(payloads) <= 30:
-            ax.legend(fontsize=5, ncol=2)
-        fig.tight_layout()
-    return n
+    return sum(len(chunk) for _, chunk in plotting.record_figures(records))

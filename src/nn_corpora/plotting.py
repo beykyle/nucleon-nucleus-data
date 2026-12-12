@@ -175,3 +175,77 @@ def check_uncertainties(result, floor: float = 0.0) -> list[str]:
                 n = int(np.sum(m.statistical_err < floor))
                 flags.append(f"{m.subentry}: {n} uncertainties below {floor:g}")
     return flags
+
+
+# --------------------------------------------------------------------------------------------------------------------
+# written records (JSON payloads): the one plotter of the curated data (integral notebooks, elm_light report)
+# --------------------------------------------------------------------------------------------------------------------
+
+INTEGRAL_SECTORS = ("neutron_total", "proton_reaction", "proton_reaction_inverse", "proton_reaction_direct")
+
+
+def load_records(path) -> list[dict]:
+    """The records of a data file, or of every file under a directory (``data/<corpus>/<sector>``)."""
+    import json
+    from pathlib import Path
+
+    path = Path(path)
+    files = sorted(path.rglob("*.json")) if path.is_dir() else [path]
+    return [r for f in files for r in json.loads(f.read_text()) if isinstance(r, dict) and "data" in r]
+
+
+def record_figures(records, per_figure: int | None = None):
+    """Yield (figure, payloads): records grouped by corpus, target, sector and projectile, sorted by energy, at most
+    ``per_figure`` a figure (default 40 excitation functions, 12 angular distributions). ``records`` are payload
+    dicts (``load_records``) or ``serialize.Record``. Excitation functions on a log energy axis with a legend;
+    angular cross sections stacked by decades, analysing powers by 2, each labelled with its energy and subentry."""
+    groups: dict = {}
+    for r in records:
+        p = getattr(r, "payload", r)
+        groups.setdefault((p.get("corpus", ""), p["target"], p["sector"], p.get("projectile", "")), []).append(p)
+
+    def order(key):
+        from .serialize import parse_target_symbol
+
+        A, Z = parse_target_symbol(key[1])
+        return (Z, A, key[2], key[3], key[0])
+
+    for key in sorted(groups, key=order):
+        corpus, target, sector, proj = key
+        integral = sector in INTEGRAL_SECTORS
+        L = sorted(groups[key], key=lambda p: (float(p.get("energy") or p["data"]["x"][0]), p["EXFORAccessionNumber"]))
+        per = per_figure or (40 if integral else 12)
+        for start in range(0, len(L), per):
+            chunk = L[start:start + per]
+            fig, ax = plt.subplots(figsize=(8, 4.5) if integral else (7, 9))
+            for k, p in enumerate(chunk):
+                x, y, e = (np.asarray(p["data"][c], dtype=float) for c in ("x", "y", "y_err"))
+                if integral:
+                    ex = p.get("exfor") or {}
+                    ax.errorbar(x, y, e, fmt=".", ms=2, lw=0.5,
+                                label=f"{p['EXFORAccessionNumber']}{'#' + p['pointer'] if p.get('pointer') else ''} "
+                                      f"{ex.get('author', '')} {ex.get('year', '')}".strip())
+                elif sector.endswith("_ay"):
+                    ax.errorbar(x, y - 2 * k, e, fmt=".", ms=3, lw=0.8)
+                    ax.annotate(f"{p['energy']:g} {p['EXFORAccessionNumber']}", (x[-1], y[-1] - 2 * k), fontsize=6)
+                else:
+                    s = 10.0 ** (-k)
+                    ax.errorbar(x, y * s, e * s, fmt=".", ms=3, lw=0.6)
+                    ax.annotate(f"{p['energy']:g} MeV {p['EXFORAccessionNumber']}", (x[-1], y[-1] * s), fontsize=6)
+            if integral:
+                ax.set_xscale("log")
+                ax.set_xlabel("lab energy (MeV)")
+                ax.set_ylabel(f"cross section ({chunk[0].get('y_units', 'b')})")
+                if len(chunk) <= 40:
+                    ax.legend(fontsize=5, ncol=2)
+            else:
+                ax.set_xlabel(r"$\theta_{cm}$ (deg)")
+                if not sector.endswith("_ay"):
+                    ax.set_yscale("log")
+                    ax.set_ylabel("cross section, offset by decades")
+                else:
+                    ax.set_ylabel("analysing power, offset by 2")
+            part = f", {start + 1}-{start + len(chunk)} of {len(L)}" if len(L) > per else f", {len(L)} data sets"
+            ax.set_title(f"{corpus}: {proj} {sector} on {target}{part}")
+            fig.tight_layout()
+            yield fig, chunk
