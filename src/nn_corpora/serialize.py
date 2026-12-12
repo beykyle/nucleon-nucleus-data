@@ -120,6 +120,11 @@ def to_record(
     frame: pd.DataFrame = measurement.to_dataframe(citation)
     # the values as computed (F1: no 10-decimal rounding; pandas to_json rounded them), NaN written as null
     payload = _plain(frame.to_dict(orient="records")[0])
+    # the record's energy stays at 10 decimals (EXFOR's 2.3 MeV, not 2.3000000000000003 from 2300 keV): registers,
+    # drop lists and the TALYS tables find a record by its energy; the Read step keeps the parsed E where it differs
+    for k in ("energy", "energy_err"):
+        if isinstance(payload.get(k), float):
+            payload[k] = round(payload[k], 10)
 
     payload["corpus"] = corpus
     payload["sector"] = sector
