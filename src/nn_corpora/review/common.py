@@ -22,18 +22,18 @@ SECTORS = ANGULAR_SECTORS[:1] + ANGULAR_SECTORS[2:] + ("neutron_total", "proton_
                                                          "elastic_diff_xs_direct", "proton_reaction_direct")
 
 #: qualitative colours assigned to data sets in a fixed order per target (``Palette``), never cycled within a figure:
-#: matplotlib's tab10, then the dark and light halves of tab20b / tab20c (60 distinguishable colours); a target with
-#: more sets takes evenly spaced colours of a perceptual map, interleaved so neighbours in the order differ
+#: matplotlib's tab10, then 22 further hand-picked colours distinct from it and from each other; a group with more sets
+#: takes evenly spaced colours of a perceptual map, interleaved so neighbours in the order differ
+_EXTRA = ["#000000", "#e6194b", "#3cb44b", "#b8860b", "#4363d8", "#f58231", "#911eb4", "#42d4f4", "#f032e6",
+          "#bfef45", "#469990", "#9a6324", "#800000", "#808000", "#000075", "#708090", "#cd5c5c", "#6a5acd",
+          "#a9a9a9", "#556b2f", "#20b2aa", "#ff1493"]
+
+
 def _base_colours() -> list:
     from matplotlib import colormaps
+    from matplotlib.colors import to_hex
 
-    t10 = [colormaps["tab10"](i) for i in range(10)]
-    b, c = colormaps["tab20b"], colormaps["tab20c"]
-    dark = [b(i) for i in range(0, 20, 4)] + [c(i) for i in range(0, 16, 4)] + [b(i) for i in range(1, 20, 4)] + \
-        [c(i) for i in range(1, 16, 4)]
-    light = [b(i) for i in range(2, 20, 4)] + [c(i) for i in range(2, 16, 4)] + [b(i) for i in range(3, 20, 4)] + \
-        [c(i) for i in range(3, 16, 4)] + [colormaps["tab20"](i) for i in range(1, 20, 2)]
-    return t10 + dark + light
+    return [to_hex(colormaps["tab10"](i)) for i in range(10)] + _EXTRA
 
 
 def corpus_files(corpus: str, data: Path = DATA) -> dict[str, list[Path]]:

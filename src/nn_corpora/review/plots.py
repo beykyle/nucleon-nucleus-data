@@ -15,6 +15,7 @@ legends name sets by subentry, first author and year; colours fixed per data set
 """
 from __future__ import annotations
 
+import textwrap
 from dataclasses import dataclass
 
 import numpy as np
@@ -24,6 +25,9 @@ from .common import (Palette, arrays, energy_of, is_open, observable, set_key, s
                      stem_label)
 
 SLOT_MEV = 1.0
+#: at most this many sets share a slot: where energies are dense (light nuclei below a few MeV: a set every few keV)
+#: a 1 MeV slot would hold hundreds; the slot then closes early and the next energies start a new one
+MAX_PER_SLOT = 6
 SLOTS_PER_FIGURE = 10
 MARKERS = ("o", "s", "^", "v", "D", "<", ">", "p", "h", "*")
 KD_STYLE = dict(color="0.55", lw=1.2, zorder=1)
@@ -49,13 +53,14 @@ class Slot:
         return f"{self.lo:g} MeV" if self.hi - self.lo < 1e-9 else f"{self.lo:g}–{self.hi:g} MeV"
 
 
-def energy_slots(records, tol: float = SLOT_MEV) -> list[Slot]:
-    """Records sorted by energy into slots: a slot holds the sets within ``tol`` MeV of its lowest energy."""
+def energy_slots(records, tol: float = SLOT_MEV, max_per_slot: int = MAX_PER_SLOT) -> list[Slot]:
+    """Records sorted by energy into slots: a slot holds the sets within ``tol`` MeV of its lowest energy, at most
+    ``max_per_slot`` of them."""
     recs = sorted(records, key=lambda r: (energy_of(r) or 0.0, set_key(r)))
     slots: list[list] = []
     for r in recs:
         e = energy_of(r) or 0.0
-        if slots and e - (energy_of(slots[-1][0]) or 0.0) <= tol + 1e-9:
+        if slots and e - (energy_of(slots[-1][0]) or 0.0) <= tol + 1e-9 and len(slots[-1]) < max_per_slot:
             slots[-1].append(r)
         else:
             slots.append([r])
@@ -240,16 +245,17 @@ def integral_figure(stem: str, sector: str, records: list[dict], palette: Palett
     q = r"$\sigma_{\rm tot}$" if proj == "neutron" else r"$\sigma_{\rm R}$"
     fig, ax = plt.subplots(figsize=(22, 8))
     xmin, xmax = np.inf, 0.0
-    for r in sorted(records, key=lambda r: (set_key(r))):
+    # large sets first (underneath), small ones on top with larger markers so single points stay visible
+    for k, r in enumerate(sorted(records, key=lambda r: (-len(r["data"]["x"]), set_key(r)))):
         x, y, e = arrays(r)
         if x.size == 0:
             continue
         xmin, xmax = min(xmin, x[x > 0].min() if (x > 0).any() else xmin), max(xmax, x.max())
         col = palette.of(r)
-        many = x.size > 300
-        ax.errorbar(x, y, e, ls="none", ms=2.5 if many else 4, lw=0.5 if many else 0.8, elinewidth=0.4 if many else 0.8,
-                    zorder=3, label=_legend_label(r, False) + f" [{x.size} pt]",
-                    **_marker_kw(r, col, "o" if not is_open(r) else "o"))
+        many, few = x.size > 300, x.size <= 5
+        ax.errorbar(x, y, e, ls="none", ms=2.5 if many else (7 if few else 4), lw=0.5 if many else 0.8,
+                    elinewidth=0.4 if many else 0.8, zorder=3 + k, label=_legend_label(r, False) + f" [{x.size} pt]",
+                    **_marker_kw(r, col, "D" if few else "o"))
     if kd and np.isfinite(xmin):
         A, _ = stem_AZ(stem)
         k = kd_integral(stem, proj, compute_kd)
@@ -499,7 +505,7 @@ def sigma_tot_figure(rec: dict, stem: str, colour, tf: TargetFluct | None = None
         if b <= xlo or a >= xhi or b <= a:
             continue
         ax.axvspan(max(a, xlo), min(b, xhi), color=shades[k % len(shades)], alpha=0.55, zorder=0, lw=0,
-                   label=_short(why, 110))
+                   label=textwrap.fill(_short(why, 240), 80))
     av = sigma_tot_averages(rec, tf, compute)
     if av is not None and av["E"].size:
         ax.errorbar(av["E"], av["A"], av["total"], ls="none", marker="D", ms=5, color=colour, lw=1.0, capsize=2,

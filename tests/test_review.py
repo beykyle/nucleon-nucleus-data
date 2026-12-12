@@ -194,3 +194,10 @@ def test_tooling_does_not_write_data():
     after = {p: p.stat().st_mtime_ns for p in (DATA / "elm" / "neutron_total").glob("*.json")}
     assert before == after
     json.loads((DATA / "elm" / "manifest.json").read_text())
+
+
+def test_dense_energies_cap_the_slot():
+    recs = [_rec(1.0 + 0.01 * i, f"X{i:04d}002") for i in range(20)]
+    slots = P.energy_slots(recs)
+    assert [len(s.records) for s in slots] == [6, 6, 6, 2]
+    assert all(s.hi - s.lo <= 1.0 for s in slots)
