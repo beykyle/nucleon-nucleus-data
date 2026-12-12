@@ -81,7 +81,7 @@ def test_apply_subtracts_and_inflates_errors(tmp_path, monkeypatch):
     assert measured.y == pytest.approx([0.020, 0.030])
     assert measured.y_err == pytest.approx([0.001, 0.001]) and out["compound_uncertainty"] == 0.3
     assert not {"y_measured", "compound_elastic", "y_err_before_compound"} & set(out)  # schema v2
-    assert whole["schema_version"] == 2 and whole["notes"] == []
+    assert "schema_version" not in whole and whole["notes"] == []
     # the model fraction uses TALYS's elastic (20, 30 mb/sr), not the measured values
     assert out["talys_model"] == pytest.approx([0.020, 0.030])
     assert out["ce_fraction_model"] == pytest.approx([0.5, 0.4])

@@ -199,20 +199,21 @@ def write_sector(
 COMPACT_SECTORS = {"neutron_total", "proton_reaction", "proton_reaction_inverse"}
 
 
-#: the record schema written (docs/RECORD_SCHEMA.md); 2 since the chain replaced the fields that copied it
+#: the record schema written (docs/RECORD_SCHEMA.md); 2 since the chain replaced the fields that copied it. Stated in
+#: each corpus's manifest, not in the records
 SCHEMA_VERSION = 2
 
 
 def dumps_records(payloads: list[dict], sector: str) -> str:
     """The text of a data file: the records indented as ``json.dumps(indent=4)`` (lists of numbers on one line in
     ``COMPACT_SECTORS``), each step of a record's ``chain`` on one line, the Read's arguments the record holds left out
-    (``chain.slim_reads``; ``chain.chain_of`` puts them back). Every record gets ``schema_version`` (first key)."""
+    (``chain.slim_reads``; ``chain.chain_of`` puts them back)."""
     from .chain import slim_reads
 
     steps: list[str] = []
 
     def mark(p):
-        p = {"schema_version": SCHEMA_VERSION, **{k: v for k, v in p.items() if k != "schema_version"}}
+        p = {k: v for k, v in p.items() if k != "schema_version"}
         if "chain" not in p:
             return p
         keys = []
@@ -260,7 +261,7 @@ def write_manifest(
     path = data_dir / corpus / "manifest.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(
-        {"corpus": corpus, "provenance": provenance, "sectors": sectors},
+        {"corpus": corpus, "schema_version": SCHEMA_VERSION, "provenance": provenance, "sectors": sectors},
         indent=4, sort_keys=True) + "\n")
     return path
 

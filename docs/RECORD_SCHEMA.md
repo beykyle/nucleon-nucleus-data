@@ -55,7 +55,8 @@ of a written chain is one line of the file, and a `read` step leaves out the arg
 
 ## Schema version 2 (every corpus)
 
-Every record starts with `"schema_version": 2` (`serialize.SCHEMA_VERSION`). Version 2 drops the fields that copied
+Each corpus's `manifest.json` states `"schema_version": 2` (`serialize.SCHEMA_VERSION`); the records do not carry it.
+Version 2 drops the fields that copied
 what the chain holds; read them through `nn_corpora.chain` (or `nn_corpora.annotate`):
 
 | v1 field | v2: read with |

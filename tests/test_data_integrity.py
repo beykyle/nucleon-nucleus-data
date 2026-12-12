@@ -225,6 +225,7 @@ class TestCoverage:
 def test_manifests_record_provenance():
     for manifest_path in DATA_DIR.glob("*/manifest.json"):
         manifest = json.loads(manifest_path.read_text())
+        assert manifest["schema_version"] == serialize.SCHEMA_VERSION
         assert manifest["provenance"]["exfor_database"].startswith("X4-")
         assert manifest["provenance"]["exfor_tools_version"]
         assert manifest["sectors"]
