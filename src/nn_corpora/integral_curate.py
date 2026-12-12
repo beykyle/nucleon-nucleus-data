@@ -36,7 +36,7 @@ from pathlib import Path
 import numpy as np
 
 from . import decisions as D
-from . import author_errors, errors, serialize, spec, x4text
+from . import errors, serialize, spec, x4text
 from . import composition as C
 from .composition import natural_abundances, natural_source
 from .chain import Chain, Combine, Drop, ErrorAdd, ErrorSet, Frame, Norm, Points, Read, Sort, Window
@@ -593,7 +593,7 @@ def apply_exclusions(result: IntegralResult) -> None:
         if why is None and s.kinematics == "forward":
             why = D.excluded_target(s.nucleus)
         if why is None:  # review F: EXFOR errors and EXFOR STATUS SPSDD, before any selection sees the set
-            why = author_errors.drop_reason(s.subentry, D.TEST_CORPUS if s.kinematics == "inverse" else D.corpus_of(s.nucleus))
+            why = D.drop_reason(s.subentry, D.TEST_CORPUS if s.kinematics == "inverse" else D.corpus_of(s.nucleus))
         if why is not None:
             result.excluded.append(f"{s.key} ({_label(s.nucleus)}): {why}")
         else:

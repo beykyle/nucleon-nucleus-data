@@ -20,7 +20,7 @@ import numpy as np
 from exfor_tools import curate as exfor_curate
 from exfor_tools.reaction import Reaction
 
-from . import author_errors, elm, errors, munge, retrieve, serialize, spec, x4text
+from . import author_errors, decisions, elm, errors, munge, retrieve, serialize, spec, x4text
 from .chain import Chain, Combine, ErrorSet, Scale, apply_to_measurement, measurement_points, stamp
 
 
@@ -94,7 +94,7 @@ def _query_screened(reaction, quantities, settings, vocal):
             for entries in out.data.values():  # ExforEntry (reattempt_parse) does not take disclude
                 entries.settings.pop("disclude", None)
                 for entry in (*entries.entries.values(), *entries.failed_parses.values()):
-                    stamp(entry, entries.settings)
+                    stamp(entry, entries.settings, evaluated=True)
             out.settings = dict(settings)
             return out
         except Exception as e:  # noqa: BLE001 - exfor_tools re-raises "Error while parsing Entry: <entry>"
@@ -147,7 +147,7 @@ def readd_entry(data: dict, target: tuple[int, int], entry_id: str, result: ElmS
     kwargs.update(parsing_kwargs=parsing_kwargs or {},
                   filter_kwargs={"min_num_pts": 1, "allow_cos": True, "filter_lab_angle": False})
     entry = ExforEntry(entry=entry_id, reaction=reaction, quantity="dXS/dA", **kwargs)
-    stamp(entry, kwargs)
+    stamp(entry, kwargs, evaluated=True)
     if not entry.measurements:
         result.dropped.append(f"{entry_id}: re-add produced no measurements")
         return
@@ -178,7 +178,7 @@ def reparse(entries, entry_id: str, parsing_kwargs: dict) -> bool:
     entries.reattempt_parse(entry_id, parsing_kwargs)
     if entry_id not in entries.entries:
         return False
-    stamp(entries.entries[entry_id], {**entries.settings, "parsing_kwargs": parsing_kwargs})
+    stamp(entries.entries[entry_id], {**entries.settings, "parsing_kwargs": parsing_kwargs}, evaluated=True)
     return True
 
 
@@ -292,7 +292,7 @@ def finalize(data: dict, sector: str, projectile: str, result: ElmSectorResult,
                 for measurement in list(entry.measurements):
                     proj = spec.PROJECTILES[projectile]
                     # ELM stores charged-projectile elastic data as a ratio to Rutherford, as the other corpora here
-                    why = (author_errors.drop_reason(str(measurement.subentry), corpus)
+                    why = (decisions.drop_reason(str(measurement.subentry), corpus)
                            or munge.convert(measurement, target, proj, min_points=min_points,
                                             channel=channel_kwargs(sector, target, measurement),
                                             ratio=sector == "elastic_diff_xs" and proj[1] > 0,
@@ -304,10 +304,10 @@ def finalize(data: dict, sector: str, projectile: str, result: ElmSectorResult,
                     # ELM queries EXFOR directly rather than row by row, so the
                     # quasi-elastic flag is applied here rather than in retrieve.
                     _flag_summed_scattering(measurement, entry_id)
-                    result.records.append(serialize.to_record(
-                        measurement, corpus=corpus, sector=sector,
-                        projectile=projectile, target=target, citation=citation,
-                    ))
+                    rec = serialize.to_record(measurement, corpus=corpus, sector=sector, projectile=projectile,
+                                              target=target, citation=citation)
+                    author_errors.curate(rec.payload, getattr(measurement, "author_blank", None))
+                    result.records.append(rec)
                 # cite only entries that still contribute data
                 if entry.measurements and entry_id not in result.bibtex:
                     try:
@@ -428,6 +428,8 @@ def merge_pointer_sets(entry, result: ElmSectorResult) -> None:
         first = ms[0]
         merged = Combine.merge([measurement_points(m) for m in ms])
         first.x, first.x_err, first.y, first.statistical_err = merged.x, merged.aligned["x_err"], merged.y, merged.y_err
+        if "author_blank" in merged.aligned:
+            first.author_blank = merged.aligned["author_blank"]
         first.rows = int(merged.n)
         first.chain = Chain([Combine(how="merge", inputs=[m.chain.to_json() for m in ms],
                                      reason="pointers of one subentry that are one measurement")])

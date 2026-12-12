@@ -94,13 +94,13 @@ def test_written_data_hold_no_rotor_in_elm():
 def test_new_targets_curation_1211():
     """Kyle 12-11 (rotor rule round): E1667 keeps the 2008 author tables; C0132008 recorded for D-6; 148Sm 40302010 a
     reviewed exclusion; 44Ca E_low from the averaging method; Bane O0440002/004 reader-only, dropped."""
-    from nn_corpora import author_errors, elm
+    from nn_corpora import elm
 
     assert set(elm.SUBENTRY_DROPS) == {"E1667015", "E1667016", "E1667017"} and not hasattr(elm, "MEASUREMENT_DROPS")
     assert any(r[1] == "C0132008" and r[3] == "add_candidate" and r[4] == 0.0 for r in D.PN_HIGH_ENERGY)
     assert D.ISOTOPE_CODED["40302010"]["action"] == "exclude"
     assert D.E_LOW_TABLE[(44, 20)][0] == 2.94
-    assert {"O0440002", "O0440004"} <= author_errors.DROP_FLAGGED
+    assert {"O0440002", "O0440004"} <= D.DROP_FLAGGED
 
 
 def test_new_targets_written_1211():

@@ -155,8 +155,10 @@ def build_sector(
     vocal: bool = False,
     min_num_pts: int = 1,
     allow_substitution: bool = True,
+    evaluated: bool = False,
 ) -> SectorData:
-    """Retrieve every data set a corpus-sector's table asks for.
+    """Retrieve every data set a corpus-sector's table asks for (``evaluated``: read with the authors' error columns,
+    ``author_errors.read``, for the corpus's evaluated copy).
 
     Rows are grouped by (target, entry); each group becomes one or more ``ExforEntry``
     queries, split when its subentries need different uncertainty columns. Measurements
@@ -184,7 +186,7 @@ def build_sector(
 
     for (target, entry), group in sorted(by_group.items(), key=lambda kv: kv[0][1]):
         _retrieve_group(data, target, entry, group, vocal=vocal, min_num_pts=min_num_pts,
-                        allow_substitution=allow_substitution)
+                        allow_substitution=allow_substitution, evaluated=evaluated)
 
     return data
 
@@ -198,6 +200,7 @@ def _retrieve_group(
     vocal: bool,
     min_num_pts: int,
     allow_substitution: bool = True,
+    evaluated: bool = False,
 ) -> None:
     projectile = group[0].projectile_AZ
     reaction = Reaction(target=target, projectile=projectile, process=data.process)
@@ -246,11 +249,12 @@ def _retrieve_group(
                 "filter_kwargs": {"min_num_pts": min_num_pts, "allow_cos": True, "filter_lab_angle": False},
             }
             try:
-                retrieved.append(ExforEntry(entry=entry, reaction=reaction, quantity=quantity, vocal=vocal,
-                                            **settings))
-                stamp(retrieved[-1], settings)
+                found = ExforEntry(entry=entry, reaction=reaction, quantity=quantity, vocal=vocal, **settings)
             except Exception as exc:  # noqa: BLE001 - reported, not raised
                 failures.append(f"{quantity}: {type(exc).__name__}: {exc}")
+                continue
+            stamp(found, settings, evaluated)
+            retrieved.append(found)
 
         if not retrieved:
             for row in plan_rows:

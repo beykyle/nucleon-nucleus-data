@@ -9,7 +9,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 
-from . import munge, report, retrieve, serialize
+from . import author_errors, decisions, munge, report, retrieve, serialize
 from .spec import SECTORS, load_sector
 
 #: Sectors whose data are stored as a ratio to Rutherford, whatever EXFOR reports.
@@ -26,6 +26,8 @@ class SectorResult:
     """A curated corpus-sector."""
 
     data: retrieve.SectorData
+    #: the corpus written: the spec's, or its evaluated copy (``author_errors.EVALUATED``)
+    name: str = ""
     records: list[serialize.Record] = field(default_factory=list)
     #: (spec row, subentry, reason) for measurements retrieved but dropped in cleaning
     dropped: list[tuple] = field(default_factory=list)
@@ -33,7 +35,7 @@ class SectorResult:
 
     @property
     def corpus(self) -> str:
-        return self.data.corpus
+        return self.name or self.data.corpus
 
     @property
     def sector(self) -> str:
@@ -64,34 +66,51 @@ def curate(
     min_num_pts: int = 1,
     min_points_per_distribution: int = 3,
     default_norm_err: float = munge.DEFAULT_SYSTEMATIC_NORM_ERR,
+    evaluated: bool = False,
+    keep: set | None = None,
 ) -> SectorResult:
-    """Retrieve and clean one corpus-sector. Does not write anything to disk."""
+    """Retrieve and clean one corpus-sector. Does not write anything to disk. ``evaluated``: its evaluated copy
+    (``author_errors.EVALUATED``): the same spec rows, read with the authors' error columns, the papers' values as
+    curate steps (``author_errors.read`` / ``curate``) and the evaluated corpora's drops (``decisions.drop_reason``).
+    ``keep``: the (subentry, energy) of the static corpus's records; the evaluated copy holds no other (a set the
+    static corpus drops, e.g. for a blank error the authors' column fills, stays out)."""
     data = retrieve.build_sector(load_sector(corpus, sector), vocal=vocal,
-                                 min_num_pts=min_num_pts)
-    result = SectorResult(data=data)
+                                 min_num_pts=min_num_pts, evaluated=evaluated)
+    name = author_errors.EVALUATED[corpus] if evaluated else corpus
+    result = SectorResult(data=data, name=name)
     result.applied_overrides = retrieve.apply_overrides(data)
 
     for entry_id, measurements in data.measurements.items():
         exfor_entry = data.entries[entry_id]
         citation = exfor_entry.meta.citation() if exfor_entry.meta is not None else ""
-        keep = []
+        kept = []
         for measurement in measurements:
-            why = _munge_one(measurement, sector, default_norm_err,
-                             min_points_per_distribution)
+            why = (decisions.drop_reason(str(measurement.subentry), name)
+                   or _munge_one(measurement, sector, default_norm_err, min_points_per_distribution))
+            if why is None and keep is not None and record_key(measurement) not in keep:
+                why = f"not in the static {corpus} corpus (the evaluated copy holds only its records)"
             if why is not None:
                 result.dropped.append((measurement.spec_row, measurement.subentry, why))
                 continue
-            keep.append(measurement)
-            result.records.append(serialize.to_record(
-                measurement,
-                corpus=corpus, sector=sector,
-                projectile=measurement.spec_row.projectile,
-                target=getattr(measurement, "target", measurement.spec_row.target),
-                citation=citation,
-            ))
-        data.measurements[entry_id] = keep
+            kept.append(measurement)
+            rec = serialize.to_record(measurement, corpus=name, sector=sector,
+                                      projectile=measurement.spec_row.projectile,
+                                      target=getattr(measurement, "target", measurement.spec_row.target),
+                                      citation=citation)
+            if evaluated:
+                rec.payload["notes"].append(f"derived from the {corpus} corpus")
+                author_errors.curate(rec.payload, getattr(measurement, "author_blank", None))
+            result.records.append(rec)
+        data.measurements[entry_id] = kept
 
     return result
+
+
+def record_key(measurement) -> tuple:
+    """(subentry, incident energy to 9 decimals) of a measurement, or of a written record's payload."""
+    if isinstance(measurement, dict):
+        return str(measurement["EXFORAccessionNumber"]), round(float(measurement.get("energy") or 0.0), 9)
+    return str(measurement.subentry), round(float(getattr(measurement, "Einc", 0.0) or 0.0), 9)
 
 
 def _munge_one(measurement, sector: str, default_norm_err: float,

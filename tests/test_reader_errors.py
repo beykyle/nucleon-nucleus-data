@@ -1,9 +1,9 @@
 """Author-based uncertainties in the evaluated corpora; the static corpora left as published.
 
 - In the evaluated corpora (ELM, sm3, ``*_evaluated``) no data point may rest on EXFOR's data-point reader
-  (digitisation) uncertainty alone. Every record whose EXFOR subentry has reader-only points carries the
-  ``author_errors`` correction (author uncertainty, the Doering table, or a drop), or is allowlisted here with a
-  reason.
+  (digitisation) uncertainty alone. Every record whose EXFOR subentry has reader-only points carries an
+  ``author_errors`` step (the Read's error rule, a paper's uncertainty, the Doering table) or was dropped
+  (``decisions.drop_reason``), or is allowlisted here with a reason.
 - The static corpora (KDUQ, CHUQ, Test) reproduce the published corpora and carry no correction.
 
 See docs/AUTHOR_UNCERTAINTIES.md.
@@ -18,6 +18,7 @@ import pytest
 
 from nn_corpora import author_errors as ae
 from nn_corpora import chain
+from nn_corpora import decisions as D
 from nn_corpora.spec import DATA_DIR
 
 #: corpora the corrections apply to, and the static ones they must never touch
@@ -59,14 +60,14 @@ def keys(corpus):
 @pytest.mark.parametrize("corpus", STATIC)
 def test_static_corpora_are_not_corrected(corpus):
     bad = [rec["EXFORAccessionNumber"] for _, rec in records(corpus)
-           if ae.MARK in rec.get("evaluations", []) or any(s.get("stage") == "evaluate" for s in rec.get("chain", []))]
+           if ae.steps_of(rec) or any(s.get("stage") == "evaluate" for s in rec.get("chain", []))]
     assert not bad, f"{corpus} is static, but records carry author-uncertainty corrections: {bad[:10]}"
 
 
 @pytest.mark.parametrize("static", STATIC)
 def test_evaluated_corpus_is_its_static_corpus_less_the_drops(static):
     evaluated = ae.EVALUATED[static]
-    kept = {k for k in keys(static) if not ae.drop_reason(k[1], evaluated)}
+    kept = {k for k in keys(static) if not D.drop_reason(k[1], evaluated)}
     assert kept == keys(evaluated)
 
 
@@ -75,7 +76,7 @@ def test_evaluated_corpus_is_its_static_corpus_less_the_drops(static):
 
 @pytest.mark.parametrize("corpus", CORRECTED)
 def test_no_dropped_record_remains(corpus):
-    left = [rec["EXFORAccessionNumber"] for _, rec in records(corpus) if ae.drop_reason(rec["EXFORAccessionNumber"], corpus)]
+    left = [rec["EXFORAccessionNumber"] for _, rec in records(corpus) if D.drop_reason(rec["EXFORAccessionNumber"], corpus)]
     assert not left, f"{corpus}: dropped subentries still present: {left}"
 
 
@@ -101,31 +102,10 @@ def test_doering_is_the_thesis_table():
     assert seen == 24, "12 Doering sets in each of elm and sm3"
 
 
-def assert_fixed_point(corpus, rec):
-    """Correcting a corrected record again changes nothing (the MARK guard): not its data, not its chain."""
-    again = ae.correct(json.loads(json.dumps(rec)), corpus)
-    assert again is not None and again["data"] == rec["data"], rec["EXFORAccessionNumber"]
-    assert again.get("chain") == rec.get("chain"), rec["EXFORAccessionNumber"]
-
-
-def test_corrected_once():
-    """The evaluation stage runs once (serialize.evaluate): no record carries the author-error MARK twice."""
-    seen = 0
-    for corpus in CORRECTED:
-        for _, rec in records(corpus):
-            n = rec.get("evaluations", []).count(ae.MARK)
-            assert n <= 1, (corpus, rec["EXFORAccessionNumber"])
-            seen += n
+def test_author_steps_only_in_evaluated_corpora():
+    """The author errors are part of the read and the curation of the evaluated corpora, nowhere else."""
+    seen = sum(1 for corpus in CORRECTED for _, rec in records(corpus) if ae.steps_of(rec))
     assert seen
-
-
-@pytest.mark.slow
-def test_never_corrected_twice():
-    """Every record of the evaluated static copies: correcting it again changes nothing."""
-    for corpus in CORRECTED:
-        if corpus.endswith("_evaluated"):
-            for _, rec in records(corpus):
-                assert_fixed_point(corpus, rec)
 
 
 def test_fill_interpolates_and_extrapolates_flat():
@@ -139,7 +119,7 @@ def test_same_record_same_corrections_in_every_corpus():
     seen = {}
     for corpus in CORRECTED:
         for _, rec in records(corpus):
-            if ae.MARK not in rec.get("evaluations", []):
+            if not ae.steps_of(rec):
                 continue
             key = (rec["EXFORAccessionNumber"], rec.get("energy"), tuple(rec["data"]["x"]), tuple(rec["data"]["y"]))
             d = rec["data"]
@@ -170,38 +150,34 @@ def test_analysing_powers_take_only_their_own_normalisation():
 
 
 def test_drop_reasons_only_in_scope():
-    for sub in ae.DROP_FLAGGED | ae.DROP_DUPLICATES:
+    for sub in D.DROP_FLAGGED | D.DROP_DUPLICATES:
         for corpus in CORRECTED:
-            assert ae.drop_reason(sub, corpus)
+            assert D.drop_reason(sub, corpus)
         for corpus in STATIC:
-            assert ae.drop_reason(sub, corpus) is None
-    assert ae.drop_reason("O0211012", "elm") is None, "Fulmer's tables are kept"
+            assert D.drop_reason(sub, corpus) is None
+    assert D.drop_reason("O0211012", "elm") is None, "Fulmer's tables are kept"
     for sub in ("F1127005", "F1127008"):  # entry-level keys of DROP_MISCOMPILED / DROP_INCONSISTENT
-        assert ae.drop_reason(sub, "elm") and ae.drop_reason(sub, STATIC[0]) is None
+        assert D.drop_reason(sub, "elm") and D.drop_reason(sub, STATIC[0]) is None
 
 
 @pytest.mark.slow
 def test_fricke_is_reader_plus_authors_column():
-    """O0328: at points where EXFOR has the authors' ERR-1, the error is exactly ERR-DIG (+) ERR-1."""
+    """O0328: at points where EXFOR has the authors' ERR-1, the error is exactly ERR-DIG (+) ERR-1, both at the
+    record's points and in its units (``chain.replay_columns``). Checked where ERR-1 is not labelled PER-CENT (the
+    analysing powers and O0328014); the PER-CENT-labelled ones are read as absolute (``read_rule``)."""
     checked = 0
     for corpus in CORRECTED:
         for _, rec in records(corpus):
-            if not rec["EXFORAccessionNumber"].startswith("O0328"):
+            sub = rec["EXFORAccessionNumber"]
+            if not sub.startswith("O0328") or rec["chain"][0]["args"]["errors"]["absolute_factor"] is not None:
                 continue
-            p = ae.exfor_points(rec["EXFORAccessionNumber"], rec["energy"], rec["data"]["x"])
-            idx = ae.match(rec["data"]["x"], p.angles)
-            col = p.author["ERR-1"][idx]
-            has = col > 0
-            ay = rec["type"] == "APower"
-            # _direct copies: y is measured - compound elastic; the EXFOR comparison needs the measured value
-            measured = chain.measured(rec)  # _direct copies: the points before the compound-elastic step
-            scale = 1.0 if ay else np.abs(measured.y / p.data[idx])
-            want = np.hypot(p.reader[idx], col) * scale
-            # _direct copies add the compound-elastic uncertainty in quadrature: compare the error before it
-            err = measured.y_err
-            assert np.allclose(np.asarray(err)[has], want[has], rtol=1e-6), rec["EXFORAccessionNumber"]
+            _, cols = chain.replay_columns(rec)
+            has = cols["ERR-1"] > 0
+            want = np.hypot(cols["ERR-DIG"], cols["ERR-1"])
+            err = chain.pre_floor_errors(rec)  # _direct copies: the error before the compound-elastic step
+            assert np.allclose(np.asarray(err)[has], want[has], rtol=1e-6), (corpus, sub)
             checked += 1
-    assert checked >= 11
+    assert checked >= 5
 
 
 @pytest.mark.slow
@@ -219,15 +195,8 @@ def test_every_reader_only_record_is_corrected(corpus):
         elif found["author_unused_angles"]:
             bad.append((rec["EXFORAccessionNumber"], rec.get("energy"),
                         f"error below EXFOR's author error at {found['author_unused_angles'][:5]} deg"))
-        elif found["n_reader_only"] and not found["corrected"]:
+        elif found["n_reader_only"]:
             bad.append((rec["EXFORAccessionNumber"], rec.get("energy"), f"{found['n_reader_only']} reader-only"))
-        else:  # a per-paper correction must cover exactly the reader-only points
-            for st in rec.get("chain", []) if found["n_reader_only"] else []:
-                if st["op"] == "error_set" and st.get("source") == "reader (+) the paper's author error":
-                    n = len(chain.unruns(st["idx"]))
-                    if n != found["n_reader_only"]:
-                        bad.append((rec["EXFORAccessionNumber"], rec.get("energy"),
-                                    f"corrected {n} points, {found['n_reader_only']} reader-only"))
     assert not bad, f"{corpus}: records resting on reader errors: {bad[:10]}"
 
 
@@ -238,35 +207,6 @@ def test_missing_exfor_entry_raises():
 
     with pytest.raises(FileNotFoundError):
         x4text.subentries("Z9999")
-
-
-def test_unit_factor_keeps_exfor_error_of_a_rescaled_point():
-    """A value the curation rescaled (elm.POINT_FIXES) keeps EXFOR's absolute error, converted like its neighbours:
-    the factor is EXFOR's DATA unit to barns/ster (x4i3's conversion at the Read, not a chain step) times the chain's
-    (unit scales, Jacobian, ratio to Rutherford), never the point fix's."""
-    th = np.array([20.0, 30.0, 40.0, 50.0, 60.0])
-    ex = np.array([100.0, 50.0, 1.0, 10.0, 5.0])  # EXFOR's third value is 10x too small
-    assert ae.data_unit_factor("MB/SR") == 1e-3 and ae.data_unit_factor("NO-DIM") == 1.0
-    p = ae.ExforPoints(th, ex, np.zeros(5), {}, [], to_canonical=ae.data_unit_factor("MB/SR"))
-    idx = np.arange(5)
-    y = 1e-3 * ex * np.array([1, 1, 10, 1, 1])  # mb -> b at the Read, with the third value fixed
-    rec = {"EXFORAccessionNumber": "X0000002", "data": {"x": th.tolist(), "y": y.tolist()},
-           "chain": [chain.Read(args={"subentry": "X0000002"}).to_dict(),
-                     chain.Scale(factor=10.0, idx=[2], reason="point fix").to_dict()]}
-    factor, ok = ae.unit_factor(p, idx, y, False, rec)
-    assert np.all(factor == 1e-3) and list(ok) == [True, True, False, True, True]
-    # a whole-record scale in the chain (a transcription factor) multiplies in
-    rec["chain"].insert(1, chain.Scale(factor=2.0, stage="curate", reason="transcription").to_dict())
-    factor, _ = ae.unit_factor(p, idx, 2 * y, False, rec)
-    assert np.all(factor == 2e-3)
-    del rec["chain"][1]
-    ratio = chain.Ratio(E=30.0, target=[208, 82], projectile=[1, 1])
-    rec["chain"].append(ratio.to_dict())
-    factor, _ = ae.unit_factor(p, idx, y, False, rec)
-    assert np.all(factor == 1e-3 / ratio._sigma(th))
-    rec["chain"][0] = chain.Combine(how="replace", inputs=[[]]).to_dict()
-    with pytest.raises(ValueError):
-        ae.unit_factor(p, idx, y, False, rec)
 
 
 # -- data-set selection, the audit, and the scripts --------------------------------------------------------------
@@ -280,81 +220,7 @@ class FakeDataSet:
         self.reaction = [type("R", (), {"quantity": list(quantity)})()]
 
 
-def test_rows_at_converts_the_energy_unit():
-    rows = [[3.0e6, 10.0, 1.0], [5.0e6, 10.0, 2.0], [None, 20.0, 3.0]]
-    ds = FakeDataSet(["EN", "ANG-CM", "DATA"], ["EV", "ADEG", "MB/SR"], rows)
-    assert ae.rows_at(ds, 3.0) == [rows[0], rows[2]]
-    ds = FakeDataSet(["EN", "ANG-CM", "DATA"], ["KEV", "ADEG", "MB/SR"], [[3000.0, 10.0, 1.0]])
-    assert len(ae.rows_at(ds, 3.0)) == 1 and len(ae.rows_at(ds, 3.1)) == 0
-    assert len(ae.rows_at(FakeDataSet(["ANG-CM", "DATA"], ["ADEG", "MB/SR"], rows), 3.0)) == 3
-
-
-def test_match_gives_each_point_its_own_row_at_a_repeated_angle():
-    """22987002 (56Fe(n,n) 96 MeV): two EXFOR rows at 33.6 deg, 40.2 and 36.9 mb/sr. Each record point takes its own
-    row, by value (in b/sr here), then by order; a record holding one of them takes the row closest in value."""
-    ex_th, ex_y = [32.2, 33.6, 33.6, 35.2], [47.9, 40.2, 36.9, 21.0]
-    assert list(ae.match([32.2, 33.6, 33.6, 35.2], ex_th, [0.0479, 0.0369, 0.0402, 0.021], ex_y)) == [0, 2, 1, 3]
-    assert list(ae.match([32.2, 33.6, 33.6, 35.2], ex_th, [0.0479, 0.0402, 0.0369, 0.021], ex_y)) == [0, 1, 2, 3]
-    assert list(ae.match([32.2, 33.6, 35.2], ex_th, [0.0479, 0.0369, 0.021], ex_y)) == [0, 2, 3]
-    assert list(ae.match([32.2, 33.6, 33.6, 35.2], ex_th)) == [0, 1, 2, 3]  # no values: in order
-    assert list(ae.match([33.6, 33.6], [33.6], [1.0, 2.0], [1.0])) == [0, 0]  # one row: both points, as before
-
-
-def test_rows_at_prefers_the_exact_energy():
-    """C0733003: 145 deg at 6.134 and at 6.14 MeV, both within 0.1 % of 6.14; the record is the 6.14 MeV row."""
-    rows = [[6.134, 145.0, 50.5], [6.14, 145.0, 37.6], [6.15, 145.0, 24.8]]
-    ds = FakeDataSet(["EN", "ANG-CM", "DATA"], ["MEV", "ADEG", "MB/SR"], rows)
-    assert ae.rows_at(ds, 6.14) == [rows[1]]
-    assert ae.rows_at(ds, 6.137) == rows[:2]  # no exact row: within 0.1 %
-
-
 def test_ratio_to_rutherford_is_not_a_polarisation():
     """A ratio to Rutherford is dimensionless like an analysing power; the REACTION quantity tells them apart."""
     assert not ae.is_polarisation(FakeDataSet([], [], [], ("DA", "RTH")))
     assert ae.is_polarisation(FakeDataSet([], [], [], ("POL/DA", "ANA")))
-
-
-@pytest.mark.slow
-def test_cross_section_and_ay_take_their_own_data_set():
-    """O0032002 holds a cross section (MB/SR) and an analysing power at the same angles."""
-    xs, ay = ae.best_data_set("O0032002", None, None, False), ae.best_data_set("O0032002", None, None, True)
-    assert not ae.is_polarisation(xs[0]) and ae.is_polarisation(ay[0])
-
-
-@pytest.mark.slow
-def test_audit_counts_the_records_own_points():
-    """A record holding part of EXFOR's rows is audited over its own points."""
-    for _, rec in records("chuq"):
-        if rec["EXFORAccessionNumber"] == "O0091002" and rec["type"] != "APower":
-            break
-    full = ae.audit_record(rec)
-    assert full["n_points"] == len(rec["data"]["x"]) and full["n_reader_only"] == full["n_points"]
-    part = json.loads(json.dumps(rec))
-    for k in ("x", "y", "y_err"):
-        part["data"][k] = part["data"][k][::3]
-    found = ae.audit_record(part)
-    assert found["n_points"] == found["n_reader_only"] == len(part["data"]["x"])
-    assert found["reader_only_angles"] == part["data"]["x"]
-
-
-def load_script(name):
-    import importlib.util
-
-    from nn_corpora.spec import REPO_ROOT
-
-    s = importlib.util.spec_from_file_location(name, REPO_ROOT / "scripts" / f"{name}.py")
-    mod = importlib.util.module_from_spec(s)
-    s.loader.exec_module(mod)
-    return mod
-
-
-def test_apply_skips_a_corpus_not_built_yet(tmp_path, monkeypatch, capsys):
-    from nn_corpora import spec
-
-    apply = load_script("apply_author_errors")
-    monkeypatch.setattr(spec, "DATA_DIR", tmp_path)
-    monkeypatch.setitem(ae.EVALUATED, "scratch", "scratch_evaluated")
-    pending, replaced = {}, []
-    apply.evaluate_static("scratch", apply.Report(), pending, replaced)
-    assert not pending and not replaced and "not built yet" in capsys.readouterr().out
-

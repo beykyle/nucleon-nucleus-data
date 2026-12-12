@@ -27,7 +27,7 @@ class TabulatedCorpus:
 
     Tabulated corpora are static: they are written as their tables and the curation rules give them, and the
     author-uncertainty corrections never touch them. With ``evaluated_copy`` a corrected copy,
-    ``<name>_evaluated``, is built alongside (``scripts/apply_author_errors.py``).
+    ``<name>_evaluated``, is built alongside (``corpus.curate(..., evaluated=True)``).
     """
 
     name: str

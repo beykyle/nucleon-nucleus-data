@@ -3,7 +3,9 @@
 
 For each sector of the corpus (``spec/<name>_<sector>.csv``): validate the table, retrieve and
 clean it (``nn_corpora.corpus.curate``), print the summary and the rows that did not resolve,
-and write it (``nn_corpora.corpus.write``). To plot the written records:
+and write it (``nn_corpora.corpus.write``). A corpus registered with an evaluated copy (``spec.TABULATED``) is then
+built a second time as ``data/<name>_evaluated``: the same rows read and curated with the author errors
+(``corpus.curate(..., evaluated=True)``; not with ``--sector``). To plot the written records:
 ``nn_corpora.plotting.record_figures(plotting.load_records("data/NAME/SECTOR"))``.
 
 The write fails if a spec row does not resolve in EXFOR and is not listed in
@@ -22,13 +24,14 @@ See docs/ADDING_A_CORPUS.md.
 from __future__ import annotations
 
 import argparse
+import shutil
 import sys
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
-from nn_corpora import corpus, report, spec  # noqa: E402
+from nn_corpora import author_errors, corpus, report, spec  # noqa: E402
 
 
 def main() -> None:
@@ -55,7 +58,7 @@ def main() -> None:
     if problems:
         raise SystemExit("spec tables are malformed:\n  " + "\n  ".join(problems))
 
-    unaccounted = 0
+    unaccounted, written = 0, {}
     for sector in sectors:
         print(f"== {a.name}/{sector}", flush=True)
         result = corpus.curate(a.name, sector)
@@ -72,14 +75,24 @@ def main() -> None:
         known = report.load_known_missing()
         unaccounted += len(report.unexpected(result.data, known)) + sum(
             1 for row, _, _ in result.dropped if report.row_key(row) not in known)
+        written[sector] = {corpus.record_key(r.payload) for r in result.records}
         print(f"wrote {len(result.records)} measurements to data/{a.name}/{sector}/\n")
+
+    if spec.TABULATED[a.name].evaluated_copy and not a.sector:
+        # the evaluated copy: the same rows read and curated with the author errors (author_errors), rebuilt whole
+        evaluated = author_errors.EVALUATED[a.name]
+        shutil.rmtree(spec.DATA_DIR / evaluated, ignore_errors=True)
+        for sector in sectors:
+            print(f"== {evaluated}/{sector}", flush=True)
+            result = corpus.curate(a.name, sector, evaluated=True, keep=written[sector])
+            print(result.summary())
+            corpus.write(result, check=False)  # coverage is the static corpus's (above)
+            print(f"wrote {len(result.records)} measurements to data/{evaluated}/{sector}/\n")
 
     steps = []
     if unaccounted:
         steps.append(f"{unaccounted} rows are not yet in spec/known_missing.csv: review them, then "
                      f"uv run python scripts/refresh_known_missing.py --corpus {a.name}")
-    if a.name in spec.TABULATED and spec.TABULATED[a.name].evaluated_copy:
-        steps.append(f"uv run python scripts/apply_author_errors.py   # builds data/{a.name}_evaluated")
     steps.append("uv run python scripts/build_manifests.py")
     print("next:\n  " + "\n  ".join(steps))
 

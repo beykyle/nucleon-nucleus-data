@@ -22,7 +22,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from nn_corpora import annotate, author_errors, elm_curate, elm_evaluation, serialize, sm3, spec  # noqa: E402
+from nn_corpora import annotate, elm_curate, elm_evaluation, serialize, sm3, spec  # noqa: E402
 from nn_corpora.chain import ErrorSet, Norm, apply_to_measurement  # noqa: E402
 
 DATA = ROOT / "data"
@@ -104,9 +104,9 @@ def main():
             print(f"{serialize.target_filename(target):7s} {pick.sector:16s} {pick.projectile:8s} "
                   f"{pick.subentry} {pick.energy:7.3f}  {len(rec['data']['x']):3d} pts  from {pick.source}")
     for sector, items in by_sector.items():
-        # the evaluation stage, once: a record copied from elm was evaluated there (its error floor reverted in
-        # ``copied``); the others get the author errors now. sm3 carries no curation block.
-        records = [r for r, from_elm in items if from_elm or author_errors.apply([r], "sm3", sector)]
+        # a record copied from elm was evaluated there (its error floor reverted in ``copied``); the others were read
+        # and curated with the author errors (elm_curate.finalize). sm3 carries no curation block.
+        records = [r for r, _ in items]
         annotate.apply(records, "sm3", sector)
         out = serialize.write_sector(records, corpus="sm3", sector=sector, bibtex=bib[sector])
         print(f"wrote {out} ({len(records)} measurements)")

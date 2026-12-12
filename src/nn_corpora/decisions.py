@@ -128,9 +128,87 @@ EXFOR_ERRORS: dict[str, str] = {
 #: review F (3): drop every record whose subentry (or its entry's common subentry) carries EXFOR STATUS
 #: (SPSDD[,superseding]): superseded data must not be used next to the data that replace them. Applied to the
 #: ELM-family corpora (SPSDD_DROP_CORPORA) at query time (integral_curate.apply_exclusions) and at write time
-#: (author_errors.drop_reason); the reproduction corpora (kduq, chuq, test, sm3) keep the published selection (none of
+#: (drop_reason); the reproduction corpora (kduq, chuq, test, sm3) keep the published selection (none of
 #: them holds an SPSDD subentry at 12-10)
 SPSDD_DROP_CORPORA = ("elm", "elm_light", "elm_test")
+# Whole-record exclusions of the evaluated corpora (moved from author_errors, Kyle 12-12): no author source of
+# uncertainty, duplicates, inconsistent or miscompiled sets (docs/AUTHOR_UNCERTAINTIES.md section 6)
+
+#: subentries removed from every evaluated corpus: no author statement of the per-point uncertainty could be found
+#: (no paper available, or the paper gives none), so the data would rest on the reader error alone.
+DROP_FLAGGED = {
+    "F1173002", "O0079006", "O0083016", "O0083019", "O0225146", "O0254009", "O0254010", "O0259002",
+    "O0272002", "O0370002", "O0372013", "O0372014", "O0382002", "O0384002", "O0384003", "O0387002",
+    "O0446002", "O0446003", "O0458004", "O0553004", "O0553006", "O0553010", "O0553014", "O0580002",
+    "O1103004", "O1103006", "O1103012", "O1103014", "O1109002", "O1109004", "O1109005", "O1109006", "O1109008",
+    "O1199008", "O1199009",
+    # entering ELM with its 0 MeV window and 112Sn (2026-10-14); EXFOR only, the publications not checked
+    "F1407013", "O1823002", "F0930002",
+    # entering ELM with the rotor rule (Kyle 12-11): Bane et al., NPA 116, 580 (1968), 42Ca / 44Ca(p,p) at 22.85 MeV,
+    # STATUS CURVE (CAJaD), DATA-ERR "data-point reader uncertainty"; EXFOR only, the publication not checked
+    "O0440002", "O0440004",
+}
+#: Fulmer et al. 61.4 MeV elastic is in EXFOR twice: figure digitisations (STATUS CURVE, reader errors only) and the
+#: authors' tables (O0211012/015/016/017). ELM carried both; the digitisations are removed, and only the tables kept.
+#: Van Oers et al. 208Pb(p,p) 21-47.3 MeV is in EXFOR twice: figure digitisations with a flat 6 % reader error
+#: (O0287004-010) and the tabulated data with per-point author errors from B. Clark's collection (O0287011-017, the
+#: version sm3 uses). ELM carried both at all seven energies (found by the elm_lane data audit, 2026-10-14).
+DROP_DUPLICATES = {"O0211004", "O0211007", "O0211008", "O0211009",
+                   "O0287004", "O0287005", "O0287006", "O0287007", "O0287008", "O0287009", "O0287010"}
+#: EXFOR entries (5 characters) or subentries (8) removed from every evaluated corpus as inconsistent -> reason
+DROP_INCONSISTENT = {
+    "14662004": ("dropped as inconsistent (2026-10-14): Pruitt, thesis (2019), 124Sn(n,n) 11 MeV lies 1.4-2.5x above "
+                 "Rapaport et al. (10817010) at the same energy and 1.57x KD03 (median), while Pruitt's own 17 MeV set "
+                 "(14662005) agrees with KD03 (0.95); neither TALYS compound elastic (0.003 mb) nor the 2+ inelastic "
+                 "(2-5 mb/sr vs a 12-110 mb/sr excess) accounts for it; 10 % errors on both sets leave chi2 46/16"),
+    "C0622": ("dropped as inconsistent (elm_lane data audit, 2026-10-14): Moyer, Finlay et al., NPA 352, 221 (1981) "
+              "92Mo(p,p) 25-45 MeV quotes 0.1-0.7 % errors with no normalisation, departs 1.4-2.5x from both KD03 and "
+              "the ELM-Lane prior centre away from forward angles, and is ~2x off D0295010 at 30 MeV"),
+}
+
+#: EXFOR entries (5 characters) or subentries (8) removed from every evaluated corpus because EXFOR misstates the
+#: data's units -> reason
+DROP_MISCOMPILED = {
+    "F1127": ("dropped as miscompiled in EXFOR (elm_lane data audit, 2026-10-15): Guzhovskii et al., Izv. AN SSSR "
+              "37, 1880 (1973), 118-124Sn(p,p) 6.5-7.5 MeV, sigma/sigma_Ruth tabulated as NO-DIM 1014, 985, ... "
+              "below the Coulomb barrier, i.e. per mille: 1000x KD03 at every point (log offset -6.9)"),
+}
+
+
+def drop_reason(subentry: str, corpus: str) -> str | None:
+    """Why a subentry is removed from a corpus (angular and integral sectors alike), or None if it is kept. First the
+    review-F rules (``EXFOR_ERRORS``; EXFOR STATUS SPSDD in ``SPSDD_DROP_CORPORA``), then the reader-error cleaning
+    (``DROP_FLAGGED``, ``DROP_DUPLICATES``) and the inconsistent or miscompiled sets. Only the evaluated corpora
+    (``author_errors.SCOPE``) drop; it is applied where the records are built (elm_curate.finalize,
+    integral_curate.apply_exclusions, corpus.curate for the evaluated copies)."""
+    from .author_errors import SCOPE
+    from . import x4text
+
+    if corpus not in SCOPE:
+        return None
+    sub = str(subentry)[:8]
+    if sub in EXFOR_ERRORS:
+        return EXFOR_ERRORS[sub]
+    if corpus in SPSDD_DROP_CORPORA:
+        sup, by = x4text.superseded(sub)
+        if sup:
+            return ("superseded in EXFOR (STATUS SPSDD, "
+                    + (f"superseded by {by}" if by else "the superseding subentry not named") + "): dropped (review F "
+                    "item 3, decisions.SPSDD_DROP_CORPORA)")
+    if subentry[:8] in DROP_FLAGGED:
+        return ("dropped in reader-error cleaning: no author uncertainty source, data rest on the EXFOR reader "
+                "error (docs/AUTHOR_UNCERTAINTIES.md, section 6)")
+    if subentry[:8] in DROP_DUPLICATES:
+        return ("dropped in reader-error cleaning: figure digitisation duplicating the authors' table "
+                "(docs/AUTHOR_UNCERTAINTIES.md, section 6)")
+    for key in (subentry[:8], subentry[:5]):
+        if key in DROP_INCONSISTENT:
+            return DROP_INCONSISTENT[key]
+        if key in DROP_MISCOMPILED:
+            return DROP_MISCOMPILED[key]
+    return None
+
+
 #: the SPSDD subentries of the 12-10 corpora (scan of every corpus, build/s4/scripts_g/spsdd_scan.py), with the
 #: superseding subentry EXFOR names (None: not named) and whether that one is in the corpus; a test checks the rule
 #: drops each

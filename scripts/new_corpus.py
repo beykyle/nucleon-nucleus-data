@@ -74,7 +74,7 @@ Next (docs/ADDING_A_CORPUS.md):
 3. uv run python scripts/curate_corpus.py {a.name} --allow-unresolved
 4. Review the unresolved rows, then: uv run python scripts/refresh_known_missing.py --corpus {a.name}
 5. uv run python scripts/curate_corpus.py {a.name}
-6. uv run python scripts/apply_author_errors.py && uv run python scripts/build_manifests.py
+6. uv run python scripts/build_manifests.py   (step 5 built data/{a.name}_evaluated too)
 """)
 
 

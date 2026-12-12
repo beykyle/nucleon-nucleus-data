@@ -147,15 +147,14 @@ def to_record(
 def evaluate(records: list[Record], corpus: str, sector: str) -> list[Record]:
     """The evaluation stage, applied once to freshly curated records of one corpus-sector; returns the records kept.
 
-    1. ``author_errors.apply``, for the evaluated corpora (``author_errors.SCOPE``: the ELM family, sm3,
-       ``*_evaluated``): drops, author uncertainties, normalisations;
-    2. ``elm_evaluation.apply``, for the ELM family: excluded targets and records, points, added errors, the relative
+    1. ``elm_evaluation.apply``, for the ELM family: excluded targets and records, points, added errors, the relative
        error floor;
-    3. ``annotate.apply``: the ELM family's curation block (other corpora carry none).
-    """
-    from . import annotate, author_errors, elm_evaluation
+    2. ``annotate.apply``: the ELM family's curation block (other corpora carry none).
 
-    records = author_errors.apply(records, corpus, sector)
+    (The author-error evaluation is part of the read and the curation: ``author_errors``.)
+    """
+    from . import annotate, elm_evaluation
+
     records = elm_evaluation.apply(records, corpus, sector)
     annotate.apply(records, corpus, sector)
     return records

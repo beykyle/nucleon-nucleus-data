@@ -653,11 +653,15 @@ def _settings(stored: dict) -> dict:
     return out
 
 
-def stamp(entry, settings: dict) -> None:
+def stamp(entry, settings: dict, evaluated: bool = False) -> None:
     """Start the chain of every data set of an ``exfor_tools.ExforEntry`` with its ``Read``: the entry, reaction and
     quantity, the keyword arguments it was parsed with (``settings``: Einc_range, Ex_range, elastic_only,
     parsing_kwargs, filter_kwargs), and which of the parsed data sets it is (subentry, incident energy, and its rank
-    among the data sets of that subentry and energy, i.e. the pointer)."""
+    among the data sets of that subentry and energy, i.e. the pointer). ``evaluated`` (the evaluated corpora,
+    ``author_errors.SCOPE``): the Read also picks the authors' error columns (``author_errors.read``; the rule is
+    kept as the Read's ``errors`` argument)."""
+    from . import author_errors
+
     r = entry.reaction
     reaction = {k: _finite(getattr(r, k)) for k in ("target", "projectile", "process", "product", "residual")
                 if getattr(r, k, None) is not None}
@@ -667,30 +671,45 @@ def stamp(entry, settings: dict) -> None:
         E = float(m.Einc) if hasattr(m, "Einc") else None
         key = (str(m.subentry), E)
         seen[key] = seen.get(key, -1) + 1
-        m.chain = Chain([Read(source="exfor_entry", args={
-            "entry": entry.entry, "quantity": entry.quantity, "reaction": reaction, "settings": settings,
-            "subentry": str(m.subentry), "E": E, "rank": seen[key]})])
+        args = {"entry": entry.entry, "quantity": entry.quantity, "reaction": reaction, "settings": settings,
+                "subentry": str(m.subentry), "E": E, "rank": seen[key]}
+        rule = author_errors.read(m) if evaluated else None
+        if rule is not None:
+            args["errors"] = rule
+        m.chain = Chain([Read(source="exfor_entry", args=args)])
 
 
-def read_exfor_entry(entry, quantity, reaction, settings, subentry, E, rank) -> Points:
-    """Re-parse the data set a ``stamp``ed Read names (needs the EXFOR database)."""
+def read_exfor_entry(entry, quantity, reaction, settings, subentry, E, rank, errors=None) -> Points:
+    """Re-parse the data set a ``stamp``ed Read names (needs the EXFOR database), with its error rule if any."""
+    p, of = _read_parsed(entry, quantity, reaction, settings, subentry, E, rank)
+    if errors is not None:
+        from .author_errors import read_errors
+
+        y_err, norm, _ = read_errors(errors, p.x, p.y, p.y_err, p.norm, of, subentry)
+        p = replace(p, y_err=np.asarray(y_err, dtype=float), norm=norm)
+    return p
+
+
+def _read_parsed(entry, quantity, reaction, settings, subentry, E, rank) -> tuple[Points, dict]:
+    """(points as parsed, exfor_tools' error columns) of the data set a Read names, copies of the cached parse."""
     sets = _parse(entry, quantity, json.dumps(reaction, sort_keys=True), json.dumps(settings, sort_keys=True))
-    p = [p for sub, e, p in sets if sub == subentry and (E is None or e == E)][rank]
-    return replace(p, x=p.x.copy(), y=p.y.copy(), y_err=p.y_err.copy(),
-                   aligned={k: np.array(v, copy=True) for k, v in p.aligned.items()})
+    p, of = [(p, of) for sub, e, p, of in sets if sub == subentry and (E is None or e == E)][rank]
+    return (replace(p, x=p.x.copy(), y=p.y.copy(), y_err=p.y_err.copy(),
+                    aligned={k: np.array(v, copy=True) for k, v in p.aligned.items()}),
+            {k: np.array(v, copy=True) for k, v in of.items()})
 
 
 @lru_cache(maxsize=64)
 def _parse(entry, quantity, reaction: str, settings: str) -> list:
-    """[(subentry, incident energy, points)] of an EXFOR entry parsed as a Read's arguments say (the records of one
-    entry share the parse)."""
+    """[(subentry, incident energy, points, error columns)] of an EXFOR entry parsed as a Read's arguments say (the
+    records of one entry share the parse)."""
     from exfor_tools import ExforEntry
     from exfor_tools.reaction import Reaction
 
     r = Reaction(**{k: tuple(v) if isinstance(v, list) else v for k, v in json.loads(reaction).items()})
     e = ExforEntry(entry, r, quantity, **_settings(json.loads(settings)))
-    return [(str(m.subentry), float(m.Einc) if hasattr(m, "Einc") else None, measurement_points(m))
-            for m in e.measurements]
+    return [(str(m.subentry), float(m.Einc) if hasattr(m, "Einc") else None, measurement_points(m),
+             dict(getattr(m, "other_fields", None) or {})) for m in e.measurements]
 
 
 def read_doering(subentry, scale) -> Points:
@@ -718,8 +737,12 @@ READERS["integral_set"] = read_integral_set
 # --------------------------------------------------------------------------------------------------------------------
 
 def measurement_points(m) -> Points:
-    """Points of an ``exfor_tools`` distribution (x, x_err, y, statistical_err, systematic_norm_err)."""
-    return Points(m.x, m.y, m.statistical_err, float(m.systematic_norm_err), {"x_err": np.asarray(m.x_err)})
+    """Points of an ``exfor_tools`` distribution (x, x_err, y, statistical_err, systematic_norm_err; the points
+    without an EXFOR author column, ``author_blank``, where the Read marked them)."""
+    aligned = {"x_err": np.asarray(m.x_err)}
+    if getattr(m, "author_blank", None) is not None:
+        aligned["author_blank"] = np.asarray(m.author_blank)
+    return Points(m.x, m.y, m.statistical_err, float(m.systematic_norm_err), aligned)
 
 
 def apply_to_measurement(m, step: Step) -> Points:
@@ -737,6 +760,8 @@ def apply_to_measurement(m, step: Step) -> Points:
         m.statistical_err = new.y_err
     if new.aligned.get("x_err") is not old.aligned["x_err"]:
         m.x_err = new.aligned.get("x_err", np.zeros(new.n))
+    if "author_blank" in old.aligned:
+        m.author_blank = new.aligned.get("author_blank")
     if new.norm != old.norm:
         m.systematic_norm_err = new.norm
     m.rows = int(new.n)
@@ -892,27 +917,24 @@ def unmark(payload: dict, name: str) -> None:
         payload.pop("evaluations", None)
 
 
-def exfor_units_factor(payload: dict, x) -> np.ndarray | None:
-    """The factor taking a value (or absolute uncertainty) in EXFOR's units to the record's at its CM angles ``x``:
-    the product of the chain's whole-record scales (units, transcription factors), the solid-angle Jacobian of a
-    Frame step that converted lab-frame values, and 1 / the Rutherford cross section of a Ratio step. Point scales
-    (``idx``: point fixes) are not in it. Exact: the same functions the steps applied. None if the chain does not
-    start from an EXFOR read (a Combine replace, e.g. the Doering table); a merge of pointers takes its first input's
-    reading."""
-    steps = list(chain_of(payload))
-    if steps and isinstance(steps[0], Combine):
-        if steps[0].how != "merge":
-            return None
-        steps = list(Chain.from_json(steps[0].inputs[0])) + steps[1:]
-    if not steps or not isinstance(steps[0], Read) or steps[0].source != "exfor_entry":
+def replay_columns(payload: dict) -> tuple[Points, dict] | None:
+    """(the record's points, {label: EXFOR error column at those points, in the record's units}): the chain replayed
+    from its Read once per error column of the data set, that column as the uncertainty and the steps that change
+    only uncertainties (error_set, error_add, error_floor, add_model) skipped, so each point keeps its own EXFOR row
+    and the column is scaled as the values were. None if the chain does not start with an EXFOR Read or replaces the
+    points (Combine)."""
+    chain = chain_of(payload)
+    if not chain or not isinstance(chain[0], Read) or chain[0].source != "exfor_entry":
         return None
-    x = np.asarray(x, dtype=float)
-    f = np.ones(x.size)
-    for s in steps:
-        if isinstance(s, Scale) and s.idx is None and s.errors:
-            f = f * s.factor
-        elif isinstance(s, Frame) and s.kind == "lab_to_cm" and s.values:
-            f = f * s.jacobian(x)
-        elif isinstance(s, Ratio):
-            f = f / s._sigma(x)
-    return f
+    if any(isinstance(s, Combine) for s in chain):
+        return None
+    a = chain[0].args
+    p, of = _read_parsed(a["entry"], a["quantity"], a["reaction"], a["settings"], a["subentry"], a["E"], a["rank"])
+    keep = [s for s in chain[1:] if not isinstance(s, (ErrorSet, ErrorAdd, ErrorFloor, AddModel))]
+    out = {}
+    for label, col in of.items():
+        q = replace(p, y_err=np.abs(np.nan_to_num(np.asarray(col, dtype=float))))
+        for step in keep:
+            q = step.apply(q)
+        out[label] = q.y_err
+    return chain.run(), out

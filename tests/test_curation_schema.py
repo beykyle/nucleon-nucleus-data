@@ -7,7 +7,7 @@ import os
 
 import pytest
 
-from nn_corpora import annotate, author_errors, decisions as D, spec, x4text
+from nn_corpora import annotate, decisions as D, spec, x4text
 
 
 # -- unit ----------------------------------------------------------------------------------------------------------------
@@ -64,7 +64,7 @@ def test_spsdd_status_parser():
 
 
 def test_exfor_error_drop_t0108009():
-    assert "104 MeV" in author_errors.drop_reason("T0108009", "elm") and author_errors.drop_reason("T0152006", "sm3") is None
+    assert "104 MeV" in D.drop_reason("T0108009", "elm") and D.drop_reason("T0152006", "sm3") is None
 
 
 @pytest.mark.skipif(not os.environ.get("X43I_DATAPATH"), reason="needs the EXFOR database (X43I_DATAPATH)")
@@ -72,7 +72,7 @@ def test_exfor_error_drop_t0108009():
 def test_spsdd_rule_drops_each_known_case(sub):
     by, _ = D.SPSDD_KNOWN[sub]
     assert x4text.superseded(sub) == (True, by)
-    assert "SPSDD" in author_errors.drop_reason(sub, "elm_light") and author_errors.drop_reason(sub, "kduq") is None
+    assert "SPSDD" in D.drop_reason(sub, "elm_light") and D.drop_reason(sub, "kduq") is None
     if by:
         assert not x4text.superseded(by)[0]
 

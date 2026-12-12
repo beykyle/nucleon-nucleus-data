@@ -6,7 +6,8 @@
 
 Corpora, in the order given:
 
-    kduq, chuq, test  the tabulated corpora (scripts/curate_corpus.py; --allow-unresolved passed on)
+    kduq, chuq, test  the tabulated corpora and their evaluated copies (scripts/curate_corpus.py;
+                      --allow-unresolved passed on)
     elm               the ELM angular sectors (elastic_diff_xs, elastic_ay, charge_exchange), then the
                       angle-integrated sectors neutron_total and proton_reaction of ELM *and* ELM-light (one query
                       for both, nn_corpora.integral_curate; decisions in nn_corpora.decisions)
@@ -14,7 +15,7 @@ Corpora, in the order given:
     elm_light         the ELM-light angular sectors (scripts/curate_elm_light.py)
 
 ``--sector`` limits elm / elm_test to the sectors named. After it: scripts/elm_integral_agreement.py,
-scripts/talys_compound.py run/apply, scripts/apply_author_errors.py, scripts/curate_sm3.py,
+scripts/talys_compound.py run/apply, scripts/curate_sm3.py,
 scripts/build_manifests.py, scripts/check_chain.py (README, "Reproducing").
 
 ``--no-e-low-write-cut``: the scratch build that refreshes ``decisions.E_LOW_TABLE`` (every sigma_tot point written

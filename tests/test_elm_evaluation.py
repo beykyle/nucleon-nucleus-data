@@ -5,7 +5,7 @@ import json
 import numpy as np
 import pytest
 
-from nn_corpora import author_errors, elm_evaluation, spec
+from nn_corpora import author_errors, decisions, elm_evaluation, spec
 from nn_corpora.chain import chain_of, errors_before_added_error, payload_points, pre_floor_errors
 
 ELM = spec.DATA_DIR / "elm"
@@ -75,9 +75,9 @@ def test_d0049008_triplet_points_and_allowance():
 
 def test_new_drops_have_reasons():
     for sub in ("O0287004", "O0287010", "C0622002", "14662004"):
-        assert author_errors.drop_reason(sub, "elm")
-    assert author_errors.drop_reason("O0287011", "elm") is None  # the tabulated Van Oers data stay
-    assert author_errors.drop_reason("14662005", "elm") is None  # Pruitt 17 MeV stays
+        assert decisions.drop_reason(sub, "elm")
+    assert decisions.drop_reason("O0287011", "elm") is None  # the tabulated Van Oers data stay
+    assert decisions.drop_reason("14662005", "elm") is None  # Pruitt 17 MeV stays
 
 
 def test_rapaport_total_uncertainty():
