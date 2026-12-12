@@ -317,7 +317,7 @@ Since the ELM rebuild from 0 MeV (2026-10-14), ELM is rebuilt from its notebooks
 
 ```bash
 source scripts/setup_exfor_db.sh 2025
-uv run pytest --nbmake notebooks/elm/   # includes the integral sectors since stage 4
+for nb in notebooks/elm/*.ipynb; do uv run jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 $nb; done
 uv run python scripts/apply_author_errors.py
 uv run python scripts/apply_author_errors.py --elm --dry-run --report docs/AUTHOR_ERRORS_DIFF.md
 uv run python scripts/curate_sm3.py && uv run python scripts/build_manifests.py

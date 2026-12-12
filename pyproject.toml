@@ -33,8 +33,7 @@ dev = [
     # that src/nn_corpora/kinematics.py reproduces the Rutherford cross section and
     # kinematics that rxmc uses downstream. See tests/test_kinematics.py.
     "jitr>=2.5",
-    "nbmake>=1.5",
-    "jupyter>=1.0",
+    "jupyter>=1.0",  # notebooks run with jupyter nbconvert --execute (the one runner)
     "ipykernel>=6.29",
     "black>=24.0",
 ]
