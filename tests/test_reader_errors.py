@@ -242,18 +242,24 @@ def test_missing_exfor_entry_raises():
 
 def test_unit_factor_keeps_exfor_error_of_a_rescaled_point():
     """A value the curation rescaled (elm.POINT_FIXES) keeps EXFOR's absolute error, converted like its neighbours:
-    the factor is the chain's (units, Jacobian, ratio to Rutherford), never the point fix's."""
+    the factor is EXFOR's DATA unit to barns/ster (x4i3's conversion at the Read, not a chain step) times the chain's
+    (unit scales, Jacobian, ratio to Rutherford), never the point fix's."""
     th = np.array([20.0, 30.0, 40.0, 50.0, 60.0])
     ex = np.array([100.0, 50.0, 1.0, 10.0, 5.0])  # EXFOR's third value is 10x too small
-    p = ae.ExforPoints(th, ex, np.zeros(5), {}, [])
+    assert ae.data_unit_factor("MB/SR") == 1e-3 and ae.data_unit_factor("NO-DIM") == 1.0
+    p = ae.ExforPoints(th, ex, np.zeros(5), {}, [], to_canonical=ae.data_unit_factor("MB/SR"))
     idx = np.arange(5)
-    y = 1e-3 * ex * np.array([1, 1, 10, 1, 1])  # mb -> b, with the third value fixed
+    y = 1e-3 * ex * np.array([1, 1, 10, 1, 1])  # mb -> b at the Read, with the third value fixed
     rec = {"EXFORAccessionNumber": "X0000002", "data": {"x": th.tolist(), "y": y.tolist()},
            "chain": [chain.Read(args={"subentry": "X0000002"}).to_dict(),
-                     chain.Scale(factor=1e-3, stage="convert", what="units mb/sr -> b/sr").to_dict(),
                      chain.Scale(factor=10.0, idx=[2], reason="point fix").to_dict()]}
     factor, ok = ae.unit_factor(p, idx, y, False, rec)
     assert np.all(factor == 1e-3) and list(ok) == [True, True, False, True, True]
+    # a whole-record scale in the chain (a transcription factor) multiplies in
+    rec["chain"].insert(1, chain.Scale(factor=2.0, stage="curate", reason="transcription").to_dict())
+    factor, _ = ae.unit_factor(p, idx, 2 * y, False, rec)
+    assert np.all(factor == 2e-3)
+    del rec["chain"][1]
     ratio = chain.Ratio(E=30.0, target=[208, 82], projectile=[1, 1])
     rec["chain"].append(ratio.to_dict())
     factor, _ = ae.unit_factor(p, idx, y, False, rec)
@@ -343,6 +349,7 @@ def test_crosscheck_without_error_columns_and_at_zero_degrees(monkeypatch):
     monkeypatch.setattr(ae, "best_data_set", lambda *a, **k: (ds, p))
     monkeypatch.setattr(ae, "classify", lambda *a: ([], [], []))
     monkeypatch.setattr(ae, "audit_record", lambda rec: None)
-    rec = dict(type="Absolute", energy=None, data=dict(x=[0.0, 10.0], y=[10.0, 5.0], y_err=[1.0, 0.5]))
+    rec = dict(type="Absolute", energy=None, data=dict(x=[0.0, 10.0], y=[10.0, 5.0], y_err=[1.0, 0.5]),
+               chain=[chain.Read(args={"subentry": "Z9999002"}).to_dict()])
     inf = xc.infer_columns(rec, "Z9999002")
     assert inf["columns"] == () and inf["frac"] == 0 and inf["n"] == 2

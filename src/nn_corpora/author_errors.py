@@ -41,6 +41,7 @@ from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
+from x4i3.exfor_column_parsing import X4ColumnParser
 
 from . import spec, x4text
 from .chain import Combine, ErrorAdd, ErrorSet, Norm, Read, apply_to_payload, exfor_units_factor, mark
@@ -324,6 +325,9 @@ class ExforPoints:
     author: dict[str, np.ndarray]  # author columns (zero where blank)
     reader_cols: list[str]
     systematic: dict[str, np.ndarray] | None = None  # common (normalisation-type) columns
+    #: EXFOR's DATA unit -> the canonical one exfor_tools reads (barns/ster, no-dim): x4i3's own conversion, which the
+    #: record's chain does not hold (its Read starts from the converted values), e.g. 1e-3 for MB/SR
+    to_canonical: float = 1.0
 
     @property
     def has_author(self) -> np.ndarray:
@@ -344,6 +348,12 @@ def _blocks(subentry: str) -> list:
         return [d for k, d in entry_data_sets(subentry[:5]).items() if k[1] == subentry[:8]]
     except Exception:  # noqa: BLE001  (entries x4i3 cannot parse)
         return []
+
+
+def data_unit_factor(unit) -> float:
+    """The factor x4i3 (``X4ColumnParser.getConversion``, which exfor_tools' Read uses) applies to a DATA column in
+    ``unit`` to reach the canonical units (B/SR, MB/SR, MICRO-B/SR -> barns/ster; NO-DIM -> no-dim); 1 if unknown."""
+    return float(X4ColumnParser.getConversion(None, str(unit))[0])
 
 
 def energy_column(ds) -> tuple[int | None, float]:
@@ -402,7 +412,7 @@ def best_data_set(subentry: str, energy: float | None, x=None, is_ay: bool | Non
         for lab in [lab for lab in author if lab.startswith("+") and "-" + lab[1:] in author]:
             author[lab[1:]] = (author.pop(lab) + author.pop("-" + lab[1:])) / 2  # asymmetric: the average
         systematic = {lab: _absolute(ds, lab, rows, data) for lab in sys_cols}
-        pts = ExforPoints(angles, data, reader, author, reader_cols, systematic)
+        pts = ExforPoints(angles, data, reader, author, reader_cols, systematic, data_unit_factor(ds.units[dat]))
         score = 0 if x is None else int((match(x, angles) >= 0).sum())
         if best is None or score > best[0]:
             best = (score, ds, pts)
@@ -442,8 +452,9 @@ def unit_factor(p: ExforPoints, idx, y, is_ay, payload: dict, x=None) -> tuple[n
     record ``payload`` (values ``y`` at its angles ``x``, default all its points); ``consistent`` marks the points
     whose value is EXFOR's.
 
-    The factor is exact, from the record's chain (``chain.exfor_units_factor``: unit scales, the solid-angle Jacobian
-    of lab-frame values, the ratio to Rutherford), at the record's angles. Point fixes (``elm.POINT_FIXES``, e.g.
+    The factor is exact: EXFOR's DATA unit to the canonical one (``ExforPoints.to_canonical``, x4i3's conversion at
+    the Read) times the record's chain (``chain.exfor_units_factor``: unit scales, the solid-angle Jacobian of
+    lab-frame values, the ratio to Rutherford), at the record's angles. Point fixes (``elm.POINT_FIXES``, e.g.
     12701005 by 10) are not in it: such a value keeps EXFOR's absolute error, converted like its neighbours. A point
     is consistent where its value is within a factor 3 of EXFOR's value times the factor (analysing powers: absolute
     in both, factor 1, consistent where the values agree)."""
@@ -454,6 +465,7 @@ def unit_factor(p: ExforPoints, idx, y, is_ay, payload: dict, x=None) -> tuple[n
     factor = exfor_units_factor(payload, np.asarray(payload["data"]["x"] if x is None else x, dtype=float))
     if factor is None:
         raise ValueError(f"{payload.get('EXFORAccessionNumber')}: no EXFOR read in the chain to take the units from")
+    factor = p.to_canonical * factor
     with np.errstate(divide="ignore", invalid="ignore"):
         ok = np.abs(np.log(np.abs(y) / (np.abs(ex) * factor))) <= np.log(3.0)
     return factor, ok
