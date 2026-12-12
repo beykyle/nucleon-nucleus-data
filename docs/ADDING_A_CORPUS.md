@@ -107,15 +107,13 @@ For each sector this:
 
 It ends with the commands still to run.
 
-To inspect the data by eye, generate the sector notebooks and run them. Each plots every data set, one figure per
-target:
+To inspect the data by eye, plot the written records (one figure per target and sector):
 
-```bash
-uv run python scripts/generate_notebooks.py --corpus NAME
-uv run pytest --nbmake notebooks/NAME/
+```python
+from nn_corpora import plotting
+for fig, _ in plotting.record_figures(plotting.load_records("data/NAME/SECTOR")):
+    fig.show()
 ```
-
-A notebook does what `curate_corpus.py` does, plus the plots, and writes the same files.
 
 ## 4. Account for every row
 

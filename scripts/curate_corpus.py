@@ -3,10 +3,10 @@
 
 For each sector of the corpus (``spec/<name>_<sector>.csv``): validate the table, retrieve and
 clean it (``nn_corpora.corpus.curate``), print the summary and the rows that did not resolve,
-and write it (``nn_corpora.corpus.write``). This is what each sector's notebook does, less the
-plots; use ``scripts/generate_notebooks.py --corpus NAME`` for those.
+and write it (``nn_corpora.corpus.write``). To plot the written records:
+``nn_corpora.plotting.record_figures(plotting.load_records("data/NAME/SECTOR"))``.
 
-As in the notebooks, the write fails if a spec row does not resolve in EXFOR and is not listed in
+The write fails if a spec row does not resolve in EXFOR and is not listed in
 ``spec/known_missing.csv``; rows dropped in cleaning must be listed there too, which the tests
 check. ``--allow-unresolved`` writes anyway: for a corpus's first build, before its rows are
 reviewed and recorded with ``scripts/refresh_known_missing.py``.

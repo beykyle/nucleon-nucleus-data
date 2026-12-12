@@ -124,10 +124,10 @@ scattering angles. All 122 are listed with reasons in `spec/known_missing.csv`.
 ```
 spec/                    the tables of the tabulated corpora (KDUQ, CHUQ and Test transcribed
                          from the supplement), plus the known-missing allowlist
-scripts/                 PDF table extraction, EXFOR database setup, notebook scaffolding,
+scripts/                 PDF table extraction, EXFOR database setup, notebook scaffolding (ELM),
                          building and adding tabulated corpora, author-uncertainty corrections
 src/nn_corpora/          the curation library
-notebooks/<corpus>/      one notebook per corpus-sector
+notebooks/elm*/          the ELM sector notebooks
 data/<corpus>/<sector>/  <Target>.json, <sector>.bib, and a per-corpus manifest.json
 ```
 
@@ -306,8 +306,7 @@ record's `notes`.
 
 ```bash
 python scripts/extract_corpus_tables.py     # PDF -> spec/*.csv
-uv run pytest --nbmake notebooks/           # execute every notebook, rewriting data/
-#   or, without the plots, per tabulated corpus: uv run python scripts/curate_corpus.py kduq
+for c in kduq chuq test; do uv run python scripts/curate_corpus.py $c; done   # the tabulated corpora
 python scripts/refresh_known_missing.py     # regenerate the allowlist after review
 #   ELM / ELM-light neutron total, proton reaction: notebooks/elm/{neutron_total,proton_reaction}.ipynb; out of domain
 #   (corpus elm_test: actinide sigma_tot, inverse kinematics): notebooks/elm_test/{neutron_total,proton_reaction_inverse}.ipynb

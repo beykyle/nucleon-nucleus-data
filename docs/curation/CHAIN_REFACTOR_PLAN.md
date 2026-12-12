@@ -309,7 +309,7 @@ nnd keeps σ_tot raw and records the averaging spec (f = 0.05, k = 5, guard 0.3E
 5. **Duplicate records.** Multiple records with the same subentry and energy (elm_light keys with a point count) can be silently missed by `diff_g.py`. Use the ordered diff.
 6. **Double evaluation.** Removing the second pass in `curate_elm_light` must leave the output unchanged; the guards make that true today, and the diff confirms it.
 7. **author_errors uses rounded y** (`unit_factor`). It stays after serialization in v1.
-8. **Notebooks** must be updated together with their generators (`make_integral_notebooks.py`, `generate_notebooks.py`) and the hand-written elm notebooks.
+8. **Notebooks** must be updated together with their generators (`make_integral_notebooks.py`, `generate_notebooks.py`; the latter deleted 12-12 with the kduq/chuq/test notebooks) and the hand-written elm notebooks.
 
 ## Proposed follow-ups (they change data; not part of this refactor)
 - **F1.** Drop the pandas 10-dp rounding (133 values below 1e-5 keep only 4–5 significant digits).
