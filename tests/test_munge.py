@@ -176,7 +176,7 @@ class TestFrames:
     def test_unresolved_value_frame_is_kept_as_cm_and_flagged(self):
         """Review F item 4: DATA with ANG-CM and no verdict: CM, unchanged values, flag value_frame_unresolved (with
         the verdict table's evidence where it has a row)."""
-        from nn_corpora import frames, serialize
+        from nn_corpora import frames
 
         m = FakeMeasurement([30.0, 60.0], [1.0, 0.5], y_frame="LAB", y_label="DATA")
         munge.to_cm_degrees(m, (12, 6), (1, 0))

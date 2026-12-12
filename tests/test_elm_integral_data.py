@@ -29,7 +29,7 @@ def test_every_record_has_a_selection_block():
         assert sel["default_use"] in (True, False), path  # Kyle 12-10: no "holdout_only"
         if sel["default_use"] is not True:
             assert sel["reasons"], (path, r["EXFORAccessionNumber"])
-        if r["composition"]["kind"] == "unknown" and D.EXCLUDE_UNKNOWN_COMPOSITION:
+        if r["composition"]["kind"] == "unknown":
             assert sel["default_use"] is False
 
 

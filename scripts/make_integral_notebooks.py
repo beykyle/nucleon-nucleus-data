@@ -28,7 +28,8 @@ from scratch from an EXFOR query (stage-4 item D-5; design `docs/ELM_INTEGRAL_CU
 `src/nn_corpora/elm_integral.py`, each with its reason; this notebook applies them in order and shows every one.
 
 Energies: up to 300 MeV (calibration windows stay at 200 MeV until the D-6 checks); down to a per-target low-energy
-limit (section below: a global floor (10 keV provisional, `elm_integral.RAISE_E_FLOOR_TO_10KEV`; else 1 eV), the level spacing D0 and the evaluated resolved range, then the data). Above it
+limit (section below: the global floor `elm_integral.E_FLOOR_MEV`, 10 keV, the level spacing D0 and the evaluated
+resolved range, then the data). Above it
 the resonances are smoothed by the calibration's Lorentz average and their residual fluctuation is an uncertainty
 (`nn_corpora.fluctuation`), not a reason to drop data.""",
     "proton_reaction": """# ELM and ELM-light: proton reaction cross sections
@@ -70,8 +71,9 @@ def cells(sector: str, setup: str = "") -> list:
                 code("ic.query_inverse(result)\nprint(len(result.sets), 'data sets read')\n"
                      "print(Counter(why.split(':')[0] for _, _, why in result.screened).most_common())")]
     else:
-        out += [md("## Targets\n\nEvery isotope of `spec.BETA2_BY_TARGET` (the beta2-excluded 42/44Ca too, to record "
-                   "them) and of `spec.ELM_LIGHT_TARGETS`, and each natural element."),
+        out += [md("## Targets\n\nEvery isotope of `spec.ELM_CANDIDATE_TARGETS` (the rotors among them too, to record "
+                   "them: `spec.elm_targets` keeps the non-rotors) and of `spec.ELM_LIGHT_TARGETS`, and each natural "
+                   "element."),
                 code("targets = D.query_targets()\nfor t, role in sorted(targets.items(), key=lambda kv: (kv[0][1], "
                      "kv[0][0])):\n    print(f'  {serialize.target_filename(t):8s} {role}')"),
                 md("## Query\n\nEXFOR index rows for the sector's reaction codes on each target, then each data set "
@@ -81,7 +83,8 @@ def cells(sector: str, setup: str = "") -> list:
                      "print(Counter(why.split(':')[0] for _, _, why in result.screened).most_common())")]
     out += [code("for key, t, why in result.screened:\n    print(f'  {key:12s} {t:8s} {why}')"),
             md("## Exclusions\n\n`elm_integral.EXCLUDED` (withheld Finlay sets, Dyumin 40585, the SiO2 set 10377008, "
-               "the teflon 19F set) and targets the ELM evaluation excludes (beta2, 148Sm)."),
+               "the teflon 19F set) and targets the ELM evaluation excludes (`elm_evaluation.EXCLUDED_TARGETS`, none since "
+               "the rotor rule)."),
             code("ic.apply_exclusions(result)\nprint('\\n'.join(result.excluded) or 'none')"),
             md("## Errors\n\nEvery error column gets a role (stat, sys_point, total, norm, norm_component, component, "
                "reader) from its label and the ERR-ANALYS text, with the overrides of `elm_integral.ERROR_ROLES`. "
@@ -101,8 +104,7 @@ def cells(sector: str, setup: str = "") -> list:
                  "print('\\n'.join(result.flagged) or 'no flags')")]
     if sector == "neutron_total":
         out += [md("## Low-energy limits (decision 3; review defaults b and B6)\n\nPer file target: no point below "
-                   "the global floor `elm_integral.E_FLOOR_MEV` (10 keV provisional, pending Kyle; 1 eV with "
-                   "`RAISE_E_FLOOR_TO_10KEV = False`); above that, the lower of "
+                   "the global floor `elm_integral.E_FLOOR_MEV` (10 keV); above that, the lower of "
                    "(a) the energy where a 5 %-of-E average covers 5 s-wave spacings D0 (RIPL-3) and (b) the top of "
                    "the ENDF/B-VIII.1 resolved-resonance range (both from TALYS, `external/resonance_limits.csv`; for a "
                    "light target an LRU = 0 range below 20 MeV counts as structure: 18O 3.15 MeV); manual limits in "
@@ -118,8 +120,7 @@ def cells(sector: str, setup: str = "") -> list:
             code("ic.to_records(result)\nprint(result.summary())"),
             md("## Selection (stage-4 items 3-4)\n\nNothing is removed here: each record gets `selection` "
                "(`default_use` with reasons, review `flags`, evaluation-set membership) from `elm_integral` "
-               "(`FLAGGED`, `EXCLUDE_UNKNOWN_COMPOSITION`, `EXCLUDE_NATURAL_ELEMENT`, the 12C evaluation set). Each "
-               "default is a one-line switch there."),
+               "(`FLAGGED`, unknown compositions excluded, `SET_ASIDE`, the evaluation sets)."),
             code("log = ic.apply_selection(result.records)\nresult.flagged += log\nprint('\\n'.join(log) or 'no flags')\n"
                  "print(Counter(str(r.payload['selection']['default_use']) for r in result.records))")]
     if sector == "neutron_total":

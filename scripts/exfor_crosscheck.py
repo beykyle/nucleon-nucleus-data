@@ -297,7 +297,7 @@ def report(a, data_dir: Path):
     body, summary = [], []
     for e in entries:
         L, flags, s = entry_section(e, idx.get(e), data_dir)
-        body += L[:1] + [""] + ([f"> **Flags:** " + "; ".join(flags)] if flags else ["> No flags."]) + [""] + L[1:] + [""]
+        body += L[:1] + [""] + (["> **Flags:** " + "; ".join(flags)] if flags else ["> No flags."]) + [""] + L[1:] + [""]
         summary.append((s, flags))
         print(e, len(flags), "flags", flush=True)
     head = ["# Notes from EXFOR: cross-check of the corpus records against their EXFOR entries", "",

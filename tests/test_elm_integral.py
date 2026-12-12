@@ -333,7 +333,7 @@ def test_enriched_samples_used_with_weights(lead):
     """review B item 1 superseded by Kyle 12-10: 10047092 (70 % 208Pb) keeps its composition and is used."""
     (p,) = _rec(lead, "10047092")
     assert p["composition"]["kind"] == "enriched"
-    assert p["selection"]["default_use"] is (not D.EXCLUDE_ENRICHED_BELOW_ISOTOPIC)
+    assert p["selection"]["default_use"] is True
 
 
 def test_rapp_point_range(sigtot):
@@ -361,7 +361,6 @@ def test_heavy_limits_from_the_averaging_e_low_table():
     """Kyle 12-10 (I): per-target E_low (f = 0.05, X = 5 %) is the default-use limit; points written one factor-2 bin
     below; 40Ca to ~2.5 MeV; E_low none: written from the guard, used from the smooth region."""
     assert D.FLUCTUATION_THRESHOLD == 0.05 and D.CALIBRATION_MIN_FRACTION == 0.001
-    assert not D.HEAVY_LIMIT_FROM_CALIBRATION_AVERAGING and (208, 82) not in D.DEFAULT_USE_E_RANGE_BY_TARGET
     for t, want in (((208, 82), 1.28), ((40, 20), 2.56), ((0, 82), 0.64), ((120, 50), 0.04), ((0, 20), 2.56),
                     ((206, 82), 1.28), ((0, 40), 0.64), ((124, 50), 2.56)):  # 12-11 refresh (natCa own group)
         v, why, det = ic.low_energy_limit(t, [])
@@ -401,18 +400,10 @@ def test_rapaport_enrichment_from_the_paper():
         assert D.COMPOSITION_OVERRIDES[sub]["lower_bound"] == 0.90
 
 
-def test_d0_fallback_for_48ca():
-    """Review C (1): 48Ca has no RIPL-3 D0: the nearest-A even-even Ca D0, unscaled, flagged in limit_details."""
-    assert not ic.resonance_table()[(48, 20)].get("D0_eV")
-    v, why, det = ic._heavy_limit((48, 20), (48, 20), ic.resonance_table()[(48, 20)], [], {})
-    fb = det["D0_fallback"]
-    assert fb["from"] == "44Ca" and fb["scaled"] is False and "fallback" in why
-
-
 def test_isotope_coded_samples_flagged_and_decided_from_the_paper(sigtot, lead):
     """Kyle 12-10 (A): no '>= natural abundance' rule. Paper / EXFOR text says natural -> natural element file;
     paper silent, abundance >= 98 % -> the coded isotope, flagged; otherwise unknown (excluded)."""
-    assert D.ISOTOPE_CODED_FLAG_RULE and D.ISOTOPE_CODED_KEEP_ABUNDANCE == 0.98
+    assert D.ISOTOPE_CODED_KEEP_ABUNDANCE == 0.98
     (g,) = _rec(sigtot, "21096002")  # reactor-grade graphite, '1.1 percent of C-13'
     assert g["target"] == "C-0" and g["composition"]["kind"] == "natural"
     assert any(f.startswith("isotope_coded_no_stated_composition") for f in g["selection"]["flags"])
@@ -514,7 +505,7 @@ def test_kyle_1210_answers_switches():
 
 def test_unique_coverage_check():
     """Kyle 12-10: trims drop a set's energies only where another default-use set of the target covers them."""
-    assert D.DROP_ONLY_WHERE_COVERED and set(D.COVERAGE_CHECKED_TRIMS) == {"20742002", "20742003", "10896002"}
+    assert set(D.COVERAGE_CHECKED_TRIMS) == {"20742002", "20742003", "10896002"}
 
     class R:
         def __init__(self, sub, x, use=True):

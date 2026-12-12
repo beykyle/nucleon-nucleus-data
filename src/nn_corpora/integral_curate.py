@@ -1084,23 +1084,11 @@ def _composition(s: IntegralSet) -> dict:
                 "other_elements": other, "note": f"EXFOR codes the sample as {A}{_symbol(Z)}; SAMPLE says natural",
                 "recoded_from": [A, Z]}
     nat = {a: f for a, _, f in natural_abundances(Z)}.get(A, 0.0)
-    if D.ISOTOPE_CODED_FLAG_RULE:  # Kyle 12-10 (A): no ">= natural abundance" rule; decided per record from its paper
-        return {"kind": "unknown", "isotopes": [[A, Z, None]], "fraction_err": None, "source": "none stated",
-                "other_elements": other, "isotope_coded": {"action": "not_reviewed", "source": ""},
-                "note": (f"EXFOR codes {A}{_symbol(Z)} and states no composition (natural abundance {nat:.4g}); not in "
-                         "elm_integral.ISOTOPE_CODED: unknown until its paper is read")}
-    if nat >= D.ISOTOPIC_MIN:
-        return {"kind": "isotopic", "isotopes": [[A, Z, None]], "fraction_err": None,
-                "source": f"none stated; natural abundance of {A}{_symbol(Z)} is {nat:.4g} ({natural_source(Z)})",
-                "other_elements": other, "lower_bound": nat,
-                "note": (f"EXFOR codes {A}{_symbol(Z)} and states no composition; natural or enriched, the sample is "
-                         f"at least {nat:.1%} {A}{_symbol(Z)}, so isotopic by the >= {D.ISOTOPIC_MIN:.0%} rule "
-                         "(decision 7)")}
-    if _ENRICHED.search(text):
-        return {"kind": "unknown", "isotopes": [[A, Z, None]], "fraction_err": None, "source": "EXFOR SAMPLE text",
-                "other_elements": other, "note": "enriched sample, enrichment not stated in EXFOR"}
+    # Kyle 12-10 (A): no ">= natural abundance" rule; decided per record from its paper (elm_integral.ISOTOPE_CODED)
     return {"kind": "unknown", "isotopes": [[A, Z, None]], "fraction_err": None, "source": "none stated",
-            "other_elements": other, "note": "isotopic code, no enrichment or composition stated in EXFOR"}
+            "other_elements": other, "isotope_coded": {"action": "not_reviewed", "source": ""},
+            "note": (f"EXFOR codes {A}{_symbol(Z)} and states no composition (natural abundance {nat:.4g}); not in "
+                     "elm_integral.ISOTOPE_CODED: unknown until its paper is read")}
 
 
 
@@ -1180,8 +1168,6 @@ def assign_composition(result: IntegralResult) -> None:
         natural = s.composition["kind"] == "natural" or (s.composition["kind"] == "compound" and A == 0)
         if s.kinematics == "inverse":
             s.file_target = s.nucleus
-        elif natural and (0, Z) in D.natural_as_isotope():
-            s.file_target, s.natural_target = D.natural_as_isotope()[(0, Z)][0], True
         elif natural:
             s.file_target, s.natural_target = (0, Z), True
         else:
@@ -1245,9 +1231,9 @@ def resonance_table() -> dict[tuple[int, int], dict]:
 
 def low_energy_limit(target: tuple[int, int], sets) -> tuple[float, str, dict]:
     """(limit MeV, reason, details) below which a target's sigma_tot points are not written (review default b):
-    the floor (elm_integral.E_FLOOR_MEV: 1 eV, or 10 keV with RAISE_E_FLOOR_TO_10KEV); then, unless the target is a smooth-potential case (12C), the lower of (a) the energy where the
-    averaging width AVERAGING_FRACTION * E covers LEVEL_SPACINGS s-wave spacings D0 (RIPL-3) and (b) the top of the
-    evaluated resolved-resonance range (ENDF/B-VIII.1, LRU = 1), whichever exist; then fluctuation.boundary on the data
+    the floor (elm_integral.E_FLOOR_MEV, 10 keV); then, unless the target is a smooth-potential case (12C), the lower
+    of (a) the energy where the averaging width AVERAGING_FRACTION * E covers LEVEL_SPACINGS s-wave spacings D0
+    (RIPL-3) and (b) the top of the evaluated resolved-resonance range (ENDF/B-VIII.1, LRU = 1), whichever exist; then fluctuation.boundary on the data
     above that, if it is higher. A natural target uses its most abundant isotope. Manual overrides:
     elm_integral.RESOLVED_MAX_MEV."""
     from . import fluctuation
@@ -1285,8 +1271,6 @@ def low_energy_limit(target: tuple[int, int], sets) -> tuple[float, str, dict]:
             A = max(natural_abundances(Z), key=lambda r: r[2])[0]
             det["isotope_used"] = f"{A}{_symbol(Z)} (most abundant)"
         row = resonance_table().get((A, Z), {})
-        if D.corpus_of((A, Z)) == "elm" and D.HEAVY_LIMIT_FROM_CALIBRATION_AVERAGING:
-            return _heavy_limit(t, (A, Z), row, sets, det)
         cands = []
         if row.get("D0_eV"):
             e_d0 = D.LEVEL_SPACINGS * float(row["D0_eV"]) * 1e-6 / D.AVERAGING_FRACTION
@@ -1297,7 +1281,7 @@ def low_energy_limit(target: tuple[int, int], sets) -> tuple[float, str, dict]:
             e_rr = float(row["range1_EH_eV"]) * 1e-6
             det["endf_resolved_top_MeV"] = e_rr
             cands.append((e_rr, f"top of the ENDF/B-VIII.1 resolved-resonance range ({e_rr:.4g} MeV)"))
-        elif (row.get("range1_LRU") == "0" and row.get("range1_EH_eV") and D.LRU0_AS_STRUCTURE
+        elif (row.get("range1_LRU") == "0" and row.get("range1_EH_eV")
               and D.corpus_of(t if t[0] else (A, Z)) == "elm_light"):
             # review B item 6: a light evaluation's LRU = 0 range (no parameters, tabulated structure)
             e0 = float(row["range1_EH_eV"]) * 1e-6
@@ -1324,50 +1308,6 @@ def low_energy_limit(target: tuple[int, int], sets) -> tuple[float, str, dict]:
         return base, f"{why}; used by default from {b:.4g} MeV ({use})", det
     if b is not None and b > base:
         return b, f"fluctuation.boundary above {base:.4g} MeV ({why}): {bwhy}", det
-    return base, why, det
-
-
-def _heavy_limit(t, iso, row, sets, det) -> tuple[float, str, dict]:
-    """Heavy targets (Kyle 12-10): the level-spacing criterion with the calibration's own averaging width
-    (elm_integral.HEAVY_AVERAGING_WIDTH_MEV, I = 0.5 MeV): points are cut only where that width covers fewer than
-    LEVEL_SPACINGS s-wave spacings D0 (none of the heavy targets: D0 <= 90 keV), never below the global floor. The
-    ENDF resolved-range top and fluctuation.boundary are recorded as region flags in limit_details, not cuts."""
-    from . import fluctuation
-
-    width = D.HEAVY_AVERAGING_WIDTH_MEV
-    det["calibration_averaging_width_MeV"] = width
-    base, why = D.E_FLOOR_MEV, (f"global floor {D.E_FLOOR_MEV * 1e3:g} keV: the calibration's averaging width "
-                                f"I = {width:g} MeV covers >= {D.LEVEL_SPACINGS:g} D0")
-    if row.get("D0_eV"):
-        d0 = float(row["D0_eV"]) * 1e-6
-        det.update(D0_eV=float(row["D0_eV"]), spacings_in_width=width / d0)
-        why += f" (D0 = {d0 * 1e3:.4g} keV, RIPL-3: {width / d0:.1f} spacings)"
-        if width < D.LEVEL_SPACINGS * d0:  # the width does not average the resonances: the 5 %-of-E energy
-            base = max(D.E_FLOOR_MEV, D.LEVEL_SPACINGS * d0 / D.AVERAGING_FRACTION)
-            why = (f"I = {width:g} MeV covers fewer than {D.LEVEL_SPACINGS:g} D0 (D0 = {d0 * 1e3:.4g} keV): the "
-                   f"{D.AVERAGING_FRACTION:.0%}-of-E criterion")
-    else:
-        why += " (no RIPL-3 D0)"
-        if D.D0_FALLBACK_NEAREST_EVEN_EVEN:  # review C: nearest-A even-even isotope of the element, unscaled, flagged
-            A, Z = iso
-            cands = [(abs(a - A), a) for (a, z), r in resonance_table().items()
-                     if z == Z and a % 2 == 0 and Z % 2 == 0 and r.get("D0_eV")]
-            if cands:
-                a = min(cands)[1]
-                d0 = float(resonance_table()[(a, Z)]["D0_eV"]) * 1e-6
-                det.update(D0_fallback={"from": f"{a}{_symbol(Z)}", "D0_eV": d0 * 1e6, "scaled": False},
-                           spacings_in_width=width / d0)
-                why += f"; D0 fallback {a}{_symbol(Z)} ({d0 * 1e3:.4g} keV, unscaled): {width / d0:.1f} spacings"
-                if width < D.LEVEL_SPACINGS * d0:
-                    base = max(D.E_FLOOR_MEV, D.LEVEL_SPACINGS * d0 / D.AVERAGING_FRACTION)
-    if row.get("range1_LRU") == "1" and row.get("range1_EH_eV"):
-        det["endf_resolved_top_MeV"] = float(row["range1_EH_eV"]) * 1e-6  # flag only
-    above = [(s.key, s.x[s.x >= base], s.y[s.x >= base], s.y_err[s.x >= base]) for s in sets
-             if (s.x >= base).sum() >= 30]
-    b, bwhy = fluctuation.boundary(above) if above else (None, "no dense set above the limit")
-    det.update(base_MeV=base, boundary_MeV=b, boundary_reason=bwhy, flags_not_cuts=(
-        "endf_resolved_top_MeV and boundary_MeV are region flags (Kyle 12-10): the calibration's averaging handles "
-        "the region below them, with the residual fluctuation as an uncertainty"))
     return base, why, det
 
 
@@ -1529,7 +1469,7 @@ def _record(s: IntegralSet, limits: dict | None = None) -> serialize.Record:
         ss_corr = D.AUTHOR_SELF_SHIELDING_CORRECTED.get(s.entry)
         if ss_corr:
             payload["self_shielding_corrected_by_authors"] = ss_corr
-        ss = self_shielding(s.x, s.y, th, smooth) if D.SELF_SHIELDING and not ss_corr else None
+        ss = self_shielding(s.x, s.y, th, smooth) if not ss_corr else None
         if ss is not None:
             payload["normalization_components"].append({"group": f"{s.subentry}/self_shielding", "reason": (
                 "resonance-region self-shielding: tau(E) s(E)" + ("" if th["atoms_per_b"] else
@@ -1707,7 +1647,7 @@ def _apply_thin_preferred(records, log: list[str]) -> None:
         sel = p["selection"]
         key = sub + (f"#{p['pointer']}" if p.get("pointer") else "")
         x = _used_x(p)
-        gaps = unique_coverage(records, r, x[x < emax]) if D.DROP_ONLY_WHERE_COVERED else []
+        gaps = unique_coverage(records, r, x[x < emax])
         if gaps:  # unique coverage: keep the set; its self-shielding shape component carries the thickness
             sel["flags"].append(f"thicker sample kept for unique coverage {gaps} MeV: {thick[sub]}; the "
                                 "self-shielding component carries the thickness difference")
@@ -1757,19 +1697,9 @@ def apply_selection(records) -> list[str]:
         sel = {"default_use": True, "reasons": [], "flags": [], "evaluation_sets": {}}
         # out-of-domain records (elm_test) carry payload["out_of_domain"]; their selection is the same quality status
         # as any other record's (Kyle 12-10: no hold-out-only value)
-        if p["composition"]["kind"] == "unknown" and D.EXCLUDE_UNKNOWN_COMPOSITION:
+        if p["composition"]["kind"] == "unknown":
             sel["default_use"] = False
-            sel["reasons"].append("composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)")
-        if p["composition"]["kind"] == "enriched" and D.EXCLUDE_ENRICHED_BELOW_ISOTOPIC:
-            sel["default_use"] = False if sel["default_use"] is True else sel["default_use"]
-            sel["reasons"].append(f"enriched < {D.ISOTOPIC_MIN:.0%}; composite model needed (review B item 1; "
-                                  "elm_integral.EXCLUDE_ENRICHED_BELOW_ISOTOPIC)")
-            log.append(f"enriched < {D.ISOTOPIC_MIN:.0%} {key} ({p['target']}): {p['composition'].get('note', '')}; "
-                       "not used by default")
-        if p["target"].endswith("-0") and D.EXCLUDE_NATURAL_ELEMENT:
-            sel["default_use"] = False if sel["default_use"] is True else sel["default_use"]
-            sel["reasons"].append("natural element: needs a composite-target model (D-8, "
-                                  "docs/RXMC_COMPOSITE_TARGET_DESIGN.md); excluded by default until it exists")
+            sel["reasons"].append("composition unknown (decision 7)")
         if sub in D.DEFAULT_USE_E_RANGE:  # review B item 9: a point range, applied by the reader
             (lo, hi), why = D.DEFAULT_USE_E_RANGE[sub]
             prev = sel.get("default_use_e_range_MeV") or [None, None]
@@ -1784,19 +1714,6 @@ def apply_selection(records) -> list[str]:
                 out |= x > hi
             log.append(f"point range {key} ({p['target']}): default use only in [{lo}, {hi}] MeV ({int(out.sum())} of "
                        f"{x.size} points outside): {why}")
-        rng = D.DEFAULT_USE_E_RANGE_BY_TARGET.get(tuple(r.target))
-        if rng is not None and p["sector"] == "neutron_total":  # review C (1): 208Pb below 1.5 MeV
-            (lo, hi), why = rng
-            old = sel.get("default_use_e_range_MeV")
-            if old:
-                lo = max(x for x in (lo, old[0]) if x is not None) if (lo is not None or old[0] is not None) else None
-                hi = min(x for x in (hi, old[1]) if x is not None) if (hi is not None or old[1] is not None) else None
-            sel["default_use_e_range_MeV"] = [lo, hi]
-            sel["reasons"].append(why)
-        if sub in D.QUALITY_EXCLUDED:  # Kyle 12-10: quality cases are excluded, never held out
-            sel["default_use"] = False
-            sel["reasons"].append(D.QUALITY_EXCLUDED[sub])
-            log.append(f"excluded {key} ({p['target']}): {D.QUALITY_EXCLUDED[sub]}")
         if sub in D.SET_ASIDE:
             sel["default_use"] = False
             sel["reasons"].append(D.SET_ASIDE[sub])

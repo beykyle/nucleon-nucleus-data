@@ -153,7 +153,7 @@ def drop_reason(subentry: str, corpus: str) -> str | None:
 
         sup, by = x4text.superseded(sub)
         if sup:
-            return (f"superseded in EXFOR (STATUS SPSDD, "
+            return ("superseded in EXFOR (STATUS SPSDD, "
                     + (f"superseded by {by}" if by else "the superseding subentry not named") + "): dropped (review F "
                     "item 3, elm_integral.DROP_SPSDD)")
     return None
@@ -385,7 +385,6 @@ LOW_E_SET_SYSTEMATIC: dict[str, tuple[float, float, str]] = {
 #: its +-10-30 % set-to-set scatter at 20-450 keV, consistent with delta <= 0.4 %. Unstated thickness: tau = ln 2
 #: (the common "about 50 % transmission" choice; flagged). Carried as a shape component per set
 #: (group <subentry>/self_shielding, form "tabulated"), training and hold-out; capped at SELF_SHIELDING_CAP
-SELF_SHIELDING = True
 SELF_SHIELDING_S: tuple[tuple[float, float], ...] = ((1.63, 0.04), (3.26, 0.024))  # (E_max MeV, s) steps
 SELF_SHIELDING_DEFAULT_TAU = float(np.log(2.0))
 SELF_SHIELDING_CAP = 0.30
@@ -462,7 +461,6 @@ SMOOTH_POTENTIAL: dict[tuple[int, int], str] = {
 #: these changes a calibration). ENDF/B-VIII.1 light evaluations often give the low-energy range as LRU = 0 (no
 #: resonance parameters, the cross section tabulated): read as "structure present" up to its top for a light target
 #: when the top is below LRU0_MAX_MEV (18O: 3.15 MeV); a larger top is the whole evaluation (16O: 150 MeV), not a limit.
-LRU0_AS_STRUCTURE = True
 LRU0_MAX_MEV = 20.0
 #: (A, Z) -> (E_lo, E_hi, reason): a band of points not written inside a range the low-energy limit keeps
 EXCLUDED_BANDS_MEV: dict[tuple[int, int], tuple[float, float, str]] = {
@@ -477,14 +475,6 @@ for _iso in ((12, 6), (16, 8)):
         if _iso in _m and _nat not in _m:
             _m[_nat] = _m[_iso]
 
-#: Kyle 12-10 (4), replaced by the E_low table (I): the heavy limits were the level-spacing criterion with the
-#: calibration's averaging width (I = 0.5 MeV below 5 MeV in the stage-1 heavy likelihood)
-HEAVY_LIMIT_FROM_CALIBRATION_AVERAGING = False
-HEAVY_AVERAGING_WIDTH_MEV = 0.5
-#: review C (1): heavy targets without a RIPL-3 D0 (48Ca): the nearest-A even-even isotope of the same element with a
-#: D0, used unscaled and flagged in limit_details (D0_fallback). Unscaled: no level-density model is assumed here; at
-#: I = 0.5 MeV it only matters if 5 D0 > 0.5 MeV
-D0_FALLBACK_NEAREST_EVEN_EVEN = True
 
 #: fluctuation threshold X (averaging REPORT): 5 %; 40Ca allowed to about 2.5 MeV (Kyle 12-10 (I))
 FLUCTUATION_THRESHOLD = 0.05
@@ -539,10 +529,6 @@ E_LOW_TABLE_SOURCE = ("diagnostics_s4/averaging/REPORT.md rev 2 method, refreshe
 #: built with it off
 E_LOW_WRITE_CUT = True
 
-#: file target -> ((E_min, E_max), reason): points outside are written but not used by default
-#: (selection.default_use_e_range_MeV). None at present (review C's interim 208Pb range is replaced by E_LOW_TABLE)
-DEFAULT_USE_E_RANGE_BY_TARGET: dict[tuple[int, int], tuple[tuple[float | None, float | None], str]] = {}
-
 #: Cierjacks 1980 (KfK) C / O (newly readable, A-K review 12-10; build/s4/scripts_e/ratio.py): within +-0.7 % (C) and
 #: +1.5-2.3 % (O) of Finlay / Abfalterer / Pruitt to 18 MeV, then a progressive departure (C +2 % at 20-24, +3.5 % at
 #: 26-30, +4.7 % at 31-32 MeV, the last point +12 %; O -1 % to -3 % above 22 MeV, opposite sign): not only an edge
@@ -579,9 +565,7 @@ DEFAULT_USE_E_RANGE: dict[str, tuple[tuple[float | None, float | None], str]] = 
 #: Kyle 12-10 (answers to the rebuild report): a trim (thin-preferred rule, Cierjacks above 20 MeV, Horen above
 #: 3.25 MeV) removes a set's energies only where another default-use set of the same sector and target has a point in
 #: every factor-COVERAGE_BIN_RATIO bin; where it gives unique coverage the set is kept there with a systematic
-#: (self-shielding component; drift step for Cierjacks). Duplicates (22027002) are dropped outright. False restores
-#: unconditional trims
-DROP_ONLY_WHERE_COVERED = True
+#: (self-shielding component; drift step for Cierjacks). Duplicates (22027002) are dropped outright
 COVERAGE_BIN_RATIO = 1.25
 #: subentry -> (E cut MeV, shape-systematic fraction if kept above the cut, reason)
 COVERAGE_CHECKED_TRIMS: dict[str, tuple[float, float, str]] = {
@@ -622,13 +606,6 @@ def excluded_target(target: tuple[int, int]) -> str | None:
         return elm_evaluation.EXCLUDED_TARGETS[tuple(target)]
     role = query_targets().get(tuple(target), "")
     return role if role.startswith("excluded") else None
-
-
-def natural_as_isotope() -> dict:
-    """(0, Z) -> ((A, Z), abundance): natural elements written under their dominant isotope. None: since Kyle 12-10 (C)
-    natural samples are written to their own X_0 files (EXFOR A = 0, as in every corpus), never under the dominant
-    isotope; the >= 90 % light rule and natural Ca -> 40Ca are retired."""
-    return {}
 
 
 def same_element_targets(target: tuple[int, int]) -> set[tuple[int, int]]:
@@ -777,9 +754,7 @@ COMPOSITION_NORM: dict[str, tuple[float, str]] = {
 
 # -- A. isotope-coded samples without a stated composition (Kyle 12-10 (late) A-K; docs/S4_ISOTOPE_CODED_REPORT.md) ----
 #: drop the ">= natural abundance" rule (an isotope-coded sample without a stated composition was read as at least
-#: natural abundance): every such record is FLAGGED and decided from its paper (ISOTOPE_CODED). False restores the old
-#: rule
-ISOTOPE_CODED_FLAG_RULE = True
+#: natural abundance): every such record is FLAGGED and decided from its paper (ISOTOPE_CODED)
 #: a coded isotope whose natural abundance is at least this is kept as that isotope when the paper is silent or
 #: unavailable. Justification: if the sample was natural after all, the bias is at most
 #: (1 - a) * max_i |sigma_i / sigma_A - 1|; isotopes of one element differ in sigma_tot by <= ~10 % (A^(2/3) scaling
@@ -951,14 +926,11 @@ AUTHOR_RENORMALISED: dict[str, dict] = {
 # removes a record unless it says "drop".
 # ---------------------------------------------------------------------------
 
-#: decision 7, open question 1 (checkpoint a): records whose composition is "unknown" are written but excluded by
-#: default (selection.default_use = False)
-EXCLUDE_UNKNOWN_COMPOSITION = True
-#: Kyle 12-10 (1): every sample with a known isotopic mixture is used with its composition weights (composite target,
-#: rxmc, required for every record with more than one isotope); only unknown compositions stay excluded. So natural-
-#: element records (A = 0) and "enriched" samples (coded isotope below ISOTOPIC_MIN) are not excluded
-EXCLUDE_NATURAL_ELEMENT = False
-EXCLUDE_ENRICHED_BELOW_ISOTOPIC = False
+# decision 7, open question 1 (checkpoint a): records whose composition is "unknown" are written but excluded by
+# default (selection.default_use = False)
+# Kyle 12-10 (1): every sample with a known isotopic mixture is used with its composition weights (composite target,
+# rxmc, required for every record with more than one isotope); only unknown compositions stay excluded. So natural-
+# element records (A = 0) and "enriched" samples (coded isotope below ISOTOPIC_MIN) are not excluded
 #: open question 4: angular data in inverse kinematics (MEV/A; F0818002) are dropped by the angular route
 #: (munge.inverse_kinematics_reason); the integral route keeps them
 DROP_INVERSE_KINEMATICS_ANGULAR = True
@@ -1037,9 +1009,6 @@ SET_ASIDE: dict[str, str] = {
     "12886002": ("34S Carlton 1984 (ORELA) covers 0.48-1.54 MeV only, below the light calibration windows "
                  "(A-K review: out of default training unless the light windows reach below 1.5 MeV)"),
 }
-#: subentry -> reason: excluded (selection.default_use False) for quality (Kyle 12-10 design; replaces the review-C
-#: hold-out-for-quality designations). None at present: Finlay 13569012 is back in use (Kyle 12-10 (4))
-QUALITY_EXCLUDED: dict[str, str] = {}
 
 # ---------------------------------------------------------------------------
 # Evaluation sets (labels only: default_use is not changed)
@@ -1184,7 +1153,7 @@ for _e, (_subs, _why) in _CORE_ADOPTED.items():
 #: Kyle 12-11 (b): Pruitt 14661 is core (every used subentry in elm / elm_light, never elm_test); a subentry already
 #: core (14661014, a 12C evaluation member) keeps that reason
 _PRUITT = ("Pruitt et al. 2020 (LANSCE, EXFOR 14661): modern, well documented (shared entry normalisation, run-"
-           "configuration drift modes, water term; elm_integral sections E / J), 2.5-300 MeV")
+           "configuration drift modes, water term; elm_integral, the Pruitt and high-energy drift sections), 2.5-300 MeV")
 PRUITT_CORE_SUBENTRIES: dict[str, str] = {
     "14661006": "the only isotopic 64Ni sigma_tot above ~20 MeV (to 290 MeV): unique coverage",
     "14661004": "the only isotopic 112Sn sigma_tot (3.9-300 MeV): unique coverage",
