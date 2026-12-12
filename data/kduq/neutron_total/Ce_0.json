@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "10047062",
         "source": "D.G.Foster Jr, D.W.Glasgow, Physical Review, Part C, Nuclear Physics 3, 576 (1971);  Data taken from the EXFOR database, file EXFOR 10047001 dated 197102, retrieved from the IAEA Nuclear Data Services website.",
@@ -16,9 +17,15 @@
         "sector": "neutron_total",
         "projectile": "neutron",
         "target": "Ce-0",
-        "notes": ["downsampled from 254 to 13 points, at most 1 per MeV", "assigned a default normalisation uncertainty of 5%, none reported"]
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "XS", "reaction": {"target": [0, 58], "projectile": [1, 0], "process": "tot"}, "settings": {"elastic_only": false, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "drop", "removed": "1-73,75-116,118-147,149-169,171-187,189-201,203-213,215-223,225-232,234-240,242-246,248-252", "rule": "downsample to 1 per MeV"},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ]
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "11108033",
         "source": "J.M.Peterson, A.Bratenahl, et al., Physical Review 120, 521 (1960);  Data taken from the EXFOR database, file EXFOR 11108001 dated 196010, retrieved from the IAEA Nuclear Data Services website.",
@@ -35,9 +42,14 @@
         "sector": "neutron_total",
         "projectile": "neutron",
         "target": "Ce-0",
-        "notes": ["assigned a default normalisation uncertainty of 5%, none reported"]
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "XS", "reaction": {"target": [0, 58], "projectile": [1, 0], "process": "tot"}, "settings": {"elastic_only": false, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ]
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "22117011",
         "source": "J.Franz, H.P.Grotz, et al., Nuclear Physics, Section A 490, 667 (1988);  Data taken from the EXFOR database, file EXFOR 22117001 dated 88, retrieved from the IAEA Nuclear Data Services website.",
@@ -45,8 +57,8 @@
         "y_units": "b",
         "data": {
             "x": [160.0, 180.0, 200.0, 220.0, 240.0, 260.0, 280.0],
-            "y": [2.51, 2.332, 2.161, 2.141, 2.096, 2.022, 2.071],
-            "y_err": [0.051, 0.046, 0.044, 0.043, 0.041, 0.041, 0.041],
+            "y": [2.5100000000000002, 2.332, 2.161, 2.141, 2.096, 2.0220000000000002, 2.071],
+            "y_err": [0.051000000000000004, 0.046, 0.044, 0.043000000000000003, 0.041, 0.041, 0.041],
             "x_err": [null, null, null, null, null, null, null],
             "systematic_normalization_error": 0.05
         },
@@ -54,9 +66,15 @@
         "sector": "neutron_total",
         "projectile": "neutron",
         "target": "Ce-0",
-        "notes": ["restricted to the tabulated energy range 160.0-280.0 MeV, dropping 15 point(s)", "assigned a default normalisation uncertainty of 5%, none reported"]
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "XS", "reaction": {"target": [0, 58], "projectile": [1, 0], "process": "tot"}, "settings": {"elastic_only": false, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "window", "reason": "the tabulated energy range", "lo": 160.0, "hi": 280.0, "removed": "7-21"},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ]
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "30134005",
         "source": "E.Islam, M.Hussain, et al., Nuclear Physics, Section A 209, 189 (1973); Progress report: AECD/MISC-2 11 (1969); Progress report: INDC-284 1 (1969); Report other than progress report: AECD/EP-18  (1970);  Data taken from the EXFOR database, file EXFOR 30134001 dated 197307, retrieved from the IAEA Nuclear Data Services website.",
@@ -73,6 +91,12 @@
         "sector": "neutron_total",
         "projectile": "neutron",
         "target": "Ce-0",
-        "notes": ["restricted to the tabulated energy range 0.9629999999999999-1.063 MeV, dropping 95 point(s)", "downsampled from 6 to 2 points, at most 1 per MeV", "assigned a default normalisation uncertainty of 5%, none reported"]
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "XS", "reaction": {"target": [0, 58], "projectile": [1, 0], "process": "tot"}, "settings": {"elastic_only": false, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "window", "reason": "the tabulated energy range", "lo": 0.9629999999999999, "hi": 1.063, "removed": "6-100"},
+            {"op": "drop", "removed": "1-4", "rule": "downsample to 1 per MeV"},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ]
     }
 ]

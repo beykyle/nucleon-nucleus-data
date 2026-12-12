@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "C1211002",
         "source": "R.Goloskie, K.Strauch, Nuclear Physics 29, 474 (1962);  Data taken from the EXFOR database, file EXFOR C1211001 dated 1962, retrieved from the IAEA Nuclear Data Services website.",
@@ -17,12 +18,10 @@
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "C-0",
-        "notes": ["measured on a natural C target; kept as the natural element (composition block gives the isotopes)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = ERR-T (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-T: total}",
+        "notes": ["measured on a natural C target; kept as the natural element; the composition block gives the isotopes"],
         "error_roles": {
             "ERR-T": "total"
         },
-        "norm_err_source": "default 5 % (none stated)",
         "norm_group": "C1211",
         "normalization_components": [
             {
@@ -56,12 +55,12 @@
         },
         "energy_resolution_source": "EN-RSL (full width, halved)",
         "natural_target": true,
-        "selection": {
-            "default_use": true,
-            "reasons": [],
-            "flags": [],
-            "evaluation_sets": {}
-        },
+        "chain": [
+            {"op": "read", "reason": "per-point = ERR-T (total)", "source": "integral_set", "args": {"sector": "proton_reaction", "pointer": "", "nucleus": [0, 6], "reaction": "P,NON", "raw": false}},
+            {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
+            {"op": "sort", "order": "3-0"}
+        ],
+        "evaluations": ["elm-evaluation v1"],
         "curation": {
             "version": 2,
             "status": "use",
@@ -82,6 +81,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "C1215002",
         "source": "M.Q.Makino, C.N.Waddell, et al., Nuclear Physics 68, 378 (1965);  Data taken from the EXFOR database, file EXFOR C1215001 dated 1965, retrieved from the IAEA Nuclear Data Services website.",
@@ -99,12 +99,10 @@
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "C-0",
-        "notes": ["measured on a natural C target; kept as the natural element (composition block gives the isotopes)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
+        "notes": ["measured on a natural C target; kept as the natural element; the composition block gives the isotopes"],
         "error_roles": {
             "DATA-ERR": "total"
         },
-        "norm_err_source": "default 5 % (none stated)",
         "norm_group": "C1215",
         "normalization_components": [
             {
@@ -138,12 +136,11 @@
         },
         "energy_resolution_source": "EN-RSL (full width, halved)",
         "natural_target": true,
-        "selection": {
-            "default_use": true,
-            "reasons": [],
-            "flags": [],
-            "evaluation_sets": {}
-        },
+        "chain": [
+            {"op": "read", "reason": "per-point = DATA-ERR (total)", "source": "integral_set", "args": {"sector": "proton_reaction", "pointer": "", "nucleus": [0, 6], "reaction": "P,NON", "raw": false}},
+            {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true}
+        ],
+        "evaluations": ["elm-evaluation v1"],
         "curation": {
             "version": 2,
             "status": "use",
@@ -163,6 +160,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "C1862002",
         "source": "I.Slaus, D.J.Margaziotis, et al., Physical Review, Part C, Nuclear Physics 12, 1093 (1975);  Data taken from the EXFOR database, file EXFOR C1862001 dated 1975, retrieved from the IAEA Nuclear Data Services website.",
@@ -178,13 +176,11 @@
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "C-0",
-        "notes": ["removed 20 row(s) with a blank value", "measured on a natural C target; kept as the natural element (composition block gives the isotopes)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "notes": ["removed 20 row(s) with a blank value", "measured on a natural C target; kept as the natural element; the composition block gives the isotopes"],
         "pointer": "1",
-        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}; digitised (EXFOR STATUS CURVE or reader column)",
         "error_roles": {
             "DATA-ERR": "total"
         },
-        "norm_err_source": "default 5 % (none stated)",
         "norm_group": "C1862",
         "normalization_components": [
             {
@@ -222,12 +218,11 @@
             "exfor_target": "C-12"
         },
         "natural_target": true,
-        "selection": {
-            "default_use": true,
-            "reasons": [],
-            "flags": ["isotope_coded_no_stated_composition: natural (Slaus et al., PRC 12, 1093 (1975), p. 1093: 'natural targets'); docs/S4_ISOTOPE_CODED_REPORT.md"],
-            "evaluation_sets": {}
-        },
+        "chain": [
+            {"op": "read", "reason": "per-point = DATA-ERR (total)", "source": "integral_set", "args": {"sector": "proton_reaction", "pointer": "1", "nucleus": [12, 6], "reaction": "P,NON", "raw": false}},
+            {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true}
+        ],
+        "evaluations": ["elm-evaluation v1"],
         "curation": {
             "version": 2,
             "status": "use",
@@ -247,6 +242,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "C1862002",
         "source": "I.Slaus, D.J.Margaziotis, et al., Physical Review, Part C, Nuclear Physics 12, 1093 (1975);  Data taken from the EXFOR database, file EXFOR C1862001 dated 1975, retrieved from the IAEA Nuclear Data Services website.",
@@ -256,20 +252,17 @@
             "x": [22.1, 23.1, 24.2, 24.7, 25.1, 25.6, 26.2, 26.7, 27.2, 28.2, 29.2, 30.2, 30.8, 31.2, 31.8, 32.3, 32.8, 33.3, 34.3, 35.2],
             "y": [0.45980000000000004, 0.454, 0.43110000000000004, 0.4269, 0.4198, 0.42710000000000004, 0.4282, 0.41910000000000003, 0.4172, 0.4054, 0.39730000000000004, 0.4134, 0.3981, 0.39180000000000004, 0.4002, 0.39780000000000004, 0.38689999999999997, 0.38289999999999996, 0.377, 0.3654],
             "y_err": [0.009196000000000001, 0.009080000000000001, 0.008622000000000001, 0.008538, 0.008396, 0.008542000000000001, 0.008564, 0.008382, 0.008344, 0.008108, 0.007946000000000002, 0.008268, 0.007962, 0.007836000000000001, 0.008004, 0.007956000000000001, 0.007737999999999999, 0.007657999999999999, 0.00754, 0.007308],
-            "systematic_normalization_error": 0.05,
-            "y_err_before_floor": [0.0064, 0.0068, 0.0074, 0.007, 0.0070999999999999995, 0.006500000000000001, 0.0073, 0.0067, 0.007, 0.006500000000000001, 0.0063, 0.0067, 0.007200000000000001, 0.005900000000000001, 0.0063, 0.005900000000000001, 0.007, 0.0066, 0.0063, 0.0060999999999999995]
+            "systematic_normalization_error": 0.05
         },
         "corpus": "elm_light",
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "C-0",
-        "notes": ["removed 20 row(s) with a blank value", "measured on a natural C target; kept as the natural element (composition block gives the isotopes)", "relative error floor 2 % applied at 20 of 20 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
+        "notes": ["removed 20 row(s) with a blank value", "measured on a natural C target; kept as the natural element; the composition block gives the isotopes"],
         "pointer": "2",
-        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}; digitised (EXFOR STATUS CURVE or reader column)",
         "error_roles": {
             "DATA-ERR": "total"
         },
-        "norm_err_source": "default 5 % (none stated)",
         "norm_group": "C1862",
         "normalization_components": [
             {
@@ -307,12 +300,12 @@
             "exfor_target": "C-12"
         },
         "natural_target": true,
-        "selection": {
-            "default_use": true,
-            "reasons": [],
-            "flags": ["isotope_coded_no_stated_composition: natural (Slaus et al., PRC 12, 1093 (1975), p. 1093: 'natural targets'); docs/S4_ISOTOPE_CODED_REPORT.md"],
-            "evaluation_sets": {}
-        },
+        "chain": [
+            {"op": "read", "reason": "per-point = DATA-ERR (total)", "source": "integral_set", "args": {"sector": "proton_reaction", "pointer": "2", "nucleus": [12, 6], "reaction": "P,NON", "raw": false}},
+            {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
+            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-19", "before": [0.0064, 0.0068, 0.0074, 0.007, 0.0070999999999999995, 0.006500000000000001, 0.0073, 0.0067, 0.007, 0.006500000000000001, 0.0063, 0.0067, 0.007200000000000001, 0.005900000000000001, 0.0063, 0.005900000000000001, 0.007, 0.0066, 0.0063, 0.0060999999999999995]}
+        ],
+        "evaluations": ["elm-evaluation v1"],
         "curation": {
             "version": 2,
             "status": "use",
@@ -333,6 +326,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "D0356002",
         "source": "A.Auce, A.Ingemarsson, et al., Physical Review, Part C, Nuclear Physics 71, 064606 (2005); Conf.on Nucl.Data for Sci.and Techn., Santa Fe 2004 1, 846 (2004);  Data taken from the EXFOR database, file EXFOR D0356001 dated 2005, retrieved from the IAEA Nuclear Data Services website.",
@@ -345,20 +339,17 @@
             "x_err": [0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
             "y_err_stat": [0.01, 0.021, 0.007, 0.005, 0.004, 0.003],
             "systematic_normalization_error": 0.01,
-            "energy_resolution": [0.15, 0.15, 0.15, 0.15, 0.15, 0.15],
-            "y_err_before_floor": [0.01, 0.021, 0.007, 0.005, 0.004, 0.003]
+            "energy_resolution": [0.15, 0.15, 0.15, 0.15, 0.15, 0.15]
         },
         "corpus": "elm_light",
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "C-0",
-        "notes": ["measured on a natural C target; kept as the natural element (composition block gives the isotopes)", "relative error floor 2 % applied at 2 of 6 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = ERR-S; normalisation 1 % (author: EXFOR constant column(s) ERR-SYS); roles {ERR-SYS: norm, ERR-S: stat}",
+        "notes": ["measured on a natural C target; kept as the natural element; the composition block gives the isotopes"],
         "error_roles": {
             "ERR-SYS": "norm",
             "ERR-S": "stat"
         },
-        "norm_err_source": "author: EXFOR constant column(s) ERR-SYS",
         "norm_group": "D0356",
         "normalization_components": [
             {
@@ -393,12 +384,12 @@
         },
         "energy_resolution_source": "EN-RSL-FW (full width, halved)",
         "natural_target": true,
-        "selection": {
-            "default_use": true,
-            "reasons": [],
-            "flags": [],
-            "evaluation_sets": {}
-        },
+        "chain": [
+            {"op": "read", "reason": "per-point = ERR-S", "source": "integral_set", "args": {"sector": "proton_reaction", "pointer": "", "nucleus": [12, 6], "reaction": "P,NON", "raw": false}},
+            {"op": "norm", "reason": "author: EXFOR constant column(s) ERR-SYS", "to": 0.01},
+            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "4-5", "before": [0.004, 0.003]}
+        ],
+        "evaluations": ["elm-evaluation v1"],
         "curation": {
             "version": 2,
             "status": "use",
@@ -418,6 +409,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "D0533004",
         "source": "A.Johansson, U.Svanberg, et al., Arkiv foer Fysik 19, 527 (1961);  Data taken from the EXFOR database, file EXFOR D0533001 dated 1961, retrieved from the IAEA Nuclear Data Services website.",
@@ -433,12 +425,10 @@
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "C-0",
-        "notes": ["measured on a natural C target; kept as the natural element (composition block gives the isotopes)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
+        "notes": ["measured on a natural C target; kept as the natural element; the composition block gives the isotopes"],
         "error_roles": {
             "DATA-ERR": "total"
         },
-        "norm_err_source": "default 5 % (none stated)",
         "norm_group": "D0533",
         "normalization_components": [
             {
@@ -471,12 +461,11 @@
             "exfor_target": "C-0"
         },
         "natural_target": true,
-        "selection": {
-            "default_use": true,
-            "reasons": [],
-            "flags": [],
-            "evaluation_sets": {}
-        },
+        "chain": [
+            {"op": "read", "reason": "per-point = DATA-ERR (total)", "source": "integral_set", "args": {"sector": "proton_reaction", "pointer": "", "nucleus": [0, 6], "reaction": "P,NON", "raw": false}},
+            {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true}
+        ],
+        "evaluations": ["elm-evaluation v1"],
         "curation": {
             "version": 2,
             "status": "use",
@@ -496,6 +485,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "D0536002",
         "source": "R.A.Giles, E.J.Burge, Nuclear Physics 50, 327 (1964); Thesis or dissertation: Giles  (1962);  Data taken from the EXFOR database, file EXFOR D0536001 dated 1964, retrieved from the IAEA Nuclear Data Services website.",
@@ -511,12 +501,10 @@
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "C-0",
-        "notes": ["measured on a natural C target; kept as the natural element (composition block gives the isotopes)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
+        "notes": ["measured on a natural C target; kept as the natural element; the composition block gives the isotopes"],
         "error_roles": {
             "DATA-ERR": "total"
         },
-        "norm_err_source": "default 5 % (none stated)",
         "norm_group": "D0536",
         "normalization_components": [
             {
@@ -549,12 +537,11 @@
             "exfor_target": "C-0"
         },
         "natural_target": true,
-        "selection": {
-            "default_use": true,
-            "reasons": [],
-            "flags": [],
-            "evaluation_sets": {}
-        },
+        "chain": [
+            {"op": "read", "reason": "per-point = DATA-ERR (total)", "source": "integral_set", "args": {"sector": "proton_reaction", "pointer": "", "nucleus": [0, 6], "reaction": "P,NON", "raw": false}},
+            {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true}
+        ],
+        "evaluations": ["elm-evaluation v1"],
         "curation": {
             "version": 2,
             "status": "use",
@@ -575,6 +562,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "O0213003",
         "source": "P.U.Renberg, D.F.Measday, et al., Nuclear Physics, Section A 183, 81 (1972);  Data taken from the EXFOR database, file EXFOR O0213001 dated 72, retrieved from the IAEA Nuclear Data Services website.",
@@ -590,12 +578,10 @@
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "C-0",
-        "notes": ["measured on a natural C target; kept as the natural element (composition block gives the isotopes)", "6 of 8 point(s) above 300 MeV removed", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = ERR-T (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-T: total}",
+        "notes": ["measured on a natural C target; kept as the natural element; the composition block gives the isotopes"],
         "error_roles": {
             "ERR-T": "total"
         },
-        "norm_err_source": "default 5 % (none stated)",
         "norm_group": "O0213",
         "normalization_components": [
             {
@@ -629,12 +615,12 @@
             "exfor_target": "C-12"
         },
         "natural_target": true,
-        "selection": {
-            "default_use": true,
-            "reasons": [],
-            "flags": [],
-            "evaluation_sets": {}
-        },
+        "chain": [
+            {"op": "read", "reason": "per-point = ERR-T (total)", "source": "integral_set", "args": {"sector": "proton_reaction", "pointer": "", "nucleus": [12, 6], "reaction": "P,NON", "raw": false}},
+            {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
+            {"op": "window", "reason": "the curated energy range (elm_integral.E_MAX)", "hi": 300.0, "removed": "0-5"}
+        ],
+        "evaluations": ["elm-evaluation v1"],
         "curation": {
             "version": 2,
             "status": "use",
@@ -654,6 +640,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "O0247008",
         "source": "A.E.Taylor, E.Wood, Nuclear Physics 25, 642 (1961);  Data taken from the EXFOR database, file EXFOR O0247001 dated 61, retrieved from the IAEA Nuclear Data Services website.",
@@ -665,19 +652,16 @@
             "y_err": [0.0070599999999999994],
             "x_err": [1.0],
             "systematic_normalization_error": 0.05,
-            "energy_resolution": [1.0],
-            "y_err_before_floor": [0.007]
+            "energy_resolution": [1.0]
         },
         "corpus": "elm_light",
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "C-0",
-        "notes": ["measured on a natural C target; kept as the natural element (composition block gives the isotopes)", "relative error floor 2 % applied at 1 of 1 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = ERR-T (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-T: total}",
+        "notes": ["measured on a natural C target; kept as the natural element; the composition block gives the isotopes"],
         "error_roles": {
             "ERR-T": "total"
         },
-        "norm_err_source": "default 5 % (none stated)",
         "norm_group": "O0247",
         "normalization_components": [
             {
@@ -716,12 +700,12 @@
         },
         "energy_resolution_source": "EN-RSL-FW (full width, halved)",
         "natural_target": true,
-        "selection": {
-            "default_use": true,
-            "reasons": [],
-            "flags": ["isotope_coded_no_stated_composition: natural (no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (Kyle 12-10: 98 % rule accepted, silent C / O recoded as natural, X_0 file, composition weights)); docs/S4_ISOTOPE_CODED_REPORT.md"],
-            "evaluation_sets": {}
-        },
+        "chain": [
+            {"op": "read", "reason": "per-point = ERR-T (total)", "source": "integral_set", "args": {"sector": "proton_reaction", "pointer": "", "nucleus": [12, 6], "reaction": "P,NON", "raw": false}},
+            {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
+            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0", "before": [0.007]}
+        ],
+        "evaluations": ["elm-evaluation v1"],
         "curation": {
             "version": 2,
             "status": "use",
@@ -741,6 +725,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "O0325004",
         "source": "W.F.Mcgill, R.E.Carlson, et al., Physical Review, Part C, Nuclear Physics 10, 2237 (1974);  Data taken from the EXFOR database, file EXFOR O0325001 dated 1974, retrieved from the IAEA Nuclear Data Services website.",
@@ -752,20 +737,18 @@
             "y_err": [0.012188912995013132, 0.011195427638102978, 0.010116204821967574, 0.010227291919173912, 0.010195248893479746, 0.010250848745347868, 0.008153766001057427, 0.008167716939267669, 0.011431425982789723, 0.00722, 0.008265978465977274, 0.007188873347055156, 0.007222631099537065, 0.0068200000000000005],
             "x_err": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0],
             "systematic_normalization_error": 0.01,
-            "energy_resolution": [0.075, 0.075, 0.075, 0.075, 0.075, 0.075, 0.075, 0.075, 0.075, 0.075, 0.075, 0.075, 0.075, 0.075],
-            "y_err_before_floor": [0.012188912995013132, 0.011195427638102978, 0.010116204821967574, 0.010227291919173912, 0.010195248893479746, 0.010250848745347868, 0.008153766001057427, 0.008167716939267669, 0.011431425982789723, 0.007139180625253853, 0.008265978465977274, 0.007188873347055156, 0.007222631099537065, 0.006113256088207004]
+            "energy_resolution": [0.075, 0.075, 0.075, 0.075, 0.075, 0.075, 0.075, 0.075, 0.075, 0.075, 0.075, 0.075, 0.075, 0.075]
         },
         "corpus": "elm_light",
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "C-0",
-        "notes": ["measured on a natural C target; kept as the natural element (composition block gives the isotopes)", "relative error floor 2 % applied at 2 of 14 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = ERR-T (total); constant component(s) ERR-1 (1 %) removed in quadrature into the normalisation; normalisation 1 % (author: EXFOR constant column(s) ERR-1); roles {ERR-1: norm_component, ERR-T: total}",
+        "notes": ["measured on a natural C target; kept as the natural element; the composition block gives the isotopes"],
+        "error_model": "constant component(s) ERR-1 (1 %) removed in quadrature into the normalisation",
         "error_roles": {
             "ERR-1": "norm_component",
             "ERR-T": "total"
         },
-        "norm_err_source": "author: EXFOR constant column(s) ERR-1",
         "norm_group": "O0325",
         "normalization_components": [
             {
@@ -799,12 +782,13 @@
         },
         "energy_resolution_source": "EN-RSL-FW (full width, halved)",
         "natural_target": true,
-        "selection": {
-            "default_use": true,
-            "reasons": [],
-            "flags": [],
-            "evaluation_sets": {}
-        },
+        "chain": [
+            {"op": "read", "reason": "per-point = ERR-T (total)", "source": "integral_set", "args": {"sector": "proton_reaction", "pointer": "", "nucleus": [0, 6], "reaction": "P,NON", "raw": false}},
+            {"op": "norm", "reason": "author: EXFOR constant column(s) ERR-1", "to": 0.01},
+            {"op": "sort", "order": "13-0"},
+            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "9,13", "before": [0.007139180625253853, 0.006113256088207004]}
+        ],
+        "evaluations": ["elm-evaluation v1"],
         "curation": {
             "version": 2,
             "status": "use",
@@ -825,6 +809,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "O0340003",
         "source": "P.Kirkby, W.T.Link, Canadian Journal of Physics 44, 1847 (1966);  Data taken from the EXFOR database, file EXFOR O0340001 dated 66, retrieved from the IAEA Nuclear Data Services website.",
@@ -840,13 +825,11 @@
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "C-0",
-        "notes": ["measured on a natural C target; kept as the natural element (composition block gives the isotopes)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = ERR-T (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-T: total, ERR-1: component}",
+        "notes": ["measured on a natural C target; kept as the natural element; the composition block gives the isotopes"],
         "error_roles": {
             "ERR-T": "total",
             "ERR-1": "component"
         },
-        "norm_err_source": "default 5 % (none stated)",
         "norm_group": "O0340",
         "normalization_components": [
             {
@@ -884,12 +867,11 @@
             "exfor_target": "C-12"
         },
         "natural_target": true,
-        "selection": {
-            "default_use": true,
-            "reasons": [],
-            "flags": ["isotope_coded_no_stated_composition: natural (no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (Kyle 12-10: 98 % rule accepted, silent C / O recoded as natural, X_0 file, composition weights)); docs/S4_ISOTOPE_CODED_REPORT.md"],
-            "evaluation_sets": {}
-        },
+        "chain": [
+            {"op": "read", "reason": "per-point = ERR-T (total)", "source": "integral_set", "args": {"sector": "proton_reaction", "pointer": "", "nucleus": [12, 6], "reaction": "P,NON", "raw": false}},
+            {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true}
+        ],
+        "evaluations": ["elm-evaluation v1"],
         "curation": {
             "version": 2,
             "status": "use",
@@ -909,6 +891,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "O0341002",
         "source": "J.F.Dicello, G.Igo, Physical Review, Part C, Nuclear Physics 2, 488 (1970);  Data taken from the EXFOR database, file EXFOR O0341001 dated 70, retrieved from the IAEA Nuclear Data Services website.",
@@ -925,13 +908,12 @@
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "C-0",
-        "notes": ["measured on a natural C target; kept as the natural element (composition block gives the isotopes)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = ERR-T (total); constant component(s) ERR-1 (4 %) removed in quadrature into the normalisation; normalisation 4.47 % (author: Dicello & Igo, PRC 2, 488 (1970): ERR-1 elastic corrections 4 % (absolute) (+) ERR-2 average areal density 2 %); roles {ERR-1: norm_component, ERR-T: total}",
+        "notes": ["measured on a natural C target; kept as the natural element; the composition block gives the isotopes"],
+        "error_model": "constant component(s) ERR-1 (4 %) removed in quadrature into the normalisation",
         "error_roles": {
             "ERR-1": "norm_component",
             "ERR-T": "total"
         },
-        "norm_err_source": "author: Dicello & Igo, PRC 2, 488 (1970): ERR-1 elastic corrections 4 % (absolute) (+) ERR-2 average areal density 2 %",
         "norm_group": "O0341",
         "normalization_components": [
             {
@@ -965,12 +947,11 @@
             "exfor_target": "C-12"
         },
         "natural_target": true,
-        "selection": {
-            "default_use": true,
-            "reasons": [],
-            "flags": [],
-            "evaluation_sets": {}
-        },
+        "chain": [
+            {"op": "read", "reason": "per-point = ERR-T (total)", "source": "integral_set", "args": {"sector": "proton_reaction", "pointer": "", "nucleus": [12, 6], "reaction": "P,NON", "raw": false}},
+            {"op": "norm", "reason": "author: Dicello & Igo, PRC 2, 488 (1970): ERR-1 elastic corrections 4 % (absolute) (+) ERR-2 average areal density 2 %", "to": 0.044721359549995794}
+        ],
+        "evaluations": ["elm-evaluation v1"],
         "curation": {
             "version": 2,
             "status": "use",
@@ -991,6 +972,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "O0368002",
         "source": "R.E.Pollock, G.Schrank, Physical Review 140, B575 (1965);  Data taken from the EXFOR database, file EXFOR O0368001 dated 1965, retrieved from the IAEA Nuclear Data Services website.",
@@ -1006,12 +988,10 @@
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "C-0",
-        "notes": ["measured on a natural C target; kept as the natural element (composition block gives the isotopes)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = ERR-T (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-T: total}",
+        "notes": ["measured on a natural C target; kept as the natural element; the composition block gives the isotopes"],
         "error_roles": {
             "ERR-T": "total"
         },
-        "norm_err_source": "default 5 % (none stated)",
         "norm_group": "O0368",
         "normalization_components": [
             {
@@ -1049,12 +1029,11 @@
             "exfor_target": "C-12"
         },
         "natural_target": true,
-        "selection": {
-            "default_use": true,
-            "reasons": [],
-            "flags": ["isotope_coded_no_stated_composition: natural (no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (Kyle 12-10: 98 % rule accepted, silent C / O recoded as natural, X_0 file, composition weights)); docs/S4_ISOTOPE_CODED_REPORT.md"],
-            "evaluation_sets": {}
-        },
+        "chain": [
+            {"op": "read", "reason": "per-point = ERR-T (total)", "source": "integral_set", "args": {"sector": "proton_reaction", "pointer": "", "nucleus": [12, 6], "reaction": "P,NON", "raw": false}},
+            {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true}
+        ],
+        "evaluations": ["elm-evaluation v1"],
         "curation": {
             "version": 2,
             "status": "use",
@@ -1074,6 +1053,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "O0369002",
         "source": "M.Q.Makino, C.N.Waddell, et al., Nuclear Physics 50, 145 (1964);  Data taken from the EXFOR database, file EXFOR O0369001 dated 64, retrieved from the IAEA Nuclear Data Services website.",
@@ -1089,12 +1069,10 @@
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "C-0",
-        "notes": ["measured on a natural C target; kept as the natural element (composition block gives the isotopes)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = ERR-T (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-T: total}",
+        "notes": ["measured on a natural C target; kept as the natural element; the composition block gives the isotopes"],
         "error_roles": {
             "ERR-T": "total"
         },
-        "norm_err_source": "default 5 % (none stated)",
         "norm_group": "O0369",
         "normalization_components": [
             {
@@ -1132,12 +1110,11 @@
             "exfor_target": "C-12"
         },
         "natural_target": true,
-        "selection": {
-            "default_use": true,
-            "reasons": [],
-            "flags": ["isotope_coded_no_stated_composition: natural (no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (Kyle 12-10: 98 % rule accepted, silent C / O recoded as natural, X_0 file, composition weights)); docs/S4_ISOTOPE_CODED_REPORT.md"],
-            "evaluation_sets": {}
-        },
+        "chain": [
+            {"op": "read", "reason": "per-point = ERR-T (total)", "source": "integral_set", "args": {"sector": "proton_reaction", "pointer": "", "nucleus": [12, 6], "reaction": "P,NON", "raw": false}},
+            {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true}
+        ],
+        "evaluations": ["elm-evaluation v1"],
         "curation": {
             "version": 2,
             "status": "use",
@@ -1157,6 +1134,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "O0475002",
         "source": "V.Meyer, R.M.Eisberg, et al., Physical Review 117, 1334 (1960);  Data taken from the EXFOR database, file EXFOR O0475001 dated 1960, retrieved from the IAEA Nuclear Data Services website.",
@@ -1174,12 +1152,10 @@
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "C-0",
-        "notes": ["measured on a natural C target; kept as the natural element (composition block gives the isotopes)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = ERR-S; normalisation 5 % (default 5 % (none stated)); roles {ERR-S: stat}",
+        "notes": ["measured on a natural C target; kept as the natural element; the composition block gives the isotopes"],
         "error_roles": {
             "ERR-S": "stat"
         },
-        "norm_err_source": "default 5 % (none stated)",
         "norm_group": "O0475",
         "normalization_components": [
             {
@@ -1217,12 +1193,11 @@
             "exfor_target": "C-12"
         },
         "natural_target": true,
-        "selection": {
-            "default_use": false,
-            "reasons": ["Meyer (O0475), newly readable with the x4i3 fix: sigma_R ~30 % low for Sn, ~12 % for Pb, C 0.20 b vs 0.29-0.31 b of the other sets (A-K review; Kyle 12-10: set aside)"],
-            "flags": ["isotope_coded_no_stated_composition: natural (carbon coded 12C, composition not stated: silent carbon sample, natural (Kyle 12-10; the sets stay set aside)); docs/S4_ISOTOPE_CODED_REPORT.md"],
-            "evaluation_sets": {}
-        },
+        "chain": [
+            {"op": "read", "reason": "per-point = ERR-S", "source": "integral_set", "args": {"sector": "proton_reaction", "pointer": "", "nucleus": [12, 6], "reaction": "P,NON", "raw": false}},
+            {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true}
+        ],
+        "evaluations": ["elm-evaluation v1"],
         "curation": {
             "version": 2,
             "status": "excluded",
@@ -1242,6 +1217,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "O0579003",
         "source": "A.Ingemarsson, J.Nyberg, et al., Nuclear Physics, Section A 653, 341 (1999);  Data taken from the EXFOR database, file EXFOR O0579001 dated 1999, retrieved from the IAEA Nuclear Data Services website.",
@@ -1258,12 +1234,10 @@
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "C-0",
-        "notes": ["measured on a natural C target; kept as the natural element (composition block gives the isotopes)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = ERR-T (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-T: total}",
+        "notes": ["measured on a natural C target; kept as the natural element; the composition block gives the isotopes"],
         "error_roles": {
             "ERR-T": "total"
         },
-        "norm_err_source": "default 5 % (none stated)",
         "norm_group": "O0579",
         "normalization_components": [
             {
@@ -1297,12 +1271,11 @@
             "exfor_target": "C-12"
         },
         "natural_target": true,
-        "selection": {
-            "default_use": true,
-            "reasons": [],
-            "flags": [],
-            "evaluation_sets": {}
-        },
+        "chain": [
+            {"op": "read", "reason": "per-point = ERR-T (total)", "source": "integral_set", "args": {"sector": "proton_reaction", "pointer": "", "nucleus": [12, 6], "reaction": "P,NON", "raw": false}},
+            {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true}
+        ],
+        "evaluations": ["elm-evaluation v1"],
         "curation": {
             "version": 2,
             "status": "use",
@@ -1322,6 +1295,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "O0732002",
         "source": "T.J.Gooding, Nuclear Physics 12, 241 (1959); Nucl. Phys. Congress, Paris 1958 , 420 (1958);  Data taken from the EXFOR database, file EXFOR O0732001 dated 1959, retrieved from the IAEA Nuclear Data Services website.",
@@ -1339,12 +1313,10 @@
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "C-0",
-        "notes": ["measured on a natural C target; kept as the natural element (composition block gives the isotopes)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = DATA-ERR; normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: stat}",
+        "notes": ["measured on a natural C target; kept as the natural element; the composition block gives the isotopes"],
         "error_roles": {
             "DATA-ERR": "stat"
         },
-        "norm_err_source": "default 5 % (none stated)",
         "norm_group": "O0732",
         "normalization_components": [
             {
@@ -1382,12 +1354,11 @@
             "exfor_target": "C-12"
         },
         "natural_target": true,
-        "selection": {
-            "default_use": false,
-            "reasons": ["Gooding (O0732), newly readable with the x4i3 fix: sigma_R(Sn) > sigma_R(Pb), unphysical (A-K review; Kyle 12-10: set aside)"],
-            "flags": ["isotope_coded_no_stated_composition: natural (carbon coded 12C, composition not stated: silent carbon sample, natural (Kyle 12-10; the sets stay set aside)); docs/S4_ISOTOPE_CODED_REPORT.md"],
-            "evaluation_sets": {}
-        },
+        "chain": [
+            {"op": "read", "reason": "per-point = DATA-ERR", "source": "integral_set", "args": {"sector": "proton_reaction", "pointer": "", "nucleus": [12, 6], "reaction": "P,NON", "raw": false}},
+            {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true}
+        ],
+        "evaluations": ["elm-evaluation v1"],
         "curation": {
             "version": 2,
             "status": "excluded",
@@ -1407,6 +1378,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "O0741003",
         "source": "B.D.Wilkins, G.Igo, Physical Review 129, 2198 (1963);  Data taken from the EXFOR database, file EXFOR O0741001 dated 1963, retrieved from the IAEA Nuclear Data Services website.",
@@ -1423,12 +1395,10 @@
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "C-0",
-        "notes": ["measured on a natural C target; kept as the natural element (composition block gives the isotopes)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = ERR-T (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-T: total}",
+        "notes": ["measured on a natural C target; kept as the natural element; the composition block gives the isotopes"],
         "error_roles": {
             "ERR-T": "total"
         },
-        "norm_err_source": "default 5 % (none stated)",
         "norm_group": "O0741",
         "normalization_components": [
             {
@@ -1466,12 +1436,12 @@
             "exfor_target": "C-12"
         },
         "natural_target": true,
-        "selection": {
-            "default_use": true,
-            "reasons": [],
-            "flags": ["isotope_coded_no_stated_composition: natural (Wilkins & Igo, PR 129, 2198 (1963): carbon coded 12C, composition not stated: silent carbon sample, natural (Kyle 12-10)); docs/S4_ISOTOPE_CODED_REPORT.md"],
-            "evaluation_sets": {}
-        },
+        "chain": [
+            {"op": "read", "reason": "per-point = ERR-T (total)", "source": "integral_set", "args": {"sector": "proton_reaction", "pointer": "", "nucleus": [12, 6], "reaction": "P,NON", "raw": false}},
+            {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
+            {"op": "sort", "order": "1-0"}
+        ],
+        "evaluations": ["elm-evaluation v1"],
         "curation": {
             "version": 2,
             "status": "use",
@@ -1492,6 +1462,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "O1946002",
         "source": "E.J.Burge, Nuclear Physics 13, 511 (1959);  Data taken from the EXFOR database, file EXFOR O1946001 dated 1959, retrieved from the IAEA Nuclear Data Services website.",
@@ -1508,12 +1479,10 @@
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "C-0",
-        "notes": ["measured on a natural C target; kept as the natural element (composition block gives the isotopes)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
+        "notes": ["measured on a natural C target; kept as the natural element; the composition block gives the isotopes"],
         "error_roles": {
             "DATA-ERR": "total"
         },
-        "norm_err_source": "default 5 % (none stated)",
         "norm_group": "O1946",
         "normalization_components": [
             {
@@ -1551,12 +1520,11 @@
             "exfor_target": "C-12"
         },
         "natural_target": true,
-        "selection": {
-            "default_use": true,
-            "reasons": [],
-            "flags": ["isotope_coded_no_stated_composition: natural (no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (Kyle 12-10: 98 % rule accepted, silent C / O recoded as natural, X_0 file, composition weights)); docs/S4_ISOTOPE_CODED_REPORT.md"],
-            "evaluation_sets": {}
-        },
+        "chain": [
+            {"op": "read", "reason": "per-point = DATA-ERR (total)", "source": "integral_set", "args": {"sector": "proton_reaction", "pointer": "", "nucleus": [12, 6], "reaction": "P,NON", "raw": false}},
+            {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true}
+        ],
+        "evaluations": ["elm-evaluation v1"],
         "curation": {
             "version": 2,
             "status": "use",
@@ -1577,6 +1545,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "O1947002",
         "source": "J.M.Cassels, J.D.Lawson, Proc.Physical Society (London), Section A 67, 125 (1954);  Data taken from the EXFOR database, file EXFOR O1947001 dated 1954, retrieved from the IAEA Nuclear Data Services website.",
@@ -1594,12 +1563,10 @@
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "C-0",
-        "notes": ["measured on a natural C target; kept as the natural element (composition block gives the isotopes)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = ERR-S; normalisation 5 % (default 5 % (none stated)); roles {ERR-S: stat}",
+        "notes": ["measured on a natural C target; kept as the natural element; the composition block gives the isotopes"],
         "error_roles": {
             "ERR-S": "stat"
         },
-        "norm_err_source": "default 5 % (none stated)",
         "norm_group": "O1947",
         "normalization_components": [
             {
@@ -1637,12 +1604,11 @@
             "exfor_target": "C-12"
         },
         "natural_target": true,
-        "selection": {
-            "default_use": true,
-            "reasons": [],
-            "flags": ["isotope_coded_no_stated_composition: natural (no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (Kyle 12-10: 98 % rule accepted, silent C / O recoded as natural, X_0 file, composition weights)); docs/S4_ISOTOPE_CODED_REPORT.md"],
-            "evaluation_sets": {}
-        },
+        "chain": [
+            {"op": "read", "reason": "per-point = ERR-S", "source": "integral_set", "args": {"sector": "proton_reaction", "pointer": "", "nucleus": [12, 6], "reaction": "P,NON", "raw": false}},
+            {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true}
+        ],
+        "evaluations": ["elm-evaluation v1"],
         "curation": {
             "version": 2,
             "status": "use",

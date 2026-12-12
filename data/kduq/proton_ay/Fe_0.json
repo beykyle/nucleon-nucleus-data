@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 155.0,
         "energy_err": 0.0,
@@ -10,24 +11,24 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                5.1046910159,
-                6.1255584832,
-                6.6359781618,
-                7.146387404,
-                7.6567854109,
-                9.1879040452,
-                10.2085790223,
-                10.7188928958,
-                11.2291899704,
-                12.2497305641,
-                14.2905754991,
-                16.3310637015,
-                18.3711454929,
-                19.3910185977,
-                20.4107717048,
-                22.4498937403,
-                24.4884636342,
-                26.5264341135
+                5.104691015912474,
+                6.125558483205573,
+                6.635978161849373,
+                7.1463874040387685,
+                7.656785410942552,
+                9.187904045230614,
+                10.208579022313954,
+                10.718892895806487,
+                11.229189970384793,
+                12.24973056406289,
+                14.290575499093814,
+                16.331063701464245,
+                18.371145492867203,
+                19.391018597707806,
+                20.410771704838133,
+                22.44989374027157,
+                24.488463634164656,
+                26.526434113506454
             ],
             "y": [
                 0.065,
@@ -95,9 +96,11 @@
         "sector": "proton_ay",
         "projectile": "proton",
         "target": "Fe-0",
-        "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [0, 26], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 155.0, "target": [0, 26], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     }
 ]

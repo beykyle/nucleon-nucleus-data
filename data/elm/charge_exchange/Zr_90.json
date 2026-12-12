@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 23.0,
         "energy_err": 0.0,
@@ -39,18 +40,18 @@
             ],
             "y": [
                 0.00279,
-                0.001893,
+                0.0018930000000000002,
                 0.001323,
-                0.0009542,
+                0.0009542000000000001,
                 0.0008352,
                 0.0007071,
-                0.000445,
-                0.0004743,
+                0.00044500000000000003,
+                0.00047430000000000004,
                 0.0003936,
                 0.0003172,
                 0.0003661,
                 0.0001965,
-                0.000209,
+                0.00020899999999999998,
                 0.0002377,
                 0.0002556,
                 0.0002511,
@@ -58,7 +59,7 @@
                 0.0002368,
                 0.0002004,
                 0.0001285,
-                0.0002736,
+                0.00027360000000000004,
                 0.000244,
                 0.0003072,
                 0.0002415,
@@ -67,8 +68,8 @@
             ],
             "y_err": [
                 0.000105,
-                6.5e-05,
-                4.7e-05,
+                6.500000000000001e-05,
+                4.7000000000000004e-05,
                 3.56e-05,
                 3.63e-05,
                 3.12e-05,
@@ -85,10 +86,10 @@
                 1.04e-05,
                 1.3e-05,
                 1.76e-05,
-                9.9e-06,
-                2.56e-05,
-                1.31e-05,
-                2.62e-05,
+                9.900000000000002e-06,
+                2.5600000000000002e-05,
+                1.3100000000000002e-05,
+                2.6200000000000003e-05,
                 1.32e-05,
                 8.9e-06,
                 1.76e-05
@@ -102,11 +103,15 @@
         "sector": "charge_exchange",
         "projectile": "proton",
         "target": "Zr-90",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "normalisation uncertainty 11.0 % from the authors: Carlson et al., NPA 249 (1975) 29, p.36: error bars are relative only; absolute cross sections +-11 %",
-            "author-errors v4 (docs/AUTHOR_UNCERTAINTIES.md)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [90, 40], "projectile": [1, 1], "product": [1, 0], "residual": [90, 41]}, "settings": {"Einc_range": [5.0, 200.0], "Ex_range": [4.508, 5.508], "parsing_kwargs": {}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
+            {"op": "norm", "stage": "evaluate", "reason": "Carlson et al., NPA 249 (1975) 29, p.36: error bars are relative only; absolute cross sections +-11 %", "to": 0.11, "before": 0.05}
+        ],
+        "evaluations": [
+            "author-errors v4",
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -127,6 +132,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 25.0,
         "energy_err": 0.0,
@@ -238,41 +244,6 @@
                 1.606e-05,
                 2.2001999999999997e-05
             ],
-            "x_err": [
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5
-            ],
             "systematic_normalization_error": 0.1118033988749895
         },
         "corpus": "elm",
@@ -280,11 +251,16 @@
         "projectile": "proton",
         "target": "Zr-90",
         "notes": [
-            "frame of the values checked (12-10): values in the CM frame per O0178_thesis.pdf; O0178.pdf (high confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)",
-            "values and errors replaced by Doering thesis (MSU 1974) Table 5, 32 rows (EXFOR 33 digitised points); external/doering_1974_table5.csv",
-            "normalisation uncertainty 11.2 % from the authors: Doering: neutron-detection efficiency about 10 % (+) target thickness, beam integration and neutron attenuation, less than 5 %",
-            "author-errors v4 (docs/AUTHOR_UNCERTAINTIES.md)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "frame of the values checked (12-10): values in the CM frame per O0178_thesis.pdf; O0178.pdf (high confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [90, 40], "projectile": [1, 1], "product": [1, 0], "residual": [90, 41]}, "settings": {"Einc_range": [5.0, 200.0], "parsing_kwargs": {"statistical_err_labels": ["ERR-T", "DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": ["ERR-1"]}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "combine", "stage": "evaluate", "reason": "Doering thesis (MSU 1974) Table 5", "how": "replace", "inputs": [[{"op": "read", "source": "doering", "args": {"subentry": "O0178011", "scale": 0.001}}]]},
+            {"op": "norm", "stage": "evaluate", "reason": "Doering: neutron-detection efficiency about 10 % (+) target thickness, beam integration and neutron attenuation, less than 5 %", "to": 0.1118033988749895, "before": 0.1}
+        ],
+        "evaluations": [
+            "author-errors v4",
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -305,6 +281,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 35.0,
         "energy_err": 0.0,
@@ -416,39 +393,6 @@
                 7.224000000000001e-06,
                 7.844000000000001e-06
             ],
-            "x_err": [
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5
-            ],
             "systematic_normalization_error": 0.1118033988749895
         },
         "corpus": "elm",
@@ -456,11 +400,16 @@
         "projectile": "proton",
         "target": "Zr-90",
         "notes": [
-            "frame of the values checked (12-10): values in the CM frame per O0178_thesis.pdf; O0178.pdf (high confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)",
-            "values and errors replaced by Doering thesis (MSU 1974) Table 5, 32 rows (EXFOR 31 digitised points); external/doering_1974_table5.csv",
-            "normalisation uncertainty 11.2 % from the authors: Doering: neutron-detection efficiency about 10 % (+) target thickness, beam integration and neutron attenuation, less than 5 %",
-            "author-errors v4 (docs/AUTHOR_UNCERTAINTIES.md)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "frame of the values checked (12-10): values in the CM frame per O0178_thesis.pdf; O0178.pdf (high confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [90, 40], "projectile": [1, 1], "product": [1, 0], "residual": [90, 41]}, "settings": {"Einc_range": [5.0, 200.0], "parsing_kwargs": {"statistical_err_labels": ["ERR-T", "DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": ["ERR-1"]}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "combine", "stage": "evaluate", "reason": "Doering thesis (MSU 1974) Table 5", "how": "replace", "inputs": [[{"op": "read", "source": "doering", "args": {"subentry": "O0178010", "scale": 0.001}}]]},
+            {"op": "norm", "stage": "evaluate", "reason": "Doering: neutron-detection efficiency about 10 % (+) target thickness, beam integration and neutron attenuation, less than 5 %", "to": 0.1118033988749895, "before": 0.09999999999999999}
+        ],
+        "evaluations": [
+            "author-errors v4",
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -481,6 +430,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 45.0,
         "energy_err": 0.0,
@@ -592,40 +542,6 @@
                 5.2136e-06,
                 4.8594e-06
             ],
-            "x_err": [
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5
-            ],
             "systematic_normalization_error": 0.1118033988749895
         },
         "corpus": "elm",
@@ -633,11 +549,16 @@
         "projectile": "proton",
         "target": "Zr-90",
         "notes": [
-            "frame of the values checked (12-10): values in the CM frame per O0178_thesis.pdf; O0178.pdf (high confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)",
-            "values and errors replaced by Doering thesis (MSU 1974) Table 5, 32 rows (EXFOR 32 digitised points); external/doering_1974_table5.csv",
-            "normalisation uncertainty 11.2 % from the authors: Doering: neutron-detection efficiency about 10 % (+) target thickness, beam integration and neutron attenuation, less than 5 %",
-            "author-errors v4 (docs/AUTHOR_UNCERTAINTIES.md)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "frame of the values checked (12-10): values in the CM frame per O0178_thesis.pdf; O0178.pdf (high confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [90, 40], "projectile": [1, 1], "product": [1, 0], "residual": [90, 41]}, "settings": {"Einc_range": [5.0, 200.0], "parsing_kwargs": {"statistical_err_labels": ["ERR-T", "DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": ["ERR-1"]}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "combine", "stage": "evaluate", "reason": "Doering thesis (MSU 1974) Table 5", "how": "replace", "inputs": [[{"op": "read", "source": "doering", "args": {"subentry": "O0178009", "scale": 0.001}}]]},
+            {"op": "norm", "stage": "evaluate", "reason": "Doering: neutron-detection efficiency about 10 % (+) target thickness, beam integration and neutron attenuation, less than 5 %", "to": 0.1118033988749895, "before": 0.1}
+        ],
+        "evaluations": [
+            "author-errors v4",
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,

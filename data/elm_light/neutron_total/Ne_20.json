@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "20261003",
         "source": "C.P.Sikkema, Nucl. Phys. Congress, Paris 1958 , 541 (1958);  Data taken from the EXFOR database, file EXFOR 20261001 dated 1958, retrieved from the IAEA Nuclear Data Services website.",
@@ -18,12 +19,10 @@
         "sector": "neutron_total",
         "projectile": "neutron",
         "target": "Ne-20",
-        "notes": ["22 of 71 point(s) below 2.201 MeV removed: top of the ENDF/B-VIII.1 resolved-resonance range (2.201 MeV)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "the only stated error is constant: used per point (no statistical error tabulated); per-point = ERR-1; normalisation 5 % (default 5 % (none stated)); roles {ERR-1: sys_point}",
+        "notes": [],
         "error_roles": {
             "ERR-1": "sys_point"
         },
-        "norm_err_source": "default 5 % (none stated)",
         "norm_group": "20261",
         "normalization_components": [
             {
@@ -83,20 +82,19 @@
                 "base_MeV": 2.201,
                 "boundary_MeV": null,
                 "fluctuation_threshold": 0.25
-            },
-            "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+            }
         },
         "sample_thickness": {
             "atoms_per_b": null,
             "all_atoms_per_b": [],
             "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
-        "selection": {
-            "default_use": true,
-            "reasons": [],
-            "flags": ["isotope_coded_no_stated_composition: unfolded (EXFOR SAMPLE: 20Ne cross section derived from a natural-neon measurement and a 98.1 % 22Ne-enriched sample (Sikkema 1958); the unfolding uncertainty is not stated); docs/S4_ISOTOPE_CODED_REPORT.md"],
-            "evaluation_sets": {}
-        },
+        "chain": [
+            {"op": "read", "reason": "the only stated error is constant: used per point (no statistical error tabulated)", "source": "integral_set", "args": {"sector": "neutron_total", "pointer": "", "nucleus": [20, 10], "reaction": "N,TOT", "raw": false}},
+            {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
+            {"op": "window", "reason": "top of the ENDF/B-VIII.1 resolved-resonance range (2.201 MeV)", "lo": 2.201, "removed": "0-21"}
+        ],
+        "evaluations": ["elm-evaluation v1"],
         "curation": {
             "version": 2,
             "status": "use",

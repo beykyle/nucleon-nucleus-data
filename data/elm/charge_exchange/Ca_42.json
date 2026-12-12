@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 35.0,
         "energy_err": 0.0,
@@ -30,9 +31,9 @@
             "y": [
                 0.000513,
                 0.000388,
-                0.000167,
+                0.00016700000000000002,
                 0.000307,
-                0.000788,
+                0.0007880000000000001,
                 0.001056,
                 0.00109,
                 0.000855,
@@ -42,25 +43,25 @@
                 0.000145,
                 6.09e-05,
                 6.16e-05,
-                4.5e-05,
+                4.4999999999999996e-05,
                 1.26e-05
             ],
             "y_err": [
-                9e-05,
-                4.7e-05,
-                3.4e-05,
+                8.999999999999999e-05,
+                4.7000000000000004e-05,
+                3.4000000000000007e-05,
                 3.7e-05,
                 0.00011,
                 0.000114,
                 5e-05,
                 6.4e-05,
-                4.5e-05,
+                4.4999999999999996e-05,
                 3.7e-05,
                 5.5e-05,
                 1.1e-05,
                 7.9e-06,
                 7.28e-06,
-                5.95e-06,
+                5.950000000000001e-06,
                 2.64e-06
             ],
             "systematic_normalization_error": 0.05
@@ -69,9 +70,13 @@
         "sector": "charge_exchange",
         "projectile": "proton",
         "target": "Ca-42",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [42, 20], "projectile": [1, 1], "product": [1, 0], "residual": [42, 21]}, "settings": {"Einc_range": [5.0, 200.0], "Ex_range": [-0.3, 0.3], "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,

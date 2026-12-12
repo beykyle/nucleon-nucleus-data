@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 8.05,
         "energy_err": 0.045,
@@ -10,26 +11,26 @@
         "y_units": "b/sr",
         "data": {
             "x": [
-                20.281649813,
-                25.3110651555,
-                30.3448899103,
-                35.4126381111,
-                40.4475648382,
-                45.5729959992,
-                50.5800155329,
-                55.5977086905,
-                60.659418425,
-                65.6694662589,
-                70.7312245085,
-                80.7350554487,
-                90.5729673449,
-                100.7777591452,
-                110.7321691387,
-                120.6638297424,
-                130.6170400841,
-                140.533828378,
-                150.34264019,
-                160.2201771877
+                20.281649812950175,
+                25.311065155487,
+                30.34488991029107,
+                35.41263811105957,
+                40.44756483817012,
+                45.5729959991943,
+                50.580015532941005,
+                55.597708690527696,
+                60.65941842497627,
+                65.66946625893472,
+                70.73122450851623,
+                80.73505544867494,
+                90.57296734485715,
+                100.777759145204,
+                110.73216913870152,
+                120.66382974238597,
+                130.61704008411934,
+                140.53382837797614,
+                150.34264018995603,
+                160.22017718769416
             ],
             "y": [
                 2.053,
@@ -45,8 +46,8 @@
                 0.069,
                 0.061,
                 0.029,
-                0.013,
-                0.009,
+                0.013000000000000001,
+                0.009000000000000001,
                 0.014,
                 0.022,
                 0.02,
@@ -54,25 +55,25 @@
                 0.025
             ],
             "y_err": [
-                0.10265,
+                0.10264999999999999,
                 0.07205,
                 0.04215,
                 0.0158,
                 0.0083,
-                0.003,
-                0.0012,
+                0.0029999999999999996,
+                0.0012000000000000001,
                 0.00125,
-                0.0022,
+                0.0021999999999999997,
                 0.0032,
-                0.00345,
-                0.00305,
+                0.0034500000000000004,
+                0.0030499999999999998,
                 0.00145,
-                0.00065,
-                0.00045,
-                0.0007,
-                0.0011,
+                0.0006500000000000001,
+                0.00045000000000000004,
+                0.0007000000000000001,
+                0.0010999999999999998,
                 0.001,
-                0.00105,
+                0.0010500000000000002,
                 0.00125
             ],
             "systematic_normalization_error": 0.05
@@ -83,9 +84,12 @@
         "target": "As-75",
         "notes": [
             "the supplement tabulates this data set under natAs; EXFOR now assigns it to A=75, Z=33, which is used here",
-            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES)",
-            "assigned a default normalisation uncertainty of 5%, none reported"
+            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES)"
         ],
-        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (AE-430) no statement; cosines invert to round lab 160,150,...(19/20). [EXFOR text]"
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (AE-430) no statement; cosines invert to round lab 160,150,...(19/20). [EXFOR text]",
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [75, 33], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ]
     }
 ]

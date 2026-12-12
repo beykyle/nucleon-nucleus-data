@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "D0533006",
         "source": "A.Johansson, U.Svanberg, et al., Arkiv foer Fysik 19, 527 (1961);  Data taken from the EXFOR database, file EXFOR D0533001 dated 1961, retrieved from the IAEA Nuclear Data Services website.",
@@ -16,9 +17,14 @@
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "Ca-0",
-        "notes": ["assigned a default normalisation uncertainty of 5%, none reported"]
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "XS", "reaction": {"target": [0, 20], "projectile": [1, 1], "process": "non"}, "settings": {"elastic_only": false, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ]
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "O0340007",
         "source": "P.Kirkby, W.T.Link, Canadian Journal of Physics 44, 1847 (1966);  Data taken from the EXFOR database, file EXFOR O0340001 dated 66, retrieved from the IAEA Nuclear Data Services website.",
@@ -27,7 +33,7 @@
         "data": {
             "x": [99.3],
             "y": [0.58],
-            "y_err": [0.01624],
+            "y_err": [0.016239999999999997],
             "x_err": [null],
             "systematic_normalization_error": 0.05
         },
@@ -35,6 +41,10 @@
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "Ca-0",
-        "notes": ["assigned a default normalisation uncertainty of 5%, none reported"]
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "XS", "reaction": {"target": [0, 20], "projectile": [1, 1], "process": "non"}, "settings": {"elastic_only": false, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ]
     }
 ]

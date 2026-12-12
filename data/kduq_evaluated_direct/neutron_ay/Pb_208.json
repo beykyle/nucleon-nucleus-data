@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 1.8,
         "energy_err": 0.1,
@@ -10,23 +11,23 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                12.0578968646,
-                20.095241843,
-                30.1392342376,
-                40.1789960346,
-                50.2133190697,
-                60.2411604313,
-                70.2616741551,
-                80.2742369357,
-                90.2784670705,
-                100.27423606,
-                110.2616725092,
-                120.2411582138,
-                130.2133165481,
-                140.178993513,
-                150.1392320201,
-                160.0952401971,
-                168.0578958231
+                12.057896864594705,
+                20.09524184297274,
+                30.13923423755624,
+                40.17899603461715,
+                50.213319069727135,
+                60.24116043127159,
+                70.26167415510434,
+                80.27423693570927,
+                90.2784670705368,
+                100.27423605996584,
+                110.26167250924509,
+                120.24115821381142,
+                130.21331654812445,
+                140.17899351301443,
+                150.13923202009602,
+                160.0952401971134,
+                168.05789582314446
             ],
             "y": [
                 -0.08,
@@ -73,13 +74,17 @@
         "projectile": "neutron",
         "target": "Pb-208",
         "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
             "derived from the kduq corpus",
             "copied unchanged from kduq_evaluated: no compound-elastic correction (sigma_tot already contains compound elastic; analysing powers as in ELM; scripts/talys_compound.py)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [208, 82], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 1.8, "target": [208, 82], "projectile": [1, 0]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 5.969,
         "energy_err": 0.1765,
@@ -201,12 +206,16 @@
         "projectile": "neutron",
         "target": "Pb-208",
         "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
             "derived from the kduq corpus",
             "copied unchanged from kduq_evaluated: no compound-elastic correction (sigma_tot already contains compound elastic; analysing powers as in ELM; scripts/talys_compound.py)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [208, 82], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 6.967,
         "energy_err": 0.1645,
@@ -328,12 +337,16 @@
         "projectile": "neutron",
         "target": "Pb-208",
         "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
             "derived from the kduq corpus",
             "copied unchanged from kduq_evaluated: no compound-elastic correction (sigma_tot already contains compound elastic; analysing powers as in ELM; scripts/talys_compound.py)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [208, 82], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 7.962,
         "energy_err": 0.1805,
@@ -455,12 +468,16 @@
         "projectile": "neutron",
         "target": "Pb-208",
         "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
             "derived from the kduq corpus",
             "copied unchanged from kduq_evaluated: no compound-elastic correction (sigma_tot already contains compound elastic; analysing powers as in ELM; scripts/talys_compound.py)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [208, 82], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 8.958,
         "energy_err": 0.1725,
@@ -585,12 +602,16 @@
         "projectile": "neutron",
         "target": "Pb-208",
         "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
             "derived from the kduq corpus",
             "copied unchanged from kduq_evaluated: no compound-elastic correction (sigma_tot already contains compound elastic; analysing powers as in ELM; scripts/talys_compound.py)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [208, 82], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 9.95,
         "energy_err": 0.2205,
@@ -769,9 +790,12 @@
         "projectile": "neutron",
         "target": "Pb-208",
         "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
             "derived from the kduq corpus",
             "copied unchanged from kduq_evaluated: no compound-elastic correction (sigma_tot already contains compound elastic; analysing powers as in ELM; scripts/talys_compound.py)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [208, 82], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     }
 ]

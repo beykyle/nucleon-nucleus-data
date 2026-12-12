@@ -266,8 +266,8 @@ Sets in previous main now excluded by default (2):
 
 | subentry | new_target | new_default_use | excluded_why |
 |---|---|---|---|
-| 11370002 | O-18 | False | composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION) |
-| 20907022 | O-18 | False | composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION) |
+| 11370002 | O-18 | False | composition unknown (decision 7) |
+| 20907022 | O-18 | False | composition unknown (decision 7) |
 
 Removed relative to previous main (40):
 
@@ -538,8 +538,8 @@ Sets in stage-1 light c149506 now excluded by default (2):
 
 | subentry | new_target | new_default_use | excluded_why |
 |---|---|---|---|
-| 11370002 | O-18 | False | composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION) |
-| 20907022 | O-18 | False | composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION) |
+| 11370002 | O-18 | False | composition unknown (decision 7) |
+| 20907022 | O-18 | False | composition unknown (decision 7) |
 
 Removed relative to stage-1 light c149506 (40):
 
@@ -613,42 +613,42 @@ Removed relative to stage-1 light c149506 (40):
 | kduq | C0424006 | 120Sn | Sn-120 | 7 | 7 | 7 | 0 |  | 0 | 0 | 1 | 0.05 | 0.05 |
 | kduq | C1211006 | natPb | Pb-0 | 4 | 4 | 4 | 0 |  | 0 | 0 | 1 | 0.05 | 0.05 |
 | kduq | C1217014 | 90Zr | Zr-90 | 1 | 1 | 1 | 0 |  | 0 | 0 | 1 | 0.05 | 0.05 |
-| kduq | C1217022 | 120Sn | Sn-120 | 1 | 1 | 1 | 0 |  | 2.22e-16 | 2.22e-16 | 1 | 0.05 | 0.05 |
-| kduq | C1862005 | natSi | Si-0 | 50 | 50 | 50 | 0 |  | 0 | 2.22e-16 | 1 | 0.05 | 0.05 |
+| kduq | C1217022 | 120Sn | Sn-120 | 1 | 1 | 1 | 0 |  | 0 | 0 | 1 | 0.05 | 0.05 |
+| kduq | C1862005 | natSi | Si-0 | 50 | 50 | 50 | 0 |  | 0 | 0 | 1 | 0.05 | 0.05 |
 | kduq | D0533006 | natCa | Ca-0 | 1 | 1 | 1 | 0 |  | 0 | 0 | 1 | 0.05 | 0.05 |
 | kduq | D0534007 | natZr | Zr-0 | 1 | 1 | 1 | 0 |  | 0 | 0 | 1 | 0.05 | 0.05 |
 | kduq | O0081004 | 90Zr | Zr-90 | 4 | 4 | 4 | 0 |  | 0 | 0 | 1 | 0.05 | 0.05 |
 | kduq | O0081005 | 120Sn | Sn-120 | 3 | 3 | 3 | 0 |  | 0 | 0 | 1 | 0.05 | 0.05 |
 | kduq | O0081007 | 208Pb | Pb-208 | 4 | 4 | 4 | 0 |  | 0 | 0 | 1 | 0.05 | 0.05 |
 | kduq | O0150002 | 40Ca | Ca-40 | 1 | 1 | 1 | 0 |  | 0 | 0 | 1 | 0.05 | 0.05 |
-| kduq | O0150007 | 120Sn | Sn-120 | 1 | 1 | 1 | 0 |  | 2.22e-16 | 2.22e-16 | 1 | 0.05 | 0.05 |
+| kduq | O0150007 | 120Sn | Sn-120 | 1 | 1 | 1 | 0 |  | 0 | 0 | 1 | 0.05 | 0.05 |
 | kduq | O0150008 | 208Pb | Pb-208 | 1 | 1 | 1 | 0 |  | 0 | 0 | 1 | 0.05 | 0.05 |
 | kduq | O0213009 | natSn | Sn-0 | 2 | 1 | 1 | 1 | 0 below the new first energy 221 MeV, 0 above 221 MeV, 1 inside | 0 | 0 | 1 | 0.05 | 0.05 |
 | kduq | O0213010 | natPb | Pb-0 | 2 | 1 | 1 | 1 | 0 below the new first energy 226 MeV, 0 above 226 MeV, 1 inside | 0 | 0 | 1 | 0.05 | 0.05 |
-| kduq | O0325006 | natSi | Si-0 | 9 | 9 | 9 | 0 |  | 0 | 2.22e-16 | 0.941 | 0.05 | 0.01 |
+| kduq | O0325006 | natSi | Si-0 | 9 | 9 | 9 | 0 |  | 0 | 0 | 0.941 | 0.05 | 0.01 |
 | kduq | O0330003 | 40Ca | Ca-40 | 6 | 6 | 6 | 0 |  | 0 | 0 | 1 | 0.05 | 0.05 |
-| kduq | O0330004 | 208Pb | Pb-208 | 9 | 9 | 9 | 0 |  | 0 | 2.22e-16 | 1 | 0.05 | 0.05 |
+| kduq | O0330004 | 208Pb | Pb-208 | 9 | 9 | 9 | 0 |  | 0 | 0 | 1 | 0.05 | 0.05 |
 | kduq | O0340007 | natCa | Ca-0 | 1 | 1 | 1 | 0 |  | 0 | 0 | 1 | 0.05 | 0.05 |
 | kduq | O0340016 | natZr | Zr-0 | 1 | 1 | 1 | 0 |  | 0 | 0 | 1 | 0.05 | 0.05 |
 | kduq | O0340023 | natSn | Sn-0 | 1 | 1 | 1 | 0 |  | 0 | 0 | 1 | 0.05 | 0.05 |
 | kduq | O0340040 | natPb | Pb-0 | 1 | 1 | 1 | 0 |  | 0 | 0 | 1 | 0.05 | 0.05 |
-| kduq | O0341003 | 40Ca | Ca-40 | 17 | 17 | 17 | 0 |  | 0 | 2.22e-16 | 1 | 0.05 | 0.0447 |
+| kduq | O0341003 | 40Ca | Ca-40 | 17 | 17 | 17 | 0 |  | 0 | 0 | 1 | 0.05 | 0.0447 |
 | kduq | O0368007 | natPb | Pb-0 | 1 | 1 | 1 | 0 |  | 0 | 0 | 1 | 0.05 | 0.05 |
 | kduq | O0475005 | natSn | Sn-0 | 1 | 1 | 1 | 0 |  | 0 | 0 | 1 | 0.05 | 0.05 |
 | kduq | O0475006 | natPb | Pb-0 | 1 | 1 | 1 | 0 |  | 0 | 0 | 1 | 0.05 | 0.05 |
-| kduq | O0579005 | natSi | Si-0 | 1 | 1 | 1 | 0 |  | 2.22e-16 | 2.22e-16 | 1 | 0.05 | 0.05 |
+| kduq | O0579005 | natSi | Si-0 | 1 | 1 | 1 | 0 |  | 0 | 0 | 1 | 0.05 | 0.05 |
 | kduq | O0579006 | 40Ca | Ca-0 | 1 | 1 | 1 | 0 |  | 0 | 0 | 1 | 0.05 | 0.05 |
 | kduq | O0579012 | 120Sn | Sn-120 | 1 | 1 | 1 | 0 |  | 0 | 0 | 1 | 0.05 | 0.05 |
 | kduq | O0579014 | 208Pb | Pb-208 | 1 | 1 | 1 | 0 |  | 0 | 0 | 1 | 0.05 | 0.05 |
 | kduq | O0732005 | natSn | Sn-0 | 1 | 1 | 1 | 0 |  | 0 | 0 | 1 | 0.05 | 0.05 |
-| kduq | O0732006 | natPb | Pb-0 | 1 | 1 | 1 | 0 |  | 2.22e-16 | 2.22e-16 | 1 | 0.05 | 0.05 |
+| kduq | O0732006 | natPb | Pb-0 | 1 | 1 | 1 | 0 |  | 0 | 0 | 1 | 0.05 | 0.05 |
 | kduq | O0741015 | natSn | Sn-0 | 2 | 2 | 2 | 0 |  | 0 | 0 | 1 | 0.05 | 0.05 |
 | kduq | O0741016 | natZr | Zr-0 | 2 | 2 | 2 | 0 |  | 0 | 0 | 1 | 0.05 | 0.05 |
 | kduq | O0741019 | natPb | Pb-0 | 1 | 1 | 1 | 0 |  | 0 | 0 | 1 | 0.05 | 0.05 |
 | kduq | O1947006 | natPb | Pb-0 | 1 | 1 | 1 | 0 |  | 0 | 0 | 1 | 0.05 | 0.05 |
-| test | D0356003 | 40Ca | Ca-0 | 6 | 6 | 6 | 0 |  | 0 | 2.22e-16 | 1 | 0.05 | 0.02 |
+| test | D0356003 | 40Ca | Ca-0 | 6 | 6 | 6 | 0 |  | 0 | 0 | 1 | 0.05 | 0.02 |
 | test | D0356005 | 90Zr | Zr-90 | 6 | 6 | 6 | 0 |  | 0 | 0 | 1 | 0.05 | 0.02 |
-| test | D0356006 | 208Pb | Pb-208 | 6 | 6 | 6 | 0 |  | 0 | 2.22e-16 | 1 | 0.05 | 0.04 |
+| test | D0356006 | 208Pb | Pb-208 | 6 | 6 | 6 | 0 |  | 0 | 0 | 1 | 0.05 | 0.04 |
 
 Only in the tables:
 

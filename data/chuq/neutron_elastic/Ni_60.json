@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 9.958,
         "energy_err": 0.14,
@@ -35,17 +36,17 @@
             "y": [
                 0.92995,
                 0.62312,
-                0.35194,
+                0.35194000000000003,
                 0.15209,
                 0.05971,
                 0.01858,
-                0.00187,
-                0.00506,
-                0.01083,
+                0.0018700000000000001,
+                0.005059999999999999,
+                0.010830000000000001,
                 0.01515,
                 0.01738,
                 0.01426,
-                0.01389,
+                0.013890000000000001,
                 0.00878,
                 0.00461,
                 0.00412,
@@ -58,11 +59,11 @@
             "y_err": [
                 0.02622,
                 0.02312,
-                0.0168,
+                0.016800000000000002,
                 0.00851,
                 0.00413,
                 0.00234,
-                0.00039,
+                0.00039000000000000005,
                 0.00076,
                 0.00064,
                 0.00057,
@@ -72,8 +73,8 @@
                 0.00037,
                 0.00025,
                 0.00023,
-                0.00028,
-                0.00052,
+                0.00028000000000000003,
+                0.0005200000000000001,
                 0.00041,
                 0.00066,
                 0.00037
@@ -85,12 +86,16 @@
         "projectile": "neutron",
         "target": "Ni-60",
         "notes": [
-            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES)",
-            "assigned a default normalisation uncertainty of 5%, none reported"
+            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES)"
         ],
-        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, As 12930002. [EXFOR text; 10.1016/0375-9474(85)90124-1]"
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, As 12930002. [EXFOR text; 10.1016/0375-9474(85)90124-1]",
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [60, 28], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ]
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 13.941,
         "energy_err": 0.1,
@@ -131,7 +136,7 @@
                 155.45
             ],
             "y": [
-                0.99984,
+                0.9998400000000001,
                 0.79679,
                 0.58666,
                 0.29287,
@@ -141,22 +146,22 @@
                 0.02718,
                 0.02506,
                 0.01789,
-                0.00822,
+                0.008220000000000002,
                 0.00386,
-                0.00804,
+                0.008039999999999999,
                 0.01418,
-                0.02105,
+                0.021050000000000003,
                 0.02245,
                 0.01706,
                 0.00898,
                 0.0057,
                 0.00608,
-                0.00724,
+                0.007240000000000001,
                 0.00842,
-                0.00849,
+                0.008490000000000001,
                 0.00915,
                 0.00898,
-                0.00716,
+                0.0071600000000000006,
                 0.0067,
                 0.00717
             ],
@@ -165,14 +170,14 @@
                 0.02977,
                 0.02391,
                 0.01489,
-                0.00769,
+                0.007690000000000001,
                 0.00413,
                 0.00159,
                 0.00099,
-                0.00105,
+                0.0010500000000000002,
                 0.00101,
-                0.00053,
-                0.00036,
+                0.0005300000000000001,
+                0.00035999999999999997,
                 0.00062,
                 0.0007,
                 0.00091,
@@ -187,8 +192,8 @@
                 0.00035,
                 0.00041,
                 0.00124,
-                0.00077,
-                0.00036
+                0.0007700000000000001,
+                0.00035999999999999997
             ],
             "systematic_normalization_error": 0.05
         },
@@ -197,9 +202,12 @@
         "projectile": "neutron",
         "target": "Ni-60",
         "notes": [
-            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES)",
-            "assigned a default normalisation uncertainty of 5%, none reported"
+            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES)"
         ],
-        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, As 12930002. [EXFOR text; 10.1016/0375-9474(85)90124-1]"
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, As 12930002. [EXFOR text; 10.1016/0375-9474(85)90124-1]",
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [60, 28], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ]
     }
 ]

@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "C0424006",
         "source": "R.F.Carlson, A.J.Cox, et al., Canadian Journal of Physics 73, 512 (1995);  Data taken from the EXFOR database, file EXFOR C0424001 dated 199508, retrieved from the IAEA Nuclear Data Services website.",
@@ -11,19 +12,16 @@
             "y_err": [0.038, 0.052000000000000005, 0.03322, 0.04, 0.045, 0.038, 0.0317],
             "x_err": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1],
             "systematic_normalization_error": 0.05,
-            "energy_resolution": [0.075, 0.075, 0.075, 0.075, 0.075, 0.075, 0.075],
-            "y_err_before_floor": [0.038, 0.052000000000000005, 0.031, 0.04, 0.045, 0.038, 0.026000000000000002]
+            "energy_resolution": [0.075, 0.075, 0.075, 0.075, 0.075, 0.075, 0.075]
         },
         "corpus": "elm",
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "Sn-120",
-        "notes": ["relative error floor 2 % applied at 2 of 7 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
+        "notes": [],
         "error_roles": {
             "DATA-ERR": "total"
         },
-        "norm_err_source": "default 5 % (none stated)",
         "norm_group": "C0424",
         "normalization_components": [
             {
@@ -62,12 +60,12 @@
             "exfor_target": "Sn-120"
         },
         "energy_resolution_source": "EN-RSL-FW (full width, halved)",
-        "selection": {
-            "default_use": true,
-            "reasons": [],
-            "flags": ["composition_corrected_by_authors: Carlson et al., Can. J. Phys. 73, 512 (1995) (paper not obtained): EXFOR C0424001 CORRECTION 'Corrected for ... isotopic impurities': 'Corrected for ... isotopic impurities'"],
-            "evaluation_sets": {}
-        },
+        "chain": [
+            {"op": "read", "reason": "per-point = DATA-ERR (total)", "source": "integral_set", "args": {"sector": "proton_reaction", "pointer": "", "nucleus": [120, 50], "reaction": "P,NON", "raw": false}},
+            {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
+            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "2,6", "before": [0.031, 0.026000000000000002]}
+        ],
+        "evaluations": ["elm-evaluation v1"],
         "curation": {
             "version": 2,
             "status": "use",
@@ -88,6 +86,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "C1217022",
         "source": "J.F.Dicello, G.J.Igo, et al., Physical Review 157, 1001 (1967); Physics Letters 23, 685 (1966);  Data taken from the EXFOR database, file EXFOR C1217001 dated 1967, retrieved from the IAEA Nuclear Data Services website.",
@@ -103,12 +102,10 @@
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "Sn-120",
-        "notes": ["elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
+        "notes": [],
         "error_roles": {
             "DATA-ERR": "total"
         },
-        "norm_err_source": "default 5 % (none stated)",
         "norm_group": "C1217",
         "normalization_components": [
             {
@@ -146,12 +143,11 @@
             "facility": "(VDGT,1USALAS) Tandem Van de Graaff",
             "exfor_target": "Sn-120"
         },
-        "selection": {
-            "default_use": true,
-            "reasons": [],
-            "flags": ["composition_corrected_by_authors: Dicello & Igo, PR 157, 1001 (1967), p. 1013: '(sigma_R)corr, which is the value of (sigma_R)av corrected for isotope impurities in the targets' (EXFOR C1217001: 'Data corrected for samples impurities'): '(sigma_R)corr ... corrected for isotope impurities in the targets'"],
-            "evaluation_sets": {}
-        },
+        "chain": [
+            {"op": "read", "reason": "per-point = DATA-ERR (total)", "source": "integral_set", "args": {"sector": "proton_reaction", "pointer": "", "nucleus": [120, 50], "reaction": "P,NON", "raw": false}},
+            {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true}
+        ],
+        "evaluations": ["elm-evaluation v1"],
         "curation": {
             "version": 2,
             "status": "use",
@@ -171,6 +167,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "O0081005",
         "source": "J.J.H.Menet, E.E.Gross, et al., Physical Review, Part C, Nuclear Physics 4, 1114 (1971);  Data taken from the EXFOR database, file EXFOR O0081001 dated 1971, retrieved from the IAEA Nuclear Data Services website.",
@@ -186,12 +183,10 @@
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "Sn-120",
-        "notes": ["elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (author: Menet et al., PRC 4, 1114 (1971), ERR-ANALYS: ERR-1 2 % for the thick targets, 5 % for the thin (which is which not given): 5 %); roles {DATA-ERR: total}",
+        "notes": [],
         "error_roles": {
             "DATA-ERR": "total"
         },
-        "norm_err_source": "author: Menet et al., PRC 4, 1114 (1971), ERR-ANALYS: ERR-1 2 % for the thick targets, 5 % for the thin (which is which not given): 5 %",
         "norm_group": "O0081",
         "normalization_components": [
             {
@@ -223,12 +218,11 @@
             "facility": "(CYCLO,1USAORL)",
             "exfor_target": "Sn-120"
         },
-        "selection": {
-            "default_use": true,
-            "reasons": [],
-            "flags": [],
-            "evaluation_sets": {}
-        },
+        "chain": [
+            {"op": "read", "reason": "per-point = DATA-ERR (total)", "source": "integral_set", "args": {"sector": "proton_reaction", "pointer": "", "nucleus": [120, 50], "reaction": "P,NON", "raw": false}},
+            {"op": "norm", "reason": "author: Menet et al., PRC 4, 1114 (1971), ERR-ANALYS: ERR-1 2 % for the thick targets, 5 % for the thin (which is which not given): 5 %", "to": 0.05}
+        ],
+        "evaluations": ["elm-evaluation v1"],
         "curation": {
             "version": 2,
             "status": "use",
@@ -248,6 +242,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "O0150007",
         "source": "J.F.Turner, B.W.Ridley, et al., Nuclear Physics 58, 509 (1964);  Data taken from the EXFOR database, file EXFOR O0150001 dated 64, retrieved from the IAEA Nuclear Data Services website.",
@@ -264,12 +259,10 @@
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "Sn-120",
-        "notes": ["elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = ERR-T (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-T: total}",
+        "notes": [],
         "error_roles": {
             "ERR-T": "total"
         },
-        "norm_err_source": "default 5 % (none stated)",
         "norm_group": "O0150",
         "normalization_components": [
             {
@@ -304,16 +297,15 @@
             "facility": "(LINAC,2UK NIN)",
             "exfor_target": "Sn-120"
         },
-        "selection": {
-            "default_use": false,
-            "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)"],
-            "flags": ["isotope_coded_no_stated_composition: not_reviewed (); docs/S4_ISOTOPE_CODED_REPORT.md"],
-            "evaluation_sets": {}
-        },
+        "chain": [
+            {"op": "read", "reason": "per-point = ERR-T (total)", "source": "integral_set", "args": {"sector": "proton_reaction", "pointer": "", "nucleus": [120, 50], "reaction": "P,NON", "raw": false}},
+            {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true}
+        ],
+        "evaluations": ["elm-evaluation v1"],
         "curation": {
             "version": 2,
             "status": "excluded",
-            "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)"],
+            "reasons": ["composition unknown (decision 7)"],
             "core": false,
             "core_reason": null,
             "group": "O0150",
@@ -329,6 +321,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "O0579012",
         "source": "A.Ingemarsson, J.Nyberg, et al., Nuclear Physics, Section A 653, 341 (1999);  Data taken from the EXFOR database, file EXFOR O0579001 dated 1999, retrieved from the IAEA Nuclear Data Services website.",
@@ -345,12 +338,10 @@
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "Sn-120",
-        "notes": ["elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = ERR-T (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-T: total}",
+        "notes": [],
         "error_roles": {
             "ERR-T": "total"
         },
-        "norm_err_source": "default 5 % (none stated)",
         "norm_group": "O0579",
         "normalization_components": [
             {
@@ -381,12 +372,11 @@
             "facility": "(CYCLO,2SWDUPP) Sector-Focused Cyclotron.",
             "exfor_target": "Sn-120"
         },
-        "selection": {
-            "default_use": true,
-            "reasons": [],
-            "flags": [],
-            "evaluation_sets": {}
-        },
+        "chain": [
+            {"op": "read", "reason": "per-point = ERR-T (total)", "source": "integral_set", "args": {"sector": "proton_reaction", "pointer": "", "nucleus": [120, 50], "reaction": "P,NON", "raw": false}},
+            {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true}
+        ],
+        "evaluations": ["elm-evaluation v1"],
         "curation": {
             "version": 2,
             "status": "use",
@@ -406,6 +396,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "O0743010",
         "source": "J.J.Menet, E.E.Gross, et al., Physical Review Letters 22, 1128 (1969);  Data taken from the EXFOR database, file EXFOR O0743001 dated 1969, retrieved from the IAEA Nuclear Data Services website.",
@@ -421,12 +412,10 @@
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "Sn-120",
-        "notes": ["elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = ERR-T (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-T: total}",
+        "notes": [],
         "error_roles": {
             "ERR-T": "total"
         },
-        "norm_err_source": "default 5 % (none stated)",
         "norm_group": "O0743",
         "normalization_components": [
             {
@@ -458,12 +447,11 @@
             "facility": "(ISOCY,1USAORL)",
             "exfor_target": "Sn-120"
         },
-        "selection": {
-            "default_use": true,
-            "reasons": [],
-            "flags": [],
-            "evaluation_sets": {}
-        },
+        "chain": [
+            {"op": "read", "reason": "per-point = ERR-T (total)", "source": "integral_set", "args": {"sector": "proton_reaction", "pointer": "", "nucleus": [120, 50], "reaction": "P,NON", "raw": false}},
+            {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true}
+        ],
+        "evaluations": ["elm-evaluation v1"],
         "curation": {
             "version": 2,
             "status": "use",

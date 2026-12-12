@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "E2474002",
         "source": "T.Moriguchi, A.Ozawa, et al., Nuclear Physics, Section A 929, 83 (2014);  Data taken from the EXFOR database, file EXFOR E2474001 dated 2014, retrieved from the IAEA Nuclear Data Services website.",
@@ -10,19 +11,16 @@
             "y": [0.712, 0.47300000000000003],
             "y_err": [0.01424, 0.016],
             "energy_per_nucleon": [41.0, 76.0],
-            "systematic_normalization_error": 0.05,
-            "y_err_before_floor": [0.014, 0.016]
+            "systematic_normalization_error": 0.05
         },
         "corpus": "elm_test",
         "sector": "proton_reaction_inverse",
         "projectile": "proton",
         "target": "Be-14",
-        "notes": ["x is the equal-velocity proton energy on the nucleus at rest; the beam energy per nucleon is in data.energy_per_nucleon", "relative error floor 2 % applied at 1 of 2 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = ERR-T (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-T: total}",
+        "notes": ["x is the equal-velocity proton energy on the nucleus at rest; the beam energy per nucleon is in data.energy_per_nucleon"],
         "error_roles": {
             "ERR-T": "total"
         },
-        "norm_err_source": "default 5 % (none stated)",
         "norm_group": "E2474",
         "normalization_components": [
             {
@@ -58,12 +56,13 @@
         "nucleus": "Be-14",
         "measured_quantity": "sigma_R",
         "energy_per_nucleon_source": "EXFOR incident energy per nucleon (MEV/A, or the total beam energy divided by A; exfor_tools.parsing.parse_inc_energy)",
-        "selection": {
-            "default_use": true,
-            "reasons": [],
-            "flags": [],
-            "evaluation_sets": {}
-        },
+        "chain": [
+            {"op": "read", "reason": "per-point = ERR-T (total)", "source": "integral_set", "args": {"sector": "proton_reaction_inverse", "pointer": "", "nucleus": [14, 4], "reaction": "4-BE-14,NON", "raw": false}},
+            {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
+            {"op": "frame", "kind": "inverse_to_forward", "target": [14, 4]},
+            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0", "before": [0.014]}
+        ],
+        "evaluations": ["elm-evaluation v1"],
         "curation": {
             "version": 2,
             "status": "use",

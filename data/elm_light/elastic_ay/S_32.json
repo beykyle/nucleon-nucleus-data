@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 9.9,
         "energy_err": 0.0,
@@ -88,11 +89,16 @@
         "projectile": "neutron",
         "target": "S-32",
         "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural S target (EXFOR SAMPLE; coded as the isotope); treated as S-32 (94.99% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural S target (EXFOR SAMPLE; coded as the isotope); treated as S-32 (94.99% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [32, 16], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -112,6 +118,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 10.4,
         "energy_err": 0.0,
@@ -170,11 +177,16 @@
         "projectile": "proton",
         "target": "S-32",
         "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural S target; treated as S-32 (94.99% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural S target; treated as S-32 (94.99% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [0, 16], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -194,6 +206,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 13.9,
         "energy_err": 0.0,
@@ -273,11 +286,16 @@
         "projectile": "neutron",
         "target": "S-32",
         "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural S target (EXFOR SAMPLE; coded as the isotope); treated as S-32 (94.99% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural S target (EXFOR SAMPLE; coded as the isotope); treated as S-32 (94.99% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [32, 16], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -297,6 +315,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 15.4,
         "energy_err": 0.0,
@@ -367,11 +386,16 @@
         "projectile": "neutron",
         "target": "S-32",
         "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural S target (EXFOR SAMPLE; coded as the isotope); treated as S-32 (94.99% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural S target (EXFOR SAMPLE; coded as the isotope); treated as S-32 (94.99% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [32, 16], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -391,6 +415,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 16.9,
         "energy_err": 0.0,
@@ -467,11 +492,16 @@
         "projectile": "neutron",
         "target": "S-32",
         "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural S target (EXFOR SAMPLE; coded as the isotope); treated as S-32 (94.99% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural S target (EXFOR SAMPLE; coded as the isotope); treated as S-32 (94.99% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [32, 16], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -491,6 +521,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 17.8,
         "energy_err": 0.4,
@@ -501,26 +532,26 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                25.7770870533,
-                30.9193617828,
-                36.0546338002,
-                41.1818726007,
-                46.3001088681,
-                51.4084418975,
-                56.506046501,
-                61.5921793433,
-                66.6661846531,
-                71.7274992629,
-                76.7756569358,
-                81.8102919399,
-                86.8311418422,
-                91.8380494961,
-                96.8309642069,
-                101.8099420666,
-                106.775145455,
-                111.7268417153,
-                116.6654010175,
-                121.5912934297
+                25.777087053283115,
+                30.91936178282086,
+                36.05463380022945,
+                41.18187260065754,
+                46.30010886811047,
+                51.40844189747566,
+                56.50604650099735,
+                61.59217934333971,
+                66.66618465308939,
+                71.72749926293025,
+                76.77565693577952,
+                81.81029193988275,
+                86.83114184217553,
+                91.83804949605394,
+                96.83096420694869,
+                101.80994206664465,
+                106.77514545498667,
+                111.72684171531087,
+                116.66540101748947,
+                121.59129342972466
             ],
             "y": [
                 -0.205,
@@ -573,12 +604,17 @@
         "projectile": "proton",
         "target": "S-32",
         "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural S target; treated as S-32 (94.99% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural S target; treated as S-32 (94.99% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [0, 16], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 17.8, "target": [32, 16], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -598,6 +634,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 65.0,
         "energy_err": 0.0,
@@ -689,11 +726,16 @@
         "projectile": "proton",
         "target": "S-32",
         "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural S target (EXFOR SAMPLE; coded as the isotope); treated as S-32 (94.99% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural S target (EXFOR SAMPLE; coded as the isotope); treated as S-32 (94.99% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [32, 16], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",

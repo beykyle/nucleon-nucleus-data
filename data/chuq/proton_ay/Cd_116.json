@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 22.3,
         "energy_err": 0.0,
@@ -114,8 +115,10 @@
         "sector": "proton_ay",
         "projectile": "proton",
         "target": "Cd-116",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [116, 48], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-DIG"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     }
 ]

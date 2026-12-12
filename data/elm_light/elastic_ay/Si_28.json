@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 1.69,
         "energy_err": 0.0,
@@ -10,23 +11,23 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                61.7903263639,
-                66.8736217539,
-                71.9426549244,
-                76.9968990443,
-                82.0359400926,
-                87.0594800986,
-                92.0673394758,
-                97.059458427,
-                102.0358974077,
-                106.9968366432,
-                116.8735261498,
-                121.790218282,
-                126.6932870053,
-                131.5834718701,
-                136.4616103207,
-                141.3286312102,
-                146.1855476353
+                61.79032636392777,
+                66.87362175388861,
+                71.94265492439524,
+                76.99689904425875,
+                82.03594009258109,
+                87.05948009864122,
+                92.06733947581407,
+                97.05945842696708,
+                102.03589740771359,
+                106.99683664315204,
+                116.87352614982326,
+                121.79021828199737,
+                126.693287005333,
+                131.58347187006916,
+                136.4616103207147,
+                141.32863121019975,
+                146.1855476353496
             ],
             "y": [
                 0.2312,
@@ -73,12 +74,17 @@
         "projectile": "proton",
         "target": "Si-28",
         "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target; treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [0, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 1.69, "target": [28, 14], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -98,6 +104,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 1.7,
         "energy_err": 0.0,
@@ -108,23 +115,23 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                61.7903444175,
-                66.8736405946,
-                71.9426744023,
-                76.9969190059,
-                82.035960382,
-                87.0595005587,
-                92.0673599495,
-                97.0594787586,
-                102.0359174443,
-                106.9968562353,
-                116.8735444243,
-                121.7902356956,
-                126.6933034327,
-                131.5834871941,
-                136.461624433,
-                141.3286440115,
-                146.1855590365
+                61.790344417547885,
+                66.87364059455955,
+                71.94267440233386,
+                76.99691900591806,
+                82.03596038197628,
+                87.0595005586549,
+                92.06735994946749,
+                97.05947875864595,
+                102.03591744433851,
+                106.99685623528588,
+                116.87354442434805,
+                121.79023569558011,
+                126.69330343273377,
+                131.58348719412098,
+                136.4616244329788,
+                141.32864401154558,
+                146.18555903646347
             ],
             "y": [
                 0.1861,
@@ -171,12 +178,17 @@
         "projectile": "proton",
         "target": "Si-28",
         "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target; treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [0, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 1.7, "target": [28, 14], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -196,6 +208,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 1.71,
         "energy_err": 0.0,
@@ -206,23 +219,23 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                61.7903624712,
-                66.8736594352,
-                71.9426938803,
-                76.9969389676,
-                82.0359806714,
-                87.0595210187,
-                92.0673804231,
-                97.0594990903,
-                102.0359374809,
-                106.9968758274,
-                116.8735626989,
-                121.7902531091,
-                126.6933198601,
-                131.5835025182,
-                136.4616385452,
-                141.3286568129,
-                146.1855704376
+                61.79036247115811,
+                66.87365943521965,
+                71.9426938802607,
+                76.9969389675647,
+                82.03598067135796,
+                87.05952101865431,
+                92.06738042310602,
+                97.05949909030937,
+                102.03593748094761,
+                106.99687582740366,
+                116.87356269885684,
+                121.79025310914709,
+                126.69331986011923,
+                131.5835025181583,
+                136.46163854522916,
+                141.32865681287868,
+                146.18557043756581
             ],
             "y": [
                 0.1484,
@@ -269,12 +282,17 @@
         "projectile": "proton",
         "target": "Si-28",
         "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target; treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [0, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 1.71, "target": [28, 14], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -294,6 +312,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 1.72,
         "energy_err": 0.0,
@@ -304,23 +323,23 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                61.7903805248,
-                66.8736782759,
-                71.9427133582,
-                76.9969589292,
-                82.0360009607,
-                87.0595414786,
-                92.0674008967,
-                97.059519422,
-                102.0359575175,
-                106.9968954195,
-                116.8735809733,
-                121.7902705227,
-                126.6933362875,
-                131.5835178422,
-                136.4616526575,
-                141.3286696142,
-                146.1855818387
+                61.79038052475851,
+                66.87367827586893,
+                71.94271335817578,
+                76.99695892919867,
+                82.03600096072616,
+                87.05954147863949,
+                92.06740089672962,
+                97.05951942195738,
+                102.03595751754091,
+                106.99689541950538,
+                116.87358097334956,
+                121.79027052269832,
+                126.69333628748949,
+                131.58351784218098,
+                136.4616526574658,
+                141.32866961419901,
+                146.1855818386566
             ],
             "y": [
                 0.1228,
@@ -367,12 +386,17 @@
         "projectile": "proton",
         "target": "Si-28",
         "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target; treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [0, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 1.72, "target": [28, 14], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -392,6 +416,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 1.801,
         "energy_err": 0.0,
@@ -402,23 +427,23 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                61.7905267586,
-                66.8738308847,
-                71.9428711289,
-                76.997120618,
-                82.0361653041,
-                87.059707204,
-                92.0675667325,
-                97.0596841077,
-                102.0361198134,
-                106.9970541149,
-                116.8737289962,
-                121.7904115719,
-                126.6934693486,
-                131.5836419662,
-                136.4617669661,
-                141.3287733044,
-                146.1856741871
+                61.79052675855806,
+                66.87383088472876,
+                71.94287112885385,
+                76.99712061796667,
+                82.0361653041105,
+                87.05970720399368,
+                92.06756673253133,
+                97.05968410773713,
+                102.0361198133631,
+                106.99705411493727,
+                116.87372899615009,
+                121.79041157188333,
+                126.69346934862585,
+                131.5836419662267,
+                136.46176696607543,
+                141.32877330442471,
+                146.18567418706652
             ],
             "y": [
                 0.0474,
@@ -465,12 +490,17 @@
         "projectile": "proton",
         "target": "Si-28",
         "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target; treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [0, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 1.801, "target": [28, 14], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -490,6 +520,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 1.899,
         "energy_err": 0.0,
@@ -500,23 +531,23 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                61.7907036825,
-                66.8740155217,
-                71.9430620109,
-                76.9973162403,
-                82.0363641381,
-                87.05990771,
-                92.0677673721,
-                97.0598833558,
-                102.0363161699,
-                106.9972461154,
-                116.8739080841,
-                121.7905822226,
-                126.6936303348,
-                131.5837921397,
-                136.4619052642,
-                141.3288987557,
-                146.1857859162
+                61.790703682537945,
+                66.87401552165966,
+                71.94306201086489,
+                76.997316240304,
+                82.03636413813264,
+                87.05990770996276,
+                92.06776737207134,
+                97.05988335584625,
+                102.03631616988447,
+                106.99724611541014,
+                116.87390808405976,
+                121.7905822226045,
+                126.69363033483599,
+                131.58379213971855,
+                136.46190526417553,
+                141.32889875568065,
+                146.1857859162298
             ],
             "y": [
                 0.0252,
@@ -563,12 +594,17 @@
         "projectile": "proton",
         "target": "Si-28",
         "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target; treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [0, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 1.899, "target": [28, 14], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -588,6 +624,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 2.0,
         "energy_err": 0.0,
@@ -598,22 +635,22 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                66.8742058097,
-                71.943258735,
-                76.9975178498,
-                82.0365690576,
-                87.0601143524,
-                92.0679741521,
-                97.0600887018,
-                102.0365185357,
-                106.9974439918,
-                116.8740926526,
-                121.7907580957,
-                126.6937962477,
-                131.5839469089,
-                136.4620477945,
-                141.329028046,
-                146.1859010645
+                66.87420580965268,
+                71.94325873501921,
+                76.99751784980631,
+                82.0365690575527,
+                87.06011435243627,
+                92.06797415213946,
+                97.0600887018356,
+                102.03651853572896,
+                106.99744399183399,
+                116.87409265264158,
+                121.79075809574562,
+                126.69379624766155,
+                131.58394690889082,
+                136.4620477945087,
+                141.32902804600158,
+                146.18590106451344
             ],
             "y": [
                 -0.0056,
@@ -658,12 +695,17 @@
         "projectile": "proton",
         "target": "Si-28",
         "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target; treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [0, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 2.0, "target": [28, 14], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -683,6 +725,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 2.053,
         "energy_err": 0.0,
@@ -693,23 +736,23 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                61.790981704,
-                66.8743056633,
-                71.943361966,
-                76.9976236444,
-                82.036676589,
-                87.060222788,
-                92.0680826599,
-                97.060196457,
-                102.0366247271,
-                106.9975478273,
-                116.8741895048,
-                121.790850385,
-                126.6938833102,
-                131.5840281238,
-                136.4621225871,
-                141.3290958909,
-                146.1859614884
+                61.79098170402037,
+                66.87430566330569,
+                71.9433619660253,
+                76.99762364437413,
+                82.03667658897398,
+                87.06022278800339,
+                92.0680826598832,
+                97.06019645702142,
+                102.0366247270605,
+                106.99754782732134,
+                116.87418950480739,
+                121.79085038496923,
+                126.69388331020436,
+                131.584028123801,
+                136.46212258709227,
+                141.32909589089778,
+                146.18596148838907
             ],
             "y": [
                 0.0351,
@@ -756,12 +799,17 @@
         "projectile": "proton",
         "target": "Si-28",
         "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target; treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [0, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 2.053, "target": [28, 14], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -781,6 +829,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 2.06,
         "energy_err": 0.0,
@@ -791,25 +840,25 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                56.6940377848,
-                61.7909943413,
-                66.8743188515,
-                71.9433756003,
-                76.9976376172,
-                82.0366907912,
-                87.0602371097,
-                92.0680969911,
-                97.0602106888,
-                102.0366387523,
-                106.9975615414,
-                111.9432777991,
-                116.8742022966,
-                121.7908625741,
-                126.693894809,
-                131.5840388503,
-                136.4621324653,
-                141.3291048515,
-                146.1859694689
+                56.69403778484661,
+                61.79099434130556,
+                66.87431885150198,
+                71.94337560028514,
+                76.99763761721573,
+                82.03669079120957,
+                87.0602371096529,
+                92.06809699106412,
+                97.06021068880679,
+                102.03663875229826,
+                106.99756154140934,
+                111.94327779910067,
+                116.87420229656993,
+                121.79086257407961,
+                126.69389480899936,
+                131.58403885026854,
+                136.4621324653297,
+                141.3291048515182,
+                146.18596946887715
             ],
             "y": [
                 -0.1133,
@@ -860,12 +909,17 @@
         "projectile": "proton",
         "target": "Si-28",
         "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target; treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [0, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 2.06, "target": [28, 14], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -885,6 +939,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 2.071,
         "energy_err": 0.0,
@@ -895,25 +950,25 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                56.6940566186,
-                61.7910141999,
-                66.8743395758,
-                71.9433970255,
-                76.9976595745,
-                82.036713109,
-                87.0602596151,
-                92.0681195115,
-                97.060233053,
-                102.0366607919,
-                106.9975830921,
-                111.9432987016,
-                116.8742223979,
-                121.7908817284,
-                126.6939128785,
-                131.5840557061,
-                136.4621479883,
-                141.3291189325,
-                146.1859820096
+                56.6940566185549,
+                61.79101419988567,
+                66.87433957579853,
+                71.9433970255377,
+                76.99765957452443,
+                82.0367131089937,
+                87.06025961508674,
+                92.06811951147522,
+                97.06023305302435,
+                102.0366607919406,
+                106.9975830921019,
+                111.94329870161745,
+                116.87422239789404,
+                121.79088172837922,
+                126.69391287851819,
+                131.58405570613064,
+                136.46214798825972,
+                141.3291189324797,
+                146.18598200963194
             ],
             "y": [
                 -0.0303,
@@ -964,12 +1019,17 @@
         "projectile": "proton",
         "target": "Si-28",
         "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target; treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [0, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 2.071, "target": [28, 14], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -989,6 +1049,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 2.08,
         "energy_err": 0.0,
@@ -999,25 +1060,25 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                56.6940720279,
-                61.7910304478,
-                66.874356532,
-                71.9434145553,
-                76.9976775396,
-                82.036731369,
-                87.0602780286,
-                92.0681379373,
-                97.060251351,
-                102.0366788244,
-                106.9976007245,
-                111.9433158037,
-                116.8742388444,
-                121.7908974001,
-                126.6939276627,
-                131.5840694973,
-                136.4621606888,
-                141.3291304533,
-                146.1859922702
+                56.69407202794494,
+                61.791030447806364,
+                66.87435653203178,
+                71.9434145552796,
+                76.99767753958419,
+                82.03673136898715,
+                87.06027802861108,
+                92.0681379372531,
+                97.06025135100707,
+                102.03667882436143,
+                106.99760072447266,
+                111.9433158036625,
+                116.87423884441787,
+                121.79089740006509,
+                126.69392766265658,
+                131.5840694972777,
+                136.4621606888267,
+                141.32913045325526,
+                146.18599227023938
             ],
             "y": [
                 -0.0473,
@@ -1068,12 +1129,17 @@
         "projectile": "proton",
         "target": "Si-28",
         "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target; treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [0, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 2.08, "target": [28, 14], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -1093,6 +1159,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 2.09,
         "energy_err": 0.0,
@@ -1103,25 +1170,25 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                56.6940891495,
-                61.791048501,
-                66.8743753723,
-                71.9434340328,
-                76.9976975007,
-                82.0367516579,
-                87.0602984881,
-                92.0681584103,
-                97.0602716821,
-                102.0366988604,
-                106.997620316,
-                111.9433348059,
-                116.8742571183,
-                121.790914813,
-                126.6939440895,
-                131.5840848208,
-                136.4621748006,
-                141.3291432541,
-                146.1860036709
+                56.69408914948078,
+                61.791048501041956,
+                66.87437537228047,
+                71.94343403275919,
+                76.99769750074941,
+                82.0367516578557,
+                87.06029848806878,
+                92.06815841032524,
+                97.06027168208405,
+                102.0366988603693,
+                106.99762031598023,
+                111.94333480591925,
+                116.87425711831783,
+                121.79091481303423,
+                126.69394408946232,
+                131.58408482076038,
+                136.4621748005546,
+                141.3291432541047,
+                146.18600367090318
             ],
             "y": [
                 -0.0517,
@@ -1172,12 +1239,17 @@
         "projectile": "proton",
         "target": "Si-28",
         "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target; treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [0, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 2.09, "target": [28, 14], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -1197,6 +1269,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 2.101,
         "energy_err": 0.0,
@@ -1207,25 +1280,25 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                56.6941079832,
-                61.7910683596,
-                66.8743960965,
-                71.943455458,
-                76.997719458,
-                82.0367739756,
-                87.0603209935,
-                92.0681809307,
-                97.0602940463,
-                102.0367209,
-                106.9976418666,
-                111.9433557084,
-                116.8742772196,
-                121.7909339673,
-                126.6939621589,
-                131.5841016766,
-                136.4621903234,
-                141.329157335,
-                146.1860162116
+                56.69410798315977,
+                61.79106835958954,
+                66.87439609654128,
+                71.94345545797293,
+                76.99771945801633,
+                82.03677397559528,
+                87.06032099345556,
+                92.06818093068715,
+                97.06029404625069,
+                102.03672089995945,
+                106.9976418666198,
+                111.94335570838282,
+                116.87427721958906,
+                121.7909339672819,
+                126.69396215893079,
+                131.5841016765743,
+                136.46219032343922,
+                141.3291573350242,
+                146.18601621161994
             ],
             "y": [
                 -0.0668,
@@ -1276,12 +1349,17 @@
         "projectile": "proton",
         "target": "Si-28",
         "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target; treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [0, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 2.101, "target": [28, 14], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -1301,6 +1379,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 2.11,
         "energy_err": 0.0,
@@ -1311,25 +1390,25 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                56.6941233925,
-                61.7910846075,
-                66.8744130527,
-                71.9434729877,
-                76.997737423,
-                82.0367922356,
-                87.0603394069,
-                92.0681993564,
-                97.0603123442,
-                102.0367389323,
-                106.9976594989,
-                111.9433728104,
-                116.8742936661,
-                121.7909496389,
-                126.693976943,
-                131.5841154677,
-                136.462203024,
-                141.3291688558,
-                146.1860264722
+                56.69412339252582,
+                61.7910846074836,
+                66.87441305274531,
+                71.94347298768304,
+                76.99773742304187,
+                82.03679223555226,
+                87.06033940694144,
+                92.06819935642478,
+                97.06031234419173,
+                102.03673893233756,
+                106.9976594989472,
+                111.94337281038433,
+                116.87429366606966,
+                121.79094963892528,
+                126.69397694302798,
+                131.58411546768195,
+                136.46220302396912,
+                141.32916885576537,
+                146.18602647219623
             ],
             "y": [
                 -0.041,
@@ -1380,12 +1459,17 @@
         "projectile": "proton",
         "target": "Si-28",
         "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target; treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [0, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 2.11, "target": [28, 14], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -1405,6 +1489,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 2.13,
         "energy_err": 0.0,
@@ -1415,27 +1500,27 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                46.4623885744,
-                51.5843010514,
-                56.6941576355,
-                61.7911207139,
-                66.8744507332,
-                71.9435119426,
-                76.9977773453,
-                82.0368328132,
-                87.0603803258,
-                92.0682403025,
-                97.0603530062,
-                102.0367790042,
-                106.9976986818,
-                111.9434108148,
-                116.8743302138,
-                121.7909844648,
-                126.6940097965,
-                131.5841461145,
-                136.4622312473,
-                141.3291944574,
-                146.1860492734
+                46.4623885743831,
+                51.58430105141122,
+                56.694157635535326,
+                61.7911207138858,
+                66.87445073316685,
+                71.94351194255982,
+                76.99777734528365,
+                82.03683281319482,
+                87.06038032575705,
+                92.06824030246473,
+                97.06035300623768,
+                102.03677900424255,
+                106.99769868184994,
+                111.94341081478493,
+                116.87433021375737,
+                121.79098446475346,
+                126.69400979653265,
+                131.58414611454518,
+                136.46223124732867,
+                141.32919445737514,
+                146.18604927344307
             ],
             "y": [
                 -0.0615,
@@ -1490,12 +1575,17 @@
         "projectile": "proton",
         "target": "Si-28",
         "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target; treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [0, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 2.13, "target": [28, 14], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -1515,6 +1605,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 2.151,
         "energy_err": 0.0,
@@ -1525,27 +1616,27 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                46.4624197615,
-                51.5843347596,
-                56.6941935907,
-                61.7911586256,
-                66.8744902976,
-                71.9435528451,
-                76.9978192636,
-                82.0368754197,
-                87.0604232905,
-                92.0682832957,
-                97.0603957013,
-                102.0368210797,
-                106.9977398238,
-                111.9434507193,
-                116.8743685888,
-                121.7910210318,
-                126.6940442926,
-                131.5841782937,
-                136.4622608818,
-                141.329221339,
-                146.1860732147
+                46.46241976149613,
+                51.584334759610556,
+                56.6941935906569,
+                61.79115862556549,
+                66.87449029756266,
+                71.94355284512956,
+                76.99781926358277,
+                82.03687541966116,
+                87.06042329045187,
+                92.06828329574229,
+                97.06039570131927,
+                102.03682107967443,
+                106.99773982382848,
+                111.94345071933589,
+                116.87436858876035,
+                121.79102103180512,
+                126.69404429264667,
+                131.58417829368855,
+                136.46226088179682,
+                141.32922133901047,
+                146.18607321470247
             ],
             "y": [
                 -0.0656,
@@ -1600,12 +1691,17 @@
         "projectile": "proton",
         "target": "Si-28",
         "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target; treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [0, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 2.151, "target": [28, 14], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -1625,6 +1721,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 2.201,
         "energy_err": 0.0,
@@ -1635,27 +1732,27 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                46.4624940164,
-                51.5844150171,
-                56.6942791979,
-                61.7912488913,
-                66.8745844983,
-                71.943650232,
-                76.9979190688,
-                82.0369768634,
-                87.0605255871,
-                92.0683856604,
-                97.060497356,
-                102.036921259,
-                106.9978377806,
-                111.9435457299,
-                116.8744599575,
-                121.7911080959,
-                126.694126426,
-                131.5842549104,
-                136.4623314398,
-                141.3292853427,
-                146.1861302175
+                46.462494016403916,
+                51.584415017087984,
+                56.694279197931984,
+                61.791248891294956,
+                66.87458449831338,
+                71.94365023199197,
+                76.99791906883247,
+                82.03697686338946,
+                87.06052558709175,
+                92.06838566042481,
+                97.06049735600206,
+                102.03692125899386,
+                106.99783778063572,
+                111.94354572988577,
+                116.8744599575311,
+                121.79110809593499,
+                126.69412642598111,
+                131.58425491043792,
+                136.46233143981067,
+                141.32928534267853,
+                146.1861302174965
             ],
             "y": [
                 -0.0575,
@@ -1710,12 +1807,17 @@
         "projectile": "proton",
         "target": "Si-28",
         "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target; treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [0, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 2.201, "target": [28, 14], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -1735,6 +1837,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 2.3,
         "energy_err": 0.0,
@@ -1745,27 +1848,27 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                46.4626410406,
-                51.5845739263,
-                56.6944486997,
-                61.7914276167,
-                66.874771015,
-                71.9438430571,
-                76.9981166823,
-                82.037177721,
-                87.0607281334,
-                92.0685883414,
-                97.0606986311,
-                102.0371196129,
-                106.9980317339,
-                111.9437338496,
-                116.8746408665,
-                121.7912804818,
-                126.6942890489,
-                131.5844066105,
-                136.4624711437,
-                141.329412069,
-                146.1862430822
+                46.46264104060798,
+                51.58457392630988,
+                56.69444869968171,
+                61.79142761671235,
+                66.87477101500141,
+                71.94384305711164,
+                76.99811668229277,
+                82.0371777209757,
+                87.06072813338754,
+                92.06858834139715,
+                97.06069863113595,
+                102.03711961287961,
+                106.99803173392995,
+                111.94373384958526,
+                116.87464086651572,
+                121.79128048175203,
+                126.69428904885828,
+                131.58440661052546,
+                136.46247114366417,
+                141.32941206900276,
+                146.18624308217773
             ],
             "y": [
                 -0.056,
@@ -1820,12 +1923,17 @@
         "projectile": "proton",
         "target": "Si-28",
         "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target; treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [0, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 2.3, "target": [28, 14], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -1845,6 +1953,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 2.401,
         "energy_err": 0.0,
@@ -1855,27 +1964,27 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                46.4627910343,
-                51.584736045,
-                56.6946216248,
-                61.7916099517,
-                66.8749612986,
-                71.9440397765,
-                76.9983182867,
-                82.0373826349,
-                87.0609347701,
-                92.0687951154,
-                97.0609039709,
-                102.0373219723,
-                106.9982296039,
-                111.9439257681,
-                116.8748254286,
-                121.7914563485,
-                126.6944549555,
-                131.5845613738,
-                136.4626136684,
-                141.3295413542,
-                146.1863582258
+                46.462791034294504,
+                51.58473604501963,
+                56.6946216248118,
+                61.791609951748164,
+                66.87496129860946,
+                71.94403977649915,
+                76.9983182866643,
+                82.03738263492674,
+                87.06093477008754,
+                92.06879511542884,
+                97.06090397087512,
+                102.03732197231619,
+                106.99822960385033,
+                111.94392576805349,
+                116.87482542860886,
+                121.79145634852158,
+                126.6944549555049,
+                131.58456137378695,
+                136.46261366842884,
+                141.32954135416904,
+                146.18635822578779
             ],
             "y": [
                 -0.075,
@@ -1930,12 +2039,17 @@
         "projectile": "proton",
         "target": "Si-28",
         "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target; treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [0, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 2.401, "target": [28, 14], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -1955,6 +2069,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 2.499,
         "energy_err": 0.0,
@@ -1965,27 +2080,27 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                46.462936572,
-                51.5848933476,
-                56.6947894127,
-                61.7917868699,
-                66.8751459292,
-                71.9442306516,
-                76.9985139016,
-                82.037581461,
-                87.0611352677,
-                92.0689957462,
-                97.0611032099,
-                102.0375183195,
-                106.9984215949,
-                111.9441119844,
-                116.8750045071,
-                121.79162699,
-                126.6946159327,
-                131.5847115387,
-                136.4627519584,
-                141.3296667979,
-                146.1864699482
+                46.46293657204455,
+                51.584893347551095,
+                56.69478941268628,
+                61.791786869931016,
+                66.87514592917398,
+                71.94423065158944,
+                76.99851390155244,
+                82.03758146100866,
+                87.06113526767432,
+                92.0689957462049,
+                97.06110320990994,
+                102.03751831953429,
+                106.9984215948812,
+                111.94411198440118,
+                116.87500450709797,
+                121.79162698999225,
+                126.69461593274418,
+                131.5847115386973,
+                136.46275195844444,
+                141.32966679794126,
+                146.18646994816586
             ],
             "y": [
                 -0.0661,
@@ -2040,12 +2155,17 @@
         "projectile": "proton",
         "target": "Si-28",
         "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target; treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [0, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 2.499, "target": [28, 14], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -2065,6 +2185,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 2.606,
         "energy_err": 0.0,
@@ -2075,27 +2196,27 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                46.4630954747,
-                51.5850650954,
-                56.6949726087,
-                61.7919800346,
-                66.8753475144,
-                71.9444390547,
-                76.9987274797,
-                82.0377985451,
-                87.0613541767,
-                92.0692148006,
-                97.0613207447,
-                102.0377326969,
-                106.998631216,
-                111.9443153005,
-                116.8752000298,
-                121.7918133009,
-                126.6947916919,
-                131.5848754927,
-                136.4629029471,
-                141.3298037607,
-                146.1865919295
+                46.46309547474285,
+                51.58506509536574,
+                56.694972608677276,
+                61.791980034621005,
+                66.87534751441936,
+                71.94443905473405,
+                76.99872747968392,
+                82.03779854514785,
+                87.06135417674149,
+                92.06921480062185,
+                97.06132074471482,
+                102.03773269690471,
+                106.99863121598047,
+                111.94431530048158,
+                116.87520002981381,
+                121.79181330089314,
+                126.69479169193443,
+                131.5848754926622,
+                136.46290294705582,
+                141.3298037606642,
+                146.18659192949684
             ],
             "y": [
                 -0.0434,
@@ -2150,12 +2271,17 @@
         "projectile": "proton",
         "target": "Si-28",
         "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target; treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [0, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 2.606, "target": [28, 14], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -2175,6 +2301,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 2.7,
         "energy_err": 0.0,
@@ -2185,27 +2312,27 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                46.4632350708,
-                51.5852159759,
-                56.6951335464,
-                61.7921497298,
-                66.875524607,
-                71.9446221368,
-                76.9989151079,
-                82.0379892533,
-                87.061546488,
-                92.0694072395,
-                97.0615118486,
-                102.0379210269,
-                106.9988153676,
-                111.9444939131,
-                116.8753717959,
-                121.7919769744,
-                126.6949460958,
-                131.5850195256,
-                136.46303559,
-                141.3299240819,
-                146.1866990896
+                46.463235070847304,
+                51.585215975875116,
+                56.69513354637139,
+                61.79214972977144,
+                66.87552460697556,
+                71.9446221367575,
+                76.99891510787259,
+                82.03798925330176,
+                87.06154648803214,
+                92.06940723954162,
+                97.0615118485984,
+                102.0379210269306,
+                106.99881536757769,
+                111.9444939130837,
+                116.87537179591887,
+                121.79197697440306,
+                126.6949460957622,
+                131.58501952560695,
+                136.4630355899568,
+                141.32992408185325,
+                146.18669908957537
             ],
             "y": [
                 -0.0316,
@@ -2260,12 +2387,17 @@
         "projectile": "proton",
         "target": "Si-28",
         "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target; treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [0, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 2.7, "target": [28, 14], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -2285,6 +2417,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 2.806,
         "energy_err": 0.0,
@@ -2295,27 +2428,27 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                46.463392487,
-                51.5853861169,
-                56.6953150284,
-                61.7923410871,
-                66.8757243059,
-                71.9448285897,
-                76.9991266873,
-                82.0382043057,
-                87.0617633482,
-                92.0696242436,
-                97.0617273471,
-                102.0381333974,
-                106.9990230262,
-                111.9446953256,
-                116.8755654879,
-                121.7921615407,
-                126.6951202091,
-                131.5851819442,
-                136.4631851645,
-                141.3300597618,
-                146.1868199284
+                46.463392486994145,
+                51.58538611688859,
+                56.695315028362806,
+                61.7923410870889,
+                66.87572430594588,
+                71.94482858970802,
+                76.99912668725462,
+                82.03820430574763,
+                87.06176334819081,
+                92.0696242435537,
+                97.06172734708824,
+                102.03813339741197,
+                106.99902302618891,
+                111.94469532558664,
+                116.87556548791503,
+                121.79216154073742,
+                126.69512020910112,
+                131.58518194419045,
+                136.4631851645379,
+                141.3300597618461,
+                146.18681992844174
             ],
             "y": [
                 0.0938,
@@ -2370,12 +2503,17 @@
         "projectile": "proton",
         "target": "Si-28",
         "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target; treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [0, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 2.806, "target": [28, 14], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -2395,6 +2533,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 2.901,
         "energy_err": 0.0,
@@ -2405,27 +2544,27 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                46.4635335668,
-                51.585538601,
-                56.6954776765,
-                61.7925125856,
-                66.8759032804,
-                71.9450136172,
-                76.9993163091,
-                82.0383970401,
-                87.0619577026,
-                92.0698187269,
-                97.0619204811,
-                102.0383237279,
-                106.9992091338,
-                111.9448758353,
-                116.8757390783,
-                121.7923269525,
-                126.6952762526,
-                131.5853275066,
-                136.4633192159,
-                141.3301813606,
-                146.1869282263
+                46.463533566837974,
+                51.58553860100329,
+                56.695477676468926,
+                61.79251258562978,
+                66.87590328040393,
+                71.94501361717153,
+                76.99931630907565,
+                82.03839704014047,
+                87.06195770263184,
+                92.069818726858,
+                97.06192048105333,
+                102.03832372793609,
+                106.99920913378804,
+                111.94487583525188,
+                116.87573907826831,
+                121.7923269524592,
+                126.69527625261767,
+                131.58532750662152,
+                136.4633192159155,
+                141.33018136062427,
+                146.18692822632377
             ],
             "y": [
                 -0.2237,
@@ -2480,12 +2619,17 @@
         "projectile": "proton",
         "target": "Si-28",
         "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target; treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [0, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 2.901, "target": [28, 14], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -2505,6 +2649,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 2.999,
         "energy_err": 0.0,
@@ -2515,27 +2660,27 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                46.4636791012,
-                51.5856958997,
-                56.69564546,
-                61.792689499,
-                66.8760879057,
-                71.9452044865,
-                76.9995119178,
-                82.0385958596,
-                87.0621581932,
-                92.0700193503,
-                97.0621197125,
-                102.0385200674,
-                106.999401117,
-                111.9450620437,
-                116.8759181489,
-                121.7924975862,
-                126.6954372224,
-                131.5854776644,
-                136.4634574992,
-                141.3303067982,
-                146.187039943
+                46.46367910117661,
+                51.58569589965786,
+                56.69564545999136,
+                61.79268949898208,
+                66.87608790566345,
+                71.94520448649489,
+                76.99951191775655,
+                82.03859585960593,
+                87.06215819323383,
+                92.07001935033126,
+                97.06211971252678,
+                102.03852006740203,
+                106.99940111695113,
+                111.94506204369762,
+                116.87591814890756,
+                121.7924975862217,
+                126.6954372223819,
+                131.5854776643812,
+                136.46345749919465,
+                141.3303067981606,
+                146.18703994304795
             ],
             "y": [
                 -0.2722,
@@ -2590,12 +2735,17 @@
         "projectile": "proton",
         "target": "Si-28",
         "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target; treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [0, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 2.999, "target": [28, 14], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -2615,6 +2765,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 3.05,
         "energy_err": 0.0,
@@ -2625,27 +2776,27 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                46.4637548382,
-                51.5857777589,
-                56.6957327756,
-                61.7927815658,
-                66.8761839857,
-                71.945303816,
-                76.9996137136,
-                82.0386993264,
-                87.0622625296,
-                92.0701237559,
-                97.0622233936,
-                102.0386222435,
-                106.9995010259,
-                111.9451589475,
-                116.8760113381,
-                121.7925863848,
-                126.6955209918,
-                131.5855558072,
-                136.4635294624,
-                141.3303720764,
-                146.1870980809
+                46.463754838169734,
+                51.585777758860914,
+                56.69573277556839,
+                61.79278156575997,
+                66.87618398574402,
+                71.94530381600143,
+                76.99961371362929,
+                82.03869932636545,
+                87.06226252963786,
+                92.07012375585794,
+                97.06222339362533,
+                102.03862224346148,
+                106.99950102594606,
+                111.94515894747984,
+                116.87601133812112,
+                121.79258638482672,
+                126.69552099178135,
+                131.58555580715043,
+                136.46352946241936,
+                141.33037207639475,
+                146.18709808090466
             ],
             "y": [
                 -0.2371,
@@ -2700,12 +2851,17 @@
         "projectile": "proton",
         "target": "Si-28",
         "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target; treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [0, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 3.05, "target": [28, 14], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -2725,6 +2881,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 3.07,
         "energy_err": 0.0,
@@ -2735,27 +2892,27 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                46.4637845389,
-                51.5858098605,
-                56.6957670169,
-                61.7928176703,
-                66.8762216641,
-                71.9453427687,
-                76.9996536335,
-                82.0387399015,
-                87.0623034458,
-                92.0701646991,
-                97.0622640528,
-                102.0386623124,
-                106.9995402058,
-                111.9451969488,
-                116.8760478828,
-                121.7926212077,
-                126.6955538424,
-                131.5855864513,
-                136.4635576832,
-                141.3303976756,
-                146.18712088
+                46.46378453890196,
+                51.58580986045304,
+                56.69576701690813,
+                61.79281767030883,
+                66.87622166413017,
+                71.94534276866558,
+                76.9996536334895,
+                82.03873990146944,
+                87.0623034457736,
+                92.07016469909598,
+                97.06226405277016,
+                102.03866231239212,
+                106.99954020583013,
+                111.94519694884865,
+                116.87604788279705,
+                121.79262120769744,
+                126.69555384241798,
+                131.5855864512701,
+                136.46355768319427,
+                141.33039767561195,
+                146.18712087998225
             ],
             "y": [
                 -0.2303,
@@ -2810,12 +2967,17 @@
         "projectile": "proton",
         "target": "Si-28",
         "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target; treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [0, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 3.07, "target": [28, 14], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -2835,6 +2997,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 3.08,
         "energy_err": 0.0,
@@ -2845,27 +3008,27 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                46.4637993893,
-                51.5858259112,
-                56.6957841376,
-                61.7928357226,
-                66.8762405033,
-                71.945362245,
-                76.9996735934,
-                82.038760189,
-                87.0623239038,
-                92.0701851707,
-                97.0622843823,
-                102.0386823468,
-                106.9995597957,
-                111.9452159495,
-                116.8760661551,
-                121.7926386191,
-                126.6955702677,
-                131.5856017733,
-                136.4635717936,
-                141.3304104752,
-                146.1871322795
+                46.46379938925764,
+                51.58582591123724,
+                56.69578413756468,
+                61.79283572256846,
+                66.876240503307,
+                71.94536224498,
+                76.9996735934006,
+                82.0387601890012,
+                87.06232390382009,
+                92.07018517069265,
+                97.06228438231945,
+                102.03868234683372,
+                106.99955979574808,
+                111.94521594950886,
+                116.87606615511099,
+                121.7926386191092,
+                126.69557026771342,
+                131.58560177330804,
+                136.46357179356113,
+                141.3304104752015,
+                146.18713227950374
             ],
             "y": [
                 -0.2257,
@@ -2920,12 +3083,17 @@
         "projectile": "proton",
         "target": "Si-28",
         "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target; treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [0, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 3.08, "target": [28, 14], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -2945,6 +3113,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 3.09,
         "energy_err": 0.0,
@@ -2955,17 +3124,17 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                71.9453817213,
-                102.0387023813,
-                106.9995793856,
-                111.9452349502,
-                116.8760844274,
-                121.7926560305,
-                126.695586693,
-                131.5856170953,
-                136.4635859039,
-                141.3304232748,
-                146.187143679
+                71.94538172128267,
+                102.03870238125951,
+                106.99957938564998,
+                111.94523495015294,
+                116.87608442740888,
+                121.79265603050523,
+                126.69558669299361,
+                131.5856170953314,
+                136.46358590391418,
+                141.33042327477824,
+                146.1871436790137
             ],
             "y": [
                 -0.4413,
@@ -3000,12 +3169,17 @@
         "projectile": "proton",
         "target": "Si-28",
         "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target; treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [0, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 3.09, "target": [28, 14], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -3025,6 +3199,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 3.102,
         "energy_err": 0.0,
@@ -3035,27 +3210,27 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                46.46383206,
-                51.5858612229,
-                56.695821803,
-                61.7928754375,
-                66.8762819495,
-                71.9454050928,
-                76.9997175052,
-                82.0388048215,
-                87.0623689115,
-                92.0702302082,
-                97.0623291073,
-                102.0387264225,
-                106.9996028935,
-                111.9452577509,
-                116.8761063541,
-                121.7926769242,
-                126.6956064033,
-                131.5856354817,
-                136.4636028363,
-                141.3304386343,
-                146.1871573584
+                46.463832060015406,
+                51.5858612229344,
+                56.69582180297759,
+                61.79287543750469,
+                66.87628194945768,
+                71.94540509283004,
+                76.99971750516015,
+                82.0388048215232,
+                87.06236891147188,
+                92.07023020815255,
+                97.06232910727323,
+                102.03872642254926,
+                106.99960289351077,
+                111.94525775090428,
+                116.876106354145,
+                121.79267692415945,
+                126.69560640330944,
+                131.58563548173993,
+                136.4636028363195,
+                141.3304386342534,
+                146.18715735841025
             ],
             "y": [
                 -0.1727,
@@ -3110,12 +3285,17 @@
         "projectile": "proton",
         "target": "Si-28",
         "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target; treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [0, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 3.102, "target": [28, 14], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -3135,6 +3315,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 3.115,
         "energy_err": 0.0,
@@ -3145,27 +3326,27 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                46.4638513654,
-                51.5858820889,
-                56.6958440598,
-                61.7928989054,
-                66.8763064403,
-                71.945430412,
-                76.999743453,
-                82.0388311953,
-                87.0623955069,
-                92.0702568212,
-                97.0623555356,
-                102.0387524673,
-                106.9996283603,
-                111.9452824517,
-                116.8761301081,
-                121.7926995589,
-                126.6956277561,
-                131.5856554003,
-                136.4636211797,
-                141.3304552737,
-                146.1871721777
+                46.463851365447674,
+                51.58588208891963,
+                56.69584405979268,
+                61.792898905399554,
+                66.8763064403407,
+                71.94543041198783,
+                76.99974345298973,
+                82.03883119525598,
+                87.06239550687054,
+                92.07025682116361,
+                97.06235553562038,
+                102.03875246725474,
+                106.99962836033448,
+                111.94528245169259,
+                116.87613010808361,
+                121.7926995589265,
+                126.69562775612732,
+                131.58565540032598,
+                136.46362117973675,
+                141.33045527366454,
+                146.1871721777381
             ],
             "y": [
                 -0.2946,
@@ -3220,12 +3401,17 @@
         "projectile": "proton",
         "target": "Si-28",
         "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target; treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [0, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 3.115, "target": [28, 14], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -3245,6 +3431,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 3.121,
         "energy_err": 0.0,
@@ -3255,26 +3442,26 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                41.3306900794,
-                46.4638602756,
-                61.7929097367,
-                66.8763177438,
-                71.9454420977,
-                76.9997554289,
-                82.0388433677,
-                87.0624077817,
-                92.0702691041,
-                97.0623677333,
-                102.0387644879,
-                106.9996401142,
-                111.945293852,
-                116.8761410714,
-                121.7927100057,
-                126.6956376113,
-                131.5856645935,
-                136.4636296459,
-                141.3304629534,
-                146.1871790174
+                41.33069007940277,
+                46.463860275643015,
+                61.79290973672977,
+                66.87631774381873,
+                71.945442097746,
+                76.99975542890357,
+                82.03884336774004,
+                87.0624077816615,
+                92.07026910408302,
+                97.06236773331,
+                102.03876448787874,
+                106.99964011424369,
+                111.94529385204699,
+                116.87614107143051,
+                121.79271000573284,
+                126.69563761126508,
+                131.58566459351096,
+                136.4636296459213,
+                141.3304629533853,
+                146.18717901742116
             ],
             "y": [
                 0.2058,
@@ -3327,12 +3514,17 @@
         "projectile": "proton",
         "target": "Si-28",
         "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target; treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [0, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 3.121, "target": [28, 14], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -3352,6 +3544,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 3.15,
         "energy_err": 0.0,
@@ -3362,26 +3555,26 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                41.3307293115,
-                46.4639033416,
-                61.7929620881,
-                66.8763723772,
-                71.9454985789,
-                76.9998133124,
-                82.0389022013,
-                87.0624671097,
-                92.0703284715,
-                97.0624266887,
-                102.0388225875,
-                106.9996969247,
-                111.9453489537,
-                116.8761940609,
-                121.7927604986,
-                126.6956852444,
-                131.5857090272,
-                136.4636705657,
-                141.330500072,
-                146.1872120758
+                41.330729311473505,
+                46.46390334155244,
+                61.792962088109896,
+                66.87637237724176,
+                71.9454985788515,
+                76.99981331242368,
+                82.03890220134537,
+                87.0624671097464,
+                92.07032847145204,
+                97.06242668873232,
+                102.03882258748197,
+                106.99969692472419,
+                111.94534895367882,
+                116.87619406086003,
+                121.79276049855113,
+                126.69568524435435,
+                131.5857090271651,
+                136.46367056574397,
+                141.33050007197176,
+                146.18721207583116
             ],
             "y": [
                 0.1797,
@@ -3434,12 +3627,17 @@
         "projectile": "proton",
         "target": "Si-28",
         "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target; treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [0, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 3.15, "target": [28, 14], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -3459,6 +3657,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 3.2,
         "energy_err": 0.0,
@@ -3469,26 +3668,26 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                41.3307969529,
-                46.463977593,
-                61.7930523489,
-                66.8764665726,
-                71.9455959598,
-                76.9999131113,
-                82.0390036383,
-                87.0625693993,
-                92.0704308287,
-                97.0625283357,
-                102.0389227589,
-                106.9997948735,
-                111.9454439562,
-                116.8762854216,
-                121.7928475548,
-                126.6957673701,
-                131.5857856366,
-                136.4637411169,
-                141.3305640693,
-                146.1872690729
+                41.33079695285528,
+                46.46397759298273,
+                61.7930523489152,
+                66.87646657258468,
+                71.94559595983522,
+                76.99991311134586,
+                82.039003638329,
+                87.06256939926614,
+                92.07043082869023,
+                97.06252833570717,
+                102.03892275889899,
+                106.9997948735112,
+                111.94544395617362,
+                116.87628542162881,
+                121.79284755482345,
+                126.69576737006885,
+                131.5857856366252,
+                136.46374111689076,
+                141.33056406928304,
+                146.18726907286174
             ],
             "y": [
                 0.1472,
@@ -3541,12 +3740,17 @@
         "projectile": "proton",
         "target": "Si-28",
         "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target; treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [0, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 3.2, "target": [28, 14], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -3566,6 +3770,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 3.25,
         "energy_err": 0.0,
@@ -3576,26 +3781,26 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                41.3308645941,
-                46.4640518442,
-                61.7931426095,
-                66.8765607677,
-                71.9456933405,
-                77.00001291,
-                82.039105075,
-                87.0626716884,
-                92.0705331856,
-                97.0626299823,
-                102.0390229299,
-                106.9998928219,
-                111.9455389583,
-                116.876376782,
-                121.7929346107,
-                126.6958494954,
-                131.5858622457,
-                136.4638116677,
-                141.3306280663,
-                146.1873260696
+                41.33086459408601,
+                46.464051844238966,
+                61.79314260947404,
+                66.87656076765694,
+                71.94569334052471,
+                77.00001290995135,
+                82.0391050749751,
+                87.06267168842953,
+                92.07053318555589,
+                97.06262998229626,
+                102.03902292992052,
+                106.9998928218968,
+                111.94553895826527,
+                116.87637678199708,
+                121.79293461070259,
+                126.69584949540196,
+                131.58586224572056,
+                136.46381166769388,
+                141.33062806627626,
+                146.18732606960387
             ],
             "y": [
                 0.1583,
@@ -3648,12 +3853,17 @@
         "projectile": "proton",
         "target": "Si-28",
         "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target; treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [0, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 3.25, "target": [28, 14], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -3673,6 +3883,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 3.3,
         "energy_err": 0.0,
@@ -3683,26 +3894,26 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                41.3309322352,
-                46.4641260953,
-                61.7932328698,
-                66.8766549625,
-                71.9457907209,
-                77.0001127082,
-                82.0392065113,
-                87.0627739772,
-                92.070635542,
-                97.0627316285,
-                102.0391231005,
-                106.9999907699,
-                111.94563396,
-                116.876468142,
-                121.7930216662,
-                126.6959316204,
-                131.5859388545,
-                136.4638822182,
-                141.330692063,
-                146.1873830661
+                41.33093223516572,
+                46.46412609532119,
+                61.79323286978646,
+                66.87665496245856,
+                71.94579072092002,
+                77.0001127082402,
+                82.03920651128364,
+                87.06277397723662,
+                92.07063554204895,
+                97.06273162849959,
+                102.03912310054655,
+                106.99999076988102,
+                111.94563395995381,
+                116.8764681419649,
+                121.79302166618847,
+                126.69593162035373,
+                131.5859388544511,
+                136.46388221815334,
+                141.33069206295127,
+                146.1873830660576
             ],
             "y": [
                 0.1632,
@@ -3755,12 +3966,17 @@
         "projectile": "proton",
         "target": "Si-28",
         "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target; treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [0, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 3.3, "target": [28, 14], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -3780,6 +3996,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 3.31,
         "energy_err": 0.0,
@@ -3790,25 +4007,25 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                41.3309457634,
-                46.4641409455,
-                61.7932509218,
-                71.945810197,
-                77.0001326679,
-                82.0392267985,
-                87.062794435,
-                92.0706560133,
-                97.0627519577,
-                102.0391431346,
-                107.0000103594,
-                111.9456529602,
-                116.8764864139,
-                121.7930390772,
-                126.6959480453,
-                131.5859541762,
-                136.4638963282,
-                141.3307048622,
-                146.1873944653
+                41.33094576336353,
+                46.46414094551675,
+                61.79325092181937,
+                71.94581019696376,
+                77.00013266785996,
+                82.03922679850483,
+                87.06279443495525,
+                92.07065601330285,
+                97.06275195769398,
+                102.0391431346243,
+                107.0000103594297,
+                111.94565296024314,
+                116.87648641391041,
+                121.79303907723843,
+                126.69594804529831,
+                131.5859541761534,
+                136.46389632820402,
+                141.33070486224813,
+                146.18739446531373
             ],
             "y": [
                 0.1549,
@@ -3859,12 +4076,17 @@
         "projectile": "proton",
         "target": "Si-28",
         "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target; treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [0, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 3.31, "target": [28, 14], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -3884,6 +4106,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 3.32,
         "energy_err": 0.0,
@@ -3894,26 +4117,26 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                41.3309592916,
-                46.4641557957,
-                61.7932689738,
-                66.8766926403,
-                71.945829673,
-                77.0001526275,
-                82.0392470857,
-                87.0628148927,
-                92.0706764845,
-                97.0627722869,
-                102.0391631687,
-                107.000029949,
-                111.9456719605,
-                116.8765046858,
-                121.7930564883,
-                126.6959644702,
-                131.5859694978,
-                136.4639104382,
-                141.3307176615,
-                146.1874058646
+                41.3309592915553,
+                46.46415579570534,
+                61.793268973842416,
+                66.87669264030343,
+                71.94582967299576,
+                77.00015262746705,
+                82.03924708571253,
+                87.06281489265966,
+                92.07067648454186,
+                97.06277228687293,
+                102.03916316868624,
+                107.00002994896232,
+                111.94567196051636,
+                116.8765046858399,
+                121.7930564882727,
+                126.69596447022766,
+                131.58596949784118,
+                136.4639104382409,
+                141.33071766153225,
+                146.18740586455834
             ],
             "y": [
                 0.2012,
@@ -3966,12 +4189,17 @@
         "projectile": "proton",
         "target": "Si-28",
         "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target; treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [0, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 3.32, "target": [28, 14], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -3991,6 +4219,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 3.33,
         "energy_err": 0.0,
@@ -4001,29 +4230,29 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                36.1876485201,
-                41.3309728197,
-                46.4641706459,
-                51.5862271783,
-                56.6962121511,
-                61.7932870259,
-                66.8767114792,
-                71.945849149,
-                77.0001725871,
-                82.0392673729,
-                87.0628353503,
-                92.0706969558,
-                97.062792616,
-                102.0391832027,
-                107.0000495385,
-                111.9456909608,
-                116.8765229578,
-                121.7930738993,
-                126.6959808951,
-                131.5859848195,
-                136.4639245483,
-                141.3307304608,
-                146.1874172638
+                36.18764852008148,
+                41.33097281974104,
+                46.46417064588699,
+                51.58622717827096,
+                56.696212151092126,
+                61.79328702585561,
+                66.87671147920963,
+                71.94584914901597,
+                77.00017258706148,
+                82.03926737290675,
+                87.06283535034981,
+                92.07069695576597,
+                97.06279261603643,
+                102.03918320273233,
+                107.0000495384789,
+                111.94569096077343,
+                116.87652295775338,
+                121.79307389929122,
+                126.69598089514173,
+                131.58598481951432,
+                136.46392454826406,
+                141.3307304608036,
+                146.1874172637914
             ],
             "y": [
                 -0.1505,
@@ -4082,12 +4311,17 @@
         "projectile": "proton",
         "target": "Si-28",
         "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target; treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [0, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 3.33, "target": [28, 14], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -4107,6 +4341,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 3.34,
         "energy_err": 0.0,
@@ -4117,29 +4352,29 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                36.1876606148,
-                41.3309863479,
-                46.4641854961,
-                51.5862432288,
-                56.6962292715,
-                61.7933050779,
-                66.8767303181,
-                71.945868625,
-                77.0001925466,
-                82.0392876601,
-                87.062855808,
-                92.070717427,
-                97.0628129452,
-                102.0392032368,
-                107.000069128,
-                111.945709961,
-                116.8765412297,
-                121.7930913103,
-                126.69599732,
-                131.5860001412,
-                136.4639386583,
-                141.3307432601,
-                146.187428663
+                36.187660614831856,
+                41.33098634792074,
+                46.46418549606165,
+                51.58624322884947,
+                56.69622927151777,
+                61.79330507785896,
+                66.87673031810499,
+                71.94586862502443,
+                77.00019254664326,
+                82.03928766008744,
+                87.0628558080257,
+                92.07071742697518,
+                97.06281294518453,
+                102.03920323676263,
+                107.00006912797942,
+                111.94570996101439,
+                116.87654122965083,
+                121.79309131029402,
+                126.69599732004058,
+                131.58600014117286,
+                136.4639386582735,
+                141.33074326006226,
+                146.1874286630129
             ],
             "y": [
                 -0.3341,
@@ -4198,12 +4433,17 @@
         "projectile": "proton",
         "target": "Si-28",
         "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target; treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [0, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 3.34, "target": [28, 14], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -4223,6 +4463,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 3.35,
         "energy_err": 0.0,
@@ -4233,28 +4474,28 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                36.1876727096,
-                41.3309998761,
-                46.4642003462,
-                51.5862592794,
-                56.6962463919,
-                61.7933231299,
-                66.876749157,
-                77.0002125062,
-                82.0393079473,
-                87.0628762657,
-                92.0707378982,
-                97.0628332743,
-                102.0392232708,
-                107.0000887175,
-                111.9457289612,
-                116.8765595015,
-                121.7931087213,
-                126.6960137449,
-                131.5860154628,
-                136.4639527683,
-                141.3307560593,
-                146.1874400622
+                36.18767270957707,
+                41.33099987609439,
+                46.46420034622936,
+                51.58625927942005,
+                56.69624639193454,
+                61.79332312985244,
+                66.87674915698955,
+                77.00021250621236,
+                82.03930794725463,
+                87.06287626568735,
+                92.07073789816947,
+                97.06283327431719,
+                102.03922327077711,
+                107.00008871746387,
+                111.94572896123923,
+                116.87655950153227,
+                121.79310872128109,
+                126.69601374492417,
+                131.58601546281685,
+                136.46395276826917,
+                141.33075605930821,
+                146.18744006222292
             ],
             "y": [
                 -0.2154,
@@ -4311,12 +4552,17 @@
         "projectile": "proton",
         "target": "Si-28",
         "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target; treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [0, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 3.35, "target": [28, 14], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -4336,6 +4582,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 3.36,
         "energy_err": 0.0,
@@ -4346,27 +4593,27 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                41.3310134043,
-                46.4642151964,
-                56.6962635123,
-                61.7933411818,
-                66.8767679959,
-                71.945907577,
-                77.0002324658,
-                82.0393282344,
-                87.0628967233,
-                92.0707583693,
-                97.0628536034,
-                102.0392433048,
-                107.0001083069,
-                111.9457479614,
-                116.8765777734,
-                121.7931261323,
-                126.6960301698,
-                131.5860307844,
-                136.4639668783,
-                141.3307688585,
-                146.1874514614
+                41.331013404261995,
+                46.464215196390114,
+                56.69626351234242,
+                61.79334118183607,
+                66.87676799586328,
+                71.94590757700601,
+                77.00023246576879,
+                82.03932823440833,
+                87.06289672333473,
+                92.07075836934887,
+                97.06285360343442,
+                102.03924330477577,
+                107.00010830693228,
+                111.94574796144794,
+                116.87657777339768,
+                121.79312613225243,
+                126.6960301697925,
+                131.58603078444622,
+                136.46396687825106,
+                141.33076885854143,
+                146.18745146142135
             ],
             "y": [
                 -0.0957,
@@ -4421,12 +4668,17 @@
         "projectile": "proton",
         "target": "Si-28",
         "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target; treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [0, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 3.36, "target": [28, 14], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -4446,6 +4698,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 3.4,
         "energy_err": 0.0,
@@ -4456,27 +4709,27 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                41.3310675169,
-                46.464274597,
-                56.6963319939,
-                61.7934133897,
-                66.8768433512,
-                71.9459854808,
-                77.0003123039,
-                82.0394093829,
-                87.0629785538,
-                92.0708402539,
-                97.0629349197,
-                102.0393234406,
-                107.0001866646,
-                111.9458239621,
-                116.8766508607,
-                121.793195776,
-                126.6960958691,
-                131.5860920708,
-                136.464023318,
-                141.3308200553,
-                146.1874970581
+                41.33106751687202,
+                46.46427459696349,
+                56.696331993885124,
+                61.793413389671976,
+                66.87684335124989,
+                71.94598548082799,
+                77.00031230386786,
+                82.03940938288808,
+                87.06297855378175,
+                92.07084025391744,
+                97.06293491974904,
+                102.0393234406122,
+                107.00018666464534,
+                111.94582396212152,
+                116.87665086069916,
+                121.79319577598051,
+                126.69609586911326,
+                131.58609207081778,
+                136.46402331804128,
+                141.330820055347,
+                146.18749705809978
             ],
             "y": [
                 -0.1015,
@@ -4531,12 +4784,17 @@
         "projectile": "proton",
         "target": "Si-28",
         "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target; treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [0, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 3.4, "target": [28, 14], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -4556,6 +4814,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 3.475,
         "energy_err": 0.0,
@@ -4566,27 +4825,27 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                41.3311689778,
-                46.4643859727,
-                56.6964603964,
-                61.7935487789,
-                66.8769846421,
-                71.94613155,
-                77.0004619998,
-                82.0395615357,
-                87.0631319853,
-                92.0709937868,
-                97.0630873872,
-                102.0394736946,
-                107.0003335847,
-                111.9459664627,
-                116.8767878987,
-                121.7933263573,
-                126.6962190547,
-                131.5862069821,
-                136.4641291421,
-                141.3309160488,
-                146.1875825514
+                41.33116897775528,
+                46.4643859727384,
+                56.696460396394734,
+                61.793548778939225,
+                66.87698464213294,
+                71.94613154998666,
+                77.00046199975735,
+                82.03956153570539,
+                87.06313198525521,
+                92.07099378684084,
+                97.06308738717354,
+                102.03947369462328,
+                107.00033358466497,
+                111.94596646268913,
+                116.87678789869865,
+                121.7933263572923,
+                126.69621905468189,
+                131.58620698213525,
+                136.46412914205513,
+                141.33091604880877,
+                146.18758255137425
             ],
             "y": [
                 -0.0894,
@@ -4641,12 +4900,17 @@
         "projectile": "proton",
         "target": "Si-28",
         "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target; treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [0, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 3.475, "target": [28, 14], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -4666,6 +4930,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 3.5,
         "energy_err": 0.0,
@@ -4676,27 +4941,27 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                41.331202798,
-                46.4644230979,
-                56.6965031971,
-                61.7935939086,
-                66.877031739,
-                71.9461802396,
-                77.0005118982,
-                82.0396122531,
-                87.0631831289,
-                92.0710449643,
-                97.0631382095,
-                102.0395237791,
-                107.0003825578,
-                111.9460139627,
-                116.8768335778,
-                121.7933698842,
-                126.6962601163,
-                131.5862452857,
-                136.4641644166,
-                141.3309480465,
-                146.187611049
+                41.33120279797418,
+                46.46442309790967,
+                56.69650319712026,
+                61.79359390857176,
+                66.87703173895865,
+                71.94618023955914,
+                77.00051189822884,
+                82.03961225314238,
+                87.06318312890154,
+                92.0710449642957,
+                97.0631382094555,
+                102.03952377909593,
+                107.00038255780417,
+                111.94601396267677,
+                116.87683357783158,
+                121.79336988419962,
+                126.69626011634745,
+                131.58624528572534,
+                136.4641644165546,
+                141.3309480464703,
+                146.1876110489882
             ],
             "y": [
                 -0.0828,
@@ -4751,12 +5016,17 @@
         "projectile": "proton",
         "target": "Si-28",
         "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target; treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [0, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 3.5, "target": [28, 14], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -4776,6 +5046,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 3.525,
         "energy_err": 0.0,
@@ -4786,29 +5057,29 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                36.1878843668,
-                41.3312366182,
-                46.464460223,
-                51.5865401631,
-                56.6965459978,
-                61.7936390381,
-                66.8770788357,
-                71.9462289291,
-                77.0005617966,
-                82.0396629705,
-                87.0632342725,
-                92.0710961417,
-                97.0631890316,
-                102.0395738635,
-                107.0004315308,
-                111.9460614626,
-                116.8768792569,
-                121.793413411,
-                126.6963011779,
-                131.5862835892,
-                136.464199691,
-                141.3309800441,
-                146.1876395465
+                36.18788436678343,
+                41.33123661815533,
+                46.464460223037456,
+                51.58654016312471,
+                56.69654599779028,
+                61.793639038142686,
+                66.87707883571669,
+                71.94622892905805,
+                77.00056179662118,
+                82.03966297049499,
+                87.06323427245879,
+                92.07109614165742,
+                97.06318903164103,
+                102.03957386346968,
+                107.00043153084302,
+                111.94606146256365,
+                116.8768792568644,
+                121.79341341100864,
+                126.69630117791765,
+                131.58628358922425,
+                136.46419969096814,
+                141.33098004405227,
+                146.18763954653005
             ],
             "y": [
                 -0.0696,
@@ -4867,12 +5138,17 @@
         "projectile": "proton",
         "target": "Si-28",
         "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target; treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [0, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 3.525, "target": [28, 14], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -4892,6 +5168,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 3.552,
         "energy_err": 0.0,
@@ -4902,29 +5179,29 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                36.1879170223,
-                41.3312731439,
-                46.4645003181,
-                51.5865834993,
-                56.6965922225,
-                61.793687778,
-                66.8771297001,
-                71.9462815136,
-                77.0006156868,
-                82.0397177451,
-                87.0632895074,
-                92.0711514131,
-                97.0632439195,
-                102.0396279545,
-                107.0004844216,
-                111.9461127623,
-                116.8769285901,
-                121.7934604199,
-                126.6963455243,
-                131.5863249569,
-                136.4642377872,
-                141.3310146014,
-                146.1876703238
+                36.18791702232625,
+                41.33127314390882,
+                46.46450031812686,
+                51.58658349925227,
+                56.69659222245188,
+                61.79368777801043,
+                66.87712970013975,
+                71.94628151363463,
+                77.00061568679637,
+                82.03971774514142,
+                87.06328950740094,
+                92.07115141310386,
+                97.06324391949347,
+                102.03962795448268,
+                107.00048442161265,
+                111.94611276232864,
+                116.87692859010777,
+                121.79346041985232,
+                126.69634552430674,
+                131.58632495690094,
+                136.46423778723857,
+                141.3310146013517,
+                146.18767032379452
             ],
             "y": [
                 -0.0686,
@@ -4983,12 +5260,17 @@
         "projectile": "proton",
         "target": "Si-28",
         "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target; treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [0, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 3.552, "target": [28, 14], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -5008,6 +5290,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 3.575,
         "energy_err": 0.0,
@@ -5018,29 +5301,29 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                36.18794484,
-                41.3313042584,
-                46.4645344732,
-                51.5866204152,
-                56.696631599,
-                61.7937292971,
-                66.877173029,
-                71.9463263078,
-                77.0006615932,
-                82.0397644049,
-                87.0633365593,
-                92.0711984961,
-                97.0632906757,
-                102.0396740319,
-                107.0005294766,
-                111.946156462,
-                116.8769706146,
-                121.7935004643,
-                126.6963833008,
-                131.5863601959,
-                136.4642702395,
-                141.331044039,
-                146.1876965414
+                36.1879448399808,
+                41.33130425840434,
+                46.464534473162466,
+                51.586620415166735,
+                56.6966315989638,
+                61.79372929709971,
+                66.87717302902982,
+                71.94632630783524,
+                77.00066159316835,
+                82.03976440494706,
+                87.06333655930602,
+                92.07119849610145,
+                97.06329067572277,
+                102.0396740319206,
+                107.0005294766197,
+                111.94615646203506,
+                116.87697061462974,
+                121.79350046433177,
+                126.69638330077208,
+                131.58636019594846,
+                136.4642702395375,
+                141.33104403897767,
+                146.18769654139743
             ],
             "y": [
                 -0.0565,
@@ -5099,12 +5382,17 @@
         "projectile": "proton",
         "target": "Si-28",
         "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target; treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [0, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 3.575, "target": [28, 14], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -5124,6 +5412,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 3.6,
         "energy_err": 0.0,
@@ -5134,29 +5423,29 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                36.1879750765,
-                41.3313380785,
-                46.4645715982,
-                51.5866605411,
-                56.6966743995,
-                61.7937744265,
-                66.8772201256,
-                71.9463749971,
-                77.0007114913,
-                82.039815122,
-                87.0633877026,
-                92.0712496732,
-                97.0633414976,
-                102.039724116,
-                107.0005784494,
-                111.9462039616,
-                116.8770162934,
-                121.7935439908,
-                126.6964243621,
-                131.5863984992,
-                136.4643055137,
-                141.3310760363,
-                146.1877250387
+                36.18797507653114,
+                41.33133807847222,
+                46.464571598159715,
+                51.58666054111359,
+                56.6966743994673,
+                61.793774426485804,
+                66.87722012558487,
+                71.9463749971135,
+                77.00071149132317,
+                82.03981512204652,
+                87.06338770259603,
+                92.07124967318376,
+                97.06334149761899,
+                102.03972411599776,
+                107.00057844935752,
+                111.9462039616196,
+                116.87701629336222,
+                121.79354399084588,
+                126.69642436205629,
+                131.58639849917378,
+                136.46430551369332,
+                141.3310760363211,
+                146.187725038723
             ],
             "y": [
                 -0.0402,
@@ -5215,12 +5504,17 @@
         "projectile": "proton",
         "target": "Si-28",
         "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target; treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [0, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 3.6, "target": [28, 14], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -5240,6 +5534,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 3.625,
         "energy_err": 0.0,
@@ -5250,29 +5545,29 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                36.188005313,
-                41.3313718985,
-                46.4646087231,
-                51.586700667,
-                56.6967171999,
-                61.7938195558,
-                66.8772672221,
-                71.9464236863,
-                77.0007613894,
-                82.0398658391,
-                87.0634388458,
-                92.0713008502,
-                97.0633923194,
-                102.0397742,
-                107.000627422,
-                111.9462514611,
-                116.877061972,
-                121.7935875173,
-                126.6964654232,
-                131.5864368023,
-                136.4643407878,
-                141.3311080336,
-                146.187753536
+                36.188005313049224,
+                41.331371898502326,
+                46.46460872311346,
+                51.586700667010994,
+                56.696717199915305,
+                61.7938195558103,
+                66.87726722207228,
+                71.9464236863182,
+                77.00076138939885,
+                82.03986583906159,
+                87.06343884579695,
+                92.07130085017293,
+                97.0633923194188,
+                102.03977419997605,
+                107.000627421995,
+                111.94625146110336,
+                116.87706197199459,
+                121.79358751726167,
+                126.69646542324519,
+                131.5864368023079,
+                136.4643407877632,
+                141.33110803358497,
+                146.1877535359764
             ],
             "y": [
                 -0.0452,
@@ -5331,12 +5626,17 @@
         "projectile": "proton",
         "target": "Si-28",
         "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target; treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [0, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 3.625, "target": [28, 14], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -5356,6 +5656,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 3.65,
         "energy_err": 0.0,
@@ -5366,28 +5667,28 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                36.1880355495,
-                41.3314057185,
-                46.464645848,
-                51.5867407929,
-                56.6967600003,
-                61.7938646851,
-                66.8773143185,
-                71.9464723754,
-                77.0008112874,
-                82.039916556,
-                87.0634899889,
-                92.0713520271,
-                97.0634431411,
-                102.0398242839,
-                107.0006763945,
-                111.9462989605,
-                116.8771076505,
-                121.7936310436,
-                126.6965064843,
-                131.5864751054,
-                136.4643760617,
-                146.1877820332
+                36.18803554953509,
+                41.331405718494686,
+                46.464645848023686,
+                51.586740792858954,
+                56.6967600003078,
+                61.79386468507318,
+                66.87731431849204,
+                71.94647237544936,
+                77.00081128739538,
+                82.03991655599229,
+                87.0634899889088,
+                92.07135202706898,
+                97.06344314112215,
+                102.03982428385548,
+                107.00067639453216,
+                111.94629896048635,
+                116.87710765052685,
+                121.79363104357918,
+                126.69650648433874,
+                131.58647510535084,
+                136.4643760617472,
+                146.18778203315773
             ],
             "y": [
                 -0.0446,
@@ -5444,12 +5745,17 @@
         "projectile": "proton",
         "target": "Si-28",
         "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target; treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [0, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 3.65, "target": [28, 14], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -5469,6 +5775,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 3.676,
         "energy_err": 0.0,
@@ -5479,29 +5786,29 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                36.1880669954,
-                41.3314408912,
-                46.4646844579,
-                51.5867825237,
-                56.6968045127,
-                61.7939116194,
-                66.8773632987,
-                71.9465230121,
-                77.0008631812,
-                82.0399693015,
-                87.0635431777,
-                92.0714052509,
-                97.0634959956,
-                102.039876371,
-                107.0007273259,
-                111.9463483597,
-                116.8771551561,
-                121.7936763108,
-                126.6965491878,
-                131.5865149404,
-                136.4644127466,
-                141.3311733078,
-                146.1878116702
+                36.18806699544646,
+                41.33144089124703,
+                46.464684457884545,
+                51.58678252368879,
+                56.696804512657536,
+                61.79391161944168,
+                66.87736329869728,
+                71.94652301206824,
+                77.00086318122825,
+                82.0399693015112,
+                87.06354317765113,
+                92.07140525094256,
+                97.06349599559184,
+                102.03987637098571,
+                107.00072732586484,
+                111.94634835973824,
+                116.87715515609469,
+                121.79367631084554,
+                126.69654918777532,
+                131.58651494041914,
+                136.46441274659978,
+                141.331173307757,
+                146.18781167015015
             ],
             "y": [
                 -0.0738,
@@ -5560,12 +5867,17 @@
         "projectile": "proton",
         "target": "Si-28",
         "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target; treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [0, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 3.676, "target": [28, 14], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -5585,6 +5897,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 5.75,
         "energy_err": 0.0,
@@ -5595,16 +5908,16 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                41.3342464631,
-                51.5901111876,
-                61.7976553232,
-                71.9505619999,
-                82.0441764769,
-                92.0756505539,
-                102.0440309768,
-                111.9502885489,
-                121.7972869033,
-                131.5896922354
+                41.33424646306846,
+                51.59011118758404,
+                61.79765532323469,
+                71.95056199991852,
+                82.04417647694976,
+                92.07565055387165,
+                102.04403097680925,
+                111.95028854892554,
+                121.79728690334461,
+                131.5896922354354
             ],
             "y": [
                 -0.04,
@@ -5636,10 +5949,14 @@
         "sector": "elastic_ay",
         "projectile": "proton",
         "target": "Si-28",
-        "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [28, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 5.75, "target": [28, 14], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -5660,6 +5977,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 5.8,
         "energy_err": 0.0,
@@ -5670,11 +5988,11 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                87.0678879633,
-                97.0678134469,
-                107.0048876574,
-                116.8810356298,
-                136.467409303
+                87.06788796330741,
+                97.06781344688842,
+                107.00488765739301,
+                116.88103562982764,
+                136.4674093030166
             ],
             "y": [
                 -0.57,
@@ -5696,10 +6014,14 @@
         "sector": "elastic_ay",
         "projectile": "proton",
         "target": "Si-28",
-        "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [28, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 5.8, "target": [28, 14], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -5720,6 +6042,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 5.85,
         "energy_err": 0.0,
@@ -5730,17 +6053,17 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                51.5902716739,
-                61.797835819,
-                71.950756731,
-                82.0443793155,
-                92.0758552292,
-                102.0442312781,
-                111.9504785116,
-                121.7974609746,
-                131.5898454161,
-                141.3339554716,
-                151.0375757537
+                51.59027167386997,
+                61.79783581897258,
+                71.95075673099826,
+                82.04437931547979,
+                92.07585522923519,
+                102.0442312781242,
+                111.95047851159453,
+                121.7974609746072,
+                131.58984541605977,
+                141.33395547160583,
+                151.03757575368428
             ],
             "y": [
                 0.03,
@@ -5774,10 +6097,14 @@
         "sector": "elastic_ay",
         "projectile": "proton",
         "target": "Si-28",
-        "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [28, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 5.85, "target": [28, 14], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -5798,6 +6125,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 5.9,
         "energy_err": 0.0,
@@ -5808,11 +6136,11 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                87.0680925042,
-                97.0680166996,
-                107.005083512,
-                116.8812183085,
-                136.4675503685
+                87.06809250422457,
+                97.06801669956936,
+                107.00508351202667,
+                116.88121830852323,
+                136.46755036854566
             ],
             "y": [
                 -0.27,
@@ -5834,10 +6162,14 @@
         "sector": "elastic_ay",
         "projectile": "proton",
         "target": "Si-28",
-        "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [28, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 5.9, "target": [28, 14], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -5858,6 +6190,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 5.95,
         "energy_err": 0.0,
@@ -5868,18 +6201,18 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                41.3345169963,
-                51.5904321594,
-                61.7980163137,
-                71.9509514609,
-                82.0445821527,
-                92.0760599031,
-                102.0444315779,
-                111.9506684727,
-                121.7976350443,
-                131.5899985952,
-                141.3340834316,
-                151.0376749291
+                41.33451699627799,
+                51.590432159364966,
+                61.79801631372496,
+                71.95095146090154,
+                82.04458215266006,
+                92.07605990310897,
+                102.0444315778578,
+                111.95066847265161,
+                121.79763504429751,
+                131.58999859522555,
+                141.33408343156006,
+                151.03767492906195
             ],
             "y": [
                 -0.06,
@@ -5915,10 +6248,14 @@
         "sector": "elastic_ay",
         "projectile": "proton",
         "target": "Si-28",
-        "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [28, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 5.95, "target": [28, 14], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -5939,6 +6276,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 6.0,
         "energy_err": 0.0,
@@ -5949,14 +6287,14 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                33.6155548269,
-                66.8817410799,
-                87.0682970437,
-                97.0682199507,
-                107.0052793651,
-                116.8814009856,
-                126.7003658015,
-                136.4676914327
+                33.615554826853966,
+                66.88174107988289,
+                87.06829704371681,
+                97.06821995070781,
+                107.00527936505539,
+                116.88140098561759,
+                126.70036580153327,
+                136.4676914327006
             ],
             "y": [
                 0.04,
@@ -5984,10 +6322,14 @@
         "sector": "elastic_ay",
         "projectile": "proton",
         "target": "Si-28",
-        "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [28, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 6.0, "target": [28, 14], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -6008,6 +6350,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 10.0,
         "energy_err": 0.0,
@@ -6078,11 +6421,16 @@
         "projectile": "neutron",
         "target": "Si-28",
         "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target; treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [0, 14], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -6102,6 +6450,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 14.0,
         "energy_err": 0.0,
@@ -6187,11 +6536,16 @@
         "projectile": "neutron",
         "target": "Si-28",
         "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target; treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [0, 14], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -6211,6 +6565,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 15.4,
         "energy_err": 0.0,
@@ -6278,11 +6633,16 @@
         "projectile": "neutron",
         "target": "Si-28",
         "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target (EXFOR SAMPLE; coded as the isotope); treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target (EXFOR SAMPLE; coded as the isotope); treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [28, 14], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -6302,6 +6662,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 17.0,
         "energy_err": 0.0,
@@ -6375,11 +6736,16 @@
         "projectile": "neutron",
         "target": "Si-28",
         "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target; treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [0, 14], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -6399,6 +6765,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 17.8,
         "energy_err": 0.4,
@@ -6409,26 +6776,26 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                31.0505668038,
-                36.20514423,
-                41.3505417785,
-                46.4856515693,
-                51.6094440928,
-                56.7209761206,
-                61.8193979673,
-                66.9039600412,
-                71.9740186282,
-                77.0290408575,
-                82.0686088062,
-                87.0924227045,
-                92.1003032145,
-                97.092192761,
-                102.0681559055,
-                107.0283787605,
-                111.9731674516,
-                116.9029456471,
-                121.8182511767,
-                126.7197317776
+                31.050566803784438,
+                36.20514423002258,
+                41.35054177850585,
+                46.48565156931575,
+                51.60944409278764,
+                56.72097612059748,
+                61.81939796731305,
+                66.90396004124065,
+                71.97401862819468,
+                77.02904085751237,
+                82.0686088062068,
+                87.0924227045482,
+                92.10030321447871,
+                97.09219276096785,
+                102.06815590552928,
+                107.02837876045186,
+                111.97316745163747,
+                116.90294564707578,
+                121.81825117671413,
+                126.71973177761863
             ],
             "y": [
                 -0.215,
@@ -6480,10 +6847,14 @@
         "sector": "elastic_ay",
         "projectile": "proton",
         "target": "Si-28",
-        "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [28, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 17.8, "target": [28, 14], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -6504,6 +6875,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 18.6,
         "energy_err": 0.0,
@@ -6574,11 +6946,16 @@
         "projectile": "neutron",
         "target": "Si-28",
         "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target (EXFOR SAMPLE; coded as the isotope); treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target (EXFOR SAMPLE; coded as the isotope); treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [28, 14], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -6598,6 +6975,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 20.3,
         "energy_err": 0.0,
@@ -6679,9 +7057,13 @@
         "sector": "elastic_ay",
         "projectile": "proton",
         "target": "Si-28",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [28, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -6702,6 +7084,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 29.0,
         "energy_err": 0.0,
@@ -6787,11 +7170,16 @@
         "projectile": "proton",
         "target": "Si-28",
         "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target; treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [0, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -6811,6 +7199,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 40.0,
         "energy_err": 0.4,
@@ -7001,13 +7390,18 @@
         "projectile": "proton",
         "target": "Si-28",
         "notes": [
-            "measured on a natural Si target (EXFOR SAMPLE; coded as the isotope); treated as Si-28 (92.22% abundant)",
-            "per-point error = EXFOR ERR-DIG (reader) (+) ERR-1 (the authors' errors; relabelled from ERR-T in 2023, absolute in data units); 43 of 56 points without ERR-1 filled by linear interpolation in angle, flat beyond the ends",
-            "normalisation uncertainty 1.8 % from the authors: Fricke: beam polarisation (27.4 +- 0.5) %, including the uncertainty in P_C",
-            "author-errors v4 (docs/AUTHOR_UNCERTAINTIES.md)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target (EXFOR SAMPLE; coded as the isotope); treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [28, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["ERR-1", "ERR-DIG"], "statistical_err_treatment": "independent", "systematic_err_labels": ["ERR-2", "ERR-3"]}}, "rank": 0}},
+            {"op": "error_set", "stage": "evaluate", "reason": "the authors' errors; relabelled from ERR-T in 2023, absolute in data units", "idx": "0-55", "values": [0.03103626910567699, 0.03238214880110753, 0.033678295161094184, 0.03507425583103897, 0.03627087515555774, 0.037617152510120565, 0.03886377430182862, 0.04016032423942332, 0.041456932716471384, 0.04265384942116716, 0.04400043029695259, 0.04539693517810569, 0.046593976929468095, 0.04789080811400706, 0.04918767380891039, 0.05058433395332143, 0.05178149835801274, 0.05302856932140799, 0.05417589539940451, 0.05562255037155497, 0.05681980288596574, 0.05536432367508882, 0.054168772406248976, 0.05276532512929301, 0.05162179772150521, 0.05036020810026474, 0.04912290708009859, 0.04659987610713266, 0.04392561894839958, 0.04647115365058192, 0.04912290708009859, 0.07337276001062856, 0.09811146721968846, 0.09624747880138612, 0.0942214144016951, 0.09219536105166021, 0.09041244383379977, 0.09329605916650498, 0.09535579864905962, 0.09813646429844514, 0.10071117117777947, 0.1141518557185998, 0.1255249626807354, 0.13793215642481643, 0.15240738171099194, 0.1501085473952367, 0.14496355025294827, 0.14277419558204388, 0.14200792231421455, 0.14326680006584927, 0.1445256790302989, 0.14605822892640835, 0.14720764246464924, 0.16581878465360925, 0.1823621691470028, 0.19890565602817833], "before": [0.03103626910567699, 0.0015, 0.0015, 0.0015, 0.0015, 0.0015, 0.0015, 0.0015, 0.0015, 0.0015, 0.0015, 0.0015, 0.0015, 0.0015, 0.0015, 0.0015, 0.0015, 0.0015, 0.0015, 0.0015, 0.05681980288596574, 0.0015, 0.0015, 0.0015, 0.05162179772150521, 0.0015, 0.04912290708009859, 0.0015, 0.04392561894839958, 0.0015, 0.04912290708009859, 0.0015, 0.09811146721968846, 0.0015, 0.0015, 0.0015, 0.09041244383379977, 0.0015, 0.0015, 0.0015, 0.10071117117777949, 0.0015, 0.0015, 0.0015, 0.15240738171099194, 0.0015, 0.0015, 0.0015, 0.14200792231421455, 0.0015, 0.0015, 0.0015, 0.14720764246464924, 0.0015, 0.0015, 0.19890565602817833], "source": "EXFOR reader (+) ERR-1"},
+            {"op": "norm", "stage": "evaluate", "reason": "Fricke: beam polarisation (27.4 +- 0.5) %, including the uncertainty in P_C", "to": 0.018, "before": 0.05385164807134505}
         ],
         "natural_target": true,
+        "evaluations": [
+            "author-errors v4",
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -7027,6 +7421,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 65.0,
         "energy_err": 0.0,
@@ -7141,9 +7536,13 @@
         "sector": "elastic_ay",
         "projectile": "proton",
         "target": "Si-28",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [28, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -7164,6 +7563,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 65.0,
         "energy_err": 0.0,
@@ -7234,11 +7634,16 @@
         "projectile": "proton",
         "target": "Si-28",
         "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target (EXFOR SAMPLE; coded as the isotope); treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target (EXFOR SAMPLE; coded as the isotope); treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [28, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -7258,6 +7663,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 80.0,
         "energy_err": 0.0,
@@ -7334,37 +7740,37 @@
                 0.17
             ],
             "y_err": [
-                0.0511957029,
-                0.0511957029,
-                0.0511957029,
-                0.0511957029,
-                0.0509901951,
-                0.0509901951,
-                0.0509901951,
-                0.0509901951,
-                0.0509901951,
-                0.0509901951,
-                0.0509901951,
-                0.0509901951,
-                0.0509901951,
-                0.0509901951,
-                0.0509901951,
-                0.0509901951,
-                0.0509901951,
-                0.0509901951,
-                0.0509901951,
-                0.0509901951,
-                0.0509901951,
-                0.0509901951,
-                0.0509901951,
-                0.0509901951,
-                0.0511957029,
-                0.0511957029,
-                0.0514198405,
-                0.0519230199,
-                0.0519230199,
-                0.0559016994,
-                0.0610327781
+                0.05119570294468082,
+                0.05119570294468082,
+                0.05119570294468082,
+                0.05119570294468082,
+                0.050990195135927854,
+                0.050990195135927854,
+                0.050990195135927854,
+                0.050990195135927854,
+                0.050990195135927854,
+                0.050990195135927854,
+                0.050990195135927854,
+                0.050990195135927854,
+                0.050990195135927854,
+                0.050990195135927854,
+                0.050990195135927854,
+                0.050990195135927854,
+                0.050990195135927854,
+                0.050990195135927854,
+                0.050990195135927854,
+                0.050990195135927854,
+                0.050990195135927854,
+                0.050990195135927854,
+                0.050990195135927854,
+                0.050990195135927854,
+                0.05119570294468082,
+                0.05119570294468082,
+                0.05141984052872977,
+                0.05192301994298868,
+                0.05192301994298868,
+                0.05590169943749475,
+                0.06103277807866852
             ],
             "systematic_normalization_error": 0.05
         },
@@ -7373,11 +7779,16 @@
         "projectile": "proton",
         "target": "Si-28",
         "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target (EXFOR SAMPLE; coded as the isotope); treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target (EXFOR SAMPLE; coded as the isotope); treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [28, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR1", "DATA-ERR2"], "statistical_err_treatment": "independent", "systematic_err_labels": []}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -7397,6 +7808,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 100.0,
         "energy_err": 0.0,
@@ -7467,34 +7879,34 @@
                 0.191
             ],
             "y_err": [
-                0.0509901951,
-                0.0509901951,
-                0.0509901951,
-                0.0509901951,
-                0.0509901951,
-                0.0509901951,
-                0.0509901951,
-                0.0509901951,
-                0.0509901951,
-                0.0509901951,
-                0.0509901951,
-                0.0509901951,
-                0.0509901951,
-                0.0509901951,
-                0.0509901951,
-                0.0509901951,
-                0.0511957029,
-                0.0511957029,
-                0.0511957029,
-                0.0514198405,
-                0.0514198405,
-                0.0514198405,
-                0.0514198405,
-                0.0522015325,
-                0.0516623654,
-                0.0522015325,
-                0.0707106781,
-                0.0707106781
+                0.050990195135927854,
+                0.050990195135927854,
+                0.050990195135927854,
+                0.050990195135927854,
+                0.050990195135927854,
+                0.050990195135927854,
+                0.050990195135927854,
+                0.050990195135927854,
+                0.050990195135927854,
+                0.050990195135927854,
+                0.050990195135927854,
+                0.050990195135927854,
+                0.050990195135927854,
+                0.050990195135927854,
+                0.050990195135927854,
+                0.050990195135927854,
+                0.05119570294468082,
+                0.05119570294468082,
+                0.05119570294468082,
+                0.05141984052872977,
+                0.05141984052872977,
+                0.05141984052872977,
+                0.05141984052872977,
+                0.05220153254455275,
+                0.05166236541235796,
+                0.05220153254455275,
+                0.07071067811865477,
+                0.07071067811865477
             ],
             "systematic_normalization_error": 0.05
         },
@@ -7503,11 +7915,16 @@
         "projectile": "proton",
         "target": "Si-28",
         "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target (EXFOR SAMPLE; coded as the isotope); treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target (EXFOR SAMPLE; coded as the isotope); treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [28, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR1", "DATA-ERR2"], "statistical_err_treatment": "independent", "systematic_err_labels": []}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -7527,6 +7944,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 135.0,
         "energy_err": 0.0,
@@ -7585,28 +8003,28 @@
                 0.733
             ],
             "y_err": [
-                0.0573061951,
-                0.0550363516,
-                0.053141321,
-                0.0516623654,
-                0.0519230199,
-                0.0522015325,
-                0.0516623654,
-                0.0511957029,
-                0.0516623654,
-                0.0514198405,
-                0.0522015325,
-                0.0516623654,
-                0.052497619,
-                0.0534883165,
-                0.0546260011,
-                0.0538516481,
-                0.0550363516,
-                0.0550363516,
-                0.0559016994,
-                0.0542309875,
-                0.0559016994,
-                0.0583095189
+                0.05730619512757761,
+                0.05503635162326806,
+                0.05314132102234569,
+                0.05166236541235796,
+                0.05192301994298868,
+                0.05220153254455275,
+                0.05166236541235796,
+                0.05119570294468082,
+                0.05166236541235796,
+                0.05141984052872977,
+                0.05220153254455275,
+                0.05166236541235796,
+                0.05249761899362675,
+                0.053488316481265334,
+                0.05462600113499066,
+                0.05385164807134505,
+                0.05503635162326806,
+                0.05503635162326806,
+                0.05590169943749475,
+                0.054230987451824995,
+                0.05590169943749475,
+                0.05830951894845301
             ],
             "systematic_normalization_error": 0.05
         },
@@ -7615,11 +8033,16 @@
         "projectile": "proton",
         "target": "Si-28",
         "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target (EXFOR SAMPLE; coded as the isotope); treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target (EXFOR SAMPLE; coded as the isotope); treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [28, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR1", "DATA-ERR2"], "statistical_err_treatment": "independent", "systematic_err_labels": []}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -7639,6 +8062,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 175.0,
         "energy_err": 0.0,
@@ -7739,49 +8163,49 @@
                 0.698
             ],
             "y_err": [
-                0.0511957029,
-                0.0514198405,
-                0.0509901951,
-                0.0511957029,
-                0.0509901951,
-                0.0514198405,
-                0.0511957029,
-                0.0511957029,
-                0.0516623654,
-                0.0522015325,
-                0.052497619,
-                0.0511957029,
-                0.0511957029,
-                0.0511957029,
-                0.0509901951,
-                0.0514198405,
-                0.0516623654,
-                0.0516623654,
-                0.0519230199,
-                0.0506359556,
-                0.0528109837,
-                0.0506359556,
-                0.053141321,
-                0.052497619,
-                0.0528109837,
-                0.0534883165,
-                0.0563560112,
-                0.0622012862,
-                0.0573061951,
-                0.0943398113,
-                0.0652993109,
-                0.0634113554,
-                0.0646606526,
-                0.0622012862,
-                0.0550363516,
-                0.0546260011,
-                0.0559016994,
-                0.0599082632,
-                0.0728628849,
-                0.164769536,
-                0.3100580591,
-                0.3515736054,
-                0.5980936382
+                0.05119570294468082,
+                0.05141984052872977,
+                0.050990195135927854,
+                0.05119570294468082,
+                0.050990195135927854,
+                0.05141984052872977,
+                0.05119570294468082,
+                0.05119570294468082,
+                0.05166236541235796,
+                0.05220153254455275,
+                0.05249761899362675,
+                0.05119570294468082,
+                0.05119570294468082,
+                0.05119570294468082,
+                0.050990195135927854,
+                0.05141984052872977,
+                0.05166236541235796,
+                0.05166236541235796,
+                0.05192301994298868,
+                0.05063595560468866,
+                0.052810983706043584,
+                0.05063595560468866,
+                0.05314132102234569,
+                0.05249761899362675,
+                0.052810983706043584,
+                0.053488316481265334,
+                0.056356011214421485,
+                0.06220128616033595,
+                0.05730619512757761,
+                0.09433981132056604,
+                0.06529931086925804,
+                0.06341135544995076,
+                0.06466065264130885,
+                0.06220128616033595,
+                0.05503635162326806,
+                0.05462600113499066,
+                0.05590169943749475,
+                0.05990826320300064,
+                0.07286288492778749,
+                0.16476953601925326,
+                0.3100580590792634,
+                0.35157360538015364,
+                0.5980936381537593
             ],
             "systematic_normalization_error": 0.05
         },
@@ -7790,11 +8214,16 @@
         "projectile": "proton",
         "target": "Si-28",
         "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "measured on a natural Si target (EXFOR SAMPLE; coded as the isotope); treated as Si-28 (92.22% abundant)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "measured on a natural Si target (EXFOR SAMPLE; coded as the isotope); treated as Si-28 (92.22% abundant)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [28, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR1", "DATA-ERR2"], "statistical_err_treatment": "independent", "systematic_err_labels": []}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "natural_target": true,
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -7814,6 +8243,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 180.0,
         "energy_err": 0.0,
@@ -7856,9 +8286,13 @@
         "sector": "elastic_ay",
         "projectile": "proton",
         "target": "Si-28",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [28, 14], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,

@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 20.4,
         "energy_err": 0.0,
@@ -71,33 +72,33 @@
             ],
             "y_err": [
                 0.011136,
-                0.007136,
-                0.004944,
-                0.004352,
-                0.005536,
-                0.00624,
+                0.007136000000000001,
+                0.0049440000000000005,
+                0.004352000000000001,
+                0.005535999999999999,
+                0.006240000000000001,
                 0.007936,
                 0.007536,
-                0.006176,
-                0.0036,
-                0.0019408,
-                0.0017968,
+                0.006176000000000001,
+                0.0036000000000000008,
+                0.0019408000000000003,
+                0.0017967999999999999,
                 0.0029248,
                 0.004208,
                 0.005776,
-                0.005344,
-                0.00312,
-                0.00156,
-                0.0008448,
+                0.005344000000000001,
+                0.0031200000000000004,
+                0.0015600000000000002,
+                0.0008448000000000002,
                 0.0009168,
-                0.0016656,
+                0.0016656000000000002,
                 0.0023952,
                 0.0028384,
-                0.0028288,
-                0.0019504,
+                0.0028288000000000002,
+                0.0019504000000000001,
                 0.0018736,
                 0.0013424,
-                0.0011264
+                0.0011264000000000003
             ],
             "systematic_normalization_error": 0.05
         },
@@ -105,11 +106,14 @@
         "sector": "proton_elastic",
         "projectile": "proton",
         "target": "Cd-114",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dRuth", "reaction": {"target": [114, 48], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-DIG"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 22.3,
         "energy_err": 0.0,
@@ -188,38 +192,38 @@
                 0.1175
             ],
             "y_err": [
-                0.010906,
+                0.010905999999999999,
                 0.008876,
-                0.006202,
+                0.006201999999999999,
                 0.00399,
-                0.00364,
-                0.004074,
+                0.0036399999999999996,
+                0.0040739999999999995,
                 0.005432,
                 0.005964,
-                0.006272,
-                0.007252,
-                0.006748,
+                0.006272000000000001,
+                0.007252000000000001,
+                0.006747999999999999,
                 0.006216,
                 0.005488,
-                0.003682,
-                0.0028196,
+                0.0036819999999999995,
+                0.0028196000000000002,
                 0.0013328,
-                0.0018326,
+                0.0018325999999999996,
                 0.00357,
                 0.005068,
-                0.005222,
-                0.003654,
+                0.005221999999999999,
+                0.0036539999999999997,
                 0.0020762,
-                0.0010024,
-                0.0008596,
+                0.0010023999999999999,
+                0.0008596000000000001,
                 0.001624,
                 0.002632,
-                0.0029792,
+                0.0029791999999999996,
                 0.0025284,
-                0.0018774,
+                0.0018773999999999998,
                 0.0013118,
                 0.0012586,
-                0.001645
+                0.0016449999999999998
             ],
             "systematic_normalization_error": 0.05
         },
@@ -227,8 +231,10 @@
         "sector": "proton_elastic",
         "projectile": "proton",
         "target": "Cd-114",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dRuth", "reaction": {"target": [114, 48], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-DIG"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     }
 ]

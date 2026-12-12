@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "10047047",
         "source": "D.G.Foster Jr, D.W.Glasgow, Physical Review, Part C, Nuclear Physics 3, 576 (1971);  Data taken from the EXFOR database, file EXFOR 10047001 dated 197102, retrieved from the IAEA Nuclear Data Services website.",
@@ -16,9 +17,16 @@
         "sector": "neutron_total",
         "projectile": "neutron",
         "target": "Mo-0",
-        "notes": ["restricted to the tabulated energy range 2.253-14.713 MeV, dropping 1 point(s)", "downsampled from 246 to 13 points, at most 1 per MeV", "assigned a default normalisation uncertainty of 5%, none reported"]
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "XS", "reaction": {"target": [0, 42], "projectile": [1, 0], "process": "tot"}, "settings": {"elastic_only": false, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "window", "reason": "the tabulated energy range", "lo": 2.253, "hi": 14.713, "removed": "246"},
+            {"op": "drop", "removed": "1-69,71-112,114-141,143-163,165-180,182-194,196-206,208-216,218-224,226-231,233-238,240-244", "rule": "downsample to 1 per MeV"},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ]
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "10277034",
         "source": "P.Lambropoulos, P.Guenther, et al., Nuclear Physics, Section A 201, 1 (1973);  Data taken from the EXFOR database, file EXFOR 10277001 dated 197301, retrieved from the IAEA Nuclear Data Services website.",
@@ -28,16 +36,23 @@
             "x": [0.10591, 1.1023],
             "y": [9.2989, 6.5474],
             "y_err": [0.18093, 0.11881],
-            "x_err": [0.0015455, 0.000861],
+            "x_err": [0.0015455000000000002, 0.000861],
             "systematic_normalization_error": 0.05
         },
         "corpus": "kduq",
         "sector": "neutron_total",
         "projectile": "neutron",
         "target": "Mo-0",
-        "notes": ["restricted to the tabulated energy range 0.103-1.105 MeV, dropping 130 point(s)", "downsampled from 332 to 2 points, at most 1 per MeV", "assigned a default normalisation uncertainty of 5%, none reported"]
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "XS", "reaction": {"target": [0, 42], "projectile": [1, 0], "process": "tot"}, "settings": {"elastic_only": false, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "window", "reason": "the tabulated energy range", "lo": 0.103, "hi": 1.105, "removed": "0,333-461"},
+            {"op": "drop", "removed": "1-330", "rule": "downsample to 1 per MeV"},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ]
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "12853021",
         "source": "W.P.Poenitz, J.F.Whalen, Report other than progress report: ANL-NDM-80  (1983);  Data taken from the EXFOR database, file EXFOR 12853001 dated 8305, retrieved from the IAEA Nuclear Data Services website.",
@@ -54,9 +69,16 @@
         "sector": "neutron_total",
         "projectile": "neutron",
         "target": "Mo-0",
-        "notes": ["restricted to the tabulated energy range 0.215-1.32 MeV, dropping 1 point(s)", "downsampled from 19 to 2 points, at most 1 per MeV", "assigned a default normalisation uncertainty of 5%, none reported"]
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "XS", "reaction": {"target": [0, 42], "projectile": [1, 0], "process": "tot"}, "settings": {"elastic_only": false, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "window", "reason": "the tabulated energy range", "lo": 0.215, "hi": 1.32, "removed": "19"},
+            {"op": "drop", "removed": "1-17", "rule": "downsample to 1 per MeV"},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ]
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "12853022",
         "source": "W.P.Poenitz, J.F.Whalen, Report other than progress report: ANL-NDM-80  (1983);  Data taken from the EXFOR database, file EXFOR 12853001 dated 8305, retrieved from the IAEA Nuclear Data Services website.",
@@ -73,9 +95,16 @@
         "sector": "neutron_total",
         "projectile": "neutron",
         "target": "Mo-0",
-        "notes": ["restricted to the tabulated energy range 1.822-19.28 MeV, dropping 1 point(s)", "downsampled from 67 to 18 points, at most 1 per MeV", "assigned a default normalisation uncertainty of 5%, none reported"]
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "XS", "reaction": {"target": [0, 42], "projectile": [1, 0], "process": "tot"}, "settings": {"elastic_only": false, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "window", "reason": "the tabulated energy range", "lo": 1.822, "hi": 19.28, "removed": "67"},
+            {"op": "drop", "removed": "1-18,20-29,31-36,38-42,44-46,48-49,51,53-54,56,59", "rule": "downsample to 1 per MeV"},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ]
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "12853023",
         "source": "W.P.Poenitz, J.F.Whalen, Report other than progress report: ANL-NDM-80  (1983);  Data taken from the EXFOR database, file EXFOR 12853001 dated 8305, retrieved from the IAEA Nuclear Data Services website.",
@@ -92,9 +121,16 @@
         "sector": "neutron_total",
         "projectile": "neutron",
         "target": "Mo-0",
-        "notes": ["restricted to the tabulated energy range 0.985-4.195 MeV, dropping 1 point(s)", "downsampled from 23 to 4 points, at most 1 per MeV", "assigned a default normalisation uncertainty of 5%, none reported"]
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "XS", "reaction": {"target": [0, 42], "projectile": [1, 0], "process": "tot"}, "settings": {"elastic_only": false, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "window", "reason": "the tabulated energy range", "lo": 0.985, "hi": 4.195, "removed": "23"},
+            {"op": "drop", "removed": "1-10,12-16,18-21", "rule": "downsample to 1 per MeV"},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ]
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "13753023",
         "source": "W.P.Abfalterer, F.B.Bateman, et al., Physical Review, Part C, Nuclear Physics 63, 044608 (2001);  Data taken from the EXFOR database, file EXFOR 13753001 dated 200104, retrieved from the IAEA Nuclear Data Services website.",
@@ -111,6 +147,12 @@
         "sector": "neutron_total",
         "projectile": "neutron",
         "target": "Mo-0",
-        "notes": ["restricted to the tabulated energy range 5.293-297.8 MeV, dropping 63 point(s)", "downsampled from 404 to 205 points, at most 1 per MeV", "assigned a default normalisation uncertainty of 5%, none reported"]
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "XS", "reaction": {"target": [0, 42], "projectile": [1, 0], "process": "tot"}, "settings": {"elastic_only": false, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "window", "reason": "the tabulated energy range", "lo": 5.293, "hi": 297.8, "removed": "404-466"},
+            {"op": "drop", "removed": "1-16,18-31,33-44,46-55,57-66,68-75,77-83,85-91,93-98,100-105,107-112,114-118,120-123,125-128,130-134,136-138,140-143,145-147,149-152,154-156,158-159,161-163,165-167,169-170,172-174,176-177,179-180,182-183,185-186,188-189,191-192,194,196-197,199-200,202,204-205,207,209,211-212,214,216,218,220,222,224,226,228,230,232,234,236,239,241,244,246,249,252,255,258,261,265,269,274,281", "rule": "downsample to 1 per MeV"},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ]
     }
 ]

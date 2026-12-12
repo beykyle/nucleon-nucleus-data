@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 24.6,
         "energy_err": 0.0,
@@ -110,14 +111,20 @@
         "target": "Ni-62",
         "notes": [
             "the supplement tabulates subentry O0091025 for this data set, which is no longer in EXFOR; taken from O0091023 in the same entry at the same scattering energy",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "derived from the chuq corpus",
-            "author uncertainty at 15 of 29 points without one in EXFOR (added in quadrature to the reader error): Van Hall et al., NPA 291 (1977) 63: 3 % (Fe), 2 % (Ni) assigned; Ay 0.02 (figures)",
-            "EXFOR's author error, not the reader error alone, at 13 of 29 points: reader (+) author",
-            "author-errors v4 (docs/AUTHOR_UNCERTAINTIES.md)"
+            "derived from the chuq corpus"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [62, 28], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-DIG"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
+            {"op": "error_set", "stage": "evaluate", "reason": "Van Hall et al., NPA 291 (1977) 63: 3 % (Fe), 2 % (Ni) assigned; Ay 0.02 (figures)", "idx": "0-8,10-15", "values": [0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897], "before": [0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01], "source": "reader (+) the paper's author error"},
+            {"op": "error_set", "stage": "evaluate", "idx": "9,16-18,20-28", "values": [0.020591260281974, 0.020591260281974, 0.020591260281974, 0.020591260281974, 0.03162277660168379, 0.03162277660168379, 0.050990195135927854, 0.04123105625617661, 0.04123105625617661, 0.030675723300355937, 0.030675723300355937, 0.026, 0.026], "before": [0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01], "source": "reader (+) EXFOR's author error"}
+        ],
+        "evaluations": [
+            "author-errors v4"
         ]
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 65.0,
         "energy_err": 0.0,
@@ -236,8 +243,11 @@
         "projectile": "proton",
         "target": "Ni-62",
         "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
             "derived from the chuq corpus"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [62, 28], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     }
 ]

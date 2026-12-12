@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "14269003",
         "source": "R.Shane, R.J.Charity, et al., Nucl. Instrum. Methods in Physics Res., Sect.A 614, 468 (2010);  Data taken from the EXFOR database, file EXFOR 14269001 dated 2010, retrieved from the IAEA Nuclear Data Services website.",
@@ -10,19 +11,16 @@
             "y": [2.685, 2.621, 2.565, 2.463, 2.351, 2.323, 2.31, 2.255, 2.22, 2.219, 2.187, 2.245, 2.245, 2.222, 2.256, 2.213, 2.315, 2.357, 2.312, 2.38, 2.391, 2.393, 2.403, 2.455, 2.471, 2.497, 2.44, 2.496, 2.462, 2.434, 2.399, 2.392, 2.322, 2.294, 2.253, 2.256, 2.123, 2.093, 2.07, 2.016, 1.929, 1.893, 1.787, 1.721, 1.634, 1.595, 1.504, 1.474, 1.386, 1.301, 1.28, 1.273, 1.161, 1.176, 1.102, 1.031, 1.028, 1.04, 1.018, 0.957, 0.949, 0.94, 0.924, 0.899, 0.907, 0.878, 0.882, 0.872, 0.852],
             "y_err": [0.057253160393117175, 0.05242, 0.0513, 0.049260000000000005, 0.04702, 0.04646, 0.046200000000000005, 0.0451, 0.0444, 0.044379999999999996, 0.043739999999999994, 0.0449, 0.0449, 0.04444, 0.04511999999999999, 0.04426, 0.0463, 0.04714000000000001, 0.046239999999999996, 0.047599999999999996, 0.04782, 0.04786, 0.04806, 0.049100000000000005, 0.049420000000000006, 0.04994, 0.0488, 0.04992, 0.049240000000000006, 0.04868, 0.04798, 0.04784, 0.04644, 0.045880000000000004, 0.04506, 0.04511999999999999, 0.042460000000000005, 0.04186, 0.0414, 0.04032, 0.03858, 0.03786, 0.03574, 0.03442, 0.03268, 0.0319, 0.03008, 0.02948, 0.027719999999999998, 0.026019999999999998, 0.0256, 0.02546, 0.02322, 0.02352, 0.02204, 0.02062, 0.020560000000000002, 0.020800000000000003, 0.02036, 0.01914, 0.01898, 0.0188, 0.01848, 0.01798, 0.01814, 0.01756, 0.01764, 0.01744, 0.01704],
             "y_err_stat": [0.057253160393117175, 0.05242, 0.047, 0.043, 0.041, 0.041, 0.039, 0.038, 0.038, 0.037, 0.037, 0.037, 0.038, 0.038, 0.037, 0.037, 0.037, 0.036, 0.036, 0.035, 0.034, 0.034, 0.034, 0.033, 0.032, 0.032, 0.031, 0.031, 0.03, 0.03, 0.029, 0.028, 0.028, 0.027, 0.027, 0.026, 0.026, 0.025, 0.025, 0.024, 0.024, 0.024, 0.023, 0.023, 0.023, 0.022, 0.022, 0.022, 0.021, 0.021, 0.021, 0.021, 0.021, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.01914, 0.01898, 0.0188, 0.01848, 0.01798, 0.01814, 0.01756, 0.01764, 0.01744, 0.01704],
-            "systematic_normalization_error": 0.015,
-            "y_err_before_floor": [0.057253160393117175, 0.05242, 0.047, 0.043, 0.041, 0.041, 0.039, 0.038, 0.038, 0.037, 0.037, 0.037, 0.038, 0.038, 0.037, 0.037, 0.037, 0.036, 0.036, 0.035, 0.034, 0.034, 0.034, 0.033, 0.032, 0.032, 0.031, 0.031, 0.03, 0.03, 0.029, 0.028, 0.028, 0.027, 0.027, 0.026, 0.026, 0.025, 0.025, 0.024, 0.024, 0.024, 0.023, 0.023, 0.023, 0.022, 0.022, 0.022, 0.021, 0.021, 0.021, 0.021, 0.021, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.01914, 0.01898, 0.0188, 0.01848, 0.01798, 0.01814, 0.01756, 0.01764, 0.01744, 0.01704]
+            "systematic_normalization_error": 0.015
         },
         "corpus": "elm",
         "sector": "neutron_total",
         "projectile": "neutron",
         "target": "Ca-48",
-        "notes": ["relative error floor 2 % applied at 57 of 69 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = DATA-ERR (total); the stated 1.5 % normalisation removed from the combined per-point error in quadrature, not below min(published error, 2 % of the value) (resulting median 1.64%); normalisation 1.5 % (author: Shane et al., NIM A 614, 468 (2010), EXFOR DATA-ERR: 'counting statistics and systematic uncertainty due to oxidation of sample (up to 1.5%)'); roles {DATA-ERR: total}",
+        "notes": [],
         "error_roles": {
             "DATA-ERR": "total"
         },
-        "norm_err_source": "author: Shane et al., NIM A 614, 468 (2010), EXFOR DATA-ERR: 'counting statistics and systematic uncertainty due to oxidation of sample (up to 1.5%)'",
         "norm_group": "14269",
         "normalization_components": [
             {
@@ -65,21 +63,24 @@
                 "default_use_from_MeV": 3.0,
                 "default_use_reason": "no usable low-energy average at f = 0.05 (refreshed 12-11: no populated bin (Harvey 12955, 0.2-0.58 MeV, below the guard)): written from the I <= 0.3 E guard 1.84 MeV, used by default from the smooth region 3 MeV",
                 "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
-            },
-            "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+            }
         },
         "sample_thickness": {
             "atoms_per_b": 0.02873563218390805,
             "all_atoms_per_b": [0.02873563218390805],
             "source": "EXFOR SAMPLE text"
         },
+        "chain": [
+            {"op": "read", "reason": "per-point = DATA-ERR (total)", "source": "integral_set", "args": {"sector": "neutron_total", "pointer": "", "nucleus": [48, 20], "reaction": "N,TOT", "raw": false}},
+            {"op": "norm", "reason": "author: Shane et al., NIM A 614, 468 (2010), EXFOR DATA-ERR: 'counting statistics and systematic uncertainty due to oxidation of sample (up to 1.5%)'", "to": 0.015},
+            {"op": "error_set", "reason": "the stated normalisation is inside the published per-point error", "idx": "0-68", "values": [0.057253160393117175, 0.05242, 0.047, 0.043, 0.041, 0.041, 0.039, 0.038, 0.038, 0.037, 0.037, 0.037, 0.038, 0.038, 0.037, 0.037, 0.037, 0.036, 0.036, 0.035, 0.034, 0.034, 0.034, 0.033, 0.032, 0.032, 0.031, 0.031, 0.03, 0.03, 0.029, 0.028, 0.028, 0.027, 0.027, 0.026, 0.026, 0.025, 0.025, 0.024, 0.024, 0.024, 0.023, 0.023, 0.023, 0.022, 0.022, 0.022, 0.021, 0.021, 0.021, 0.021, 0.021, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.01914, 0.01898, 0.0188, 0.01848, 0.01798, 0.01814, 0.01756, 0.01764, 0.01744, 0.01704], "before": [0.07, 0.053, 0.047, 0.043, 0.041, 0.041, 0.039, 0.038, 0.038, 0.037, 0.037, 0.037, 0.038, 0.038, 0.037, 0.037, 0.037, 0.036, 0.036, 0.035, 0.034, 0.034, 0.034, 0.033, 0.032, 0.032, 0.031, 0.031, 0.03, 0.03, 0.029, 0.028, 0.028, 0.027, 0.027, 0.026, 0.026, 0.025, 0.025, 0.024, 0.024, 0.024, 0.023, 0.023, 0.023, 0.022, 0.022, 0.022, 0.021, 0.021, 0.021, 0.021, 0.021, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.019], "source": "published error (-) normalisation"},
+            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "2-58", "before": [0.047, 0.043, 0.041, 0.041, 0.039, 0.038, 0.038, 0.037, 0.037, 0.037, 0.038, 0.038, 0.037, 0.037, 0.037, 0.036, 0.036, 0.035, 0.034, 0.034, 0.034, 0.033, 0.032, 0.032, 0.031, 0.031, 0.03, 0.03, 0.029, 0.028, 0.028, 0.027, 0.027, 0.026, 0.026, 0.025, 0.025, 0.024, 0.024, 0.024, 0.023, 0.023, 0.023, 0.022, 0.022, 0.022, 0.021, 0.021, 0.021, 0.021, 0.021, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02]}
+        ],
         "selection": {
-            "default_use": true,
-            "reasons": ["low-energy default limit 3 MeV (no usable low-energy average at f = 0.05 (refreshed 12-11: no populated bin (Harvey 12955, 0.2-0.58 MeV, below the guard)): written from the I <= 0.3 E guard 1.84 MeV, used by default from the smooth region 3 MeV)"],
-            "flags": [],
-            "evaluation_sets": {},
-            "default_use_e_range_MeV": [3.0, null]
+            "default_use_e_range_MeV": [3.0, null],
+            "reasons": ["low-energy default limit 3 MeV (no usable low-energy average at f = 0.05 (refreshed 12-11: no populated bin (Harvey 12955, 0.2-0.58 MeV, below the guard)): written from the I <= 0.3 E guard 1.84 MeV, used by default from the smooth region 3 MeV)"]
         },
+        "evaluations": ["elm-evaluation v1"],
         "curation": {
             "version": 2,
             "status": "use",

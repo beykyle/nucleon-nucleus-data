@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "C0067002",
         "source": "R.F.Carlson, R.M.Eisberg, et al., Nuclear Physics 36, 511 (1962);  Data taken from the EXFOR database, file EXFOR C0067001 dated 1962, retrieved from the IAEA Nuclear Data Services website.",
@@ -16,9 +17,14 @@
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "Cu-0",
-        "notes": ["assigned a default normalisation uncertainty of 5%, none reported"]
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "XS", "reaction": {"target": [0, 29], "projectile": [1, 1], "process": "non"}, "settings": {"elastic_only": false, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ]
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "C1211004",
         "source": "R.Goloskie, K.Strauch, Nuclear Physics 29, 474 (1962);  Data taken from the EXFOR database, file EXFOR C1211001 dated 1962, retrieved from the IAEA Nuclear Data Services website.",
@@ -35,9 +41,14 @@
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "Cu-0",
-        "notes": ["assigned a default normalisation uncertainty of 5%, none reported"]
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "XS", "reaction": {"target": [0, 29], "projectile": [1, 1], "process": "non"}, "settings": {"elastic_only": false, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ]
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "C1212016",
         "source": "M.Q.Makino, C.N.Waddell, et al., Physics Letters 9, 178 (1964);  Data taken from the EXFOR database, file EXFOR C1212001 dated 1964, retrieved from the IAEA Nuclear Data Services website.",
@@ -54,9 +65,14 @@
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "Cu-0",
-        "notes": ["assigned a default normalisation uncertainty of 5%, none reported"]
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "XS", "reaction": {"target": [0, 29], "projectile": [1, 1], "process": "non"}, "settings": {"elastic_only": false, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ]
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "C1864003",
         "source": "C.Hojvat, G.Jones, Nuclear Instrum.and Methods in Physics Res. 66, 13 (1968);  Data taken from the EXFOR database, file EXFOR C1864001 dated 1968, retrieved from the IAEA Nuclear Data Services website.",
@@ -73,9 +89,14 @@
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "Cu-0",
-        "notes": ["assigned a default normalisation uncertainty of 5%, none reported"]
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "XS", "reaction": {"target": [0, 29], "projectile": [1, 1], "process": "non"}, "settings": {"elastic_only": false, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ]
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "D0337003",
         "source": "K.Bearpark, W.R.Graham, et al., Nuclear Instrum.and Methods in Physics Res. 35, 235 (1965);  Data taken from the EXFOR database, file EXFOR D0337001 dated 1965, retrieved from the IAEA Nuclear Data Services website.",
@@ -84,7 +105,7 @@
         "data": {
             "x": [9.15, 9.52, 9.85, 9.85, 10.19],
             "y": [0.672, 0.72, 0.758, 0.79, 0.783],
-            "y_err": [0.105, 0.097, 0.093, 0.032, 0.087],
+            "y_err": [0.105, 0.097, 0.093, 0.032, 0.08700000000000001],
             "x_err": [0.7, 0.68, 0.66, 0.66, 0.31],
             "systematic_normalization_error": 0.05
         },
@@ -92,9 +113,14 @@
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "Cu-0",
-        "notes": ["assigned a default normalisation uncertainty of 5%, none reported"]
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "XS", "reaction": {"target": [0, 29], "projectile": [1, 1], "process": "non"}, "settings": {"elastic_only": false, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ]
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "D0534006",
         "source": "P.J.Bulman, J.A.R.Griffith, Nuclear Physics, Section A 111, 315 (1968);  Data taken from the EXFOR database, file EXFOR D0534001 dated 1968, retrieved from the IAEA Nuclear Data Services website.",
@@ -111,9 +137,14 @@
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "Cu-0",
-        "notes": ["assigned a default normalisation uncertainty of 5%, none reported"]
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "XS", "reaction": {"target": [0, 29], "projectile": [1, 1], "process": "non"}, "settings": {"elastic_only": false, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ]
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "D0535008",
         "source": "P.J.Bulman, G.W.Greenlees, et al., Nuclear Physics 69, 536 (1965);  Data taken from the EXFOR database, file EXFOR D0535001 dated 1965, retrieved from the IAEA Nuclear Data Services website.",
@@ -130,9 +161,14 @@
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "Cu-0",
-        "notes": ["assigned a default normalisation uncertainty of 5%, none reported"]
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "XS", "reaction": {"target": [0, 29], "projectile": [1, 1], "process": "non"}, "settings": {"elastic_only": false, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ]
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "O0213006",
         "source": "P.U.Renberg, D.F.Measday, et al., Nuclear Physics, Section A 183, 81 (1972);  Data taken from the EXFOR database, file EXFOR O0213001 dated 72, retrieved from the IAEA Nuclear Data Services website.",
@@ -149,9 +185,15 @@
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "Cu-0",
-        "notes": ["restricted to the tabulated energy range 224.95-225.05 MeV, dropping 6 point(s)", "assigned a default normalisation uncertainty of 5%, none reported"]
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "XS", "reaction": {"target": [0, 29], "projectile": [1, 1], "process": "non"}, "settings": {"elastic_only": false, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "window", "reason": "the tabulated energy range", "lo": 224.95, "hi": 225.05, "removed": "2-7"},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ]
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "O0340014",
         "source": "P.Kirkby, W.T.Link, Canadian Journal of Physics 44, 1847 (1966);  Data taken from the EXFOR database, file EXFOR O0340001 dated 66, retrieved from the IAEA Nuclear Data Services website.",
@@ -160,7 +202,7 @@
         "data": {
             "x": [99.0],
             "y": [0.835],
-            "y_err": [0.02338],
+            "y_err": [0.023379999999999998],
             "x_err": [null],
             "systematic_normalization_error": 0.05
         },
@@ -168,9 +210,14 @@
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "Cu-0",
-        "notes": ["assigned a default normalisation uncertainty of 5%, none reported"]
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "XS", "reaction": {"target": [0, 29], "projectile": [1, 1], "process": "non"}, "settings": {"elastic_only": false, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ]
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "O0368006",
         "source": "R.E.Pollock, G.Schrank, Physical Review 140, B575 (1965);  Data taken from the EXFOR database, file EXFOR O0368001 dated 1965, retrieved from the IAEA Nuclear Data Services website.",
@@ -178,7 +225,7 @@
         "y_units": "b",
         "data": {
             "x": [16.37],
-            "y": [0.955],
+            "y": [0.9550000000000001],
             "y_err": [0.064],
             "x_err": [null],
             "systematic_normalization_error": 0.05
@@ -187,9 +234,14 @@
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "Cu-0",
-        "notes": ["assigned a default normalisation uncertainty of 5%, none reported"]
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "XS", "reaction": {"target": [0, 29], "projectile": [1, 1], "process": "non"}, "settings": {"elastic_only": false, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ]
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "O0741006",
         "source": "B.D.Wilkins, G.Igo, Physical Review 129, 2198 (1963);  Data taken from the EXFOR database, file EXFOR O0741001 dated 1963, retrieved from the IAEA Nuclear Data Services website.",
@@ -197,8 +249,8 @@
         "y_units": "b",
         "data": {
             "x": [9.9, 10.12],
-            "y": [0.805, 0.816],
-            "y_err": [0.043, 0.043],
+            "y": [0.805, 0.8160000000000001],
+            "y_err": [0.043000000000000003, 0.043000000000000003],
             "x_err": [0.5, 0.5],
             "systematic_normalization_error": 0.05
         },
@@ -206,9 +258,14 @@
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "Cu-0",
-        "notes": ["assigned a default normalisation uncertainty of 5%, none reported"]
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "XS", "reaction": {"target": [0, 29], "projectile": [1, 1], "process": "non"}, "settings": {"elastic_only": false, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ]
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "O1947004",
         "source": "J.M.Cassels, J.D.Lawson, Proc.Physical Society (London), Section A 67, 125 (1954);  Data taken from the EXFOR database, file EXFOR O1947001 dated 1954, retrieved from the IAEA Nuclear Data Services website.",
@@ -225,9 +282,14 @@
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "Cu-0",
-        "notes": ["assigned a default normalisation uncertainty of 5%, none reported"]
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "XS", "reaction": {"target": [0, 29], "projectile": [1, 1], "process": "non"}, "settings": {"elastic_only": false, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ]
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "O1948003",
         "source": "G.W.Greenless, O.N.Jarvis, Proceedings of the Physical Society (London), 78, 1275 (1961);  Data taken from the EXFOR database, file EXFOR O1948001 dated 1961, retrieved from the IAEA Nuclear Data Services website.",
@@ -244,6 +306,10 @@
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "Cu-0",
-        "notes": ["assigned a default normalisation uncertainty of 5%, none reported"]
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "XS", "reaction": {"target": [0, 29], "projectile": [1, 1], "process": "non"}, "settings": {"elastic_only": false, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ]
     }
 ]

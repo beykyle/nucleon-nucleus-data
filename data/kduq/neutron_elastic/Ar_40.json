@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 7.75,
         "energy_err": 0.075,
@@ -28,11 +29,11 @@
                 125.2
             ],
             "y": [
-                0.9683,
-                0.7203,
+                0.9682999999999999,
+                0.7202999999999999,
                 0.4319,
                 0.2281,
-                0.1147,
+                0.11470000000000001,
                 0.04707,
                 0.01936,
                 0.01267,
@@ -41,27 +42,27 @@
                 0.008395,
                 0.01106,
                 0.01943,
-                0.02148,
-                0.02508,
+                0.021480000000000003,
+                0.025079999999999998,
                 0.02418
             ],
             "y_err": [
-                0.01985,
-                0.01474,
-                0.01075,
+                0.019850000000000003,
+                0.014740000000000001,
+                0.010750000000000001,
                 0.006553,
                 0.004936,
                 0.002431,
                 0.0009777,
                 0.0009824,
-                0.001086,
+                0.0010860000000000002,
                 0.0007947,
                 0.001099,
-                0.001106,
+                0.0011060000000000002,
                 0.00172,
                 0.001934,
-                0.002252,
-                0.003087
+                0.0022519999999999997,
+                0.0030870000000000003
             ],
             "systematic_normalization_error": 0.05
         },
@@ -70,8 +71,11 @@
         "projectile": "neutron",
         "target": "Ar-40",
         "notes": [
-            "the supplement tabulates this data set under natAr; EXFOR now assigns it to A=40, Z=18, which is used here",
-            "assigned a default normalisation uncertainty of 5%, none reported"
+            "the supplement tabulates this data set under natAr; EXFOR now assigns it to A=40, Z=18, which is used here"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [40, 18], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     }
 ]

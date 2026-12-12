@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 30.4,
         "energy_err": 0.0,
@@ -46,38 +47,38 @@
                 130.2
             ],
             "y": [
-                2.675,
+                2.6750000000000003,
                 0.5685,
-                0.04702,
+                0.047020000000000006,
                 0.06827,
                 0.08994,
                 0.05339,
                 0.0192,
                 0.01679,
                 0.06385,
-                0.09782,
-                0.08786,
+                0.09781999999999999,
+                0.08786000000000001,
                 0.05629,
                 0.0282,
                 0.02585,
                 0.03921,
                 0.05285,
-                0.05168,
+                0.051680000000000004,
                 0.04224,
-                0.02692,
-                0.02033,
+                0.026920000000000003,
+                0.020329999999999997,
                 0.01795,
-                0.02267,
+                0.022670000000000003,
                 0.02256,
                 0.01983,
                 0.01557,
-                0.01189,
+                0.011890000000000001,
                 0.009654,
                 0.008721,
                 0.007321,
                 0.005704,
                 0.004024,
-                0.002772,
+                0.0027719999999999997,
                 0.003164,
                 0.003584
             ],
@@ -93,7 +94,7 @@
                 0.00219,
                 0.00222,
                 0.00152,
-                0.00137,
+                0.0013700000000000001,
                 0.00184,
                 0.00168,
                 0.00166,
@@ -105,7 +106,7 @@
                 0.00061,
                 0.00061,
                 0.00058,
-                0.00056,
+                0.0005600000000000001,
                 0.000455,
                 0.000435,
                 0.000299,
@@ -113,8 +114,8 @@
                 0.000236,
                 0.000194,
                 0.000164,
-                0.000137,
-                0.000136,
+                0.00013700000000000002,
+                0.00013600000000000003,
                 9.3e-05
             ],
             "systematic_normalization_error": 0.05
@@ -123,11 +124,14 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Pb-208",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [208, 82], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 40.0,
         "energy_err": 0.0,
@@ -178,7 +182,7 @@
                 0.0256,
                 0.2837,
                 0.3767,
-                0.2158,
+                0.21580000000000002,
                 0.08011,
                 0.08884,
                 0.1438,
@@ -187,26 +191,26 @@
                 0.08429,
                 0.04644,
                 0.04927,
-                0.05653,
+                0.056530000000000004,
                 0.0555,
                 0.03761,
                 0.0342,
-                0.02601,
+                0.026010000000000002,
                 0.01989,
                 0.01932,
                 0.01811,
                 0.01493,
                 0.0116,
-                0.006722,
+                0.0067220000000000005,
                 0.005942,
                 0.006058,
-                0.0045,
+                0.0045000000000000005,
                 0.003072,
                 0.002558,
                 0.001477,
                 0.001176,
                 0.001325,
-                0.001362,
+                0.0013620000000000001,
                 0.001432
             ],
             "y_err": [
@@ -215,33 +219,33 @@
                 0.0109,
                 0.0112,
                 0.0076,
-                0.0059,
-                0.0051,
+                0.005900000000000001,
+                0.0050999999999999995,
                 0.00404,
                 0.0039,
-                0.00249,
-                0.00291,
+                0.0024900000000000005,
+                0.0029100000000000003,
                 0.00228,
                 0.0016,
-                0.00153,
+                0.0015300000000000001,
                 0.00146,
                 0.00127,
                 0.00101,
                 0.00092,
                 0.00079,
-                0.00065,
+                0.0006500000000000001,
                 0.00058,
-                0.00056,
-                0.00052,
+                0.0005600000000000001,
+                0.0005200000000000001,
                 0.000436,
-                0.000341,
-                0.000274,
+                0.00034100000000000005,
+                0.00027400000000000005,
                 0.000237,
                 0.000178,
                 0.000145,
                 0.000123,
                 0.0001,
-                9e-05,
+                8.999999999999999e-05,
                 8.1e-05,
                 7.7e-05
             ],
@@ -251,11 +255,14 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Pb-208",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [208, 82], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 65.0,
         "energy_err": 5.0,
@@ -301,11 +308,14 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Pb-208",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [208, 82], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 75.0,
         "energy_err": 5.0,
@@ -328,16 +338,16 @@
             "y": [
                 14.8,
                 8.52,
-                4.81,
+                4.8100000000000005,
                 2.24,
-                1.38,
+                1.3800000000000001,
                 0.905,
-                1.38,
+                1.3800000000000001,
                 0.881
             ],
             "y_err": [
                 1.27,
-                0.82,
+                0.8200000000000001,
                 0.65,
                 0.48,
                 0.4,
@@ -351,11 +361,14 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Pb-208",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [208, 82], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 85.0,
         "energy_err": 5.0,
@@ -383,16 +396,16 @@
                 1.27,
                 1.0,
                 0.928,
-                0.287
+                0.28700000000000003
             ],
             "y_err": [
                 0.9,
-                0.57,
+                0.5700000000000001,
                 0.39,
                 0.28,
                 0.23,
                 0.21,
-                0.173,
+                0.17300000000000001,
                 0.129
             ],
             "systematic_normalization_error": 0.05
@@ -401,11 +414,14 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Pb-208",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [208, 82], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 95.0,
         "energy_err": 5.0,
@@ -432,7 +448,7 @@
                 0.582,
                 0.733,
                 1.45,
-                0.951,
+                0.9510000000000001,
                 0.156
             ],
             "y_err": [
@@ -442,7 +458,7 @@
                 0.296,
                 0.247,
                 0.197,
-                0.142,
+                0.14200000000000002,
                 0.123
             ],
             "systematic_normalization_error": 0.05
@@ -451,11 +467,14 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Pb-208",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [208, 82], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 96.0,
         "energy_err": 0.5,
@@ -504,12 +523,12 @@
                 0.623,
                 0.64,
                 0.787,
-                0.287,
-                0.282,
+                0.28700000000000003,
+                0.28200000000000003,
                 0.171,
-                0.119,
+                0.11900000000000001,
                 0.132,
-                0.103,
+                0.10300000000000001,
                 0.1286,
                 0.1096,
                 0.0521,
@@ -520,7 +539,7 @@
                 0.0183,
                 0.0076,
                 0.0086,
-                0.0059,
+                0.005900000000000001,
                 0.0088,
                 0.0034,
                 0.0035,
@@ -533,28 +552,28 @@
                 0.047,
                 0.028,
                 0.028,
-                0.018,
+                0.018000000000000002,
                 0.015,
                 0.016,
                 0.01,
-                0.013,
+                0.013000000000000001,
                 0.012,
                 0.0083,
                 0.012,
-                0.0071,
+                0.0070999999999999995,
                 0.0053,
-                0.0041,
+                0.0040999999999999995,
                 0.0034,
                 0.0027,
                 0.0024,
                 0.0022,
                 0.002,
                 0.0019,
-                0.0013,
-                0.0013,
+                0.0013000000000000002,
+                0.0013000000000000002,
                 0.001,
-                0.0013,
-                0.0009,
+                0.0013000000000000002,
+                0.0009000000000000001,
                 0.0007,
                 0.0007,
                 0.0005,
@@ -599,11 +618,14 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Pb-208",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [208, 82], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 96.0,
         "energy_err": 0.0,
@@ -614,22 +636,22 @@
         "y_units": "b/sr",
         "data": {
             "x": [
-                15.079247322,
-                24.1245349116,
-                30.1530869771,
-                60.2651093091
+                15.07924732195001,
+                24.124534911551294,
+                30.15308697707532,
+                60.26510930912049
             ],
             "y": [
-                0.9828284008,
-                0.3604728583,
-                0.2100522198,
-                0.0027851347
+                0.9828284007927267,
+                0.3604728582990188,
+                0.21005221982730066,
+                0.0027851347420898495
             ],
             "y_err": [
-                0.019795134,
-                0.0039612402,
-                0.0317059954,
-                0.000994691
+                0.019795133953529238,
+                0.003961240201088119,
+                0.03170599544563029,
+                0.0009946909793178034
             ],
             "systematic_normalization_error": 0.05
         },
@@ -637,13 +659,15 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Pb-208",
-        "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "lab-frame cross sections and uncertainties multiplied by the solid-angle Jacobian dOmega_lab/dOmega_cm (relativistic two-body kinematics; J = 0.9898 to 0.9947): EXFOR DATA with lab angles",
-            "assigned a default normalisation uncertainty of 5%, none reported"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [208, 82], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 96.0, "target": [208, 82], "projectile": [1, 0], "values": true},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 107.5,
         "energy_err": 7.5,
@@ -689,11 +713,14 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Pb-208",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [208, 82], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 127.5,
         "energy_err": 12.5,
@@ -715,9 +742,9 @@
             ],
             "y": [
                 12.1,
-                5.1,
+                5.1000000000000005,
                 0.994,
-                0.415,
+                0.41500000000000004,
                 0.456,
                 0.507,
                 0.257,
@@ -739,11 +766,14 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Pb-208",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [208, 82], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 155.0,
         "energy_err": 15.0,
@@ -789,11 +819,14 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Pb-208",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [208, 82], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 185.0,
         "energy_err": 15.0,
@@ -816,9 +849,9 @@
                 4.45,
                 1.41,
                 0.234,
-                0.235,
+                0.23500000000000001,
                 0.135,
-                0.026,
+                0.026000000000000002,
                 0.04
             ],
             "y_err": [
@@ -826,7 +859,7 @@
                 0.2,
                 0.139,
                 0.126,
-                0.086,
+                0.08600000000000001,
                 0.054,
                 0.057
             ],
@@ -836,11 +869,14 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Pb-208",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [208, 82], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 225.0,
         "energy_err": 25.0,
@@ -861,7 +897,7 @@
             ],
             "y": [
                 2.13,
-                0.573,
+                0.5730000000000001,
                 0.01,
                 0.214,
                 0.067,
@@ -873,7 +909,7 @@
                 0.14,
                 0.105,
                 0.085,
-                0.051,
+                0.051000000000000004,
                 0.038,
                 0.025
             ],
@@ -883,8 +919,10 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Pb-208",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [208, 82], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     }
 ]

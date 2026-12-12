@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 20.4,
         "energy_err": 0.0,
@@ -103,10 +104,15 @@
         "projectile": "proton",
         "target": "Sn-118",
         "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "derived from the chuq corpus",
-            "author uncertainty at 27 of 27 points without one in EXFOR (added in quadrature to the reader error): Wassenaar et al., JPG 15 (1989) 181, p.5: minimal errors 2 % (sigma), 0.01 (Ay); Ay 0.02",
-            "author-errors v4 (docs/AUTHOR_UNCERTAINTIES.md)"
+            "derived from the chuq corpus"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dRuth", "reaction": {"target": [118, 50], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-DIG"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
+            {"op": "error_set", "stage": "evaluate", "reason": "Wassenaar et al., JPG 15 (1989) 181, p.5: minimal errors 2 % (sigma), 0.01 (Ay); Ay 0.02", "idx": "0-26", "values": [0.020634498879304047, 0.0223724312715449, 0.01804139340516691, 0.01307587228447877, 0.00808276493534236, 0.007641385280170082, 0.009241386530169593, 0.01307587228447877, 0.014951735818960955, 0.013793114224133722, 0.010013800926721082, 0.006179315172411908, 0.0031531059116369684, 0.004124141153015982, 0.007062074482756466, 0.010537939267238164, 0.008055178706894093, 0.0054069007758604185, 0.0027586228448267442, 0.001746208260775329, 0.0026482779310336747, 0.0054069007758604185, 0.007062074482756466, 0.006179315172411908, 0.004468969008619326, 0.0036055200581885556, 0.0031531059116369684], "before": [0.014211999999999999, 0.015409, 0.012426000000000001, 0.009005999999999998, 0.005567, 0.005263, 0.006365, 0.009005999999999998, 0.010298, 0.0095, 0.0068969999999999995, 0.004256, 0.0021717, 0.0028404999999999997, 0.004864, 0.007258, 0.005547999999999999, 0.003724, 0.0019, 0.0012027, 0.0018239999999999999, 0.003724, 0.004864, 0.004256, 0.003078, 0.0024833, 0.0021717], "source": "reader (+) the paper's author error"}
+        ],
+        "evaluations": [
+            "author-errors v4"
         ]
     }
 ]

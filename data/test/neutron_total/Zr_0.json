@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "14576008",
         "source": "M.J.Rapp, D.P.Barry, et al., Nuclear Science and Engineering 193, 903 (2019);  Data taken from the EXFOR database, file EXFOR 14576001 dated 2019, retrieved from the IAEA Nuclear Data Services website.",
@@ -16,9 +17,16 @@
         "sector": "neutron_total",
         "projectile": "neutron",
         "target": "Zr-0",
-        "notes": ["restricted to the tabulated energy range 0.4-24.74 MeV, dropping 7 point(s)", "downsampled from 6218 to 25 points, at most 1 per MeV", "assigned a default normalisation uncertainty of 5%, none reported"]
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "XS", "reaction": {"target": [0, 40], "projectile": [1, 0], "process": "tot"}, "settings": {"elastic_only": false, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "window", "reason": "the tabulated energy range", "lo": 0.4, "hi": 24.74, "removed": "0,6219-6224"},
+            {"op": "drop", "removed": "1-3339,3341-4238,4240-4701,4703-4995,4997-5203,5205-5359,5361-5483,5485-5583,5585-5668,5670-5739,5741-5801,5803-5855,5857-5903,5905-5946,5948-5985,5987-6020,6022-6052,6054-6081,6083-6108,6110-6132,6134-6156,6158-6177,6179-6197,6199-6216", "rule": "downsample to 1 per MeV"},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ]
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "14576009",
         "source": "M.J.Rapp, D.P.Barry, et al., Nuclear Science and Engineering 193, 903 (2019);  Data taken from the EXFOR database, file EXFOR 14576001 dated 2019, retrieved from the IAEA Nuclear Data Services website.",
@@ -35,6 +43,12 @@
         "sector": "neutron_total",
         "projectile": "neutron",
         "target": "Zr-0",
-        "notes": ["restricted to the tabulated energy range 0.4-24.74 MeV, dropping 6 point(s)", "downsampled from 7700 to 25 points, at most 1 per MeV", "assigned a default normalisation uncertainty of 5%, none reported"]
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "XS", "reaction": {"target": [0, 40], "projectile": [1, 0], "process": "tot"}, "settings": {"elastic_only": false, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "window", "reason": "the tabulated energy range", "lo": 0.4, "hi": 24.74, "removed": "7700-7705"},
+            {"op": "drop", "removed": "1-4104,4106-5227,5229-5805,5807-6173,6175-6432,6434-6627,6629-6782,6784-6908,6910-7013,7015-7102,7104-7180,7182-7247,7249-7307,7309-7361,7363-7409,7411-7453,7455-7492,7494-7529,7531-7563,7565-7594,7596-7622,7624-7649,7651-7674,7676-7698", "rule": "downsample to 1 per MeV"},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ]
     }
 ]

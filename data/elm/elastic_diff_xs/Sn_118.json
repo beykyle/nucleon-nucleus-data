@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 0.4,
         "energy_err": 0.0,
@@ -10,25 +11,25 @@
         "y_units": "b/sr",
         "data": {
             "x": [
-                30.2452479076,
-                60.4247838675,
-                90.4904987764,
-                120.4247823464,
-                150.2452463866
+                30.24524790759903,
+                60.42478386745086,
+                90.49049877637142,
+                120.42478234644446,
+                150.24524638659264
             ],
             "y": [
-                1.3262737541,
-                0.8725384477,
-                0.3480127631,
-                0.199711504,
-                0.2547658856
+                1.3262737540944098,
+                0.8725384477384762,
+                0.34801276310226875,
+                0.19971150403610274,
+                0.2547658855607885
             ],
             "y_err": [
-                0.092622387,
-                0.0614742997,
-                0.0240008802,
-                0.0141210154,
-                0.0182700635
+                0.09262238698727676,
+                0.061474299727029,
+                0.02400088021394957,
+                0.014121015436896152,
+                0.01827006350635137
             ],
             "systematic_normalization_error": 0.05
         },
@@ -36,11 +37,14 @@
         "sector": "elastic_diff_xs",
         "projectile": "neutron",
         "target": "Sn-118",
-        "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "lab-frame cross sections and uncertainties multiplied by the solid-angle Jacobian dOmega_lab/dOmega_cm (relativistic two-body kinematics; J = 0.9853 to 1.0150): EXFOR DATA with lab angles",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [118, 50], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 0.4, "target": [118, 50], "projectile": [1, 0], "values": true},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -61,6 +65,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 0.6,
         "energy_err": 0.0,
@@ -71,25 +76,25 @@
         "y_units": "b/sr",
         "data": {
             "x": [
-                30.2452995877,
-                60.4248730999,
-                90.490601373,
-                120.4248708182,
-                150.2452973059
+                30.24529958768727,
+                60.424873099910016,
+                90.49060137298679,
+                120.42487081816584,
+                150.24529730594304
             ],
             "y": [
-                1.4612614354,
-                0.7743765035,
-                0.3230118561,
-                0.2168588447,
-                0.330892179
+                1.461261435381263,
+                0.7743765035261225,
+                0.32301185611718364,
+                0.21685884466066466,
+                0.3308921789940127
             ],
             "y_err": [
-                0.1024755154,
-                0.0545335566,
-                0.0230008442,
-                0.0151296868,
-                0.0233451537
+                0.10247551536052013,
+                0.054533556586346656,
+                0.023000844243638463,
+                0.015129686836790557,
+                0.023345153732706413
             ],
             "systematic_normalization_error": 0.05
         },
@@ -97,11 +102,14 @@
         "sector": "elastic_diff_xs",
         "projectile": "neutron",
         "target": "Sn-118",
-        "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "lab-frame cross sections and uncertainties multiplied by the solid-angle Jacobian dOmega_lab/dOmega_cm (relativistic two-body kinematics; J = 0.9853 to 1.0150): EXFOR DATA with lab angles",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [118, 50], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 0.6, "target": [118, 50], "projectile": [1, 0], "values": true},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -122,6 +130,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 0.8,
         "energy_err": 0.0,
@@ -132,25 +141,25 @@
         "y_units": "b/sr",
         "data": {
             "x": [
-                30.2453512677,
-                60.4249623321,
-                90.4907039692,
-                120.4249592895,
-                150.245348225
+                30.245351267668582,
+                60.42496233212539,
+                90.49070396922961,
+                120.42495928948708,
+                150.2453482250302
             ],
             "y": [
-                1.5282599287,
-                0.7654514776,
-                0.2600095516,
-                0.1644095618,
-                0.3156680602
+                1.5282599286704293,
+                0.7654514775735015,
+                0.26000955159799694,
+                0.16440956180929908,
+                0.3156680602184788
             ],
             "y_err": [
-                0.1074018905,
-                0.0535419427,
-                0.0180006613,
-                0.0110951238,
-                0.0223302165
+                0.10740189053841186,
+                0.053541942731825234,
+                0.018000661264476712,
+                0.011095123803081532,
+                0.0223302164784776
             ],
             "systematic_normalization_error": 0.05
         },
@@ -158,11 +167,14 @@
         "sector": "elastic_diff_xs",
         "projectile": "neutron",
         "target": "Sn-118",
-        "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "lab-frame cross sections and uncertainties multiplied by the solid-angle Jacobian dOmega_lab/dOmega_cm (relativistic two-body kinematics; J = 0.9853 to 1.0150): EXFOR DATA with lab angles",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [118, 50], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 0.8, "target": [118, 50], "projectile": [1, 0], "values": true},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -183,6 +195,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 0.93,
         "energy_err": 0.0,
@@ -193,28 +206,28 @@
         "y_units": "b/sr",
         "data": {
             "x": [
-                30.2453848596,
-                60.4250203329,
-                80.4833152689,
-                100.4833138719,
-                120.4250167956,
-                151.7341716066
+                30.245384859601167,
+                60.425020332938246,
+                80.48331526888185,
+                100.48331387189168,
+                120.42501679563489,
+                151.73417160660748
             ],
             "y": [
-                1.414943162,
-                0.6871208089,
-                0.4038122582,
-                0.2256788833,
-                0.1704616485,
-                0.2964486689
+                1.4149431619654367,
+                0.6871208089094653,
+                0.40381225819349637,
+                0.22567888334173206,
+                0.17046164847350356,
+                0.2964486688628778
             ],
             "y_err": [
-                0.0985336464,
-                0.0475927833,
-                0.0319061537,
-                0.0200603452,
-                0.0151297321,
-                0.0233504088
+                0.09853364637642319,
+                0.0475927833010885,
+                0.03190615373380712,
+                0.02006034518593174,
+                0.015129732113032859,
+                0.02335040884878832
             ],
             "systematic_normalization_error": 0.05
         },
@@ -222,11 +235,14 @@
         "sector": "elastic_diff_xs",
         "projectile": "neutron",
         "target": "Sn-118",
-        "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "lab-frame cross sections and uncertainties multiplied by the solid-angle Jacobian dOmega_lab/dOmega_cm (relativistic two-body kinematics; J = 0.9853 to 1.0152): EXFOR DATA with lab angles",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [118, 50], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 0.93, "target": [118, 50], "projectile": [1, 0], "values": true},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -247,6 +263,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 1.06,
         "energy_err": 0.0,
@@ -257,25 +274,25 @@
         "y_units": "b/sr",
         "data": {
             "x": [
-                30.2454184515,
-                60.4250783336,
-                90.4908373438,
-                120.4250743016,
-                150.2454144195
+                30.2454184514882,
+                60.42507833364742,
+                90.49083734379579,
+                120.42507430161297,
+                150.2454144194536
             ],
             "y": [
-                1.6179192198,
-                0.7138909293,
-                0.2560094149,
-                0.1704618494,
-                0.3643900054
+                1.6179192198237533,
+                0.7138909292793287,
+                0.2560094148597982,
+                0.17046184942704198,
+                0.36439000539381283
             ],
             "y_err": [
-                0.1133134655,
-                0.049575759,
-                0.018000662,
-                0.0121038,
-                0.0253753486
+                0.11331346545659661,
+                0.049575758977731164,
+                0.018000661982329563,
+                0.01210379995931659,
+                0.025375348565028752
             ],
             "systematic_normalization_error": 0.05
         },
@@ -283,11 +300,14 @@
         "sector": "elastic_diff_xs",
         "projectile": "neutron",
         "target": "Sn-118",
-        "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "lab-frame cross sections and uncertainties multiplied by the solid-angle Jacobian dOmega_lab/dOmega_cm (relativistic two-body kinematics; J = 0.9853 to 1.0150): EXFOR DATA with lab angles",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [118, 50], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 1.06, "target": [118, 50], "projectile": [1, 0], "values": true},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -308,6 +328,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 1.45,
         "energy_err": 0.0,
@@ -318,31 +339,31 @@
         "y_units": "b/sr",
         "data": {
             "x": [
-                30.2455192269,
-                45.3472169576,
-                60.4252523352,
-                90.4910374045,
-                105.4743037327,
-                125.4022296955,
-                151.7342979329
+                30.245519226884873,
+                45.34721695760861,
+                60.42525233516843,
+                90.4910374044766,
+                105.47430373272688,
+                125.40222969551506,
+                151.73429793291427
             ],
             "y": [
-                1.3006336697,
-                0.8951345082,
-                0.5344248397,
-                0.1810066674,
-                0.1767894799,
-                0.1292709546,
-                0.3086340221
+                1.3006336697480665,
+                0.8951345082107225,
+                0.5344248396836906,
+                0.18100666743132113,
+                0.17678947986066795,
+                0.12927095459529006,
+                0.30863402205729085
             ],
             "y_err": [
-                0.0906502255,
-                0.0622444526,
-                0.0426350058,
-                0.0160005894,
-                0.0160717709,
-                0.012119152,
-                0.0213201134
+                0.09065022546728947,
+                0.06224445255769924,
+                0.04263500576326288,
+                0.01600058938619413,
+                0.01607177089642436,
+                0.012119151993308442,
+                0.021320113365799698
             ],
             "systematic_normalization_error": 0.05
         },
@@ -350,11 +371,14 @@
         "sector": "elastic_diff_xs",
         "projectile": "neutron",
         "target": "Sn-118",
-        "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "lab-frame cross sections and uncertainties multiplied by the solid-angle Jacobian dOmega_lab/dOmega_cm (relativistic two-body kinematics; J = 0.9853 to 1.0152): EXFOR DATA with lab angles",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [118, 50], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 1.45, "target": [118, 50], "projectile": [1, 0], "values": true},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -375,6 +399,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 1.96,
         "energy_err": 0.0,
@@ -385,34 +410,34 @@
         "y_units": "b/sr",
         "data": {
             "x": [
-                30.2456510095,
-                45.3474030726,
-                60.4254798742,
-                90.4912990202,
-                105.474555874,
-                120.4254724153,
-                135.3473944598,
-                151.7344218282
+                30.245651009491798,
+                45.347403072629156,
+                60.42547987423641,
+                90.49129902017106,
+                105.474555874018,
+                120.42547241532861,
+                135.34739445982396,
+                151.73442182822308
             ],
             "y": [
-                1.2346069175,
-                0.7627366501,
-                0.392636888,
-                0.1210044667,
-                0.0803590503,
-                0.1008658229,
-                0.1609487632,
-                0.2761484515
+                1.2346069175179495,
+                0.7627366500996772,
+                0.392636887958552,
+                0.12100446670616433,
+                0.08035905028573943,
+                0.10086582286802173,
+                0.16094876318513573,
+                0.2761484514548286
             ],
             "y_err": [
-                0.0867082272,
-                0.0533520455,
-                0.0307367261,
-                0.0110004061,
-                0.0070314169,
-                0.0090779241,
-                0.0131593328,
-                0.0223355365
+                0.08670822724786874,
+                0.05335204547329348,
+                0.030736726077563413,
+                0.011000406064196756,
+                0.0070314169000022,
+                0.009077924058121956,
+                0.013159332839036255,
+                0.02233553651472878
             ],
             "systematic_normalization_error": 0.05
         },
@@ -420,11 +445,14 @@
         "sector": "elastic_diff_xs",
         "projectile": "neutron",
         "target": "Sn-118",
-        "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "lab-frame cross sections and uncertainties multiplied by the solid-angle Jacobian dOmega_lab/dOmega_cm (relativistic two-body kinematics; J = 0.9853 to 1.0153): EXFOR DATA with lab angles",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [118, 50], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 1.96, "target": [118, 50], "projectile": [1, 0], "values": true},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -445,6 +473,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 4.0,
         "energy_err": 0.05,
@@ -455,61 +484,61 @@
         "y_units": "b/sr",
         "data": {
             "x": [
-                10.0854969058,
-                21.1764448741,
-                30.2461781331,
-                40.3164799963,
-                50.3771652971,
-                60.4263900149,
-                70.4626584003,
-                80.4848684587,
-                90.492345459,
-                100.4848624407,
-                110.4626470901,
-                119.4306063656,
-                129.3826138611,
-                139.3229967638,
-                149.2535666537,
-                159.1764331004,
-                169.0939395604
+                10.085496905779646,
+                21.176444874143957,
+                30.246178133084964,
+                40.316479996302085,
+                50.37716529708816,
+                60.42639001486015,
+                70.46265840032797,
+                80.48486845871665,
+                90.49234545895898,
+                100.48486244067817,
+                110.46264709011496,
+                119.43060636564789,
+                129.38261386112944,
+                139.3229967638376,
+                149.25356665370074,
+                159.17643310040822,
+                169.0939395604442
             ],
             "y": [
-                1.5142637399,
-                0.9821824181,
-                0.5419093194,
-                0.2530612453,
-                0.1281828373,
-                0.1165000065,
-                0.1066755476,
-                0.0720873109,
-                0.0348012956,
-                0.0182550967,
-                0.0333971124,
-                0.0591938458,
-                0.0649014827,
-                0.057038302,
-                0.0460766988,
-                0.0529463099,
-                0.0579739482
+                1.514263739879895,
+                0.9821824180568494,
+                0.5419093193674496,
+                0.2530612453299068,
+                0.128182837301993,
+                0.11650000653274661,
+                0.10667554757392426,
+                0.07208731094437021,
+                0.03480129555166929,
+                0.01825509672440548,
+                0.03339711241274814,
+                0.059193845845138184,
+                0.06490148273960929,
+                0.057038302049993383,
+                0.04607669879667841,
+                0.05294630994923949,
+                0.05797394821916672
             ],
             "y_err": [
-                0.06883017,
-                0.019643648362,
-                0.010838186388,
-                0.005061224906,
-                0.0025636567459999997,
-                0.00233000013,
-                0.002133510952,
-                0.0014417462180000003,
-                0.0008000298,
-                0.0007021191,
-                0.0008047497,
-                0.001183876916,
-                0.001298029654,
-                0.00114076604,
-                0.0012178863,
-                0.0015243659,
-                0.0061025209
+                0.06883016999454068,
+                0.019643648361136988,
+                0.010838186387348991,
+                0.005061224906598136,
+                0.00256365674603986,
+                0.0023300001306549322,
+                0.0021335109514784853,
+                0.0014417462188874041,
+                0.0008000297827969953,
+                0.000702119104784826,
+                0.0008047496966927263,
+                0.0011838769169027637,
+                0.0012980296547921858,
+                0.0011407660409998677,
+                0.0012178863118064776,
+                0.0015243659294406763,
+                0.006102520865175444
             ],
             "x_err": [
                 2.0,
@@ -530,37 +559,21 @@
                 2.0,
                 2.0
             ],
-            "systematic_normalization_error": 0.05,
-            "y_err_before_floor": [
-                0.06883017,
-                0.0088573565,
-                0.0049264484,
-                0.0022700502,
-                0.0011868781,
-                0.0010906384,
-                0.0009941803,
-                0.0007976466,
-                0.0008000298,
-                0.0007021191,
-                0.0008047497,
-                0.0009075717,
-                0.0010109265,
-                0.0010131137,
-                0.0012178863,
-                0.0015243659,
-                0.0061025209
-            ]
+            "systematic_normalization_error": 0.05
         },
         "corpus": "elm",
         "sector": "elastic_diff_xs",
         "projectile": "neutron",
         "target": "Sn-118",
-        "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "lab-frame cross sections and uncertainties multiplied by the solid-angle Jacobian dOmega_lab/dOmega_cm (relativistic two-body kinematics; J = 0.9833 to 1.0171): EXFOR DATA with lab angles",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "relative error floor 2 % applied at 10 of 17 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [118, 50], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 4.0, "target": [118, 50], "projectile": [1, 0], "values": true},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
+            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "1-7,11-13", "before": [0.00885735647546257, 0.004926448357885906, 0.0022700501726161688, 0.0011868781231666019, 0.0010906383590299682, 0.00099418031289771, 0.0007976465941285777, 0.0009075717420890012, 0.0010109265224238207, 0.0010131137131437547]}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -581,6 +594,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 11.0,
         "energy_err": 0.0,
@@ -627,25 +641,25 @@
                 0.3469,
                 0.06959,
                 0.05942,
-                0.1297,
+                0.12969999999999998,
                 0.1657,
-                0.1588,
+                0.15880000000000002,
                 0.1176,
-                0.06706,
+                0.06706000000000001,
                 0.03177,
-                0.01292,
+                0.012920000000000001,
                 0.00659,
                 0.00753,
                 0.01657,
                 0.02131,
-                0.02408,
+                0.024079999999999997,
                 0.02327,
                 0.01742,
                 0.01088,
                 0.00568,
                 0.00619,
                 0.00807,
-                0.01022,
+                0.010220000000000002,
                 0.01119,
                 0.01095,
                 0.01165
@@ -657,25 +671,25 @@
                 0.021222268689859363,
                 0.004520001850481125,
                 0.004079352331606217,
-                0.009384289415247965,
+                0.009384289415247963,
                 0.012614541080680976,
-                0.012676965210954847,
+                0.01267696521095485,
                 0.00982321243523316,
-                0.005849756476683938,
+                0.005849756476683939,
                 0.0028912816432272387,
-                0.001223622501850481,
+                0.0012236225018504813,
                 0.0006485125832716507,
                 0.0007688849000740193,
                 0.001753280162842339,
                 0.0023336894892672095,
-                0.002726155440414508,
+                0.0027261554404145075,
                 0.002720574759437454,
                 0.0021011021465581056,
                 0.0013517453737971875,
                 0.0007267120651369356,
                 0.0008148715766099187,
                 0.0010922276091783864,
-                0.0014202849740932643,
+                0.0014202849740932646,
                 0.0015965007401924501,
                 0.0016027849740932645,
                 0.0017475000000000001
@@ -686,11 +700,15 @@
         "sector": "elastic_diff_xs",
         "projectile": "neutron",
         "target": "Sn-118",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "per-point error = max(EXFOR DATA-ERR, the authors' total) at 28 of 28 points: Rapaport et al., NPA 341 (1980) 56, EXFOR ERR-ANALYS: total uncertainty (ERR-T) 5-15 %, not filed as a column; read as rising from 5 % forward to 15 % at the most backward angle",
-            "author-errors v4 (docs/AUTHOR_UNCERTAINTIES.md)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [118, 50], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
+            {"op": "error_set", "stage": "evaluate", "reason": "Rapaport et al., NPA 341 (1980) 56, EXFOR ERR-ANALYS: total uncertainty (ERR-T) 5-15 %, not filed as a column; read as rising from 5 % forward to 15 % at the most backward angle", "idx": "0-27", "values": [0.18380000000000002, 0.1157237601776462, 0.05379748334566988, 0.021222268689859363, 0.004520001850481125, 0.004079352331606217, 0.009384289415247963, 0.012614541080680976, 0.01267696521095485, 0.00982321243523316, 0.005849756476683939, 0.0028912816432272387, 0.0012236225018504813, 0.0006485125832716507, 0.0007688849000740193, 0.001753280162842339, 0.0023336894892672095, 0.0027261554404145075, 0.002720574759437454, 0.0021011021465581056, 0.0013517453737971875, 0.0007267120651369356, 0.0008148715766099187, 0.0010922276091783864, 0.0014202849740932646, 0.0015965007401924501, 0.0016027849740932645, 0.0017475000000000001], "before": [0.11, 0.06459999999999999, 0.028100000000000003, 0.010400000000000001, 0.00209, 0.0017800000000000001, 0.0038900000000000002, 0.00497, 0.0047599999999999995, 0.0035299999999999997, 0.0020099999999999996, 0.00095, 0.00039000000000000005, 0.00024, 0.00034, 0.0005, 0.00064, 0.0007199999999999999, 0.0007, 0.0005200000000000001, 0.00033, 0.00017, 0.00028000000000000003, 0.00032, 0.00037, 0.00038, 0.00038, 0.00037], "source": "the authors' total"}
+        ],
+        "evaluations": [
+            "author-errors v4",
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -711,6 +729,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 14.9,
         "energy_err": 0.0,
@@ -750,19 +769,19 @@
                 2.75,
                 1.01,
                 0.443,
-                0.0459,
+                0.045899999999999996,
                 0.0394,
                 0.0766,
-                0.0992,
+                0.09920000000000001,
                 0.0713,
                 0.0586,
                 0.028,
                 0.0209,
                 0.00869,
-                0.00938,
+                0.009380000000000001,
                 0.00879,
-                0.0186,
-                0.0201,
+                0.018600000000000002,
+                0.020100000000000003,
                 0.014,
                 0.00809,
                 0.00422,
@@ -771,29 +790,29 @@
                 0.0136
             ],
             "y_err": [
-                0.233376,
-                0.1529,
+                0.23337600000000003,
+                0.15289999999999998,
                 0.05252,
                 0.0255168,
                 0.0023868,
                 0.00197,
-                0.00389894,
-                0.0051584,
-                0.00362917,
+                0.0038989399999999996,
+                0.0051584000000000005,
+                0.0036291699999999997,
                 0.00340466,
-                0.0014112,
+                0.0014112000000000003,
                 0.00119339,
                 0.000708235,
                 0.000555296,
-                0.000451806,
+                0.00045180599999999996,
                 0.00115692,
-                0.00117987,
-                0.0007336,
+                0.0011798700000000002,
+                0.0007336000000000002,
                 0.000418253,
                 0.000375158,
                 0.000464128,
-                0.00051119,
-                0.00081328
+                0.0005111899999999999,
+                0.0008132800000000001
             ],
             "systematic_normalization_error": 0.05
         },
@@ -801,9 +820,13 @@
         "sector": "elastic_diff_xs",
         "projectile": "neutron",
         "target": "Sn-118",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [118, 50], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -824,6 +847,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 18.0,
         "energy_err": 0.0,
@@ -877,33 +901,33 @@
                 0.0151,
                 0.0159,
                 0.00957,
-                0.0104,
+                0.010400000000000001,
                 0.0112,
-                0.00733
+                0.007330000000000001
             ],
             "y_err": [
                 0.05568,
-                0.02233,
-                0.003111,
-                0.00092738,
-                0.00140175,
-                0.00153792,
+                0.022330000000000003,
+                0.0031110000000000005,
+                0.0009273799999999999,
+                0.0014017500000000002,
+                0.0015379200000000001,
                 0.00154086,
                 0.00196528,
-                0.0015957,
-                0.00191808,
-                0.0010767,
+                0.0015956999999999998,
+                0.0019180799999999997,
+                0.0010766999999999999,
                 0.0008225,
-                0.00092274,
-                0.00136675,
+                0.0009227400000000001,
+                0.0013667500000000001,
                 0.0013282,
                 0.00191588,
-                0.000906,
-                0.0020352,
+                0.0009060000000000001,
+                0.0020352000000000005,
                 0.000589512,
-                0.00068432,
+                0.0006843200000000001,
                 0.00081536,
-                0.00094557
+                0.0009455700000000001
             ],
             "systematic_normalization_error": 0.05
         },
@@ -911,9 +935,13 @@
         "sector": "elastic_diff_xs",
         "projectile": "neutron",
         "target": "Sn-118",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [118, 50], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -934,6 +962,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 24.0,
         "energy_err": 0.0,
@@ -972,24 +1001,24 @@
             ],
             "y": [
                 2.592,
-                0.7887,
+                0.7887000000000001,
                 0.1061,
                 0.048,
                 0.0598,
-                0.0266,
+                0.026600000000000002,
                 0.021,
                 0.0528,
                 0.0704,
                 0.0579,
                 0.0363,
                 0.0175,
-                0.0226,
-                0.0271,
+                0.022600000000000002,
+                0.027100000000000003,
                 0.0259,
-                0.0168,
+                0.016800000000000002,
                 0.0115,
                 0.00757,
-                0.00633,
+                0.0063300000000000006,
                 0.00973,
                 0.012,
                 0.00671,
@@ -999,21 +1028,21 @@
             ],
             "y_err": [
                 0.12960000000000002,
-                0.04264775559105431,
+                0.04264775559105432,
                 0.006160918530351438,
                 0.0029789137380191693,
                 0.003954824281150159,
-                0.0018653993610223641,
+                0.0018653993610223644,
                 0.0015565495207667732,
                 0.004128690095846645,
                 0.005786070287539936,
                 0.004989944089456869,
                 0.003273378594249201,
                 0.0016493610223642173,
-                0.002220287539936102,
+                0.0022202875399361024,
                 0.0027706070287539936,
                 0.002751357827476038,
-                0.0018517571884984023,
+                0.0018517571884984025,
                 0.0013134984025559104,
                 0.0008948562300319489,
                 0.00085,
@@ -1031,11 +1060,17 @@
         "projectile": "neutron",
         "target": "Sn-118",
         "notes": [
-            "single missing uncertainty supplied by interpolation from its neighbours",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "per-point error = max(EXFOR DATA-ERR, the authors' total) at 23 of 25 points: Rapaport et al., NPA 341 (1980) 56, EXFOR ERR-ANALYS: total uncertainty (ERR-T) 5-15 %, not filed as a column; read as rising from 5 % forward to 15 % at the most backward angle",
-            "author-errors v4 (docs/AUTHOR_UNCERTAINTIES.md)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "single missing uncertainty supplied by interpolation from its neighbours"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [118, 50], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "error_set", "reason": "single missing uncertainty supplied by interpolation from its neighbours", "idx": "7", "values": 0.0003, "before": [0.0]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
+            {"op": "error_set", "stage": "evaluate", "reason": "Rapaport et al., NPA 341 (1980) 56, EXFOR ERR-ANALYS: total uncertainty (ERR-T) 5-15 %, not filed as a column; read as rising from 5 % forward to 15 % at the most backward angle", "idx": "0-17,19-21,23-24", "values": [0.12960000000000002, 0.04264775559105432, 0.006160918530351438, 0.0029789137380191693, 0.003954824281150159, 0.0018653993610223644, 0.0015565495207667732, 0.004128690095846645, 0.005786070287539936, 0.004989944089456869, 0.003273378594249201, 0.0016493610223642173, 0.0022202875399361024, 0.0027706070287539936, 0.002751357827476038, 0.0018517571884984025, 0.0013134984025559104, 0.0008948562300319489, 0.0012279073482428114, 0.0015613418530351436, 0.0008998474440894569, 0.0005413730031948882, 0.0008175], "before": [0.0058, 0.0076, 0.005, 0.0007, 0.0007, 0.0006, 0.0003, 0.0003, 0.0001, 0.0006, 0.0002, 0.0001, 0.0005, 0.0006, 0.0006, 0.0002, 0.00076, 0.00055, 0.0007199999999999999, 0.0003, 0.0008, 0.00049, 0.0005300000000000001], "source": "the authors' total"}
+        ],
+        "evaluations": [
+            "author-errors v4",
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,

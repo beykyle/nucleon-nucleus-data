@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 3.0,
         "energy_err": 0.045,
@@ -10,19 +11,19 @@
         "y_units": "b/sr",
         "data": {
             "x": [
-                20.4463011158,
-                30.795512314,
-                40.9746302294,
-                51.1708668386,
-                61.3145979859,
-                71.3975400928,
-                81.4889586248,
-                91.4898581569,
-                101.4784878527,
-                111.4075827039,
-                121.2651973515,
-                131.1475192101,
-                136.0544804377
+                20.446301115779157,
+                30.795512314027608,
+                40.974630229445324,
+                51.17086683858504,
+                61.31459798588108,
+                71.39754009280628,
+                81.48895862481133,
+                91.48985815685393,
+                101.47848785268796,
+                111.40758270385622,
+                121.2651973514787,
+                131.1475192101421,
+                136.05448043769115
             ],
             "y": [
                 1.014,
@@ -32,9 +33,9 @@
                 0.24,
                 0.152,
                 0.113,
-                0.0967,
+                0.09670000000000001,
                 0.0866,
-                0.0827,
+                0.08270000000000001,
                 0.0886,
                 0.116,
                 0.134
@@ -50,7 +51,7 @@
                 0.002,
                 0.0016,
                 0.0016,
-                0.0018,
+                0.0018000000000000002,
                 0.002,
                 0.003
             ],
@@ -60,11 +61,14 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "K-0",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 19], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 3.74,
         "energy_err": 0.0425,
@@ -75,19 +79,19 @@
         "y_units": "b/sr",
         "data": {
             "x": [
-                30.795512314,
-                40.9746302294,
-                51.1708668386,
-                61.3145979859,
-                71.3975400928,
-                81.4310204478,
-                91.4898581569,
-                101.4784878527,
-                111.4075827039,
-                121.2651973515,
-                131.1475192101,
-                140.9867130029,
-                150.6918907645
+                30.795512314027608,
+                40.974630229445324,
+                51.17086683858504,
+                61.31459798588108,
+                71.39754009280628,
+                81.43102044780366,
+                91.48985815685393,
+                101.47848785268796,
+                111.40758270385622,
+                121.2651973514787,
+                131.1475192101421,
+                140.98671300287097,
+                150.69189076447455
             ],
             "y": [
                 0.751,
@@ -95,8 +99,8 @@
                 0.295,
                 0.16,
                 0.0871,
-                0.0607,
-                0.0595,
+                0.060700000000000004,
+                0.059500000000000004,
                 0.0699,
                 0.0735,
                 0.0775,
@@ -105,10 +109,10 @@
                 0.14
             ],
             "y_err": [
-                0.036,
+                0.036000000000000004,
                 0.024,
-                0.013,
-                0.0072,
+                0.013000000000000001,
+                0.007200000000000001,
                 0.004,
                 0.0029,
                 0.0027,
@@ -126,11 +130,15 @@
         "projectile": "neutron",
         "target": "K-0",
         "notes": [
-            "frame of the values checked (12-10): values in the CM frame per 11618_PR163_1077.pdf (high confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)",
-            "assigned a default normalisation uncertainty of 5%, none reported"
+            "frame of the values checked (12-10): values in the CM frame per 11618_PR163_1077.pdf (high confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 19], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 4.33,
         "energy_err": 0.039,
@@ -141,19 +149,19 @@
         "y_units": "b/sr",
         "data": {
             "x": [
-                30.795512314,
-                40.9746302294,
-                51.1708668386,
-                61.3145979859,
-                71.3975400928,
-                81.4310204478,
-                91.4898581569,
-                101.4784878527,
-                111.4075827039,
-                121.2651973515,
-                131.1475192101,
-                140.9867130029,
-                150.6918907645
+                30.795512314027608,
+                40.974630229445324,
+                51.17086683858504,
+                61.31459798588108,
+                71.39754009280628,
+                81.43102044780366,
+                91.48985815685393,
+                101.47848785268796,
+                111.40758270385622,
+                121.2651973514787,
+                131.1475192101421,
+                140.98671300287097,
+                150.69189076447455
             ],
             "y": [
                 0.802,
@@ -168,19 +176,19 @@
                 0.0555,
                 0.0582,
                 0.0618,
-                0.0821
+                0.08209999999999999
             ],
             "y_err": [
                 0.038,
                 0.024,
-                0.013,
-                0.0061,
+                0.013000000000000001,
+                0.0060999999999999995,
                 0.0032,
-                0.0021,
+                0.0021000000000000003,
                 0.0019,
                 0.0024,
                 0.0025,
-                0.0026,
+                0.0026000000000000003,
                 0.0027,
                 0.0028,
                 0.0038
@@ -192,11 +200,15 @@
         "projectile": "neutron",
         "target": "K-0",
         "notes": [
-            "frame of the values checked (12-10): values in the CM frame per 11618_PR163_1077.pdf (high confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)",
-            "assigned a default normalisation uncertainty of 5%, none reported"
+            "frame of the values checked (12-10): values in the CM frame per 11618_PR163_1077.pdf (high confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 19], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 6.52,
         "energy_err": 0.08,
@@ -207,19 +219,19 @@
         "y_units": "b/sr",
         "data": {
             "x": [
-                30.795512314,
-                40.9746302294,
-                51.1708668386,
-                61.3145979859,
-                71.3975400928,
-                81.4310204478,
-                91.4898581569,
-                101.4784878527,
-                111.4075827039,
-                121.2651973515,
-                131.1475192101,
-                140.9867130029,
-                145.8938344557
+                30.795512314027608,
+                40.974630229445324,
+                51.17086683858504,
+                61.31459798588108,
+                71.39754009280628,
+                81.43102044780366,
+                91.48985815685393,
+                101.47848785268796,
+                111.40758270385622,
+                121.2651973514787,
+                131.1475192101421,
+                140.98671300287097,
+                145.89383445573404
             ],
             "y": [
                 0.516,
@@ -229,10 +241,10 @@
                 0.0166,
                 0.0086,
                 0.0152,
-                0.0226,
+                0.022600000000000002,
                 0.0251,
                 0.0209,
-                0.0203,
+                0.020300000000000002,
                 0.0145,
                 0.014
             ],
@@ -242,9 +254,9 @@
                 0.0067,
                 0.003,
                 0.0015,
-                0.0009,
+                0.0009000000000000001,
                 0.0012,
-                0.0018,
+                0.0018000000000000002,
                 0.002,
                 0.0017,
                 0.0017,
@@ -258,11 +270,15 @@
         "projectile": "neutron",
         "target": "K-0",
         "notes": [
-            "frame of the values checked (12-10): values in the CM frame per 11618_PR163_1077.pdf (high confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)",
-            "assigned a default normalisation uncertainty of 5%, none reported"
+            "frame of the values checked (12-10): values in the CM frame per 11618_PR163_1077.pdf (high confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 19], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 7.91,
         "energy_err": 0.11,
@@ -273,36 +289,36 @@
         "y_units": "b/sr",
         "data": {
             "x": [
-                25.5777835422,
-                30.795512314,
-                40.9746302294,
-                51.1708668386,
-                61.3145979859,
-                71.3975400928,
-                81.4310204478,
-                91.4898581569,
-                101.4784878527,
-                111.4075827039,
-                116.3593767907,
-                121.2651973515,
-                131.1475192101,
-                140.9867130029,
-                150.6918907645
+                25.57778354221445,
+                30.795512314027608,
+                40.974630229445324,
+                51.17086683858504,
+                61.31459798588108,
+                71.39754009280628,
+                81.43102044780366,
+                91.48985815685393,
+                101.47848785268796,
+                111.40758270385622,
+                116.35937679066326,
+                121.2651973514787,
+                131.1475192101421,
+                140.98671300287097,
+                150.69189076447455
             ],
             "y": [
                 0.716,
                 0.524,
-                0.236,
+                0.23600000000000002,
                 0.0844,
                 0.0273,
                 0.0092,
                 0.0055,
-                0.009,
+                0.009000000000000001,
                 0.0185,
-                0.0276,
+                0.027600000000000003,
                 0.0309,
                 0.0316,
-                0.0295,
+                0.029500000000000002,
                 0.0234,
                 0.0219
             ],
@@ -330,8 +346,11 @@
         "projectile": "neutron",
         "target": "K-0",
         "notes": [
-            "frame of the values checked (12-10): values in the CM frame per 11618_PR163_1077.pdf (high confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)",
-            "assigned a default normalisation uncertainty of 5%, none reported"
+            "frame of the values checked (12-10): values in the CM frame per 11618_PR163_1077.pdf (high confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 19], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     }
 ]

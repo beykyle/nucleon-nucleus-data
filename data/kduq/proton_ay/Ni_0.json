@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 155.0,
         "energy_err": 0.0,
@@ -10,28 +11,28 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                5.0996239059,
-                6.1194813991,
-                6.6293967758,
-                7.1393022247,
-                7.1393022247,
-                7.6491969859,
-                8.1590803004,
-                9.1788095576,
-                9.1788095576,
-                10.1984839426,
-                10.708298671,
-                11.2180974192,
-                12.2376439703,
-                14.2765123337,
-                16.3150413484,
-                18.3531837555,
-                18.7607617186,
-                19.3720953436,
-                20.3908927802,
-                22.4281221908,
-                24.4648263558,
-                26.5009603015
+                5.099623905938188,
+                6.119481399130495,
+                6.629396775794754,
+                7.139302224694073,
+                7.139302224694073,
+                7.649196985928492,
+                8.159080300435747,
+                9.178809557564918,
+                9.178809557564918,
+                10.198483942595272,
+                10.708298671010523,
+                11.218097419241293,
+                12.23764397030897,
+                14.276512333689272,
+                16.315041348433944,
+                18.353183755505224,
+                18.7607617186422,
+                19.372095343555756,
+                20.390892780234992,
+                22.428122190776893,
+                24.464826355827054,
+                26.5009603015366
             ],
             "y": [
                 0.041,
@@ -111,9 +112,11 @@
         "sector": "proton_ay",
         "projectile": "proton",
         "target": "Ni-0",
-        "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [0, 28], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 155.0, "target": [0, 28], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     }
 ]

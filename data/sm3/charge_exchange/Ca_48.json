@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 25.0,
         "energy_err": 0.0,
@@ -111,44 +112,6 @@
                 2.0988e-05,
                 2.144e-05
             ],
-            "x_err": [
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4
-            ],
             "systematic_normalization_error": 0.1118033988749895
         },
         "corpus": "sm3",
@@ -157,13 +120,19 @@
         "target": "Ca-48",
         "notes": [
             "frame of the values checked (12-10): values in the CM frame per O0178_thesis.pdf; O0178.pdf (high confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)",
-            "values and errors replaced by Doering thesis (MSU 1974) Table 5, 32 rows (EXFOR 36 digitised points); external/doering_1974_table5.csv",
-            "normalisation uncertainty 11.2 % from the authors: Doering: neutron-detection efficiency about 10 % (+) target thickness, beam integration and neutron attenuation, less than 5 %",
-            "author-errors v4 (docs/AUTHOR_UNCERTAINTIES.md)",
             "copied from the elm corpus (charge_exchange) for sm3 (Doering et al.)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [48, 20], "projectile": [1, 1], "product": [1, 0], "residual": [48, 21]}, "settings": {"Einc_range": [5.0, 200.0], "parsing_kwargs": {"statistical_err_labels": ["ERR-T", "DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": ["ERR-1"]}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "combine", "stage": "evaluate", "reason": "Doering thesis (MSU 1974) Table 5", "how": "replace", "inputs": [[{"op": "read", "source": "doering", "args": {"subentry": "O0178008", "scale": 0.001}}]]},
+            {"op": "norm", "stage": "evaluate", "reason": "Doering: neutron-detection efficiency about 10 % (+) target thickness, beam integration and neutron attenuation, less than 5 %", "to": 0.1118033988749895, "before": 0.09999999999999999}
+        ],
+        "evaluations": [
+            "author-errors v4"
         ]
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 35.0,
         "energy_err": 0.0,
@@ -275,41 +244,6 @@
                 1.8696000000000002e-05,
                 1.428e-05
             ],
-            "x_err": [
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4
-            ],
             "systematic_normalization_error": 0.1118033988749895
         },
         "corpus": "sm3",
@@ -318,13 +252,19 @@
         "target": "Ca-48",
         "notes": [
             "frame of the values checked (12-10): values in the CM frame per O0178_thesis.pdf; O0178.pdf (high confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)",
-            "values and errors replaced by Doering thesis (MSU 1974) Table 5, 32 rows (EXFOR 33 digitised points); external/doering_1974_table5.csv",
-            "normalisation uncertainty 11.2 % from the authors: Doering: neutron-detection efficiency about 10 % (+) target thickness, beam integration and neutron attenuation, less than 5 %",
-            "author-errors v4 (docs/AUTHOR_UNCERTAINTIES.md)",
             "copied from the elm corpus (charge_exchange) for sm3 (Doering et al.)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [48, 20], "projectile": [1, 1], "product": [1, 0], "residual": [48, 21]}, "settings": {"Einc_range": [5.0, 200.0], "parsing_kwargs": {"statistical_err_labels": ["ERR-T", "DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": ["ERR-1"]}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "combine", "stage": "evaluate", "reason": "Doering thesis (MSU 1974) Table 5", "how": "replace", "inputs": [[{"op": "read", "source": "doering", "args": {"subentry": "O0178007", "scale": 0.001}}]]},
+            {"op": "norm", "stage": "evaluate", "reason": "Doering: neutron-detection efficiency about 10 % (+) target thickness, beam integration and neutron attenuation, less than 5 %", "to": 0.1118033988749895, "before": 0.1}
+        ],
+        "evaluations": [
+            "author-errors v4"
         ]
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 45.0,
         "energy_err": 0.0,
@@ -415,33 +355,6 @@
                 1.59232e-05,
                 6.63114e-05
             ],
-            "x_err": [
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4,
-                1.4
-            ],
             "systematic_normalization_error": 0.1118033988749895
         },
         "corpus": "sm3",
@@ -450,10 +363,15 @@
         "target": "Ca-48",
         "notes": [
             "frame of the values checked (12-10): values in the CM frame per O0178_thesis.pdf; O0178.pdf (high confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)",
-            "values and errors replaced by Doering thesis (MSU 1974) Table 5, 25 rows (EXFOR 25 digitised points); external/doering_1974_table5.csv",
-            "normalisation uncertainty 11.2 % from the authors: Doering: neutron-detection efficiency about 10 % (+) target thickness, beam integration and neutron attenuation, less than 5 %",
-            "author-errors v4 (docs/AUTHOR_UNCERTAINTIES.md)",
             "copied from the elm corpus (charge_exchange) for sm3 (Doering et al.)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [48, 20], "projectile": [1, 1], "product": [1, 0], "residual": [48, 21]}, "settings": {"Einc_range": [5.0, 200.0], "parsing_kwargs": {"statistical_err_labels": ["ERR-T", "DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": ["ERR-1"]}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "combine", "stage": "evaluate", "reason": "Doering thesis (MSU 1974) Table 5", "how": "replace", "inputs": [[{"op": "read", "source": "doering", "args": {"subentry": "O0178006", "scale": 0.001}}]]},
+            {"op": "norm", "stage": "evaluate", "reason": "Doering: neutron-detection efficiency about 10 % (+) target thickness, beam integration and neutron attenuation, less than 5 %", "to": 0.1118033988749895, "before": 0.1}
+        ],
+        "evaluations": [
+            "author-errors v4"
         ]
     }
 ]

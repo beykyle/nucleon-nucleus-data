@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 11.9,
         "energy_err": 0.207,
@@ -27,27 +28,27 @@
                 0.03828,
                 0.04398,
                 0.04065,
-                0.04798,
-                0.03238,
+                0.047979999999999995,
+                0.032380000000000006,
                 0.01391,
                 0.01922,
-                0.02703,
+                0.027030000000000002,
                 0.02102,
-                0.01705,
+                0.017050000000000003,
                 0.01272,
                 0.0108
             ],
             "y_err": [
                 0.00176088,
-                0.0017592,
-                0.0018699,
-                0.00570962,
-                0.00139234,
+                0.0017591999999999998,
+                0.0018698999999999996,
+                0.0057096199999999995,
+                0.0013923400000000002,
                 0.00079287,
                 0.00088412,
-                0.00097308,
-                0.0008408,
-                0.0008525,
+                0.0009730800000000001,
+                0.0008408000000000001,
+                0.0008525000000000002,
                 0.00092856,
                 0.00054
             ],
@@ -58,11 +59,15 @@
         "projectile": "neutron",
         "target": "Ca-40",
         "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
             "derived from the test corpus"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [40, 20], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 16.9,
         "energy_err": 0.141,
@@ -85,21 +90,21 @@
             "y": [
                 0.04438,
                 0.05305,
-                0.01935,
+                0.019350000000000003,
                 0.01139,
                 0.00795,
-                0.00524,
+                0.005240000000000001,
                 0.00386,
                 0.00418
             ],
             "y_err": [
-                0.003470516,
-                0.00343764,
-                0.000868815,
-                0.00046699,
+                0.0034705160000000007,
+                0.0034376400000000005,
+                0.0008688150000000001,
+                0.00046698999999999997,
                 0.00060897,
-                0.000441208,
-                0.000261708,
+                0.00044120800000000006,
+                0.00026170800000000004,
                 0.000369094
             ],
             "systematic_normalization_error": 0.05
@@ -109,11 +114,15 @@
         "projectile": "neutron",
         "target": "Ca-40",
         "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
             "derived from the test corpus"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [40, 20], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 65.0,
         "energy_err": 5.0,
@@ -138,19 +147,19 @@
                 4.78,
                 3.94,
                 2.6,
-                1.89,
+                1.8900000000000001,
                 1.21,
                 0.768,
                 0.537
             ],
             "y_err": [
-                0.41,
+                0.41000000000000003,
                 0.34,
                 0.31,
                 0.26,
                 0.21,
                 0.17,
-                0.142,
+                0.14200000000000002,
                 0.127
             ],
             "systematic_normalization_error": 0.05
@@ -160,11 +169,15 @@
         "projectile": "neutron",
         "target": "Ca-40",
         "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
             "derived from the test corpus"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [40, 20], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 75.0,
         "energy_err": 5.0,
@@ -187,10 +200,10 @@
             "y": [
                 4.38,
                 4.97,
-                2.78,
+                2.7800000000000002,
                 2.62,
                 2.2,
-                1.13,
+                1.1300000000000001,
                 0.632,
                 0.307
             ],
@@ -202,7 +215,7 @@
                 0.24,
                 0.17,
                 0.131,
-                0.102
+                0.10200000000000001
             ],
             "systematic_normalization_error": 0.05
         },
@@ -211,11 +224,15 @@
         "projectile": "neutron",
         "target": "Ca-40",
         "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
             "derived from the test corpus"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [40, 20], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 85.0,
         "energy_err": 5.0,
@@ -241,7 +258,7 @@
                 3.14,
                 2.02,
                 1.45,
-                0.7,
+                0.7000000000000001,
                 0.313,
                 0.201
             ],
@@ -262,11 +279,15 @@
         "projectile": "neutron",
         "target": "Ca-40",
         "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
             "derived from the test corpus"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [40, 20], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 95.0,
         "energy_err": 5.0,
@@ -287,12 +308,12 @@
                 21.6
             ],
             "y": [
-                3.78,
+                3.7800000000000002,
                 3.36,
                 2.65,
                 1.6,
                 0.909,
-                0.407,
+                0.40700000000000003,
                 0.245,
                 0.082
             ],
@@ -313,11 +334,15 @@
         "projectile": "neutron",
         "target": "Ca-40",
         "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
             "derived from the test corpus"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [40, 20], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 107.5,
         "energy_err": 7.5,
@@ -339,10 +364,10 @@
             ],
             "y": [
                 3.9,
-                3.28,
-                1.88,
+                3.2800000000000002,
+                1.8800000000000001,
                 1.43,
-                0.829,
+                0.8290000000000001,
                 0.338,
                 0.26,
                 0.105
@@ -354,7 +379,7 @@
                 0.12,
                 0.089,
                 0.062,
-                0.052,
+                0.052000000000000005,
                 0.035
             ],
             "systematic_normalization_error": 0.05
@@ -364,11 +389,15 @@
         "projectile": "neutron",
         "target": "Ca-40",
         "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
             "derived from the test corpus"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [40, 20], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 127.5,
         "energy_err": 12.5,
@@ -391,7 +420,7 @@
             "y": [
                 2.84,
                 2.13,
-                1.4,
+                1.4000000000000001,
                 0.712,
                 0.484,
                 0.149,
@@ -404,9 +433,9 @@
                 0.1,
                 0.074,
                 0.058,
-                0.036,
+                0.036000000000000004,
                 0.028,
-                0.018
+                0.018000000000000002
             ],
             "systematic_normalization_error": 0.05
         },
@@ -415,11 +444,15 @@
         "projectile": "neutron",
         "target": "Ca-40",
         "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
             "derived from the test corpus"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [40, 20], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 155.0,
         "energy_err": 15.0,
@@ -443,7 +476,7 @@
                 1.92,
                 1.41,
                 0.877,
-                0.471,
+                0.47100000000000003,
                 0.198,
                 0.067,
                 0.055,
@@ -455,7 +488,7 @@
                 0.081,
                 0.057,
                 0.041,
-                0.026,
+                0.026000000000000002,
                 0.025,
                 0.016
             ],
@@ -466,11 +499,15 @@
         "projectile": "neutron",
         "target": "Ca-40",
         "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
             "derived from the test corpus"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [40, 20], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 185.0,
         "energy_err": 15.0,
@@ -493,11 +530,11 @@
             "y": [
                 1.52,
                 1.04,
-                0.469,
-                0.236,
+                0.46900000000000003,
+                0.23600000000000002,
                 0.11,
                 0.056,
-                0.059,
+                0.059000000000000004,
                 0.016
             ],
             "y_err": [
@@ -517,11 +554,15 @@
         "projectile": "neutron",
         "target": "Ca-40",
         "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
             "derived from the test corpus"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [40, 20], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 225.0,
         "energy_err": 25.0,
@@ -542,14 +583,14 @@
                 21.6
             ],
             "y": [
-                0.942,
+                0.9420000000000001,
                 0.796,
                 0.27,
                 0.121,
                 0.091,
-                0.026,
-                0.018,
-                0.018
+                0.026000000000000002,
+                0.018000000000000002,
+                0.018000000000000002
             ],
             "y_err": [
                 0.105,
@@ -568,8 +609,11 @@
         "projectile": "neutron",
         "target": "Ca-40",
         "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
             "derived from the test corpus"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [40, 20], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     }
 ]

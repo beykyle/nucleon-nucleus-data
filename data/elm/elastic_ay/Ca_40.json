@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 9.91,
         "energy_err": 0.2,
@@ -69,9 +70,13 @@
         "sector": "elastic_ay",
         "projectile": "neutron",
         "target": "Ca-40",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [40, 20], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -92,6 +97,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 10.935,
         "energy_err": 0.13,
@@ -137,9 +143,13 @@
         "sector": "elastic_ay",
         "projectile": "neutron",
         "target": "Ca-40",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [40, 20], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -160,6 +170,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 11.91,
         "energy_err": 0.17,
@@ -229,9 +240,13 @@
         "sector": "elastic_ay",
         "projectile": "neutron",
         "target": "Ca-40",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [40, 20], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -252,6 +267,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 13.9,
         "energy_err": 0.14,
@@ -321,9 +337,13 @@
         "sector": "elastic_ay",
         "projectile": "neutron",
         "target": "Ca-40",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [40, 20], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -344,6 +364,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 13.904,
         "energy_err": 0.0985,
@@ -407,9 +428,13 @@
         "sector": "elastic_ay",
         "projectile": "neutron",
         "target": "Ca-40",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [40, 20], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -430,6 +455,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 14.08,
         "energy_err": 0.0,
@@ -557,11 +583,15 @@
         "sector": "elastic_ay",
         "projectile": "proton",
         "target": "Ca-40",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "author uncertainty at 26 of 26 points without one in EXFOR (added in quadrature to the reader error): Lombardi et al., NPA 188 (1972) 103: 2 % assigned (1 % statistical); Ay typical 0.02",
-            "author-errors v4 (docs/AUTHOR_UNCERTAINTIES.md)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [40, 20], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
+            {"op": "error_set", "stage": "evaluate", "reason": "Lombardi et al., NPA 188 (1972) 103: 2 % assigned (1 % statistical); Ay typical 0.02", "idx": "0-25", "values": [0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396], "before": [0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016], "source": "reader (+) the paper's author error"}
+        ],
+        "evaluations": [
+            "author-errors v4",
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -582,6 +612,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 14.5,
         "energy_err": 0.0,
@@ -661,9 +692,13 @@
         "sector": "elastic_ay",
         "projectile": "proton",
         "target": "Ca-40",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [40, 20], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -684,6 +719,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 15.65,
         "energy_err": 0.0,
@@ -819,11 +855,15 @@
         "sector": "elastic_ay",
         "projectile": "proton",
         "target": "Ca-40",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "author uncertainty at 28 of 28 points without one in EXFOR (added in quadrature to the reader error): Lombardi et al., NPA 188 (1972) 103: 2 % assigned (1 % statistical); Ay typical 0.02",
-            "author-errors v4 (docs/AUTHOR_UNCERTAINTIES.md)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [40, 20], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
+            {"op": "error_set", "stage": "evaluate", "reason": "Lombardi et al., NPA 188 (1972) 103: 2 % assigned (1 % statistical); Ay typical 0.02", "idx": "0-27", "values": [0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396], "before": [0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016], "source": "reader (+) the paper's author error"}
+        ],
+        "evaluations": [
+            "author-errors v4",
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -844,6 +884,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 16.0,
         "energy_err": 0.0,
@@ -955,9 +996,13 @@
         "sector": "elastic_ay",
         "projectile": "proton",
         "target": "Ca-40",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [40, 20], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -978,6 +1023,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 16.25,
         "energy_err": 0.0,
@@ -1109,11 +1155,15 @@
         "sector": "elastic_ay",
         "projectile": "proton",
         "target": "Ca-40",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "author uncertainty at 27 of 27 points without one in EXFOR (added in quadrature to the reader error): Lombardi et al., NPA 188 (1972) 103: 2 % assigned (1 % statistical); Ay typical 0.02",
-            "author-errors v4 (docs/AUTHOR_UNCERTAINTIES.md)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [40, 20], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
+            {"op": "error_set", "stage": "evaluate", "reason": "Lombardi et al., NPA 188 (1972) 103: 2 % assigned (1 % statistical); Ay typical 0.02", "idx": "0-26", "values": [0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396, 0.025612496949731396], "before": [0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016, 0.016], "source": "reader (+) the paper's author error"}
+        ],
+        "evaluations": [
+            "author-errors v4",
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -1134,6 +1184,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 16.923,
         "energy_err": 0.0795,
@@ -1206,9 +1257,13 @@
         "sector": "elastic_ay",
         "projectile": "neutron",
         "target": "Ca-40",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [40, 20], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -1229,6 +1284,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 17.8,
         "energy_err": 0.4,
@@ -1239,29 +1295,29 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                30.7356179856,
-                35.843855006,
-                40.9456647986,
-                46.0402719703,
-                51.1269560415,
-                56.205056956,
-                61.2739801317,
-                66.3332010118,
-                71.3822690782,
-                76.4208112961,
-                81.4485349608,
-                86.4652299234,
-                91.4707701776,
-                96.4651147951,
-                101.4483082022,
-                106.420479797,
-                111.3818429109,
-                116.3326931251,
-                121.2734059572,
-                126.2044339396,
-                131.1263031132,
-                136.0396089688,
-                140.9450118689
+                30.735617985586728,
+                35.84385500603383,
+                40.94566479856063,
+                46.040271970316624,
+                51.1269560415435,
+                56.205056955995346,
+                61.27398013172389,
+                66.33320101179574,
+                71.38226907817405,
+                76.42081129609943,
+                81.44853496081925,
+                86.46522992340286,
+                91.47077017758669,
+                96.4651147950528,
+                101.4483082021766,
+                106.42047979699956,
+                111.38184291089948,
+                116.33269312505303,
+                121.27340595722428,
+                126.20443393959061,
+                131.12630311316056,
+                136.03960896879485,
+                140.94501186886572
             ],
             "y": [
                 -0.031,
@@ -1319,10 +1375,14 @@
         "sector": "elastic_ay",
         "projectile": "proton",
         "target": "Ca-40",
-        "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [40, 20], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 17.8, "target": [40, 20], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -1343,6 +1403,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 29.0,
         "energy_err": 0.0,
@@ -1427,9 +1488,13 @@
         "sector": "elastic_ay",
         "projectile": "proton",
         "target": "Ca-40",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [40, 20], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -1450,6 +1515,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 40.0,
         "energy_err": 0.0,
@@ -1564,40 +1630,40 @@
                 0.00952,
                 0.00984,
                 0.0096,
-                0.0105,
-                0.0192,
+                0.010499999999999999,
+                0.019200000000000002,
                 0.0296,
-                0.0205,
+                0.020499999999999997,
                 0.048,
-                0.0192,
+                0.019200000000000002,
                 0.0102,
                 0.0203,
                 0.0208,
                 0.00581,
                 0.00504,
-                0.0048,
+                0.0048000000000000004,
                 0.00486,
                 0.0207,
                 0.0315,
                 0.048,
-                0.0395,
-                0.029,
+                0.03950000000000001,
+                0.028999999999999998,
                 0.0406,
-                0.027,
-                0.027,
-                0.0279,
+                0.027000000000000003,
+                0.027000000000000003,
+                0.027899999999999998,
                 0.0297,
-                0.0396,
-                0.048,
+                0.039599999999999996,
+                0.047999999999999994,
                 0.062,
-                0.0612,
+                0.061200000000000004,
                 0.0576,
-                0.094,
-                0.094,
+                0.09399999999999999,
+                0.09399999999999999,
                 0.1012,
                 0.0935,
-                0.0962,
-                0.1491,
+                0.09620000000000001,
+                0.14909999999999998,
                 0.1216,
                 0.1482,
                 0.1196,
@@ -1659,14 +1725,18 @@
                 1.2,
                 1.2
             ],
-            "systematic_normalization_error": 0.05
+            "systematic_normalization_error": 0.049999999999999996
         },
         "corpus": "elm",
         "sector": "elastic_ay",
         "projectile": "proton",
         "target": "Ca-40",
-        "notes": [
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [40, 20], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["ERR-2"], "statistical_err_treatment": "independent", "systematic_err_labels": ["ERR-1"]}}, "rank": 0}}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -1687,6 +1757,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 49.0,
         "energy_err": 0.0,
@@ -1768,9 +1839,13 @@
         "sector": "elastic_ay",
         "projectile": "proton",
         "target": "Ca-40",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [40, 20], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -1791,6 +1866,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 65.0,
         "energy_err": 0.0,
@@ -1902,9 +1978,13 @@
         "sector": "elastic_ay",
         "projectile": "proton",
         "target": "Ca-40",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [40, 20], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -1925,6 +2005,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 65.0,
         "energy_err": 0.0,
@@ -2068,9 +2149,13 @@
         "sector": "elastic_ay",
         "projectile": "proton",
         "target": "Ca-40",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [40, 20], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -2091,6 +2176,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 65.0,
         "energy_err": 0.0,
@@ -2202,9 +2288,13 @@
         "sector": "elastic_ay",
         "projectile": "proton",
         "target": "Ca-40",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [40, 20], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -2225,6 +2315,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 75.0,
         "energy_err": 0.0,
@@ -2273,9 +2364,13 @@
         "sector": "elastic_ay",
         "projectile": "proton",
         "target": "Ca-40",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [40, 20], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -2296,6 +2391,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 80.2,
         "energy_err": 0.0,
@@ -2383,9 +2479,13 @@
         "sector": "elastic_ay",
         "projectile": "proton",
         "target": "Ca-40",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [40, 20], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -2406,6 +2506,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 152.0,
         "energy_err": 0.0,
@@ -2481,9 +2582,13 @@
         "sector": "elastic_ay",
         "projectile": "proton",
         "target": "Ca-40",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [40, 20], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -2504,6 +2609,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 155.0,
         "energy_err": 0.0,
@@ -2514,30 +2620,30 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                2.0585219266,
-                2.5731439614,
-                3.0877603659,
-                3.602370015,
-                4.1169717843,
-                5.1461471882,
-                6.1752775955,
-                7.2043540383,
-                8.2333675657,
-                9.2623092469,
-                10.2911701739,
-                11.3199414643,
-                12.3486142641,
-                13.3771797504,
-                14.4056291346,
-                15.4339536648,
-                16.6677660296,
-                18.5180912218,
-                20.5734001112,
-                22.6280033018,
-                24.681833692,
-                27.7609859198,
-                30.8380322157,
-                32.8881211915
+                2.05852192661084,
+                2.5731439613774145,
+                3.0877603658694097,
+                3.60237001501464,
+                4.116971784276812,
+                5.146147188221402,
+                6.1752775955187325,
+                7.20435403826082,
+                8.233367565660428,
+                9.262309246889327,
+                10.291170173909554,
+                11.319941464296708,
+                12.348614264054229,
+                13.377179750417753,
+                14.405629134648507,
+                15.433953664814789,
+                16.667766029601115,
+                18.518091221758887,
+                20.573400111212234,
+                22.628003301782403,
+                24.68183369198862,
+                27.760985919849585,
+                30.8380322157123,
+                32.88812119154496
             ],
             "y": [
                 0.024,
@@ -2597,10 +2703,14 @@
         "sector": "elastic_ay",
         "projectile": "proton",
         "target": "Ca-40",
-        "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [40, 20], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 155.0, "target": [40, 20], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -2621,6 +2731,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 175.0,
         "energy_err": 0.0,
@@ -2631,25 +2742,25 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                1.843313493,
-                2.4405795039,
-                3.4497355393,
-                4.561832135,
-                6.5387683165,
-                9.9257964581,
-                14.9581538728,
-                18.013143124,
-                19.2265355567,
-                19.493862185,
-                19.8845495399,
-                20.71724605,
-                21.2517543712,
-                22.4233839842,
-                24.5912481242,
-                27.1996402336,
-                30.2784643679,
-                35.4865320704,
-                40.6153279636
+                1.8433134930100545,
+                2.4405795038709117,
+                3.4497355393433025,
+                4.5618321350237725,
+                6.538768316502756,
+                9.92579645812137,
+                14.958153872821931,
+                18.01314312403044,
+                19.22653555667393,
+                19.493862185045067,
+                19.88454953988354,
+                20.71724604999832,
+                21.251754371211536,
+                22.423383984182703,
+                24.591248124212406,
+                27.199640233602256,
+                30.278464367918343,
+                35.48653207040207,
+                40.61532796359364
             ],
             "y": [
                 -0.02,
@@ -2720,10 +2831,14 @@
         "sector": "elastic_ay",
         "projectile": "proton",
         "target": "Ca-40",
-        "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [40, 20], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 175.0, "target": [40, 20], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -2744,6 +2859,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 181.5,
         "energy_err": 0.0,
@@ -2858,9 +2974,13 @@
         "sector": "elastic_ay",
         "projectile": "proton",
         "target": "Ca-40",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [40, 20], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,

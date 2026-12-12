@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "O1011015",
         "source": "A.De Vismes, P.Roussel-Chomaz, et al., Nuclear Physics, Section A 706, 295 (2002);  Data taken from the EXFOR database, file EXFOR O1011001 dated 2002, retrieved from the IAEA Nuclear Data Services website.",
@@ -16,12 +17,10 @@
         "sector": "proton_reaction_inverse",
         "projectile": "proton",
         "target": "Ne-24",
-        "notes": ["x is the equal-velocity proton energy on the nucleus at rest; the beam energy per nucleon is in data.energy_per_nucleon", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = ERR-T (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-T: total}",
+        "notes": ["x is the equal-velocity proton energy on the nucleus at rest; the beam energy per nucleon is in data.energy_per_nucleon"],
         "error_roles": {
             "ERR-T": "total"
         },
-        "norm_err_source": "default 5 % (none stated)",
         "norm_group": "O1011",
         "normalization_components": [
             {
@@ -57,12 +56,12 @@
         "nucleus": "Ne-24",
         "measured_quantity": "sigma_R",
         "energy_per_nucleon_source": "EXFOR incident energy per nucleon (MEV/A, or the total beam energy divided by A; exfor_tools.parsing.parse_inc_energy)",
-        "selection": {
-            "default_use": true,
-            "reasons": [],
-            "flags": [],
-            "evaluation_sets": {}
-        },
+        "chain": [
+            {"op": "read", "reason": "per-point = ERR-T (total)", "source": "integral_set", "args": {"sector": "proton_reaction_inverse", "pointer": "", "nucleus": [24, 10], "reaction": "10-NE-24,NON", "raw": false}},
+            {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
+            {"op": "frame", "kind": "inverse_to_forward", "target": [24, 10]}
+        ],
+        "evaluations": ["elm-evaluation v1"],
         "curation": {
             "version": 2,
             "status": "use",

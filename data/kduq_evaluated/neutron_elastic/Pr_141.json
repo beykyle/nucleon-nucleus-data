@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 1.2,
         "energy_err": 0.0,
@@ -10,43 +11,43 @@
         "y_units": "b/sr",
         "data": {
             "x": [
-                28.1928389585,
-                38.2528876841,
-                48.3052525728,
-                58.3483424725,
-                73.3928095646,
-                93.410193809,
-                103.400228283,
-                113.3781019352,
-                128.3236780475,
-                143.2471965784,
-                153.186476993
+                28.192838958493542,
+                38.25288768407263,
+                48.30525257280786,
+                58.34834247245025,
+                73.39280956455345,
+                93.41019380900049,
+                103.40022828301007,
+                113.37810193517704,
+                128.3236780475325,
+                143.24719657837286,
+                153.18647699298654
             ],
             "y": [
-                1.8386596994,
-                1.1826119719,
-                0.8627154848,
-                0.6738825877,
-                0.293774119,
-                0.2171685105,
-                0.15349844,
-                0.1709601575,
-                0.191691451,
-                0.3429186352,
-                0.4021229079
+                1.838659699367086,
+                1.1826119719217172,
+                0.8627154847880789,
+                0.6738825877086948,
+                0.2937741190095158,
+                0.21716851045151914,
+                0.15349843996382279,
+                0.1709601575145901,
+                0.19169145103484533,
+                0.34291863520086874,
+                0.4021229079324815
             ],
             "y_err": [
-                0.0918342385,
-                0.0622947778,
-                0.0475434481,
-                0.041683459,
-                0.0229044228,
-                0.0210163075,
-                0.01805864,
-                0.0181016637,
-                0.0201780475,
-                0.0273121037,
-                0.0273484094
+                0.09183423847537003,
+                0.062294777785174074,
+                0.04754344807098484,
+                0.04168345903352751,
+                0.022904422838030045,
+                0.021016307463050242,
+                0.01805863999574386,
+                0.01810166373683895,
+                0.02017804747735214,
+                0.027312103688564765,
+                0.027348409355609574
             ],
             "systematic_normalization_error": 0.05
         },
@@ -55,13 +56,16 @@
         "projectile": "neutron",
         "target": "Pr-141",
         "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "lab-frame cross sections and uncertainties multiplied by the solid-angle Jacobian dOmega_lab/dOmega_cm (relativistic two-body kinematics; J = 0.9875 to 1.0129): EXFOR DATA with lab angles",
-            "assigned a default normalisation uncertainty of 5%, none reported",
             "derived from the kduq corpus"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [141, 59], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 1.2, "target": [141, 59], "projectile": [1, 0], "values": true},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 1.5,
         "energy_err": 0.03,
@@ -72,31 +76,31 @@
         "y_units": "b/sr",
         "data": {
             "x": [
-                30.2312862551,
-                40.2706101443,
-                50.2827076278,
-                60.3302496626,
-                70.3666411024,
-                80.3865617106,
-                90.4010737321,
-                100.4280123873,
-                110.3650348766,
-                120.3313523633,
-                130.3157947493,
-                140.2641744603,
-                150.2270518686
+                30.23128625512183,
+                40.27061014432662,
+                50.282707627773576,
+                60.3302496625971,
+                70.36664110243883,
+                80.38656171059101,
+                90.40107373207253,
+                100.42801238727039,
+                110.36503487663109,
+                120.3313523632714,
+                130.31579474931561,
+                140.26417446032056,
+                150.22705186856675
             ],
             "y": [
                 2.2,
                 1.518,
                 1.014,
                 0.511,
-                0.2648,
+                0.26480000000000004,
                 0.1467,
                 0.1077,
-                0.1079,
+                0.10790000000000001,
                 0.1275,
-                0.1593,
+                0.15930000000000002,
                 0.1875,
                 0.2356,
                 0.3477
@@ -123,11 +127,15 @@
         "projectile": "neutron",
         "target": "Pr-141",
         "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
             "derived from the kduq corpus"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [141, 59], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 2.03,
         "energy_err": 0.02,
@@ -138,27 +146,27 @@
         "y_units": "b/sr",
         "data": {
             "x": [
-                30.2312862551,
-                40.2706101443,
-                50.2827076278,
-                60.3302496626,
-                70.3666411024,
-                80.3865617106,
-                90.4010737321,
-                100.4280123873,
-                110.3650348766,
-                120.3313523633,
-                130.3157947493,
-                140.2641744603,
-                150.2270518686
+                30.23128625512183,
+                40.27061014432662,
+                50.282707627773576,
+                60.3302496625971,
+                70.36664110243883,
+                80.38656171059101,
+                90.40107373207253,
+                100.42801238727039,
+                110.36503487663109,
+                120.3313523632714,
+                130.31579474931561,
+                140.26417446032056,
+                150.22705186856675
             ],
             "y": [
                 2.104,
                 1.094,
                 0.6658,
-                0.3273,
+                0.32730000000000004,
                 0.1027,
-                0.0435,
+                0.043500000000000004,
                 0.0349,
                 0.0599,
                 0.0835,
@@ -174,9 +182,9 @@
                 0.0056,
                 0.002,
                 0.002,
-                0.0013,
+                0.0013000000000000002,
                 0.0014,
-                0.0013,
+                0.0013000000000000002,
                 0.0037,
                 0.004,
                 0.0022,
@@ -189,11 +197,15 @@
         "projectile": "neutron",
         "target": "Pr-141",
         "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
             "derived from the kduq corpus"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [141, 59], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 2.545,
         "energy_err": 0.02,
@@ -204,38 +216,38 @@
         "y_units": "b/sr",
         "data": {
             "x": [
-                30.2312862551,
-                40.2706101443,
-                50.2827076278,
-                60.3302496626,
-                70.3666411024,
-                80.3865617106,
-                90.4010737321,
-                100.4280123873,
-                110.3650348766,
-                120.3313523633,
-                130.3157947493,
-                140.2641744603,
-                150.2270518686
+                30.23128625512183,
+                40.27061014432662,
+                50.282707627773576,
+                60.3302496625971,
+                70.36664110243883,
+                80.38656171059101,
+                90.40107373207253,
+                100.42801238727039,
+                110.36503487663109,
+                120.3313523632714,
+                130.31579474931561,
+                140.26417446032056,
+                150.22705186856675
             ],
             "y": [
                 1.861,
-                1.019,
-                0.5497,
+                1.0190000000000001,
+                0.5497000000000001,
                 0.2155,
                 0.048,
                 0.03,
                 0.0193,
                 0.0446,
                 0.0699,
-                0.1002,
-                0.0894,
-                0.0809,
+                0.10020000000000001,
+                0.08940000000000001,
+                0.08090000000000001,
                 0.0732
             ],
             "y_err": [
                 0.032,
-                0.0168,
+                0.016800000000000002,
                 0.0096,
                 0.0046,
                 0.0014,
@@ -255,11 +267,15 @@
         "projectile": "neutron",
         "target": "Pr-141",
         "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
             "derived from the kduq corpus"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [141, 59], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 3.07,
         "energy_err": 0.02,
@@ -270,47 +286,47 @@
         "y_units": "b/sr",
         "data": {
             "x": [
-                30.2312862551,
-                40.2706101443,
-                50.2827076278,
-                60.3302496626,
-                70.3666411024,
-                80.3865617106,
-                90.4010737321,
-                100.4280123873,
-                110.3650348766,
-                120.3313523633,
-                130.3157947493,
-                140.2641744603,
-                150.2270518686
+                30.23128625512183,
+                40.27061014432662,
+                50.282707627773576,
+                60.3302496625971,
+                70.36664110243883,
+                80.38656171059101,
+                90.40107373207253,
+                100.42801238727039,
+                110.36503487663109,
+                120.3313523632714,
+                130.31579474931561,
+                140.26417446032056,
+                150.22705186856675
             ],
             "y": [
                 1.752,
                 0.855,
                 0.363,
                 0.1529,
-                0.0754,
+                0.07540000000000001,
                 0.022,
-                0.013,
+                0.013000000000000001,
                 0.0334,
                 0.0767,
                 0.1005,
-                0.0944,
-                0.0644,
+                0.09440000000000001,
+                0.06440000000000001,
                 0.0394
             ],
             "y_err": [
-                0.036,
+                0.036000000000000004,
                 0.02,
                 0.0092,
                 0.0046,
                 0.0027,
                 0.0017,
-                0.0013,
+                0.0013000000000000002,
                 0.0015,
                 0.0022,
-                0.0026,
-                0.0026,
+                0.0026000000000000003,
+                0.0026000000000000003,
                 0.002,
                 0.0017
             ],
@@ -321,11 +337,15 @@
         "projectile": "neutron",
         "target": "Pr-141",
         "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
             "derived from the kduq corpus"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [141, 59], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 3.2,
         "energy_err": 0.05,
@@ -336,25 +356,25 @@
         "y_units": "b/sr",
         "data": {
             "x": [
-                20.0990416734,
-                30.1971297285,
-                40.2971944097,
-                50.2976033876,
-                60.4027587806,
-                70.3970544532,
-                80.3981838811,
-                90.4010737321,
-                100.3988847378,
-                110.4017087487,
-                120.3977571145,
-                130.3007678229
+                20.099041673359572,
+                30.19712972845065,
+                40.29719440965343,
+                50.29760338755548,
+                60.402758780634905,
+                70.39705445320482,
+                80.39818388107422,
+                90.40107373207253,
+                100.3988847377867,
+                110.40170874868608,
+                120.39775711447079,
+                130.30076782294486
             ],
             "y": [
                 3.021,
                 1.964,
                 0.9938,
                 0.3668,
-                0.1618,
+                0.16180000000000003,
                 0.1006,
                 0.0121,
                 0.0105,
@@ -367,11 +387,11 @@
                 0.167,
                 0.1,
                 0.0588,
-                0.0556,
+                0.055600000000000004,
                 0.0286,
                 0.0185,
-                0.0204,
-                0.0333,
+                0.020399999999999998,
+                0.033299999999999996,
                 0.0256,
                 0.0263,
                 0.037,
@@ -384,11 +404,15 @@
         "projectile": "neutron",
         "target": "Pr-141",
         "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
             "derived from the kduq corpus"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [141, 59], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 3.578,
         "energy_err": 0.02,
@@ -399,29 +423,29 @@
         "y_units": "b/sr",
         "data": {
             "x": [
-                30.2312862551,
-                40.2706101443,
-                50.2827076278,
-                60.3302496626,
-                70.3666411024,
-                80.3865617106,
-                90.4010737321,
-                100.4280123873,
-                110.3650348766,
-                120.3313523633,
-                130.3157947493,
-                140.2641744603,
-                150.2270518686
+                30.23128625512183,
+                40.27061014432662,
+                50.282707627773576,
+                60.3302496625971,
+                70.36664110243883,
+                80.38656171059101,
+                90.40107373207253,
+                100.42801238727039,
+                110.36503487663109,
+                120.3313523632714,
+                130.31579474931561,
+                140.26417446032056,
+                150.22705186856675
             ],
             "y": [
                 1.408,
                 0.6941,
                 0.2823,
                 0.1546,
-                0.0779,
+                0.07790000000000001,
                 0.0272,
                 0.0123,
-                0.0295,
+                0.029500000000000002,
                 0.0825,
                 0.1158,
                 0.1105,
@@ -432,16 +456,16 @@
                 0.046,
                 0.0234,
                 0.011,
-                0.0062,
+                0.006200000000000001,
                 0.0034,
                 0.0019,
-                0.0013,
-                0.0018,
+                0.0013000000000000002,
+                0.0018000000000000002,
                 0.003,
                 0.0037,
                 0.0037,
                 0.0028,
-                0.0018
+                0.0018000000000000002
             ],
             "systematic_normalization_error": 0.05
         },
@@ -450,11 +474,15 @@
         "projectile": "neutron",
         "target": "Pr-141",
         "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
             "derived from the kduq corpus"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [141, 59], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 8.0,
         "energy_err": 0.4,
@@ -487,20 +515,20 @@
             ],
             "y": [
                 1.0988,
-                0.3323,
+                0.33230000000000004,
                 0.04308,
-                0.0467,
+                0.046700000000000005,
                 0.2512,
                 0.3837,
-                0.4618,
+                0.46180000000000004,
                 0.2602,
                 0.1352,
                 0.03,
-                0.0113,
+                0.011300000000000001,
                 0.0713,
                 0.0891,
                 0.0205,
-                0.0407,
+                0.04070000000000001,
                 0.0485,
                 0.0291,
                 0.001,
@@ -518,8 +546,8 @@
                 0.0078,
                 0.0017,
                 0.0007,
-                0.0041,
-                0.0052,
+                0.0040999999999999995,
+                0.005200000000000001,
                 0.0012,
                 0.0024,
                 0.0028,
@@ -535,9 +563,12 @@
         "target": "Pr-141",
         "notes": [
             "EXFOR records this as scattering (SCT) summed over excitations up to 800 keV rather than as resolved elastic scattering; the supplement counts it as elastic, and it is kept on that basis",
-            "assigned a default normalisation uncertainty of 5%, none reported",
             "derived from the kduq corpus"
         ],
-        "summed_excitation_max_MeV": 0.8
+        "summed_excitation_max_MeV": 0.8,
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [141, 59], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ]
     }
 ]

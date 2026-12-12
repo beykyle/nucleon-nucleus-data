@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 18.6,
         "energy_err": 0.0,
@@ -10,22 +11,22 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                30.5078997003,
-                36.0898700101,
-                41.6664054986,
-                47.2368011474,
-                52.8004085793,
-                58.3566420432,
-                63.9049838203,
-                69.4449889993,
-                74.9762895775,
-                80.4985978467,
-                86.0117090337,
-                91.51550317,
-                97.0099461727,
-                102.4950901289,
-                107.9710727799,
-                113.4381162131
+                30.50789970029203,
+                36.08987001006701,
+                41.66640549862329,
+                47.2368011474279,
+                52.800408579288515,
+                58.356642043224575,
+                63.904983820292216,
+                69.4449889993436,
+                74.9762895775271,
+                80.49859784669604,
+                86.01170903372793,
+                91.5155031699898,
+                97.00994617272708,
+                102.49509012890354,
+                107.9710727798707,
+                113.43811621308267
             ],
             "y": [
                 0.091,
@@ -88,13 +89,17 @@
         "projectile": "proton",
         "target": "Ni-58",
         "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
             "derived from the kduq corpus",
             "copied unchanged from kduq_evaluated: no compound-elastic correction (sigma_tot already contains compound elastic; analysing powers as in ELM; scripts/talys_compound.py)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [58, 28], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 18.6, "target": [58, 28], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 20.9,
         "energy_err": 0.0,
@@ -203,12 +208,16 @@
         "projectile": "proton",
         "target": "Ni-58",
         "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
             "derived from the kduq corpus",
             "copied unchanged from kduq_evaluated: no compound-elastic correction (sigma_tot already contains compound elastic; analysing powers as in ELM; scripts/talys_compound.py)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [58, 28], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 24.6,
         "energy_err": 0.0,
@@ -322,15 +331,21 @@
         "target": "Ni-58",
         "notes": [
             "the supplement tabulates subentry O0091017 for this data set, which is no longer in EXFOR; taken from O0091015 in the same entry at the same scattering energy",
-            "assigned a default normalisation uncertainty of 5%, none reported",
             "derived from the kduq corpus",
-            "author uncertainty at 18 of 30 points without one in EXFOR (added in quadrature to the reader error): Van Hall et al., NPA 291 (1977) 63: 3 % (Fe), 2 % (Ni) assigned; Ay 0.02 (figures)",
-            "EXFOR's author error, not the reader error alone, at 12 of 30 points: reader (+) author",
-            "author-errors v4 (docs/AUTHOR_UNCERTAINTIES.md)",
             "copied unchanged from kduq_evaluated: no compound-elastic correction (sigma_tot already contains compound elastic; analysing powers as in ELM; scripts/talys_compound.py)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [58, 28], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-DIG"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
+            {"op": "error_set", "stage": "evaluate", "reason": "Van Hall et al., NPA 291 (1977) 63: 3 % (Fe), 2 % (Ni) assigned; Ay 0.02 (figures)", "idx": "0-17", "values": [0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897], "before": [0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01], "source": "reader (+) the paper's author error"},
+            {"op": "error_set", "stage": "evaluate", "idx": "18-29", "values": [0.026, 0.023259406699226017, 0.018027756377319945, 0.022360679774997897, 0.026, 0.026, 0.025079872407968905, 0.03162277660168379, 0.03162277660168379, 0.03162277660168379, 0.03162277660168379, 0.03162277660168379], "before": [0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01], "source": "reader (+) EXFOR's author error"}
+        ],
+        "evaluations": [
+            "author-errors v4"
         ]
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 30.04,
         "energy_err": 0.0,
@@ -395,12 +410,16 @@
         "projectile": "proton",
         "target": "Ni-58",
         "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
             "derived from the kduq corpus",
             "copied unchanged from kduq_evaluated: no compound-elastic correction (sigma_tot already contains compound elastic; analysing powers as in ELM; scripts/talys_compound.py)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [58, 28], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 40.0,
         "energy_err": 0.0,
@@ -478,28 +497,28 @@
                 0.00302,
                 0.01064,
                 0.00996,
-                0.00636,
+                0.006359999999999999,
                 0.00594,
-                0.00845,
+                0.008450000000000001,
                 0.014,
                 0.01908,
                 0.01452,
-                0.01479,
-                0.02094,
+                0.014790000000000001,
+                0.020939999999999997,
                 0.02431,
                 0.0351,
                 0.03455,
-                0.0386,
+                0.038599999999999995,
                 0.0421,
-                0.0492,
+                0.049199999999999994,
                 0.0659,
-                0.08829,
+                0.08829000000000001,
                 0.09386,
                 0.08372,
-                0.10044,
+                0.10043999999999999,
                 0.1113,
-                0.15599,
-                0.19248,
+                0.15599000000000002,
+                0.19248000000000004,
                 0.13695,
                 0.14874
             ],
@@ -542,12 +561,16 @@
         "target": "Ni-58",
         "notes": [
             "the supplement tabulates subentry O0208007 for this data set, which is no longer in EXFOR; taken from O0208012 in the same entry at the same scattering energy",
-            "assigned a default normalisation uncertainty of 5%, none reported",
             "derived from the kduq corpus",
             "copied unchanged from kduq_evaluated: no compound-elastic correction (sigma_tot already contains compound elastic; analysing powers as in ELM; scripts/talys_compound.py)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [58, 28], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-2"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 65.0,
         "energy_err": 0.0,
@@ -663,12 +686,16 @@
         "projectile": "proton",
         "target": "Ni-58",
         "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
             "derived from the kduq corpus",
             "copied unchanged from kduq_evaluated: no compound-elastic correction (sigma_tot already contains compound elastic; analysing powers as in ELM; scripts/talys_compound.py)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [58, 28], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 178.0,
         "energy_err": 0.135,
@@ -749,12 +776,16 @@
         "projectile": "proton",
         "target": "Ni-58",
         "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
             "derived from the kduq corpus",
             "copied unchanged from kduq_evaluated: no compound-elastic correction (sigma_tot already contains compound elastic; analysing powers as in ELM; scripts/talys_compound.py)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [58, 28], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 192.0,
         "energy_err": 2.0,
@@ -861,9 +892,12 @@
         "projectile": "proton",
         "target": "Ni-58",
         "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
             "derived from the kduq corpus",
             "copied unchanged from kduq_evaluated: no compound-elastic correction (sigma_tot already contains compound elastic; analysing powers as in ELM; scripts/talys_compound.py)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [58, 28], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     }
 ]

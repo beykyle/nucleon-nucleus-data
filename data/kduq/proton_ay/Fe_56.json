@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 14.0,
         "energy_err": 0.0,
@@ -107,11 +108,14 @@
         "sector": "proton_ay",
         "projectile": "proton",
         "target": "Fe-56",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [56, 26], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 18.6,
         "energy_err": 0.0,
@@ -122,27 +126,27 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                30.5260518782,
-                36.1109516015,
-                41.6902221733,
-                47.2631333651,
-                52.8290136168,
-                58.387256236,
-                63.937324999,
-                69.4787590977,
-                75.0111773877,
-                80.5342818967,
-                86.0478605589,
-                91.5517891515,
-                97.0460324132,
-                102.5306443377,
-                108.0057676374,
-                113.4716323867,
-                118.928553857,
-                125.3666611798,
-                129.817235583,
-                136.2370409049,
-                140.6759082848
+                30.5260518782204,
+                36.11095160153381,
+                41.69022217328999,
+                47.26313336511285,
+                52.82901361675614,
+                58.38725623603214,
+                63.93732499903199,
+                69.47875909768271,
+                75.0111773877143,
+                80.53428189670227,
+                86.04786055894571,
+                91.55178915145703,
+                97.0460324131847,
+                102.5306443376564,
+                108.00576763740256,
+                113.47163238667916,
+                118.92855385703538,
+                125.36666117980394,
+                129.8172355829851,
+                136.23704090493734,
+                140.67590828481963
             ],
             "y": [
                 0.1,
@@ -219,12 +223,15 @@
         "sector": "proton_ay",
         "projectile": "proton",
         "target": "Fe-56",
-        "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [56, 26], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 18.6, "target": [56, 26], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 20.4,
         "energy_err": 0.0,
@@ -337,11 +344,15 @@
         "projectile": "proton",
         "target": "Fe-56",
         "notes": [
-            "the supplement tabulates subentry O0091011 for this data set, which is no longer in EXFOR; taken from O0091009 in the same entry at the same scattering energy",
-            "assigned a default normalisation uncertainty of 5%, none reported"
+            "the supplement tabulates subentry O0091011 for this data set, which is no longer in EXFOR; taken from O0091009 in the same entry at the same scattering energy"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [56, 26], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-DIG"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 24.6,
         "energy_err": 0.0,
@@ -454,11 +465,15 @@
         "projectile": "proton",
         "target": "Fe-56",
         "notes": [
-            "the supplement tabulates subentry O0091013 for this data set, which is no longer in EXFOR; taken from O0091009 in the same entry at the same scattering energy",
-            "assigned a default normalisation uncertainty of 5%, none reported"
+            "the supplement tabulates subentry O0091013 for this data set, which is no longer in EXFOR; taken from O0091009 in the same entry at the same scattering energy"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [56, 26], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-DIG"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 65.0,
         "energy_err": 0.0,
@@ -564,11 +579,14 @@
         "sector": "proton_ay",
         "projectile": "proton",
         "target": "Fe-56",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [56, 26], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 179.0,
         "energy_err": 0.0,
@@ -579,12 +597,12 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                12.3690439526,
-                15.87227247,
-                20.471987503,
-                24.6031854322,
-                28.7216750234,
-                32.7904379036
+                12.369043952567532,
+                15.872272469968252,
+                20.471987503016823,
+                24.603185432201457,
+                28.721675023374758,
+                32.79043790361553
             ],
             "y": [
                 0.76144,
@@ -617,9 +635,12 @@
         "projectile": "proton",
         "target": "Fe-56",
         "notes": [
-            "the supplement tabulates this data set under natFe; EXFOR now assigns it to A=56, Z=26, which is used here",
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported"
+            "the supplement tabulates this data set under natFe; EXFOR now assigns it to A=56, Z=26, which is used here"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [56, 26], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 179.0, "target": [56, 26], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     }
 ]

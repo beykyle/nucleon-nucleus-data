@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "10047018",
         "source": "D.G.Foster Jr, D.W.Glasgow, Physical Review, Part C, Nuclear Physics 3, 576 (1971);  Data taken from the EXFOR database, file EXFOR 10047001 dated 197102, retrieved from the IAEA Nuclear Data Services website.",
@@ -16,9 +17,15 @@
         "sector": "neutron_total",
         "projectile": "neutron",
         "target": "S-0",
-        "notes": ["downsampled from 244 to 13 points, at most 1 per MeV", "assigned a default normalisation uncertainty of 5%, none reported"]
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "XS", "reaction": {"target": [0, 16], "projectile": [1, 0], "process": "tot"}, "settings": {"elastic_only": false, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "drop", "removed": "1-68,70-111,113-140,142-162,164-179,181-193,195-204,206-214,216-222,224-230,232-236,238-242", "rule": "downsample to 1 per MeV"},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ]
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "11540002",
         "source": "J.F.Whalen, J.W.Meadows, Progress report: ANL-7210 16 (1966);  Data taken from the EXFOR database, file EXFOR 11540001 dated 1966, retrieved from the IAEA Nuclear Data Services website.",
@@ -35,9 +42,16 @@
         "sector": "neutron_total",
         "projectile": "neutron",
         "target": "S-0",
-        "notes": ["restricted to the tabulated energy range 0.05199999999999999-0.152 MeV, dropping 491 point(s)", "downsampled from 49 to 2 points, at most 1 per MeV", "assigned a default normalisation uncertainty of 5%, none reported"]
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "XS", "reaction": {"target": [0, 16], "projectile": [1, 0], "process": "tot"}, "settings": {"elastic_only": false, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "window", "reason": "the tabulated energy range", "lo": 0.05199999999999999, "hi": 0.152, "removed": "49-539"},
+            {"op": "drop", "removed": "1-47", "rule": "downsample to 1 per MeV"},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ]
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "13753012",
         "source": "W.P.Abfalterer, F.B.Bateman, et al., Physical Review, Part C, Nuclear Physics 63, 044608 (2001);  Data taken from the EXFOR database, file EXFOR 13753001 dated 200104, retrieved from the IAEA Nuclear Data Services website.",
@@ -54,6 +68,12 @@
         "sector": "neutron_total",
         "projectile": "neutron",
         "target": "S-0",
-        "notes": ["restricted to the tabulated energy range 5.293-297.8 MeV, dropping 63 point(s)", "downsampled from 404 to 205 points, at most 1 per MeV", "assigned a default normalisation uncertainty of 5%, none reported"]
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "XS", "reaction": {"target": [0, 16], "projectile": [1, 0], "process": "tot"}, "settings": {"elastic_only": false, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "window", "reason": "the tabulated energy range", "lo": 5.293, "hi": 297.8, "removed": "404-466"},
+            {"op": "drop", "removed": "1-16,18-31,33-44,46-55,57-66,68-75,77-83,85-91,93-98,100-105,107-112,114-118,120-123,125-128,130-134,136-138,140-143,145-147,149-152,154-156,158-159,161-163,165-167,169-170,172-174,176-177,179-180,182-183,185-186,188-189,191-192,194,196-197,199-200,202,204-205,207,209,211-212,214,216,218,220,222,224,226,228,230,232,234,236,239,241,244,246,249,252,255,258,261,265,269,274,281", "rule": "downsample to 1 per MeV"},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ]
     }
 ]

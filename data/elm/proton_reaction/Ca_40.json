@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "O0150002",
         "source": "J.F.Turner, B.W.Ridley, et al., Nuclear Physics 58, 509 (1964);  Data taken from the EXFOR database, file EXFOR O0150001 dated 64, retrieved from the IAEA Nuclear Data Services website.",
@@ -16,12 +17,10 @@
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "Ca-40",
-        "notes": ["elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = ERR-T (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-T: total}",
+        "notes": [],
         "error_roles": {
             "ERR-T": "total"
         },
-        "norm_err_source": "default 5 % (none stated)",
         "norm_group": "O0150",
         "normalization_components": [
             {
@@ -56,16 +55,15 @@
             "facility": "(LINAC,2UK NIN)",
             "exfor_target": "Ca-40"
         },
-        "selection": {
-            "default_use": false,
-            "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)"],
-            "flags": ["isotope_coded_no_stated_composition: not_reviewed (); docs/S4_ISOTOPE_CODED_REPORT.md"],
-            "evaluation_sets": {}
-        },
+        "chain": [
+            {"op": "read", "reason": "per-point = ERR-T (total)", "source": "integral_set", "args": {"sector": "proton_reaction", "pointer": "", "nucleus": [40, 20], "reaction": "P,NON", "raw": false}},
+            {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true}
+        ],
+        "evaluations": ["elm-evaluation v1"],
         "curation": {
             "version": 2,
             "status": "excluded",
-            "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)"],
+            "reasons": ["composition unknown (decision 7)"],
             "core": false,
             "core_reason": null,
             "group": "O0150",
@@ -81,6 +79,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "O0330003",
         "source": "R.F.Carlson, A.J.Cox, et al., Physical Review, Part C, Nuclear Physics 12, 1167 (1975);  Data taken from the EXFOR database, file EXFOR O0330001 dated 1975, retrieved from the IAEA Nuclear Data Services website.",
@@ -97,12 +96,10 @@
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "Ca-40",
-        "notes": ["elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
+        "notes": [],
         "error_roles": {
             "DATA-ERR": "total"
         },
-        "norm_err_source": "default 5 % (none stated)",
         "norm_group": "O0330",
         "normalization_components": [
             {
@@ -133,12 +130,12 @@
             "facility": "(CYCLO,1CANMNA)",
             "exfor_target": "Ca-40"
         },
-        "selection": {
-            "default_use": true,
-            "reasons": [],
-            "flags": [],
-            "evaluation_sets": {}
-        },
+        "chain": [
+            {"op": "read", "reason": "per-point = DATA-ERR (total)", "source": "integral_set", "args": {"sector": "proton_reaction", "pointer": "", "nucleus": [40, 20], "reaction": "P,NON", "raw": false}},
+            {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
+            {"op": "sort", "order": "5-0"}
+        ],
+        "evaluations": ["elm-evaluation v1"],
         "curation": {
             "version": 2,
             "status": "use",
@@ -159,6 +156,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "O0341003",
         "source": "J.F.Dicello, G.Igo, Physical Review, Part C, Nuclear Physics 2, 488 (1970);  Data taken from the EXFOR database, file EXFOR O0341001 dated 70, retrieved from the IAEA Nuclear Data Services website.",
@@ -175,14 +173,13 @@
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "Ca-40",
-        "notes": ["elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = ERR-T (total); constant component(s) ERR-1, ERR-2 (4.5 %) exceed the total at 6 point(s), so are not part of it: normalisation, total unchanged; normalisation 4.47 % (author: Dicello & Igo, PRC 2, 488 (1970): ERR-1 elastic corrections 4 % (absolute) (+) ERR-2 average areal density 2 %); roles {ERR-1: norm_component, ERR-2: norm_component, ERR-T: total}",
+        "notes": [],
+        "error_model": "constant component(s) ERR-1, ERR-2 (4.5 %) exceed the total at 6 point(s), so are not part of it: normalisation, total unchanged",
         "error_roles": {
             "ERR-1": "norm_component",
             "ERR-2": "norm_component",
             "ERR-T": "total"
         },
-        "norm_err_source": "author: Dicello & Igo, PRC 2, 488 (1970): ERR-1 elastic corrections 4 % (absolute) (+) ERR-2 average areal density 2 %",
         "norm_group": "O0341",
         "normalization_components": [
             {
@@ -217,12 +214,11 @@
             "facility": "(CYCLO,1USALAS)",
             "exfor_target": "Ca-40"
         },
-        "selection": {
-            "default_use": true,
-            "reasons": [],
-            "flags": ["isotope_coded_no_stated_composition: isotopic (Dicello et al., PRC 2, 488 (1970), p. 490: foils from ORNL, 99.97 % 40Ca); docs/S4_ISOTOPE_CODED_REPORT.md"],
-            "evaluation_sets": {}
-        },
+        "chain": [
+            {"op": "read", "reason": "per-point = ERR-T (total)", "source": "integral_set", "args": {"sector": "proton_reaction", "pointer": "", "nucleus": [40, 20], "reaction": "P,NON", "raw": false}},
+            {"op": "norm", "reason": "author: Dicello & Igo, PRC 2, 488 (1970): ERR-1 elastic corrections 4 % (absolute) (+) ERR-2 average areal density 2 %", "to": 0.044721359549995794}
+        ],
+        "evaluations": ["elm-evaluation v1"],
         "curation": {
             "version": 2,
             "status": "use",

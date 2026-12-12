@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 11.0,
         "energy_err": 0.0,
@@ -48,7 +49,7 @@
                 0.08631,
                 0.1626,
                 0.1901,
-                0.173,
+                0.17300000000000001,
                 0.123,
                 0.07057,
                 0.03102,
@@ -62,31 +63,31 @@
                 0.01871,
                 0.01112,
                 0.00615,
-                0.00676,
+                0.0067599999999999995,
                 0.01151,
                 0.01559,
-                0.01605,
+                0.016050000000000002,
                 0.01233,
-                0.01152
+                0.011519999999999999
             ],
             "y_err": [
                 0.113,
                 0.0645,
                 0.0307,
-                0.00883,
+                0.008830000000000001,
                 0.00222,
                 0.00259,
                 0.00488,
                 0.0057,
                 0.00519,
                 0.00369,
-                0.00212,
+                0.0021200000000000004,
                 0.00093,
                 0.00079,
-                0.00039,
+                0.00039000000000000005,
                 0.00054,
                 0.00075,
-                0.00077,
+                0.0007700000000000001,
                 0.00083,
                 0.00093,
                 0.00079,
@@ -95,7 +96,7 @@
                 0.00034,
                 0.00054,
                 0.00064,
-                0.00065,
+                0.0006500000000000001,
                 0.00051,
                 0.00047
             ],
@@ -105,11 +106,14 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Sn-124",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [124, 50], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 24.0,
         "energy_err": 0.0,
@@ -147,14 +151,14 @@
                 140.3
             ],
             "y": [
-                2.8,
-                0.7294,
-                0.09201,
+                2.8000000000000003,
+                0.7293999999999999,
+                0.09201000000000001,
                 0.0442,
-                0.04702,
+                0.047020000000000006,
                 0.02216,
                 0.0178,
-                0.05501,
+                0.055009999999999996,
                 0.07905,
                 0.05367,
                 0.03622,
@@ -162,12 +166,12 @@
                 0.02668,
                 0.03221,
                 0.02383,
-                0.01985,
+                0.019850000000000003,
                 0.01324,
                 0.01137,
                 0.00985,
-                0.01186,
-                0.01013,
+                0.011859999999999999,
+                0.010130000000000002,
                 0.00654,
                 0.00438,
                 0.00517,
@@ -183,19 +187,19 @@
                 0.00223,
                 0.0032,
                 0.00472,
-                0.0061,
+                0.0060999999999999995,
                 0.00219,
-                0.0021,
+                0.0021000000000000003,
                 0.00163,
                 0.00193,
                 0.00145,
-                0.00144,
-                0.00119,
+                0.0014399999999999999,
+                0.0011899999999999999,
                 0.00098,
-                0.00162,
+                0.0016200000000000001,
                 0.00122,
                 0.0012,
-                0.00072,
+                0.0007199999999999999,
                 0.00058,
                 0.00086,
                 0.00099
@@ -206,8 +210,10 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Sn-124",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [124, 50], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     }
 ]

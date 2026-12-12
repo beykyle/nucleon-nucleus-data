@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "11452013",
         "source": "H.W.Newson, R.C.Block, et al., Annals of Physics (New York) 8, 211 (1959); Private communication: Newson  (1958);  Data taken from the EXFOR database, file EXFOR 11452001 dated 59, retrieved from the IAEA Nuclear Data Services website.",
@@ -17,12 +18,10 @@
         "sector": "neutron_total",
         "projectile": "neutron",
         "target": "Zr-94",
-        "notes": ["138 of 162 point(s) below 0.0894 MeV removed: top of the ENDF/B-VIII.1 resolved-resonance range (0.0894 MeV)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
+        "notes": [],
         "error_roles": {
             "DATA-ERR": "total"
         },
-        "norm_err_source": "default 5 % (none stated)",
         "norm_group": "11452",
         "normalization_components": [
             {
@@ -84,24 +83,23 @@
                 "base_MeV": 0.0894,
                 "boundary_MeV": null,
                 "fluctuation_threshold": 0.05
-            },
-            "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+            }
         },
         "sample_thickness": {
             "atoms_per_b": null,
             "all_atoms_per_b": [],
             "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
-        "selection": {
-            "default_use": false,
-            "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)"],
-            "flags": ["isotope_coded_no_stated_composition: exclude (Newson et al., Ann. Phys. 8, 211 (1959) (Elsevier, unavailable)); docs/S4_ISOTOPE_CODED_REPORT.md"],
-            "evaluation_sets": {}
-        },
+        "chain": [
+            {"op": "read", "reason": "per-point = DATA-ERR (total)", "source": "integral_set", "args": {"sector": "neutron_total", "pointer": "", "nucleus": [94, 40], "reaction": "N,TOT", "raw": false}},
+            {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
+            {"op": "window", "reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.0894 MeV)", "lo": 0.0894, "removed": "0-137"}
+        ],
+        "evaluations": ["elm-evaluation v1"],
         "curation": {
             "version": 2,
             "status": "excluded",
-            "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)"],
+            "reasons": ["composition unknown (decision 7)"],
             "core": false,
             "core_reason": null,
             "group": "11452",
@@ -117,6 +115,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "40617008",
         "source": "M.V.Pasechnik, M.B.Fedorov, et al., 5.All Union Conf.on Neutron Phys.,Kiev,15-19 Sep 1980 1, 304 (1980); Report other than progress report: INDC(CCP)-169 (1), 304 (1980);  Data taken from the EXFOR database, file EXFOR 40617001 dated 1980, retrieved from the IAEA Nuclear Data Services website.",
@@ -127,19 +126,16 @@
             "y": [12.74, 8.79, 9.52, 8.48],
             "y_err": [1.7, 0.57, 0.2, 0.1696],
             "y_err_stat": [1.7, 0.57, 0.2, 0.11],
-            "systematic_normalization_error": 0.05,
-            "y_err_before_floor": [1.7, 0.57, 0.2, 0.11]
+            "systematic_normalization_error": 0.05
         },
         "corpus": "elm",
         "sector": "neutron_total",
         "projectile": "neutron",
         "target": "Zr-94",
-        "notes": ["relative error floor 2 % applied at 1 of 4 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = ERR-S; normalisation 5 % (default 5 % (none stated)); roles {ERR-S: stat}",
+        "notes": [],
         "error_roles": {
             "ERR-S": "stat"
         },
-        "norm_err_source": "default 5 % (none stated)",
         "norm_group": "40617",
         "normalization_components": [
             {
@@ -200,20 +196,19 @@
                 "base_MeV": 0.0894,
                 "boundary_MeV": null,
                 "fluctuation_threshold": 0.05
-            },
-            "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+            }
         },
         "sample_thickness": {
             "atoms_per_b": null,
             "all_atoms_per_b": [],
             "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
-        "selection": {
-            "default_use": true,
-            "reasons": [],
-            "flags": [],
-            "evaluation_sets": {}
-        },
+        "chain": [
+            {"op": "read", "reason": "per-point = ERR-S", "source": "integral_set", "args": {"sector": "neutron_total", "pointer": "", "nucleus": [94, 40], "reaction": "N,TOT", "raw": false}},
+            {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
+            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "3", "before": [0.11]}
+        ],
+        "evaluations": ["elm-evaluation v1"],
         "curation": {
             "version": 2,
             "status": "use",
@@ -233,6 +228,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "40935008",
         "source": "M.B.Fedorov, V.D.Ovdienko, et al., Vop. At.Nauki i Tekhn.,Ser.Yadernye Konstanty , (1), 69 (1985); Report other than progress report: INDC(CCP)-244 69 (1985);  Data taken from the EXFOR database, file EXFOR 40935001 dated 1985, retrieved from the IAEA Nuclear Data Services website.",
@@ -248,12 +244,10 @@
         "sector": "neutron_total",
         "projectile": "neutron",
         "target": "Zr-94",
-        "notes": ["elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
+        "notes": [],
         "error_roles": {
             "DATA-ERR": "total"
         },
-        "norm_err_source": "default 5 % (none stated)",
         "norm_group": "40935",
         "normalization_components": [
             {
@@ -318,20 +312,18 @@
                 "base_MeV": 0.0894,
                 "boundary_MeV": null,
                 "fluctuation_threshold": 0.05
-            },
-            "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+            }
         },
         "sample_thickness": {
             "atoms_per_b": null,
             "all_atoms_per_b": [],
             "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
-        "selection": {
-            "default_use": true,
-            "reasons": [],
-            "flags": ["isotope_coded_no_stated_composition: isotopic (EXFOR SAMPLE: ZrO2, Zr-94 92.20 % (full assay)); docs/S4_ISOTOPE_CODED_REPORT.md"],
-            "evaluation_sets": {}
-        },
+        "chain": [
+            {"op": "read", "reason": "per-point = DATA-ERR (total)", "source": "integral_set", "args": {"sector": "neutron_total", "pointer": "", "nucleus": [94, 40], "reaction": "N,TOT", "raw": false}},
+            {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true}
+        ],
+        "evaluations": ["elm-evaluation v1"],
         "curation": {
             "version": 2,
             "status": "use",

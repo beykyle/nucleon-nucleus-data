@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 22.3,
         "energy_err": 0.0,
@@ -109,10 +110,15 @@
         "projectile": "proton",
         "target": "Cd-112",
         "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "derived from the chuq corpus",
-            "author uncertainty at 29 of 29 points without one in EXFOR (added in quadrature to the reader error): Petit et al., JPG 20 (1994) 1955: minimal error of 2 % assumed for cross section and analysing power",
-            "author-errors v4 (docs/AUTHOR_UNCERTAINTIES.md)"
+            "derived from the chuq corpus"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [112, 48], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-DIG"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
+            {"op": "error_set", "stage": "evaluate", "reason": "Petit et al., JPG 20 (1994) 1955: minimal error of 2 % assumed for cross section and analysing power", "idx": "0-28", "values": [0.0116619037896906, 0.0116619037896906, 0.0116619037896906, 0.0116619037896906, 0.0116619037896906, 0.0116619037896906, 0.0116619037896906, 0.0116619037896906, 0.0116619037896906, 0.0116619037896906, 0.0116619037896906, 0.0116619037896906, 0.01313097102273857, 0.0116619037896906, 0.015766305845060852, 0.0116619037896906, 0.0116619037896906, 0.0116619037896906, 0.0116619037896906, 0.015029584159250714, 0.014645463461427229, 0.012424749494456619, 0.01710673551557982, 0.0116619037896906, 0.0116619037896906, 0.0116619037896906, 0.01444505451703108, 0.014299664331724714, 0.0116619037896906], "before": [0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006, 0.006], "source": "reader (+) the paper's author error"}
+        ],
+        "evaluations": [
+            "author-errors v4"
         ]
     }
 ]

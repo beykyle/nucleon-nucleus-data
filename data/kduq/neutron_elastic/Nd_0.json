@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 0.98,
         "energy_err": 0.05,
@@ -10,37 +11,37 @@
         "y_units": "b/sr",
         "data": {
             "x": [
-                30.1994079186,
-                40.2555392628,
-                55.3257483349,
-                70.3739408315,
-                85.3964893048,
-                100.3930595342,
-                115.3597221606,
-                125.324039565,
-                136.7775208992
+                30.199407918591614,
+                40.25553926280184,
+                55.3257483349289,
+                70.3739408315097,
+                85.39648930480872,
+                100.39305953421609,
+                115.3597221605761,
+                125.32403956497204,
+                136.77752089919733
             ],
             "y": [
                 1.472,
                 1.093,
                 0.6369,
                 0.3404,
-                0.1878,
+                0.18780000000000002,
                 0.1413,
-                0.172,
-                0.2208,
-                0.3041
+                0.17200000000000001,
+                0.22080000000000002,
+                0.30410000000000004
             ],
             "y_err": [
-                0.018,
-                0.013,
+                0.018000000000000002,
+                0.013000000000000001,
                 0.0079,
                 0.004,
                 0.005,
                 0.003,
                 0.004,
                 0.005,
-                0.0061
+                0.0060999999999999995
             ],
             "systematic_normalization_error": 0.05
         },
@@ -49,9 +50,12 @@
         "projectile": "neutron",
         "target": "Nd-0",
         "notes": [
-            "EXFOR records this as scattering (SCT) summed over excitations up to 250 keV rather than as resolved elastic scattering; the supplement counts it as elastic, and it is kept on that basis",
-            "assigned a default normalisation uncertainty of 5%, none reported"
+            "EXFOR records this as scattering (SCT) summed over excitations up to 250 keV rather than as resolved elastic scattering; the supplement counts it as elastic, and it is kept on that basis"
         ],
-        "summed_excitation_max_MeV": 0.25
+        "summed_excitation_max_MeV": 0.25,
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 60], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ]
     }
 ]

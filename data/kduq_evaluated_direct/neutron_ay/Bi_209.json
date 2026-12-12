@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 4.5,
         "energy_err": 0.0,
@@ -10,18 +11,18 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                3.1150297204,
-                4.0193868952,
-                5.0242225434,
-                6.5314617209,
-                7.5362761653,
-                10.0482607303,
-                12.0577833245,
-                13.0625189424,
-                15.0719316071,
-                18.0858827212,
-                20.0950550161,
-                30.1389609738
+                3.1150297203735446,
+                4.019386895185262,
+                5.024222543420988,
+                6.53146172087655,
+                7.536276165283153,
+                10.04826073025443,
+                12.057783324508648,
+                13.062518942365216,
+                15.071931607076495,
+                18.085882721165763,
+                20.095055016119556,
+                30.138960973767112
             ],
             "y": [
                 -0.414,
@@ -58,13 +59,17 @@
         "projectile": "neutron",
         "target": "Bi-209",
         "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
             "derived from the kduq corpus",
             "copied unchanged from kduq_evaluated: no compound-elastic correction (sigma_tot already contains compound elastic; analysing powers as in ELM; scripts/talys_compound.py)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [209, 83], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 4.5, "target": [209, 83], "projectile": [1, 0]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 6.0,
         "energy_err": 0.175,
@@ -180,12 +185,16 @@
         "projectile": "neutron",
         "target": "Bi-209",
         "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
             "derived from the kduq corpus",
             "copied unchanged from kduq_evaluated: no compound-elastic correction (sigma_tot already contains compound elastic; analysing powers as in ELM; scripts/talys_compound.py)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [209, 83], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 9.0,
         "energy_err": 0.21,
@@ -313,9 +322,12 @@
         "projectile": "neutron",
         "target": "Bi-209",
         "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
             "derived from the kduq corpus",
             "copied unchanged from kduq_evaluated: no compound-elastic correction (sigma_tot already contains compound elastic; analysing powers as in ELM; scripts/talys_compound.py)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [209, 83], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     }
 ]

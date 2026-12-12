@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 23.0,
         "energy_err": 0.0,
@@ -30,10 +31,10 @@
                 138.12
             ],
             "y": [
-                0.002221,
-                0.001876,
+                0.0022210000000000003,
+                0.0018759999999999998,
                 0.002231,
-                0.00251,
+                0.0025099999999999996,
                 0.001902,
                 0.001536,
                 0.0005113,
@@ -41,16 +42,16 @@
                 0.0007079,
                 0.0007004,
                 0.0003322,
-                0.0002252,
-                0.0003073,
+                0.00022520000000000003,
+                0.00030730000000000004,
                 0.0003175,
                 0.0002817,
-                0.0002486,
+                0.00024859999999999997,
                 0.0002459,
                 0.0001835
             ],
             "y_err": [
-                5.8e-05,
+                5.800000000000001e-05,
                 6.2e-05,
                 6.6e-05,
                 7.9e-05,
@@ -59,9 +60,9 @@
                 7.37e-05,
                 7.52e-05,
                 3.87e-05,
-                4.34e-05,
+                4.3400000000000005e-05,
                 2e-05,
-                2.07e-05,
+                2.0700000000000002e-05,
                 6.66e-05,
                 1.83e-05,
                 1.58e-05,
@@ -78,11 +79,15 @@
         "sector": "charge_exchange",
         "projectile": "proton",
         "target": "Sn-120",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "normalisation uncertainty 11.0 % from the authors: Carlson et al., NPA 249 (1975) 29, p.36: error bars are relative only; absolute cross sections +-11 %",
-            "author-errors v4 (docs/AUTHOR_UNCERTAINTIES.md)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [120, 50], "projectile": [1, 1], "product": [1, 0], "residual": [120, 51]}, "settings": {"Einc_range": [5.0, 200.0], "Ex_range": [9.704, 10.704], "parsing_kwargs": {}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
+            {"op": "norm", "stage": "evaluate", "reason": "Carlson et al., NPA 249 (1975) 29, p.36: error bars are relative only; absolute cross sections +-11 %", "to": 0.11, "before": 0.05}
+        ],
+        "evaluations": [
+            "author-errors v4",
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -103,6 +108,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 25.0,
         "energy_err": 0.0,
@@ -214,88 +220,24 @@
                 1.6117e-05,
                 1.7516e-05
             ],
-            "x_err": [
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5
-            ],
-            "systematic_normalization_error": 0.1118033988749895,
-            "y_err_before_floor": [
-                0.00012635,
-                0.00010368000000000001,
-                0.00010229999999999999,
-                8.225e-05,
-                8.785e-05,
-                8.382000000000001e-05,
-                8.184e-05,
-                7.560000000000002e-05,
-                6.615e-05,
-                5.4016000000000006e-05,
-                4.608e-05,
-                4.41e-05,
-                4.132800000000001e-05,
-                4.4444000000000003e-05,
-                4.0051999999999995e-05,
-                4.256e-05,
-                3.5035e-05,
-                2.3192e-05,
-                1.4616e-05,
-                1.5904e-05,
-                1.7688000000000004e-05,
-                1.6037999999999998e-05,
-                1.4089e-05,
-                1.6072e-05,
-                1.8055999999999998e-05,
-                1.2727999999999999e-05,
-                1.6405e-05,
-                1.4136000000000002e-05,
-                1.5568e-05,
-                1.1663000000000002e-05,
-                1.6117e-05,
-                1.7516e-05
-            ]
+            "systematic_normalization_error": 0.1118033988749895
         },
         "corpus": "elm",
         "sector": "charge_exchange",
         "projectile": "proton",
         "target": "Sn-120",
         "notes": [
-            "frame of the values checked (12-10): values in the CM frame per O0178_thesis.pdf; O0178.pdf (high confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)",
-            "values and errors replaced by Doering thesis (MSU 1974) Table 5, 32 rows (EXFOR 33 digitised points); external/doering_1974_table5.csv",
-            "normalisation uncertainty 11.2 % from the authors: Doering: neutron-detection efficiency about 10 % (+) target thickness, beam integration and neutron attenuation, less than 5 %",
-            "author-errors v4 (docs/AUTHOR_UNCERTAINTIES.md)",
-            "relative error floor 2 % applied at 1 of 32 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "frame of the values checked (12-10): values in the CM frame per O0178_thesis.pdf; O0178.pdf (high confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [120, 50], "projectile": [1, 1], "product": [1, 0], "residual": [120, 51]}, "settings": {"Einc_range": [5.0, 200.0], "parsing_kwargs": {"statistical_err_labels": ["ERR-T", "DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": ["ERR-1"]}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "combine", "stage": "evaluate", "reason": "Doering thesis (MSU 1974) Table 5", "how": "replace", "inputs": [[{"op": "read", "source": "doering", "args": {"subentry": "O0178014", "scale": 0.001}}]]},
+            {"op": "norm", "stage": "evaluate", "reason": "Doering: neutron-detection efficiency about 10 % (+) target thickness, beam integration and neutron attenuation, less than 5 %", "to": 0.1118033988749895, "before": 0.09999999999999999},
+            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0", "before": [0.00012635]}
+        ],
+        "evaluations": [
+            "author-errors v4",
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -316,6 +258,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 30.4,
         "energy_err": 0.0,
@@ -326,25 +269,25 @@
         "y_units": "b/sr",
         "data": {
             "x": [
-                2.0232244525,
-                10.1155568137,
-                20.2276008709,
-                30.3327262853,
-                40.4277376627
+                2.0232244524897056,
+                10.115556813675802,
+                20.227600870884945,
+                30.332726285268432,
+                40.427737662726514
             ],
             "y": [
-                0.0103874563,
-                0.0063440555,
-                0.0013993008,
-                0.0010390117,
-                0.0008842219
+                0.010387456347375899,
+                0.0063440554873049025,
+                0.0013993007863260262,
+                0.0010390117230587965,
+                0.0008842218889608438
             ],
             "y_err": [
-                0.000752431,
-                0.0004301055,
-                0.0002250624,
-                0.0002548519,
-                0.0002357925
+                0.0007524309865926098,
+                0.00043010545676643405,
+                0.00022506236423425598,
+                0.00025485193207102556,
+                0.00023579250372289165
             ],
             "systematic_normalization_error": 0.1
         },
@@ -352,10 +295,13 @@
         "sector": "charge_exchange",
         "projectile": "proton",
         "target": "Sn-120",
-        "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics, Ex = 10.204 MeV)",
-            "lab-frame cross sections and uncertainties multiplied by the solid-angle Jacobian dOmega_lab/dOmega_cm (relativistic two-body kinematics, Ex = 10.204 MeV; J = 0.9772 to 0.9825): EXFOR DATA with lab angles",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [120, 50], "projectile": [1, 1], "product": [1, 0], "residual": [120, 51]}, "settings": {"Einc_range": [5.0, 200.0], "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": ["ERR-T"]}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 30.4, "target": [120, 50], "projectile": [1, 1], "ejectile": [1, 0], "residual": [120, 51], "Ex": 10.204, "values": true}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -376,6 +322,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 35.0,
         "energy_err": 0.0,
@@ -394,26 +341,19 @@
             ],
             "y": [
                 0.01308,
-                0.01206,
+                0.012060000000000001,
                 0.006878,
-                0.00306,
+                0.0030600000000000002,
                 0.000861
             ],
             "y_err": [
                 0.0002616,
-                0.0002412,
+                0.00024120000000000004,
                 0.00013756,
                 6.28e-05,
                 4.49e-05
             ],
-            "systematic_normalization_error": 0.05,
-            "y_err_before_floor": [
-                0.000168,
-                0.000154,
-                8.48e-05,
-                6.28e-05,
-                4.49e-05
-            ]
+            "systematic_normalization_error": 0.05
         },
         "ex_energy": 10.24,
         "ex_energy_err": 0.0,
@@ -422,10 +362,14 @@
         "sector": "charge_exchange",
         "projectile": "proton",
         "target": "Sn-120",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "relative error floor 2 % applied at 3 of 5 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [120, 50], "projectile": [1, 1], "product": [1, 0], "residual": [120, 51]}, "settings": {"Einc_range": [5.0, 200.0], "Ex_range": [9.904, 10.504000000000001], "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
+            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-2", "before": [0.00016800000000000002, 0.000154, 8.48e-05]}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -446,6 +390,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 35.0,
         "energy_err": 0.0,
@@ -557,87 +502,24 @@
                 5.6695e-06,
                 8.5215e-06
             ],
-            "x_err": [
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5
-            ],
-            "systematic_normalization_error": 0.1118033988749895,
-            "y_err_before_floor": [
-                0.00026880000000000003,
-                0.00010080000000000001,
-                8.100000000000002e-05,
-                6.9e-05,
-                6.0564e-05,
-                5.5119999999999994e-05,
-                4.5780000000000006e-05,
-                4.736000000000001e-05,
-                4.0560000000000005e-05,
-                3.9833e-05,
-                3.8808000000000005e-05,
-                3.017e-05,
-                3.2422e-05,
-                3.276e-05,
-                2.0832000000000003e-05,
-                1.71e-05,
-                1.8875e-05,
-                1.7672000000000003e-05,
-                1.5015e-05,
-                1.5347e-05,
-                1.3014299999999998e-05,
-                1.11315e-05,
-                1.2167200000000001e-05,
-                9.588e-06,
-                1.8710999999999998e-05,
-                8.236e-06,
-                1.2489e-05,
-                1.5337e-05,
-                5.2923e-06,
-                5.823299999999999e-06,
-                5.6695e-06,
-                8.5215e-06
-            ]
+            "systematic_normalization_error": 0.1118033988749895
         },
         "corpus": "elm",
         "sector": "charge_exchange",
         "projectile": "proton",
         "target": "Sn-120",
         "notes": [
-            "frame of the values checked (12-10): values in the CM frame per O0178_thesis.pdf; O0178.pdf (high confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)",
-            "values and errors replaced by Doering thesis (MSU 1974) Table 5, 32 rows (EXFOR 32 digitised points); external/doering_1974_table5.csv",
-            "normalisation uncertainty 11.2 % from the authors: Doering: neutron-detection efficiency about 10 % (+) target thickness, beam integration and neutron attenuation, less than 5 %",
-            "author-errors v4 (docs/AUTHOR_UNCERTAINTIES.md)",
-            "relative error floor 2 % applied at 1 of 32 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "frame of the values checked (12-10): values in the CM frame per O0178_thesis.pdf; O0178.pdf (high confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [120, 50], "projectile": [1, 1], "product": [1, 0], "residual": [120, 51]}, "settings": {"Einc_range": [5.0, 200.0], "parsing_kwargs": {"statistical_err_labels": ["ERR-T", "DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": ["ERR-1"]}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "combine", "stage": "evaluate", "reason": "Doering thesis (MSU 1974) Table 5", "how": "replace", "inputs": [[{"op": "read", "source": "doering", "args": {"subentry": "O0178013", "scale": 0.001}}]]},
+            {"op": "norm", "stage": "evaluate", "reason": "Doering: neutron-detection efficiency about 10 % (+) target thickness, beam integration and neutron attenuation, less than 5 %", "to": 0.1118033988749895, "before": 0.1},
+            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "1", "before": [0.00010080000000000001]}
+        ],
+        "evaluations": [
+            "author-errors v4",
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -658,6 +540,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 45.0,
         "energy_err": 0.0,
@@ -769,40 +652,6 @@
                 5.067600000000001e-06,
                 5.8219999999999995e-06
             ],
-            "x_err": [
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5,
-                1.5
-            ],
             "systematic_normalization_error": 0.1118033988749895
         },
         "corpus": "elm",
@@ -810,11 +659,16 @@
         "projectile": "proton",
         "target": "Sn-120",
         "notes": [
-            "frame of the values checked (12-10): values in the CM frame per O0178_thesis.pdf; O0178.pdf (high confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)",
-            "values and errors replaced by Doering thesis (MSU 1974) Table 5, 32 rows (EXFOR 32 digitised points); external/doering_1974_table5.csv",
-            "normalisation uncertainty 11.2 % from the authors: Doering: neutron-detection efficiency about 10 % (+) target thickness, beam integration and neutron attenuation, less than 5 %",
-            "author-errors v4 (docs/AUTHOR_UNCERTAINTIES.md)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "frame of the values checked (12-10): values in the CM frame per O0178_thesis.pdf; O0178.pdf (high confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [120, 50], "projectile": [1, 1], "product": [1, 0], "residual": [120, 51]}, "settings": {"Einc_range": [5.0, 200.0], "parsing_kwargs": {"statistical_err_labels": ["ERR-T", "DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": ["ERR-1"]}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "combine", "stage": "evaluate", "reason": "Doering thesis (MSU 1974) Table 5", "how": "replace", "inputs": [[{"op": "read", "source": "doering", "args": {"subentry": "O0178012", "scale": 0.001}}]]},
+            {"op": "norm", "stage": "evaluate", "reason": "Doering: neutron-detection efficiency about 10 % (+) target thickness, beam integration and neutron attenuation, less than 5 %", "to": 0.1118033988749895, "before": 0.09999999999999999}
+        ],
+        "evaluations": [
+            "author-errors v4",
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -835,6 +689,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 49.4,
         "energy_err": 0.0,
@@ -845,31 +700,31 @@
         "y_units": "b/sr",
         "data": {
             "x": [
-                2.020619748,
-                10.1025964405,
-                20.2020724706,
-                30.2954028266,
-                40.379749615,
-                50.452548785,
-                60.5115881913
+                2.020619748040941,
+                10.102596440450673,
+                20.202072470647618,
+                30.295402826568523,
+                40.379749615038186,
+                50.45254878499667,
+                60.51158819128087
             ],
             "y": [
-                0.0018908268,
-                0.0015091945,
-                0.0025111162,
-                0.0008153839,
-                0.0008564372,
-                0.0001480362,
-                0.0003266376
+                0.0018908267777489117,
+                0.0015091944565162278,
+                0.0025111162148738256,
+                0.000815383867588983,
+                0.0008564371799302588,
+                0.00014803621791474762,
+                0.00032663761695854963
             ],
             "y_err": [
-                0.0002547228,
-                0.000274399,
-                0.0005100705,
-                0.000196478,
-                0.0001378175,
-                7.89526e-05,
-                8.9083e-05
+                0.00025472277834959434,
+                0.0002743989920938596,
+                0.000510070481146246,
+                0.00019647804038288748,
+                0.0001378174772301566,
+                7.895264955453208e-05,
+                8.90829864432408e-05
             ],
             "systematic_normalization_error": 0.1
         },
@@ -877,10 +732,13 @@
         "sector": "charge_exchange",
         "projectile": "proton",
         "target": "Sn-120",
-        "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics, Ex = 10.204 MeV)",
-            "lab-frame cross sections and uncertainties multiplied by the solid-angle Jacobian dOmega_lab/dOmega_cm (relativistic two-body kinematics, Ex = 10.204 MeV; J = 0.9797 to 0.9898): EXFOR DATA with lab angles",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [120, 50], "projectile": [1, 1], "product": [1, 0], "residual": [120, 51]}, "settings": {"Einc_range": [5.0, 200.0], "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": ["ERR-T"]}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 49.4, "target": [120, 50], "projectile": [1, 1], "ejectile": [1, 0], "residual": [120, 51], "Ex": 10.204, "values": true}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,

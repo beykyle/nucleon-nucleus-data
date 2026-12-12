@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "21103008",
         "source": "P.H.Bowen, J.P.Scanlon, et al., Nuclear Physics 22, 640 (1961);  Data taken from the EXFOR database, file EXFOR 21103001 dated 196102, retrieved from the IAEA Nuclear Data Services website.",
@@ -11,19 +12,16 @@
             "y_err": [0.24, 0.23, 0.24, 0.23, 0.24, 0.22, 0.25, 0.22, 0.22, 0.22, 0.26, 0.22, 0.21, 0.2, 0.19, 0.18, 0.18, 0.17, 0.17, 0.17, 0.16, 0.16, 0.15, 0.15, 0.15, 0.14, 0.14, 0.13, 0.13, 0.12, 0.12, 0.12, 0.13, 0.11, 0.1052, 0.102, 0.0976, 0.098, 0.1002, 0.0968, 0.09640000000000001, 0.0958, 0.09300000000000001, 0.09519999999999999, 0.09640000000000001, 0.0936, 0.0956, 0.63, 0.61, 0.59, 0.57, 0.56, 0.64, 0.53, 0.51, 0.51, 0.55, 0.49, 0.49, 0.49, 0.49, 0.51, 0.54, 0.66],
             "x_err": [0.165, 0.165, 0.17, 0.175, 0.18, 0.185, 0.195, 0.2, 0.21, 0.215, 0.22, 0.23, 0.235, 0.24, 0.25, 0.255, 0.26, 0.27, 0.285, 0.295, 0.305, 0.315, 0.325, 0.34, 0.36, 0.38, 0.39, 0.4, 0.415, 0.43, 0.45, 0.48, 0.505, 0.535, 0.56, 0.575, 0.605, 0.645, 0.69, 0.725, 0.75, 0.8, 0.85, 0.9, 0.95, 1.0, 1.05, 1.1, 1.15, 1.2, 1.25, 1.35, 1.5, 1.6, 1.75, 1.9, 2.0, 2.15, 2.3, 2.4, 2.5, 2.65, 2.85, 3.0],
             "systematic_normalization_error": 0.01,
-            "energy_resolution": [0.165, 0.165, 0.17, 0.175, 0.18, 0.185, 0.195, 0.2, 0.21, 0.215, 0.22, 0.23, 0.235, 0.24, 0.25, 0.255, 0.26, 0.27, 0.285, 0.295, 0.305, 0.315, 0.325, 0.34, 0.36, 0.38, 0.39, 0.4, 0.415, 0.43, 0.45, 0.48, 0.505, 0.535, 0.56, 0.575, 0.605, 0.645, 0.69, 0.725, 0.75, 0.8, 0.85, 0.9, 0.95, 1.0, 1.05, 1.1, 1.15, 1.2, 1.25, 1.35, 1.5, 1.6, 1.75, 1.9, 2.0, 2.15, 2.3, 2.4, 2.5, 2.65, 2.85, 3.0],
-            "y_err_before_floor": [0.24, 0.23, 0.24, 0.23, 0.24, 0.22, 0.25, 0.22, 0.22, 0.22, 0.26, 0.22, 0.21, 0.2, 0.19, 0.18, 0.18, 0.17, 0.17, 0.17, 0.16, 0.16, 0.15, 0.15, 0.15, 0.14, 0.14, 0.13, 0.13, 0.12, 0.12, 0.12, 0.13, 0.11, 0.104, 0.101, 0.096, 0.09, 0.088, 0.083, 0.082, 0.079, 0.074, 0.073, 0.069, 0.068, 0.065, 0.63, 0.61, 0.59, 0.57, 0.56, 0.64, 0.53, 0.51, 0.51, 0.55, 0.49, 0.49, 0.49, 0.49, 0.51, 0.54, 0.66]
+            "energy_resolution": [0.165, 0.165, 0.17, 0.175, 0.18, 0.185, 0.195, 0.2, 0.21, 0.215, 0.22, 0.23, 0.235, 0.24, 0.25, 0.255, 0.26, 0.27, 0.285, 0.295, 0.305, 0.315, 0.325, 0.34, 0.36, 0.38, 0.39, 0.4, 0.415, 0.43, 0.45, 0.48, 0.505, 0.535, 0.56, 0.575, 0.605, 0.645, 0.69, 0.725, 0.75, 0.8, 0.85, 0.9, 0.95, 1.0, 1.05, 1.1, 1.15, 1.2, 1.25, 1.35, 1.5, 1.6, 1.75, 1.9, 2.0, 2.15, 2.3, 2.4, 2.5, 2.65, 2.85, 3.0]
         },
         "corpus": "elm_test",
         "sector": "neutron_total",
         "projectile": "neutron",
         "target": "U-0",
-        "notes": ["measured on a natural U target; kept as the natural element (composition block gives the isotopes)", "agrees with the reference 14825005: median local ratio 0.9932 over 46 common energies (+-2 % windows, overlap only)", "restricted to 10-300 MeV: Kyle: start at about 10-20 MeV. The fluctuation analysis (notebooks/elm_test/neutron_total.ipynb) gives a residual fluctuation of the 5 %-of-E Lorentz average <= 0.4 % in every dense 232Th/238U set from about 2 MeV up, so fluctuations do not force a later start; the lowest start in Kyle's window keeps the most data. The 10-20 MeV window itself rests on model scope (deformation / coupled channels, fission), not on fluctuations", "relative error floor 2 % applied at 13 of 64 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = DATA-ERR (total); normalisation 1 % (author: Bowen et al., NP 22, 640 (1961), EXFOR ERR-ANALYS: systematic errors 'less than 1% for the other cross section' (than hydrogen)); roles {DATA-ERR: total}",
+        "notes": ["measured on a natural U target; kept as the natural element; the composition block gives the isotopes", "agrees with the reference 14825005: median local ratio 0.9932 over 46 common energies (+-2 % windows, overlap only)"],
         "error_roles": {
             "DATA-ERR": "total"
         },
-        "norm_err_source": "author: Bowen et al., NP 22, 640 (1961), EXFOR ERR-ANALYS: systematic errors 'less than 1% for the other cross section' (than hydrogen)",
         "norm_group": "21103",
         "normalization_components": [
             {
@@ -65,6 +63,12 @@
         "natural_target": true,
         "out_of_domain": "deformed",
         "out_of_domain_reason": "deformed target, a rotor (R4/2 = E(4+)/E(2+) >= 2.9 from RIPL-3, external/rotor_table.csv; a natural element with >= 10% rotor atoms): 232Th, 238U, natural U, natural Sm (152Sm, 154Sm): a spherical optical model is not adequate (Kyle 12-09, 12-10, 12-11); an extrapolation test",
+        "chain": [
+            {"op": "read", "reason": "per-point = DATA-ERR (total)", "source": "integral_set", "args": {"sector": "neutron_total", "pointer": "", "nucleus": [0, 92], "reaction": "N,TOT", "raw": false}},
+            {"op": "norm", "reason": "author: Bowen et al., NP 22, 640 (1961), EXFOR ERR-ANALYS: systematic errors 'less than 1% for the other cross section' (than hydrogen)", "to": 0.01},
+            {"op": "window", "reason": "Kyle: start at about 10-20 MeV. The fluctuation analysis (notebooks/elm_test/neutron_total.ipynb) gives a residual fluctuation of the 5 %-of-E Lorentz average <= 0.4 % in every dense 232Th/238U set from about 2 MeV up, so fluctuations do not force a later start; the lowest start in Kyle's window keeps the most data. The 10-20 MeV window itself rests on model scope (deformation / coupled channels, fission), not on fluctuations", "lo": 10.0, "hi": 300.0},
+            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "34-46", "before": [0.104, 0.101, 0.096, 0.09, 0.088, 0.083, 0.082, 0.079, 0.074, 0.073, 0.069, 0.068, 0.065]}
+        ],
         "regions": {
             "low_energy_limit_MeV": 10.0,
             "smooth_min_MeV": 10.0,
@@ -72,15 +76,9 @@
             "limit_details": {
                 "holdout_e_min_MeV": 10.0,
                 "floor_MeV": 0.01
-            },
-            "note": "the actinide window starts at 10 MeV"
+            }
         },
-        "selection": {
-            "default_use": true,
-            "reasons": [],
-            "flags": [],
-            "evaluation_sets": {}
-        },
+        "evaluations": ["elm-evaluation v1"],
         "curation": {
             "version": 2,
             "status": "use",

@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "10377005",
         "source": "F.G.Perey, T.A.Love, et al., Report other than progress report: ORNL-4823  (1972);  Data taken from the EXFOR database, file EXFOR 10377001 dated 197212, retrieved from the IAEA Nuclear Data Services website.",
@@ -16,9 +17,16 @@
         "sector": "neutron_total",
         "projectile": "neutron",
         "target": "Si-0",
-        "notes": ["restricted to the tabulated energy range 0.187-47.68 MeV, dropping 2 point(s)", "downsampled from 3691 to 48 points, at most 1 per MeV", "assigned a default normalisation uncertainty of 5%, none reported"]
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "XS", "reaction": {"target": [0, 14], "projectile": [1, 0], "process": "tot"}, "settings": {"elastic_only": false, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "window", "reason": "the tabulated energy range", "lo": 0.187, "hi": 47.68, "removed": "3691-3692"},
+            {"op": "drop", "removed": "1-2381,2383-2792,2794-2990,2992-3111,3113-3195,3197-3258,3260-3307,3309-3347,3349-3380,3382-3408,3410-3433,3435-3454,3456-3472,3474-3489,3491-3504,3506-3517,3519-3530,3532-3541,3543-3551,3553-3561,3563-3570,3572-3578,3580-3586,3588-3593,3595-3600,3602-3606,3608-3613,3615-3618,3620-3624,3626-3629,3631-3634,3636-3638,3640-3643,3645-3647,3649-3651,3653-3655,3657-3659,3661-3662,3664-3666,3668-3669,3671-3672,3674-3675,3677-3678,3680-3681,3683-3684,3686,3688-3689", "rule": "downsample to 1 per MeV"},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ]
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "12882006",
         "source": "D.C.Larson, J.A.Harvey, et al., Symp.on Neutr.Cross Sect.10-50 MeV,Brookhaven 1980 , 277 (1980); Progress report: ORNL-5787 174 (1981);  Data taken from the EXFOR database, file EXFOR 12882001 dated 8007, retrieved from the IAEA Nuclear Data Services website.",
@@ -35,9 +43,15 @@
         "sector": "neutron_total",
         "projectile": "neutron",
         "target": "Si-0",
-        "notes": ["downsampled from 685 to 77 points, at most 1 per MeV", "assigned a default normalisation uncertainty of 5%, none reported"]
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "XS", "reaction": {"target": [0, 14], "projectile": [1, 0], "process": "tot"}, "settings": {"elastic_only": false, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "drop", "removed": "1-151,153-241,243-302,304-347,349-382,384-410,412-433,435-453,455-470,472-484,486-497,499-509,511-519,521-529,531-537,539-545,547-552,554-559,561-565,567-571,573-576,578-581,583-586,588-590,592-594,596-598,600-602,604-605,607-609,611-612,614-615,617-618,620,622-623,625-626,628,630,632-633,635,637,639,641,643,645,648,650,653,656,659,664", "rule": "downsample to 1 per MeV"},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ]
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "13569009",
         "source": "R.W.Finlay, W.P.Abfalterer, et al., Physical Review, Part C, Nuclear Physics 47, 237 (1993);  Data taken from the EXFOR database, file EXFOR 13569001 dated 9301, retrieved from the IAEA Nuclear Data Services website.",
@@ -54,6 +68,12 @@
         "sector": "neutron_total",
         "projectile": "neutron",
         "target": "Si-0",
-        "notes": ["restricted to the tabulated energy range 5.293-297.772 MeV, dropping 71 point(s)", "downsampled from 403 to 205 points, at most 1 per MeV", "assigned a default normalisation uncertainty of 5%, none reported"]
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "XS", "reaction": {"target": [0, 14], "projectile": [1, 0], "process": "tot"}, "settings": {"elastic_only": false, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "window", "reason": "the tabulated energy range", "lo": 5.293, "hi": 297.772, "removed": "0,404-473"},
+            {"op": "drop", "removed": "1-16,18-31,33-44,46-55,57-65,67-74,76-83,85-91,93-98,100-105,107-111,113-117,119-122,124-128,130-133,135-138,140-142,144-147,149-151,153-155,157-159,161-162,164-166,168-169,171-173,175-176,178-179,181-182,184-185,187-188,190-191,193-194,196,198-199,201,203-204,206,208,210-211,213,215,217,219,221,223,225,227,229,231,233,235,238,240,242,245,248,251,254,257,260,264,268,273,280", "rule": "downsample to 1 per MeV"},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ]
     }
 ]

@@ -1,96 +1,74 @@
 [
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "D0534007",
         "source": "P.J.Bulman, J.A.R.Griffith, Nuclear Physics, Section A 111, 315 (1968);  Data taken from the EXFOR database, file EXFOR D0534001 dated 1968, retrieved from the IAEA Nuclear Data Services website.",
         "x_units": "MeV",
         "y_units": "b",
         "data": {
-            "x": [
-                9.2
-            ],
-            "y": [
-                0.88
-            ],
-            "y_err": [
-                0.05
-            ],
-            "x_err": [
-                null
-            ],
+            "x": [9.2],
+            "y": [0.88],
+            "y_err": [0.05],
+            "x_err": [null],
             "systematic_normalization_error": 0.05
         },
         "corpus": "kduq_evaluated",
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "Zr-0",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "derived from the kduq corpus"
+        "notes": ["derived from the kduq corpus"],
+        "chain": [
+            {"op": "read", "args": {"quantity": "XS", "reaction": {"target": [0, 40], "projectile": [1, 1], "process": "non"}, "settings": {"elastic_only": false, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "O0340016",
         "source": "P.Kirkby, W.T.Link, Canadian Journal of Physics 44, 1847 (1966);  Data taken from the EXFOR database, file EXFOR O0340001 dated 66, retrieved from the IAEA Nuclear Data Services website.",
         "x_units": "MeV",
         "y_units": "b",
         "data": {
-            "x": [
-                98.8
-            ],
-            "y": [
-                1.077
-            ],
-            "y_err": [
-                0.030156
-            ],
-            "x_err": [
-                null
-            ],
+            "x": [98.8],
+            "y": [1.077],
+            "y_err": [0.030156],
+            "x_err": [null],
             "systematic_normalization_error": 0.05
         },
         "corpus": "kduq_evaluated",
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "Zr-0",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "derived from the kduq corpus"
+        "notes": ["derived from the kduq corpus"],
+        "chain": [
+            {"op": "read", "args": {"quantity": "XS", "reaction": {"target": [0, 40], "projectile": [1, 1], "process": "non"}, "settings": {"elastic_only": false, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "O0741016",
         "source": "B.D.Wilkins, G.Igo, Physical Review 129, 2198 (1963);  Data taken from the EXFOR database, file EXFOR O0741001 dated 1963, retrieved from the IAEA Nuclear Data Services website.",
         "x_units": "MeV",
         "y_units": "b",
         "data": {
-            "x": [
-                10.03,
-                10.25
-            ],
-            "y": [
-                0.793,
-                0.8
-            ],
-            "y_err": [
-                0.083,
-                0.085
-            ],
-            "x_err": [
-                0.37,
-                0.37
-            ],
+            "x": [10.03, 10.25],
+            "y": [0.793, 0.8],
+            "y_err": [0.083, 0.085],
+            "x_err": [0.37, 0.37],
             "systematic_normalization_error": 0.05
         },
         "corpus": "kduq_evaluated",
         "sector": "proton_reaction",
         "projectile": "proton",
         "target": "Zr-0",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "derived from the kduq corpus"
+        "notes": ["derived from the kduq corpus"],
+        "chain": [
+            {"op": "read", "args": {"quantity": "XS", "reaction": {"target": [0, 40], "projectile": [1, 1], "process": "non"}, "settings": {"elastic_only": false, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     }
 ]

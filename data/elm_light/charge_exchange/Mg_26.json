@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 23.0,
         "energy_err": 0.0,
@@ -29,7 +30,7 @@
                 153.7
             ],
             "y": [
-                0.0007275,
+                0.0007275000000000001,
                 0.001812,
                 0.002758,
                 0.002076,
@@ -37,18 +38,18 @@
                 0.0008017,
                 0.0007114,
                 0.0007711,
-                0.0005399,
-                0.000383,
+                0.0005399000000000001,
+                0.00038300000000000004,
                 0.000253,
-                0.0002059,
+                0.00020590000000000002,
                 0.0001938,
                 0.0003247,
-                0.0002598,
-                0.0002035,
+                0.00025979999999999997,
+                0.00020349999999999999,
                 9.63e-05
             ],
             "y_err": [
-                0.0002549594134367272,
+                0.00025495941343672726,
                 0.0006218560605156148,
                 0.0009047357404236886,
                 0.0006491292937466311,
@@ -56,36 +57,17 @@
                 0.00024437665620922143,
                 0.00021702639562965606,
                 0.00023521974598234732,
-                0.00016485378642906566,
-                0.00011691265970800595,
+                0.0001648537864290657,
+                0.00011691265970800596,
                 7.812208394557842e-05,
                 6.709674284195918e-05,
                 5.940622526301431e-05,
                 9.946214405491165e-05,
-                8.051511410909134e-05,
-                6.382054919851443e-05,
+                8.051511410909133e-05,
+                6.382054919851442e-05,
                 3.198663783519612e-05
             ],
-            "systematic_normalization_error": 0.11,
-            "y_err_before_added_error": [
-                0.0001318,
-                0.000302,
-                0.000366,
-                0.000183,
-                7.8e-05,
-                4.33e-05,
-                3.94e-05,
-                4.26e-05,
-                3.07e-05,
-                2.16e-05,
-                1.85e-05,
-                2.62e-05,
-                1.22e-05,
-                2.01e-05,
-                2.02e-05,
-                1.86e-05,
-                1.373e-05
-            ]
+            "systematic_normalization_error": 0.11
         },
         "ex_energy": 0.229,
         "ex_energy_err": 0.0,
@@ -94,13 +76,17 @@
         "sector": "charge_exchange",
         "projectile": "proton",
         "target": "Mg-26",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "normalisation uncertainty 11.0 % from the authors: Carlson et al., NPA 249 (1975) 29, p.36: error bars are relative only; absolute cross sections +-11 %",
-            "author-errors v4 (docs/AUTHOR_UNCERTAINTIES.md)",
-            "removed 2 point(s) at 18.28, 26.1 deg (ELM calibration evaluation): the 3+ (0.418 MeV) was not fitted at these angles (EXFOR tabulates no 3+ value there), so any 3+ yield is inside the IAS; unresolved 5+ / 0+ / 3+ triplet, see the added-error note",
-            "added error 30 % x |y| in quadrature at 17 of 17 points, 0-180 deg (ELM calibration evaluation; errors before it in data.y_err_before_added_error): unresolved-triplet allowance 30 % at every angle: where fitted, the 3+ is 21-116 % of the IAS (24-49 % at 10-57 deg) and the 5+ 18-129 % (about equal to the IAS at 110-126 and 154 deg); the IAS is 0.32-0.68 of the triplet sum, least at back angles, so the partition is uncertain at the tens-of-per-cent level at all angles, most at back angles where the stated errors (5-14 %) are smallest. 30 % is the middle of the data check's 25-35 %. Carlson et al., NPA 249 (1975) 29 (EXFOR D0049008), 26Mg(p,n)26Al IAS (0.229 MeV) at 23 MeV: the IAS is one peak of a 5+ (g.s.) / 0+ (0.229) / 3+ (0.418) triplet spaced 229 and 189 keV, fitted at 50-200 keV resolution; EXFOR tabulates the three levels separately (Kyle, 2026-12-01; elm_lane_light_s1/runs/stage2L/DATA_CHECK_pn.md section 1 and REVIEW_nnd_pn_fixes.md M2)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "product": [1, 0], "residual": [26, 13]}, "settings": {"Einc_range": [5.0, 200.0], "Ex_range": [-0.07169499999999998, 0.528305], "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 1}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
+            {"op": "norm", "stage": "evaluate", "reason": "Carlson et al., NPA 249 (1975) 29, p.36: error bars are relative only; absolute cross sections +-11 %", "to": 0.11, "before": 0.05},
+            {"op": "drop", "stage": "evaluate", "reason": "the 3+ (0.418 MeV) was not fitted at these angles (EXFOR tabulates no 3+ value there), so any 3+ yield is inside the IAS; unresolved 5+ / 0+ / 3+ triplet, see the added-error note", "removed": "1-2", "rule": "EXCLUDED_POINTS"},
+            {"op": "error_add", "reason": "unresolved-triplet allowance 30 % at every angle: where fitted, the 3+ is 21-116 % of the IAS (24-49 % at 10-57 deg) and the 5+ 18-129 % (about equal to the IAS at 110-126 and 154 deg); the IAS is 0.32-0.68 of the triplet sum, least at back angles, so the partition is uncertain at the tens-of-per-cent level at all angles, most at back angles where the stated errors (5-14 %) are smallest. 30 % is the middle of the data check's 25-35 %. Carlson et al., NPA 249 (1975) 29 (EXFOR D0049008), 26Mg(p,n)26Al IAS (0.229 MeV) at 23 MeV: the IAS is one peak of a 5+ (g.s.) / 0+ (0.229) / 3+ (0.418) triplet spaced 229 and 189 keV, fitted at 50-200 keV resolution; EXFOR tabulates the three levels separately (Kyle, 2026-12-01; elm_lane_light_s1/runs/stage2L/DATA_CHECK_pn.md section 1 and REVIEW_nnd_pn_fixes.md M2)", "idx": "0-16", "frac": 0.3, "before": [0.0001318, 0.000302, 0.000366, 0.000183, 7.8e-05, 4.33e-05, 3.9399999999999995e-05, 4.26e-05, 3.07e-05, 2.1600000000000003e-05, 1.85e-05, 2.6200000000000003e-05, 1.2200000000000002e-05, 2.01e-05, 2.02e-05, 1.8599999999999998e-05, 1.3729999999999999e-05]}
+        ],
+        "evaluations": [
+            "author-errors v4",
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -121,6 +107,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 35.0,
         "energy_err": 0.0,
@@ -157,7 +144,7 @@
                 122.1
             ],
             "y": [
-                0.002724,
+                0.0027240000000000003,
                 0.002578,
                 0.001708,
                 0.001074,
@@ -170,8 +157,8 @@
                 0.000455,
                 0.000186,
                 0.000211,
-                0.00018,
-                0.000141,
+                0.00017999999999999998,
+                0.00014099999999999998,
                 0.000184,
                 8.2e-05,
                 7.8e-05,
@@ -185,16 +172,16 @@
             "y_err": [
                 7.5e-05,
                 7.3e-05,
-                4.3e-05,
-                4.7e-05,
-                4.2e-05,
+                4.2999999999999995e-05,
+                4.7000000000000004e-05,
+                4.2000000000000004e-05,
                 5.4e-05,
                 4.1e-05,
                 5.9e-05,
                 3.8e-05,
                 4e-05,
                 2.2e-05,
-                2.1e-05,
+                2.1000000000000002e-05,
                 1.6e-05,
                 1.6e-05,
                 1.4e-05,
@@ -218,9 +205,14 @@
         "projectile": "proton",
         "target": "Mg-26",
         "notes": [
-            "merged 2 data sets (EXFOR pointers) of this subentry, each on the rows it fills, into one record: same quantity, energy and level, one normalisation",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "merged 2 data sets (EXFOR pointers) of this subentry, each on the rows it fills, into one record: same quantity, energy and level, one normalisation"
+        ],
+        "chain": [
+            {"op": "combine", "reason": "pointers of one subentry that are one measurement", "inputs": [[{"op": "read", "args": {"entry": "E1667", "quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "product": [1, 0], "residual": [26, 13]}, "settings": {"Einc_range": [5.0, 200.0], "Ex_range": [-0.07169499999999998, 0.528305], "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "subentry": "E1667006", "E": 35.0, "rank": 0}}, {"op": "drop", "stage": "read", "reason": "EXFOR rows of another data set (pointer) of the same subentry", "removed": "2,4,6,8,10,12,14,16,18,20,22-23", "rule": "blank value"}], [{"op": "read", "args": {"entry": "E1667", "quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "product": [1, 0], "residual": [26, 13]}, "settings": {"Einc_range": [5.0, 200.0], "Ex_range": [-0.07169499999999998, 0.528305], "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "subentry": "E1667006", "E": 35.0, "rank": 1}}, {"op": "drop", "stage": "read", "reason": "EXFOR rows of another data set (pointer) of the same subentry", "removed": "0-1,3,5,7,9,11,13,15,17,19,21", "rule": "blank value"}]]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,

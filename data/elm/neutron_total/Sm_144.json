@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "13587003",
         "source": "R.Macklin, N.W.Hill, et al., Physical Review, Part C, Nuclear Physics 48, 1120 (1993);  Data taken from the EXFOR database, file EXFOR 13587001 dated 199309, retrieved from the IAEA Nuclear Data Services website.",
@@ -15,12 +16,10 @@
         "sector": "neutron_total",
         "projectile": "neutron",
         "target": "Sm-144",
-        "notes": ["20 of 5354 point(s) <= 0 kept (transmission data at resonance minima; removing them would bias an energy average upward)", "5155 of 5354 point(s) below 0.013 MeV removed: no usable low-energy average at f = 0.05 (top bin fails at 21 %: the Macklin sets need curation (G)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
+        "notes": ["20 of 5354 point(s) <= 0 kept (transmission data at resonance minima; removing them would bias an energy average upward)"],
         "error_roles": {
             "DATA-ERR": "total"
         },
-        "norm_err_source": "default 5 % (none stated)",
         "norm_group": "13587",
         "normalization_components": [
             {
@@ -76,21 +75,23 @@
                 "default_use_from_MeV": 3.0,
                 "default_use_reason": "no usable low-energy average at f = 0.05 (top bin fails at 21 %: the Macklin sets need curation (G)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV",
                 "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
-            },
-            "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+            }
         },
         "sample_thickness": {
             "atoms_per_b": 0.00691,
             "all_atoms_per_b": [0.00691],
             "source": "EXFOR SAMPLE text"
         },
+        "chain": [
+            {"op": "read", "reason": "per-point = DATA-ERR (total)", "source": "integral_set", "args": {"sector": "neutron_total", "pointer": "", "nucleus": [144, 62], "reaction": "N,TOT", "raw": false}},
+            {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
+            {"op": "window", "reason": "no usable low-energy average at f = 0.05 (top bin fails at 21 %: the Macklin sets need curation (G)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV", "lo": 0.013, "removed": "199-5353"},
+            {"op": "sort", "order": "198-0"}
+        ],
         "selection": {
-            "default_use": false,
-            "reasons": ["144Sm Macklin 1993 thick reprocessed Sm2O3 sample: the oxygen (1.5 O / Sm) appears not subtracted (inference: 16O 434 keV resonance at full size in the companion runs; +4.6-6.2 b over the thin run 13587007 ~ 1.5 sigma(16O)); not usable without an oxygen subtraction (G; Kyle 12-10: drop)", "low-energy default limit 3 MeV (no usable low-energy average at f = 0.05 (top bin fails at 21 %: the Macklin sets need curation (G)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV)"],
-            "flags": [],
-            "evaluation_sets": {},
             "default_use_e_range_MeV": [3.0, null]
         },
+        "evaluations": ["elm-evaluation v1"],
         "curation": {
             "version": 2,
             "status": "excluded",
@@ -110,6 +111,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "13587007",
         "source": "R.Macklin, N.W.Hill, et al., Physical Review, Part C, Nuclear Physics 48, 1120 (1993);  Data taken from the EXFOR database, file EXFOR 13587001 dated 199309, retrieved from the IAEA Nuclear Data Services website.",
@@ -125,12 +127,10 @@
         "sector": "neutron_total",
         "projectile": "neutron",
         "target": "Sm-144",
-        "notes": ["1508 of 6781 point(s) <= 0 kept (transmission data at resonance minima; removing them would bias an energy average upward)", "3997 of 6781 point(s) below 0.013 MeV removed: no usable low-energy average at f = 0.05 (top bin fails at 21 %: the Macklin sets need curation (G)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
+        "notes": ["1508 of 6781 point(s) <= 0 kept (transmission data at resonance minima; removing them would bias an energy average upward)"],
         "error_roles": {
             "DATA-ERR": "total"
         },
-        "norm_err_source": "default 5 % (none stated)",
         "norm_group": "13587",
         "normalization_components": [
             {
@@ -186,21 +186,23 @@
                 "default_use_from_MeV": 3.0,
                 "default_use_reason": "no usable low-energy average at f = 0.05 (top bin fails at 21 %: the Macklin sets need curation (G)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV",
                 "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
-            },
-            "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+            }
         },
         "sample_thickness": {
             "atoms_per_b": 0.00161,
             "all_atoms_per_b": [0.00161],
             "source": "EXFOR SAMPLE text"
         },
+        "chain": [
+            {"op": "read", "reason": "per-point = DATA-ERR (total)", "source": "integral_set", "args": {"sector": "neutron_total", "pointer": "", "nucleus": [144, 62], "reaction": "N,TOT", "raw": false}},
+            {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
+            {"op": "window", "reason": "no usable low-energy average at f = 0.05 (top bin fails at 21 %: the Macklin sets need curation (G)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV", "lo": 0.013, "removed": "2784-6780"},
+            {"op": "sort", "order": "2783-0"}
+        ],
         "selection": {
-            "default_use": false,
-            "reasons": ["144Sm Macklin 1993 thin capture disk (0.00161 atoms/b): per-point errors ~100 %, below 0.2 MeV only, in resolved resonances (averaging REPORT: E_low none) (G; Kyle 12-10: drop)", "low-energy default limit 3 MeV (no usable low-energy average at f = 0.05 (top bin fails at 21 %: the Macklin sets need curation (G)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV)"],
-            "flags": [],
-            "evaluation_sets": {},
             "default_use_e_range_MeV": [3.0, null]
         },
+        "evaluations": ["elm-evaluation v1"],
         "curation": {
             "version": 2,
             "status": "excluded",
@@ -220,6 +222,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "13587008",
         "source": "R.Macklin, N.W.Hill, et al., Physical Review, Part C, Nuclear Physics 48, 1120 (1993);  Data taken from the EXFOR database, file EXFOR 13587001 dated 199309, retrieved from the IAEA Nuclear Data Services website.",
@@ -235,12 +238,10 @@
         "sector": "neutron_total",
         "projectile": "neutron",
         "target": "Sm-144",
-        "notes": ["305 of 10986 point(s) <= 0 kept (transmission data at resonance minima; removing them would bias an energy average upward)", "3698 of 10986 point(s) below 0.013 MeV removed: no usable low-energy average at f = 0.05 (top bin fails at 21 %: the Macklin sets need curation (G)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
+        "notes": ["305 of 10986 point(s) <= 0 kept (transmission data at resonance minima; removing them would bias an energy average upward)"],
         "error_roles": {
             "DATA-ERR": "total"
         },
-        "norm_err_source": "default 5 % (none stated)",
         "norm_group": "13587",
         "normalization_components": [
             {
@@ -296,21 +297,23 @@
                 "default_use_from_MeV": 3.0,
                 "default_use_reason": "no usable low-energy average at f = 0.05 (top bin fails at 21 %: the Macklin sets need curation (G)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV",
                 "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
-            },
-            "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+            }
         },
         "sample_thickness": {
             "atoms_per_b": 0.00668,
             "all_atoms_per_b": [0.00668],
             "source": "EXFOR SAMPLE text"
         },
+        "chain": [
+            {"op": "read", "reason": "per-point = DATA-ERR (total)", "source": "integral_set", "args": {"sector": "neutron_total", "pointer": "", "nucleus": [144, 62], "reaction": "N,TOT", "raw": false}},
+            {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
+            {"op": "window", "reason": "no usable low-energy average at f = 0.05 (top bin fails at 21 %: the Macklin sets need curation (G)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV", "lo": 0.013, "removed": "7288-10985"},
+            {"op": "sort", "order": "7287-0"}
+        ],
         "selection": {
-            "default_use": false,
-            "reasons": ["144Sm Macklin 1993 thick Sm2O3 run: 4.6-6.2 b above 13587007 at 20-190 keV (ratio 0.94 -> 0.57), the 16O resonances at 0.434, 1.0, 1.31 MeV present: oxygen not subtracted (inference); EXFOR 96.47 % vs the paper's compensated 99.61 % (G; Kyle 12-10: drop)", "low-energy default limit 3 MeV (no usable low-energy average at f = 0.05 (top bin fails at 21 %: the Macklin sets need curation (G)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV)"],
-            "flags": [],
-            "evaluation_sets": {},
             "default_use_e_range_MeV": [3.0, null]
         },
+        "evaluations": ["elm-evaluation v1"],
         "curation": {
             "version": 2,
             "status": "excluded",
@@ -330,6 +333,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "13587009",
         "source": "R.Macklin, N.W.Hill, et al., Physical Review, Part C, Nuclear Physics 48, 1120 (1993);  Data taken from the EXFOR database, file EXFOR 13587001 dated 199309, retrieved from the IAEA Nuclear Data Services website.",
@@ -345,12 +349,10 @@
         "sector": "neutron_total",
         "projectile": "neutron",
         "target": "Sm-144",
-        "notes": ["571 of 8610 point(s) <= 0 kept (transmission data at resonance minima; removing them would bias an energy average upward)", "345 of 8610 point(s) below 0.013 MeV removed: no usable low-energy average at f = 0.05 (top bin fails at 21 %: the Macklin sets need curation (G)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
+        "notes": ["571 of 8610 point(s) <= 0 kept (transmission data at resonance minima; removing them would bias an energy average upward)"],
         "error_roles": {
             "DATA-ERR": "total"
         },
-        "norm_err_source": "default 5 % (none stated)",
         "norm_group": "13587",
         "normalization_components": [
             {
@@ -406,21 +408,23 @@
                 "default_use_from_MeV": 3.0,
                 "default_use_reason": "no usable low-energy average at f = 0.05 (top bin fails at 21 %: the Macklin sets need curation (G)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV",
                 "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
-            },
-            "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+            }
         },
         "sample_thickness": {
             "atoms_per_b": 0.00691,
             "all_atoms_per_b": [0.00691],
             "source": "EXFOR SAMPLE text"
         },
+        "chain": [
+            {"op": "read", "reason": "per-point = DATA-ERR (total)", "source": "integral_set", "args": {"sector": "neutron_total", "pointer": "", "nucleus": [144, 62], "reaction": "N,TOT", "raw": false}},
+            {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
+            {"op": "window", "reason": "no usable low-energy average at f = 0.05 (top bin fails at 21 %: the Macklin sets need curation (G)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV", "lo": 0.013, "removed": "8265-8609"},
+            {"op": "sort", "order": "8264-0"}
+        ],
         "selection": {
-            "default_use": false,
-            "reasons": ["144Sm Macklin 1993 thick Sm2O3 run: as 13587008, and 13 b at 10-23 MeV against 5.1 b at 14.2 MeV (40302009): unreliable above ~3 MeV (G; Kyle 12-10: drop)", "low-energy default limit 3 MeV (no usable low-energy average at f = 0.05 (top bin fails at 21 %: the Macklin sets need curation (G)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV)"],
-            "flags": [],
-            "evaluation_sets": {},
             "default_use_e_range_MeV": [3.0, null]
         },
+        "evaluations": ["elm-evaluation v1"],
         "curation": {
             "version": 2,
             "status": "excluded",
@@ -441,6 +445,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "40302009",
         "source": "A.N.Dyumin, A.I.Egorov, et al., Bull.Russian Academy of Sciences - Physics 37, (5), 91 (1973); Izv. Rossiiskoi Akademii Nauk, Ser.Fiz. 37, (5), 1019 (1973);  Data taken from the EXFOR database, file EXFOR 40302001 dated 1973, retrieved from the IAEA Nuclear Data Services website.",
@@ -450,19 +455,16 @@
             "x": [14.2],
             "y": [5.1],
             "y_err": [0.102],
-            "systematic_normalization_error": 0.05,
-            "y_err_before_floor": [0.06]
+            "systematic_normalization_error": 0.05
         },
         "corpus": "elm",
         "sector": "neutron_total",
         "projectile": "neutron",
         "target": "Sm-144",
-        "notes": ["relative error floor 2 % applied at 1 of 1 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
+        "notes": [],
         "error_roles": {
             "DATA-ERR": "total"
         },
-        "norm_err_source": "default 5 % (none stated)",
         "norm_group": "40302",
         "normalization_components": [
             {
@@ -508,25 +510,26 @@
                 "default_use_from_MeV": 3.0,
                 "default_use_reason": "no usable low-energy average at f = 0.05 (top bin fails at 21 %: the Macklin sets need curation (G)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV",
                 "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
-            },
-            "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+            }
         },
         "sample_thickness": {
             "atoms_per_b": null,
             "all_atoms_per_b": [],
             "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
+        "chain": [
+            {"op": "read", "reason": "per-point = DATA-ERR (total)", "source": "integral_set", "args": {"sector": "neutron_total", "pointer": "", "nucleus": [144, 62], "reaction": "N,TOT", "raw": false}},
+            {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
+            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0", "before": [0.06]}
+        ],
         "selection": {
-            "default_use": false,
-            "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)", "low-energy default limit 3 MeV (no usable low-energy average at f = 0.05 (top bin fails at 21 %: the Macklin sets need curation (G)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV)"],
-            "flags": ["isotope_coded_no_stated_composition: exclude (Dyumin 1973: oxides converted to fluorides, no enrichment stated); docs/S4_ISOTOPE_CODED_REPORT.md"],
-            "evaluation_sets": {},
             "default_use_e_range_MeV": [3.0, null]
         },
+        "evaluations": ["elm-evaluation v1"],
         "curation": {
             "version": 2,
             "status": "excluded",
-            "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)", "low-energy default limit 3 MeV (no usable low-energy average at f = 0.05 (top bin fails at 21 %: the Macklin sets need curation (G)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV)"],
+            "reasons": ["composition unknown (decision 7)", "low-energy default limit 3 MeV (no usable low-energy average at f = 0.05 (top bin fails at 21 %: the Macklin sets need curation (G)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV)"],
             "core": false,
             "core_reason": null,
             "group": "40302",

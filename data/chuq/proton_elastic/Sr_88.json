@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 24.6,
         "energy_err": 0.0,
@@ -73,34 +74,34 @@
             ],
             "y_err": [
                 0.00824,
-                0.00728,
+                0.007280000000000001,
                 0.008592,
                 0.009648,
-                0.006352,
-                0.0023872,
+                0.006352000000000001,
+                0.0023872000000000003,
                 0.0015328,
                 0.005552,
-                0.012992,
-                0.0136,
+                0.012992000000000002,
+                0.013600000000000001,
                 0.011536,
-                0.005472,
+                0.005472000000000001,
                 0.0019152,
-                0.002744,
-                0.006176,
-                0.009904,
+                0.0027440000000000003,
+                0.006176000000000001,
+                0.009904000000000001,
                 0.009184,
                 0.006048,
                 0.00304,
                 0.001752,
-                0.0020944,
+                0.0020943999999999997,
                 0.003648,
                 0.00432,
                 0.004864,
                 0.00456,
-                0.004064,
-                0.004816,
+                0.004064000000000001,
+                0.004816000000000001,
                 0.004608,
-                0.004768
+                0.0047680000000000005
             ],
             "systematic_normalization_error": 0.05
         },
@@ -108,8 +109,10 @@
         "sector": "proton_elastic",
         "projectile": "proton",
         "target": "Sr-88",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dRuth", "reaction": {"target": [88, 38], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-DIG"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     }
 ]

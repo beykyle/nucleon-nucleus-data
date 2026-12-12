@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "C1862005",
         "source": "I.Slaus, D.J.Margaziotis, et al., Physical Review, Part C, Nuclear Physics 12, 1093 (1975);  Data taken from the EXFOR database, file EXFOR C1862001 dated 1975, retrieved from the IAEA Nuclear Data Services website.",
@@ -163,162 +164,6 @@
                 0.013106000000028926
             ],
             "systematic_normalization_error": 0.05,
-            "y_err_before_floor": [
-                0.009300000000000001,
-                0.0092,
-                0.0081,
-                0.0085,
-                0.008199999999999999,
-                0.0088,
-                0.0085,
-                0.011,
-                0.0088,
-                0.0086,
-                0.0085,
-                0.0112,
-                0.0085,
-                0.0086,
-                0.0086,
-                0.0107,
-                0.0116,
-                0.008199999999999999,
-                0.0075,
-                0.0112,
-                0.0058,
-                0.0107,
-                0.0079,
-                0.0078,
-                0.0078,
-                0.0103,
-                0.0078,
-                0.0109,
-                0.0105,
-                0.0076,
-                0.011,
-                0.0075,
-                0.0103,
-                0.0075,
-                0.010199999999999999,
-                0.0078,
-                0.0107,
-                0.0074,
-                0.009800000000000001,
-                0.015,
-                0.0076,
-                0.0099,
-                0.010199999999999999,
-                0.0075,
-                0.007200000000000001,
-                0.007200000000000001,
-                0.0070999999999999995,
-                0.0070999999999999995,
-                0.0075,
-                0.0064
-            ],
-            "y_measured": [
-                0.8058,
-                0.7897000000000001,
-                0.7951,
-                0.776,
-                0.7609,
-                0.7681,
-                0.7651,
-                0.7685,
-                0.7562000000000001,
-                0.7498,
-                0.7448,
-                0.743,
-                0.745,
-                0.7368,
-                0.7273,
-                0.7296,
-                0.7279,
-                0.7373999999999999,
-                0.7178,
-                0.7434,
-                0.7396,
-                0.7205,
-                0.7078,
-                0.7102,
-                0.7186,
-                0.7131000000000001,
-                0.7064,
-                0.7078,
-                0.7149,
-                0.7139,
-                0.7197,
-                0.7196,
-                0.7139,
-                0.7264,
-                0.7192000000000001,
-                0.6889,
-                0.7112,
-                0.6974,
-                0.7028,
-                0.6960000000000001,
-                0.6932,
-                0.6865,
-                0.6734,
-                0.6981,
-                0.6868,
-                0.6813,
-                0.6757000000000001,
-                0.6835,
-                0.6522000000000001,
-                0.6553
-            ],
-            "compound_elastic": [
-                0.000491818,
-                0.000310734,
-                0.000205634,
-                0.000205634,
-                0.000122746,
-                0.000111277,
-                8.2675e-05,
-                5.56416e-05,
-                5.05463e-05,
-                3.3892e-05,
-                3.0734999999999996e-05,
-                2.14521e-05,
-                1.94331e-05,
-                1.2420600000000001e-05,
-                9.15951e-06,
-                8.74317e-06,
-                7.12493e-06,
-                7.12493e-06,
-                6.4846699999999995e-06,
-                6.13457e-06,
-                5.84596e-06,
-                5.0488e-06,
-                4.8063e-06,
-                4.5485e-06,
-                3.93278e-06,
-                3.54493e-06,
-                3.06241e-06,
-                2.9223600000000003e-06,
-                2.38322e-06,
-                2.38322e-06,
-                2.05549e-06,
-                1.8558100000000002e-06,
-                1.6822600000000001e-06,
-                1.51933e-06,
-                1.3883000000000001e-06,
-                1.1950699999999998e-06,
-                1.13007e-06,
-                1.08609e-06,
-                8.84943e-07,
-                8.1259e-07,
-                8.1259e-07,
-                6.66907e-07,
-                5.46814e-07,
-                5.01094e-07,
-                3.41176e-07,
-                3.22327e-07,
-                2.21726e-07,
-                1.52729e-07,
-                9.952e-08,
-                9.1786e-08
-            ],
             "ce_fraction": [
                 0.0006103474807644577,
                 0.0003934836013676079,
@@ -475,58 +320,6 @@
                 1.4838095976478514e-07,
                 1.3711497753988966e-07
             ],
-            "y_err_before_compound": [
-                0.016116,
-                0.015794000000000002,
-                0.015902,
-                0.01552,
-                0.015218,
-                0.015362,
-                0.015302,
-                0.01537,
-                0.015124000000000002,
-                0.014996,
-                0.014896000000000001,
-                0.01486,
-                0.0149,
-                0.014736,
-                0.014546,
-                0.014592,
-                0.014558,
-                0.014747999999999999,
-                0.014356,
-                0.014868,
-                0.014792000000000001,
-                0.014410000000000001,
-                0.014156,
-                0.014204000000000001,
-                0.014372000000000001,
-                0.014262000000000002,
-                0.014128000000000002,
-                0.014156,
-                0.014298,
-                0.014277999999999999,
-                0.014394,
-                0.014392,
-                0.014277999999999999,
-                0.014528000000000001,
-                0.014384000000000001,
-                0.013777999999999999,
-                0.014224,
-                0.013948,
-                0.014055999999999999,
-                0.015,
-                0.013864000000000001,
-                0.013730000000000001,
-                0.013468,
-                0.013962000000000002,
-                0.013736,
-                0.013626000000000001,
-                0.013514000000000002,
-                0.01367,
-                0.013044000000000002,
-                0.013106
-            ],
             "compound_uncertainty": 0.3
         },
         "corpus": "elm_light",
@@ -534,16 +327,11 @@
         "projectile": "proton",
         "target": "Si-0",
         "notes": [
-            "measured on a natural Si target; kept as the natural element (composition block gives the isotopes)",
-            "relative error floor 2 % applied at 49 of 50 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
-            "reaction (OM) = measured nonelastic + TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
+            "measured on a natural Si target; kept as the natural element; the composition block gives the isotopes"
         ],
-        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}; digitised (EXFOR STATUS CURVE or reader column)",
         "error_roles": {
             "DATA-ERR": "total"
         },
-        "norm_err_source": "default 5 % (none stated)",
         "norm_group": "C1862",
         "normalization_components": [
             {
@@ -589,12 +377,15 @@
             "exfor_target": "Si-0"
         },
         "natural_target": true,
-        "selection": {
-            "default_use": true,
-            "reasons": [],
-            "flags": [],
-            "evaluation_sets": {}
-        },
+        "chain": [
+            {"op": "read", "reason": "per-point = DATA-ERR (total)", "source": "integral_set", "args": {"sector": "proton_reaction", "pointer": "", "nucleus": [0, 14], "reaction": "P,NON", "raw": false}},
+            {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
+            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-38,40-49", "before": [0.009300000000000001, 0.0092, 0.0081, 0.0085, 0.008199999999999999, 0.0088, 0.0085, 0.011, 0.0088, 0.0086, 0.0085, 0.0112, 0.0085, 0.0086, 0.0086, 0.0107, 0.0116, 0.008199999999999999, 0.0075, 0.0112, 0.0058, 0.0107, 0.0079, 0.0078, 0.0078, 0.0103, 0.0078, 0.0109, 0.0105, 0.0076, 0.011, 0.0075, 0.0103, 0.0075, 0.010199999999999999, 0.0078, 0.0107, 0.0074, 0.009800000000000001, 0.0076, 0.0099, 0.010199999999999999, 0.0075, 0.007200000000000001, 0.007200000000000001, 0.0070999999999999995, 0.0070999999999999995, 0.0075, 0.0064]},
+            {"op": "add_model", "reason": "reaction (OM) = measured nonelastic + TALYS compound elastic", "values": [0.000491818, 0.000310734, 0.000205634, 0.000205634, 0.000122746, 0.000111277, 8.2675e-05, 5.56416e-05, 5.05463e-05, 3.3892e-05, 3.0734999999999996e-05, 2.14521e-05, 1.94331e-05, 1.2420600000000001e-05, 9.15951e-06, 8.74317e-06, 7.12493e-06, 7.12493e-06, 6.4846699999999995e-06, 6.13457e-06, 5.84596e-06, 5.0488e-06, 4.8063e-06, 4.5485e-06, 3.93278e-06, 3.54493e-06, 3.06241e-06, 2.9223600000000003e-06, 2.38322e-06, 2.38322e-06, 2.05549e-06, 1.8558100000000002e-06, 1.6822600000000001e-06, 1.51933e-06, 1.3883000000000001e-06, 1.1950699999999998e-06, 1.13007e-06, 1.08609e-06, 8.84943e-07, 8.1259e-07, 8.1259e-07, 6.66907e-07, 5.46814e-07, 5.01094e-07, 3.41176e-07, 3.22327e-07, 2.21726e-07, 1.52729e-07, 9.952e-08, 9.1786e-08], "sign": 1.0, "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.016116, 0.015794000000000002, 0.015902, 0.01552, 0.015218, 0.015362, 0.015302, 0.01537, 0.015124000000000002, 0.014996, 0.014896000000000001, 0.01486, 0.0149, 0.014736, 0.014546, 0.014592, 0.014558, 0.014747999999999999, 0.014356, 0.014868, 0.014792000000000001, 0.014410000000000001, 0.014156, 0.014204000000000001, 0.014372000000000001, 0.014262000000000002, 0.014128000000000002, 0.014156, 0.014298, 0.014277999999999999, 0.014394, 0.014392, 0.014277999999999999, 0.014528000000000001, 0.014384000000000001, 0.013777999999999999, 0.014224, 0.013948, 0.014055999999999999, 0.015, 0.013864000000000001, 0.013730000000000001, 0.013468, 0.013962000000000002, 0.013736, 0.013626000000000001, 0.013514000000000002, 0.01367, 0.013044000000000002, 0.013106]}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -615,6 +406,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "O0325006",
         "source": "W.F.Mcgill, R.E.Carlson, et al., Physical Review, Part C, Nuclear Physics 10, 2237 (1974);  Data taken from the EXFOR database, file EXFOR O0325001 dated 1974, retrieved from the IAEA Nuclear Data Services website.",
@@ -677,28 +469,6 @@
                 0.075,
                 0.075
             ],
-            "y_measured": [
-                0.771,
-                0.745,
-                0.72,
-                0.6940000000000001,
-                0.685,
-                0.653,
-                0.643,
-                0.615,
-                0.626
-            ],
-            "compound_elastic": [
-                6.46189e-05,
-                1.59369e-05,
-                3.54493e-06,
-                6.37854e-07,
-                1.68143e-07,
-                4.57515e-08,
-                9.119789999999999e-09,
-                2.5313900000000003e-09,
-                1.28531e-09
-            ],
             "ce_fraction": [
                 8.38118028534371e-05,
                 2.1391812080536913e-05,
@@ -732,17 +502,6 @@
                 4.063969972033407e-09,
                 2.0901524711514692e-09
             ],
-            "y_err_before_compound": [
-                0.0227278661558889,
-                0.020700181158627574,
-                0.02078845833629805,
-                0.018757302577929482,
-                0.0187903565692618,
-                0.017842620323259697,
-                0.01787890097293455,
-                0.019030961615220606,
-                0.01793913041370735
-            ],
             "compound_uncertainty": 0.3
         },
         "corpus": "elm_light",
@@ -750,16 +509,13 @@
         "projectile": "proton",
         "target": "Si-0",
         "notes": [
-            "measured on a natural Si target; kept as the natural element (composition block gives the isotopes)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
-            "reaction (OM) = measured nonelastic + TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
+            "measured on a natural Si target; kept as the natural element; the composition block gives the isotopes"
         ],
-        "error_model": "per-point = ERR-T (total); constant component(s) ERR-1 (1 %) removed in quadrature into the normalisation; normalisation 1 % (author: EXFOR constant column(s) ERR-1); roles {ERR-1: norm_component, ERR-T: total}",
+        "error_model": "constant component(s) ERR-1 (1 %) removed in quadrature into the normalisation",
         "error_roles": {
             "ERR-1": "norm_component",
             "ERR-T": "total"
         },
-        "norm_err_source": "author: EXFOR constant column(s) ERR-1",
         "norm_group": "O0325",
         "normalization_components": [
             {
@@ -806,12 +562,15 @@
         },
         "energy_resolution_source": "EN-RSL-FW (full width, halved)",
         "natural_target": true,
-        "selection": {
-            "default_use": true,
-            "reasons": [],
-            "flags": [],
-            "evaluation_sets": {}
-        },
+        "chain": [
+            {"op": "read", "reason": "per-point = ERR-T (total)", "source": "integral_set", "args": {"sector": "proton_reaction", "pointer": "", "nucleus": [0, 14], "reaction": "P,NON", "raw": false}},
+            {"op": "norm", "reason": "author: EXFOR constant column(s) ERR-1", "to": 0.01},
+            {"op": "sort", "order": "8-0"},
+            {"op": "add_model", "reason": "reaction (OM) = measured nonelastic + TALYS compound elastic", "values": [6.46189e-05, 1.59369e-05, 3.54493e-06, 6.37854e-07, 1.68143e-07, 4.57515e-08, 9.119789999999999e-09, 2.5313900000000003e-09, 1.28531e-09], "sign": 1.0, "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.0227278661558889, 0.020700181158627574, 0.02078845833629805, 0.018757302577929482, 0.0187903565692618, 0.017842620323259697, 0.01787890097293455, 0.019030961615220606, 0.01793913041370735]}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -832,6 +591,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "O0579005",
         "source": "A.Ingemarsson, J.Nyberg, et al., Nuclear Physics, Section A 653, 341 (1999);  Data taken from the EXFOR database, file EXFOR O0579001 dated 1999, retrieved from the IAEA Nuclear Data Services website.",
@@ -851,12 +611,6 @@
                 0.15
             ],
             "systematic_normalization_error": 0.05,
-            "y_measured": [
-                0.5547000000000001
-            ],
-            "compound_elastic": [
-                0.0
-            ],
             "ce_fraction": [
                 0.0
             ],
@@ -866,9 +620,6 @@
             "ce_fraction_model": [
                 null
             ],
-            "y_err_before_compound": [
-                0.0152
-            ],
             "compound_uncertainty": 0.3
         },
         "corpus": "elm_light",
@@ -876,15 +627,11 @@
         "projectile": "proton",
         "target": "Si-0",
         "notes": [
-            "measured on a natural Si target; kept as the natural element (composition block gives the isotopes)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
-            "reaction (OM) = measured nonelastic: every point above 50 MeV, compound elastic set to 0 (CE / sigma_R <= 1.3e-5 there in every TALYS run, decision 10) (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
+            "measured on a natural Si target; kept as the natural element; the composition block gives the isotopes"
         ],
-        "error_model": "per-point = ERR-T (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-T: total}",
         "error_roles": {
             "ERR-T": "total"
         },
-        "norm_err_source": "default 5 % (none stated)",
         "norm_group": "O0579",
         "normalization_components": [
             {
@@ -934,12 +681,14 @@
             "exfor_target": "Si-28"
         },
         "natural_target": true,
-        "selection": {
-            "default_use": true,
-            "reasons": [],
-            "flags": [],
-            "evaluation_sets": {}
-        },
+        "chain": [
+            {"op": "read", "reason": "per-point = ERR-T (total)", "source": "integral_set", "args": {"sector": "proton_reaction", "pointer": "", "nucleus": [28, 14], "reaction": "P,NON", "raw": false}},
+            {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
+            {"op": "add_model", "reason": "reaction (OM) = measured nonelastic: every point above 50 MeV, compound elastic set to 0 (CE / sigma_R <= 1.3e-5 there in every TALYS run, decision 10)", "values": [0.0], "sign": 1.0, "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.0152]}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",

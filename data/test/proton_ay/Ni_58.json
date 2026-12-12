@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 172.0,
         "energy_err": 0.04,
@@ -10,23 +11,23 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                3.7962785717,
-                4.3167181094,
-                4.8371507186,
-                5.1024663689,
-                5.3575755659,
-                5.6228869385,
-                5.8779918184,
-                6.1432984891,
-                6.6637001887,
-                7.1840912065,
-                7.7044707124,
-                9.2655318724,
-                9.7858570498,
-                10.3061665803,
-                10.8264596406,
-                11.3467354086,
-                11.8669930636
+                3.796278571741878,
+                4.316718109419348,
+                4.837150718634806,
+                5.102466368913823,
+                5.3575755659050985,
+                5.622886938548232,
+                5.877991818382334,
+                6.143298489066896,
+                6.663700188710151,
+                7.1840912065245215,
+                7.704470712430691,
+                9.265531872444583,
+                9.78585704978273,
+                10.306166580301968,
+                10.8264596405907,
+                11.34673540858483,
+                11.86699306363493
             ],
             "y": [
                 0.086,
@@ -72,12 +73,15 @@
         "sector": "proton_ay",
         "projectile": "proton",
         "target": "Ni-58",
-        "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [58, 28], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 172.0, "target": [58, 28], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 250.0,
         "energy_err": 0.0,
@@ -183,11 +187,14 @@
         "sector": "proton_ay",
         "projectile": "proton",
         "target": "Ni-58",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [58, 28], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 295.0,
         "energy_err": 0.0,
@@ -296,8 +303,10 @@
         "sector": "proton_ay",
         "projectile": "proton",
         "target": "Ni-58",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [58, 28], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     }
 ]

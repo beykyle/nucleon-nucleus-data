@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 96.0,
         "energy_err": 0.5,
@@ -51,7 +52,7 @@
                 0.2082,
                 0.2275,
                 0.2386,
-                0.2723,
+                0.27230000000000004,
                 0.2003,
                 0.1741,
                 0.1494,
@@ -59,21 +60,21 @@
                 0.091,
                 0.054,
                 0.0506,
-                0.0488,
+                0.048799999999999996,
                 0.0269,
                 0.0296,
-                0.0243,
+                0.024300000000000002,
                 0.022,
                 0.012,
-                0.0059,
-                0.0069,
+                0.005900000000000001,
+                0.006900000000000001,
                 0.0055,
                 0.0047,
                 0.006,
-                0.0042,
+                0.004200000000000001,
                 0.0038,
                 0.0015,
-                0.0013,
+                0.0013000000000000002,
                 0.0014,
                 0.0007
             ],
@@ -87,7 +88,7 @@
                 0.0105,
                 0.0129,
                 0.0125,
-                0.0098,
+                0.009800000000000001,
                 0.0097,
                 0.008,
                 0.0077,
@@ -102,7 +103,7 @@
                 0.0012,
                 0.0012,
                 0.0012,
-                0.0013,
+                0.0013000000000000002,
                 0.0014,
                 0.0011,
                 0.0012,
@@ -152,8 +153,11 @@
         "projectile": "neutron",
         "target": "Y-89",
         "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
             "derived from the test corpus"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [89, 39], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     }
 ]

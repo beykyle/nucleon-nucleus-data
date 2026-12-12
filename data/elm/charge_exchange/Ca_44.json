@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 35.0,
         "energy_err": 0.0,
@@ -36,26 +37,26 @@
                 0.001966,
                 0.001964,
                 0.001887,
-                0.001378,
+                0.0013779999999999999,
                 0.000839,
                 0.000559,
                 0.000507,
                 0.000218,
-                9.9e-05,
-                0.000138,
+                9.900000000000001e-05,
+                0.00013800000000000002,
                 6.4e-05
             ],
             "y_err": [
-                4.5e-05,
+                4.4999999999999996e-05,
                 6e-05,
                 8.7e-05,
                 4.4e-05,
                 6.2e-05,
-                6.9e-05,
+                6.900000000000001e-05,
                 5.5e-05,
                 6.6e-05,
                 4.6e-05,
-                5.8e-05,
+                5.800000000000001e-05,
                 3.8e-05,
                 2.6e-05,
                 1.4e-05,
@@ -72,9 +73,13 @@
         "sector": "charge_exchange",
         "projectile": "proton",
         "target": "Ca-44",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [44, 20], "projectile": [1, 1], "product": [1, 0], "residual": [44, 21]}, "settings": {"Einc_range": [5.0, 200.0], "Ex_range": [2.479, 3.0789999999999997], "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,

@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 35.0,
         "energy_err": 0.0,
@@ -23,11 +24,11 @@
                 50.5
             ],
             "y": [
-                0.01004,
+                0.010039999999999999,
                 0.009452,
                 0.005181,
                 0.00252,
-                0.000818,
+                0.0008179999999999999,
                 0.00033,
                 0.000433,
                 0.00085,
@@ -36,7 +37,7 @@
                 0.000499
             ],
             "y_err": [
-                0.0002008,
+                0.00020079999999999997,
                 0.00018904000000000002,
                 0.00010362,
                 5.0400000000000005e-05,
@@ -46,22 +47,9 @@
                 2.7e-05,
                 2.8e-05,
                 2.4e-05,
-                2.1e-05
+                2.1000000000000002e-05
             ],
-            "systematic_normalization_error": 0.05,
-            "y_err_before_floor": [
-                9.5e-05,
-                8.5e-05,
-                5.5e-05,
-                4.1e-05,
-                3e-05,
-                2.5e-05,
-                2.5e-05,
-                2.7e-05,
-                2.8e-05,
-                2.4e-05,
-                2.1e-05
-            ]
+            "systematic_normalization_error": 0.05
         },
         "ex_energy": 8.61,
         "ex_energy_err": 0.0,
@@ -70,10 +58,14 @@
         "sector": "charge_exchange",
         "projectile": "proton",
         "target": "Sn-116",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "relative error floor 2 % applied at 4 of 11 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [116, 50], "projectile": [1, 1], "product": [1, 0], "residual": [116, 51]}, "settings": {"Einc_range": [5.0, 200.0], "Ex_range": [8.07419, 8.674190000000001], "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
+            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-3", "before": [9.5e-05, 8.5e-05, 5.5e-05, 4.1e-05]}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -94,6 +86,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 35.3,
         "energy_err": 0.0,
@@ -129,20 +122,20 @@
                 0.00583,
                 0.00248,
                 0.000333,
-                0.000349,
+                0.00034899999999999997,
                 0.000427,
-                0.000845,
-                0.001104,
+                0.0008449999999999999,
+                0.0011040000000000002,
                 0.001037,
                 0.000972,
                 0.000616,
                 0.000416,
                 0.000435,
                 0.000532,
-                0.00045,
+                0.00045000000000000004,
                 0.000297,
                 0.000201,
-                0.000159,
+                0.00015900000000000002,
                 0.000189,
                 0.00016,
                 0.000148
@@ -150,22 +143,22 @@
             "y_err": [
                 0.0001166,
                 0.00016864,
-                3.2967e-05,
-                2.5477e-05,
-                4.697e-05,
+                3.2967000000000005e-05,
+                2.5476999999999993e-05,
+                4.6970000000000006e-05,
                 1.69e-05,
                 4.3056e-05,
-                2.074e-05,
+                2.0739999999999998e-05,
                 6.6096e-05,
                 4.928e-05,
-                2.7456e-05,
-                2.958e-05,
+                2.7456000000000003e-05,
+                2.9579999999999998e-05,
                 3.6176e-05,
                 2.79e-05,
                 1.9899e-05,
-                2.211e-05,
-                1.0971e-05,
-                1.2474e-05,
+                2.2110000000000003e-05,
+                1.0971000000000002e-05,
+                1.2474000000000001e-05,
                 2.08e-05,
                 1.924e-05
             ],
@@ -191,41 +184,24 @@
                 0.27,
                 0.27
             ],
-            "systematic_normalization_error": 0.05,
-            "y_err_before_floor": [
-                0.00010494,
-                0.00016864,
-                3.2967e-05,
-                2.5477e-05,
-                4.697e-05,
-                1.521e-05,
-                4.3056e-05,
-                2.074e-05,
-                6.6096e-05,
-                4.928e-05,
-                2.7456e-05,
-                2.958e-05,
-                3.6176e-05,
-                2.79e-05,
-                1.9899e-05,
-                2.211e-05,
-                1.0971e-05,
-                1.2474e-05,
-                2.08e-05,
-                1.924e-05
-            ]
+            "systematic_normalization_error": 0.05
         },
         "corpus": "elm",
         "sector": "charge_exchange",
         "projectile": "proton",
         "target": "Sn-116",
         "notes": [
-            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "relative error floor 2 % applied at 2 of 20 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES)"
         ],
         "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, As O0138002 (CURVE by CAJAD, no frame statement). [EXFOR text; 10.1016/0370-2693(78)90428-8]",
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [116, 50], "projectile": [1, 1], "product": [1, 0], "residual": [116, 51]}, "settings": {"Einc_range": [5.0, 200.0], "parsing_kwargs": {"statistical_err_labels": ["+ERR-T", "-ERR-T"], "statistical_err_treatment": "sum", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
+            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0,5", "before": [0.00010494000000000001, 1.5209999999999998e-05]}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",

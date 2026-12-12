@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 22.3,
         "energy_err": 0.0,
@@ -75,35 +76,35 @@
             ],
             "y_err": [
                 0.011074,
-                0.009296,
+                0.009295999999999999,
                 0.007112,
                 0.00539,
-                0.003318,
-                0.004662,
+                0.0033179999999999993,
+                0.0046619999999999995,
                 0.005614,
-                0.006888,
+                0.006887999999999999,
                 0.007644,
                 0.007798,
                 0.007798,
-                0.006888,
-                0.005852,
-                0.00434,
-                0.0018256,
-                0.0014266,
-                0.0027846,
+                0.006887999999999999,
+                0.0058519999999999996,
+                0.004339999999999999,
+                0.0018255999999999997,
+                0.0014265999999999999,
+                0.0027845999999999995,
                 0.004606,
-                0.005726,
+                0.005725999999999999,
                 0.005432,
                 0.003486,
                 0.0016128,
                 0.0013258,
                 0.0023842,
                 0.003248,
-                0.003416,
+                0.0034159999999999998,
                 0.0028098,
                 0.0023114,
                 0.00231,
-                0.0023338
+                0.0023337999999999996
             ],
             "systematic_normalization_error": 0.05
         },
@@ -111,8 +112,10 @@
         "sector": "proton_elastic",
         "projectile": "proton",
         "target": "Cd-108",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dRuth", "reaction": {"target": [108, 48], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-DIG"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     }
 ]

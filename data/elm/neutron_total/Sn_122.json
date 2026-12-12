@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "10817004",
         "source": "J.Rapaport, M.Mirzaa, et al., Nuclear Physics, Section A 341, 56 (1980); Thesis or dissertation: Mirzaa  (1978);  Data taken from the EXFOR database, file EXFOR 10817001 dated 198005, retrieved from the IAEA Nuclear Data Services website.",
@@ -9,19 +10,16 @@
             "x": [5.049, 5.252, 5.457, 5.864, 6.068, 6.17, 6.474, 6.775, 6.878, 7.08, 7.285, 7.488, 7.68, 7.917, 8.13, 20.0, 21.0, 22.0, 23.0, 24.0, 26.0],
             "y": [4.29, 3.95, 3.92, 4.26, 4.14, 4.0, 4.49, 4.18, 4.17, 3.88, 4.43, 4.29, 4.28, 4.59, 4.49, 4.37, 4.22, 4.07, 4.07, 3.88, 3.55],
             "y_err": [0.0858, 0.079, 0.0784, 0.0852, 0.0828, 0.08, 0.0898, 0.0836, 0.0834, 0.0776, 0.0886, 0.0858, 0.08560000000000001, 0.09179999999999999, 0.0898, 0.1311, 0.1266, 0.1221, 0.1221, 0.1164, 0.142],
-            "systematic_normalization_error": 0.05,
-            "y_err_before_floor": [0.05577, 0.079, 0.0784, 0.0426, 0.0828, 0.08, 0.0898, 0.0836, 0.0834, 0.0776, 0.0886, 0.0858, 0.042800000000000005, 0.09179999999999999, 0.0898, 0.1311, 0.1266, 0.1221, 0.1221, 0.1164, 0.142]
+            "systematic_normalization_error": 0.05
         },
         "corpus": "elm",
         "sector": "neutron_total",
         "projectile": "neutron",
         "target": "Sn-122",
-        "notes": ["relative error floor 2 % applied at 3 of 21 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
+        "notes": [],
         "error_roles": {
             "DATA-ERR": "total"
         },
-        "norm_err_source": "default 5 % (none stated)",
         "norm_group": "10817",
         "normalization_components": [
             {
@@ -64,21 +62,23 @@
                 "default_use_from_MeV": 0.08,
                 "default_use_reason": "E_low = 0.08 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged (0.16 with the envelope, within +-1 bin)): written from E_low / 2 = 0.04 MeV (one factor-2 bin below), used by default from E_low",
                 "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
-            },
-            "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+            }
         },
         "sample_thickness": {
             "atoms_per_b": null,
             "all_atoms_per_b": [],
             "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
+        "chain": [
+            {"op": "read", "reason": "per-point = DATA-ERR (total)", "source": "integral_set", "args": {"sector": "neutron_total", "pointer": "", "nucleus": [122, 50], "reaction": "N,TOT", "raw": false}},
+            {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
+            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0,3,12", "before": [0.05577, 0.0426, 0.042800000000000005]}
+        ],
         "selection": {
-            "default_use": true,
-            "reasons": ["low-energy default limit 0.08 MeV (E_low = 0.08 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged (0.16 with the envelope, within +-1 bin)): written from E_low / 2 = 0.04 MeV (one factor-2 bin below), used by default from E_low)"],
-            "flags": [],
-            "evaluation_sets": {},
-            "default_use_e_range_MeV": [0.08, null]
+            "default_use_e_range_MeV": [0.08, null],
+            "reasons": ["low-energy default limit 0.08 MeV (E_low = 0.08 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged (0.16 with the envelope, within +-1 bin)): written from E_low / 2 = 0.04 MeV (one factor-2 bin below), used by default from E_low)"]
         },
+        "evaluations": ["elm-evaluation v1"],
         "curation": {
             "version": 2,
             "status": "use",
@@ -99,6 +99,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "12791005",
         "source": "R.W.Harper, T.W.Godfrey, et al., Physical Review, Part C, Nuclear Physics 26, 1432 (1982);  Data taken from the EXFOR database, file EXFOR 12791001 dated 198210, retrieved from the IAEA Nuclear Data Services website.",
@@ -109,19 +110,16 @@
             "y": [6.265, 6.347, 6.49, 6.571, 6.673, 6.776, 6.816, 6.959, 6.959, 6.796, 6.714, 6.653, 6.571, 6.571, 6.571, 6.469, 6.429, 6.245, 6.204, 6.041, 5.857, 5.857, 5.918, 5.857, 5.735, 5.571, 5.408, 5.449, 5.367, 5.265, 4.98, 4.612, 4.571, 4.347, 4.265, 4.265, 4.367, 4.388, 4.306],
             "y_err": [0.1253, 0.12694, 0.1298, 0.13142, 0.13346, 0.13552, 0.13632, 0.13918, 0.13918, 0.13592, 0.13428, 0.13305999999999998, 0.13142, 0.13142, 0.13142, 0.12938, 0.12858, 0.12490000000000001, 0.12408, 0.12082000000000001, 0.11714000000000001, 0.11714000000000001, 0.11836, 0.11714000000000001, 0.11470000000000001, 0.11141999999999999, 0.10816, 0.10898, 0.10734, 0.10529999999999999, 0.11952000000000002, 0.11068800000000001, 0.109704, 0.10432800000000002, 0.10235999999999999, 0.10235999999999999, 0.104808, 0.105312, 0.103344],
             "systematic_normalization_error": 0.05,
-            "bin_width": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1],
-            "y_err_before_floor": [0.11276999999999998, 0.114246, 0.11682, 0.11827799999999998, 0.120114, 0.121968, 0.12268799999999999, 0.12526199999999998, 0.12526199999999998, 0.12232799999999999, 0.120852, 0.11975399999999999, 0.11827799999999998, 0.11827799999999998, 0.11827799999999998, 0.11644199999999999, 0.11572199999999999, 0.11241, 0.111672, 0.108738, 0.10542599999999999, 0.10542599999999999, 0.106524, 0.10542599999999999, 0.10323, 0.10027799999999999, 0.097344, 0.09808199999999999, 0.096606, 0.09477, 0.11952000000000002, 0.11068800000000001, 0.109704, 0.10432800000000002, 0.10235999999999999, 0.10235999999999999, 0.104808, 0.105312, 0.103344]
+            "bin_width": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]
         },
         "corpus": "elm",
         "sector": "neutron_total",
         "projectile": "neutron",
         "target": "Sn-122",
-        "notes": ["relative error floor 2 % applied at 30 of 39 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point error from the paper: Harper et al., PRC 26, 1432 (1982), EXFOR ERR-ANALYS: 1.0-1.8 % below 2.3 MeV, 2.0-2.4 % from 2.3 to 5.0 MeV (fluctuations included; the upper end of each range is used); EXFOR's DATA-ERR is a 10 % placeholder for the digitised curves; normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: ignore}; digitised (EXFOR STATUS CURVE or reader column)",
+        "notes": [],
         "error_roles": {
             "DATA-ERR": "ignore"
         },
-        "norm_err_source": "default 5 % (none stated)",
         "norm_group": "12791",
         "normalization_components": [
             {
@@ -184,21 +182,23 @@
                 "default_use_from_MeV": 0.08,
                 "default_use_reason": "E_low = 0.08 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged (0.16 with the envelope, within +-1 bin)): written from E_low / 2 = 0.04 MeV (one factor-2 bin below), used by default from E_low",
                 "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
-            },
-            "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+            }
         },
         "sample_thickness": {
             "atoms_per_b": null,
             "all_atoms_per_b": [],
             "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
+        "chain": [
+            {"op": "read", "reason": "per-point error from the paper: Harper et al., PRC 26, 1432 (1982), EXFOR ERR-ANALYS: 1.0-1.8 % below 2.3 MeV, 2.0-2.4 % from 2.3 to 5.0 MeV (fluctuations included; the upper end of each range is used); EXFOR's DATA-ERR is a 10 % placeholder for the digitised curves", "source": "integral_set", "args": {"sector": "neutron_total", "pointer": "", "nucleus": [122, 50], "reaction": "N,TOT", "raw": false}},
+            {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
+            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-29", "before": [0.11276999999999998, 0.114246, 0.11682, 0.11827799999999998, 0.120114, 0.121968, 0.12268799999999999, 0.12526199999999998, 0.12526199999999998, 0.12232799999999999, 0.120852, 0.11975399999999999, 0.11827799999999998, 0.11827799999999998, 0.11827799999999998, 0.11644199999999999, 0.11572199999999999, 0.11241, 0.111672, 0.108738, 0.10542599999999999, 0.10542599999999999, 0.106524, 0.10542599999999999, 0.10323, 0.10027799999999999, 0.097344, 0.09808199999999999, 0.096606, 0.09477]}
+        ],
         "selection": {
-            "default_use": true,
-            "reasons": ["low-energy default limit 0.08 MeV (E_low = 0.08 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged (0.16 with the envelope, within +-1 bin)): written from E_low / 2 = 0.04 MeV (one factor-2 bin below), used by default from E_low)"],
-            "flags": [],
-            "evaluation_sets": {},
-            "default_use_e_range_MeV": [0.08, null]
+            "default_use_e_range_MeV": [0.08, null],
+            "reasons": ["low-energy default limit 0.08 MeV (E_low = 0.08 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged (0.16 with the envelope, within +-1 bin)): written from E_low / 2 = 0.04 MeV (one factor-2 bin below), used by default from E_low)"]
         },
+        "evaluations": ["elm-evaluation v1"],
         "curation": {
             "version": 2,
             "status": "use",
@@ -218,6 +218,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "13148002",
         "source": "R.F.Carlton, J.A.Harvey, et al., Physical Review, Part C, Nuclear Physics 52, 1498 (1995);  Data taken from the EXFOR database, file EXFOR 13148001 dated 9509, retrieved from the IAEA Nuclear Data Services website.",
@@ -233,12 +234,10 @@
         "sector": "neutron_total",
         "projectile": "neutron",
         "target": "Sn-122",
-        "notes": ["12 of 4751 point(s) <= 0 kept (transmission data at resonance minima; removing them would bias an energy average upward)", "1050 of 4751 point(s) below 0.04 MeV removed: E_low = 0.08 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged (0.16 with the envelope, within +-1 bin)): written from E_low / 2 = 0.04 MeV (one factor-2 bin below), used by default from E_low", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
+        "notes": ["12 of 4751 point(s) <= 0 kept (transmission data at resonance minima; removing them would bias an energy average upward)"],
         "error_roles": {
             "DATA-ERR": "total"
         },
-        "norm_err_source": "default 5 % (none stated)",
         "norm_group": "13148",
         "normalization_components": [
             {
@@ -294,21 +293,23 @@
                 "default_use_from_MeV": 0.08,
                 "default_use_reason": "E_low = 0.08 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged (0.16 with the envelope, within +-1 bin)): written from E_low / 2 = 0.04 MeV (one factor-2 bin below), used by default from E_low",
                 "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
-            },
-            "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+            }
         },
         "sample_thickness": {
             "atoms_per_b": 0.07299270072992702,
             "all_atoms_per_b": [0.07299270072992702],
             "source": "EXFOR SAMPLE text"
         },
+        "chain": [
+            {"op": "read", "reason": "per-point = DATA-ERR (total)", "source": "integral_set", "args": {"sector": "neutron_total", "pointer": "", "nucleus": [122, 50], "reaction": "N,TOT", "raw": false}},
+            {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
+            {"op": "window", "reason": "E_low = 0.08 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged (0.16 with the envelope, within +-1 bin)): written from E_low / 2 = 0.04 MeV (one factor-2 bin below), used by default from E_low", "lo": 0.04, "removed": "0-1049"}
+        ],
         "selection": {
-            "default_use": true,
-            "reasons": ["low-energy default limit 0.08 MeV (E_low = 0.08 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged (0.16 with the envelope, within +-1 bin)): written from E_low / 2 = 0.04 MeV (one factor-2 bin below), used by default from E_low)"],
-            "flags": [],
-            "evaluation_sets": {},
-            "default_use_e_range_MeV": [0.08, null]
+            "default_use_e_range_MeV": [0.08, null],
+            "reasons": ["low-energy default limit 0.08 MeV (E_low = 0.08 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged (0.16 with the envelope, within +-1 bin)): written from E_low / 2 = 0.04 MeV (one factor-2 bin below), used by default from E_low)"]
         },
+        "evaluations": ["elm-evaluation v1"],
         "curation": {
             "version": 2,
             "status": "use",
@@ -328,6 +329,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "40813024",
         "source": "Yu.V.Dukarevich, A.N.Dyumin, et al., Nuclear Physics, Section A 92, 433 (1967); Soviet Physics - JETP 19, 1013 (1964); Zhurnal Eksperimental'noi i Teoret. Fiziki 46, 1496 (1964); Soviet Physics - JETP 16, 1403 (1963); Zhurnal Eksperimental'noi i Teoret. Fiziki 43, 1991 (1962);  Data taken from the EXFOR database, file EXFOR 40813001 dated 1967, retrieved from the IAEA Nuclear Data Services website.",
@@ -337,21 +339,18 @@
             "x": [14.2],
             "y": [4.69],
             "y_err": [0.09380000000000001],
-            "systematic_normalization_error": 0.05,
-            "y_err_before_floor": [0.0004]
+            "systematic_normalization_error": 0.05
         },
         "corpus": "elm",
         "sector": "neutron_total",
         "projectile": "neutron",
         "target": "Sn-122",
-        "notes": ["relative error floor 2 % applied at 1 of 1 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-1: component, DATA-ERR: total, ERR-2: component}",
+        "notes": [],
         "error_roles": {
             "ERR-1": "component",
             "DATA-ERR": "total",
             "ERR-2": "component"
         },
-        "norm_err_source": "default 5 % (none stated)",
         "norm_group": "40813",
         "normalization_components": [
             {
@@ -393,21 +392,23 @@
                 "default_use_from_MeV": 0.08,
                 "default_use_reason": "E_low = 0.08 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged (0.16 with the envelope, within +-1 bin)): written from E_low / 2 = 0.04 MeV (one factor-2 bin below), used by default from E_low",
                 "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
-            },
-            "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+            }
         },
         "sample_thickness": {
             "atoms_per_b": null,
             "all_atoms_per_b": [],
             "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
+        "chain": [
+            {"op": "read", "reason": "per-point = DATA-ERR (total)", "source": "integral_set", "args": {"sector": "neutron_total", "pointer": "", "nucleus": [122, 50], "reaction": "N,TOT", "raw": false}},
+            {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
+            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0", "before": [0.0004]}
+        ],
         "selection": {
-            "default_use": true,
-            "reasons": ["low-energy default limit 0.08 MeV (E_low = 0.08 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged (0.16 with the envelope, within +-1 bin)): written from E_low / 2 = 0.04 MeV (one factor-2 bin below), used by default from E_low)"],
-            "flags": [],
-            "evaluation_sets": {},
-            "default_use_e_range_MeV": [0.08, null]
+            "default_use_e_range_MeV": [0.08, null],
+            "reasons": ["low-energy default limit 0.08 MeV (E_low = 0.08 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged (0.16 with the envelope, within +-1 bin)): written from E_low / 2 = 0.04 MeV (one factor-2 bin below), used by default from E_low)"]
         },
+        "evaluations": ["elm-evaluation v1"],
         "curation": {
             "version": 2,
             "status": "use",
@@ -427,6 +428,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "41005030",
         "source": "R.M.Musaelyan, V.D.Ovdienko, et al., Yadernaya Fizika 50, 1531 (1989); Soviet Journal of Nuclear Physics 50, 949 (1989); 1.Int.Conf.on Neutron Physics, Kiev,14-18 Sep 1987 3, 370 (1987); Kratkie Soobshcheniya po Fizike , (4), 19 (1986); Soviet Physics - Lebedev Inst.Report , (4), 30 (1986);  Data taken from the EXFOR database, file EXFOR 41005001 dated 1989, retrieved from the IAEA Nuclear Data Services website.",
@@ -444,12 +446,10 @@
         "sector": "neutron_total",
         "projectile": "neutron",
         "target": "Sn-122",
-        "notes": ["elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
+        "notes": [],
         "error_roles": {
             "DATA-ERR": "total"
         },
-        "norm_err_source": "default 5 % (none stated)",
         "norm_group": "41005",
         "normalization_components": [
             {
@@ -510,21 +510,22 @@
                 "default_use_from_MeV": 0.08,
                 "default_use_reason": "E_low = 0.08 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged (0.16 with the envelope, within +-1 bin)): written from E_low / 2 = 0.04 MeV (one factor-2 bin below), used by default from E_low",
                 "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
-            },
-            "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+            }
         },
         "sample_thickness": {
             "atoms_per_b": null,
             "all_atoms_per_b": [],
             "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
+        "chain": [
+            {"op": "read", "reason": "per-point = DATA-ERR (total)", "source": "integral_set", "args": {"sector": "neutron_total", "pointer": "", "nucleus": [122, 50], "reaction": "N,TOT", "raw": false}},
+            {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true}
+        ],
         "selection": {
-            "default_use": true,
-            "reasons": ["low-energy default limit 0.08 MeV (E_low = 0.08 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged (0.16 with the envelope, within +-1 bin)): written from E_low / 2 = 0.04 MeV (one factor-2 bin below), used by default from E_low)"],
-            "flags": ["isotope_coded_no_stated_composition: isotopic (assay from sibling subentry 41005035 (EXFOR SAMPLE '(50-SN-122,ENR=0.957) Metal sample of 95.7% enrichment'; same entry, same metal samples: inference, Kyle 12-10)); docs/S4_ISOTOPE_CODED_REPORT.md", "assay from sibling subentry 41005035: 122Sn 95.7 % (Kyle 12-10)"],
-            "evaluation_sets": {},
-            "default_use_e_range_MeV": [0.08, null]
+            "default_use_e_range_MeV": [0.08, null],
+            "reasons": ["low-energy default limit 0.08 MeV (E_low = 0.08 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged (0.16 with the envelope, within +-1 bin)): written from E_low / 2 = 0.04 MeV (one factor-2 bin below), used by default from E_low)"]
         },
+        "evaluations": ["elm-evaluation v1"],
         "curation": {
             "version": 2,
             "status": "use",

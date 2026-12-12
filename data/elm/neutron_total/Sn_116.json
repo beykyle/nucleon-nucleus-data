@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "12791002",
         "source": "R.W.Harper, T.W.Godfrey, et al., Physical Review, Part C, Nuclear Physics 26, 1432 (1982);  Data taken from the EXFOR database, file EXFOR 12791001 dated 198210, retrieved from the IAEA Nuclear Data Services website.",
@@ -10,19 +11,16 @@
             "y": [6.25, 6.458, 6.5, 6.604, 6.604, 6.521, 6.437, 6.562, 6.625, 6.5, 6.5, 6.396, 6.437, 6.354, 6.292, 6.396, 6.375, 6.333, 6.354, 6.083, 6.021, 6.0, 5.896, 5.75, 5.667, 5.625, 5.604, 5.417, 5.437, 5.333, 5.271, 5.083, 5.104, 4.771, 4.521, 4.292, 4.125, 4.125, 3.958, 4.146, 4.125, 4.042],
             "y_err": [0.125, 0.12916, 0.13, 0.13208, 0.13208, 0.13042, 0.12874000000000002, 0.13124, 0.1325, 0.13, 0.13, 0.12792, 0.12874000000000002, 0.12708, 0.12584, 0.12792, 0.1275, 0.12666, 0.12708, 0.12166, 0.12042, 0.12, 0.11792, 0.115, 0.11334, 0.1125, 0.11208, 0.10833999999999999, 0.10874, 0.10666, 0.10542, 0.10166, 0.10208, 0.114504, 0.108504, 0.103008, 0.099, 0.099, 0.09499200000000001, 0.099504, 0.099, 0.097008],
             "systematic_normalization_error": 0.05,
-            "bin_width": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1],
-            "y_err_before_floor": [0.11249999999999999, 0.116244, 0.11699999999999999, 0.11887199999999999, 0.11887199999999999, 0.117378, 0.115866, 0.118116, 0.11925, 0.11699999999999999, 0.11699999999999999, 0.115128, 0.115866, 0.11437199999999999, 0.11325599999999998, 0.115128, 0.11474999999999999, 0.113994, 0.11437199999999999, 0.109494, 0.10837799999999999, 0.10799999999999998, 0.10612799999999999, 0.1035, 0.10200599999999999, 0.10124999999999999, 0.10087199999999999, 0.097506, 0.097866, 0.095994, 0.09487799999999999, 0.09149399999999999, 0.091872, 0.114504, 0.108504, 0.103008, 0.099, 0.099, 0.09499200000000001, 0.099504, 0.099, 0.097008]
+            "bin_width": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1]
         },
         "corpus": "elm",
         "sector": "neutron_total",
         "projectile": "neutron",
         "target": "Sn-116",
-        "notes": ["relative error floor 2 % applied at 33 of 42 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point error from the paper: Harper et al., PRC 26, 1432 (1982), EXFOR ERR-ANALYS: 1.0-1.8 % below 2.3 MeV, 2.0-2.4 % from 2.3 to 5.0 MeV (fluctuations included; the upper end of each range is used); EXFOR's DATA-ERR is a 10 % placeholder for the digitised curves; normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: ignore}; digitised (EXFOR STATUS CURVE or reader column)",
+        "notes": [],
         "error_roles": {
             "DATA-ERR": "ignore"
         },
-        "norm_err_source": "default 5 % (none stated)",
         "norm_group": "12791",
         "normalization_components": [
             {
@@ -88,20 +86,19 @@
                 "base_MeV": 0.03,
                 "boundary_MeV": null,
                 "fluctuation_threshold": 0.05
-            },
-            "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+            }
         },
         "sample_thickness": {
             "atoms_per_b": null,
             "all_atoms_per_b": [],
             "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
-        "selection": {
-            "default_use": true,
-            "reasons": [],
-            "flags": [],
-            "evaluation_sets": {}
-        },
+        "chain": [
+            {"op": "read", "reason": "per-point error from the paper: Harper et al., PRC 26, 1432 (1982), EXFOR ERR-ANALYS: 1.0-1.8 % below 2.3 MeV, 2.0-2.4 % from 2.3 to 5.0 MeV (fluctuations included; the upper end of each range is used); EXFOR's DATA-ERR is a 10 % placeholder for the digitised curves", "source": "integral_set", "args": {"sector": "neutron_total", "pointer": "", "nucleus": [116, 50], "reaction": "N,TOT", "raw": false}},
+            {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
+            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-32", "before": [0.11249999999999999, 0.116244, 0.11699999999999999, 0.11887199999999999, 0.11887199999999999, 0.117378, 0.115866, 0.118116, 0.11925, 0.11699999999999999, 0.11699999999999999, 0.115128, 0.115866, 0.11437199999999999, 0.11325599999999998, 0.115128, 0.11474999999999999, 0.113994, 0.11437199999999999, 0.109494, 0.10837799999999999, 0.10799999999999998, 0.10612799999999999, 0.1035, 0.10200599999999999, 0.10124999999999999, 0.10087199999999999, 0.097506, 0.097866, 0.095994, 0.09487799999999999, 0.09149399999999999, 0.091872]}
+        ],
+        "evaluations": ["elm-evaluation v1"],
         "curation": {
             "version": 2,
             "status": "use",
@@ -121,6 +118,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "14121002",
         "source": "P.E.Koehler, R.R.Spencer, et al., Conf.on Nucl.Data for Sci.and Techn., Trieste 1997 2, 1581 (1997);  Data taken from the EXFOR database, file EXFOR 14121001 dated 1997, retrieved from the IAEA Nuclear Data Services website.",
@@ -130,19 +128,16 @@
             "x": [0.030294, 0.034025, 0.038354, 0.042578000000000005, 0.045967, 0.049667, 0.054436, 0.057949, 0.06295, 0.066656, 0.06985200000000001, 0.0742, 0.078179, 0.082665, 0.086388, 0.090318, 0.09439600000000001, 0.09873900000000001, 0.10572, 0.115402, 0.12554099999999999, 0.135072, 0.1454, 0.15496000000000001, 0.16512200000000002, 0.17544700000000002, 0.18491900000000003, 0.195313],
             "y": [5.427, 5.799, 5.712, 5.248, 5.597, 6.14, 5.523, 6.146, 6.159, 5.699, 6.166, 5.974, 5.913, 5.92, 6.329, 5.577, 5.936, 5.771, 6.297, 6.196, 6.433, 6.204, 6.348, 5.954, 6.064, 6.224, 6.328, 6.099],
             "y_err": [0.10854, 0.124, 0.11424, 0.10496000000000001, 0.11194000000000001, 0.12279999999999999, 0.11046, 0.12292, 0.12318, 0.11398, 0.12332000000000001, 0.11948, 0.11826, 0.1184, 0.12658, 0.121, 0.11872, 0.11542, 0.12594, 0.12392, 0.12866, 0.12408, 0.12696, 0.11907999999999999, 0.12128, 0.12448000000000001, 0.12656, 0.12198],
-            "systematic_normalization_error": 0.05,
-            "y_err_before_floor": [0.05, 0.124, 0.04, 0.077, 0.084, 0.071, 0.074, 0.07, 0.084, 0.07, 0.081, 0.091, 0.104, 0.084, 0.114, 0.121, 0.107, 0.104, 0.07, 0.064, 0.06, 0.067, 0.06, 0.067, 0.047, 0.05, 0.037, 0.05]
+            "systematic_normalization_error": 0.05
         },
         "corpus": "elm",
         "sector": "neutron_total",
         "projectile": "neutron",
         "target": "Sn-116",
-        "notes": ["2 of 30 point(s) below 0.03 MeV removed: top of the ENDF/B-VIII.1 resolved-resonance range (0.03 MeV)", "relative error floor 2 % applied at 26 of 28 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}; digitised (EXFOR STATUS CURVE or reader column)",
+        "notes": [],
         "error_roles": {
             "DATA-ERR": "total"
         },
-        "norm_err_source": "default 5 % (none stated)",
         "norm_group": "14121",
         "normalization_components": [
             {
@@ -203,24 +198,24 @@
                 "base_MeV": 0.03,
                 "boundary_MeV": null,
                 "fluctuation_threshold": 0.05
-            },
-            "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+            }
         },
         "sample_thickness": {
             "atoms_per_b": null,
             "all_atoms_per_b": [],
             "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
-        "selection": {
-            "default_use": false,
-            "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)"],
-            "flags": ["isotope_coded_no_stated_composition: exclude (Koehler 1997: 'isotopically enriched samples', percentage not stated); docs/S4_ISOTOPE_CODED_REPORT.md"],
-            "evaluation_sets": {}
-        },
+        "chain": [
+            {"op": "read", "reason": "per-point = DATA-ERR (total)", "source": "integral_set", "args": {"sector": "neutron_total", "pointer": "", "nucleus": [116, 50], "reaction": "N,TOT", "raw": false}},
+            {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
+            {"op": "window", "reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.03 MeV)", "lo": 0.03, "removed": "0-1"},
+            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0,2-14,16-27", "before": [0.05, 0.04, 0.077, 0.084, 0.071, 0.074, 0.07, 0.084, 0.07, 0.081, 0.091, 0.104, 0.084, 0.114, 0.107, 0.104, 0.07, 0.064, 0.06, 0.067, 0.06, 0.067, 0.047, 0.05, 0.037, 0.05]}
+        ],
+        "evaluations": ["elm-evaluation v1"],
         "curation": {
             "version": 2,
             "status": "excluded",
-            "reasons": ["composition unknown (decision 7; elm_integral.EXCLUDE_UNKNOWN_COMPOSITION)"],
+            "reasons": ["composition unknown (decision 7)"],
             "core": false,
             "core_reason": null,
             "group": "14121",
@@ -236,6 +231,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "40813019",
         "source": "Yu.V.Dukarevich, A.N.Dyumin, et al., Nuclear Physics, Section A 92, 433 (1967); Soviet Physics - JETP 19, 1013 (1964); Zhurnal Eksperimental'noi i Teoret. Fiziki 46, 1496 (1964); Soviet Physics - JETP 16, 1403 (1963); Zhurnal Eksperimental'noi i Teoret. Fiziki 43, 1991 (1962);  Data taken from the EXFOR database, file EXFOR 40813001 dated 1967, retrieved from the IAEA Nuclear Data Services website.",
@@ -245,21 +241,18 @@
             "x": [14.2],
             "y": [4.43],
             "y_err": [0.0886],
-            "systematic_normalization_error": 0.05,
-            "y_err_before_floor": [0.08]
+            "systematic_normalization_error": 0.05
         },
         "corpus": "elm",
         "sector": "neutron_total",
         "projectile": "neutron",
         "target": "Sn-116",
-        "notes": ["relative error floor 2 % applied at 1 of 1 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)", "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-1: component, DATA-ERR: total, ERR-2: component}",
+        "notes": [],
         "error_roles": {
             "ERR-1": "component",
             "DATA-ERR": "total",
             "ERR-2": "component"
         },
-        "norm_err_source": "default 5 % (none stated)",
         "norm_group": "40813",
         "normalization_components": [
             {
@@ -302,20 +295,19 @@
                 "base_MeV": 0.03,
                 "boundary_MeV": null,
                 "fluctuation_threshold": 0.05
-            },
-            "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+            }
         },
         "sample_thickness": {
             "atoms_per_b": null,
             "all_atoms_per_b": [],
             "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
-        "selection": {
-            "default_use": true,
-            "reasons": [],
-            "flags": [],
-            "evaluation_sets": {}
-        },
+        "chain": [
+            {"op": "read", "reason": "per-point = DATA-ERR (total)", "source": "integral_set", "args": {"sector": "neutron_total", "pointer": "", "nucleus": [116, 50], "reaction": "N,TOT", "raw": false}},
+            {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
+            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0", "before": [0.08]}
+        ],
+        "evaluations": ["elm-evaluation v1"],
         "curation": {
             "version": 2,
             "status": "use",
@@ -335,6 +327,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "41005027",
         "source": "R.M.Musaelyan, V.D.Ovdienko, et al., Yadernaya Fizika 50, 1531 (1989); Soviet Journal of Nuclear Physics 50, 949 (1989); 1.Int.Conf.on Neutron Physics, Kiev,14-18 Sep 1987 3, 370 (1987); Kratkie Soobshcheniya po Fizike , (4), 19 (1986); Soviet Physics - Lebedev Inst.Report , (4), 30 (1986);  Data taken from the EXFOR database, file EXFOR 41005001 dated 1989, retrieved from the IAEA Nuclear Data Services website.",
@@ -352,12 +345,10 @@
         "sector": "neutron_total",
         "projectile": "neutron",
         "target": "Sn-116",
-        "notes": ["elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"],
-        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
+        "notes": [],
         "error_roles": {
             "DATA-ERR": "total"
         },
-        "norm_err_source": "default 5 % (none stated)",
         "norm_group": "41005",
         "normalization_components": [
             {
@@ -419,20 +410,18 @@
                 "base_MeV": 0.03,
                 "boundary_MeV": null,
                 "fluctuation_threshold": 0.05
-            },
-            "note": "points below low_energy_limit_MeV are not written (decision 3, review default b); between it and smooth_min_MeV the data are resonances or fluctuations to be energy-averaged with the residual fluctuation as an uncertainty (nn_corpora.fluctuation); above, smooth"
+            }
         },
         "sample_thickness": {
             "atoms_per_b": null,
             "all_atoms_per_b": [],
             "source": "not stated in EXFOR SAMPLE (atoms/b)"
         },
-        "selection": {
-            "default_use": true,
-            "reasons": [],
-            "flags": ["isotope_coded_no_stated_composition: isotopic (assay from sibling subentry 41005032 (EXFOR SAMPLE '(50-SN-116,ENR=0.978) Metal sample of 97.8% enrichment'; same entry, same metal samples: inference, Kyle 12-10)); docs/S4_ISOTOPE_CODED_REPORT.md", "assay from sibling subentry 41005032: 116Sn 97.8 % (Kyle 12-10)"],
-            "evaluation_sets": {}
-        },
+        "chain": [
+            {"op": "read", "reason": "per-point = DATA-ERR (total)", "source": "integral_set", "args": {"sector": "neutron_total", "pointer": "", "nucleus": [116, 50], "reaction": "N,TOT", "raw": false}},
+            {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true}
+        ],
+        "evaluations": ["elm-evaluation v1"],
         "curation": {
             "version": 2,
             "status": "use",

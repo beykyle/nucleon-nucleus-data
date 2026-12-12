@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "C0424002",
         "source": "R.F.Carlson, A.J.Cox, et al., Canadian Journal of Physics 73, 512 (1995);  Data taken from the EXFOR database, file EXFOR C0424001 dated 199508, retrieved from the IAEA Nuclear Data Services website.",
@@ -52,33 +53,6 @@
                 0.075,
                 0.075
             ],
-            "y_err_before_floor": [
-                0.061,
-                0.034,
-                0.049,
-                0.056,
-                0.055,
-                0.045,
-                0.022
-            ],
-            "y_measured": [
-                1.43,
-                1.439,
-                1.52,
-                1.488,
-                1.451,
-                1.425,
-                1.449
-            ],
-            "compound_elastic": [
-                2.1027900000000003e-09,
-                3.48217e-10,
-                1.03793e-10,
-                1.00099e-10,
-                1.00004e-10,
-                9.999999999999999e-11,
-                9.999999999999999e-11
-            ],
             "ce_fraction": [
                 1.4704825174825177e-09,
                 2.419854065323141e-10,
@@ -106,31 +80,16 @@
                 6.904742176927113e-11,
                 6.943190812769915e-11
             ],
-            "y_err_before_compound": [
-                0.061,
-                0.034,
-                0.049,
-                0.056,
-                0.055,
-                0.045,
-                0.028980000000000002
-            ],
             "compound_uncertainty": 0.3
         },
         "corpus": "elm",
         "sector": "proton_reaction_direct",
         "projectile": "proton",
         "target": "Sn-112",
-        "notes": [
-            "relative error floor 2 % applied at 1 of 7 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
-            "reaction (OM) = measured nonelastic + TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
-        ],
-        "error_model": "per-point = DATA-ERR (total); normalisation 5 % (default 5 % (none stated)); roles {DATA-ERR: total}",
+        "notes": [],
         "error_roles": {
             "DATA-ERR": "total"
         },
-        "norm_err_source": "default 5 % (none stated)",
         "norm_group": "C0424",
         "normalization_components": [
             {
@@ -177,14 +136,15 @@
             "exfor_target": "Sn-112"
         },
         "energy_resolution_source": "EN-RSL-FW (full width, halved)",
-        "selection": {
-            "default_use": true,
-            "reasons": [],
-            "flags": [
-                "composition_corrected_by_authors: Carlson et al., Can. J. Phys. 73, 512 (1995) (paper not obtained): EXFOR C0424001 CORRECTION 'Corrected for ... isotopic impurities': 'Corrected for ... isotopic impurities'"
-            ],
-            "evaluation_sets": {}
-        },
+        "chain": [
+            {"op": "read", "reason": "per-point = DATA-ERR (total)", "source": "integral_set", "args": {"sector": "proton_reaction", "pointer": "", "nucleus": [112, 50], "reaction": "P,NON", "raw": false}},
+            {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
+            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "6", "before": [0.022]},
+            {"op": "add_model", "reason": "reaction (OM) = measured nonelastic + TALYS compound elastic", "values": [2.1027900000000003e-09, 3.48217e-10, 1.03793e-10, 1.00099e-10, 1.00004e-10, 9.999999999999999e-11, 9.999999999999999e-11], "sign": 1.0, "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.061, 0.034, 0.049, 0.056, 0.055, 0.045, 0.028980000000000002]}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",
@@ -207,6 +167,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "O0579009",
         "source": "A.Ingemarsson, J.Nyberg, et al., Nuclear Physics, Section A 653, 341 (1999);  Data taken from the EXFOR database, file EXFOR O0579001 dated 1999, retrieved from the IAEA Nuclear Data Services website.",
@@ -226,12 +187,6 @@
                 0.15
             ],
             "systematic_normalization_error": 0.05,
-            "y_measured": [
-                1.4114000000000002
-            ],
-            "compound_elastic": [
-                0.0
-            ],
             "ce_fraction": [
                 0.0
             ],
@@ -241,24 +196,16 @@
             "ce_fraction_model": [
                 null
             ],
-            "y_err_before_compound": [
-                0.0431
-            ],
             "compound_uncertainty": 0.3
         },
         "corpus": "elm",
         "sector": "proton_reaction_direct",
         "projectile": "proton",
         "target": "Sn-112",
-        "notes": [
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
-            "reaction (OM) = measured nonelastic: every point above 50 MeV, compound elastic set to 0 (CE / sigma_R <= 1.3e-5 there in every TALYS run, decision 10) (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
-        ],
-        "error_model": "per-point = ERR-T (total); normalisation 5 % (default 5 % (none stated)); roles {ERR-T: total}",
+        "notes": [],
         "error_roles": {
             "ERR-T": "total"
         },
-        "norm_err_source": "default 5 % (none stated)",
         "norm_group": "O0579",
         "normalization_components": [
             {
@@ -293,12 +240,14 @@
             "facility": "(CYCLO,2SWDUPP) Sector-Focused Cyclotron.",
             "exfor_target": "Sn-112"
         },
-        "selection": {
-            "default_use": true,
-            "reasons": [],
-            "flags": [],
-            "evaluation_sets": {}
-        },
+        "chain": [
+            {"op": "read", "reason": "per-point = ERR-T (total)", "source": "integral_set", "args": {"sector": "proton_reaction", "pointer": "", "nucleus": [112, 50], "reaction": "P,NON", "raw": false}},
+            {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
+            {"op": "add_model", "reason": "reaction (OM) = measured nonelastic: every point above 50 MeV, compound elastic set to 0 (CE / sigma_R <= 1.3e-5 there in every TALYS run, decision 10)", "values": [0.0], "sign": 1.0, "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.0431]}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
+        ],
         "curation": {
             "version": 2,
             "status": "use",

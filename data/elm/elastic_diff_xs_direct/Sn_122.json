@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 0.4,
         "energy_err": 0.0,
@@ -10,68 +11,47 @@
         "y_units": "b/sr",
         "data": {
             "x": [
-                30.2371950972,
-                60.4108357797,
-                90.4743928258,
-                120.4108343561,
-                150.2371936736
+                30.237195097169575,
+                60.41083577967465,
+                90.47439282576836,
+                120.41083435612046,
+                150.23719367361537
             ],
             "y": [
-                1.1036727034327574,
-                0.756883895324408,
-                0.23949887722838983,
-                0.07376049078735633,
-                0.036658948578509765
+                1.1036727034143317,
+                0.7568838952819718,
+                0.23949887722492447,
+                0.07376049078527386,
+                0.03665894856182078
             ],
             "y_err": [
-                0.10770926517411392,
-                0.07441856550860053,
-                0.042004436367057696,
-                0.04316697727575888,
-                0.06060853992729397
+                0.10770926516075792,
+                0.07441856550882024,
+                0.042004436345098185,
+                0.04316697728515643,
+                0.06060853993356821
             ],
             "systematic_normalization_error": 0.05,
-            "y_measured": [
-                1.2973395761,
-                0.8916253261,
-                0.3520120759,
-                0.209738353,
-                0.2313071945
-            ],
-            "compound_elastic": [
-                0.1936668726672427,
-                0.13474143077559195,
-                0.11251319867161017,
-                0.13597786221264366,
-                0.19464824592149024
-            ],
             "ce_fraction": [
-                0.14928001599198473,
-                0.15111889134526452,
-                0.3196288035969909,
-                0.6483213979116336,
-                0.8415140149109812
+                0.14928001599414567,
+                0.15111889135249193,
+                0.3196288036001344,
+                0.6483213979181243,
+                0.8415140149717192
             ],
             "talys_model": [
-                1.2901702538732869,
-                0.7619788922003873,
-                0.3221801815335447,
-                0.16252645352639708,
-                0.23508592489247507
+                1.29017025387374,
+                0.7619788922008339,
+                0.32218018153386774,
+                0.16252645352638936,
+                0.2350859248925374
             ],
             "ce_fraction_model": [
-                0.15010954723675063,
-                0.1768309229491849,
-                0.3492244561290482,
-                0.8366506452474737,
-                0.8279876645550752
-            ],
-            "y_err_before_compound": [
-                0.0906954719,
-                0.0624831986,
-                0.0250008577,
-                0.0141170045,
-                0.0162320838
+                0.15010954723674608,
+                0.1768309229491295,
+                0.3492244561286931,
+                0.8366506452477098,
+                0.8279876645549924
             ],
             "compound_uncertainty": 0.3
         },
@@ -79,12 +59,15 @@
         "sector": "elastic_diff_xs_direct",
         "projectile": "neutron",
         "target": "Sn-122",
-        "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "lab-frame cross sections and uncertainties multiplied by the solid-angle Jacobian dOmega_lab/dOmega_cm (relativistic two-body kinematics; J = 0.9858 to 1.0145): EXFOR DATA with lab angles",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
-            "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [122, 50], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 0.4, "target": [122, 50], "projectile": [1, 0], "values": true},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
+            {"op": "add_model", "reason": "direct (shape) elastic = measured - TALYS compound elastic", "values": [0.19366687266730487, 0.13474143077562872, 0.11251319867160857, 0.13597786221267558, 0.1946482459215224], "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.09069547188412656, 0.06248319860025453, 0.025000857663106044, 0.014117004528708135, 0.016232083823392505]}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -105,6 +88,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 0.6,
         "energy_err": 0.0,
@@ -115,68 +99,47 @@
         "y_units": "b/sr",
         "data": {
             "x": [
-                30.2372450961,
-                60.4109221184,
-                90.4744921092,
-                120.4109199828,
-                150.2372429606
+                30.237245096144324,
+                60.41092211835479,
+                90.47449210916533,
+                120.41091998280368,
+                150.23724296059322
             ],
             "y": [
-                1.2346641101722764,
-                0.6835849344288129,
-                0.21135903526923966,
-                0.07673965735740824,
-                0.1324768535067191
+                1.2346641101642648,
+                0.6835849344236277,
+                0.2113590352294008,
+                0.07673965735878026,
+                0.13247685353305058
             ],
             "y_err": [
-                0.11412252035131,
-                0.06647469164037655,
-                0.03784702795273842,
-                0.03948455004970951,
-                0.06040277937751259
+                0.11412252032839545,
+                0.06647469166602109,
+                0.03784702793815636,
+                0.039484550047940124,
+                0.060402779379829075
             ],
             "systematic_normalization_error": 0.05,
-            "y_measured": [
-                1.4205628659,
-                0.805337626,
-                0.3140107813,
-                0.1996551286,
-                0.3195701117
-            ],
-            "compound_elastic": [
-                0.18589875572772363,
-                0.12175269157118719,
-                0.10265174603076031,
-                0.12291547124259176,
-                0.1870932581932809
-            ],
             "ce_fraction": [
-                0.1308627447543106,
-                0.15118217209832338,
-                0.3269051642296599,
-                0.6156389375243515,
-                0.5854529298688508
+                0.13086274475498158,
+                0.15118217209936105,
+                0.3269051642711317,
+                0.6156389375201313,
+                0.5854529298205889
             ],
             "talys_model": [
-                1.4381799652725238,
-                0.7759150393833547,
-                0.2803090293998763,
-                0.13918492366162902,
-                0.2851989184320509
+                1.4381799652716556,
+                0.7759150393842996,
+                0.2803090294002458,
+                0.139184923661634,
+                0.28519891843200407
             ],
             "ce_fraction_model": [
-                0.12925973119956324,
-                0.1569149783047743,
-                0.36620920221703573,
-                0.8831090897560878,
-                0.6560097044612606
-            ],
-            "y_err_before_compound": [
-                0.0995675569,
-                0.0555405259,
-                0.0220007554,
-                0.0141170293,
-                0.0223191824
+                0.1292597311995651,
+                0.15691497830466183,
+                0.366209202216548,
+                0.8831090897560949,
+                0.6560097044613075
             ],
             "compound_uncertainty": 0.3
         },
@@ -184,12 +147,15 @@
         "sector": "elastic_diff_xs_direct",
         "projectile": "neutron",
         "target": "Sn-122",
-        "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "lab-frame cross sections and uncertainties multiplied by the solid-angle Jacobian dOmega_lab/dOmega_cm (relativistic two-body kinematics; J = 0.9858 to 1.0145): EXFOR DATA with lab angles",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
-            "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [122, 50], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 0.6, "target": [122, 50], "projectile": [1, 0], "values": true},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
+            {"op": "add_model", "reason": "direct (shape) elastic = measured - TALYS compound elastic", "values": [0.18589875572761408, 0.1217526915712482, 0.10265174603075893, 0.12291547124259718, 0.18709325819326353], "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.09956755687375418, 0.055540525930681095, 0.022000755374915647, 0.014117029295046888, 0.022319182406282254]}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -210,6 +176,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 0.8,
         "energy_err": 0.0,
@@ -220,68 +187,47 @@
         "y_units": "b/sr",
         "data": {
             "x": [
-                30.237295095,
-                60.4110084568,
-                90.4745913922,
-                120.4110056091,
-                150.2372922473
+                30.237295095018986,
+                60.41100845680669,
+                90.47459139221344,
+                120.41100560911217,
+                150.23729224732443
             ],
             "y": [
-                1.338501849303215,
-                0.641522306364964,
-                0.11938308817046904,
-                0.016765180609801228,
-                0.13663851208593478
+                1.3385018492758876,
+                0.6415223063609118,
+                0.11938308820689075,
+                0.01676518058874968,
+                0.13663851208258393
             ],
             "y_err": [
-                0.12028138503738625,
-                0.0629111380476019,
-                0.03317265478680899,
-                0.03606213735018052,
-                0.060657086081449284
+                0.12028138507951487,
+                0.06291113801265083,
+                0.033172654768236595,
+                0.03606213736011973,
+                0.06065708606505968
             ],
             "systematic_normalization_error": 0.05,
-            "y_measured": [
-                1.5250549434,
-                0.7567383708,
-                0.2180074913,
-                0.1331036526,
-                0.3246436299
-            ],
-            "compound_elastic": [
-                0.18655309409678492,
-                0.11521606443503601,
-                0.09862440312953095,
-                0.11633847199019878,
-                0.18800511781406523
-            ],
             "ce_fraction": [
-                0.1223254905694599,
-                0.15225349854168652,
-                0.4523899731216757,
-                0.8740441732265338,
-                0.5791122957563543
+                0.1223254905716192,
+                0.15225349854249215,
+                0.4523899730460976,
+                0.8740441733647885,
+                0.5791122957624308
             ],
             "talys_model": [
-                1.5235355046185546,
-                0.7552255967328698,
-                0.24596638228845177,
-                0.13091108893548847,
-                0.33368126029668604
+                1.5235355046180998,
+                0.7552255967327179,
+                0.24596638228831544,
+                0.13091108893552098,
+                0.33368126029691286
             ],
             "ce_fraction_model": [
-                0.12244748713190767,
-                0.15255847383015672,
-                0.40096700293730103,
-                0.8886830973312665,
-                0.5634272588364844
-            ],
-            "y_err_before_compound": [
-                0.1064679598,
-                0.0525650507,
-                0.0150005155,
-                0.009075249,
-                0.0223192496
+                0.12244748713190697,
+                0.152558473830176,
+                0.4009670029375249,
+                0.88868309733118,
+                0.5634272588363307
             ],
             "compound_uncertainty": 0.3
         },
@@ -289,12 +235,15 @@
         "sector": "elastic_diff_xs_direct",
         "projectile": "neutron",
         "target": "Sn-122",
-        "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "lab-frame cross sections and uncertainties multiplied by the solid-angle Jacobian dOmega_lab/dOmega_cm (relativistic two-body kinematics; J = 0.9858 to 1.0145): EXFOR DATA with lab angles",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
-            "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [122, 50], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 0.8, "target": [122, 50], "projectile": [1, 0], "values": true},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
+            {"op": "add_model", "reason": "direct (shape) elastic = measured - TALYS compound elastic", "values": [0.18655309409672816, 0.11521606443502741, 0.09862440312953136, 0.11633847199021635, 0.18800511781414175], "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.10646795984760343, 0.0525650506581714, 0.015000515458928127, 0.009075249039474957, 0.02231924955539989]}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -315,6 +264,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 0.93,
         "energy_err": 0.0,
@@ -325,77 +275,53 @@
         "y_units": "b/sr",
         "data": {
             "x": [
-                30.2373275942,
-                60.4110645767,
-                80.4674453294,
-                100.4674440219,
-                120.411061266,
-                151.726482641
+                30.237327594235893,
+                60.41106457668159,
+                80.46744532940295,
+                100.46744402191875,
+                120.4110612660153,
+                151.7264826410388
             ],
             "y": [
-                1.2647021433167733,
-                0.5634081629602178,
-                0.2611150882783543,
-                0.12855100530760516,
-                0.05328529547630452,
-                0.15397575860347235
+                1.2647021433109416,
+                0.5634081629652631,
+                0.2611150882948497,
+                0.12855100531177643,
+                0.053285295482378287,
+                0.15397575856519793
             ],
             "y_err": [
-                0.1154920613553712,
-                0.05763661193913071,
-                0.04142269199567458,
-                0.03586653112092267,
-                0.03742364979201167,
-                0.06533329021949652
+                0.115492061345846,
+                0.0576366119030112,
+                0.04142269201361718,
+                0.03586653113541907,
+                0.037423649797596756,
+                0.06533329021629454
             ],
             "systematic_normalization_error": 0.05,
-            "y_measured": [
-                1.4540734735,
-                0.6764023523,
-                0.3599755794,
-                0.2276621207,
-                0.1673881176,
-                0.350081553
-            ],
-            "compound_elastic": [
-                0.18937133018322663,
-                0.11299418933978223,
-                0.09886049112164573,
-                0.09911111539239485,
-                0.11410282212369548,
-                0.19610579439652764
-            ],
             "ce_fraction": [
-                0.1302350490772684,
-                0.16705173918387958,
-                0.2746311049389083,
-                0.43534302099820005,
-                0.6816662004429846,
-                0.5601717448863341
+                0.13023504907771905,
+                0.16705173918266214,
+                0.2746311049263223,
+                0.43534302099023753,
+                0.6816662004182917,
+                0.5601717449477411
             ],
             "talys_model": [
-                1.5583537976441684,
-                0.7304914470470666,
-                0.3468559233445542,
-                0.15115704907680524,
-                0.12858342111774143,
-                0.37343997958264713
+                1.55835379764321,
+                0.7304914470474968,
+                0.3468559233445125,
+                0.15115704907670885,
+                0.12858342111779125,
+                0.37343997958303726
             ],
             "ce_fraction_model": [
-                0.1215201133847189,
-                0.15468242618931285,
-                0.28501889247957657,
-                0.6556830528097631,
-                0.8873836232683034,
-                0.5251333684617634
-            ],
-            "y_err_before_compound": [
-                0.1005528775,
-                0.0466142384,
-                0.0289177058,
-                0.0200583366,
-                0.0151254323,
-                0.0284124159
+                0.12152011338471673,
+                0.15468242618925357,
+                0.2850188924796088,
+                0.6556830528102185,
+                0.8873836232681303,
+                0.5251333684615632
             ],
             "compound_uncertainty": 0.3
         },
@@ -403,12 +329,15 @@
         "sector": "elastic_diff_xs_direct",
         "projectile": "neutron",
         "target": "Sn-122",
-        "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "lab-frame cross sections and uncertainties multiplied by the solid-angle Jacobian dOmega_lab/dOmega_cm (relativistic two-body kinematics; J = 0.9858 to 1.0147): EXFOR DATA with lab angles",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
-            "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [122, 50], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 0.93, "target": [122, 50], "projectile": [1, 0], "values": true},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
+            {"op": "add_model", "reason": "direct (shape) elastic = measured - TALYS compound elastic", "values": [0.18937133018310678, 0.11299418933980546, 0.09886049112164504, 0.09911111539240049, 0.11410282212371742, 0.19610579439665773], "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.10055287748907996, 0.04661423835533463, 0.028917705825701794, 0.02005833662591867, 0.015125432313803828, 0.0284124158925564]}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -429,6 +358,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 1.06,
         "energy_err": 0.0,
@@ -439,68 +369,47 @@
         "y_units": "b/sr",
         "data": {
             "x": [
-                30.2373600934,
-                60.4111206965,
-                90.4747204597,
-                120.4111169228,
-                150.2373563197
+                30.237360093410114,
+                60.411120696459385,
+                90.4747204596619,
+                120.41111692275939,
+                150.23735631971002
             ],
             "y": [
-                1.4335637589109305,
-                0.6113007328958988,
-                0.15747593217965938,
-                0.021296453754169484,
-                0.20185627241725948
+                1.4335637589494201,
+                0.6113007329187576,
+                0.15747593219943185,
+                0.02129645380240787,
+                0.20185627244721432
             ],
             "y_err": [
-                0.1281798698885398,
-                0.06067697986454325,
-                0.0343534748279996,
-                0.03504038068936132,
-                0.06454629565319836
+                0.12817986986228994,
+                0.060676979875836194,
+                0.03435347483982681,
+                0.03504038069895185,
+                0.06454629565571593
             ],
             "systematic_normalization_error": 0.05,
-            "y_measured": [
-                1.6265874995,
-                0.7230157864,
-                0.2550087723,
-                0.1341123194,
-                0.3966754867
-            ],
-            "compound_elastic": [
-                0.19302374058906946,
-                0.1117150535041011,
-                0.09753284012034064,
-                0.11281586564583053,
-                0.19481921428274054
-            ],
             "ce_fraction": [
-                0.11866791097829253,
-                0.15451260623277188,
-                0.38246856859339745,
-                0.8412043438705193,
-                0.4911299558827529
+                0.11866791097546436,
+                0.154512606227946,
+                0.3824685685637405,
+                0.8412043435678807,
+                0.4911299558457152
             ],
             "talys_model": [
-                1.581301569492052,
-                0.7003303812727938,
-                0.20882916243944294,
-                0.12724957177646276,
-                0.375959688938851
+                1.581301569491755,
+                0.7003303812737579,
+                0.20882916243977628,
+                0.12724957177631485,
+                0.37595968893896653
             ],
             "ce_fraction_model": [
-                0.12206636881481932,
-                0.15951764551620343,
-                0.46704607240199786,
-                0.8865716722725976,
-                0.5181917636771624
-            ],
-            "y_err_before_compound": [
-                0.1143540303,
-                0.0505813513,
-                0.0180006192,
-                0.0090752697,
-                0.0273919134
+                0.12206636881481871,
+                0.15951764551605604,
+                0.46704607240124885,
+                0.8865716722731711,
+                0.5181917636771065
             ],
             "compound_uncertainty": 0.3
         },
@@ -508,12 +417,15 @@
         "sector": "elastic_diff_xs_direct",
         "projectile": "neutron",
         "target": "Sn-122",
-        "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "lab-frame cross sections and uncertainties multiplied by the solid-angle Jacobian dOmega_lab/dOmega_cm (relativistic two-body kinematics; J = 0.9858 to 1.0145): EXFOR DATA with lab angles",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
-            "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [122, 50], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 1.06, "target": [122, 50], "projectile": [1, 0], "values": true},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
+            {"op": "add_model", "reason": "direct (shape) elastic = measured - TALYS compound elastic", "values": [0.19302374058903224, 0.11171505350415169, 0.09753284012033991, 0.11281586564577238, 0.19481921428277943], "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.1143540302705821, 0.050581351313536874, 0.018000619222572123, 0.009075269737094905, 0.027391913405907495]}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -534,6 +446,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 1.45,
         "energy_err": 0.0,
@@ -544,86 +457,59 @@
         "y_units": "b/sr",
         "data": {
             "x": [
-                30.2374575907,
-                45.3358160279,
-                60.4112890552,
-                90.4749140597,
-                105.4587299164,
-                125.3890225695,
-                151.7266049181
+                30.23745759068515,
+                45.335816027866045,
+                60.41128905522478,
+                90.47491405974024,
+                105.45872991640799,
+                125.3890225694717,
+                151.72660491808705
             ],
             "y": [
-                1.1924035829484623,
-                0.8003103173623334,
-                0.4475986504114938,
-                0.10586115402739874,
-                0.0915410495125321,
-                0.052009461381131855,
-                0.13668244297066445
+                1.1924035829541326,
+                0.800310317349056,
+                0.4475986503889133,
+                0.1058611540771035,
+                0.09154104947284998,
+                0.05200946133525669,
+                0.13668244295572352
             ],
             "y_err": [
-                0.1030550118865419,
-                0.07041219204356505,
-                0.049087682946242925,
-                0.027157595907690252,
-                0.0263224453720611,
-                0.028860624133227878,
-                0.04922077404716997
+                0.10305501192916354,
+                0.0704121920268207,
+                0.04908768293194178,
+                0.027157595917220043,
+                0.026322445372205436,
+                0.028860624113290784,
+                0.04922077406192726
             ],
             "systematic_normalization_error": 0.05,
-            "y_measured": [
-                1.3357655717,
-                0.9033948249,
-                0.5286229468,
-                0.1790061678,
-                0.1657155744,
-                0.1393248225,
-                0.2861558881
-            ],
-            "compound_elastic": [
-                0.14336198875153788,
-                0.10308450753766658,
-                0.08102429638850617,
-                0.07314501377260127,
-                0.07417452488746791,
-                0.08731536111886815,
-                0.14947344512933552
-            ],
             "ce_fraction": [
-                0.1073257102809471,
-                0.11410792346422549,
-                0.15327427021279313,
-                0.4086172821392653,
-                0.4476014107667837,
-                0.626703551830243,
-                0.5223497098794646
+                0.10732571028052122,
+                0.11410792346597391,
+                0.1532742702193076,
+                0.4086172820258049,
+                0.4476014108739708,
+                0.6267035520365,
+                0.5223497099066718
             ],
             "talys_model": [
-                1.5336377008561062,
-                1.000687315162658,
-                0.5672806954032162,
-                0.14111318051030208,
-                0.08284075673425531,
-                0.1159171894207712,
-                0.3493974379141504
+                1.5336377008566233,
+                1.0006873151637996,
+                0.5672806954026443,
+                0.14111318051004856,
+                0.08284075673424242,
+                0.11591718942063607,
+                0.3493974379140066
             ],
             "ce_fraction_model": [
-                0.0934783936724498,
-                0.10301370465649459,
-                0.1428292854755353,
-                0.5183428897859846,
-                0.8953868580101485,
-                0.7532563682330112,
-                0.42780349513055754
-            ],
-            "y_err_before_compound": [
-                0.0936514607,
-                0.0632574057,
-                0.0426468794,
-                0.0160005513,
-                0.0140607154,
-                0.012115202,
-                0.0202947438
+                0.09347839367244729,
+                0.1030137046564498,
+                0.14282928547564325,
+                0.5183428897869172,
+                0.8953868580103053,
+                0.7532563682335798,
+                0.4278034951306205
             ],
             "compound_uncertainty": 0.3
         },
@@ -631,12 +517,15 @@
         "sector": "elastic_diff_xs_direct",
         "projectile": "neutron",
         "target": "Sn-122",
-        "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "lab-frame cross sections and uncertainties multiplied by the solid-angle Jacobian dOmega_lab/dOmega_cm (relativistic two-body kinematics; J = 0.9858 to 1.0147): EXFOR DATA with lab angles",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
-            "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [122, 50], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 1.45, "target": [122, 50], "projectile": [1, 0], "values": true},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
+            {"op": "add_model", "reason": "direct (shape) elastic = measured - TALYS compound elastic", "values": [0.14336198875158238, 0.10308450753773934, 0.0810242963884857, 0.07314501377260146, 0.07417452488746935, 0.08731536111883226, 0.149473445129296], "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.09365146074689516, 0.0632574056813511, 0.0426468793835425, 0.016000551316174748, 0.014060715400269519, 0.012115201952529473, 0.020294743835816986]}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -657,6 +546,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 1.96,
         "energy_err": 0.0,
@@ -667,95 +557,65 @@
         "y_units": "b/sr",
         "data": {
             "x": [
-                30.2375850866,
-                45.3359960968,
-                60.4115092154,
-                90.4751672271,
-                105.4589739331,
-                120.4115022344,
-                135.3359880359,
-                151.7267248421
+                30.237585086556283,
+                45.33599609683534,
+                60.41150921539301,
+                90.47516722708961,
+                105.45897393308813,
+                120.4115022343775,
+                135.3359880358527,
+                151.72672484211193
             ],
             "y": [
-                1.1313505497730671,
-                0.7224626443805398,
-                0.3589426480629313,
-                0.06317783810532147,
-                0.019192775947945592,
-                0.02764111703314985,
-                0.07963173050849694,
-                0.17474758051632613
+                1.1313505498195608,
+                0.7224626443689761,
+                0.35894264802566006,
+                0.0631778381221493,
+                0.019192775938408214,
+                0.027641116985746325,
+                0.0796317305466585,
+                0.17474758050611466
             ],
             "y_err": [
-                0.09547800101464246,
-                0.06209406215039146,
-                0.039337504455510645,
-                0.021564660031643982,
-                0.019928860861576025,
-                0.022369863543989187,
-                0.02958565086851236,
-                0.04641422799664053
+                0.09547800098658568,
+                0.06209406218886506,
+                0.03933750445816865,
+                0.021564660049947216,
+                0.019928860847783676,
+                0.022369863537036832,
+                0.029585650860439097,
+                0.04641422797190145
             ],
             "systematic_normalization_error": 0.05,
-            "y_measured": [
-                1.2568915871,
-                0.8094920845,
-                0.4264669329,
-                0.1250043163,
-                0.0813514736,
-                0.0957952702,
-                0.1679670627,
-                0.3064530171
-            ],
-            "compound_elastic": [
-                0.1255410373269327,
-                0.08702944011946022,
-                0.0675242848370687,
-                0.06182647819467853,
-                0.06215869765205441,
-                0.06815415316685015,
-                0.08833533219150307,
-                0.13170543658367387
-            ],
             "ce_fraction": [
-                0.09988215261794452,
-                0.10751116877593164,
-                0.15833416292770844,
-                0.4945947470029763,
-                0.7640758661322443,
-                0.7114563487796306,
-                0.5259086559683172,
-                0.4297736658950775
+                0.09988215261434327,
+                0.10751116877739131,
+                0.15833416294155572,
+                0.49459474693639505,
+                0.7640758662218186,
+                0.7114563491316326,
+                0.5259086558485747,
+                0.42977366590946653
             ],
             "talys_model": [
-                1.4238520699161916,
-                0.8404960763085983,
-                0.42602389089519643,
-                0.09596072964918803,
-                0.0652778303384797,
-                0.08288734601364121,
-                0.15061256037085471,
-                0.2963140178746646
+                1.4238520699179449,
+                0.8404960763073767,
+                0.42602389089533754,
+                0.09596072964922824,
+                0.06527783033848458,
+                0.08288734601357722,
+                0.15061256037054974,
+                0.2963140178747883
             ],
             "ce_fraction_model": [
-                0.08817000022644353,
-                0.10354532587669844,
-                0.1584988219678974,
-                0.644289371503353,
-                0.9522175802986724,
-                0.822250397010343,
-                0.5865070746688998,
-                0.44447926401977667
-            ],
-            "y_err_before_compound": [
-                0.0877359618,
-                0.0563382769,
-                0.0337206412,
-                0.0110003798,
-                0.0070303743,
-                0.0090753414,
-                0.0131540471,
-                0.0243538822
+                0.08817000022642664,
+                0.10354532587676679,
+                0.15849882196785636,
+                0.6442893715030833,
+                0.9522175802985826,
+                0.8222503970107513,
+                0.5865070746694812,
+                0.44447926401971505
             ],
             "compound_uncertainty": 0.3
         },
@@ -763,12 +623,15 @@
         "sector": "elastic_diff_xs_direct",
         "projectile": "neutron",
         "target": "Sn-122",
-        "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "lab-frame cross sections and uncertainties multiplied by the solid-angle Jacobian dOmega_lab/dOmega_cm (relativistic two-body kinematics; J = 0.9858 to 1.0147): EXFOR DATA with lab angles",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
-            "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [122, 50], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 1.96, "target": [122, 50], "projectile": [1, 0], "values": true},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
+            {"op": "add_model", "reason": "direct (shape) elastic = measured - TALYS compound elastic", "values": [0.12554103732706323, 0.08702944011939116, 0.06752428483707357, 0.06182647819467855, 0.062158697652053195, 0.06815415316683139, 0.08833533219141175, 0.1317054365837106], "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.0877359617694506, 0.05633827694241384, 0.03372064120309987, 0.01100037983588085, 0.0070303742609040725, 0.009075341382875786, 0.013154047081897068, 0.024353882152833795]}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -789,6 +652,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 11.0,
         "energy_err": 0.0,
@@ -832,141 +696,81 @@
                 3.913999664001989,
                 2.167999736286951,
                 0.9199997919267777,
-                0.32239983010111395,
+                0.3223998301011139,
                 0.07616985339024106,
                 0.07774986775281102,
-                0.15059987835602873,
+                0.1505998783560287,
                 0.1805998878092214,
                 0.20679989577097693,
-                0.11749990179825015,
-                0.06453990568625186,
+                0.11749990179825016,
+                0.06453990568625187,
                 0.030979908193409338,
                 0.013359910346382085,
-                0.00775991267183191,
+                0.0077599126718319094,
                 0.012099914590927836,
                 0.01985991524954344,
-                0.024439914279915993,
+                0.024439914279915997,
                 0.027209912218945833,
                 0.026299909993887052,
                 0.0193999078393286,
                 0.012609905185670504,
-                0.0058899009839897785,
+                0.005889900983989778,
                 0.00827989461012741,
                 0.011699886401069332,
                 0.015139877173674097,
-                0.016079866298449017,
+                0.016079866298449014,
                 0.013589851225941071,
-                0.01866982767581877
+                0.018669827675818772
             ],
             "y_err": [
                 0.19570000000002596,
                 0.11658415988159605,
                 0.052877868245780744,
-                0.019723434493034032,
+                0.01972343449303403,
                 0.004947385270365751,
                 0.0053377590675049566,
-                0.010896484085923435,
+                0.010896484085923433,
                 0.01374886010366814,
                 0.016508793486336052,
                 0.009814859363478708,
-                0.0056299326425581445,
+                0.005629932642558146,
                 0.00281709326438334,
                 0.001264304959575501,
-                0.0007636506296129758,
+                0.0007636506296129757,
                 0.0012355255369052125,
                 0.002101396743307031,
-                0.0026764603998274657,
+                0.002676460399827466,
                 0.0030805103628068625,
                 0.003072875647787029,
                 0.002338482605640869,
                 0.0015666828277933731,
-                0.0007535799413700597,
+                0.0007535799413700595,
                 0.0010900059219981447,
                 0.0015835270173911473,
                 0.0021040229462886114,
-                0.0022941672838443475,
+                0.0022941672838443466,
                 0.001989209845060296,
-                0.0028005000004771657
+                0.0028005000004771665
             ],
             "systematic_normalization_error": 0.05,
-            "y_measured": [
-                3.914,
-                2.168,
-                0.92,
-                0.3224,
-                0.07617,
-                0.07775,
-                0.1506,
-                0.1806,
-                0.2068,
-                0.1175,
-                0.06454,
-                0.03098,
-                0.01336,
-                0.00776,
-                0.0121,
-                0.01986,
-                0.02444,
-                0.02721,
-                0.0263,
-                0.0194,
-                0.01261,
-                0.00589,
-                0.00828,
-                0.0117,
-                0.01514,
-                0.01608,
-                0.01359,
-                0.01867
-            ],
-            "compound_elastic": [
-                3.359980111126402e-07,
-                2.6371304903822026e-07,
-                2.080732223674482e-07,
-                1.6989888607736155e-07,
-                1.4660975893839465e-07,
-                1.322471889709078e-07,
-                1.2164397127861582e-07,
-                1.1219077861479493e-07,
-                1.0422902308332627e-07,
-                9.820174983777223e-08,
-                9.431374814799249e-08,
-                9.180659066239765e-08,
-                8.96536179155724e-08,
-                8.732816808969461e-08,
-                8.54090721645223e-08,
-                8.475045655970132e-08,
-                8.572008400690025e-08,
-                8.77810541669241e-08,
-                9.000611294808673e-08,
-                9.216067140016426e-08,
-                9.481432949580054e-08,
-                9.901601022210948e-08,
-                1.0538987258895115e-07,
-                1.1359893066822974e-07,
-                1.2282632590310714e-07,
-                1.3370155098366743e-07,
-                1.4877405892851916e-07,
-                1.7232418123013133e-07
-            ],
             "ce_fraction": [
                 8.584517401958104e-08,
                 1.2163886025748167e-07,
                 2.2616654605157413e-07,
-                5.269816565674986e-07,
+                5.269816565674987e-07,
                 1.924770368102857e-06,
                 1.7009284755100684e-06,
-                8.077288929522962e-07,
+                8.077288929522964e-07,
                 6.212113987530173e-07,
                 5.040088156833959e-07,
-                8.357595730874232e-07,
-                1.4613224070032924e-06,
+                8.357595730874231e-07,
+                1.4613224070032922e-06,
                 2.9634148051129003e-06,
                 6.710600143381167e-06,
                 1.12536299084658e-05,
                 7.058601005332421e-06,
                 4.2673945901158776e-06,
-                3.5073684127209596e-06,
+                3.507368412720959e-06,
                 3.2260585875385555e-06,
                 3.422285663425351e-06,
                 4.750550072173416e-06,
@@ -975,9 +779,9 @@
                 1.2728245481757386e-05,
                 9.709310313523908e-06,
                 8.112703164009718e-06,
-                8.314773071123596e-06,
+                8.314773071123598e-06,
                 1.0947318537786546e-05,
-                9.230004350837244e-06
+                9.230004350837243e-06
             ],
             "talys_model": [
                 3.7391013002852245,
@@ -1039,48 +843,22 @@
                 1.0650335394059435e-05,
                 1.3362262578128144e-05
             ],
-            "y_err_before_compound": [
-                0.1957,
-                0.11658415988156921,
-                0.0528778682457439,
-                0.019723434492968175,
-                0.004947385270170244,
-                0.005337759067357513,
-                0.010896484085862326,
-                0.013748860103626944,
-                0.01650879348630644,
-                0.009814859363434493,
-                0.005629932642487047,
-                0.0028170932642487046,
-                0.0012643049592894152,
-                0.0007636506291635826,
-                0.0012355255366395263,
-                0.0021013967431532197,
-                0.002676460399703923,
-                0.0030805103626943007,
-                0.0030728756476683943,
-                0.0023384826054774245,
-                0.0015666828275351593,
-                0.000753579940784604,
-                0.0010900059215396003,
-                0.0015835270170244265,
-                0.0021040229459659515,
-                0.0022941672834937083,
-                0.001989209844559586,
-                0.0028004999999999996
-            ],
             "compound_uncertainty": 0.3
         },
         "corpus": "elm",
         "sector": "elastic_diff_xs_direct",
         "projectile": "neutron",
         "target": "Sn-122",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "per-point error = max(EXFOR DATA-ERR, the authors' total) at 28 of 28 points: Rapaport et al., NPA 341 (1980) 56, EXFOR ERR-ANALYS: total uncertainty (ERR-T) 5-15 %, not filed as a column; read as rising from 5 % forward to 15 % at the most backward angle",
-            "author-errors v4 (docs/AUTHOR_UNCERTAINTIES.md)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
-            "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [122, 50], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
+            {"op": "error_set", "stage": "evaluate", "reason": "Rapaport et al., NPA 341 (1980) 56, EXFOR ERR-ANALYS: total uncertainty (ERR-T) 5-15 %, not filed as a column; read as rising from 5 % forward to 15 % at the most backward angle", "idx": "0-27", "values": [0.1957, 0.11658415988156921, 0.0528778682457439, 0.01972343449296817, 0.004947385270170244, 0.005337759067357513, 0.010896484085862324, 0.013748860103626944, 0.01650879348630644, 0.009814859363434493, 0.005629932642487049, 0.0028170932642487046, 0.0012643049592894152, 0.0007636506291635825, 0.0012355255366395263, 0.0021013967431532197, 0.0026764603997039235, 0.0030805103626943007, 0.0030728756476683943, 0.0023384826054774245, 0.0015666828275351593, 0.0007535799407846039, 0.0010900059215396003, 0.0015835270170244265, 0.0021040229459659515, 0.002294167283493708, 0.001989209844559586, 0.0028005000000000005], "before": [0.117, 0.065, 0.027600000000000003, 0.00967, 0.00229, 0.00233, 0.00452, 0.00542, 0.006200000000000001, 0.00352, 0.0019399999999999999, 0.00093, 0.0004, 0.00023, 0.00035999999999999997, 0.0006, 0.00073, 0.00082, 0.00079, 0.00058, 0.00038, 0.00035999999999999997, 0.00047, 0.00046, 0.00061, 0.00064, 0.00059, 0.00074], "source": "the authors' total"},
+            {"op": "add_model", "reason": "direct (shape) elastic = measured - TALYS compound elastic", "values": [3.359980111126402e-07, 2.6371304903822026e-07, 2.080732223674482e-07, 1.6989888607736155e-07, 1.4660975893839465e-07, 1.322471889709078e-07, 1.2164397127861582e-07, 1.1219077861479493e-07, 1.0422902308332627e-07, 9.820174983777223e-08, 9.431374814799249e-08, 9.180659066239765e-08, 8.96536179155724e-08, 8.732816808969461e-08, 8.54090721645223e-08, 8.475045655970132e-08, 8.572008400690025e-08, 8.77810541669241e-08, 9.000611294808673e-08, 9.216067140016426e-08, 9.481432949580054e-08, 9.901601022210948e-08, 1.0538987258895115e-07, 1.1359893066822974e-07, 1.2282632590310714e-07, 1.3370155098366743e-07, 1.4877405892851916e-07, 1.7232418123013133e-07], "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.1957, 0.11658415988156921, 0.0528778682457439, 0.01972343449296817, 0.004947385270170244, 0.005337759067357513, 0.010896484085862324, 0.013748860103626944, 0.01650879348630644, 0.009814859363434493, 0.005629932642487049, 0.0028170932642487046, 0.0012643049592894152, 0.0007636506291635825, 0.0012355255366395263, 0.0021013967431532197, 0.0026764603997039235, 0.0030805103626943007, 0.0030728756476683943, 0.0023384826054774245, 0.0015666828275351593, 0.0007535799407846039, 0.0010900059215396003, 0.0015835270170244265, 0.0021040229459659515, 0.002294167283493708, 0.001989209844559586, 0.0028005000000000005]}
+        ],
+        "evaluations": [
+            "author-errors v4",
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -1101,6 +879,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 49.35,
         "energy_err": 0.1,
@@ -1216,76 +995,6 @@
                 0.016
             ],
             "systematic_normalization_error": 0.05,
-            "y_measured": [
-                0.72,
-                0.86,
-                0.95,
-                0.679,
-                0.34,
-                0.15,
-                0.44,
-                0.91,
-                1.31,
-                1.31,
-                0.94,
-                0.43,
-                0.206,
-                0.26,
-                0.77,
-                1.15,
-                1.28,
-                1.04,
-                0.74,
-                0.33,
-                0.27,
-                0.41,
-                0.6,
-                0.74,
-                0.741,
-                0.58,
-                0.381,
-                0.285,
-                0.22,
-                0.269,
-                0.317,
-                0.341,
-                0.356
-            ],
-            "compound_elastic": [
-                7.123073187709222e-22,
-                1.0007339497498539e-21,
-                1.9430421392624626e-21,
-                3.231875878641556e-21,
-                5.884623545526424e-21,
-                6.628799827632524e-21,
-                1.1644439696560983e-20,
-                1.7341062280184026e-20,
-                2.024543182188303e-20,
-                2.846241963352345e-20,
-                3.354344709653549e-20,
-                4.2274839887668823e-20,
-                5.58087371018285e-20,
-                6.65550020325274e-20,
-                8.267525482048724e-20,
-                9.606840877825291e-20,
-                1.2273432794088076e-19,
-                1.2962508893613803e-19,
-                1.4342415636558473e-19,
-                1.812736407718157e-19,
-                2.0557853747516903e-19,
-                2.308888296785685e-19,
-                2.4860512750048716e-19,
-                2.8770838194906707e-19,
-                3.323309952924049e-19,
-                3.4603835419158124e-19,
-                3.8565080510050525e-19,
-                4.402888051421747e-19,
-                4.695149200072641e-19,
-                5.324147908811418e-19,
-                5.635299582288274e-19,
-                6.165118714770624e-19,
-                7.126443596570433e-19
-            ],
             "ce_fraction": [
                 9.893157205151697e-22,
                 1.1636441276161092e-21,
@@ -1391,51 +1100,20 @@
                 1.3731138531053946e-18,
                 1.556450775301758e-18
             ],
-            "y_err_before_compound": [
-                0.05,
-                0.03,
-                0.03,
-                0.026,
-                0.03,
-                0.04,
-                0.04,
-                0.04,
-                0.04,
-                0.05,
-                0.04,
-                0.04,
-                0.023,
-                0.03,
-                0.05,
-                0.05,
-                0.06,
-                0.05,
-                0.05,
-                0.03,
-                0.023,
-                0.04,
-                0.04,
-                0.05,
-                0.023,
-                0.03,
-                0.023,
-                0.019,
-                0.03,
-                0.014,
-                0.019,
-                0.019,
-                0.016
-            ],
             "compound_uncertainty": 0.3
         },
         "corpus": "elm",
         "sector": "elastic_diff_xs_direct",
         "projectile": "proton",
         "target": "Sn-122",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)",
-            "direct (shape) elastic = measured - TALYS compound elastic (TALYS 7629373, default settings + outangle/cpang; CE uncertainty 30 % in quadrature; scripts/talys_compound.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dRuth", "reaction": {"target": [122, 50], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
+            {"op": "add_model", "reason": "direct (shape) elastic = measured - TALYS compound elastic", "values": [7.123073187709222e-22, 1.0007339497498539e-21, 1.9430421392624626e-21, 3.231875878641556e-21, 5.884623545526424e-21, 6.628799827632524e-21, 1.1644439696560983e-20, 1.7341062280184026e-20, 2.024543182188303e-20, 2.846241963352345e-20, 3.354344709653549e-20, 4.2274839887668823e-20, 5.58087371018285e-20, 6.65550020325274e-20, 8.267525482048724e-20, 9.606840877825291e-20, 1.2273432794088076e-19, 1.2962508893613803e-19, 1.4342415636558473e-19, 1.812736407718157e-19, 2.0557853747516903e-19, 2.308888296785685e-19, 2.4860512750048716e-19, 2.8770838194906707e-19, 3.323309952924049e-19, 3.4603835419158124e-19, 3.8565080510050525e-19, 4.402888051421747e-19, 4.695149200072641e-19, 5.324147908811418e-19, 5.635299582288274e-19, 6.165118714770624e-19, 7.126443596570433e-19], "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.05, 0.03, 0.03, 0.026, 0.03, 0.04, 0.04, 0.04, 0.04, 0.05, 0.04, 0.04, 0.023, 0.03, 0.05, 0.05, 0.06, 0.05, 0.05, 0.03, 0.023, 0.04, 0.04, 0.05, 0.023, 0.03, 0.023, 0.019, 0.03, 0.014, 0.019, 0.019, 0.016]}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,

@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "10377007",
         "source": "F.G.Perey, T.A.Love, et al., Report other than progress report: ORNL-4823  (1972);  Data taken from the EXFOR database, file EXFOR 10377001 dated 197212, retrieved from the IAEA Nuclear Data Services website.",
@@ -16,16 +17,23 @@
         "sector": "neutron_total",
         "projectile": "neutron",
         "target": "Fe-0",
-        "notes": ["the supplement tabulates this data set under 56Fe; EXFOR now assigns it to A=nat, Z=26, which is used here", "restricted to the tabulated energy range 0.187-48.608 MeV, dropping 1 point(s)", "downsampled from 3700 to 49 points, at most 1 per MeV", "assigned a default normalisation uncertainty of 5%, none reported"]
+        "notes": ["the supplement tabulates this data set under 56Fe; EXFOR now assigns it to A=nat, Z=26, which is used here"],
+        "chain": [
+            {"op": "read", "args": {"quantity": "XS", "reaction": {"target": [0, 26], "projectile": [1, 0], "process": "tot"}, "settings": {"elastic_only": false, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "window", "reason": "the tabulated energy range", "lo": 0.187, "hi": 48.608, "removed": "3700"},
+            {"op": "drop", "removed": "1-2382,2384-2795,2797-2993,2995-3115,3117-3199,3201-3262,3264-3312,3314-3352,3354-3385,3387-3413,3415-3438,3440-3459,3461-3478,3480-3494,3496-3509,3511-3523,3525-3535,3537-3547,3549-3557,3559-3567,3569-3576,3578-3584,3586-3592,3594-3599,3601-3606,3608-3613,3615-3619,3621-3624,3626-3630,3632-3635,3637-3640,3642-3645,3647-3649,3651-3653,3655-3657,3659-3661,3663-3665,3667-3669,3671-3672,3674-3675,3677-3679,3681-3682,3684-3685,3687,3689-3690,3692-3693,3695,3697-3698", "rule": "downsample to 1 per MeV"},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ]
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "13727002",
         "source": "J.A.Harvey, F.G.Perey, et al., Report other than progress report: DOE-NDC-33 142 (1984);  Data taken from the EXFOR database, file EXFOR 13727001 dated 1984, retrieved from the IAEA Nuclear Data Services website.",
         "x_units": "MeV",
         "y_units": "b",
         "data": {
-            "x": [2.2684],
+            "x": [2.2683999999999997],
             "y": [3.7359],
             "y_err": [0.87213],
             "x_err": [null],
@@ -35,9 +43,15 @@
         "sector": "neutron_total",
         "projectile": "neutron",
         "target": "Fe-0",
-        "notes": ["restricted to the tabulated energy range 2.218-2.3179999999999996 MeV, dropping 6928 point(s)", "assigned a default normalisation uncertainty of 5%, none reported"]
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "XS", "reaction": {"target": [0, 26], "projectile": [1, 0], "process": "tot"}, "settings": {"elastic_only": false, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "window", "reason": "the tabulated energy range", "lo": 2.218, "hi": 2.3179999999999996, "removed": "0-6927"},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ]
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "13753019",
         "source": "W.P.Abfalterer, F.B.Bateman, et al., Physical Review, Part C, Nuclear Physics 63, 044608 (2001);  Data taken from the EXFOR database, file EXFOR 13753001 dated 200104, retrieved from the IAEA Nuclear Data Services website.",
@@ -54,9 +68,16 @@
         "sector": "neutron_total",
         "projectile": "neutron",
         "target": "Fe-0",
-        "notes": ["the supplement tabulates this data set under 56Fe; EXFOR now assigns it to A=nat, Z=26, which is used here", "restricted to the tabulated energy range 5.293-297.8 MeV, dropping 63 point(s)", "downsampled from 404 to 205 points, at most 1 per MeV", "assigned a default normalisation uncertainty of 5%, none reported"]
+        "notes": ["the supplement tabulates this data set under 56Fe; EXFOR now assigns it to A=nat, Z=26, which is used here"],
+        "chain": [
+            {"op": "read", "args": {"quantity": "XS", "reaction": {"target": [0, 26], "projectile": [1, 0], "process": "tot"}, "settings": {"elastic_only": false, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "window", "reason": "the tabulated energy range", "lo": 5.293, "hi": 297.8, "removed": "404-466"},
+            {"op": "drop", "removed": "1-16,18-31,33-44,46-55,57-66,68-75,77-83,85-91,93-98,100-105,107-112,114-118,120-123,125-128,130-134,136-138,140-143,145-147,149-152,154-156,158-159,161-163,165-167,169-170,172-174,176-177,179-180,182-183,185-186,188-189,191-192,194,196-197,199-200,202,204-205,207,209,211-212,214,216,218,220,222,224,226,228,230,232,234,236,239,241,244,246,249,252,255,258,261,265,269,274,281", "rule": "downsample to 1 per MeV"},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ]
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "22258002",
         "source": "K.Berthold, C.Nazareth, et al., Private communication: Berthold  (1994);  Data taken from the EXFOR database, file EXFOR 22258001 dated 940204, retrieved from the IAEA Nuclear Data Services website.",
@@ -73,6 +94,12 @@
         "sector": "neutron_total",
         "projectile": "neutron",
         "target": "Fe-0",
-        "notes": ["the supplement tabulates this data set under 56Fe; EXFOR now assigns it to A=nat, Z=26, which is used here", "restricted to the tabulated energy range 1.0-18.026 MeV, dropping 177 point(s)", "downsampled from 21359 to 18 points, at most 1 per MeV", "assigned a default normalisation uncertainty of 5%, none reported"]
+        "notes": ["the supplement tabulates this data set under 56Fe; EXFOR now assigns it to A=nat, Z=26, which is used here"],
+        "chain": [
+            {"op": "read", "args": {"quantity": "XS", "reaction": {"target": [0, 26], "projectile": [1, 0], "process": "tot"}, "settings": {"elastic_only": false, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "window", "reason": "the tabulated energy range", "lo": 1.0, "hi": 18.026, "removed": "0-5,21365-21535"},
+            {"op": "drop", "removed": "1-8208,8210-11839,11841-14001,14003-15475,15477-16562,16564-17407,17409-18087,18089-18649,18651-19125,19127-19534,19536-19890,19892-20204,20206-20484,20486-20735,20737-20962,20964-21168,21170-21357", "rule": "downsample to 1 per MeV"},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ]
     }
 ]

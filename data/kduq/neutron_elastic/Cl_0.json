@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 14.1,
         "energy_err": 0.0,
@@ -10,43 +11,43 @@
         "y_units": "b/sr",
         "data": {
             "x": [
-                30.8272145037,
-                41.0634259521,
-                51.267307124,
-                61.4326586171,
-                71.5544536079,
-                81.6289918368,
-                91.6540129106,
-                101.6287651274,
-                111.5540275332,
-                121.4320845673,
-                131.2666543374
+                30.827214503654815,
+                41.06342595207715,
+                51.26730712398213,
+                61.43265861707272,
+                71.55445360790691,
+                81.62899183680544,
+                91.65401291058735,
+                101.62876512740499,
+                111.55402753317762,
+                121.43208456725938,
+                131.26665433738773
             ],
             "y": [
-                0.1096589701,
-                0.0227849753,
-                0.0725986589,
-                0.0650299591,
-                0.0333507986,
-                0.0141635391,
-                0.015006426,
-                0.025364132,
-                0.0200004425,
-                0.0183310628,
-                0.0092108383
+                0.10965897008056127,
+                0.022784975346850235,
+                0.07259865892310462,
+                0.06502995911213583,
+                0.03335079859213303,
+                0.01416353913502966,
+                0.01500642597824194,
+                0.0253641319978166,
+                0.02000044250934957,
+                0.018331062805349966,
+                0.009210838299222507
             ],
             "y_err": [
-                0.0106612888,
-                0.0038294076,
-                0.0041457402,
-                0.0033049606,
-                0.0027465364,
-                0.0014856859,
-                0.0014005998,
-                0.0016168371,
-                0.0016326892,
-                0.001853703,
-                0.0011941899
+                0.010661288757832345,
+                0.003829407621319367,
+                0.0041457401509873825,
+                0.003304960552784182,
+                0.0027465363546462494,
+                0.0014856859232548593,
+                0.0014005997579692477,
+                0.0016168370994624128,
+                0.0016326891844366995,
+                0.001853702980316289,
+                0.0011941898584110354
             ],
             "systematic_normalization_error": 0.05
         },
@@ -54,10 +55,11 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Cl-0",
-        "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "lab-frame cross sections and uncertainties multiplied by the solid-angle Jacobian dOmega_lab/dOmega_cm (relativistic two-body kinematics; J = 0.9519 to 1.0384): EXFOR DATA with lab angles",
-            "assigned a default normalisation uncertainty of 5%, none reported"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 17], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 14.1, "target": [0, 17], "projectile": [1, 0], "values": true},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     }
 ]

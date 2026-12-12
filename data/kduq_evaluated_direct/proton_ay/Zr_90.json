@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 20.25,
         "energy_err": 0.1,
@@ -132,12 +133,16 @@
         "projectile": "proton",
         "target": "Zr-90",
         "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
             "derived from the kduq corpus",
             "copied unchanged from kduq_evaluated: no compound-elastic correction (sigma_tot already contains compound elastic; analysing powers as in ELM; scripts/talys_compound.py)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [90, 40], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 30.0,
         "energy_err": 0.05,
@@ -214,12 +219,16 @@
         "projectile": "proton",
         "target": "Zr-90",
         "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
             "derived from the kduq corpus",
             "copied unchanged from kduq_evaluated: no compound-elastic correction (sigma_tot already contains compound elastic; analysing powers as in ELM; scripts/talys_compound.py)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [90, 40], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 40.0,
         "energy_err": 0.0,
@@ -286,25 +295,25 @@
                 0.02914,
                 0.0264,
                 0.04381,
-                0.02709,
+                0.027090000000000003,
                 0.02829,
                 0.01568,
-                0.02445,
+                0.024450000000000003,
                 0.05808,
                 0.0216,
-                0.02652,
+                0.026520000000000002,
                 0.04784,
                 0.0374,
-                0.02646,
-                0.03445,
+                0.026459999999999997,
+                0.034449999999999995,
                 0.05389,
                 0.06006,
-                0.04524,
-                0.05088,
-                0.05404,
+                0.045239999999999995,
+                0.050879999999999995,
+                0.054040000000000005,
                 0.062,
                 0.08432,
-                0.11064,
+                0.11064000000000002,
                 0.13952
             ],
             "x_err": [
@@ -341,9 +350,12 @@
         "target": "Zr-90",
         "notes": [
             "the supplement tabulates subentry O0208008 for this data set, which is no longer in EXFOR; taken from O0208013 in the same entry at the same scattering energy",
-            "assigned a default normalisation uncertainty of 5%, none reported",
             "derived from the kduq corpus",
             "copied unchanged from kduq_evaluated: no compound-elastic correction (sigma_tot already contains compound elastic; analysing powers as in ELM; scripts/talys_compound.py)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [90, 40], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-2"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     }
 ]

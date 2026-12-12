@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.4,
         "energy_err": 0.04,
@@ -31,11 +32,11 @@
             ],
             "y_err": [
                 0.178432,
-                0.20688,
+                0.20687999999999998,
                 0.203824,
                 0.183168,
-                0.200864,
-                0.31664,
+                0.20086400000000001,
+                0.31664000000000003,
                 0.589808,
                 0.841824
             ],
@@ -45,9 +46,13 @@
         "sector": "elastic_diff_xs",
         "projectile": "proton",
         "target": "S-34",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dRuth", "reaction": {"target": [34, 16], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -68,6 +73,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.5,
         "energy_err": 0.04,
@@ -101,10 +107,10 @@
             ],
             "y_err": [
                 0.181696,
-                0.19992,
+                0.19992000000000001,
                 0.182592,
-                0.179328,
-                0.190208,
+                0.17932800000000002,
+                0.19020800000000002,
                 0.2688,
                 0.546512,
                 0.802704,
@@ -116,9 +122,13 @@
         "sector": "elastic_diff_xs",
         "projectile": "proton",
         "target": "S-34",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dRuth", "reaction": {"target": [34, 16], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -139,6 +149,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.6,
         "energy_err": 0.04,
@@ -172,9 +183,9 @@
             ],
             "y_err": [
                 0.174544,
-                0.196272,
-                0.175344,
-                0.161392,
+                0.19627199999999997,
+                0.17534400000000003,
+                0.16139199999999998,
                 0.17936,
                 0.282816,
                 0.603168,
@@ -187,9 +198,13 @@
         "sector": "elastic_diff_xs",
         "projectile": "proton",
         "target": "S-34",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dRuth", "reaction": {"target": [34, 16], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -210,6 +225,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.7,
         "energy_err": 0.04,
@@ -245,12 +261,12 @@
                 0.185808,
                 0.186224,
                 0.1429616,
-                0.16144,
+                0.16143999999999997,
                 0.183456,
                 0.387472,
                 0.802384,
                 1.031712,
-                1.373856
+                1.3738560000000002
             ],
             "systematic_normalization_error": 0.05
         },
@@ -258,9 +274,13 @@
         "sector": "elastic_diff_xs",
         "projectile": "proton",
         "target": "S-34",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dRuth", "reaction": {"target": [34, 16], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -281,6 +301,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.8,
         "energy_err": 0.04,
@@ -315,11 +336,11 @@
             "y_err": [
                 0.1916,
                 0.188496,
-                0.167984,
+                0.16798400000000002,
                 0.1752,
                 0.220576,
-                0.412208,
-                0.610752,
+                0.41220799999999996,
+                0.6107520000000001,
                 0.73616,
                 1.098208
             ],
@@ -329,9 +350,13 @@
         "sector": "elastic_diff_xs",
         "projectile": "proton",
         "target": "S-34",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dRuth", "reaction": {"target": [34, 16], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -352,6 +377,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.9,
         "energy_err": 0.04,
@@ -386,13 +412,13 @@
             "y_err": [
                 0.181104,
                 0.196192,
-                0.181808,
+                0.18180800000000003,
                 0.16776,
                 0.19664,
                 0.294512,
                 0.568192,
-                0.671696,
-                0.844176
+                0.6716960000000001,
+                0.8441759999999999
             ],
             "systematic_normalization_error": 0.05
         },
@@ -400,9 +426,13 @@
         "sector": "elastic_diff_xs",
         "projectile": "proton",
         "target": "S-34",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dRuth", "reaction": {"target": [34, 16], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -423,6 +453,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 6.0,
         "energy_err": 0.04,
@@ -455,15 +486,15 @@
                 5.9972
             ],
             "y_err": [
-                0.167168,
-                0.191424,
+                0.16716799999999998,
+                0.19142399999999998,
                 0.191856,
                 0.17512,
                 0.18552,
-                0.25736,
+                0.25736000000000003,
                 0.499408,
                 0.61536,
-                0.959552
+                0.9595520000000001
             ],
             "systematic_normalization_error": 0.05
         },
@@ -471,9 +502,13 @@
         "sector": "elastic_diff_xs",
         "projectile": "proton",
         "target": "S-34",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dRuth", "reaction": {"target": [34, 16], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -494,6 +529,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 6.03,
         "energy_err": 0.0,
@@ -530,26 +566,30 @@
                 2.1767
             ],
             "y_err": [
-                0.1586483672,
-                0.151749657,
-                0.1458908482,
-                0.2069217485,
-                0.1623777155,
-                0.2146309672,
-                0.2038120804,
-                0.248298124,
-                0.3103544999,
-                0.3241538826,
-                0.351732794
+                0.15864836715201328,
+                0.1517496570012598,
+                0.14589084823936008,
+                0.206921748494449,
+                0.1623777155277164,
+                0.2146309672437787,
+                0.20381208035835363,
+                0.2482981240364091,
+                0.31035449988682295,
+                0.3241538825928204,
+                0.3517327940354723
             ],
-            "systematic_normalization_error": 0.2
+            "systematic_normalization_error": 0.19999999999999998
         },
         "corpus": "elm_light",
         "sector": "elastic_diff_xs",
         "projectile": "proton",
         "target": "S-34",
-        "notes": [
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dRuth", "reaction": {"target": [34, 16], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -570,6 +610,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 6.1,
         "energy_err": 0.04,
@@ -602,15 +643,15 @@
                 9.6002
             ],
             "y_err": [
-                0.167216,
-                0.192416,
+                0.16721599999999998,
+                0.19241599999999998,
                 0.19304,
-                0.179408,
+                0.17940799999999998,
                 0.1481152,
                 0.246912,
                 0.615872,
-                0.896864,
-                1.536032
+                0.8968640000000001,
+                1.5360319999999998
             ],
             "systematic_normalization_error": 0.05
         },
@@ -618,9 +659,13 @@
         "sector": "elastic_diff_xs",
         "projectile": "proton",
         "target": "S-34",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dRuth", "reaction": {"target": [34, 16], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -641,6 +686,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 6.15,
         "energy_err": 0.04,
@@ -679,8 +725,8 @@
                 0.33808,
                 0.292544,
                 0.3668,
-                0.666112,
-                1.007408,
+                0.6661119999999999,
+                1.0074079999999999,
                 1.517712
             ],
             "systematic_normalization_error": 0.05
@@ -689,9 +735,13 @@
         "sector": "elastic_diff_xs",
         "projectile": "proton",
         "target": "S-34",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dRuth", "reaction": {"target": [34, 16], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -712,6 +762,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 21.7,
         "energy_err": 0.225,
@@ -762,47 +813,47 @@
             ],
             "y": [
                 0.659,
-                0.415,
-                0.207,
-                0.1035,
-                0.0416,
+                0.41500000000000004,
+                0.20700000000000002,
+                0.10350000000000001,
+                0.041600000000000005,
                 0.0265,
                 0.0362,
-                0.0617,
+                0.061700000000000005,
                 0.0895,
                 0.0998,
                 0.1013,
                 0.1009,
                 0.0874,
                 0.0732,
-                0.0552,
+                0.055200000000000006,
                 0.0429,
                 0.0312,
                 0.0223,
                 0.0169,
                 0.01537,
                 0.01543,
-                0.01403,
+                0.014029999999999999,
                 0.01563,
                 0.01636,
                 0.01482,
                 0.01411,
                 0.01073,
-                0.00831,
+                0.008310000000000001,
                 0.00584,
-                0.00448,
+                0.0044800000000000005,
                 0.00285,
                 0.00227,
                 0.00223,
                 0.00188,
                 0.00248,
-                0.00241,
+                0.0024100000000000002,
                 0.00254
             ],
             "y_err": [
                 0.01318,
                 0.0083,
-                0.00414,
+                0.0041400000000000005,
                 0.0024,
                 0.0022,
                 0.0012,
@@ -815,18 +866,18 @@
                 0.0017480000000000002,
                 0.001464,
                 0.0014,
-                0.0009,
+                0.0009000000000000001,
                 0.0011,
                 0.0007,
-                0.00077,
+                0.0007700000000000001,
                 0.00055,
-                0.00053,
+                0.0005300000000000001,
                 0.0005,
                 0.00044,
                 0.00046,
                 0.00047,
                 0.00047,
-                0.00056,
+                0.0005600000000000001,
                 0.00038,
                 0.00035,
                 0.00027,
@@ -836,57 +887,22 @@
                 0.00021,
                 0.00016,
                 0.00016,
-                0.00018
+                0.00017999999999999998
             ],
-            "systematic_normalization_error": 0.05,
-            "y_err_before_floor": [
-                0.004,
-                0.0045,
-                0.0017,
-                0.0024,
-                0.0022,
-                0.0012,
-                0.0019,
-                0.0014,
-                0.002,
-                0.0014,
-                0.002,
-                0.0014,
-                0.0017,
-                0.0012,
-                0.0014,
-                0.0009,
-                0.0011,
-                0.0007,
-                0.00077,
-                0.00055,
-                0.00053,
-                0.0005,
-                0.00044,
-                0.00046,
-                0.00047,
-                0.00047,
-                0.00056,
-                0.00038,
-                0.00035,
-                0.00027,
-                0.00025,
-                0.0002,
-                0.00021,
-                0.00021,
-                0.00016,
-                0.00016,
-                0.00018
-            ]
+            "systematic_normalization_error": 0.05
         },
         "corpus": "elm_light",
         "sector": "elastic_diff_xs",
         "projectile": "neutron",
         "target": "S-34",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "relative error floor 2 % applied at 8 of 37 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [34, 16], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
+            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-2,9-13", "before": [0.004, 0.0045000000000000005, 0.0017, 0.0014, 0.002, 0.0014, 0.0017, 0.0012]}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -907,6 +923,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "ECS",
         "energy": 25.5,
         "energy_err": 0.225,
@@ -959,9 +976,9 @@
             ],
             "y": [
                 0.8507,
-                0.5277,
+                0.5277000000000001,
                 0.2921,
-                0.1435,
+                0.14350000000000002,
                 0.0846,
                 0.0554,
                 0.0613,
@@ -970,7 +987,7 @@
                 0.0993,
                 0.1016,
                 0.089,
-                0.0806,
+                0.08059999999999999,
                 0.0613,
                 0.0443,
                 0.0324,
@@ -983,14 +1000,14 @@
                 0.0137,
                 0.0125,
                 0.0117,
-                0.009,
+                0.009000000000000001,
                 0.007,
                 0.004,
-                0.0026,
+                0.0026000000000000003,
                 0.0024,
                 0.002,
                 0.002,
-                0.0013,
+                0.0013000000000000002,
                 0.0012,
                 0.0014,
                 0.001,
@@ -1000,13 +1017,13 @@
             ],
             "y_err": [
                 0.017014,
-                0.010554,
+                0.010554000000000001,
                 0.005842000000000001,
-                0.0028699999999999997,
+                0.0028700000000000006,
                 0.001692,
                 0.00157,
                 0.001226,
-                0.00178,
+                0.0017800000000000001,
                 0.0018820000000000002,
                 0.001986,
                 0.002032,
@@ -1014,12 +1031,12 @@
                 0.00164,
                 0.001226,
                 0.0012,
-                0.00072,
+                0.0007199999999999999,
                 0.00087,
                 0.00073,
                 0.00068,
                 0.00066,
-                0.00065,
+                0.0006500000000000001,
                 0.00066,
                 0.00062,
                 0.00063,
@@ -1037,59 +1054,22 @@
                 0.00012,
                 0.00011,
                 0.00012,
-                0.00028
+                0.00028000000000000003
             ],
-            "systematic_normalization_error": 0.05,
-            "y_err_before_floor": [
-                0.00553,
-                0.00755,
-                0.00266,
-                0.0028,
-                0.00122,
-                0.00157,
-                0.00102,
-                0.00178,
-                0.00123,
-                0.00193,
-                0.00123,
-                0.00175,
-                0.00164,
-                0.00101,
-                0.0012,
-                0.00072,
-                0.00087,
-                0.00073,
-                0.00068,
-                0.00066,
-                0.00065,
-                0.00066,
-                0.00062,
-                0.00063,
-                0.00057,
-                0.00044,
-                0.00038,
-                0.00021,
-                0.00025,
-                0.0002,
-                0.00016,
-                0.00017,
-                0.00012,
-                0.00012,
-                0.00011,
-                0.00012,
-                0.00011,
-                0.00012,
-                0.00028
-            ]
+            "systematic_normalization_error": 0.05
         },
         "corpus": "elm_light",
         "sector": "elastic_diff_xs",
         "projectile": "neutron",
         "target": "S-34",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "relative error floor 2 % applied at 11 of 39 points (ELM calibration evaluation; errors before the floor in data.y_err_before_floor)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [34, 16], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
+            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-4,6,8-11,13", "before": [0.00553, 0.00755, 0.00266, 0.0028, 0.00122, 0.00102, 0.00123, 0.00193, 0.00123, 0.00175, 0.00101]}
+        ],
+        "evaluations": [
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,
@@ -1110,6 +1090,7 @@
         }
     },
     {
+        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 29.8,
         "energy_err": 0.0,
@@ -1139,42 +1120,42 @@
                 121.5
             ],
             "y": [
-                1.5124698268,
-                1.0368289048,
-                0.5552118386,
-                0.3127404857,
-                1.1530250978,
-                2.2057068652,
-                4.3866915991,
-                4.1533584424,
-                1.4690349497,
-                1.4341493909,
-                1.5975138886,
-                1.9280624345,
-                2.502235403,
-                2.6060931163,
-                1.6834409536,
-                0.9514719492,
-                0.4684835507
+                1.512469826840092,
+                1.036828904846888,
+                0.5552118386049435,
+                0.312740485699325,
+                1.153025097751803,
+                2.205706865214688,
+                4.386691599104858,
+                4.153358442353971,
+                1.469034949670826,
+                1.4341493909010095,
+                1.5975138886166058,
+                1.9280624344998882,
+                2.5022354030069796,
+                2.606093116269915,
+                1.6834409536410144,
+                0.9514719491986573,
+                0.46848355067965625
             ],
             "y_err": [
-                0.219308124886,
-                0.15034019119599998,
-                0.0616285140846,
-                0.04472188945510001,
-                0.1487402376162,
-                0.2911533062064,
-                0.6492303566668001,
-                0.6105436910327999,
-                0.22255879487955,
-                0.057365975636,
-                0.2907475277252,
-                0.0906189344215,
-                0.10759612232899998,
-                0.130304655815,
-                0.0892223705408,
-                0.0799236437328,
-                0.042632003113699996
+                0.21930812489181334,
+                0.15034019120279873,
+                0.06162851408514873,
+                0.04472188945500348,
+                0.1487402376099826,
+                0.29115330620833885,
+                0.649230356667519,
+                0.6105436910260337,
+                0.2225587948751301,
+                0.05736597563604038,
+                0.29074752772822227,
+                0.09061893442149475,
+                0.10759612232930012,
+                0.13030465581349576,
+                0.08922237054297376,
+                0.07992364373268722,
+                0.04263200311184872
             ],
             "systematic_normalization_error": 0.1
         },
@@ -1182,13 +1163,17 @@
         "sector": "elastic_diff_xs",
         "projectile": "proton",
         "target": "S-34",
-        "notes": [
-            "divided by the Rutherford cross section (semi-relativistic kinematics) to give a ratio to Rutherford",
-            "assigned a default normalisation uncertainty of 5%, none reported",
-            "per-point error = EXFOR DATA-ERR read as per cent of the value: Alarcon et al., PRC 31, 697 (1985), 34S(p,p) 29.8 MeV: DATA-ERR filed as MB/SR but the values are per cent (14.5, 11.1, ..., 9.1 against 1867 ... 0.33 mb/sr; read as mb/sr the error reaches 2700 % at 121 deg) (ELM-light review, 2026-11-11)",
-            "normalisation uncertainty 10.0 % from the authors: Alarcon et al., PRC 31, 697 (1985): normalised to an optical-model value calculated at 15 deg (EXFOR MONITOR ... CALC), no absolute uncertainty given: 10 % (ELM-light review, 2026-11-11)",
-            "author-errors v4 (docs/AUTHOR_UNCERTAINTIES.md)",
-            "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [34, 16], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "ratio", "E": 29.8, "target": [34, 16], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
+            {"op": "error_set", "stage": "evaluate", "reason": "Alarcon et al., PRC 31, 697 (1985), 34S(p,p) 29.8 MeV: DATA-ERR filed as MB/SR but the values are per cent (14.5, 11.1, ..., 9.1 against 1867 ... 0.33 mb/sr; read as mb/sr the error reaches 2700 % at 121 deg) (ELM-light review, 2026-11-11)", "idx": "0-16", "values": [0.21930812489181334, 0.15034019120279873, 0.06162851408514873, 0.04472188945500348, 0.1487402376099826, 0.29115330620833885, 0.649230356667519, 0.6105436910260337, 0.2225587948751301, 0.05736597563604038, 0.29074752772822227, 0.09061893442149475, 0.10759612232930012, 0.13030465581349576, 0.08922237054297376, 0.07992364373268722, 0.04263200311184872], "before": [0.011746551949213355, 0.08690184462589523, 0.13695225352255275, 0.3194420675357391, 0.47980721809671806, 0.7661929110745758, 1.2730006993480765, 1.795716738311864, 3.3721029526534867, 1.1473195127208076, 6.607898357459597, 2.1074170795696454, 2.3390461375934812, 3.257616395337394, 4.695914239103883, 9.629354666588823, 12.91878882177234], "source": "EXFOR DATA-ERR as per cent"},
+            {"op": "norm", "stage": "evaluate", "reason": "Alarcon et al., PRC 31, 697 (1985): normalised to an optical-model value calculated at 15 deg (EXFOR MONITOR ... CALC), no absolute uncertainty given: 10 % (ELM-light review, 2026-11-11)", "to": 0.1, "before": 0.05}
+        ],
+        "evaluations": [
+            "author-errors v4",
+            "elm-evaluation v1"
         ],
         "curation": {
             "version": 2,

@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 16.0,
         "energy_err": 0.0,
@@ -111,11 +112,14 @@
         "sector": "proton_ay",
         "projectile": "proton",
         "target": "Ca-40",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [40, 20], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 40.0,
         "energy_err": 0.0,
@@ -230,40 +234,40 @@
                 0.00952,
                 0.00984,
                 0.0096,
-                0.0105,
-                0.0192,
+                0.010499999999999999,
+                0.019200000000000002,
                 0.0296,
-                0.0205,
+                0.020499999999999997,
                 0.048,
-                0.0192,
+                0.019200000000000002,
                 0.0102,
                 0.0203,
                 0.0208,
                 0.00581,
                 0.00504,
-                0.0048,
+                0.0048000000000000004,
                 0.00486,
                 0.0207,
                 0.0315,
                 0.048,
-                0.0395,
-                0.029,
+                0.03950000000000001,
+                0.028999999999999998,
                 0.0406,
-                0.027,
-                0.027,
-                0.0279,
+                0.027000000000000003,
+                0.027000000000000003,
+                0.027899999999999998,
                 0.0297,
-                0.0396,
-                0.048,
+                0.039599999999999996,
+                0.047999999999999994,
                 0.062,
-                0.0612,
+                0.061200000000000004,
                 0.0576,
-                0.094,
-                0.094,
+                0.09399999999999999,
+                0.09399999999999999,
                 0.1012,
                 0.0935,
-                0.0962,
-                0.1491,
+                0.09620000000000001,
+                0.14909999999999998,
                 0.1216,
                 0.1482,
                 0.1196,
@@ -332,11 +336,15 @@
         "projectile": "proton",
         "target": "Ca-40",
         "notes": [
-            "the supplement tabulates subentry O0208006 for this data set, which is no longer in EXFOR; taken from O0208011 in the same entry at the same scattering energy",
-            "assigned a default normalisation uncertainty of 5%, none reported"
+            "the supplement tabulates subentry O0208006 for this data set, which is no longer in EXFOR; taken from O0208011 in the same entry at the same scattering energy"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [40, 20], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-2"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 45.5,
         "energy_err": 0.0,
@@ -490,11 +498,14 @@
         "sector": "proton_ay",
         "projectile": "proton",
         "target": "Ca-40",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [40, 20], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 65.0,
         "energy_err": 0.0,
@@ -606,11 +617,14 @@
         "sector": "proton_ay",
         "projectile": "proton",
         "target": "Ca-40",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [40, 20], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 75.0,
         "energy_err": 0.0,
@@ -659,11 +673,14 @@
         "sector": "proton_ay",
         "projectile": "proton",
         "target": "Ca-40",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [40, 20], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 80.2,
         "energy_err": 0.0,
@@ -751,11 +768,14 @@
         "sector": "proton_ay",
         "projectile": "proton",
         "target": "Ca-40",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [40, 20], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 152.0,
         "energy_err": 0.0,
@@ -831,11 +851,14 @@
         "sector": "proton_ay",
         "projectile": "proton",
         "target": "Ca-40",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [40, 20], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 181.5,
         "energy_err": 0.0,
@@ -950,11 +973,14 @@
         "sector": "proton_ay",
         "projectile": "proton",
         "target": "Ca-40",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [40, 20], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 201.4,
         "energy_err": 0.2,
@@ -1063,8 +1089,10 @@
         "sector": "proton_ay",
         "projectile": "proton",
         "target": "Ca-40",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [40, 20], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     }
 ]

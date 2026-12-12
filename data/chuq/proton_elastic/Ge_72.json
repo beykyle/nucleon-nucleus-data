@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 22.3,
         "energy_err": 0.0,
@@ -64,13 +65,13 @@
                 0.33
             ],
             "y_err": [
-                0.011024,
+                0.011023999999999999,
                 0.00992,
                 0.009552,
                 0.011184,
                 0.011152,
                 0.004928,
-                0.0025904,
+                0.0025903999999999996,
                 0.00124,
                 0.005552,
                 0.011552,
@@ -78,15 +79,15 @@
                 0.014464,
                 0.0112,
                 0.00576,
-                0.0020448,
-                0.0026272,
-                0.006128,
-                0.010112,
-                0.0072,
+                0.0020448000000000003,
+                0.0026272000000000005,
+                0.006128000000000001,
+                0.010112000000000001,
+                0.0072000000000000015,
                 0.00528,
                 0.00236,
                 0.001224,
-                0.0014848,
+                0.0014847999999999999,
                 0.003712,
                 0.00528
             ],
@@ -96,8 +97,10 @@
         "sector": "proton_elastic",
         "projectile": "proton",
         "target": "Ge-72",
-        "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported"
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "dXS/dRuth", "reaction": {"target": [72, 32], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-DIG"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     }
 ]

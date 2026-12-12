@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "12869002",
         "source": "P.T.Guenther, D.L.Smith, et al., Nuclear Physics, Section A 448, 280 (1986);  Data taken from the EXFOR database, file EXFOR 12869001 dated 1986, retrieved from the IAEA Nuclear Data Services website.",
@@ -16,9 +17,15 @@
         "sector": "neutron_total",
         "projectile": "neutron",
         "target": "Cu-0",
-        "notes": ["downsampled from 34 to 4 points, at most 1 per MeV", "assigned a default normalisation uncertainty of 5%, none reported"]
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "XS", "reaction": {"target": [0, 29], "projectile": [1, 0], "process": "tot"}, "settings": {"elastic_only": false, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "drop", "removed": "1-10,12-21,23-32", "rule": "downsample to 1 per MeV"},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ]
     },
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "13569011",
         "source": "R.W.Finlay, W.P.Abfalterer, et al., Physical Review, Part C, Nuclear Physics 47, 237 (1993);  Data taken from the EXFOR database, file EXFOR 13569001 dated 9301, retrieved from the IAEA Nuclear Data Services website.",
@@ -35,6 +42,12 @@
         "sector": "neutron_total",
         "projectile": "neutron",
         "target": "Cu-0",
-        "notes": ["restricted to the tabulated energy range 5.293-297.772 MeV, dropping 71 point(s)", "downsampled from 403 to 205 points, at most 1 per MeV", "assigned a default normalisation uncertainty of 5%, none reported"]
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "XS", "reaction": {"target": [0, 29], "projectile": [1, 0], "process": "tot"}, "settings": {"elastic_only": false, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "window", "reason": "the tabulated energy range", "lo": 5.293, "hi": 297.772, "removed": "0,404-473"},
+            {"op": "drop", "removed": "1-16,18-31,33-44,46-55,57-65,67-74,76-83,85-91,93-98,100-105,107-111,113-117,119-122,124-128,130-133,135-138,140-142,144-147,149-151,153-155,157-159,161-162,164-166,168-169,171-173,175-176,178-179,181-182,184-185,187-188,190-191,193-194,196,198-199,201,203-204,206,208,210-211,213,215,217,219,221,223,225,227,229,231,233,235,238,240,242,245,248,251,254,257,260,264,268,273,280", "rule": "downsample to 1 per MeV"},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ]
     }
 ]

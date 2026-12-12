@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 16.0,
         "energy_err": 0.0,
@@ -112,12 +113,16 @@
         "projectile": "proton",
         "target": "Fe-54",
         "notes": [
-            "assigned a default normalisation uncertainty of 5%, none reported",
             "derived from the kduq corpus",
             "copied unchanged from kduq_evaluated: no compound-elastic correction (sigma_tot already contains compound elastic; analysing powers as in ELM; scripts/talys_compound.py)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [54, 26], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 18.6,
         "energy_err": 0.0,
@@ -128,36 +133,36 @@
         "y_units": "no-dim",
         "data": {
             "x": [
-                28.0037791734,
-                30.5455094165,
-                36.1335492081,
-                39.1791601904,
-                41.7157515389,
-                47.2913591566,
-                50.3295683686,
-                52.8596756493,
-                58.4200718763,
-                61.4494749946,
-                63.9719917769,
-                69.5149575025,
-                75.048573822,
-                80.5725317613,
-                86.086611439,
-                91.5906840739,
-                97.0847131447,
-                102.5687546922,
-                108.0429567614,
-                113.507557992,
-                118.9628853711,
-                120.4491446411,
-                124.4093511711,
-                129.8474491064,
-                131.3291877117,
-                135.2777497433,
-                140.700895212,
-                142.1787846659,
-                146.1175932689,
-                153.0034634699
+                28.003779173368912,
+                30.54550941649822,
+                36.133549208060366,
+                39.1791601904307,
+                41.715751538928075,
+                47.29135915661676,
+                50.32956836859304,
+                52.85967564927524,
+                58.42007187627315,
+                61.4494749945995,
+                63.97199177694806,
+                69.51495750246991,
+                75.04857382202302,
+                80.57253176134674,
+                86.08661143904966,
+                91.590684073935,
+                97.08471314474777,
+                102.56875469216422,
+                108.04295676136573,
+                113.50755799204819,
+                118.96288537108316,
+                120.44914464113562,
+                124.40935117114799,
+                129.84744910636675,
+                131.32918771168062,
+                135.27774974325627,
+                140.70089521197008,
+                142.17878466592472,
+                146.1175932689251,
+                153.00346346988155
             ],
             "y": [
                 0.03,
@@ -262,13 +267,17 @@
         "projectile": "proton",
         "target": "Fe-54",
         "notes": [
-            "converted scattering angles from the lab to the CM frame (relativistic two-body kinematics)",
-            "assigned a default normalisation uncertainty of 5%, none reported",
             "derived from the kduq corpus",
             "copied unchanged from kduq_evaluated: no compound-elastic correction (sigma_tot already contains compound elastic; analysing powers as in ELM; scripts/talys_compound.py)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [54, 26], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "frame", "E": 18.6, "target": [54, 26], "projectile": [1, 1]},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 20.4,
         "energy_err": 0.0,
@@ -379,15 +388,21 @@
         "target": "Fe-54",
         "notes": [
             "the supplement tabulates subentry O0091005 for this data set, which is no longer in EXFOR; taken from O0091003 in the same entry at the same scattering energy",
-            "assigned a default normalisation uncertainty of 5%, none reported",
             "derived from the kduq corpus",
-            "author uncertainty at 21 of 29 points without one in EXFOR (added in quadrature to the reader error): Van Hall et al., NPA 291 (1977) 63: 3 % (Fe), 2 % (Ni) assigned; Ay 0.02 (figures)",
-            "EXFOR's author error, not the reader error alone, at 8 of 29 points: reader (+) author",
-            "author-errors v4 (docs/AUTHOR_UNCERTAINTIES.md)",
             "copied unchanged from kduq_evaluated: no compound-elastic correction (sigma_tot already contains compound elastic; analysing powers as in ELM; scripts/talys_compound.py)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [54, 26], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-DIG"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
+            {"op": "error_set", "stage": "evaluate", "reason": "Van Hall et al., NPA 291 (1977) 63: 3 % (Fe), 2 % (Ni) assigned; Ay 0.02 (figures)", "idx": "0-14,16,18,24-27", "values": [0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897], "before": [0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01], "source": "reader (+) the paper's author error"},
+            {"op": "error_set", "stage": "evaluate", "idx": "15,17,19-23,28", "values": [0.020591260281974, 0.015620499351813309, 0.026, 0.026, 0.020591260281974, 0.020591260281974, 0.020591260281974, 0.026], "before": [0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01], "source": "reader (+) EXFOR's author error"}
+        ],
+        "evaluations": [
+            "author-errors v4"
         ]
     },
     {
+        "schema_version": 2,
         "type": "APower",
         "energy": 24.6,
         "energy_err": 0.0,
@@ -501,12 +516,17 @@
         "target": "Fe-54",
         "notes": [
             "the supplement tabulates subentry O0091007 for this data set, which is no longer in EXFOR; taken from O0091003 in the same entry at the same scattering energy",
-            "assigned a default normalisation uncertainty of 5%, none reported",
             "derived from the kduq corpus",
-            "author uncertainty at 28 of 30 points without one in EXFOR (added in quadrature to the reader error): Van Hall et al., NPA 291 (1977) 63: 3 % (Fe), 2 % (Ni) assigned; Ay 0.02 (figures)",
-            "EXFOR's author error, not the reader error alone, at 2 of 30 points: reader (+) author",
-            "author-errors v4 (docs/AUTHOR_UNCERTAINTIES.md)",
             "copied unchanged from kduq_evaluated: no compound-elastic correction (sigma_tot already contains compound elastic; analysing powers as in ELM; scripts/talys_compound.py)"
+        ],
+        "chain": [
+            {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [54, 26], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-DIG"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
+            {"op": "error_set", "stage": "evaluate", "reason": "Van Hall et al., NPA 291 (1977) 63: 3 % (Fe), 2 % (Ni) assigned; Ay 0.02 (figures)", "idx": "0-10,12-18,20-29", "values": [0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897, 0.022360679774997897], "before": [0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01], "source": "reader (+) the paper's author error"},
+            {"op": "error_set", "stage": "evaluate", "idx": "11,19", "values": [0.020591260281974, 0.026], "before": [0.01, 0.01], "source": "reader (+) EXFOR's author error"}
+        ],
+        "evaluations": [
+            "author-errors v4"
         ]
     }
 ]

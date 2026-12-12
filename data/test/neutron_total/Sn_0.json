@@ -1,5 +1,6 @@
 [
     {
+        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "14661002",
         "source": "C.D.Pruitt, R.J.Charity, et al., Physical Review, Part C, Nuclear Physics 102, 034601 (2020);  Data taken from the EXFOR database, file EXFOR 14661001 dated 2020, retrieved from the IAEA Nuclear Data Services website.",
@@ -16,6 +17,12 @@
         "sector": "neutron_total",
         "projectile": "neutron",
         "target": "Sn-0",
-        "notes": ["restricted to the tabulated energy range 3.006-299.233 MeV, dropping 10 point(s)", "downsampled from 490 to 120 points, at most 1 per MeV", "assigned a default normalisation uncertainty of 5%, none reported"]
+        "notes": [],
+        "chain": [
+            {"op": "read", "args": {"quantity": "XS", "reaction": {"target": [0, 50], "projectile": [1, 0], "process": "tot"}, "settings": {"elastic_only": false, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
+            {"op": "window", "reason": "the tabulated energy range", "lo": 3.006, "hi": 299.233, "removed": "0,491-499"},
+            {"op": "drop", "removed": "1-73,75-124,126-161,163-190,192-213,215-233,235-249,251-263,265-275,277-286,288-296,298-304,306-312,314-319,321-326,328-332,334-337,339-342,344-347,349-351,353-356,358-360,362-363,365-367,369-370,372-373,375-376,378-379,381,383-384,386,388-389,391,393,395,397,399,401,404,406,409,412,416,421", "rule": "downsample to 1 per MeV"},
+            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
+        ]
     }
 ]
