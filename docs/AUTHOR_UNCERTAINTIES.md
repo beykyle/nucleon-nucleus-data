@@ -344,12 +344,14 @@ correction from being applied twice.
 EXFOR, or with points whose error is below EXFOR's author error, and whether it is corrected. By default it covers the evaluated
 corpora; name a static corpus (`kduq`, `chuq`, `test`) to see what it carries.
 
-**Matching records to EXFOR rows.** Points are matched by angle (within 0.06°). Where EXFOR gives laboratory angles
+**Matching records to EXFOR rows.** Points are matched by angle (within 0.06°). Where EXFOR has several rows at
+one angle (22987002, 56Fe(n,n) at 96 MeV: 40.2 and 36.9 mb/sr at 33.6°), each record point there takes its own row,
+by value, then by order. Where EXFOR gives laboratory angles
 and the corpus converted them to centre-of-mass, the points are matched in order instead. This is allowed only when
-the record has the same number of points and no angle moved by more than 5°. A record that can't be matched stops
+the record has the same number of points and no angle moved by more than 8°. A record that can't be matched stops
 the correction with an error rather than being corrected blindly.
 
-**Units.** EXFOR's absolute errors are converted to a record's units by the ratio of the record's value to EXFOR's at
-each point (a unit change, or a ratio to Rutherford). A point whose ratio is off its neighbours' by more than a
-factor 3 is a value the curation rescaled (ELM's point fixes, e.g. one 12701005 point by 10); it keeps EXFOR's
-absolute error.
+**Units.** EXFOR's absolute errors are converted to a record's units by an exact factor: EXFOR's DATA unit to
+barns/ster (x4i3's conversion) times the record's chain (unit scales, the solid-angle Jacobian of lab-frame values,
+a ratio to Rutherford; `author_errors.unit_factor`). A value the curation changed (ELM's point fixes, e.g. one
+12701005 point by 10) keeps EXFOR's absolute error, converted like its neighbours.

@@ -431,21 +431,54 @@ def exfor_points(subentry: str, energy: float | None, x=None, is_ay: bool | None
     return found[1] if found else None
 
 
-def match(x, ex_angles) -> np.ndarray:
+def match(x, ex_angles, y=None, ex_data=None) -> np.ndarray:
     """Index of the EXFOR row at each record angle, or -1.
 
-    Rows match on angle (within ``ANGLE_TOL``). Records of EXFOR data given in the laboratory frame carry
+    Rows match on angle (within ``ANGLE_TOL``). Where several EXFOR rows share an angle (22987002: 56Fe(n,n) at
+    96 MeV has two rows at 33.6 deg, 40.2 and 36.9 mb/sr), each record point there takes its own row, by value
+    (``y`` against ``ex_data``), then by order: as many points as rows pair by rank of value; fewer points take the
+    row closest in value, EXFOR's scaled by the ratio at the nearest point matched without ambiguity. No row is
+    taken twice; without values the rows go in order. Records of EXFOR data given in the laboratory frame carry
     centre-of-mass angles, which match no row; such a record is matched row by row instead, provided it has as many
     points as EXFOR, in the same order, and no angle moved by more than ``FRAME_TOL``.
     """
     x = np.asarray(x, dtype=float)
     ex_angles = np.asarray(ex_angles, dtype=float)
     out = np.full(len(x), -1)
+    groups: dict[float, list[int]] = {}  # an angle EXFOR repeats -> the record points matched to it
     if len(ex_angles):
         for k, xi in enumerate(x):
             j = int(np.argmin(np.abs(ex_angles - xi)))
             if abs(ex_angles[j] - xi) < ANGLE_TOL:
                 out[k] = j
+                if np.sum(ex_angles == ex_angles[j]) > 1:
+                    groups.setdefault(float(ex_angles[j]), []).append(k)
+    valued = y is not None and ex_data is not None
+    if valued:
+        y, ex_data = np.asarray(y, dtype=float), np.asarray(ex_data, dtype=float)
+    shared = [k for ks in groups.values() for k in ks]
+    single = [k for k in range(len(x)) if out[k] >= 0 and k not in shared]
+    for angle, ks in groups.items():
+        rows = [int(j) for j in np.flatnonzero(ex_angles == angle)]
+        if not valued:
+            pairs = zip(ks, rows)
+        elif len(ks) == len(rows):
+            pairs = zip(sorted(ks, key=lambda k: (y[k], k)), sorted(rows, key=lambda j: (ex_data[j], j)))
+        else:
+            near = [k for k in single if ex_data[out[k]] != 0]
+            pairs, taken = [], set()
+            for k in ks:
+                scale = 1.0
+                if near:
+                    n = min(near, key=lambda m: abs(x[m] - x[k]))
+                    scale = y[n] / ex_data[out[n]]
+                free = [j for j in rows if j not in taken]
+                if free:  # more record points than rows at this angle: the rest keep the nearest row
+                    j = min(free, key=lambda j: (abs(y[k] - scale * ex_data[j]), j))
+                    pairs.append((k, j))
+                    taken.add(j)
+        for k, j in pairs:
+            out[k] = j
     if (out < 0).any() and len(x) == len(ex_angles):
         order = np.argsort(ex_angles, kind="stable")
         if np.all(np.diff(x) > 0) and np.all(np.abs(x - ex_angles[order]) < FRAME_TOL):
@@ -502,7 +535,7 @@ def audit_record(rec: dict) -> dict | None:
         if _blocks(sub):  # readable, but not in angle (e.g. cos theta)
             return None
         return dict(subentry=sub, error="EXFOR subentry not readable")
-    idx = match(x, p.angles)
+    idx = match(x, p.angles, rec["data"]["y"], p.data)
     hit = idx >= 0
     reader_rows = ~p.has_author if p.reader_cols else np.zeros(len(p.angles), bool)
     mask = np.zeros(len(x), bool)
@@ -564,11 +597,11 @@ def _set_norm(payload: dict, val: float, why: str) -> None:
     apply_to_payload(payload, Norm(to=val, before=before, stage="evaluate", reason=why))
 
 
-def _matched(sub, x, energy, is_ay=None):
+def _matched(sub, x, energy, is_ay=None, y=None):
     p = exfor_points(sub, energy, x, is_ay)
     if p is None:
         raise ValueError(f"{sub} at {energy} MeV: EXFOR subentry not readable")
-    idx = match(x, p.angles)
+    idx = match(x, p.angles, y, p.data)
     if (idx < 0).any():
         raise ValueError(f"{sub} at {energy} MeV: record angles {list(np.asarray(x)[idx < 0])} not found in EXFOR")
     return p, idx
@@ -671,14 +704,14 @@ def correct(payload: dict, corpus: str) -> dict | None:
         changed = True
     elif sub in PERCENT_ERR:  # 3. an error column in per cent, labelled with the data's units
         label, why = PERCENT_ERR[sub]
-        p, idx = _matched(sub, x, energy, is_ay)
+        p, idx = _matched(sub, x, energy, is_ay, y)
         pct = p.author[label][idx]
         if not (pct > 0).all():
             raise ValueError(f"{sub} at {energy} MeV: no {label} at {list(x[pct <= 0])} deg")
         _set_errors(payload, pct / 100.0 * np.abs(y), source=f"EXFOR {label} as per cent", reason=why)
         changed = True
     elif entry in COLUMN_AUTHOR:  # 3a. the authors' column, filled where blank
-        p, idx = _matched(sub, x, energy, is_ay)
+        p, idx = _matched(sub, x, energy, is_ay, y)
         col = p.author[COLUMN_AUTHOR[entry]][idx]
         reader = p.reader[idx]
         if not is_ay:  # relative to the data, so the record's units do not matter
@@ -691,7 +724,7 @@ def correct(payload: dict, corpus: str) -> dict | None:
         changed = True
     elif columns_rule(sub):  # 3b. the columns ERR-ANALYS names
         per_point, norm_cols, why = columns_rule(sub)
-        p, idx = _matched(sub, x, energy, is_ay)
+        p, idx = _matched(sub, x, energy, is_ay, y)
         author = np.sqrt(sum(p.author[lab][idx] ** 2 for lab in per_point))
         if not (author > 0).all():
             raise ValueError(f"{sub} at {energy} MeV: no {'+'.join(per_point)} at "
@@ -713,7 +746,7 @@ def correct(payload: dict, corpus: str) -> dict | None:
     elif entry in PER_PAPER:  # 3c. the paper's statement where EXFOR has no author error
         rule, cite = PER_PAPER[entry]
         try:
-            p, idx = _matched(sub, x, energy, is_ay)
+            p, idx = _matched(sub, x, energy, is_ay, y)
         except ValueError:
             p = exfor_points(sub, energy, None, is_ay)
             if p is None or p.author:

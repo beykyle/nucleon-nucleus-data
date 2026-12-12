@@ -289,6 +289,17 @@ def test_rows_at_converts_the_energy_unit():
     assert len(ae.rows_at(FakeDataSet(["ANG-CM", "DATA"], ["ADEG", "MB/SR"], rows), 3.0)) == 3
 
 
+def test_match_gives_each_point_its_own_row_at_a_repeated_angle():
+    """22987002 (56Fe(n,n) 96 MeV): two EXFOR rows at 33.6 deg, 40.2 and 36.9 mb/sr. Each record point takes its own
+    row, by value (in b/sr here), then by order; a record holding one of them takes the row closest in value."""
+    ex_th, ex_y = [32.2, 33.6, 33.6, 35.2], [47.9, 40.2, 36.9, 21.0]
+    assert list(ae.match([32.2, 33.6, 33.6, 35.2], ex_th, [0.0479, 0.0369, 0.0402, 0.021], ex_y)) == [0, 2, 1, 3]
+    assert list(ae.match([32.2, 33.6, 33.6, 35.2], ex_th, [0.0479, 0.0402, 0.0369, 0.021], ex_y)) == [0, 1, 2, 3]
+    assert list(ae.match([32.2, 33.6, 35.2], ex_th, [0.0479, 0.0369, 0.021], ex_y)) == [0, 2, 3]
+    assert list(ae.match([32.2, 33.6, 33.6, 35.2], ex_th)) == [0, 1, 2, 3]  # no values: in order
+    assert list(ae.match([33.6, 33.6], [33.6], [1.0, 2.0], [1.0])) == [0, 0]  # one row: both points, as before
+
+
 def test_rows_at_prefers_the_exact_energy():
     """C0733003: 145 deg at 6.134 and at 6.14 MeV, both within 0.1 % of 6.14; the record is the 6.14 MeV row."""
     rows = [[6.134, 145.0, 50.5], [6.14, 145.0, 37.6], [6.15, 145.0, 24.8]]
