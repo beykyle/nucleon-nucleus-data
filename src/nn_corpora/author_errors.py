@@ -407,6 +407,12 @@ def read(m) -> dict | None:
     return rule
 
 
+def check_read(m) -> None:
+    """Raise the Read's failure (``chain.stamp``) of a data set the curation keeps."""
+    if getattr(m, "read_failure", None):
+        raise ValueError(m.read_failure)
+
+
 # -- 2. curate: the papers' values, applied to the record as it is built --------------------------------------------
 
 
@@ -487,7 +493,8 @@ def audit_record(rec: dict) -> dict | None:
     points, in its units. None if no point rests on a reader error; only angular records read from EXFOR are
     audited (not the Doering table, not merged pointers).
 
-    - reader-only: EXFOR has a reader error and no author error at the point, and no author-error step changed it;
+    - reader-only: EXFOR has a reader error and no author error at the point, and neither the Read's error rule nor an
+      author-error step made its error;
     - author unused: the record's error (before the floor and any model step) is below 95 % of EXFOR's largest author
       column there.
     """
@@ -505,16 +512,24 @@ def audit_record(rec: dict) -> dict | None:
                    columns)
     if ds is None:
         return None
+    if any(str(lab).startswith("COS") for lab in ds.labels):  # in cos theta: not audited
+        return None
     reader_cols, author_cols, _ = classify(sub, ds)
     n = pts.n
     reader = np.max([columns[lab] for lab in reader_cols if lab in columns] or [np.zeros(n)], axis=0)
-    author = np.max([columns[lab] for lab in author_cols if lab in columns] or [np.zeros(n)], axis=0)
-    fixed = np.zeros(n, bool)
+    authors = {lab: columns[lab] for lab in author_cols if lab in columns}
+    for lab in [lab for lab in authors if lab.startswith("+") and "-" + lab[1:] in authors]:
+        authors[lab[1:]] = (authors.pop(lab) + authors.pop("-" + lab[1:])) / 2  # asymmetric: the average, as read
+    author = np.max(list(authors.values()) or [np.zeros(n)], axis=0)
+    rule = (read.get("args") or {}).get("errors") or {}
+    # the Read's rule makes every point's error from the authors' columns, except a PER_PAPER rule at its blank points
+    fixed = np.full(n, bool(rule) and rule["rule"] != "per_paper")
     for s in steps_of(rec):
         if s["op"] in ("error_add", "error_set"):
             fixed[unruns(s["idx"]) if isinstance(s["idx"], str) else s["idx"]] = True
     left = (reader > 0) & ~(author > 0) & ~fixed
-    unused = (author > 0) & (pre_floor_errors(rec) < 0.95 * author)
+    # a PERCENT_ERR column is per cent of the value, not in the data's units: the Read's error is it by construction
+    unused = (author > 0) & (pre_floor_errors(rec) < 0.95 * author) & (rule.get("rule") != "per_cent")
     if not left.any() and not unused.any():
         return None
     x = np.asarray(rec["data"]["x"], dtype=float)

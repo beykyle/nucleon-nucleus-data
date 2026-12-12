@@ -306,6 +306,7 @@ def finalize(data: dict, sector: str, projectile: str, result: ElmSectorResult,
                     _flag_summed_scattering(measurement, entry_id)
                     rec = serialize.to_record(measurement, corpus=corpus, sector=sector, projectile=projectile,
                                               target=target, citation=citation)
+                    author_errors.check_read(measurement)
                     author_errors.curate(rec.payload, getattr(measurement, "author_blank", None))
                     result.records.append(rec)
                 # cite only entries that still contribute data

@@ -92,6 +92,7 @@ def curate(
             if why is not None:
                 result.dropped.append((measurement.spec_row, measurement.subentry, why))
                 continue
+            author_errors.check_read(measurement)
             kept.append(measurement)
             rec = serialize.to_record(measurement, corpus=name, sector=sector,
                                       projectile=measurement.spec_row.projectile,

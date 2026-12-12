@@ -659,7 +659,9 @@ def stamp(entry, settings: dict, evaluated: bool = False) -> None:
     parsing_kwargs, filter_kwargs), and which of the parsed data sets it is (subentry, incident energy, and its rank
     among the data sets of that subentry and energy, i.e. the pointer). ``evaluated`` (the evaluated corpora,
     ``author_errors.SCOPE``): the Read also picks the authors' error columns (``author_errors.read``; the rule is
-    kept as the Read's ``errors`` argument)."""
+    kept as the Read's ``errors`` argument). A data set whose columns do not fit its rule keeps the message as
+    ``m.read_failure``: the entry's other data sets are read, and the curation raises it only if this one is kept
+    (``author_errors.check_read``)."""
     from . import author_errors
 
     r = entry.reaction
@@ -673,7 +675,12 @@ def stamp(entry, settings: dict, evaluated: bool = False) -> None:
         seen[key] = seen.get(key, -1) + 1
         args = {"entry": entry.entry, "quantity": entry.quantity, "reaction": reaction, "settings": settings,
                 "subentry": str(m.subentry), "E": E, "rank": seen[key]}
-        rule = author_errors.read(m) if evaluated else None
+        rule = None
+        if evaluated:
+            try:
+                rule = author_errors.read(m)
+            except ValueError as exc:
+                m.read_failure = str(exc)
         if rule is not None:
             args["errors"] = rule
         m.chain = Chain([Read(source="exfor_entry", args=args)])
