@@ -1,6 +1,5 @@
 [
     {
-        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "20662003",
         "source": "J.Bommer, Report other than progress report: HMI-B-210  (1976); Nuclear Physics, Section A 263, 86 (1976); Nuclear Physics, Section A 263, 93 (1976);  Data taken from the EXFOR database, file EXFOR 20662001 dated 1976, retrieved from the IAEA Nuclear Data Services website.",
@@ -42,7 +41,7 @@
                 "thickness_atoms_per_b": null,
                 "tau_assumed": 0.6931471805599453,
                 "sign": "transmission data are biased low by the shielding; carried as a zero-mean 1-sigma mode of this size",
-                "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; elm_integral section F"
+                "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; decisions section F"
             }
         ],
         "composition": {

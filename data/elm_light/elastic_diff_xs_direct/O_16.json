@@ -1,6 +1,5 @@
 [
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 0.41,
         "energy_err": 0.0,
@@ -90,7 +89,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 0.438,
         "energy_err": 0.0,
@@ -180,7 +178,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 0.73,
         "energy_err": 0.025,
@@ -301,7 +298,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 0.9,
         "energy_err": 0.04,
@@ -389,7 +385,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 1.0,
         "energy_err": 0.025,
@@ -510,7 +505,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 1.21,
         "energy_err": 0.025,
@@ -631,7 +625,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 1.473,
         "energy_err": 0.0,
@@ -748,7 +741,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 1.5,
         "energy_err": 0.025,
@@ -869,7 +861,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 1.51,
         "energy_err": 0.0315,
@@ -950,10 +941,10 @@
         "projectile": "neutron",
         "target": "O-16",
         "notes": [
-            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES)",
+            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES)",
             "measured on a natural O target; treated as O-16 (99.76% abundant)"
         ],
-        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS, BAP abstract) no frame statement; cosines invert to round lab 20,30,45,60,75,90 (32/35). [EXFOR text]",
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS, BAP abstract) no frame statement; cosines invert to round lab 20,30,45,60,75,90 (32/35). [EXFOR text]",
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 8], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
@@ -979,12 +970,11 @@
                 "energy_band_majority": "0-10"
             },
             "flags": [
-                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS, BAP abstract) no frame statement; cosines invert to round lab 20,30,45,60,75,90 (32/35). [EXFOR text]"
+                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS, BAP abstract) no frame statement; cosines invert to round lab 20,30,45,60,75,90 (32/35). [EXFOR text]"
             ]
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 1.75,
         "energy_err": 0.0315,
@@ -1072,10 +1062,10 @@
         "projectile": "neutron",
         "target": "O-16",
         "notes": [
-            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES)",
+            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES)",
             "measured on a natural O target; treated as O-16 (99.76% abundant)"
         ],
-        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS, BAP abstract) no frame statement; cosines invert to round lab 20,30,45,60,75,90 (32/35). [EXFOR text]",
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS, BAP abstract) no frame statement; cosines invert to round lab 20,30,45,60,75,90 (32/35). [EXFOR text]",
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 8], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
@@ -1101,12 +1091,11 @@
                 "energy_band_majority": "0-10"
             },
             "flags": [
-                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS, BAP abstract) no frame statement; cosines invert to round lab 20,30,45,60,75,90 (32/35). [EXFOR text]"
+                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS, BAP abstract) no frame statement; cosines invert to round lab 20,30,45,60,75,90 (32/35). [EXFOR text]"
             ]
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 1.75,
         "energy_err": 0.025,
@@ -1227,7 +1216,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 1.833,
         "energy_err": 0.0065,
@@ -1359,7 +1347,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 1.931,
         "energy_err": 0.0,
@@ -1476,7 +1463,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 2.0,
         "energy_err": 0.01,
@@ -1597,7 +1583,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 2.03,
         "energy_err": 0.0285,
@@ -1692,10 +1677,10 @@
         "projectile": "neutron",
         "target": "O-16",
         "notes": [
-            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES)",
+            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES)",
             "measured on a natural O target; treated as O-16 (99.76% abundant)"
         ],
-        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS, BAP abstract) no frame statement; cosines invert to round lab 20,30,45,60,75,90 (32/35). [EXFOR text]",
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS, BAP abstract) no frame statement; cosines invert to round lab 20,30,45,60,75,90 (32/35). [EXFOR text]",
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 8], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
@@ -1721,12 +1706,11 @@
                 "energy_band_majority": "0-10"
             },
             "flags": [
-                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS, BAP abstract) no frame statement; cosines invert to round lab 20,30,45,60,75,90 (32/35). [EXFOR text]"
+                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS, BAP abstract) no frame statement; cosines invert to round lab 20,30,45,60,75,90 (32/35). [EXFOR text]"
             ]
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 2.15,
         "energy_err": 0.025,
@@ -1847,7 +1831,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 2.2,
         "energy_err": 0.012,
@@ -2046,7 +2029,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 2.34,
         "energy_err": 0.025,
@@ -2239,7 +2221,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 2.481,
         "energy_err": 0.0,
@@ -2386,7 +2367,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 2.56,
         "energy_err": 0.0,
@@ -2486,7 +2466,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 2.56,
         "energy_err": 0.042,
@@ -2727,7 +2706,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 2.652,
         "energy_err": 0.0,
@@ -2874,7 +2852,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 2.66,
         "energy_err": 0.0,
@@ -3021,7 +2998,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 2.668,
         "energy_err": 0.0,
@@ -3168,7 +3144,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 2.76,
         "energy_err": 0.0,
@@ -3268,7 +3243,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 2.76,
         "energy_err": 0.043,
@@ -3509,7 +3483,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 2.95,
         "energy_err": 0.051,
@@ -3690,7 +3663,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 2.978,
         "energy_err": 0.0,
@@ -3813,7 +3785,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 3.0,
         "energy_err": 0.0,
@@ -3903,10 +3874,10 @@
         "projectile": "neutron",
         "target": "O-16",
         "notes": [
-            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES)",
+            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES)",
             "measured on a natural O target; treated as O-16 (99.76% abundant)"
         ],
-        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to round lab angles 20,30,45,60,75,90,... (95/109 within 0.06 deg) so angle column is genuinely CM. Value frame not stated (SCISRS sets usually CM, unverified). [EXFOR text; WASH-1028 not obtained]",
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to round lab angles 20,30,45,60,75,90,... (95/109 within 0.06 deg) so angle column is genuinely CM. Value frame not stated (SCISRS sets usually CM, unverified). [EXFOR text; WASH-1028 not obtained]",
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 8], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
@@ -3932,12 +3903,11 @@
                 "energy_band_majority": "0-10"
             },
             "flags": [
-                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to round lab angles 20,30,45,60,75,90,... (95/109 within 0.06 deg) so angle column is genuinely CM. Value frame not stated (SCISRS sets usually CM, unverified). [EXFOR text; WASH-1028 not obtained]"
+                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to round lab angles 20,30,45,60,75,90,... (95/109 within 0.06 deg) so angle column is genuinely CM. Value frame not stated (SCISRS sets usually CM, unverified). [EXFOR text; WASH-1028 not obtained]"
             ]
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 3.17,
         "energy_err": 0.035,
@@ -4130,7 +4100,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 3.211,
         "energy_err": 0.0036,
@@ -4262,7 +4231,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 3.266,
         "energy_err": 0.0075,
@@ -4394,7 +4362,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 3.29,
         "energy_err": 0.038,
@@ -4611,7 +4578,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 3.35,
         "energy_err": 0.0,
@@ -4701,10 +4667,10 @@
         "projectile": "neutron",
         "target": "O-16",
         "notes": [
-            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES)",
+            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES)",
             "measured on a natural O target; treated as O-16 (99.76% abundant)"
         ],
-        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to round lab angles 20,30,45,60,75,90,... (95/109 within 0.06 deg) so angle column is genuinely CM. Value frame not stated (SCISRS sets usually CM, unverified). [EXFOR text; WASH-1028 not obtained]",
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to round lab angles 20,30,45,60,75,90,... (95/109 within 0.06 deg) so angle column is genuinely CM. Value frame not stated (SCISRS sets usually CM, unverified). [EXFOR text; WASH-1028 not obtained]",
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 8], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
@@ -4731,12 +4697,11 @@
                 "energy_band_majority": "0-10"
             },
             "flags": [
-                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to round lab angles 20,30,45,60,75,90,... (95/109 within 0.06 deg) so angle column is genuinely CM. Value frame not stated (SCISRS sets usually CM, unverified). [EXFOR text; WASH-1028 not obtained]"
+                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to round lab angles 20,30,45,60,75,90,... (95/109 within 0.06 deg) so angle column is genuinely CM. Value frame not stated (SCISRS sets usually CM, unverified). [EXFOR text; WASH-1028 not obtained]"
             ]
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 3.35,
         "energy_err": 0.0075,
@@ -4868,7 +4833,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 3.4,
         "energy_err": 0.025,
@@ -5103,7 +5067,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 3.4405,
         "energy_err": 0.003,
@@ -5235,7 +5198,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 3.4413,
         "energy_err": 0.0025,
@@ -5367,7 +5329,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 3.47,
         "energy_err": 0.008,
@@ -5499,7 +5460,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 3.5,
         "energy_err": 0.0,
@@ -5631,10 +5591,10 @@
         "projectile": "neutron",
         "target": "O-16",
         "notes": [
-            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES)",
+            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES)",
             "measured on a natural O target; treated as O-16 (99.76% abundant)"
         ],
-        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to round lab angles 20,30,45,60,75,90,... (95/109 within 0.06 deg) so angle column is genuinely CM. Value frame not stated (SCISRS sets usually CM, unverified). [EXFOR text; WASH-1028 not obtained]",
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to round lab angles 20,30,45,60,75,90,... (95/109 within 0.06 deg) so angle column is genuinely CM. Value frame not stated (SCISRS sets usually CM, unverified). [EXFOR text; WASH-1028 not obtained]",
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 8], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
@@ -5661,12 +5621,11 @@
                 "energy_band_majority": "0-10"
             },
             "flags": [
-                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to round lab angles 20,30,45,60,75,90,... (95/109 within 0.06 deg) so angle column is genuinely CM. Value frame not stated (SCISRS sets usually CM, unverified). [EXFOR text; WASH-1028 not obtained]"
+                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to round lab angles 20,30,45,60,75,90,... (95/109 within 0.06 deg) so angle column is genuinely CM. Value frame not stated (SCISRS sets usually CM, unverified). [EXFOR text; WASH-1028 not obtained]"
             ]
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 3.5,
         "energy_err": 0.048,
@@ -5907,7 +5866,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 3.55,
         "energy_err": 0.0,
@@ -6009,10 +5967,10 @@
         "projectile": "neutron",
         "target": "O-16",
         "notes": [
-            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES)",
+            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES)",
             "measured on a natural O target; treated as O-16 (99.76% abundant)"
         ],
-        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to round lab angles 20,30,45,60,75,90,... (95/109 within 0.06 deg) so angle column is genuinely CM. Value frame not stated (SCISRS sets usually CM, unverified). [EXFOR text; WASH-1028 not obtained]",
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to round lab angles 20,30,45,60,75,90,... (95/109 within 0.06 deg) so angle column is genuinely CM. Value frame not stated (SCISRS sets usually CM, unverified). [EXFOR text; WASH-1028 not obtained]",
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 8], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
@@ -6039,12 +5997,11 @@
                 "energy_band_majority": "0-10"
             },
             "flags": [
-                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to round lab angles 20,30,45,60,75,90,... (95/109 within 0.06 deg) so angle column is genuinely CM. Value frame not stated (SCISRS sets usually CM, unverified). [EXFOR text; WASH-1028 not obtained]"
+                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to round lab angles 20,30,45,60,75,90,... (95/109 within 0.06 deg) so angle column is genuinely CM. Value frame not stated (SCISRS sets usually CM, unverified). [EXFOR text; WASH-1028 not obtained]"
             ]
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 3.564,
         "energy_err": 0.008,
@@ -6176,7 +6133,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 3.61,
         "energy_err": 0.042,
@@ -6369,7 +6325,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 3.65,
         "energy_err": 0.0,
@@ -6483,10 +6438,10 @@
         "projectile": "neutron",
         "target": "O-16",
         "notes": [
-            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES)",
+            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES)",
             "measured on a natural O target; treated as O-16 (99.76% abundant)"
         ],
-        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to round lab angles 20,30,45,60,75,90,... (95/109 within 0.06 deg) so angle column is genuinely CM. Value frame not stated (SCISRS sets usually CM, unverified). [EXFOR text; WASH-1028 not obtained]",
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to round lab angles 20,30,45,60,75,90,... (95/109 within 0.06 deg) so angle column is genuinely CM. Value frame not stated (SCISRS sets usually CM, unverified). [EXFOR text; WASH-1028 not obtained]",
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 8], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
@@ -6513,12 +6468,11 @@
                 "energy_band_majority": "0-10"
             },
             "flags": [
-                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to round lab angles 20,30,45,60,75,90,... (95/109 within 0.06 deg) so angle column is genuinely CM. Value frame not stated (SCISRS sets usually CM, unverified). [EXFOR text; WASH-1028 not obtained]"
+                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to round lab angles 20,30,45,60,75,90,... (95/109 within 0.06 deg) so angle column is genuinely CM. Value frame not stated (SCISRS sets usually CM, unverified). [EXFOR text; WASH-1028 not obtained]"
             ]
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 3.7,
         "energy_err": 0.069,
@@ -6650,7 +6604,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 3.7,
         "energy_err": 0.048,
@@ -6933,7 +6886,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 3.75,
         "energy_err": 0.0,
@@ -7053,10 +7005,10 @@
         "projectile": "neutron",
         "target": "O-16",
         "notes": [
-            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES)",
+            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES)",
             "measured on a natural O target; treated as O-16 (99.76% abundant)"
         ],
-        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to round lab angles 20,30,45,60,75,90,... (95/109 within 0.06 deg) so angle column is genuinely CM. Value frame not stated (SCISRS sets usually CM, unverified). [EXFOR text; WASH-1028 not obtained]",
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to round lab angles 20,30,45,60,75,90,... (95/109 within 0.06 deg) so angle column is genuinely CM. Value frame not stated (SCISRS sets usually CM, unverified). [EXFOR text; WASH-1028 not obtained]",
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 8], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
@@ -7082,12 +7034,11 @@
                 "energy_band_majority": "0-10"
             },
             "flags": [
-                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to round lab angles 20,30,45,60,75,90,... (95/109 within 0.06 deg) so angle column is genuinely CM. Value frame not stated (SCISRS sets usually CM, unverified). [EXFOR text; WASH-1028 not obtained]"
+                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to round lab angles 20,30,45,60,75,90,... (95/109 within 0.06 deg) so angle column is genuinely CM. Value frame not stated (SCISRS sets usually CM, unverified). [EXFOR text; WASH-1028 not obtained]"
             ]
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 3.76,
         "energy_err": 0.09,
@@ -7219,7 +7170,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 3.767,
         "energy_err": 0.0085,
@@ -7351,7 +7301,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 3.77,
         "energy_err": 0.009,
@@ -7483,7 +7432,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 3.78,
         "energy_err": 0.009,
@@ -7615,7 +7563,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 3.8,
         "energy_err": 0.048,
@@ -7880,7 +7827,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 3.85,
         "energy_err": 0.0075,
@@ -8012,7 +7958,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 3.9,
         "energy_err": 0.0085,
@@ -8144,7 +8089,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 3.91,
         "energy_err": 0.036,
@@ -8409,7 +8353,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 3.992,
         "energy_err": 0.006,
@@ -8507,7 +8450,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 4.0,
         "energy_err": 0.007,
@@ -8639,7 +8581,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.007,
         "energy_err": 0.006,
@@ -8737,7 +8678,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 4.01,
         "energy_err": 0.04,
@@ -8990,7 +8930,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.022,
         "energy_err": 0.006,
@@ -9088,7 +9027,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.037,
         "energy_err": 0.006,
@@ -9186,7 +9124,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.052,
         "energy_err": 0.006,
@@ -9284,7 +9221,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.067,
         "energy_err": 0.006,
@@ -9382,7 +9318,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.082,
         "energy_err": 0.006,
@@ -9480,7 +9415,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.097,
         "energy_err": 0.006,
@@ -9578,7 +9512,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 4.1,
         "energy_err": 0.008,
@@ -9710,7 +9643,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 4.11,
         "energy_err": 0.044,
@@ -9939,7 +9871,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.112,
         "energy_err": 0.006,
@@ -10037,7 +9968,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.127,
         "energy_err": 0.006,
@@ -10135,7 +10065,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.142,
         "energy_err": 0.006,
@@ -10233,7 +10162,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.157,
         "energy_err": 0.006,
@@ -10331,7 +10259,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.172,
         "energy_err": 0.006,
@@ -10429,7 +10356,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.187,
         "energy_err": 0.006,
@@ -10527,7 +10453,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 4.2,
         "energy_err": 0.008,
@@ -10659,7 +10584,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.202,
         "energy_err": 0.006,
@@ -10757,7 +10681,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.217,
         "energy_err": 0.006,
@@ -10855,7 +10778,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.232,
         "energy_err": 0.006,
@@ -10953,7 +10875,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.247,
         "energy_err": 0.006,
@@ -11051,7 +10972,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.262,
         "energy_err": 0.006,
@@ -11149,7 +11069,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.277,
         "energy_err": 0.006,
@@ -11247,7 +11166,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.292,
         "energy_err": 0.006,
@@ -11345,7 +11263,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.307,
         "energy_err": 0.006,
@@ -11443,7 +11360,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.322,
         "energy_err": 0.006,
@@ -11541,7 +11457,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.337,
         "energy_err": 0.006,
@@ -11639,7 +11554,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 4.34,
         "energy_err": 0.035,
@@ -11818,7 +11732,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.352,
         "energy_err": 0.006,
@@ -11916,7 +11829,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.367,
         "energy_err": 0.006,
@@ -12014,7 +11926,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.382,
         "energy_err": 0.006,
@@ -12112,7 +12023,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.397,
         "energy_err": 0.006,
@@ -12210,7 +12120,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.412,
         "energy_err": 0.006,
@@ -12308,7 +12217,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.427,
         "energy_err": 0.006,
@@ -12406,7 +12314,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.442,
         "energy_err": 0.006,
@@ -12504,7 +12411,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.457,
         "energy_err": 0.006,
@@ -12602,7 +12508,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.472,
         "energy_err": 0.006,
@@ -12700,7 +12605,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.487,
         "energy_err": 0.006,
@@ -12798,7 +12702,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.502,
         "energy_err": 0.006,
@@ -12896,7 +12799,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.517,
         "energy_err": 0.006,
@@ -12994,7 +12896,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.532,
         "energy_err": 0.006,
@@ -13092,7 +12993,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.547,
         "energy_err": 0.006,
@@ -13190,7 +13090,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.562,
         "energy_err": 0.006,
@@ -13288,7 +13187,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.577,
         "energy_err": 0.006,
@@ -13386,7 +13284,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.592,
         "energy_err": 0.006,
@@ -13484,7 +13381,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.607,
         "energy_err": 0.006,
@@ -13582,7 +13478,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.622,
         "energy_err": 0.006,
@@ -13680,7 +13575,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.637,
         "energy_err": 0.006,
@@ -13778,7 +13672,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.652,
         "energy_err": 0.006,
@@ -13876,7 +13769,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.667,
         "energy_err": 0.006,
@@ -13974,7 +13866,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.682,
         "energy_err": 0.006,
@@ -14072,7 +13963,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.697,
         "energy_err": 0.006,
@@ -14170,7 +14060,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.712,
         "energy_err": 0.006,
@@ -14268,7 +14157,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.727,
         "energy_err": 0.006,
@@ -14366,7 +14254,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.742,
         "energy_err": 0.006,
@@ -14464,7 +14351,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.757,
         "energy_err": 0.006,
@@ -14562,7 +14448,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.772,
         "energy_err": 0.006,
@@ -14660,7 +14545,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.787,
         "energy_err": 0.006,
@@ -14758,7 +14642,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.802,
         "energy_err": 0.006,
@@ -14856,7 +14739,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.817,
         "energy_err": 0.006,
@@ -14954,7 +14836,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.832,
         "energy_err": 0.006,
@@ -15052,7 +14933,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.847,
         "energy_err": 0.006,
@@ -15150,7 +15030,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.862,
         "energy_err": 0.006,
@@ -15248,7 +15127,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.877,
         "energy_err": 0.006,
@@ -15346,7 +15224,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.892,
         "energy_err": 0.006,
@@ -15444,7 +15321,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.907,
         "energy_err": 0.006,
@@ -15542,7 +15418,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 4.92,
         "energy_err": 0.03,
@@ -15709,7 +15584,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.922,
         "energy_err": 0.006,
@@ -15807,7 +15681,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.937,
         "energy_err": 0.006,
@@ -15905,7 +15778,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.952,
         "energy_err": 0.006,
@@ -16003,7 +15875,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.967,
         "energy_err": 0.006,
@@ -16101,7 +15972,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.982,
         "energy_err": 0.006,
@@ -16199,7 +16069,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 4.99,
         "energy_err": 0.14,
@@ -16313,10 +16182,10 @@
         "projectile": "neutron",
         "target": "O-16",
         "notes": [
-            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES)",
+            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES)",
             "measured on a natural O target; treated as O-16 (99.76% abundant)"
         ],
-        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to exactly round lab angles 20,30,...,(83/83). Value frame not stated. [EXFOR text; AFSWC-TR-61-15 not obtained]",
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to exactly round lab angles 20,30,...,(83/83). Value frame not stated. [EXFOR text; AFSWC-TR-61-15 not obtained]",
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 8], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
@@ -16342,12 +16211,11 @@
                 "energy_band_majority": "0-10"
             },
             "flags": [
-                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to exactly round lab angles 20,30,...,(83/83). Value frame not stated. [EXFOR text; AFSWC-TR-61-15 not obtained]"
+                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to exactly round lab angles 20,30,...,(83/83). Value frame not stated. [EXFOR text; AFSWC-TR-61-15 not obtained]"
             ]
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 4.997,
         "energy_err": 0.006,
@@ -16445,7 +16313,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 5.0,
         "energy_err": 0.05,
@@ -16575,7 +16442,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 5.0,
         "energy_err": 0.17,
@@ -16699,7 +16565,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.012,
         "energy_err": 0.006,
@@ -16797,7 +16662,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.027,
         "energy_err": 0.006,
@@ -16895,7 +16759,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.042,
         "energy_err": 0.006,
@@ -16993,7 +16856,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 5.05,
         "energy_err": 0.0,
@@ -17134,7 +16996,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.057,
         "energy_err": 0.006,
@@ -17232,7 +17093,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.072,
         "energy_err": 0.006,
@@ -17330,7 +17190,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.087,
         "energy_err": 0.006,
@@ -17428,7 +17287,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.102,
         "energy_err": 0.006,
@@ -17526,7 +17384,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.117,
         "energy_err": 0.006,
@@ -17624,7 +17481,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.132,
         "energy_err": 0.006,
@@ -17716,7 +17572,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.147,
         "energy_err": 0.006,
@@ -17808,7 +17663,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.157,
         "energy_err": 0.006,
@@ -17900,7 +17754,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.167,
         "energy_err": 0.006,
@@ -17992,7 +17845,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.177,
         "energy_err": 0.006,
@@ -18084,7 +17936,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.188,
         "energy_err": 0.006,
@@ -18176,7 +18027,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.197,
         "energy_err": 0.006,
@@ -18268,7 +18118,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.207,
         "energy_err": 0.006,
@@ -18360,7 +18209,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.217,
         "energy_err": 0.006,
@@ -18452,7 +18300,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.227,
         "energy_err": 0.006,
@@ -18544,7 +18391,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.242,
         "energy_err": 0.006,
@@ -18636,7 +18482,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.257,
         "energy_err": 0.006,
@@ -18728,7 +18573,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.272,
         "energy_err": 0.006,
@@ -18820,7 +18664,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.287,
         "energy_err": 0.006,
@@ -18912,7 +18755,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.303,
         "energy_err": 0.006,
@@ -19004,7 +18846,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.318,
         "energy_err": 0.006,
@@ -19096,7 +18937,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.333,
         "energy_err": 0.006,
@@ -19188,7 +19028,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.348,
         "energy_err": 0.006,
@@ -19280,7 +19119,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.363,
         "energy_err": 0.006,
@@ -19372,7 +19210,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.368,
         "energy_err": 0.006,
@@ -19464,7 +19301,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.373,
         "energy_err": 0.006,
@@ -19556,7 +19392,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.378,
         "energy_err": 0.006,
@@ -19648,7 +19483,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.384,
         "energy_err": 0.006,
@@ -19740,7 +19574,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.388,
         "energy_err": 0.006,
@@ -19832,7 +19665,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.393,
         "energy_err": 0.006,
@@ -19924,7 +19756,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.398,
         "energy_err": 0.006,
@@ -20016,7 +19847,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.403,
         "energy_err": 0.006,
@@ -20108,7 +19938,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.418,
         "energy_err": 0.006,
@@ -20200,7 +20029,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.433,
         "energy_err": 0.006,
@@ -20292,7 +20120,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.448,
         "energy_err": 0.006,
@@ -20384,7 +20211,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.463,
         "energy_err": 0.006,
@@ -20476,7 +20302,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.478,
         "energy_err": 0.006,
@@ -20568,7 +20393,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.493,
         "energy_err": 0.006,
@@ -20660,7 +20484,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.508,
         "energy_err": 0.006,
@@ -20752,7 +20575,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.523,
         "energy_err": 0.006,
@@ -20844,7 +20666,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.538,
         "energy_err": 0.006,
@@ -20936,7 +20757,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.553,
         "energy_err": 0.006,
@@ -21034,7 +20854,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.568,
         "energy_err": 0.006,
@@ -21132,7 +20951,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.583,
         "energy_err": 0.006,
@@ -21230,7 +21048,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.598,
         "energy_err": 0.006,
@@ -21328,7 +21145,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.613,
         "energy_err": 0.006,
@@ -21426,7 +21242,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.628,
         "energy_err": 0.006,
@@ -21524,7 +21339,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.643,
         "energy_err": 0.006,
@@ -21622,7 +21436,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.658,
         "energy_err": 0.006,
@@ -21720,7 +21533,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 5.66,
         "energy_err": 0.145,
@@ -21834,10 +21646,10 @@
         "projectile": "neutron",
         "target": "O-16",
         "notes": [
-            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES)",
+            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES)",
             "measured on a natural O target; treated as O-16 (99.76% abundant)"
         ],
-        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to exactly round lab angles 20,30,...,(83/83). Value frame not stated. [EXFOR text; AFSWC-TR-61-15 not obtained]",
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to exactly round lab angles 20,30,...,(83/83). Value frame not stated. [EXFOR text; AFSWC-TR-61-15 not obtained]",
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 8], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
@@ -21863,12 +21675,11 @@
                 "energy_band_majority": "0-10"
             },
             "flags": [
-                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to exactly round lab angles 20,30,...,(83/83). Value frame not stated. [EXFOR text; AFSWC-TR-61-15 not obtained]"
+                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to exactly round lab angles 20,30,...,(83/83). Value frame not stated. [EXFOR text; AFSWC-TR-61-15 not obtained]"
             ]
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.673,
         "energy_err": 0.006,
@@ -21966,7 +21777,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.688,
         "energy_err": 0.006,
@@ -22064,7 +21874,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.703,
         "energy_err": 0.006,
@@ -22162,7 +21971,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.718,
         "energy_err": 0.006,
@@ -22260,7 +22068,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.733,
         "energy_err": 0.006,
@@ -22358,7 +22165,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.748,
         "energy_err": 0.006,
@@ -22456,7 +22262,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.753,
         "energy_err": 0.006,
@@ -22554,7 +22359,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.758,
         "energy_err": 0.006,
@@ -22652,7 +22456,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.763,
         "energy_err": 0.006,
@@ -22750,7 +22553,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.768,
         "energy_err": 0.006,
@@ -22848,7 +22650,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.773,
         "energy_err": 0.006,
@@ -22946,7 +22747,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.778,
         "energy_err": 0.006,
@@ -23044,7 +22844,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.783,
         "energy_err": 0.006,
@@ -23142,7 +22941,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.788,
         "energy_err": 0.006,
@@ -23240,7 +23038,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.803,
         "energy_err": 0.006,
@@ -23338,7 +23135,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.818,
         "energy_err": 0.006,
@@ -23436,7 +23232,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.833,
         "energy_err": 0.006,
@@ -23534,7 +23329,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.848,
         "energy_err": 0.006,
@@ -23632,7 +23426,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.863,
         "energy_err": 0.006,
@@ -23730,7 +23523,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.878,
         "energy_err": 0.006,
@@ -23828,7 +23620,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.893,
         "energy_err": 0.006,
@@ -23926,7 +23717,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.908,
         "energy_err": 0.006,
@@ -24024,7 +23814,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.923,
         "energy_err": 0.006,
@@ -24122,7 +23911,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.938,
         "energy_err": 0.006,
@@ -24220,7 +24008,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.953,
         "energy_err": 0.006,
@@ -24318,7 +24105,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.968,
         "energy_err": 0.006,
@@ -24416,7 +24202,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.983,
         "energy_err": 0.006,
@@ -24514,7 +24299,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 5.993,
         "energy_err": 0.006,
@@ -24612,7 +24396,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 6.0,
         "energy_err": 0.0,
@@ -24750,10 +24533,10 @@
         "projectile": "neutron",
         "target": "O-16",
         "notes": [
-            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES)",
+            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES)",
             "measured on a natural O target; treated as O-16 (99.76% abundant)"
         ],
-        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to round lab angles 20,30,45,60,75,90,... (95/109 within 0.06 deg) so angle column is genuinely CM. Value frame not stated (SCISRS sets usually CM, unverified). [EXFOR text; WASH-1028 not obtained]",
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to round lab angles 20,30,45,60,75,90,... (95/109 within 0.06 deg) so angle column is genuinely CM. Value frame not stated (SCISRS sets usually CM, unverified). [EXFOR text; WASH-1028 not obtained]",
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 8], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
@@ -24780,12 +24563,11 @@
                 "energy_band_majority": "0-10"
             },
             "flags": [
-                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to round lab angles 20,30,45,60,75,90,... (95/109 within 0.06 deg) so angle column is genuinely CM. Value frame not stated (SCISRS sets usually CM, unverified). [EXFOR text; WASH-1028 not obtained]"
+                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to round lab angles 20,30,45,60,75,90,... (95/109 within 0.06 deg) so angle column is genuinely CM. Value frame not stated (SCISRS sets usually CM, unverified). [EXFOR text; WASH-1028 not obtained]"
             ]
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 6.01,
         "energy_err": 0.04,
@@ -24946,7 +24728,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 6.02,
         "energy_err": 0.13,
@@ -25060,10 +24841,10 @@
         "projectile": "neutron",
         "target": "O-16",
         "notes": [
-            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES)",
+            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES)",
             "measured on a natural O target; treated as O-16 (99.76% abundant)"
         ],
-        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to exactly round lab angles 20,30,...,(83/83). Value frame not stated. [EXFOR text; AFSWC-TR-61-15 not obtained]",
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to exactly round lab angles 20,30,...,(83/83). Value frame not stated. [EXFOR text; AFSWC-TR-61-15 not obtained]",
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 8], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
@@ -25089,12 +24870,11 @@
                 "energy_band_majority": "0-10"
             },
             "flags": [
-                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to exactly round lab angles 20,30,...,(83/83). Value frame not stated. [EXFOR text; AFSWC-TR-61-15 not obtained]"
+                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to exactly round lab angles 20,30,...,(83/83). Value frame not stated. [EXFOR text; AFSWC-TR-61-15 not obtained]"
             ]
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 6.25,
         "energy_err": 0.0,
@@ -25235,7 +25015,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 6.369,
         "energy_err": 0.028,
@@ -25460,7 +25239,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 6.44,
         "energy_err": 0.035,
@@ -25621,7 +25399,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 6.53,
         "energy_err": 0.115,
@@ -25735,10 +25512,10 @@
         "projectile": "neutron",
         "target": "O-16",
         "notes": [
-            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES)",
+            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES)",
             "measured on a natural O target; treated as O-16 (99.76% abundant)"
         ],
-        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to exactly round lab angles 20,30,...,(83/83). Value frame not stated. [EXFOR text; AFSWC-TR-61-15 not obtained]",
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to exactly round lab angles 20,30,...,(83/83). Value frame not stated. [EXFOR text; AFSWC-TR-61-15 not obtained]",
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 8], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
@@ -25764,12 +25541,11 @@
                 "energy_band_majority": "0-10"
             },
             "flags": [
-                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to exactly round lab angles 20,30,...,(83/83). Value frame not stated. [EXFOR text; AFSWC-TR-61-15 not obtained]"
+                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to exactly round lab angles 20,30,...,(83/83). Value frame not stated. [EXFOR text; AFSWC-TR-61-15 not obtained]"
             ]
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 6.87,
         "energy_err": 0.03435,
@@ -25942,7 +25718,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 7.03,
         "energy_err": 0.03,
@@ -26091,7 +25866,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 7.13,
         "energy_err": 0.03565,
@@ -26264,7 +26038,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 7.18,
         "energy_err": 0.025,
@@ -26417,7 +26190,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 7.5,
         "energy_err": 0.025,
@@ -26570,7 +26342,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 7.512,
         "energy_err": 0.025,
@@ -26795,7 +26566,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 7.53,
         "energy_err": 0.03765,
@@ -26968,7 +26738,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 7.54,
         "energy_err": 0.03,
@@ -27123,7 +26892,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 7.81,
         "energy_err": 0.025,
@@ -27294,7 +27062,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 7.933,
         "energy_err": 0.024,
@@ -27489,7 +27256,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 8.0,
         "energy_err": 0.32,
@@ -27597,10 +27363,10 @@
         "projectile": "neutron",
         "target": "O-16",
         "notes": [
-            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES)",
+            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES)",
             "measured on a natural O target; treated as O-16 (99.76% abundant)"
         ],
-        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to exactly round lab angles 20,30,...,(83/83). Value frame not stated. [EXFOR text; AFSWC-TR-61-15 not obtained]",
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to exactly round lab angles 20,30,...,(83/83). Value frame not stated. [EXFOR text; AFSWC-TR-61-15 not obtained]",
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 8], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
@@ -27626,12 +27392,11 @@
                 "energy_band_majority": "0-10"
             },
             "flags": [
-                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to exactly round lab angles 20,30,...,(83/83). Value frame not stated. [EXFOR text; AFSWC-TR-61-15 not obtained]"
+                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to exactly round lab angles 20,30,...,(83/83). Value frame not stated. [EXFOR text; AFSWC-TR-61-15 not obtained]"
             ]
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 8.04,
         "energy_err": 0.025,
@@ -27780,7 +27545,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 8.04,
         "energy_err": 0.0402,
@@ -27953,7 +27717,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 8.05,
         "energy_err": 0.025,
@@ -28118,7 +27881,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 8.44,
         "energy_err": 0.0422,
@@ -28291,7 +28053,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 8.56,
         "energy_err": 0.025,
@@ -28470,7 +28231,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 8.66,
         "energy_err": 0.0433,
@@ -28643,7 +28403,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 9.011,
         "energy_err": 0.023,
@@ -28838,7 +28597,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 9.211,
         "energy_err": 0.3785721,
@@ -29040,7 +28798,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 9.42,
         "energy_err": 0.0471,
@@ -29213,7 +28970,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 9.708,
         "energy_err": 0.271824,
@@ -29439,7 +29195,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 10.131,
         "energy_err": 0.0245,
@@ -29700,7 +29455,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 10.159,
         "energy_err": 0.0245,
@@ -29937,7 +29691,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 10.163,
         "energy_err": 0.0245,
@@ -30180,7 +29933,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 10.2,
         "energy_err": 0.051,
@@ -30353,7 +30105,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 10.5,
         "energy_err": 0.0525,
@@ -30526,7 +30277,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 10.697,
         "energy_err": 0.3112827,
@@ -30668,7 +30418,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 10.8,
         "energy_err": 0.054,
@@ -30841,7 +30590,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 10.952,
         "energy_err": 1.2846696,
@@ -31049,7 +30797,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 11.1,
         "energy_err": 0.0555,
@@ -31222,7 +30969,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 11.147,
         "energy_err": 0.2753309,
@@ -31448,7 +31194,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 11.354,
         "energy_err": 0.0255,
@@ -31673,7 +31418,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 11.4,
         "energy_err": 0.057,
@@ -31846,7 +31590,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 11.6,
         "energy_err": 0.35,
@@ -31960,10 +31703,10 @@
         "projectile": "neutron",
         "target": "O-16",
         "notes": [
-            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES)",
+            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES)",
             "measured on a natural O target; treated as O-16 (99.76% abundant)"
         ],
-        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to exactly round lab angles 20,30,...,(83/83). Value frame not stated. [EXFOR text; AFSWC-TR-61-15 not obtained]",
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to exactly round lab angles 20,30,...,(83/83). Value frame not stated. [EXFOR text; AFSWC-TR-61-15 not obtained]",
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 8], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
@@ -31989,12 +31732,11 @@
                 "energy_band_majority": "10-30"
             },
             "flags": [
-                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to exactly round lab angles 20,30,...,(83/83). Value frame not stated. [EXFOR text; AFSWC-TR-61-15 not obtained]"
+                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to exactly round lab angles 20,30,...,(83/83). Value frame not stated. [EXFOR text; AFSWC-TR-61-15 not obtained]"
             ]
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 11.9,
         "energy_err": 0.0595,
@@ -32167,7 +31909,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 11.949,
         "energy_err": 1.027614,
@@ -32369,7 +32110,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 12.446,
         "energy_err": 0.752983,
@@ -32529,7 +32269,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 12.486,
         "energy_err": 0.026,
@@ -32754,7 +32493,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 12.9,
         "energy_err": 0.0645,
@@ -32927,7 +32665,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 12.944,
         "energy_err": 0.4879888,
@@ -33129,7 +32866,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 13.61,
         "energy_err": 0.0265,
@@ -33324,7 +33060,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 13.9,
         "energy_err": 0.0695,
@@ -33497,7 +33232,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 13.938,
         "energy_err": 0.5031618,
@@ -33717,7 +33451,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 14.0,
         "energy_err": 0.0,
@@ -33891,7 +33624,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 14.0,
         "energy_err": 0.0,
@@ -34083,7 +33815,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 14.1,
         "energy_err": 0.0,
@@ -34206,7 +33937,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 14.1,
         "energy_err": 0.0,
@@ -34381,7 +34111,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 14.1,
         "energy_err": 0.0,
@@ -34462,9 +34191,9 @@
         "projectile": "neutron",
         "target": "O-16",
         "notes": [
-            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES)"
+            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES)"
         ],
-        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (Lett. Nuovo Cim. 5,226) no statement; only 7 back angles, grid test inconclusive (4/7). [EXFOR text]",
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (Lett. Nuovo Cim. 5,226) no statement; only 7 back angles, grid test inconclusive (4/7). [EXFOR text]",
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [16, 8], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
@@ -34489,12 +34218,11 @@
                 "energy_band_majority": "10-30"
             },
             "flags": [
-                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (Lett. Nuovo Cim. 5,226) no statement; only 7 back angles, grid test inconclusive (4/7). [EXFOR text]"
+                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (Lett. Nuovo Cim. 5,226) no statement; only 7 back angles, grid test inconclusive (4/7). [EXFOR text]"
             ]
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 14.1,
         "energy_err": 0.15,
@@ -34623,7 +34351,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 14.1,
         "energy_err": 0.2,
@@ -34777,7 +34504,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 14.3,
         "energy_err": 0.0715,
@@ -34950,7 +34676,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 14.5,
         "energy_err": 0.0725,
@@ -35123,7 +34848,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 14.7,
         "energy_err": 0.0735,
@@ -35296,7 +35020,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 14.8,
         "energy_err": 0.0,
@@ -35384,7 +35107,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 14.8,
         "energy_err": 0.03,
@@ -35557,7 +35279,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 14.888,
         "energy_err": 0.0275,
@@ -35722,7 +35443,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 14.933,
         "energy_err": 1.6052975,
@@ -35954,7 +35674,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 15.0,
         "energy_err": 0.03,
@@ -36085,7 +35804,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 15.2,
         "energy_err": 0.03,
@@ -36258,7 +35976,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 15.2,
         "energy_err": 0.076,
@@ -36431,7 +36148,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 15.4,
         "energy_err": 0.1,
@@ -36597,7 +36313,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 15.4,
         "energy_err": 0.03,
@@ -36728,7 +36443,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 15.6,
         "energy_err": 0.03,
@@ -36894,7 +36608,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 15.6,
         "energy_err": 0.078,
@@ -37060,7 +36773,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 15.8,
         "energy_err": 0.03,
@@ -37191,7 +36903,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 16.0,
         "energy_err": 0.03,
@@ -37357,7 +37068,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 16.2,
         "energy_err": 0.03,
@@ -37488,7 +37198,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 16.4,
         "energy_err": 0.03,
@@ -37654,7 +37363,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 16.6,
         "energy_err": 0.03,
@@ -37778,7 +37486,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 16.8,
         "energy_err": 0.03,
@@ -37944,7 +37651,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 17.0,
         "energy_err": 0.03,
@@ -38117,7 +37823,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 17.2,
         "energy_err": 0.03,
@@ -38248,7 +37953,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 17.3,
         "energy_err": 0.03,
@@ -38414,7 +38118,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 17.4,
         "energy_err": 0.03,
@@ -38545,7 +38248,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 17.5,
         "energy_err": 0.05,
@@ -38699,7 +38401,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 17.5,
         "energy_err": 0.03,
@@ -38830,7 +38531,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 17.6,
         "energy_err": 0.03,
@@ -39003,7 +38703,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 17.7,
         "energy_err": 0.03,
@@ -39134,7 +38833,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 17.8,
         "energy_err": 0.03,
@@ -39265,7 +38963,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 17.9,
         "energy_err": 0.03,
@@ -39389,7 +39086,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 18.0,
         "energy_err": 0.0,
@@ -39588,7 +39284,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 18.0,
         "energy_err": 0.15,
@@ -39717,7 +39412,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 18.0,
         "energy_err": 0.03,
@@ -39890,7 +39584,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 18.2,
         "energy_err": 0.03,
@@ -40014,7 +39707,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 18.4,
         "energy_err": 0.03,
@@ -40187,7 +39879,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 18.6,
         "energy_err": 0.03,
@@ -40290,7 +39981,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 18.8,
         "energy_err": 0.03,
@@ -40456,7 +40146,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 19.0,
         "energy_err": 0.03,
@@ -40559,7 +40248,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 19.2,
         "energy_err": 0.03,
@@ -40718,7 +40406,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 20.0,
         "energy_err": 0.0,
@@ -41073,7 +40760,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 21.6,
         "energy_err": 0.05,
@@ -41362,7 +41048,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 22.0,
         "energy_err": 0.0,
@@ -41590,7 +41275,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 23.4,
         "energy_err": 0.1,
@@ -42033,7 +41717,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 24.0,
         "energy_err": 0.0,
@@ -42220,7 +41903,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 24.5,
         "energy_err": 0.1,
@@ -42651,7 +42333,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 26.0,
         "energy_err": 0.0,
@@ -42867,7 +42548,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 27.3,
         "energy_err": 0.1,
@@ -43310,7 +42990,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 30.1,
         "energy_err": 0.1,
@@ -43753,7 +43432,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 30.3,
         "energy_err": 0.0,
@@ -44029,7 +43707,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 31.0,
         "energy_err": 0.0,
@@ -44320,7 +43997,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 34.1,
         "energy_err": 0.1,
@@ -44763,7 +44439,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 35.0,
         "energy_err": 0.0,
@@ -44913,7 +44588,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 36.8,
         "energy_err": 0.1,
@@ -45356,7 +45030,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 39.7,
         "energy_err": 0.1,
@@ -45793,7 +45466,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 43.1,
         "energy_err": 0.1,
@@ -46236,7 +45908,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 46.1,
         "energy_err": 0.1,
@@ -46679,7 +46350,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 49.48,
         "energy_err": 0.0,
@@ -47062,7 +46732,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 61.0,
         "energy_err": 0.0,
@@ -47217,7 +46886,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 65.0,
         "energy_err": 0.0,
@@ -47438,7 +47106,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 135.0,
         "energy_err": 0.0,
@@ -47707,7 +47374,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 136.0,
         "energy_err": 2.0,
@@ -47798,7 +47464,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 142.0,
         "energy_err": 1.0,
@@ -47947,7 +47612,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 179.9,
         "energy_err": 0.0,
@@ -48226,7 +47890,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 200.0,
         "energy_err": 0.0,

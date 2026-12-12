@@ -1,6 +1,5 @@
 [
     {
-        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "20261003",
         "source": "C.P.Sikkema, Nucl. Phys. Congress, Paris 1958 , 541 (1958);  Data taken from the EXFOR database, file EXFOR 20261001 dated 1958, retrieved from the IAEA Nuclear Data Services website.",
@@ -43,7 +42,7 @@
                 "thickness_atoms_per_b": null,
                 "tau_assumed": 0.6931471805599453,
                 "sign": "transmission data are biased low by the shielding; carried as a zero-mean 1-sigma mode of this size",
-                "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; elm_integral section F"
+                "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; decisions section F"
             }
         ],
         "composition": {

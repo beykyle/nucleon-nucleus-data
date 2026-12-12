@@ -1,6 +1,5 @@
 [
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 0.5,
         "energy_err": 0.0,
@@ -132,9 +131,9 @@
         "projectile": "neutron",
         "target": "Pb-208",
         "notes": [
-            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES)"
+            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES)"
         ],
-        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, As 12191007 (Pb-208): 20.31,30.41,40.50,50.54,...,90.52 deg; not consistent with a CM conversion for A=208. [EXFOR text]",
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, As 12191007 (Pb-208): 20.31,30.41,40.50,50.54,...,90.52 deg; not consistent with a CM conversion for A=208. [EXFOR text]",
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [208, 82], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-16", "before": [0.007847, 0.006457999999999999, 0.005357000000000001, 0.004107, 0.003643, 0.0029249999999999996, 0.005477000000000001, 0.0027380000000000004, 0.0027389999999999997, 0.002764, 0.002734, 0.002778, 0.002846, 0.0029249999999999996, 0.0029410000000000005, 0.0029660000000000003, 0.003128]},
@@ -159,12 +158,11 @@
                 "energy_band_majority": "0-10"
             },
             "flags": [
-                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, As 12191007 (Pb-208): 20.31,30.41,40.50,50.54,...,90.52 deg; not consistent with a CM conversion for A=208. [EXFOR text]"
+                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, As 12191007 (Pb-208): 20.31,30.41,40.50,50.54,...,90.52 deg; not consistent with a CM conversion for A=208. [EXFOR text]"
             ]
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 1.0,
         "energy_err": 0.0,
@@ -386,9 +384,9 @@
         "projectile": "neutron",
         "target": "Pb-208",
         "notes": [
-            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES)"
+            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES)"
         ],
-        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, As 12191007 (Pb-208): 20.31,30.41,40.50,50.54,...,90.52 deg; not consistent with a CM conversion for A=208. [EXFOR text]",
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, As 12191007 (Pb-208): 20.31,30.41,40.50,50.54,...,90.52 deg; not consistent with a CM conversion for A=208. [EXFOR text]",
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [208, 82], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-31", "before": [0.0111, 0.01118, 0.008272999999999999, 0.008163, 0.005607000000000001, 0.007487000000000001, 0.0034750000000000002, 0.0033930000000000006, 0.002257, 0.002259, 0.002022, 0.00198, 0.001935, 0.002313, 0.002362, 0.002963, 0.002922, 0.002912, 0.0033989999999999997, 0.003386, 0.003425, 0.0033650000000000004, 0.003074, 0.003097, 0.0025810000000000004, 0.002632, 0.0023, 0.0022280000000000004, 0.002044, 0.002134, 0.002099, 0.002134]},
@@ -413,12 +411,11 @@
                 "energy_band_majority": "0-10"
             },
             "flags": [
-                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, As 12191007 (Pb-208): 20.31,30.41,40.50,50.54,...,90.52 deg; not consistent with a CM conversion for A=208. [EXFOR text]"
+                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, As 12191007 (Pb-208): 20.31,30.41,40.50,50.54,...,90.52 deg; not consistent with a CM conversion for A=208. [EXFOR text]"
             ]
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 2.5,
         "energy_err": 0.0,
@@ -820,9 +817,9 @@
         "projectile": "neutron",
         "target": "Pb-208",
         "notes": [
-            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES)"
+            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES)"
         ],
-        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, As 12191007 (Pb-208): 20.31,30.41,40.50,50.54,...,90.52 deg; not consistent with a CM conversion for A=208. [EXFOR text]",
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, As 12191007 (Pb-208): 20.31,30.41,40.50,50.54,...,90.52 deg; not consistent with a CM conversion for A=208. [EXFOR text]",
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [208, 82], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-61", "before": [0.031200000000000002, 0.03318, 0.02559, 0.02437, 0.01767, 0.01908, 0.013049999999999999, 0.012410000000000001, 0.008922000000000001, 0.008265, 0.008904, 0.005578, 0.005495, 0.005640000000000001, 0.003887, 0.003477, 0.00209, 0.0022990000000000003, 0.0022069999999999998, 0.0022140000000000003, 0.002236, 0.002216, 0.0022040000000000002, 0.0023, 0.00226, 0.00209, 0.0022530000000000002, 0.002559, 0.002659, 0.002416, 0.0025639999999999994, 0.00267, 0.0026750000000000003, 0.0027389999999999997, 0.0031960000000000005, 0.002938, 0.003047, 0.003289, 0.0032430000000000002, 0.002942, 0.002434, 0.0026969999999999997, 0.002542, 0.002346, 0.002362, 0.002194, 0.002331, 0.002565, 0.002521, 0.0022630000000000003, 0.002212, 0.0028750000000000004, 0.002798, 0.0028200000000000005, 0.003425, 0.00363, 0.003775, 0.003832, 0.0051129999999999995, 0.004739, 0.00464, 0.0050929999999999994]},
@@ -847,12 +844,11 @@
                 "energy_band_majority": "0-10"
             },
             "flags": [
-                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, As 12191007 (Pb-208): 20.31,30.41,40.50,50.54,...,90.52 deg; not consistent with a CM conversion for A=208. [EXFOR text]"
+                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, As 12191007 (Pb-208): 20.31,30.41,40.50,50.54,...,90.52 deg; not consistent with a CM conversion for A=208. [EXFOR text]"
             ]
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 2.5,
         "energy_err": 0.01,
@@ -1023,7 +1019,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 3.4,
         "energy_err": 0.01,
@@ -1194,7 +1189,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 4.0,
         "energy_err": 0.0,
@@ -1413,7 +1407,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 4.5,
         "energy_err": 0.0,
@@ -1650,7 +1643,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 5.0,
         "energy_err": 0.0,
@@ -1887,7 +1879,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 5.5,
         "energy_err": 0.0,
@@ -2148,7 +2139,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 6.0,
         "energy_err": 0.0,
@@ -2433,7 +2423,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 6.5,
         "energy_err": 0.0,
@@ -2730,7 +2719,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 7.0,
         "energy_err": 0.02,
@@ -2901,7 +2889,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 7.0,
         "energy_err": 0.0,
@@ -3198,7 +3185,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 7.97,
         "energy_err": 0.06,
@@ -3447,7 +3433,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 9.0,
         "energy_err": 0.055,
@@ -3642,7 +3627,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 9.97,
         "energy_err": 0.0,
@@ -3885,7 +3869,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 11.0,
         "energy_err": 0.045,
@@ -4092,7 +4075,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 12.98,
         "energy_err": 0.0,
@@ -4245,7 +4227,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 13.9,
         "energy_err": 0.0,
@@ -4488,7 +4469,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 16.0,
         "energy_err": 0.0,
@@ -4727,7 +4707,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 16.9,
         "energy_err": 0.0,
@@ -4959,7 +4938,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 20.0,
         "energy_err": 0.055,
@@ -5136,7 +5114,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 20.0,
         "energy_err": 0.0,
@@ -5463,7 +5440,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 21.0,
         "energy_err": 0.0,
@@ -5873,7 +5849,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 22.0,
         "energy_err": 0.0,
@@ -6194,7 +6169,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 24.0,
         "energy_err": 0.0,
@@ -6521,7 +6495,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 24.1,
         "energy_err": 0.0,
@@ -6937,7 +6910,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 26.0,
         "energy_err": 0.03,
@@ -7169,7 +7141,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 26.3,
         "energy_err": 0.0,
@@ -7591,7 +7562,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 30.3,
         "energy_err": 0.0,
@@ -7852,7 +7822,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 30.3,
         "energy_err": 0.0,
@@ -8346,7 +8315,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 30.3,
         "energy_err": 0.0,
@@ -8774,7 +8742,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 30.8,
         "energy_err": 0.0,
@@ -9308,7 +9275,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 35.0,
         "energy_err": 0.0,
@@ -9712,7 +9678,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 40.0,
         "energy_err": 0.0,
@@ -9976,7 +9941,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 40.0,
         "energy_err": 0.0,
@@ -10491,7 +10455,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 45.0,
         "energy_err": 0.0,
@@ -10919,7 +10882,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 47.3,
         "energy_err": 0.0,
@@ -11353,7 +11315,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 49.35,
         "energy_err": 0.1,
@@ -11596,7 +11557,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 61.4,
         "energy_err": 0.06,
@@ -11940,7 +11900,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 65.0,
         "energy_err": 5.0,
@@ -12045,7 +12004,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 65.0,
         "energy_err": 0.0,
@@ -12410,7 +12368,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 75.0,
         "energy_err": 5.0,
@@ -12515,7 +12472,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 80.0,
         "energy_err": 0.0,
@@ -12927,7 +12883,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 85.0,
         "energy_err": 5.0,
@@ -13032,7 +12987,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 95.0,
         "energy_err": 5.0,
@@ -13137,7 +13091,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 96.0,
         "energy_err": 0.5,
@@ -13409,7 +13362,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 107.5,
         "energy_err": 7.5,
@@ -13514,7 +13466,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 121.0,
         "energy_err": 0.0,
@@ -14010,7 +13961,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 127.5,
         "energy_err": 12.5,
@@ -14115,7 +14065,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 155.0,
         "energy_err": 15.0,
@@ -14220,7 +14169,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 160.0,
         "energy_err": 0.0,
@@ -14540,7 +14488,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 160.0,
         "energy_err": 0.0,
@@ -15018,7 +14965,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 182.0,
         "energy_err": 0.0,
@@ -15381,7 +15327,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 185.0,
         "energy_err": 15.0,
@@ -15480,7 +15425,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 185.0,
         "energy_err": 0.1,

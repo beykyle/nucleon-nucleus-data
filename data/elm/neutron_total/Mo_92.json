@@ -1,6 +1,5 @@
 [
     {
-        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "10277002",
         "source": "P.Lambropoulos, P.Guenther, et al., Nuclear Physics, Section A 201, 1 (1973);  Data taken from the EXFOR database, file EXFOR 10277001 dated 197301, retrieved from the IAEA Nuclear Data Services website.",
@@ -43,7 +42,7 @@
                 "thickness_atoms_per_b": 0.1146,
                 "tau_assumed": null,
                 "sign": "transmission data are biased low by the shielding; carried as a zero-mean 1-sigma mode of this size",
-                "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; elm_integral section F"
+                "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; decisions section F"
             }
         ],
         "composition": {
@@ -116,7 +115,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "10524006",
         "source": "A.B.Smith, P.Guenther, et al., Nuclear Physics, Section A 244, 213 (1975); Report other than progress report: ANL-NDM-7  (1974);  Data taken from the EXFOR database, file EXFOR 10524001 dated 197506, retrieved from the IAEA Nuclear Data Services website.",
@@ -156,7 +154,7 @@
                 "thickness_atoms_per_b": null,
                 "tau_assumed": 0.6931471805599453,
                 "sign": "transmission data are biased low by the shielding; carried as a zero-mean 1-sigma mode of this size",
-                "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; elm_integral section F"
+                "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; decisions section F"
             }
         ],
         "composition": {
@@ -228,7 +226,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "40617002",
         "source": "M.V.Pasechnik, M.B.Fedorov, et al., 5.All Union Conf.on Neutron Phys.,Kiev,15-19 Sep 1980 1, 304 (1980); Report other than progress report: INDC(CCP)-169 (1), 304 (1980);  Data taken from the EXFOR database, file EXFOR 40617001 dated 1980, retrieved from the IAEA Nuclear Data Services website.",
@@ -269,7 +266,7 @@
                 "thickness_atoms_per_b": null,
                 "tau_assumed": 0.6931471805599453,
                 "sign": "transmission data are biased low by the shielding; carried as a zero-mean 1-sigma mode of this size",
-                "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; elm_integral section F"
+                "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; decisions section F"
             }
         ],
         "composition": {

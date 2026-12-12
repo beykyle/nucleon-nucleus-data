@@ -1,6 +1,5 @@
 [
     {
-        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "13742002",
         "source": "P.E.Koehler, R.R.Winters, et al., Physical Review, Part C, Nuclear Physics 62, 055803 (2000); Physical Review, Part C, Nuclear Physics 63, 049901 (2001);  Data taken from the EXFOR database, file EXFOR 13742001 dated 200011, retrieved from the IAEA Nuclear Data Services website.",
@@ -40,7 +39,7 @@
                 "thickness_atoms_per_b": 0.0543,
                 "tau_assumed": null,
                 "sign": "transmission data are biased low by the shielding; carried as a zero-mean 1-sigma mode of this size",
-                "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; elm_integral section F"
+                "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; decisions section F"
             }
         ],
         "composition": {

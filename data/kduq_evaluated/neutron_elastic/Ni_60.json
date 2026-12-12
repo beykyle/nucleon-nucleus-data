@@ -1,6 +1,5 @@
 [
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 4.34,
         "energy_err": 0.035,
@@ -95,7 +94,6 @@
         ]
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 4.92,
         "energy_err": 0.03,
@@ -190,7 +188,6 @@
         ]
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 6.44,
         "energy_err": 0.035,
@@ -275,7 +272,6 @@
         ]
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 7.54,
         "energy_err": 0.03,
@@ -369,7 +365,6 @@
         ]
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 7.904,
         "energy_err": 0.19,
@@ -479,17 +474,16 @@
         "projectile": "neutron",
         "target": "Ni-60",
         "notes": [
-            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES)",
+            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES)",
             "derived from the kduq corpus"
         ],
-        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, As 12930002. [EXFOR text; 10.1016/0375-9474(85)90124-1]",
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, As 12930002. [EXFOR text; 10.1016/0375-9474(85)90124-1]",
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [60, 28], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 8.56,
         "energy_err": 0.025,
@@ -571,7 +565,6 @@
         ]
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 9.958,
         "energy_err": 0.14,
@@ -657,17 +650,16 @@
         "projectile": "neutron",
         "target": "Ni-60",
         "notes": [
-            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES)",
+            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES)",
             "derived from the kduq corpus"
         ],
-        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, As 12930002. [EXFOR text; 10.1016/0375-9474(85)90124-1]",
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, As 12930002. [EXFOR text; 10.1016/0375-9474(85)90124-1]",
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [60, 28], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 11.952,
         "energy_err": 0.12,
@@ -771,17 +763,16 @@
         "projectile": "neutron",
         "target": "Ni-60",
         "notes": [
-            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES)",
+            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES)",
             "derived from the kduq corpus"
         ],
-        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, As 12930002. [EXFOR text; 10.1016/0375-9474(85)90124-1]",
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, As 12930002. [EXFOR text; 10.1016/0375-9474(85)90124-1]",
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [60, 28], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 13.941,
         "energy_err": 0.1,
@@ -888,17 +879,16 @@
         "projectile": "neutron",
         "target": "Ni-60",
         "notes": [
-            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES)",
+            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES)",
             "derived from the kduq corpus"
         ],
-        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, As 12930002. [EXFOR text; 10.1016/0375-9474(85)90124-1]",
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, As 12930002. [EXFOR text; 10.1016/0375-9474(85)90124-1]",
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [60, 28], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 24.0,
         "energy_err": 0.0,

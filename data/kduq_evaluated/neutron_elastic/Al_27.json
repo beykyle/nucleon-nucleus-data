@@ -1,6 +1,5 @@
 [
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 3.2,
         "energy_err": 0.05,
@@ -70,7 +69,6 @@
         ]
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 5.44,
         "energy_err": 0.085,
@@ -168,7 +166,6 @@
         ]
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 6.44,
         "energy_err": 0.065,
@@ -284,7 +281,6 @@
         ]
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 7.54,
         "energy_err": 0.02,
@@ -373,7 +369,6 @@
         ]
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 8.56,
         "energy_err": 0.04,
@@ -462,7 +457,6 @@
         ]
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 10.873,
         "energy_err": 0.0,
@@ -580,7 +574,6 @@
         ]
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 13.883,
         "energy_err": 0.0,
@@ -695,7 +688,6 @@
         ]
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 16.883,
         "energy_err": 0.0,
@@ -810,7 +802,6 @@
         ]
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 18.0,
         "energy_err": 0.0,
@@ -910,7 +901,6 @@
         ]
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 20.0,
         "energy_err": 0.0,
@@ -1058,7 +1048,6 @@
         ]
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 22.0,
         "energy_err": 0.0,
@@ -1176,7 +1165,6 @@
         ]
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 25.0,
         "energy_err": 0.0,
@@ -1309,7 +1297,6 @@
         ]
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 26.0,
         "energy_err": 0.0,
@@ -1418,7 +1405,6 @@
         ]
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 84.0,
         "energy_err": 4.0,
@@ -1483,7 +1469,6 @@
         ]
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 96.0,
         "energy_err": 2.5,
@@ -1532,7 +1517,6 @@
         ]
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 136.0,
         "energy_err": 2.0,
@@ -1591,10 +1575,10 @@
         "projectile": "neutron",
         "target": "Al-27",
         "notes": [
-            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES)",
+            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES)",
             "derived from the kduq corpus"
         ],
-        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (Phil. Mag. 1,1003) no statement; cosines invert to round lab 15,12.5,10,8,7,6,5,4 (10/12). [EXFOR text]",
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (Phil. Mag. 1,1003) no statement; cosines invert to round lab 15,12.5,10,8,7,6,5,4 (10/12). [EXFOR text]",
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [27, 13], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}

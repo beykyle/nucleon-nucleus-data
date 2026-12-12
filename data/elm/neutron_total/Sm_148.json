@@ -1,6 +1,5 @@
 [
     {
-        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "10615002",
         "source": "R.E.Shamu, E.M.Bernstein, et al., Physical Review, Part C, Nuclear Physics 22, 1857 (1980); Physics Letters,Section B 61, 29 (1976); Bulletin of the American Physical Society 19, 103(KF5) (1974); Private communication: Shamu  (1976);  Data taken from the EXFOR database, file EXFOR 10615001 dated 198011, retrieved from the IAEA Nuclear Data Services website.",
@@ -41,7 +40,7 @@
                 "thickness_atoms_per_b": null,
                 "tau_assumed": 0.6931471805599453,
                 "sign": "transmission data are biased low by the shielding; carried as a zero-mean 1-sigma mode of this size",
-                "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; elm_integral section F"
+                "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; decisions section F"
             }
         ],
         "composition": {
@@ -110,7 +109,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "40302010",
         "source": "A.N.Dyumin, A.I.Egorov, et al., Bull.Russian Academy of Sciences - Physics 37, (5), 91 (1973); Izv. Rossiiskoi Akademii Nauk, Ser.Fiz. 37, (5), 1019 (1973);  Data taken from the EXFOR database, file EXFOR 40302001 dated 1973, retrieved from the IAEA Nuclear Data Services website.",

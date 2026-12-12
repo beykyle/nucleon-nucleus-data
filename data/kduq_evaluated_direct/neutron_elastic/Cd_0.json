@@ -1,6 +1,5 @@
 [
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 2.25,
         "energy_err": 0.0,
@@ -113,7 +112,6 @@
         ]
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 2.85,
         "energy_err": 0.0,
@@ -226,7 +224,6 @@
         ]
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 3.4,
         "energy_err": 0.0,
@@ -409,7 +406,6 @@
         ]
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 4.0,
         "energy_err": 0.0,
@@ -592,7 +588,6 @@
         ]
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 5.0,
         "energy_err": 0.0,
@@ -874,7 +869,6 @@
         ]
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 5.5,
         "energy_err": 0.0,
@@ -1156,7 +1150,6 @@
         ]
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 5.9,
         "energy_err": 0.0,
@@ -1438,7 +1431,6 @@
         ]
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 6.5,
         "energy_err": 0.0,
@@ -1720,7 +1712,6 @@
         ]
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 7.14,
         "energy_err": 0.0,
@@ -2002,7 +1993,6 @@
         ]
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 7.5,
         "energy_err": 0.0,
@@ -2493,7 +2483,6 @@
         ]
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 8.08,
         "energy_err": 0.0,
@@ -2745,7 +2734,6 @@
         ]
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 14.6,
         "energy_err": 0.05,
@@ -2959,11 +2947,11 @@
         "projectile": "neutron",
         "target": "Cd-0",
         "notes": [
-            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES)",
+            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES)",
             "derived from the kduq corpus",
             "derived from the kduq_evaluated corpus"
         ],
-        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR no statement. COS-CM column gives round angles 7.99,10.00,15.01,20.00,25.00,30.00 (26/26 within 0.06 deg of 0.5-deg grid); CM images of round lab angles would be offset by 0.1-0.3 deg for Cd. Angles look LAB coded COS-CM. [EXFOR text; NP15,155 (10.1016/0029-5582(60)90294-7) not obtained]",
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR no statement. COS-CM column gives round angles 7.99,10.00,15.01,20.00,25.00,30.00 (26/26 within 0.06 deg of 0.5-deg grid); CM images of round lab angles would be offset by 0.1-0.3 deg for Cd. Angles look LAB coded COS-CM. [EXFOR text; NP15,155 (10.1016/0029-5582(60)90294-7) not obtained]",
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 48], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
@@ -2971,7 +2959,6 @@
         ]
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 96.0,
         "energy_err": 2.5,

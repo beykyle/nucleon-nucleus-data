@@ -1,6 +1,5 @@
 [
     {
-        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "C1211002",
         "source": "R.Goloskie, K.Strauch, Nuclear Physics 29, 474 (1962);  Data taken from the EXFOR database, file EXFOR C1211001 dated 1962, retrieved from the IAEA Nuclear Data Services website.",
@@ -81,7 +80,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "C1215002",
         "source": "M.Q.Makino, C.N.Waddell, et al., Nuclear Physics 68, 378 (1965);  Data taken from the EXFOR database, file EXFOR C1215001 dated 1965, retrieved from the IAEA Nuclear Data Services website.",
@@ -160,7 +158,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "C1862002",
         "source": "I.Slaus, D.J.Margaziotis, et al., Physical Review, Part C, Nuclear Physics 12, 1093 (1975);  Data taken from the EXFOR database, file EXFOR C1862001 dated 1975, retrieved from the IAEA Nuclear Data Services website.",
@@ -242,7 +239,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "C1862002",
         "source": "I.Slaus, D.J.Margaziotis, et al., Physical Review, Part C, Nuclear Physics 12, 1093 (1975);  Data taken from the EXFOR database, file EXFOR C1862001 dated 1975, retrieved from the IAEA Nuclear Data Services website.",
@@ -326,7 +322,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "D0356002",
         "source": "A.Auce, A.Ingemarsson, et al., Physical Review, Part C, Nuclear Physics 71, 064606 (2005); Conf.on Nucl.Data for Sci.and Techn., Santa Fe 2004 1, 846 (2004);  Data taken from the EXFOR database, file EXFOR D0356001 dated 2005, retrieved from the IAEA Nuclear Data Services website.",
@@ -409,7 +404,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "D0533004",
         "source": "A.Johansson, U.Svanberg, et al., Arkiv foer Fysik 19, 527 (1961);  Data taken from the EXFOR database, file EXFOR D0533001 dated 1961, retrieved from the IAEA Nuclear Data Services website.",
@@ -485,7 +479,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "D0536002",
         "source": "R.A.Giles, E.J.Burge, Nuclear Physics 50, 327 (1964); Thesis or dissertation: Giles  (1962);  Data taken from the EXFOR database, file EXFOR D0536001 dated 1964, retrieved from the IAEA Nuclear Data Services website.",
@@ -562,7 +555,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "O0213003",
         "source": "P.U.Renberg, D.F.Measday, et al., Nuclear Physics, Section A 183, 81 (1972);  Data taken from the EXFOR database, file EXFOR O0213001 dated 72, retrieved from the IAEA Nuclear Data Services website.",
@@ -618,7 +610,7 @@
         "chain": [
             {"op": "read", "reason": "per-point = ERR-T (total)", "source": "integral_set", "args": {"sector": "proton_reaction", "pointer": "", "nucleus": [12, 6], "reaction": "P,NON", "raw": false}},
             {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
-            {"op": "window", "reason": "the curated energy range (elm_integral.E_MAX)", "hi": 300.0, "removed": "0-5"}
+            {"op": "window", "reason": "the curated energy range (decisions.E_MAX)", "hi": 300.0, "removed": "0-5"}
         ],
         "evaluations": ["elm-evaluation v1"],
         "curation": {
@@ -640,7 +632,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "O0247008",
         "source": "A.E.Taylor, E.Wood, Nuclear Physics 25, 642 (1961);  Data taken from the EXFOR database, file EXFOR O0247001 dated 61, retrieved from the IAEA Nuclear Data Services website.",
@@ -725,7 +716,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "O0325004",
         "source": "W.F.Mcgill, R.E.Carlson, et al., Physical Review, Part C, Nuclear Physics 10, 2237 (1974);  Data taken from the EXFOR database, file EXFOR O0325001 dated 1974, retrieved from the IAEA Nuclear Data Services website.",
@@ -809,7 +799,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "O0340003",
         "source": "P.Kirkby, W.T.Link, Canadian Journal of Physics 44, 1847 (1966);  Data taken from the EXFOR database, file EXFOR O0340001 dated 66, retrieved from the IAEA Nuclear Data Services website.",
@@ -891,7 +880,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "O0341002",
         "source": "J.F.Dicello, G.Igo, Physical Review, Part C, Nuclear Physics 2, 488 (1970);  Data taken from the EXFOR database, file EXFOR O0341001 dated 70, retrieved from the IAEA Nuclear Data Services website.",
@@ -972,7 +960,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "O0368002",
         "source": "R.E.Pollock, G.Schrank, Physical Review 140, B575 (1965);  Data taken from the EXFOR database, file EXFOR O0368001 dated 1965, retrieved from the IAEA Nuclear Data Services website.",
@@ -1053,7 +1040,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "O0369002",
         "source": "M.Q.Makino, C.N.Waddell, et al., Nuclear Physics 50, 145 (1964);  Data taken from the EXFOR database, file EXFOR O0369001 dated 64, retrieved from the IAEA Nuclear Data Services website.",
@@ -1134,7 +1120,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "O0475002",
         "source": "V.Meyer, R.M.Eisberg, et al., Physical Review 117, 1334 (1960);  Data taken from the EXFOR database, file EXFOR O0475001 dated 1960, retrieved from the IAEA Nuclear Data Services website.",
@@ -1217,7 +1202,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "O0579003",
         "source": "A.Ingemarsson, J.Nyberg, et al., Nuclear Physics, Section A 653, 341 (1999);  Data taken from the EXFOR database, file EXFOR O0579001 dated 1999, retrieved from the IAEA Nuclear Data Services website.",
@@ -1295,7 +1279,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "O0732002",
         "source": "T.J.Gooding, Nuclear Physics 12, 241 (1959); Nucl. Phys. Congress, Paris 1958 , 420 (1958);  Data taken from the EXFOR database, file EXFOR O0732001 dated 1959, retrieved from the IAEA Nuclear Data Services website.",
@@ -1378,7 +1361,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "O0741003",
         "source": "B.D.Wilkins, G.Igo, Physical Review 129, 2198 (1963);  Data taken from the EXFOR database, file EXFOR O0741001 dated 1963, retrieved from the IAEA Nuclear Data Services website.",
@@ -1462,7 +1444,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "O1946002",
         "source": "E.J.Burge, Nuclear Physics 13, 511 (1959);  Data taken from the EXFOR database, file EXFOR O1946001 dated 1959, retrieved from the IAEA Nuclear Data Services website.",
@@ -1545,7 +1526,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "O1947002",
         "source": "J.M.Cassels, J.D.Lawson, Proc.Physical Society (London), Section A 67, 125 (1954);  Data taken from the EXFOR database, file EXFOR O1947001 dated 1954, retrieved from the IAEA Nuclear Data Services website.",

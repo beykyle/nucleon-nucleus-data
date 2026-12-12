@@ -1,6 +1,5 @@
 [
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 0.5,
         "energy_err": 0.0,
@@ -125,9 +124,9 @@
         "projectile": "neutron",
         "target": "Pb-206",
         "notes": [
-            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES)"
+            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES)"
         ],
-        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS, private comm. Day) no frame statement. Cosines 0.93784 -> 20.31,30.41,40.50,...,90.52 deg: offset from round lab grows ~sin(theta) but 2-3x larger than the Pb kinematic shift, so neither lab nor a correct CM conversion. [EXFOR text]",
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS, private comm. Day) no frame statement. Cosines 0.93784 -> 20.31,30.41,40.50,...,90.52 deg: offset from round lab grows ~sin(theta) but 2-3x larger than the Pb kinematic shift, so neither lab nor a correct CM conversion. [EXFOR text]",
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [206, 82], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-33", "before": [0.008674, 0.008532000000000001, 0.007282, 0.007403999999999999, 0.006246000000000001, 0.006259, 0.0063739999999999995, 0.00618, 0.0062050000000000004, 0.00588, 0.005104, 0.00521, 0.004289, 0.0043560000000000005, 0.0038430000000000005, 0.0038360000000000004, 0.0034920000000000003, 0.0036360000000000003, 0.003538, 0.003558, 0.003543, 0.0034920000000000003, 0.0035110000000000002, 0.0035610000000000004, 0.003727, 0.0037280000000000004, 0.0037789999999999994, 0.003725, 0.003921, 0.003944, 0.003923, 0.003976, 0.00418, 0.004201]}
@@ -151,12 +150,11 @@
                 "energy_band_majority": "0-10"
             },
             "flags": [
-                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS, private comm. Day) no frame statement. Cosines 0.93784 -> 20.31,30.41,40.50,...,90.52 deg: offset from round lab grows ~sin(theta) but 2-3x larger than the Pb kinematic shift, so neither lab nor a correct CM conversion. [EXFOR text]"
+                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS, private comm. Day) no frame statement. Cosines 0.93784 -> 20.31,30.41,40.50,...,90.52 deg: offset from round lab grows ~sin(theta) but 2-3x larger than the Pb kinematic shift, so neither lab nor a correct CM conversion. [EXFOR text]"
             ]
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 1.0,
         "energy_err": 0.08,
@@ -206,9 +204,9 @@
         "projectile": "neutron",
         "target": "Pb-206",
         "notes": [
-            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES)"
+            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES)"
         ],
-        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, Paper: measurements \"at 15 deg intervals for angles from 30 to 150 deg\", plotted vs \"cos theta\" (frame not stated). 2-decimal cosines (0.86,0.70,0.50,...) fit CM of 30,45,60 lab slightly better than lab (0.87,0.71), not conclusive; Jacobian ~1% for A=206. [11637_PR93_1062.pdf]",
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, Paper: measurements \"at 15 deg intervals for angles from 30 to 150 deg\", plotted vs \"cos theta\" (frame not stated). 2-decimal cosines (0.86,0.70,0.50,...) fit CM of 30,45,60 lab slightly better than lab (0.87,0.71), not conclusive; Jacobian ~1% for A=206. [11637_PR93_1062.pdf]",
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [206, 82], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
@@ -232,12 +230,11 @@
                 "energy_band_majority": "0-10"
             },
             "flags": [
-                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, Paper: measurements \"at 15 deg intervals for angles from 30 to 150 deg\", plotted vs \"cos theta\" (frame not stated). 2-decimal cosines (0.86,0.70,0.50,...) fit CM of 30,45,60 lab slightly better than lab (0.87,0.71), not conclusive; Jacobian ~1% for A=206. [11637_PR93_1062.pdf]"
+                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, Paper: measurements \"at 15 deg intervals for angles from 30 to 150 deg\", plotted vs \"cos theta\" (frame not stated). 2-decimal cosines (0.86,0.70,0.50,...) fit CM of 30,45,60 lab slightly better than lab (0.87,0.71), not conclusive; Jacobian ~1% for A=206. [11637_PR93_1062.pdf]"
             ]
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 1.0,
         "energy_err": 0.0,
@@ -308,9 +305,9 @@
         "projectile": "neutron",
         "target": "Pb-206",
         "notes": [
-            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES)"
+            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES)"
         ],
-        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS, private comm. Day) no frame statement. Cosines 0.93784 -> 20.31,30.41,40.50,...,90.52 deg: offset from round lab grows ~sin(theta) but 2-3x larger than the Pb kinematic shift, so neither lab nor a correct CM conversion. [EXFOR text]",
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS, private comm. Day) no frame statement. Cosines 0.93784 -> 20.31,30.41,40.50,...,90.52 deg: offset from round lab grows ~sin(theta) but 2-3x larger than the Pb kinematic shift, so neither lab nor a correct CM conversion. [EXFOR text]",
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [206, 82], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-15", "before": [0.0114, 0.0086, 0.005798, 0.00368, 0.0023769999999999998, 0.002034, 0.002247, 0.0027600000000000003, 0.002811, 0.003237, 0.003331, 0.0031090000000000002, 0.002696, 0.002349, 0.002227, 0.0022080000000000003]}
@@ -334,12 +331,11 @@
                 "energy_band_majority": "0-10"
             },
             "flags": [
-                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS, private comm. Day) no frame statement. Cosines 0.93784 -> 20.31,30.41,40.50,...,90.52 deg: offset from round lab grows ~sin(theta) but 2-3x larger than the Pb kinematic shift, so neither lab nor a correct CM conversion. [EXFOR text]"
+                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS, private comm. Day) no frame statement. Cosines 0.93784 -> 20.31,30.41,40.50,...,90.52 deg: offset from round lab grows ~sin(theta) but 2-3x larger than the Pb kinematic shift, so neither lab nor a correct CM conversion. [EXFOR text]"
             ]
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 2.5,
         "energy_err": 0.0,
@@ -428,9 +424,9 @@
         "projectile": "neutron",
         "target": "Pb-206",
         "notes": [
-            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES)"
+            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES)"
         ],
-        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS, private comm. Day) no frame statement. Cosines 0.93784 -> 20.31,30.41,40.50,...,90.52 deg: offset from round lab grows ~sin(theta) but 2-3x larger than the Pb kinematic shift, so neither lab nor a correct CM conversion. [EXFOR text]",
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS, private comm. Day) no frame statement. Cosines 0.93784 -> 20.31,30.41,40.50,...,90.52 deg: offset from round lab grows ~sin(theta) but 2-3x larger than the Pb kinematic shift, so neither lab nor a correct CM conversion. [EXFOR text]",
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [206, 82], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-21", "before": [0.02598, 0.02052, 0.01489, 0.010010000000000002, 0.006373, 0.006306000000000001, 0.00404, 0.002148, 0.0008100000000000001, 0.001007, 0.001323, 0.0015580000000000001, 0.002117, 0.002087, 0.0023669999999999997, 0.0024690000000000003, 0.0018530000000000003, 0.00111, 0.000803, 0.0006420000000000001, 0.001144, 0.001696]}
@@ -454,12 +450,11 @@
                 "energy_band_majority": "0-10"
             },
             "flags": [
-                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS, private comm. Day) no frame statement. Cosines 0.93784 -> 20.31,30.41,40.50,...,90.52 deg: offset from round lab grows ~sin(theta) but 2-3x larger than the Pb kinematic shift, so neither lab nor a correct CM conversion. [EXFOR text]"
+                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS, private comm. Day) no frame statement. Cosines 0.93784 -> 20.31,30.41,40.50,...,90.52 deg: offset from round lab grows ~sin(theta) but 2-3x larger than the Pb kinematic shift, so neither lab nor a correct CM conversion. [EXFOR text]"
             ]
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 2.53,
         "energy_err": 0.036,
@@ -561,7 +556,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 4.21,
         "energy_err": 0.05,
@@ -651,7 +645,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 4.6,
         "energy_err": 0.054,
@@ -752,7 +745,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 8.0,
         "energy_err": 0.114,
@@ -875,7 +867,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 8.05,
         "energy_err": 0.045,
@@ -955,9 +946,9 @@
         "projectile": "neutron",
         "target": "Pb-206",
         "notes": [
-            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES)"
+            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES)"
         ],
-        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR no frame statement; cosines invert to exactly round lab angles 160,150,140,...(19/19), so angles are CM-converted. AE-430 report not obtained. [EXFOR text]",
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR no frame statement; cosines invert to exactly round lab angles 160,150,140,...(19/19), so angles are CM-converted. AE-430 report not obtained. [EXFOR text]",
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [206, 82], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
@@ -981,12 +972,11 @@
                 "energy_band_majority": "0-10"
             },
             "flags": [
-                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR no frame statement; cosines invert to exactly round lab angles 160,150,140,...(19/19), so angles are CM-converted. AE-430 report not obtained. [EXFOR text]"
+                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR no frame statement; cosines invert to exactly round lab angles 160,150,140,...(19/19), so angles are CM-converted. AE-430 report not obtained. [EXFOR text]"
             ]
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 11.01,
         "energy_err": 0.0,
@@ -1140,7 +1130,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 21.6,
         "energy_err": 0.0375,
@@ -1388,7 +1377,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 35.0,
         "energy_err": 0.0,
@@ -1521,7 +1509,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 49.35,
         "energy_err": 0.1,

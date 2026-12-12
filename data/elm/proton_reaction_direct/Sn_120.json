@@ -1,6 +1,5 @@
 [
     {
-        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "C0424006",
         "source": "R.F.Carlson, A.J.Cox, et al., Canadian Journal of Physics 73, 512 (1995);  Data taken from the EXFOR database, file EXFOR C0424001 dated 199508, retrieved from the IAEA Nuclear Data Services website.",
@@ -111,7 +110,7 @@
             "fraction_err": null,
             "source": "EXFOR SAMPLE text",
             "other_elements": "",
-            "note": "corrected to pure 120Sn by the authors (Carlson et al., Can. J. Phys. 73, 512 (1995) (paper not obtained): EXFOR C0424001 CORRECTION 'Corrected for ... isotopic impurities'): no composition weights (elm_integral.AUTHOR_CORRECTED)",
+            "note": "corrected to pure 120Sn by the authors (Carlson et al., Can. J. Phys. 73, 512 (1995) (paper not obtained): EXFOR C0424001 CORRECTION 'Corrected for ... isotopic impurities'): no composition weights (decisions.AUTHOR_CORRECTED)",
             "composition_corrected_by_authors": {
                 "quote": "Corrected for ... isotopic impurities",
                 "source": "Carlson et al., Can. J. Phys. 73, 512 (1995) (paper not obtained): EXFOR C0424001 CORRECTION 'Corrected for ... isotopic impurities'",
@@ -167,7 +166,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "C1217022",
         "source": "J.F.Dicello, G.J.Igo, et al., Physical Review 157, 1001 (1967); Physics Letters 23, 685 (1966);  Data taken from the EXFOR database, file EXFOR C1217001 dated 1967, retrieved from the IAEA Nuclear Data Services website.",
@@ -224,7 +222,7 @@
             "fraction_err": null,
             "source": "EXFOR C1217001: 'Data corrected for samples impurities' (Ingemarsson-type correction to the pure isotope; enrichment itself not stated): read as isotopic",
             "other_elements": "",
-            "note": "corrected to pure 120Sn by the authors (Dicello & Igo, PR 157, 1001 (1967), p. 1013: '(sigma_R)corr, which is the value of (sigma_R)av corrected for isotope impurities in the targets' (EXFOR C1217001: 'Data corrected for samples impurities')): no composition weights (elm_integral.AUTHOR_CORRECTED)",
+            "note": "corrected to pure 120Sn by the authors (Dicello & Igo, PR 157, 1001 (1967), p. 1013: '(sigma_R)corr, which is the value of (sigma_R)av corrected for isotope impurities in the targets' (EXFOR C1217001: 'Data corrected for samples impurities')): no composition weights (decisions.AUTHOR_CORRECTED)",
             "composition_corrected_by_authors": {
                 "quote": "(sigma_R)corr ... corrected for isotope impurities in the targets",
                 "source": "Dicello & Igo, PR 157, 1001 (1967), p. 1013: '(sigma_R)corr, which is the value of (sigma_R)av corrected for isotope impurities in the targets' (EXFOR C1217001: 'Data corrected for samples impurities')",
@@ -277,7 +275,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "O0081005",
         "source": "J.J.H.Menet, E.E.Gross, et al., Physical Review, Part C, Nuclear Physics 4, 1114 (1971);  Data taken from the EXFOR database, file EXFOR O0081001 dated 1971, retrieved from the IAEA Nuclear Data Services website.",
@@ -347,7 +344,7 @@
             "source": "EXFOR O0081001: 'All the targets were isotopically enriched to at least 90%' (Menet et al., PRC 4, 1114 (1971))",
             "other_elements": "",
             "lower_bound": 0.9,
-            "note": "120Sn at least 90% (elm_integral.ENRICHMENT)",
+            "note": "120Sn at least 90% (decisions.ENRICHMENT)",
             "composition_corrected_by_authors": null
         },
         "digitized": false,
@@ -387,7 +384,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "O0150007",
         "source": "J.F.Turner, B.W.Ridley, et al., Nuclear Physics 58, 509 (1964);  Data taken from the EXFOR database, file EXFOR O0150001 dated 64, retrieved from the IAEA Nuclear Data Services website.",
@@ -451,7 +447,7 @@
                 "action": "not_reviewed",
                 "source": ""
             },
-            "note": "EXFOR codes 120Sn and states no composition (natural abundance 0.3258); not in elm_integral.ISOTOPE_CODED: unknown until its paper is read",
+            "note": "EXFOR codes 120Sn and states no composition (natural abundance 0.3258); not in decisions.ISOTOPE_CODED: unknown until its paper is read",
             "composition_corrected_by_authors": null
         },
         "digitized": false,
@@ -495,7 +491,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "O0579012",
         "source": "A.Ingemarsson, J.Nyberg, et al., Nuclear Physics, Section A 653, 341 (1999);  Data taken from the EXFOR database, file EXFOR O0579001 dated 1999, retrieved from the IAEA Nuclear Data Services website.",
@@ -595,7 +590,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "O0743010",
         "source": "J.J.Menet, E.E.Gross, et al., Physical Review Letters 22, 1128 (1969);  Data taken from the EXFOR database, file EXFOR O0743001 dated 1969, retrieved from the IAEA Nuclear Data Services website.",
@@ -653,7 +647,7 @@
             "source": "EXFOR O0743001: 'All Targets were Enriched To at Least 90%'",
             "other_elements": "",
             "lower_bound": 0.9,
-            "note": "120Sn at least 90% (elm_integral.ENRICHMENT)",
+            "note": "120Sn at least 90% (decisions.ENRICHMENT)",
             "composition_corrected_by_authors": null
         },
         "digitized": false,

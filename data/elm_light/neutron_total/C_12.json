@@ -1,6 +1,5 @@
 [
     {
-        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "10884005",
         "source": "G.F.Auchampaugh, S.Plattard, et al., Nuclear Science and Engineering 69, 30 (1979); Private communication: Auchampaugh  (1979);  Data taken from the EXFOR database, file EXFOR 10884001 dated 1979, retrieved from the IAEA Nuclear Data Services website.",
@@ -46,7 +45,7 @@
                 "thickness_atoms_per_b": 0.3883,
                 "tau_assumed": null,
                 "sign": "transmission data are biased low by the shielding; carried as a zero-mean 1-sigma mode of this size",
-                "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; elm_integral section F"
+                "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; decisions section F"
             }
         ],
         "composition": {
@@ -57,7 +56,7 @@
             "fraction_err": null,
             "source": "EXFOR SAMPLE (ENR= codes)",
             "other_elements": "compound or chemical sample ('Powder' in EXFOR SAMPLE); the other elements' contribution as subtracted by the authors",
-            "note": "corrected to pure 12C by the authors (Auchampaugh et al. 1979, EXFOR 10884005 CORRECTION): no composition weights (elm_integral.AUTHOR_CORRECTED)",
+            "note": "corrected to pure 12C by the authors (Auchampaugh et al. 1979, EXFOR 10884005 CORRECTION): no composition weights (decisions.AUTHOR_CORRECTED)",
             "composition_corrected_by_authors": {
                 "quote": "Corrected for minor isotopic impurities in sample",
                 "source": "Auchampaugh et al. 1979, EXFOR 10884005 CORRECTION",

@@ -1,6 +1,5 @@
 [
     {
-        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "O0081002",
         "source": "J.J.H.Menet, E.E.Gross, et al., Physical Review, Part C, Nuclear Physics 4, 1114 (1971);  Data taken from the EXFOR database, file EXFOR O0081001 dated 1971, retrieved from the IAEA Nuclear Data Services website.",
@@ -76,7 +75,7 @@
             "source": "EXFOR O0081001: 'All the targets were isotopically enriched to at least 90%' (Menet et al., PRC 4, 1114 (1971))",
             "other_elements": "",
             "lower_bound": 0.9,
-            "note": "12C at least 90% (elm_integral.ENRICHMENT)",
+            "note": "12C at least 90% (decisions.ENRICHMENT)",
             "composition_corrected_by_authors": null
         },
         "digitized": false,
@@ -118,7 +117,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "O0743002",
         "source": "J.J.Menet, E.E.Gross, et al., Physical Review Letters 22, 1128 (1969);  Data taken from the EXFOR database, file EXFOR O0743001 dated 1969, retrieved from the IAEA Nuclear Data Services website.",
@@ -176,7 +174,7 @@
             "source": "EXFOR O0743001: 'All Targets were Enriched To at Least 90%'",
             "other_elements": "",
             "lower_bound": 0.9,
-            "note": "12C at least 90% (elm_integral.ENRICHMENT)",
+            "note": "12C at least 90% (decisions.ENRICHMENT)",
             "composition_corrected_by_authors": null
         },
         "digitized": false,

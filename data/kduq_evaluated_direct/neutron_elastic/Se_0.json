@@ -1,6 +1,5 @@
 [
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 1.0,
         "energy_err": 0.08,
@@ -84,11 +83,11 @@
         "projectile": "neutron",
         "target": "Se-0",
         "notes": [
-            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES)",
+            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES)",
             "derived from the kduq corpus",
             "derived from the kduq_evaluated corpus"
         ],
-        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, As 11637079 (Walt & Barschall, plotted vs cos theta, frame not stated); Se cosines (0.856->31.1 deg) fit neither lab 30 nor its CM image. [11637_PR93_1062.pdf]",
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, As 11637079 (Walt & Barschall, plotted vs cos theta, frame not stated); Se cosines (0.856->31.1 deg) fit neither lab 30 nor its CM image. [11637_PR93_1062.pdf]",
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 34], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
@@ -96,7 +95,6 @@
         ]
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 3.2,
         "energy_err": 0.05,
@@ -214,7 +212,6 @@
         ]
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 3.66,
         "energy_err": 0.2,
@@ -380,7 +377,6 @@
         ]
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 14.1,
         "energy_err": 0.0,

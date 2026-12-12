@@ -1,6 +1,5 @@
 [
     {
-        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "E2794002",
         "source": "T.Moriguchi, R.Kagesawa, et al., Physical Review, Part C, Nuclear Physics 110, 014607 (2024);  Data taken from the EXFOR database, file EXFOR E2794001 dated 2024, retrieved from the IAEA Nuclear Data Services website.",
@@ -62,7 +61,7 @@
         "chain": [
             {"op": "read", "reason": "per-point = ERR-S (+) ERR-SYS", "source": "integral_set", "args": {"sector": "proton_reaction_inverse", "pointer": "", "nucleus": [17, 9], "reaction": "9-F-17,NON", "raw": false}},
             {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
-            {"op": "window", "reason": "the curated energy range (elm_integral.E_MAX)", "hi": 300.0, "removed": "3", "units": "MeV/u"},
+            {"op": "window", "reason": "the curated energy range (decisions.E_MAX)", "hi": 300.0, "removed": "3", "units": "MeV/u"},
             {"op": "frame", "kind": "inverse_to_forward", "target": [17, 9]},
             {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-2", "before": [0.0054451813560247924, 0.0027586228448267442, 0.002193171219946131]}
         ],

@@ -1,6 +1,5 @@
 [
     {
-        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "10047060",
         "source": "D.G.Foster Jr, D.W.Glasgow, Physical Review, Part C, Nuclear Physics 3, 576 (1971);  Data taken from the EXFOR database, file EXFOR 10047001 dated 197102, retrieved from the IAEA Nuclear Data Services website.",
@@ -42,7 +41,7 @@
                 "thickness_atoms_per_b": null,
                 "tau_assumed": 0.6931471805599453,
                 "sign": "transmission data are biased low by the shielding; carried as a zero-mean 1-sigma mode of this size",
-                "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; elm_integral section F"
+                "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; decisions section F"
             }
         ],
         "composition": {
@@ -120,7 +119,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "11039027",
         "source": "R.H.Hildebrand, C.E.Leith, Physical Review 80, 842 (1950);  Data taken from the EXFOR database, file EXFOR 11039001 dated 195012, retrieved from the IAEA Nuclear Data Services website.",
@@ -223,7 +221,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "11121015",
         "source": "J.T.Wells, A.B.Tucker, et al., Physical Review 131, 1644 (1963);  Data taken from the EXFOR database, file EXFOR 11121001 dated 1963, retrieved from the IAEA Nuclear Data Services website.",
@@ -267,7 +264,7 @@
                 "thickness_atoms_per_b": null,
                 "tau_assumed": 0.6931471805599453,
                 "sign": "transmission data are biased low by the shielding; carried as a zero-mean 1-sigma mode of this size",
-                "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; elm_integral section F"
+                "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; decisions section F"
             }
         ],
         "composition": {
@@ -344,7 +341,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "11320005",
         "source": "J.P.Conner, Physical Review 109, 1268 (1958);  Data taken from the EXFOR database, file EXFOR 11320001 dated 1958, retrieved from the IAEA Nuclear Data Services website.",
@@ -449,7 +445,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "11621022",
         "source": "L.D.Vincent, I.L.Morgan, et al., Report other than progress report: WADD-TR-60-217  (1960);  Data taken from the EXFOR database, file EXFOR 11621001 dated 60, retrieved from the IAEA Nuclear Data Services website.",
@@ -553,7 +548,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "12524042",
         "source": "J.H.Coon, E.R.Graves, et al., Physical Review 88, 562 (1952); Report other than progress report: LA-1446  (1952);  Data taken from the EXFOR database, file EXFOR 12524001 dated 1952, retrieved from the IAEA Nuclear Data Services website.",
@@ -658,7 +652,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "20195016",
         "source": "G.Deconninck, A.Gonze, et al., Journal de Physique 22, 652 (1961);  Data taken from the EXFOR database, file EXFOR 20195001 dated 1961, retrieved from the IAEA Nuclear Data Services website.",
@@ -763,7 +756,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "20560004",
         "source": "R.D.Heuer, Thesis or dissertation: Heuer  (1974);  Data taken from the EXFOR database, file EXFOR 20560001 dated 74, retrieved from the IAEA Nuclear Data Services website.",

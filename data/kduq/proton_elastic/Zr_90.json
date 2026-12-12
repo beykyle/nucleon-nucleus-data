@@ -1,6 +1,5 @@
 [
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 14.71,
         "energy_err": 0.0,
@@ -77,9 +76,9 @@
         "projectile": "proton",
         "target": "Zr-90",
         "notes": [
-            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES)"
+            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES)"
         ],
-        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR no statement; angles invert only partly to round lab (7/13). JPSJ 22,1311 not obtained. [EXFOR text; 10.1143/jpsj.22.1311]",
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR no statement; angles invert only partly to round lab (7/13). JPSJ 22,1311 not obtained. [EXFOR text; 10.1143/jpsj.22.1311]",
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [90, 40], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 14.71, "target": [90, 40], "projectile": [1, 1]},
@@ -87,7 +86,6 @@
         ]
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 16.0,
         "energy_err": 0.0,
@@ -207,7 +205,6 @@
         ]
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 18.8,
         "energy_err": 37.5,
@@ -382,7 +379,6 @@
         ]
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 22.5,
         "energy_err": 0.0,
@@ -529,7 +525,6 @@
         ]
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 30.0,
         "energy_err": 0.05,
@@ -610,7 +605,6 @@
         ]
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 40.0,
         "energy_err": 0.0,
@@ -902,7 +896,6 @@
         ]
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 49.35,
         "energy_err": 0.1,
@@ -1048,7 +1041,6 @@
         ]
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 61.4,
         "energy_err": 0.06,
@@ -1221,7 +1213,6 @@
         ]
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 65.0,
         "energy_err": 0.0,
@@ -1331,7 +1322,6 @@
         ]
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 80.0,
         "energy_err": 0.0,
@@ -1543,7 +1533,6 @@
         ]
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 100.4,
         "energy_err": 0.0,
@@ -1677,7 +1666,6 @@
         ]
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 135.0,
         "energy_err": 0.0,
@@ -1976,7 +1964,6 @@
         ]
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 156.0,
         "energy_err": 0.0,
@@ -2090,7 +2077,6 @@
         ]
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 160.0,
         "energy_err": 0.0,

@@ -1,6 +1,5 @@
 [
     {
-        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "10047104",
         "source": "D.G.Foster Jr, D.W.Glasgow, Physical Review, Part C, Nuclear Physics 3, 576 (1971);  Data taken from the EXFOR database, file EXFOR 10047001 dated 197102, retrieved from the IAEA Nuclear Data Services website.",
@@ -42,7 +41,7 @@
                 "thickness_atoms_per_b": null,
                 "tau_assumed": 0.6931471805599453,
                 "sign": "transmission data are biased low by the shielding; carried as a zero-mean 1-sigma mode of this size",
-                "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; elm_integral section F"
+                "source": "thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series Salah 12940004-009 as a check; decisions section F"
             }
         ],
         "composition": {
@@ -117,7 +116,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "11039022",
         "source": "R.H.Hildebrand, C.E.Leith, Physical Review 80, 842 (1950);  Data taken from the EXFOR database, file EXFOR 11039001 dated 195012, retrieved from the IAEA Nuclear Data Services website.",
@@ -217,7 +215,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "11617023",
         "source": "D.W.Kent, S.P.Puri, et al., Physical Review 125, 331 (1962);  Data taken from the EXFOR database, file EXFOR 11617001 dated 62, retrieved from the IAEA Nuclear Data Services website.",
@@ -318,7 +315,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "12524030",
         "source": "J.H.Coon, E.R.Graves, et al., Physical Review 88, 562 (1952); Report other than progress report: LA-1446  (1952);  Data taken from the EXFOR database, file EXFOR 12524001 dated 1952, retrieved from the IAEA Nuclear Data Services website.",
@@ -420,7 +416,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "20223008",
         "source": "P.Kuijper, J.C.Veefkind, et al., Nuclear Physics, Section A 181, 545 (1972); Private communication: Kuijper  (1965); Thesis or dissertation: Kuijper  (1968);  Data taken from the EXFOR database, file EXFOR 20223001 dated 1972, retrieved from the IAEA Nuclear Data Services website.",
@@ -521,7 +516,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "30037008",
         "source": "",
@@ -619,7 +613,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "CS",
         "EXFORAccessionNumber": "30378005",
         "source": "R.M.Ortega, Report other than progress report: INIS-MF-1743  (1975);  Data taken from the EXFOR database, file EXFOR 30378001 dated 197505, retrieved from the IAEA Nuclear Data Services website.",

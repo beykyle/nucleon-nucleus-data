@@ -1,6 +1,5 @@
 [
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 1.175,
         "energy_err": 0.0,
@@ -68,9 +67,9 @@
         "projectile": "neutron",
         "target": "Ca-40",
         "notes": [
-            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES)"
+            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES)"
         ],
-        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (Tables 1,1bis of EANDC(E)-149) no statement; cosines invert to round lab angles (150.70->149.98, 121.20->119.96; 138/202). [EXFOR text]",
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (Tables 1,1bis of EANDC(E)-149) no statement; cosines invert to round lab angles (150.70->149.98, 121.20->119.96; 138/202). [EXFOR text]",
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [40, 20], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
@@ -94,12 +93,11 @@
                 "energy_band_majority": "0-10"
             },
             "flags": [
-                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (Tables 1,1bis of EANDC(E)-149) no statement; cosines invert to round lab angles (150.70->149.98, 121.20->119.96; 138/202). [EXFOR text]"
+                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (Tables 1,1bis of EANDC(E)-149) no statement; cosines invert to round lab angles (150.70->149.98, 121.20->119.96; 138/202). [EXFOR text]"
             ]
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 1.276,
         "energy_err": 0.0,
@@ -167,9 +165,9 @@
         "projectile": "neutron",
         "target": "Ca-40",
         "notes": [
-            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES)"
+            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES)"
         ],
-        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (Tables 1,1bis of EANDC(E)-149) no statement; cosines invert to round lab angles (150.70->149.98, 121.20->119.96; 138/202). [EXFOR text]",
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (Tables 1,1bis of EANDC(E)-149) no statement; cosines invert to round lab angles (150.70->149.98, 121.20->119.96; 138/202). [EXFOR text]",
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [40, 20], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
@@ -193,12 +191,11 @@
                 "energy_band_majority": "0-10"
             },
             "flags": [
-                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (Tables 1,1bis of EANDC(E)-149) no statement; cosines invert to round lab angles (150.70->149.98, 121.20->119.96; 138/202). [EXFOR text]"
+                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (Tables 1,1bis of EANDC(E)-149) no statement; cosines invert to round lab angles (150.70->149.98, 121.20->119.96; 138/202). [EXFOR text]"
             ]
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 1.377,
         "energy_err": 0.0,
@@ -266,9 +263,9 @@
         "projectile": "neutron",
         "target": "Ca-40",
         "notes": [
-            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES)"
+            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES)"
         ],
-        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (Tables 1,1bis of EANDC(E)-149) no statement; cosines invert to round lab angles (150.70->149.98, 121.20->119.96; 138/202). [EXFOR text]",
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (Tables 1,1bis of EANDC(E)-149) no statement; cosines invert to round lab angles (150.70->149.98, 121.20->119.96; 138/202). [EXFOR text]",
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [40, 20], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
@@ -292,12 +289,11 @@
                 "energy_band_majority": "0-10"
             },
             "flags": [
-                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (Tables 1,1bis of EANDC(E)-149) no statement; cosines invert to round lab angles (150.70->149.98, 121.20->119.96; 138/202). [EXFOR text]"
+                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (Tables 1,1bis of EANDC(E)-149) no statement; cosines invert to round lab angles (150.70->149.98, 121.20->119.96; 138/202). [EXFOR text]"
             ]
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 1.579,
         "energy_err": 0.0,
@@ -365,9 +361,9 @@
         "projectile": "neutron",
         "target": "Ca-40",
         "notes": [
-            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES)"
+            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES)"
         ],
-        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (Tables 1,1bis of EANDC(E)-149) no statement; cosines invert to round lab angles (150.70->149.98, 121.20->119.96; 138/202). [EXFOR text]",
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (Tables 1,1bis of EANDC(E)-149) no statement; cosines invert to round lab angles (150.70->149.98, 121.20->119.96; 138/202). [EXFOR text]",
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [40, 20], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
@@ -391,12 +387,11 @@
                 "energy_band_majority": "0-10"
             },
             "flags": [
-                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (Tables 1,1bis of EANDC(E)-149) no statement; cosines invert to round lab angles (150.70->149.98, 121.20->119.96; 138/202). [EXFOR text]"
+                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (Tables 1,1bis of EANDC(E)-149) no statement; cosines invert to round lab angles (150.70->149.98, 121.20->119.96; 138/202). [EXFOR text]"
             ]
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 1.78,
         "energy_err": 0.0,
@@ -464,9 +459,9 @@
         "projectile": "neutron",
         "target": "Ca-40",
         "notes": [
-            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES)"
+            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES)"
         ],
-        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (Tables 1,1bis of EANDC(E)-149) no statement; cosines invert to round lab angles (150.70->149.98, 121.20->119.96; 138/202). [EXFOR text]",
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (Tables 1,1bis of EANDC(E)-149) no statement; cosines invert to round lab angles (150.70->149.98, 121.20->119.96; 138/202). [EXFOR text]",
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [40, 20], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
@@ -490,12 +485,11 @@
                 "energy_band_majority": "0-10"
             },
             "flags": [
-                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (Tables 1,1bis of EANDC(E)-149) no statement; cosines invert to round lab angles (150.70->149.98, 121.20->119.96; 138/202). [EXFOR text]"
+                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (Tables 1,1bis of EANDC(E)-149) no statement; cosines invert to round lab angles (150.70->149.98, 121.20->119.96; 138/202). [EXFOR text]"
             ]
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 1.88,
         "energy_err": 0.0,
@@ -563,9 +557,9 @@
         "projectile": "neutron",
         "target": "Ca-40",
         "notes": [
-            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES)"
+            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES)"
         ],
-        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (Tables 1,1bis of EANDC(E)-149) no statement; cosines invert to round lab angles (150.70->149.98, 121.20->119.96; 138/202). [EXFOR text]",
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (Tables 1,1bis of EANDC(E)-149) no statement; cosines invert to round lab angles (150.70->149.98, 121.20->119.96; 138/202). [EXFOR text]",
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [40, 20], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
@@ -589,12 +583,11 @@
                 "energy_band_majority": "0-10"
             },
             "flags": [
-                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (Tables 1,1bis of EANDC(E)-149) no statement; cosines invert to round lab angles (150.70->149.98, 121.20->119.96; 138/202). [EXFOR text]"
+                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (Tables 1,1bis of EANDC(E)-149) no statement; cosines invert to round lab angles (150.70->149.98, 121.20->119.96; 138/202). [EXFOR text]"
             ]
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 2.08,
         "energy_err": 0.0,
@@ -647,9 +640,9 @@
         "projectile": "neutron",
         "target": "Ca-40",
         "notes": [
-            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES)"
+            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES)"
         ],
-        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (Tables 1,1bis of EANDC(E)-149) no statement; cosines invert to round lab angles (150.70->149.98, 121.20->119.96; 138/202). [EXFOR text]",
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (Tables 1,1bis of EANDC(E)-149) no statement; cosines invert to round lab angles (150.70->149.98, 121.20->119.96; 138/202). [EXFOR text]",
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [40, 20], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
@@ -673,12 +666,11 @@
                 "energy_band_majority": "0-10"
             },
             "flags": [
-                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (Tables 1,1bis of EANDC(E)-149) no statement; cosines invert to round lab angles (150.70->149.98, 121.20->119.96; 138/202). [EXFOR text]"
+                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (Tables 1,1bis of EANDC(E)-149) no statement; cosines invert to round lab angles (150.70->149.98, 121.20->119.96; 138/202). [EXFOR text]"
             ]
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 2.18,
         "energy_err": 0.0,
@@ -746,9 +738,9 @@
         "projectile": "neutron",
         "target": "Ca-40",
         "notes": [
-            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES)"
+            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES)"
         ],
-        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (Tables 1,1bis of EANDC(E)-149) no statement; cosines invert to round lab angles (150.70->149.98, 121.20->119.96; 138/202). [EXFOR text]",
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (Tables 1,1bis of EANDC(E)-149) no statement; cosines invert to round lab angles (150.70->149.98, 121.20->119.96; 138/202). [EXFOR text]",
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [40, 20], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
@@ -772,12 +764,11 @@
                 "energy_band_majority": "0-10"
             },
             "flags": [
-                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (Tables 1,1bis of EANDC(E)-149) no statement; cosines invert to round lab angles (150.70->149.98, 121.20->119.96; 138/202). [EXFOR text]"
+                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (Tables 1,1bis of EANDC(E)-149) no statement; cosines invert to round lab angles (150.70->149.98, 121.20->119.96; 138/202). [EXFOR text]"
             ]
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 2.38,
         "energy_err": 0.0,
@@ -845,9 +836,9 @@
         "projectile": "neutron",
         "target": "Ca-40",
         "notes": [
-            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES)"
+            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES)"
         ],
-        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (Tables 1,1bis of EANDC(E)-149) no statement; cosines invert to round lab angles (150.70->149.98, 121.20->119.96; 138/202). [EXFOR text]",
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (Tables 1,1bis of EANDC(E)-149) no statement; cosines invert to round lab angles (150.70->149.98, 121.20->119.96; 138/202). [EXFOR text]",
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [40, 20], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
@@ -871,12 +862,11 @@
                 "energy_band_majority": "0-10"
             },
             "flags": [
-                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (Tables 1,1bis of EANDC(E)-149) no statement; cosines invert to round lab angles (150.70->149.98, 121.20->119.96; 138/202). [EXFOR text]"
+                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (Tables 1,1bis of EANDC(E)-149) no statement; cosines invert to round lab angles (150.70->149.98, 121.20->119.96; 138/202). [EXFOR text]"
             ]
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 2.45,
         "energy_err": 0.0,
@@ -956,9 +946,9 @@
         "projectile": "neutron",
         "target": "Ca-40",
         "notes": [
-            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES)"
+            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES)"
         ],
-        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (Tables 1,1bis of EANDC(E)-149) no statement; cosines invert to round lab angles (150.70->149.98, 121.20->119.96; 138/202). [EXFOR text]",
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (Tables 1,1bis of EANDC(E)-149) no statement; cosines invert to round lab angles (150.70->149.98, 121.20->119.96; 138/202). [EXFOR text]",
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [40, 20], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
@@ -982,12 +972,11 @@
                 "energy_band_majority": "0-10"
             },
             "flags": [
-                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (Tables 1,1bis of EANDC(E)-149) no statement; cosines invert to round lab angles (150.70->149.98, 121.20->119.96; 138/202). [EXFOR text]"
+                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (Tables 1,1bis of EANDC(E)-149) no statement; cosines invert to round lab angles (150.70->149.98, 121.20->119.96; 138/202). [EXFOR text]"
             ]
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 2.56,
         "energy_err": 0.0,
@@ -1055,9 +1044,9 @@
         "projectile": "neutron",
         "target": "Ca-40",
         "notes": [
-            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES)"
+            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES)"
         ],
-        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (Tables 1,1bis of EANDC(E)-149) no statement; cosines invert to round lab angles (150.70->149.98, 121.20->119.96; 138/202). [EXFOR text]",
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (Tables 1,1bis of EANDC(E)-149) no statement; cosines invert to round lab angles (150.70->149.98, 121.20->119.96; 138/202). [EXFOR text]",
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [40, 20], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
@@ -1081,12 +1070,11 @@
                 "energy_band_majority": "0-10"
             },
             "flags": [
-                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (Tables 1,1bis of EANDC(E)-149) no statement; cosines invert to round lab angles (150.70->149.98, 121.20->119.96; 138/202). [EXFOR text]"
+                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (Tables 1,1bis of EANDC(E)-149) no statement; cosines invert to round lab angles (150.70->149.98, 121.20->119.96; 138/202). [EXFOR text]"
             ]
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 2.71,
         "energy_err": 0.0,
@@ -1166,9 +1154,9 @@
         "projectile": "neutron",
         "target": "Ca-40",
         "notes": [
-            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES)"
+            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES)"
         ],
-        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (Tables 1,1bis of EANDC(E)-149) no statement; cosines invert to round lab angles (150.70->149.98, 121.20->119.96; 138/202). [EXFOR text]",
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (Tables 1,1bis of EANDC(E)-149) no statement; cosines invert to round lab angles (150.70->149.98, 121.20->119.96; 138/202). [EXFOR text]",
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [40, 20], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
@@ -1193,12 +1181,11 @@
                 "energy_band_majority": "0-10"
             },
             "flags": [
-                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (Tables 1,1bis of EANDC(E)-149) no statement; cosines invert to round lab angles (150.70->149.98, 121.20->119.96; 138/202). [EXFOR text]"
+                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (Tables 1,1bis of EANDC(E)-149) no statement; cosines invert to round lab angles (150.70->149.98, 121.20->119.96; 138/202). [EXFOR text]"
             ]
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 2.76,
         "energy_err": 0.05,
@@ -1266,7 +1253,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 2.83,
         "energy_err": 0.0,
@@ -1346,9 +1332,9 @@
         "projectile": "neutron",
         "target": "Ca-40",
         "notes": [
-            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES)"
+            "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES)"
         ],
-        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (Tables 1,1bis of EANDC(E)-149) no statement; cosines invert to round lab angles (150.70->149.98, 121.20->119.96; 138/202). [EXFOR text]",
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (Tables 1,1bis of EANDC(E)-149) no statement; cosines invert to round lab angles (150.70->149.98, 121.20->119.96; 138/202). [EXFOR text]",
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [40, 20], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
@@ -1372,12 +1358,11 @@
                 "energy_band_majority": "0-10"
             },
             "flags": [
-                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; frames.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (Tables 1,1bis of EANDC(E)-149) no statement; cosines invert to round lab angles (150.70->149.98, 121.20->119.96; 138/202). [EXFOR text]"
+                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (Tables 1,1bis of EANDC(E)-149) no statement; cosines invert to round lab angles (150.70->149.98, 121.20->119.96; 138/202). [EXFOR text]"
             ]
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 9.91,
         "energy_err": 0.1,
@@ -1490,7 +1475,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 11.9,
         "energy_err": 0.207,
@@ -1575,7 +1559,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 11.91,
         "energy_err": 0.085,
@@ -1703,7 +1686,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 13.9,
         "energy_err": 0.07,
@@ -1834,7 +1816,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 13.905,
         "energy_err": 0.0985,
@@ -1928,7 +1909,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 13.98,
         "energy_err": 0.03,
@@ -2084,7 +2064,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 14.08,
         "energy_err": 0.0,
@@ -2246,7 +2225,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 14.1,
         "energy_err": 0.0,
@@ -2353,7 +2331,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 14.5,
         "energy_err": 0.0,
@@ -2534,7 +2511,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 14.51,
         "energy_err": 0.03,
@@ -2696,7 +2672,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 15.4,
         "energy_err": 0.0,
@@ -2880,7 +2855,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 15.57,
         "energy_err": 0.03,
@@ -3042,7 +3016,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 15.65,
         "energy_err": 0.0,
@@ -3204,7 +3177,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 15.97,
         "energy_err": 0.03,
@@ -3360,7 +3332,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 16.0,
         "energy_err": 0.0,
@@ -3501,7 +3472,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 16.25,
         "energy_err": 0.0,
@@ -3663,7 +3633,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 16.57,
         "energy_err": 0.03,
@@ -3795,7 +3764,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 16.9,
         "energy_err": 0.141,
@@ -3868,7 +3836,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 16.916,
         "energy_err": 0.0795,
@@ -4001,7 +3968,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 17.57,
         "energy_err": 0.03,
@@ -4163,7 +4129,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 18.5,
         "energy_err": 0.0,
@@ -4329,7 +4294,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 18.57,
         "energy_err": 0.03,
@@ -4491,7 +4455,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 19.57,
         "energy_err": 0.03,
@@ -4653,7 +4616,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 20.5,
         "energy_err": 0.0,
@@ -4834,7 +4796,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 20.57,
         "energy_err": 0.03,
@@ -4999,7 +4960,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 21.0,
         "energy_err": 0.2,
@@ -5226,7 +5186,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 21.68,
         "energy_err": 0.03,
@@ -5388,7 +5347,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 23.5,
         "energy_err": 0.2,
@@ -5624,7 +5582,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 25.0,
         "energy_err": 0.2,
@@ -5814,7 +5771,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 26.3,
         "energy_err": 0.2,
@@ -6044,7 +6000,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 27.5,
         "energy_err": 0.2,
@@ -6234,7 +6189,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 30.0,
         "energy_err": 0.2,
@@ -6424,7 +6378,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 30.3,
         "energy_err": 0.0,
@@ -6714,7 +6667,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 35.0,
         "energy_err": 0.2,
@@ -6904,7 +6856,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 35.8,
         "energy_err": 0.0,
@@ -7095,7 +7046,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 40.0,
         "energy_err": 0.2,
@@ -7285,7 +7235,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 40.0,
         "energy_err": 0.0,
@@ -7593,7 +7542,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 45.0,
         "energy_err": 0.2,
@@ -7783,7 +7731,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 45.5,
         "energy_err": 0.0,
@@ -7974,7 +7921,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 48.0,
         "energy_err": 0.2,
@@ -8168,7 +8114,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 61.4,
         "energy_err": 0.06,
@@ -8327,7 +8272,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 65.0,
         "energy_err": 5.0,
@@ -8400,7 +8344,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 65.0,
         "energy_err": 0.0,
@@ -8541,7 +8484,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 75.0,
         "energy_err": 5.0,
@@ -8614,7 +8556,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 80.0,
         "energy_err": 0.0,
@@ -8801,7 +8742,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 85.0,
         "energy_err": 5.0,
@@ -8874,7 +8814,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 95.0,
         "energy_err": 5.0,
@@ -8947,7 +8886,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 107.5,
         "energy_err": 7.5,
@@ -9020,7 +8958,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 127.5,
         "energy_err": 12.5,
@@ -9093,7 +9030,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 135.0,
         "energy_err": 0.0,
@@ -9274,7 +9210,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 155.0,
         "energy_err": 15.0,
@@ -9347,7 +9282,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 160.0,
         "energy_err": 0.0,
@@ -9500,7 +9434,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 160.0,
         "energy_err": 0.0,
@@ -9681,7 +9614,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 179.5,
         "energy_err": 0.0,
@@ -9762,7 +9694,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 181.5,
         "energy_err": 0.0,
@@ -9904,7 +9835,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 181.5,
         "energy_err": 0.0,
@@ -10055,7 +9985,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS",
         "energy": 185.0,
         "energy_err": 15.0,
@@ -10128,7 +10057,6 @@
         }
     },
     {
-        "schema_version": 2,
         "type": "ECS_Rutherford",
         "energy": 185.0,
         "energy_err": 0.25,
