@@ -158,12 +158,28 @@ step would give +19 %; see the final report for the breakdown and proposals.
 - F9 a default normalisation with a composition term added (e.g. 208Pb sigma_tot 5.001 %) is labelled stage
   convert (hidden by trace); arguably curate.
 
-## Kyle 12-12 round (in progress): E_low exclusion (A) and author errors folded into read / curate (B)
-- A: aeec770 (integral_curate.e_low, elm_evaluation.below_e_low), build wt18 slurm 22785640.
-- B: 878c463 (author_errors.read_rule / read_errors / curate; decisions.drop_reason; corpus.curate(evaluated=True);
-  scripts/apply_author_errors.py deleted), build wt19 slurm 22785906. Gate: diff_chain --numeric wt18/data vs
-  wt19/data. Dev-node checks (12-12): chuq / chuq_evaluated and elm elastic_ay / charge_exchange 0 numeric change
-  except chuq_evaluated O0091023 24.6 MeV point 19 (0.01 -> hypot(0.01, author)); 8 chuq Ay sets the static rule drops
-  are kept out of the evaluated copy (corpus.curate keep=).
+## Kyle 12-12 round: E_low exclusion (A) and author errors folded into read / curate (B)
+Commits: aeec770 (A), 878c463 + ca0983f (B), 01ec818 (docs), ad148da (data, slurm 22788633 at ca0983f).
+
+- A: neutron elastic (elastic_diff_xs and _direct) below the target's sigma_tot E_low gets status excluded
+  (`elm_evaluation.below_e_low`, E_low from `integral_curate.e_low`, the sigma_tot code path and table). Gate
+  (slurm 22785640, wt18 vs 37f7e81): 0 numeric change; curation changed on 2678 records (1339 x 2 with _direct):
+  elm Ca-40 10, Ca-48 2, Ni-64 4, Sn-124 7, Pb-206 3, Pb-208 2; elm_light natSi 1256, natO 51, O-16 4.
+  check_chain 0 problems, pytest 552 passed, jitr 133 passed.
+- B: the Read takes the authors' error columns (`author_errors.read_rule` / `read_errors`, the rule kept as the
+  Read's `errors`), the papers' values are curate steps (`author_errors.curate`), DROP_* / drop_reason in
+  decisions, evaluated copies built by curate_corpus.py (`corpus.curate(evaluated=True)`, only the static corpus's
+  records). Removed: the post-hoc pass, match / rows_at / best_data_set / exfor_points, unit_factor /
+  chain.exfor_units_factor, the "author-errors v4" mark, author_errors.apply, scripts/apply_author_errors.py.
+  Gate (wt18 vs wt19 at ca0983f): every value above 1e-9 relative:
+  - elm (and _direct) Pb-208 O0142011 30.3 MeV point 3, y_err 0.1675 -> 0.01675, and O0157004 30.8 MeV point 0,
+    0.392 -> 0.052: the two POINT_FIXES points scaled by 0.1; the old pass kept EXFOR's absolute error of the
+    unfixed value (30 % / 40 %); the error now scales with the fix, as the neighbours (3 %, 5.3 %). Fix.
+  - chuq_evaluated O0091023 24.6 MeV Ay point 19: 0.01 -> 0.0102 = ERR-DIG (+) DATA-ERR, the PER_PAPER rule for
+    points with an author column; the old pass skipped it (its 0.95 test). Fix.
+  - elm_light O0484002 Ay 8.58 MeV (12 points) added: a blank ERR-S made munge.convert drop it before the old pass
+    could fill it; the Read fills it (COLUMN_AUTHOR, interpolated in angle). Fix.
+  check_chain 0 problems (15806 records), pytest 544 passed, jitr 133 passed.
 - rebuild_build.slurm skips scripts/apply_author_errors.py when absent (backup rebuild_build.slurm.bak_1212).
-- Tools: scratch s5/ (py.sh wrapper exports X43I_DATAPATH; tools/taskA_table.py, tools/ae_list.py).
+- Open: exfor_tools skips all-None error columns, which can misalign other_fields labels (outside nnd).
+  docs/AUTHOR_ERRORS_DIFF.md is no longer generated (kept as of 12-11).
