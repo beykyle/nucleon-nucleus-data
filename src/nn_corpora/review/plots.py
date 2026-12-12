@@ -299,15 +299,17 @@ def sector_overview(corpus: str, sector: str, by_stem: dict[str, list[dict]], kd
             if x.size == 0:
                 continue
             lo, hi = min(lo, x.min()), max(hi, x.max())
-            ax.errorbar(x, y, e, ls="none", ms=1.5, lw=0.3, zorder=3, **_marker_kw(r, pal.of(r), "o"))
+            ax.errorbar(x, y, e, ls="none", ms=1.5 if x.size > 50 else 4, lw=0.3 if x.size > 50 else 0.8, zorder=3,
+                        **_marker_kw(r, pal.of(r), "o"))
         if kd and np.isfinite(lo):
             k = kd_integral(stem, proj, compute_kd)
             if k is not None:
                 E, s = k
                 m = (E >= max(lo, 1e-3) / 1.5) & (E <= hi * 1.5)
                 ax.plot(E[m], s[m], **KD_STYLE)
-        ax.set_xscale("log")
-        ax.set_title(f"{stem_label(stem)} ({len(recs)} sets)", fontsize=9)
+        if np.isfinite(lo) and lo > 0 and hi / lo > 3:
+            ax.set_xscale("log")
+        ax.set_title(f"{stem_label(stem)} ({len(recs)} set{'s' if len(recs) != 1 else ''})", fontsize=9)
         ax.tick_params(labelsize=7)
         ax.grid(alpha=0.2, which="both")
     for ax in axs.ravel()[n:]:
@@ -319,7 +321,7 @@ def sector_overview(corpus: str, sector: str, by_stem: dict[str, list[dict]], kd
     q = "σ_tot(n)" if proj == "neutron" else "σ_R(p)"
     fig.suptitle(f"{corpus} {sector}: {q}, every target (grey: KD03; open markers: excluded / out of domain)",
                  fontsize=12)
-    fig.tight_layout()
+    fig.tight_layout(rect=(0, 0, 1, 1 - 0.35 / fig.get_size_inches()[1]))
     return fig
 
 
