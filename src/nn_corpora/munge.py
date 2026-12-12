@@ -360,10 +360,10 @@ def convert(measurement, target: tuple[int, int], projectile: tuple[int, int], *
     dropped, unit spellings homogenised, the uncertainties checked, unphysical analysing-power points removed and the
     default normalisation assigned where none is reported.
 
-    The uncertainty check differs between the corpora (F3: to unify): ``min_err=None`` (the tabulated corpora, the
-    supplement's rule) drops a set with any uncertainty <= 0, before the analysing-power points are removed; a dict
-    (the ELM family, ``elm.MIN_STAT_ERR``) drops one with any uncertainty below its quantity's floor (default 0),
-    after.
+    One uncertainty check for every corpus, after the unphysical analysing-power points are removed (only the points
+    that stay are checked): a set with any uncertainty <= 0 is dropped (the supplement's rule: the cross section error
+    is a necessary feature), and one with any uncertainty below its quantity's floor ``min_err`` (the ELM family:
+    ``elm.MIN_STAT_ERR``; the tabulated corpora: none).
     """
     if angular:
         if is_too_sparse(measurement, min_points):
@@ -380,17 +380,16 @@ def convert(measurement, target: tuple[int, int], projectile: tuple[int, int], *
         return ("reported as a polarization cross section in "
                 f"{measurement.y_units}, not a dimensionless analyzing power")
     homogenize_units(measurement)
-    if min_err is None and not has_usable_uncertainties(measurement):
-        # The supplement removes any data set missing a "necessary feature", listing the cross section error
-        return "one or more data points carry no uncertainty"
     if measurement.quantity == "Ay":
         why = check_analyzing_power(measurement)
         if why is not None:
             return why
-    if min_err is not None:
-        floor = min_err.get(measurement.quantity, 0.0)
-        if measurement.rows == 0 or np.any(measurement.statistical_err < floor):
-            return f"one or more uncertainties below the {measurement.quantity} floor {floor:g}"
+    if not has_usable_uncertainties(measurement):
+        # The supplement removes any data set missing a "necessary feature", listing the cross section error
+        return "one or more data points carry no uncertainty"
+    floor = (min_err or {}).get(measurement.quantity, 0.0)
+    if np.any(measurement.statistical_err < floor):
+        return f"one or more uncertainties below the {measurement.quantity} floor {floor:g}"
     apply_default_norm_err(measurement, default_norm_err)
     return None
 
