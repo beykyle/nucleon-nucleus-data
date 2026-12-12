@@ -369,11 +369,17 @@ def energy_column(ds) -> tuple[int | None, float]:
 
 
 def rows_at(ds, energy: float | None) -> list:
-    """The data set's rows at ``energy`` in MeV (within 0.1 %), or all rows if None or the set has no EN column."""
+    """The data set's rows at ``energy`` in MeV: those at exactly that energy if any (to 1e-9 relative), else those
+    within 0.1 %; all rows if None or the set has no EN column. Exact first: an excitation-function table can hold a
+    neighbouring energy inside 0.1 % at the same angle (C0733003: 145 deg at 6.134 and at 6.14 MeV), which matched
+    the record's angle first."""
     en, to_mev = energy_column(ds)
     if energy is None or en is None:
         return list(ds.data)
-    return [r for r in ds.data if r[en] is None or abs(r[en] * to_mev - energy) <= 1e-3 * max(1.0, energy)]
+    tol = 1e-3
+    if any(r[en] is not None and abs(r[en] * to_mev - energy) <= 1e-9 * max(1.0, energy) for r in ds.data):
+        tol = 1e-9
+    return [r for r in ds.data if r[en] is None or abs(r[en] * to_mev - energy) <= tol * max(1.0, energy)]
 
 
 def is_polarisation(ds) -> bool:

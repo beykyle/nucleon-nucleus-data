@@ -289,6 +289,14 @@ def test_rows_at_converts_the_energy_unit():
     assert len(ae.rows_at(FakeDataSet(["ANG-CM", "DATA"], ["ADEG", "MB/SR"], rows), 3.0)) == 3
 
 
+def test_rows_at_prefers_the_exact_energy():
+    """C0733003: 145 deg at 6.134 and at 6.14 MeV, both within 0.1 % of 6.14; the record is the 6.14 MeV row."""
+    rows = [[6.134, 145.0, 50.5], [6.14, 145.0, 37.6], [6.15, 145.0, 24.8]]
+    ds = FakeDataSet(["EN", "ANG-CM", "DATA"], ["MEV", "ADEG", "MB/SR"], rows)
+    assert ae.rows_at(ds, 6.14) == [rows[1]]
+    assert ae.rows_at(ds, 6.137) == rows[:2]  # no exact row: within 0.1 %
+
+
 def test_ratio_to_rutherford_is_not_a_polarisation():
     """A ratio to Rutherford is dimensionless like an analysing power; the REACTION quantity tells them apart."""
     assert not ae.is_polarisation(FakeDataSet([], [], [], ("DA", "RTH")))
