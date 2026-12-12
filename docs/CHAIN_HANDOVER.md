@@ -11,8 +11,9 @@ table (below).
   main or `s4-integral-curation`; no session trailers in commits.
 - Scratch: `/mnt/gs21/scratch/beyerkyl/chain/`
   - `wt/`: detached worktree for slurm rebuilds (checkout the commit to test, then submit).
-  - `rebuild_chain.slurm` (copy of `build/s4/rebuild_h.slurm`, log to `logs/`): `env -u LD_LIBRARY_PATH sbatch
-    rebuild_chain.slurm fix /mnt/gs21/scratch/beyerkyl/chain/wt` (~45 min).
+  - `rebuild_build.slurm` (since 12-12; runs `scripts/build.py`, no notebooks; log to `logs/`):
+    `env -u LD_LIBRARY_PATH sbatch rebuild_build.slurm fix /mnt/gs21/scratch/beyerkyl/chain/wtNN` (~75 min).
+    `rebuild_chain.slurm` is the notebook-era version (for commits before f1727bf).
   - `baseline/`: the C0 data (copied from `wt/data` after job 22757682).
   - `snap/reg_c0.txt`: register snapshot at C0 (`scripts/snapshot_register.py`).
   - `wt_c2/`: worktree of branch `chain-c2-registers` (C2 register cleanup, done by a sub-agent).
@@ -101,6 +102,27 @@ wt16 22773771 (4e2a722, the final head).
   (dev node, -p no:xdist): 552 passed, 10 skipped. No PDF tracked. Scratch worktrees wt5-wt16 removed; logs and
   tables kept in scratch `logs/`.
 - Waiting for Kyle: the elm-side migrations to schema v2 (elm_predict, sm3 templates, diagnostics).
+
+## Cleanup round (12-12; Kyle approved the list; audit = plan section 8)
+Commits on fa2971a: 29b5924 author_errors.match (repeated EXFOR angles), 0ad8c79 no `schema_version` in records
+(manifests carry it), b312712 kduq/chuq/test notebooks and generate_notebooks.py deleted, c4a7ba5
+`nn_corpora.elm_integral` -> `nn_corpora.decisions`, b72c87a nbconvert the one runner (nbmake gone), f1727bf
+`scripts/build.py --corpus ...` the one build entry point (notebooks are views, `scripts/make_notebooks.py`),
+54fc346 low-risk deletions (dead names, one-off scripts, surveys, split leftovers, black, one drop_reason,
+frames -> kinematics, always-true switches, data-missing skips fail), f963f38 CI fails on a tracked PDF.
+- Build wt17 (f963f38, slurm 22783386): check_chain 15805 replayed, 15779 inverted, 0 problems; pytest 549 passed,
+  11 skipped; jitr 133 passed; the elm_test view notebook executes.
+- `diff_chain --numeric` committed data (b4d17ad) vs wt17: 1 record changed, 22987002 (Fe-56 96 MeV,
+  test_evaluated) 33.6 deg point 2 y_err 0.0016 -> 0.0015 (its own EXFOR row; pre-phase-2 value), its author-errors
+  ErrorSet and mark gone. No record added or removed. Text only (checked by substitution, `task1/explain_text.py`):
+  `schema_version` removed from all 15805 records (in the 11 manifests instead); `elm_integral.` -> `decisions.`,
+  `frames.AMBIGUOUS_DATA_WITH_CM_ANGLES` -> `kinematics.` (272 value_frame_unresolved, notes), `decisions.DROP_SPSDD`
+  -> `decisions.SPSDD_DROP_CORPORA` (logs), natCa E_low reason "(NATCA_AT_40CA_VALUE)" -> "(Kyle 12-11)",
+  HOLDOUT_E_MIN_REASON names `fluctuation.estimate_set` instead of the old notebook; data/elm_test/README.md and the
+  three generated logs/reports the same renames.
+- Duplicate angles: 614 groups of repeated angles in 200 records (424 agree within errors); Kyle 12-12: keep every
+  point (repeated measurements), no Drop. Follow-up: carry EXFOR's FLAG (measurement / run) per point.
+- TALYS: research checkout external/talys sparse (`/*`, `!/samples/`): 77,966 -> 59,794 files, structure/ kept.
 
 ## Gate results (diff_chain vs the C0 baseline; all 1153 files, 15805 records)
 - C0 (17b0415, job 22757682) vs committed data: 0 differing, 14 float-noise files (<= 3.5e-15, unit_factor polyfit).
