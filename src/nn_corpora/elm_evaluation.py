@@ -11,7 +11,10 @@ calibration reading ``data/elm`` uses exactly this data:
    they cross zero, so a relative floor is meaningless there. The floor is an ErrorFloor step of the record's chain
    (``chain.pre_floor_errors`` gives the errors before it), so a derived corpus that must stay faithful to the
    published errors (sm3) can undo it (``revert``).
-3. Point-level choices for single records, applied before the floor: points removed (``EXCLUDED_POINTS``) and an
+3. Neutron elastic in the fluctuation region (Kyle 12-12, ``below_e_low``): an angular record of neutron elastic
+   scattering below its target's sigma_tot E_low (``integral_curate.e_low``, the one source) gets curation status
+   "excluded" with the reason; it stays in the corpus.
+4. Point-level choices for single records, applied before the floor: points removed (``EXCLUDED_POINTS``) and an
    added per-point error allowance, in quadrature, over an angle range (``ADDED_ERRORS``), for a systematic the
    published errors do not carry (``chain.errors_before_added_error`` gives the errors before it). ``revert`` does not undo these (they are calibration choices about the data, not the floor).
 
@@ -83,10 +86,44 @@ REL_ERR_FLOOR = 0.02
 FLOOR_SECTORS = {"elastic_diff_xs", "charge_exchange", "neutron_total", "proton_reaction", "proton_reaction_inverse"}
 
 
+#: Kyle 12-12: why a neutron elastic record below its target's sigma_tot E_low is excluded ({e}: E_low, {src}: its source)
+BELOW_E_LOW = ("excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = {e:g} MeV ({src}). There "
+               "the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; "
+               "this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not "
+               "hold there")
+
+
+def below_e_low(payload: dict, sector: str, target: tuple[int, int]) -> str | None:
+    """Why a neutron elastic angular record (elastic_diff_xs and its _direct copy) is below its target's sigma_tot
+    E_low, or None. A natural target uses the natural element's E_low, as its sigma_tot does."""
+    if sector.removesuffix("_direct") != "elastic_diff_xs" or payload.get("projectile") != "neutron":
+        return None
+    from .integral_curate import e_low
+
+    t = (0, target[1]) if payload.get("natural_target") else tuple(target)
+    e, src = e_low(t)
+    if float(payload["energy"]) >= e:
+        return None
+    return BELOW_E_LOW.format(e=e, src=src)
+
+
+def _exclude_below_e_low(payload: dict, sector: str, target: tuple[int, int]) -> None:
+    """Curation status "excluded" (selection.default_use False) with the reason, added to any the record has."""
+    why = below_e_low(payload, sector, target)
+    if why is None:
+        return
+    sel = payload.get("selection") or {}
+    reasons = list(sel.get("reasons") or []) if sel.get("default_use") is False else []
+    if why in reasons:
+        return
+    payload["selection"] = {**sel, "default_use": False, "reasons": reasons + [why], "flags": list(sel.get("flags") or [])}
+
+
 def evaluate(payload: dict, sector: str, target: tuple[int, int]) -> dict | None:
     """The evaluated payload, or None if the record is excluded."""
     if excluded_record(payload):
         return None
+    _exclude_below_e_low(payload, sector, target)
     if MARK in (payload.get("evaluations") or []):  # evaluated already: never twice
         return payload
     _exclude_points(payload)

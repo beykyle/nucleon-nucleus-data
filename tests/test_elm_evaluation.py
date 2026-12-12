@@ -204,3 +204,50 @@ def test_o0393005_transcription_slip_corrected():
         assert sum("186 mb/sr" in n for n in rec["notes"]) == 2
         seen.add(path.parent.name)
     assert seen == {"elastic_diff_xs", "elastic_diff_xs_direct"}
+
+
+def test_neutron_elastic_below_e_low_excluded():
+    """Kyle 12-12: a neutron elastic record below its target's sigma_tot E_low is excluded, with the criterion and the
+    E_low in its reason; a proton record, or one at E_low or above, is not."""
+    from nn_corpora import integral_curate as ic
+
+    e, _ = ic.e_low((208, 82))
+    p = {"EXFORAccessionNumber": "X0000002", "projectile": "neutron", "energy": e / 2,
+         "data": {"x": [10.0, 20.0], "y": [1.0, 0.5], "y_err": [0.1, 0.05]}}
+    why = elm_evaluation.below_e_low(p, "elastic_diff_xs_direct", (208, 82))
+    assert f"E_low = {e:g} MeV" in why and "I(E) = max(0.05E, 5D(E))" in why
+    assert elm_evaluation.below_e_low({**p, "energy": e}, "elastic_diff_xs", (208, 82)) is None
+    assert elm_evaluation.below_e_low({**p, "projectile": "proton"}, "elastic_diff_xs", (208, 82)) is None
+    q = elm_evaluation.evaluate(copy.deepcopy(p), "elastic_diff_xs", (208, 82))
+    assert q["selection"] == {"default_use": False, "reasons": [why], "flags": []}
+
+
+@pytest.mark.parametrize("corpus", ["elm", "elm_light"])
+def test_e_low_status_in_data(corpus):
+    """Every neutron elastic record (and its _direct copy) below E_low carries the exclusion; E_low is sigma_tot's
+    default-use limit wherever the target has sigma_tot records."""
+    from nn_corpora import integral_curate as ic, serialize
+
+    root = spec.DATA_DIR / corpus
+    used_from = {}
+    for path in (root / "neutron_total").glob("*.json"):
+        for rec in json.loads(path.read_text()):
+            det = (rec.get("regions") or {}).get("limit_details") or {}
+            t = serialize.parse_target_symbol(rec["target"])
+            used_from[t] = det.get("default_use_from_MeV", rec["regions"]["low_energy_limit_MeV"])
+    n = 0
+    for sector in ("elastic_diff_xs", "elastic_diff_xs_direct"):
+        for path in (root / sector).glob("*.json"):
+            for rec in json.loads(path.read_text()):
+                if rec["projectile"] != "neutron":
+                    continue
+                t = serialize.parse_target_symbol(rec["target"])
+                t = (0, t[1]) if rec.get("natural_target") else t
+                e, _ = ic.e_low(t)
+                if t in used_from:
+                    assert e == pytest.approx(used_from[t]), t
+                why = elm_evaluation.below_e_low(rec, sector, t)
+                if why:
+                    n += 1
+                    assert rec["curation"]["status"] == "excluded" and why in rec["curation"]["reasons"], path
+    assert n > 0
