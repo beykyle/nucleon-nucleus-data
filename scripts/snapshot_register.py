@@ -14,7 +14,7 @@ import inspect
 import sys
 import types
 
-MODULES = ["decisions", "elm", "elm_light", "author_errors", "elm_evaluation", "spec", "sm3", "frames"]
+MODULES = ["decisions", "elm", "elm_light", "author_errors", "elm_evaluation", "spec", "sm3", "kinematics"]
 
 
 def canon(v) -> str:

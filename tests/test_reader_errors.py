@@ -207,7 +207,7 @@ def test_fricke_is_reader_plus_authors_column():
 @pytest.mark.slow
 @pytest.mark.parametrize("corpus", CORRECTED)
 def test_every_reader_only_record_is_corrected(corpus):
-    """Audit each record against its EXFOR subentry (also scripts/audit_reader_errors.py): no point without an
+    """Audit each record against its EXFOR subentry (author_errors.audit_record): no point without an
     author error, and no point whose error is below the author error EXFOR has for it."""
     bad = []
     for _, rec in records(corpus):
@@ -358,17 +358,3 @@ def test_apply_skips_a_corpus_not_built_yet(tmp_path, monkeypatch, capsys):
     apply.evaluate_static("scratch", apply.Report(), pending, replaced)
     assert not pending and not replaced and "not built yet" in capsys.readouterr().out
 
-
-def test_crosscheck_without_error_columns_and_at_zero_degrees(monkeypatch):
-    """A data set without error columns reports no match instead of failing; a 0 deg point matches."""
-    xc = load_script("exfor_crosscheck")
-    rows = [[0.0, 10.0], [10.0, 5.0]]
-    ds = FakeDataSet(["ANG-CM", "DATA"], ["ADEG", "MB/SR"], rows)
-    p = ae.ExforPoints(np.array([0.0, 10.0]), np.array([10.0, 5.0]), np.zeros(2), {}, [])
-    monkeypatch.setattr(ae, "best_data_set", lambda *a, **k: (ds, p))
-    monkeypatch.setattr(ae, "classify", lambda *a: ([], [], []))
-    monkeypatch.setattr(ae, "audit_record", lambda rec: None)
-    rec = dict(type="Absolute", energy=None, data=dict(x=[0.0, 10.0], y=[10.0, 5.0], y_err=[1.0, 0.5]),
-               chain=[chain.Read(args={"subentry": "Z9999002"}).to_dict()])
-    inf = xc.infer_columns(rec, "Z9999002")
-    assert inf["columns"] == () and inf["frac"] == 0 and inf["n"] == 2

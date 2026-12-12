@@ -131,7 +131,6 @@ def test_apply_to_a_separate_corpus_and_copy(tmp_path, monkeypatch):
 DIRECT = tc.spec.DATA_DIR / "kduq_evaluated_direct"
 
 
-@pytest.mark.skipif(not DIRECT.exists(), reason="kduq_evaluated_direct not built")
 def test_kduq_evaluated_direct_follows_kduq_evaluated():
     """Same records as kduq_evaluated; corrected sectors start from its evaluated errors, the others are copies."""
     src = tc.spec.DATA_DIR / "kduq_evaluated"

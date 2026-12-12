@@ -19,10 +19,6 @@ def records(sectors=INTEGRAL, corpora=spec.ELM_CORPORA):
                     yield path, r
 
 
-pytestmark = pytest.mark.skipif(not (spec.DATA_DIR / D.TEST_CORPUS / "neutron_total").is_dir(),
-                                reason="integral sectors not built")
-
-
 def test_every_record_has_a_selection_block():
     for path, r in records():
         sel = annotate.selection(r)
@@ -129,7 +125,7 @@ def test_known_compositions_are_used_and_weights_resolve():
             assert annotate.selection(r)["default_use"] is False
             continue
         if annotate.selection(r)["default_use"] is True:
-            w = C.weights(r, min_fraction=D.CALIBRATION_MIN_FRACTION, remainder=D.CALIBRATION_REMAINDER)
+            w = C.weights(r, min_fraction=D.CALIBRATION_MIN_FRACTION, remainder="natural")
             assert sum(f for *_, f in w.isotopes) == pytest.approx(1.0), (path, r["EXFORAccessionNumber"])
         if kind in ("natural", "enriched"):  # never excluded for their composition
             assert not any(x.startswith(("natural element", "enriched <")) for x in annotate.selection(r)["reasons"]), \

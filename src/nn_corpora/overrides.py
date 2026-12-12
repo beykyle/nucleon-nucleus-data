@@ -137,7 +137,3 @@ _register(
     ),
 )
 
-
-def for_sector(corpus: str, sector: str) -> dict[str, Override]:
-    """All overrides registered for one corpus-sector, keyed by entry or subentry."""
-    return {k[2]: v for k, v in OVERRIDES.items() if k[0] == corpus and k[1] == sector}

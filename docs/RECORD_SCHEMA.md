@@ -2,8 +2,8 @@
 
 nnd curates and annotates. Calibrations make the train / hold-out split. No record carries a split role, and nnd
 ships no split manifest. The stage-4 split tool (`src/nn_corpora/split.py`, `scripts/make_split.py`) was removed
-(chain refactor C2; it is in the git history for the B2 port). Its last report is `docs/split/SPLIT_V4_REPORT.md`
-(historical).
+(chain refactor C2; it is in the git history for the B2 port). Its last report, `docs/split/SPLIT_V4_REPORT.md`, is in the git history
+too.
 
 Scope: every record of `spec.ELM_CORPORA` = `elm`, `elm_light`, `elm_test`, including the `*_direct` copies.
 `serialize.write_sector` writes the block through `nn_corpora.annotate`. Briefly (a full docs consolidation comes later):
@@ -28,7 +28,7 @@ moves its sets back: "odd-A" is "not yet" in the domain. `elm` and `elm_light` h
 used record in them is valid for either training or hold-out.
 
 Drops (records not written; listed in the curation logs): `decisions.EXFOR_ERRORS` (T0108009, see
-`docs/EXFOR_ERRORS_FOR_NRDC.md`) and the EXFOR STATUS SPSDD rule (`decisions.DROP_SPSDD`, ELM family only).
+`docs/EXFOR_ERRORS_FOR_NRDC.md`) and the EXFOR STATUS SPSDD rule (`decisions.SPSDD_DROP_CORPORA`, ELM family only).
 
 ## `chain`: how the record was made (every corpus)
 

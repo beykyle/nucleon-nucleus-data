@@ -43,9 +43,9 @@ in a readable order, plots every set, and writes the sector. σ_tot and σ_R get
 
 ## 3. What exists (EXFOR X4-2025-12-31, survey 2026-12-09)
 
-`scripts/survey_elm_integral.py` lists every index row for the queries of section 9 (1586 subentry/pointer data
+A survey (`scripts/survey_elm_integral.py`, deleted 12-12 with its CSV; in the git history) listed every index row for the queries of section 9 (1586 subentry/pointer data
 sets, of which 30 are inverse-kinematics `TCC`, charge-changing, listed only) with energy range, error columns, SAMPLE, ERR-ANALYS, and whether the stage-1 snapshots (heavy corpus_6f9ace3,
-light corpus_c149506), current main or the kduq/test tables hold it: [elm_integral_inventory.csv](elm_integral_inventory.csv).
+light corpus_c149506), current main or the kduq/test tables hold it (`docs/elm_integral_inventory.csv`).
 Counts below are **usable candidates**: quantity `SIG` (or `SIG,,EXP`), at least one error column, first point
 ≤ 300 MeV, not `TCC`. They are before any cleaning (duplicates, quantity checks, composition), so they are an upper bound.
 

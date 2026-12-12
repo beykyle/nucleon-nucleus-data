@@ -608,14 +608,22 @@ def _matched(sub, x, energy, is_ay=None, y=None):
 
 
 def drop_reason(subentry: str, corpus: str) -> str | None:
-    """Why a subentry is removed from a corpus, or None if it is kept."""
+    """Why a subentry is removed from a corpus (angular and integral sectors alike), or None if it is kept. First the
+    review-F rules (``decisions.EXFOR_ERRORS``; EXFOR STATUS SPSDD in ``decisions.SPSDD_DROP_CORPORA``), then the
+    reader-error cleaning (section 1)."""
     if corpus not in SCOPE:
         return None
     from . import decisions
 
-    why = decisions.drop_reason(subentry, corpus)  # review F: EXFOR errors, EXFOR STATUS SPSDD
-    if why:
-        return why
+    sub = str(subentry)[:8]
+    if sub in decisions.EXFOR_ERRORS:
+        return decisions.EXFOR_ERRORS[sub]
+    if corpus in decisions.SPSDD_DROP_CORPORA:
+        sup, by = x4text.superseded(sub)
+        if sup:
+            return ("superseded in EXFOR (STATUS SPSDD, "
+                    + (f"superseded by {by}" if by else "the superseding subentry not named") + "): dropped (review F "
+                    "item 3, decisions.SPSDD_DROP_CORPORA)")
     if subentry[:8] in DROP_FLAGGED:
         return ("dropped in reader-error cleaning: no author uncertainty source, data rest on the EXFOR reader "
                 "error (docs/AUTHOR_UNCERTAINTIES.md, section 6)")

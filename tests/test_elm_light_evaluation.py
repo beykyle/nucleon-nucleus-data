@@ -3,7 +3,6 @@ import json
 from collections import Counter
 
 import numpy as np
-import pytest
 
 from nn_corpora import chain, elm_evaluation, decisions, elm_light, spec
 
@@ -14,8 +13,6 @@ STEMS = {f"{SYMBOL[Z]}_{A}": (A, Z) for A, Z in spec.ELM_LIGHT_TARGETS}
 STEMS.update({f"{SYMBOL[Z]}_0": (0, Z) for Z in SYMBOL})
 #: rare-isotope beams on hydrogen (sector proton_reaction_inverse) are not ELM-light targets
 INVERSE = "proton_reaction_inverse"
-
-pytestmark = pytest.mark.skipif(not LIGHT.is_dir(), reason="data/elm_light not built")
 
 
 def _records(direct=False):

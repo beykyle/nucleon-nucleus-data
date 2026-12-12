@@ -80,13 +80,6 @@ def test_expected_types_and_units_cover_every_sector():
         assert sector in serialize.EXPECTED_UNITS
 
 
-def test_elm_sectors_are_covered_too():
-    from nn_corpora.elm_curate import ELM_SECTORS
-    for sector in ELM_SECTORS:
-        assert sector in serialize.EXPECTED_TYPES
-        assert sector in serialize.EXPECTED_UNITS
-
-
 def test_provenance_records_the_database_and_versions():
     p = serialize.provenance()
     assert p["exfor_database"].startswith("X4-")

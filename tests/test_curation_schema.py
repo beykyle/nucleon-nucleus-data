@@ -7,7 +7,7 @@ import os
 
 import pytest
 
-from nn_corpora import annotate, decisions as D, spec, x4text
+from nn_corpora import annotate, author_errors, decisions as D, spec, x4text
 
 
 # -- unit ----------------------------------------------------------------------------------------------------------------
@@ -64,7 +64,7 @@ def test_spsdd_status_parser():
 
 
 def test_exfor_error_drop_t0108009():
-    assert "104 MeV" in D.drop_reason("T0108009", "elm") and D.drop_reason("T0152006", "sm3") is None
+    assert "104 MeV" in author_errors.drop_reason("T0108009", "elm") and author_errors.drop_reason("T0152006", "sm3") is None
 
 
 @pytest.mark.skipif(not os.environ.get("X43I_DATAPATH"), reason="needs the EXFOR database (X43I_DATAPATH)")
@@ -72,7 +72,7 @@ def test_exfor_error_drop_t0108009():
 def test_spsdd_rule_drops_each_known_case(sub):
     by, _ = D.SPSDD_KNOWN[sub]
     assert x4text.superseded(sub) == (True, by)
-    assert "SPSDD" in D.drop_reason(sub, "elm_light") and D.drop_reason(sub, "kduq") is None
+    assert "SPSDD" in author_errors.drop_reason(sub, "elm_light") and author_errors.drop_reason(sub, "kduq") is None
     if by:
         assert not x4text.superseded(by)[0]
 
@@ -86,10 +86,6 @@ def records(corpora=spec.ELM_CORPORA):
                 yield c, path, r
 
 
-built = pytest.mark.skipif(not (spec.DATA_DIR / D.TEST_CORPUS).is_dir(), reason="elm_test not built")
-
-
-@built
 def test_every_elm_family_record_has_the_curation_block():
     n = 0
     for c, path, r in records():
@@ -111,7 +107,6 @@ def test_every_elm_family_record_has_the_curation_block():
     assert n > 10000
 
 
-@built
 def test_elm_test_holds_exactly_the_out_of_domain_data():
     for c, path, r in records():
         if c == D.TEST_CORPUS:
@@ -128,7 +123,6 @@ def test_elm_test_holds_exactly_the_out_of_domain_data():
     assert all(k in readme for k in D.OUT_OF_DOMAIN)
 
 
-@built
 def test_review_f_drops_in_the_written_data():
     subs = {}
     for c, path, r in records(spec.ELM_CORPORA + ("sm3",)):
@@ -141,7 +135,6 @@ def test_review_f_drops_in_the_written_data():
     assert not (spec.REPO_ROOT / "docs" / "split" / "split_manifest.json").exists()
 
 
-@built
 def test_clark_sets_are_not_converted_twice_and_unresolved_frames_are_flagged():
     clark = 0
     for c, path, r in records():
@@ -156,7 +149,6 @@ def test_clark_sets_are_not_converted_twice_and_unresolved_frames_are_flagged():
     assert clark >= 5
 
 
-@built
 def test_derived_and_other_corpora_carry_no_curation_block():
     for c in ("sm3", "kduq", "kduq_evaluated_direct", "test"):
         for path in sorted((spec.DATA_DIR / c).glob("*/*.json")):
@@ -194,7 +186,6 @@ def test_deformed_switch_end_to_end(monkeypatch):
     assert 'payload["corpus"] == D.TEST_CORPUS' in inspect.getsource(build.elm_test_neutron_total)
 
 
-@built
 def test_review_g_fixes_in_the_written_data():
     from nn_corpora import elm_light
 
@@ -223,16 +214,15 @@ def test_core_adopted_1210():
 
 
 def test_core_is_a_curated_list_with_pruitt_1211():
-    """Kyle 12-11: core is a best-judgement list (no automatic threshold; scripts/core_scan.py only lists candidates);
+    """Kyle 12-11: core is a best-judgement list (no automatic threshold; a unique-coverage scan only lists candidates);
     Pruitt 14661 is core, every used subentry in elm / elm_light, each with its reason."""
     import inspect
     from pathlib import Path
 
     from nn_corpora import spec
 
-    assert "No automatic threshold" in D.CORE_CRITERIA and "core_scan.py" in D.CORE_CRITERIA
-    doc = (Path(spec.REPO_ROOT) / "scripts" / "core_scan.py").read_text()
-    assert "HELPER ONLY" in doc and "does not define core" in doc
+    assert "No automatic threshold" in D.CORE_CRITERIA and "core_scan.md" in D.CORE_CRITERIA
+    assert (Path(spec.REPO_ROOT) / "docs" / "elm_integral" / "core_scan.md").exists()
     assert "core_scan" not in inspect.getsource(annotate)  # annotate reads CORE only
     want = {"14661002", "14661003", "14661004", "14661006", "14661008", "14661009", "14661010", "14661014",
             "14661015"}

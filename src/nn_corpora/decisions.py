@@ -27,8 +27,7 @@ from . import spec
 SECTORS = ("neutron_total", "proton_reaction", "proton_reaction_inverse")
 #: curated up to this lab energy (MeV; MeV per nucleon in inverse kinematics), decision 9
 E_MAX = 300.0
-#: the calibration windows stay at 200 MeV until the D-6 checks pass (decision 9); recorded, not applied here
-CALIBRATION_E_MAX = 200.0
+# the calibration windows stay at 200 MeV until the D-6 checks pass (decision 9): the calibrations' choice, not here
 
 #: EXFOR index codes (projectile, reactions) of the forward sectors. P,TOT (widths, attenuation) is screened, not
 #: curated: it is not a reaction cross section.
@@ -130,8 +129,7 @@ EXFOR_ERRORS: dict[str, str] = {
 #: (SPSDD[,superseding]): superseded data must not be used next to the data that replace them. Applied to the
 #: ELM-family corpora (SPSDD_DROP_CORPORA) at query time (integral_curate.apply_exclusions) and at write time
 #: (author_errors.drop_reason); the reproduction corpora (kduq, chuq, test, sm3) keep the published selection (none of
-#: them holds an SPSDD subentry at 12-10). False keeps them
-DROP_SPSDD = True
+#: them holds an SPSDD subentry at 12-10)
 SPSDD_DROP_CORPORA = ("elm", "elm_light", "elm_test")
 #: the SPSDD subentries of the 12-10 corpora (scan of every corpus, build/s4/scripts_g/spsdd_scan.py), with the
 #: superseding subentry EXFOR names (None: not named) and whether that one is in the corpus; a test checks the rule
@@ -141,22 +139,6 @@ SPSDD_KNOWN: dict[str, tuple[str | None, bool]] = {
     "21984089": ("22157033", True), "20302002": ("20302008", True), "20559003": ("22544002", True),
     "22160002": ("22160005", True), "11256011": (None, False), "11256018": (None, False),
 }
-
-
-def drop_reason(subentry: str, corpus: str) -> str | None:
-    """Why a record of ``subentry`` is dropped from ``corpus`` by the review-F rules (EXFOR errors, SPSDD), or None."""
-    sub = str(subentry)[:8]
-    if sub in EXFOR_ERRORS:
-        return EXFOR_ERRORS[sub]
-    if DROP_SPSDD and corpus in SPSDD_DROP_CORPORA:
-        from . import x4text
-
-        sup, by = x4text.superseded(sub)
-        if sup:
-            return ("superseded in EXFOR (STATUS SPSDD, "
-                    + (f"superseded by {by}" if by else "the superseding subentry not named") + "): dropped (review F "
-                    "item 3, decisions.DROP_SPSDD)")
-    return None
 
 
 # ---------------------------------------------------------------------------
@@ -446,10 +428,9 @@ RESOLVED_MAX_MEV: dict[tuple[int, int], tuple[float, str]] = {
                    "0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. "
                    "Bookkeeping: the light calibration windows start at 10-14 MeV"),
 }
-#: above this energy (MeV) a point is "smooth"; between the resolved limit and this, "unresolved". Per target where
-#: the data say so, else the default (light: structure persists to ~10 MeV, light audit; heavy: ~3 MeV, 2026-10-14
+#: above this energy (MeV) a point is "smooth"; between the resolved limit and this, "unresolved", per corpus
+#: (light: structure persists to ~10 MeV, light audit; heavy: ~3 MeV, 2026-10-14
 #: fluctuation table).
-SMOOTH_MIN_MEV: dict[tuple[int, int], float] = {}
 SMOOTH_MIN_DEFAULT = {"elm": 3.0, "elm_light": 10.0}
 #: targets whose low-energy sigma_tot is smooth potential scattering, kept down to E_FLOOR_MEV by this rule instead
 #: (12C: no resonance below the 2.08 MeV level; the evaluated 'resolved range' is a formal R-matrix range)
@@ -471,15 +452,13 @@ EXCLUDED_BANDS_MEV: dict[tuple[int, int], tuple[float, float, str]] = {
 #: per-target settings keyed by an isotope that also hold for the natural element's file (light structure bands)
 for _iso in ((12, 6), (16, 8)):
     _nat = (0, _iso[1])
-    for _m in (SMOOTH_POTENTIAL, EXCLUDED_BANDS_MEV, RESOLVED_MAX_MEV, SMOOTH_MIN_MEV):
+    for _m in (SMOOTH_POTENTIAL, EXCLUDED_BANDS_MEV, RESOLVED_MAX_MEV):
         if _iso in _m and _nat not in _m:
             _m[_nat] = _m[_iso]
 
 
 #: fluctuation threshold X (averaging REPORT): 5 %; 40Ca allowed to about 2.5 MeV (Kyle 12-10 (I))
 FLUCTUATION_THRESHOLD = 0.05
-#: natural Ca at the 40Ca value (Kyle 12-11: Kyle's ~2.5 MeV allowance carried over; its own group gives 5.12)
-NATCA_AT_40CA_VALUE = True
 #: per-target lowest usable energy (MeV) at f = 0.05, k = 5, X = 5 % (Kyle 12-10 (I); diagnostics_s4/averaging/REPORT.md
 #: rev 2 method): the default-use limit. Each value is uncertain by one factor-2 bin: points are WRITTEN down to
 #: E_low / 2 and used by default from E_low (selection.default_use_e_range_MeV). None: no usable low-energy average
@@ -498,9 +477,9 @@ E_LOW_TABLE: dict[tuple[int, int], tuple[float | None, float, str]] = {
     (0, 82): (0.64, 0.173, "refreshed 12-11: unchanged"),
     (40, 20): (2.56, 0.356, "refreshed 12-11: the walk stops at 2.56 (2.56-5.12 MeV bin 4.9 +- 0.8 %, 1.28-2.56 "
                             "9.5 +- 2.6 %); Kyle 12-10: ~2.5 MeV"),
-    (0, 20): ((2.56, 0.342, "natural Ca at the 40Ca value (NATCA_AT_40CA_VALUE)") if NATCA_AT_40CA_VALUE else
-              (5.12, 0.342, "refreshed 12-11, natural Ca its own group: 2.56-5.12 MeV bin 5.4 +- 0.4 % (the 12-10 "
-                            "table used the 40Ca value 2.56)")),
+    # natural Ca at the 40Ca value (Kyle 12-11: the ~2.5 MeV allowance carried over); natural Ca as its own group
+    # gives 5.12 (refreshed 12-11: 2.56-5.12 MeV bin 5.4 +- 0.4 %)
+    (0, 20): (2.56, 0.342, "natural Ca at the 40Ca value (Kyle 12-11)"),
     (48, 20): (None, 1.84, "refreshed 12-11: no populated bin (Harvey 12955, 0.2-0.58 MeV, below the guard)"),
     (90, 40): (0.64, 0.0376, "refreshed 12-11: unchanged"),
     (0, 40): (0.64, 0.0168, "refreshed 12-11: 0.32-0.64 MeV bin 7.8 +- 2.3 % (the 12-10 0.471 was the written-data "
@@ -539,7 +518,6 @@ CIERJACKS_MAX_MEV = 18.0
 #: statistical, 3 % systematic correlated over the whole range, NE-110 detector, dead-time and background corrections,
 #: approved by Larson); 10791010 (J. Harvey's CD) gives only an 'absolute uncertainty' (default 5 % normalisation).
 #: 10791010 used only where 10791002 has no points (its energies above 10791002's last point)
-WEIGMANN_MG_KEEP = "10791002"
 WEIGMANN_MG_002_MAX_MEV = 39.807
 #: subentry -> ((E_min, E_max) MeV with None open, reason): points outside the range are written but not used by
 #: default (selection.default_use_e_range_MeV); a point-range selection, applied by the reader (review B item 9)
@@ -598,12 +576,8 @@ def query_targets() -> dict[tuple[int, int], str]:
     return out
 
 
-#: targets the ELM evaluation excludes anyway (elm_evaluation.EXCLUDED_TARGETS): queried and listed, not written
+#: targets queried only to be listed (role "excluded ..." in query_targets), not written
 def excluded_target(target: tuple[int, int]) -> str | None:
-    from . import elm_evaluation
-
-    if tuple(target) in elm_evaluation.EXCLUDED_TARGETS:
-        return elm_evaluation.EXCLUDED_TARGETS[tuple(target)]
     role = query_targets().get(tuple(target), "")
     return role if role.startswith("excluded") else None
 
@@ -626,10 +600,10 @@ NATURAL_ABUNDANCE_SUPPLEMENT: dict[int, tuple[list, str]] = {
 ISOTOPIC_MIN = 0.90
 
 #: composition.weights for the calibration (review B item 2; library default min_fraction = 0, partial listings
-#: raise): isotopes below 0.1 % of the sample left out with the amount recorded (Kyle 12-10 (I)), and a partial
-#: listing's remainder filled with the unlisted isotopes in natural proportions, recorded (composition.Weights.filled)
+#: raise): isotopes below 0.1 % of the sample left out with the amount recorded (Kyle 12-10 (I)); a calibration fills
+#: a partial listing's remainder with the unlisted isotopes in natural proportions (remainder="natural", recorded in
+#: composition.Weights.filled)
 CALIBRATION_MIN_FRACTION = 0.001
-CALIBRATION_REMAINDER = "natural"
 
 # -- composition read by hand -------------------------------------------------------------------------------------------
 #: enrichments from the entries' own text where SAMPLE has none (review default a): subentry or entry ->
@@ -1094,14 +1068,14 @@ EVAL_SETS: dict[str, dict] = {
 # ---------------------------------------------------------------------------
 
 #: Kyle 12-11: "what we don't want to miss in our model". CORE is the curated list itself, each subentry with its reason;
-#: no automatic threshold defines it. scripts/core_scan.py only LISTS candidates (unique coverage of a corpus / sector /
-#: isotope / projectile cell) to help the curator; a candidate becomes core only by being written into CORE with a
+#: no automatic threshold defines it. A unique-coverage scan (scripts/core_scan.py, deleted 12-12; its listing is
+#: docs/elm_integral/core_scan.md) only LISTED candidates to help the curator; a candidate becomes core only by being written into CORE with a
 #: reason. Keys: subentries (8 characters; review G: entry keys flagged unintended subentries). Status (use / excluded)
 #: is separate: an excluded core record is not used. Never set on elm_test records (annotate.block)
 CORE_CRITERIA = ("a curated, best-judgement list (Kyle 12-11): records we do not want our model to miss, because they "
                  "are accurate (agree with independent sets within their stated errors), precise (small, documented "
                  "errors) and/or the only data in a region of energy - A - Z; each entry carries its reason. No "
-                 "automatic threshold: scripts/core_scan.py only lists unique-coverage candidates")
+                 "automatic threshold: a unique-coverage scan only lists candidates (docs/elm_integral/core_scan.md)")
 CORE: dict[str, str] = {
     "14269003": "Shane et al. 48Ca sigma_tot: the only 48Ca sigma_tot above 10 MeV (unique coverage; review C anchor)",
     "13735002": "Carlton et al. (ORELA 208Pb sigma_tot): dense, precise, the low-energy 208Pb reference (Kyle 12-10 (I) "
@@ -1354,10 +1328,8 @@ ANGULAR_SELECTION: tuple[tuple[str, str, float | None, str, str], ...] = (
      "Hansen et al. (1983), 209Bi(p,n)209Po IAS at 27 MeV (PAR,DA; IAS-NUMB=0); odd-A: elm_test (out_of_domain "
      "'odd-A'). CAJaD scan: +-DATA-ERR only at the 4 back angles. " + _HANSEN_ERR.format(fig="9")),
 )
-#: Hansen T0112 subentries not used: deformed targets (Kyle 12-09)
-ANGULAR_NOT_USED = {"T0112002": "181Ta: deformed", "T0112005": "232Th: deformed", "T0112006": "238U: deformed",
-                    "T0112007": "232Th(p,p): actinide elastic excluded", "T0112008": "238U(p,p): actinide elastic "
-                                                                                     "excluded"}
+# Hansen T0112 subentries not used (Kyle 12-09): T0112002 181Ta, T0112005 232Th, T0112006 238U (deformed);
+# T0112007 232Th(p,p), T0112008 238U(p,p) (actinide elastic excluded)
 ANGULAR_OUT_OF_DOMAIN: dict[str, str] = {"T0112003": "odd-A", "T0112004": "odd-A"}
 #: review C (5): D-7 rule for angular points without a statistical error: subentry -> (angles deg, rule, flag)
 ANGULAR_MISSING_ERRORS: dict[str, tuple[tuple[float, ...], str, str]] = {
@@ -1403,9 +1375,7 @@ PN_HIGH_ENERGY: tuple[tuple[str, str, float, str, float | None, str], ...] = (
        "IAS row is not identified in EXFOR (no LEVEL-PROP); read the thesis before use")
       for k, t in ((3, "116Sn"), (4, "120Sn"), (5, "124Sn"))),
 )
-#: high-energy (p,n) on ELM targets in EXFOR that is NOT the IAS (recorded so it is not searched for again)
-PN_HIGH_ENERGY_NOT_IAS = {
-    "E1664005": "90Zr(p,n) at 295 MeV (Wakasa et al., PRC 55, 2909 (1997)): the 2.3 MeV 1+ (GT) state; no IAS row",
-    "C0134004-C0134018": "48Ca(p,n) at 134/160 MeV other states (C0134004 = IAS at 160 MeV is in the corpus)",
-    "C1612002/003": "48Ca(p,n) at 160 MeV, E-LVL 2.51 and 16.8 MeV (GT), Goodman et al., PRL 45, 699 (1980)",
-}
+# high-energy (p,n) on ELM targets in EXFOR that is NOT the IAS (so it is not searched for again): E1664005 90Zr(p,n)
+# at 295 MeV (Wakasa et al., PRC 55, 2909 (1997)), the 2.3 MeV 1+ (GT) state, no IAS row; C0134004-C0134018 48Ca(p,n)
+# at 134/160 MeV other states (C0134004 = IAS at 160 MeV is in the corpus); C1612002/003 48Ca(p,n) at 160 MeV,
+# E-LVL 2.51 and 16.8 MeV (GT), Goodman et al., PRL 45, 699 (1980)

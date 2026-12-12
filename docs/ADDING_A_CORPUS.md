@@ -152,7 +152,7 @@ publication. An override can name the error columns (`parsing_kwargs`), rescale 
 
 ```bash
 uv run python scripts/apply_author_errors.py
-uv run python scripts/audit_reader_errors.py NAME_evaluated
+uv run pytest tests/test_reader_errors.py -k reader_only   # the audit (author_errors.audit_record)
 ```
 
 `apply_author_errors.py` rebuilds every evaluated copy, including `data/NAME_evaluated`, from its static corpus; it

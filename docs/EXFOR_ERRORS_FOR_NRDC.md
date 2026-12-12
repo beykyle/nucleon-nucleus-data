@@ -6,7 +6,7 @@ Nothing is patched silently. Older items are in `docs/ELM_INTEGRAL_CURATION_DESI
 | subentry | error | source | nnd handling |
 |---|---|---|---|
 | T0108009 | **Energy.** EN is 134.7 MeV, but the Schwandt et al. paper (PRC 26, 55 (1982)) lists 120Sn(p,p) only at 104 MeV (abstract and figures; no 120Sn at 134.7 MeV). The 17 angles and values are identical to T0152006 (Kailas et al., PRC 29, 2075 (1984), EN 103.5 MeV, the paper's "104 MeV"). **Error typo:** the last point's DATA-ERR is 0.0073 mb/sr; T0152006 has 0.073. | Both papers (local collection), EXFOR T0108009 / T0152006 compared row by row (12-10); reviews F and G | Dropped (`decisions.EXFOR_ERRORS`). T0152006 is kept. |
-| O0287011–O0287017 | **Angle frame.** The angles are coded `ANG` (lab), but they are the CM images of the paper's 2.5° lab grid. The value frame is CM. | PRC 10, 307 ("2.5 deg steps between 15 and 167.5 deg (lab)"); `docs/labframe/frame_verdicts.tsv` | `frames.ANGLE_FRAME` / `VALUE_FRAME` (12-10; review F item 2 added 011, 013, 014, 015 and 017) |
+| O0287011–O0287017 | **Angle frame.** The angles are coded `ANG` (lab), but they are the CM images of the paper's 2.5° lab grid. The value frame is CM. | PRC 10, 307 ("2.5 deg steps between 15 and 167.5 deg (lab)"); `docs/labframe/frame_verdicts.tsv` | `kinematics.ANGLE_FRAME` / `VALUE_FRAME` (12-10; review F item 2 added 011, 013, 014, 015 and 017) |
 | O0325005 | The 19F values are for the teflon molecule. | design N9 | Excluded |
 | F1089011 | 18O `(P,NON),PAR` is inelastic scattering, not σ_R. | design N9 | Excluded |
 | 40617008 | The SAMPLE code is `(40-ZR-100,ENR=0.922)`, but the text gives Zr-94 at 92.2 %. | design N11 | `COMPOSITION_OVERRIDES` |
@@ -14,7 +14,7 @@ Nothing is patched silently. Older items are in `docs/ELM_INTEGRAL_CURATION_DESI
 
 ## Superseded subentries (STATUS SPSDD)
 
-These are not EXFOR errors; the list is here for completeness. The ELM family drops them (`decisions.DROP_SPSDD`).
+These are not EXFOR errors; the list is here for completeness. The ELM family drops them (`decisions.SPSDD_DROP_CORPORA`).
 EXFOR does not name the superseding subentry for 11256011 and 11256018 (Fossan 1961, C and O σ_tot).
 
 | dropped | superseded by (EXFOR STATUS) | superseding set in the corpus |

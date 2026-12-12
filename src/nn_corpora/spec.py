@@ -224,23 +224,6 @@ def validate_sector(corpus: str, sector: str, spec_dir: Path = SPEC_DIR) -> list
     return problems
 
 
-def load_all(spec_dir: Path = SPEC_DIR) -> list[SpecRow]:
-    return [row for cs in available_sectors(spec_dir) for row in load_sector(*cs, spec_dir)]
-
-
-def group_by_entry(rows: list[SpecRow]) -> dict[tuple[tuple[int, int], str], list[SpecRow]]:
-    """Group rows by (target, EXFOR entry), the unit of retrieval.
-
-    ``ExforEntry`` retrieves a whole entry at a time, and one entry commonly supplies
-    several targets, so the target is part of the key.
-    """
-    grouped: dict[tuple[tuple[int, int], str], list[SpecRow]] = {}
-    for row in rows:
-        if row.in_exfor:
-            grouped.setdefault((row.target, row.entry), []).append(row)
-    return grouped
-
-
 # ---------------------------------------------------------------------------
 # ELM corpus
 # ---------------------------------------------------------------------------
@@ -311,7 +294,6 @@ ELM_LIGHT_EX_IAS: dict[tuple[int, int], float] = {
 }
 ELM_LIGHT_ELASTIC_EINC_RANGE = ELM_ELASTIC_EINC_RANGE
 ELM_LIGHT_PN_EINC_RANGE = ELM_PN_EINC_RANGE
-ELM_LIGHT_INTEGRAL_EINC_RANGE = (0.1, 200.0)  # survey only (scripts/survey_elm_light.py); curation: decisions.E_MAX
 
 
 def elm_light_pn_targets() -> list[tuple[int, int]]:

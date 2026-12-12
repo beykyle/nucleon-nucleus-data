@@ -5,11 +5,8 @@ import json
 import numpy as np
 import pytest
 
-from periodictable import elements
-
 from nn_corpora import author_errors, elm_evaluation, spec
 from nn_corpora.chain import chain_of, errors_before_added_error, payload_points, pre_floor_errors
-from nn_corpora.serialize import Record
 
 ELM = spec.DATA_DIR / "elm"
 
@@ -39,16 +36,6 @@ def test_steps_recorded_in_the_chain():
     assert again == p  # never twice (MARK)
     q = elm_evaluation.evaluate(_payload([0.1], [0.5]), "elastic_diff_xs", (40, 20))
     assert "chain" not in q and elm_evaluation.MARK in q["evaluations"]  # nothing changed: no step
-
-
-def test_excluded_targets_dropped(monkeypatch):
-    """The mechanism (148Sm was excluded under the old beta2 cut; the rotor rule, Kyle 12-11, excludes none)."""
-    assert not elm_evaluation.EXCLUDED_TARGETS
-    monkeypatch.setitem(elm_evaluation.EXCLUDED_TARGETS, (148, 62), "test")
-    r = [Record(target=(148, 62), payload=_payload([1.0], [0.1])), Record(target=(208, 82), payload=_payload([1.0], [0.1]))]
-    out = elm_evaluation.apply(r, "elm", "elastic_diff_xs")
-    assert [x.target for x in out] == [(208, 82)]
-    assert elm_evaluation.apply(r[:1], "kduq_evaluated", "elastic_diff_xs")  # other corpora untouched
 
 
 def test_revert_restores_the_published_errors():
@@ -121,7 +108,6 @@ def test_elm_data_carry_the_evaluation():
             continue
         n += 1
         assert elm_evaluation.MARK in rec.get("evaluations", []), path
-        assert not any(path.stem == f"{elements[Z].symbol}_{A}" for A, Z in elm_evaluation.EXCLUDED_TARGETS), path
         assert not str(rec["EXFORAccessionNumber"]).startswith("C0622"), path
         assert elm_evaluation.excluded_record(rec) is None, (path, rec["EXFORAccessionNumber"], rec.get("energy"))
         if path.parent.name in elm_evaluation.FLOOR_SECTORS:

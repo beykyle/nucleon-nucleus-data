@@ -32,8 +32,7 @@ def load(path: Path) -> list[dict]:
     return json.loads(path.read_text())
 
 
-if not corpus_files():
-    pytest.skip("no curated data yet; run scripts/build.py first", allow_module_level=True)
+assert corpus_files(), "no curated data: run scripts/build.py first"
 
 
 @pytest.fixture(scope="module")

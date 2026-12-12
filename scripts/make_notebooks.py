@@ -8,7 +8,6 @@ Each shows the sector's records by curation status, the curation log of the angl
 (docs/elm_integral/<sector>_log.json), and every record, one figure per target (plotting.record_figures).
 Regenerating overwrites hand edits.
 """
-import json
 from pathlib import Path
 
 import nbformat as nbf

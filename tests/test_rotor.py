@@ -53,11 +53,8 @@ def test_routing_follows_the_rule():
     assert rotor.is_rotor((12, 6)) and rotor.is_rotor((24, 12))
     assert not any(D.corpus_of(t) == "elm_light" for t in D.DEFORMED_TARGETS)
     # Kyle 12-11: the rotor rule REPLACES the beta2 cut: 42Ca, 44Ca, 148Sm (not rotors) are ELM targets
-    from nn_corpora import elm_evaluation
-
     for t in ((42, 20), (44, 20), (148, 62)):
         assert not rotor.is_rotor(t) and t in spec.elm_targets() and D.query_targets()[t] == "elm"
-    assert not elm_evaluation.EXCLUDED_TARGETS
     assert set(spec.elm_targets()) == set(spec.ELM_CANDIDATE_TARGETS)  # no candidate is a rotor
     assert spec.ELM_EX_IAS[(42, 20)] == 0.0 and spec.ELM_EX_IAS[(44, 20)] == 2.779
     assert {(42, 20), (44, 20)} <= set(spec.elm_pn_targets())
@@ -75,7 +72,7 @@ def test_rotor_flag_in_elm_light_and_dicello_flags():
         assert any(x.startswith("low_E_sharp_surface") for x in fl)
     assert any("ERR-3" in x for x in D.extra_flags("O0253017", (40, 20), "elm"))
     assert not [f for f in D.extra_flags("O0341002", (0, 6), "elm_light") if not f.startswith("rotor_R42")]  # 12C: no Dicello flag
-    assert D.NATCA_AT_40CA_VALUE and D.E_LOW_TABLE[(0, 20)][0] == 2.56
+    assert D.E_LOW_TABLE[(0, 20)][0] == 2.56
 
 
 def test_written_data_hold_no_rotor_in_elm():

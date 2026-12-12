@@ -3,8 +3,7 @@
 Applied to the ELM corpus only, after ``author_errors`` (``serialize.write_sector`` for corpus "elm"), so every
 calibration reading ``data/elm`` uses exactly this data:
 
-1. Excluded targets (``EXCLUDED_TARGETS``): deformed nuclei, for which a spherical optical model is not adequate;
-   and excluded subentries and measurements (``EXCLUDED_SUBENTRIES``, ``EXCLUDED_RECORDS``): Fowler 208Pb(n,n),
+1. Excluded subentries and measurements (``EXCLUDED_SUBENTRIES``, ``EXCLUDED_RECORDS``): Fowler 208Pb(n,n),
    outliers in the isolated-resonance region, and Shane's natural-Ca sigma_tot labelled 40Ca.
 2. A per-point relative error floor on cross sections (``REL_ERR_FLOOR``, 2 %): y_err = max(y_err, floor * |y|).
    Unrecognised systematic uncertainties of this size are typical; without a floor a few sets with sub-percent errors
@@ -31,9 +30,8 @@ from . import spec
 from .chain import Drop, ErrorAdd, ErrorFloor, apply_to_payload, chain_of, mark, payload_points, unmark
 
 MARK = "elm-evaluation v1"
-#: (A, Z) -> reason. None since the rotor rule (Kyle 12-11, spec.elm_targets) replaced the beta2 cut: 148Sm (R4/2
-#: 2.15), excluded here from 2026-10-14 as deformed (beta2 0.142), is not a rotor and is an ELM target
-EXCLUDED_TARGETS: dict[tuple[int, int], str] = {}
+# Deformed targets are not excluded here: the rotor rule (Kyle 12-11, spec.elm_targets) replaced the beta2 cut that
+# excluded 148Sm here from 2026-10-14 (R4/2 2.15, not a rotor: an ELM target)
 _RES = ("in the isolated-resonance region and {r} the TALYS (KD03 + compound) elastic; removed (2026-10-14). "
         "Resonance structure in sigma_tot exceeds 20 % (beyond statistics) up to ~3 MeV in 208Pb (13735002) and "
         "40Ca (10721002), which an energy-averaged optical model does not describe (docs/ELM_CALIBRATION_DATA.md)")
@@ -87,7 +85,7 @@ FLOOR_SECTORS = {"elastic_diff_xs", "charge_exchange", "neutron_total", "proton_
 
 def evaluate(payload: dict, sector: str, target: tuple[int, int]) -> dict | None:
     """The evaluated payload, or None if the record is excluded."""
-    if tuple(target) in EXCLUDED_TARGETS or excluded_record(payload):
+    if excluded_record(payload):
         return None
     if MARK in (payload.get("evaluations") or []):  # evaluated already: never twice
         return payload

@@ -23,13 +23,6 @@ from exfor_tools.reaction import Reaction
 from . import author_errors, elm, errors, munge, retrieve, serialize, spec, x4text
 from .chain import Chain, Combine, ErrorSet, Scale, apply_to_measurement, measurement_points, stamp
 
-#: ELM sector -> (quantities, process, output directory name).
-ELM_SECTORS = {
-    "elastic_diff_xs": (("dXS/dA", "dXS/dRuth"), "el"),
-    "elastic_ay": (("Ay",), "el"),
-    "charge_exchange": (("dXS/dA",), "pn"),
-}
-
 
 @dataclass
 class ElmSectorResult:

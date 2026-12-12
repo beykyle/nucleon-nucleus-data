@@ -146,7 +146,7 @@ class TestScatteringCode:
 
         from nn_corpora import errors
 
-        for row in spec.load_all():
+        for row in [r for cs in spec.available_sectors() for r in spec.load_sector(*cs)]:
             if not row.in_exfor or row.sector not in ELASTIC_SECTORS:
                 continue
             try:
@@ -162,7 +162,7 @@ class TestScatteringCode:
     def test_bounded_scattering_is_flagged_with_its_bound(self):
         """The quasi-elastic subentries are found, and none is mistaken for resolved."""
         bounds = {}
-        for row in spec.load_all():
+        for row in [r for cs in spec.available_sectors() for r in spec.load_sector(*cs)]:
             if not row.in_exfor or row.sector not in ELASTIC_SECTORS:
                 continue
             bound = retrieve.summed_scattering_bound(row.entry, row.subentry, row.pointer)

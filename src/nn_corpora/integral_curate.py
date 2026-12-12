@@ -36,7 +36,7 @@ from pathlib import Path
 import numpy as np
 
 from . import decisions as D
-from . import errors, serialize, spec, x4text
+from . import author_errors, errors, serialize, spec, x4text
 from . import composition as C
 from .composition import natural_abundances, natural_source
 from .chain import Chain, Combine, Drop, ErrorAdd, ErrorSet, Frame, Norm, Points, Read, Sort, Window
@@ -593,7 +593,7 @@ def apply_exclusions(result: IntegralResult) -> None:
         if why is None and s.kinematics == "forward":
             why = D.excluded_target(s.nucleus)
         if why is None:  # review F: EXFOR errors and EXFOR STATUS SPSDD, before any selection sees the set
-            why = D.drop_reason(s.subentry, D.TEST_CORPUS if s.kinematics == "inverse" else D.corpus_of(s.nucleus))
+            why = author_errors.drop_reason(s.subentry, D.TEST_CORPUS if s.kinematics == "inverse" else D.corpus_of(s.nucleus))
         if why is not None:
             result.excluded.append(f"{s.key} ({_label(s.nucleus)}): {why}")
         else:
@@ -1233,7 +1233,7 @@ def low_energy_limit(target: tuple[int, int], sets) -> tuple[float, str, dict]:
         return max(v, D.E_FLOOR_MEV), f"manual: {why}", {**det, "manual_MeV": v}
     if t in D.E_LOW_TABLE:  # Kyle 12-10 (I): the averaging diagnostic's per-target limits, +-1 factor-2 bin
         e_low, guard, note = D.E_LOW_TABLE[t]
-        smooth = D.SMOOTH_MIN_MEV.get(t, D.SMOOTH_MIN_DEFAULT[D.corpus_of(t if t[0] else (1, t[1]))])
+        smooth = D.SMOOTH_MIN_DEFAULT[D.corpus_of(t if t[0] else (1, t[1]))]
         if not D.E_LOW_WRITE_CUT:  # diagnostic build (E_low refresh): every point to the floor, limits unchanged
             cut = D.E_FLOOR_MEV
             use = smooth if e_low is None else e_low
@@ -1435,7 +1435,7 @@ def _record(s: IntegralSet, limits: dict | None = None) -> serialize.Record:
     if sector == "neutron_total":
         t = tuple(s.file_target)
         lim, why, det = (limits or {}).get(t, (D.E_FLOOR_MEV, "floor", {}))
-        smooth = D.SMOOTH_MIN_MEV.get(t, D.SMOOTH_MIN_DEFAULT[corpus])
+        smooth = D.SMOOTH_MIN_DEFAULT[corpus]
         payload["regions"] = {"low_energy_limit_MeV": lim, "smooth_min_MeV": smooth, "limit_reason": why,
                               "limit_details": det,
                               **({"excluded_band_MeV": list(D.EXCLUDED_BANDS_MEV[t][:2]),

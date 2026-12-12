@@ -126,13 +126,13 @@ class TestFrames:
             assert m.x_units == "CM-degrees"
 
     def test_data_with_cm_angles_taken_as_cm_and_noted(self, monkeypatch):
-        from nn_corpora import frames
+        from nn_corpora import kinematics
 
         m = FakeMeasurement([30.0, 60.0], [1.0, 0.5], y_frame="LAB", y_label="DATA")
         munge.to_cm_degrees(m, (12, 6), (1, 0))
         np.testing.assert_array_equal(m.y, [1.0, 0.5])
         assert any("inconsistent coding" in n for n in m.notes)
-        monkeypatch.setitem(frames.VALUE_FRAME, "X0000002", ("LAB", "the paper"))
+        monkeypatch.setitem(kinematics.VALUE_FRAME, "X0000002", ("LAB", "the paper"))
         m = FakeMeasurement([30.0, 60.0], [1.0, 0.5], y_frame="LAB", y_label="DATA")
         munge.to_cm_degrees(m, (12, 6), (1, 0))
         ft = kin.frame_transform((12, 6), (1, 0), 65.0)
@@ -141,10 +141,10 @@ class TestFrames:
 
     def test_angle_frame_override_and_paper_verdicts(self):
         """O0287012: coded lab ANG, angles already CM (paper check 12-10); values CM per the verdict table."""
-        from nn_corpora import frames
+        from nn_corpora import kinematics
 
-        assert frames.VALUE_FRAME["O0287012"][0] == "CM" and frames.VALUE_FRAME["10263004"][0] == "CM"
-        assert all(f == "CM" for f, _ in frames.VALUE_FRAME.values())  # the check found no lab-frame values
+        assert kinematics.VALUE_FRAME["O0287012"][0] == "CM" and kinematics.VALUE_FRAME["10263004"][0] == "CM"
+        assert all(f == "CM" for f, _ in kinematics.VALUE_FRAME.values())  # the check found no lab-frame values
         m = FakeMeasurement([15.08, 90.4], [1.0, 0.5], x_units="LAB-degrees", y_frame="LAB", y_label="DATA")
         m.subentry = "O0287012"
         munge.to_cm_degrees(m, (208, 82), (1, 1))
@@ -156,9 +156,9 @@ class TestFrames:
     @pytest.mark.parametrize("sub", ["O0287011", "O0287013", "O0287014", "O0287015", "O0287017"])
     def test_clark_override_covers_every_clark_set(self, sub):
         """Review F item 2: O0287011-017 are all CM angles coded lab: no second conversion, no Jacobian."""
-        from nn_corpora import frames
+        from nn_corpora import kinematics
 
-        assert frames.ANGLE_FRAME[sub][0] == "CM" and frames.VALUE_FRAME[sub][0] == "CM"
+        assert kinematics.ANGLE_FRAME[sub][0] == "CM" and kinematics.VALUE_FRAME[sub][0] == "CM"
         m = FakeMeasurement([15.08, 90.4], [1.0, 0.5], x_units="LAB-degrees", y_frame="LAB", y_label="DATA")
         m.subentry = sub
         munge.to_cm_degrees(m, (208, 82), (1, 1))
@@ -176,14 +176,14 @@ class TestFrames:
     def test_unresolved_value_frame_is_kept_as_cm_and_flagged(self):
         """Review F item 4: DATA with ANG-CM and no verdict: CM, unchanged values, flag value_frame_unresolved (with
         the verdict table's evidence where it has a row)."""
-        from nn_corpora import frames
+        from nn_corpora import kinematics
 
         m = FakeMeasurement([30.0, 60.0], [1.0, 0.5], y_frame="LAB", y_label="DATA")
         munge.to_cm_degrees(m, (12, 6), (1, 0))
         np.testing.assert_array_equal(m.y, [1.0, 0.5])
         assert m.value_frame_unresolved.startswith("value frame unresolved, taken as CM")
         m.subentry = "12191011"
-        assert "low confidence" in frames.unresolved_reason("12191011", "x")
+        assert "low confidence" in kinematics.unresolved_reason("12191011", "x")
         resolved = FakeMeasurement([30.0, 60.0], [1.0, 0.5])
         munge.to_cm_degrees(resolved, (12, 6), (1, 0))
         assert getattr(resolved, "value_frame_unresolved", None) is None

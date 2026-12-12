@@ -70,30 +70,28 @@ def to_cm_degrees(measurement, target: tuple[int, int], projectile: tuple[int, i
                   ejectile: tuple[int, int] | None = None, residual: tuple[int, int] | None = None,
                   Ex: float = 0.0) -> None:
     """Put a differential measurement in the CM frame: angles in CM degrees and, for absolute cross sections given in
-    the laboratory frame (``frames.value_frame``), values and uncertainties multiplied by the solid-angle Jacobian
+    the laboratory frame (``kinematics.value_frame``), values and uncertainties multiplied by the solid-angle Jacobian
     J = dOmega_lab / dOmega_cm at the CM angle (lab-frame fix, Kyle 12-10). Ratios to Rutherford and analysing powers
     are frame invariant. Relativistic two-body kinematics (``kinematics.frame_transform``); elastic scattering unless
     ``ejectile`` / ``residual`` / ``Ex`` give another channel ((p,n) to the analog state). Runs before the ratio to
     Rutherford and before any compound-elastic subtraction; idempotent (sets ``y_frame = "CM"``)."""
-    from . import frames
-
     if measurement.x_units not in (CM_DEGREES, LAB_DEGREES):
         raise ValueError(
             f"{measurement.subentry}: cannot interpret angle units {measurement.x_units!r}"
         )
     sub = str(measurement.subentry)[:8]
-    if measurement.x_units == LAB_DEGREES and frames.ANGLE_FRAME.get(sub, ("",))[0] == "CM":
+    if measurement.x_units == LAB_DEGREES and kin.ANGLE_FRAME.get(sub, ("",))[0] == "CM":
         measurement.x_units = CM_DEGREES
-        apply_to_measurement(measurement, Frame(kind="relabel", reason=frames.ANGLE_FRAME[sub][1]))
-    frame, why = frames.value_frame(measurement)
-    if getattr(measurement, "y_label", None) is not None and sub in frames.VALUE_FRAME and frame == "CM":
+        apply_to_measurement(measurement, Frame(kind="relabel", reason=kin.ANGLE_FRAME[sub][1]))
+    frame, why = kin.value_frame(measurement)
+    if getattr(measurement, "y_label", None) is not None and sub in kin.VALUE_FRAME and frame == "CM":
         note(measurement, f"frame of the values checked (12-10): {why}")
     lab_angles, lab_values = measurement.x_units == LAB_DEGREES, frame == "LAB"
     if not (lab_angles or lab_values):
         if "inconsistent" in why:
             note(measurement, why)
             # review F: kept as CM, flagged (no hold-out); the paper / entry-text verdict where there is one
-            measurement.value_frame_unresolved = frames.unresolved_reason(sub, why)
+            measurement.value_frame_unresolved = kin.unresolved_reason(sub, why)
         if frame == "CM":
             measurement.y_frame, measurement.y_label = "CM", None
         return

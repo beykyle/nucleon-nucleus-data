@@ -367,7 +367,7 @@ def test_heavy_limits_from_the_averaging_e_low_table():
                     ((206, 82), 1.28), ((0, 40), 0.64), ((124, 50), 2.56)):  # 12-11 refresh (natCa own group)
         v, why, det = ic.low_energy_limit(t, [])
         assert det["default_use_from_MeV"] == want and v == pytest.approx(max(want / 2, D.E_FLOOR_MEV))
-    assert D.NATCA_AT_40CA_VALUE and D.E_LOW_WRITE_CUT and "12-11" in D.E_LOW_TABLE_SOURCE
+    assert D.E_LOW_TABLE[(0, 20)][0] == 2.56 and D.E_LOW_WRITE_CUT and "12-11" in D.E_LOW_TABLE_SOURCE
     v, why, det = ic.low_energy_limit((88, 38), [])
     assert det["E_low_MeV"] is None and v == 0.12 and det["default_use_from_MeV"] == 3.0
 
@@ -435,7 +435,7 @@ def test_author_corrected_data_get_no_composition_weights(sigtot):
     assert "erroneous" in c["renormalised_by_authors"]["quote"] and c["renormalised_by_authors"]["shift"] == 0.02
     assert "13569010" not in D.AUTHOR_CORRECTED
     assert any(x.startswith("renormalised_by_authors") for x in f["selection"]["flags"])
-    w = C.weights(f, min_fraction=D.CALIBRATION_MIN_FRACTION, remainder=D.CALIBRATION_REMAINDER)
+    w = C.weights(f, min_fraction=D.CALIBRATION_MIN_FRACTION, remainder="natural")
     assert w.isotopes == [(40, 20, 1.0)]
     assert f["data"]["systematic_normalization_error"] == pytest.approx(0.03)
     assert "14661006" in D.AUTHOR_CORRECTED and "natNi" in D.AUTHOR_CORRECTED["14661006"]["quote"]
@@ -529,7 +529,7 @@ def test_review_1210_rebuild_switches():
     'X AND Y atoms/b', author self-shielding correction (12853), Zircaloy note, silent carbons, Pruitt flag."""
     assert D.CIERJACKS_MAX_MEV == 18.0 and D.DEFAULT_USE_E_RANGE["20742002"][0] == (None, 18.0)
     assert "99.3 %" in D.SET_ASIDE["22027002"]
-    assert D.WEIGMANN_MG_KEEP == "10791002" and D.DEFAULT_USE_E_RANGE["10791010"][0][0] > 39.8
+    assert D.DEFAULT_USE_E_RANGE["10791010"][0][0] > 39.8
     assert D.THICKNESS_OVERRIDE["12715003"]["all_atoms_per_b"] == [pytest.approx(0.2037, abs=1e-4), 0.3125]
     th = ic.sample_thickness("NATURAL ZIRCONIUM WITH THICKNESSES OF 0.0646 AND 0.1649 ATOMS/BARN")
     assert th["all_atoms_per_b"] == [0.0646, 0.1649] and th["atoms_per_b"] == 0.1649

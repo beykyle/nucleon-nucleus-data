@@ -56,7 +56,7 @@ SUPPLEMENT = {name for name, c in spec.TABULATED.items() if c.from_supplement}
 
 @pytest.fixture(scope="module")
 def all_rows():
-    return spec.load_all()
+    return [r for cs in spec.available_sectors() for r in spec.load_sector(*cs)]
 
 
 @pytest.fixture(scope="module")
@@ -127,7 +127,7 @@ def test_no_accession_invented_or_dropped():
         capture_output=True, text=True, check=True,
     ).stdout
     in_text = set(re.findall(r"\b([A-Z0-9]\d{7})[A-Z0-9]?\b", text))
-    in_spec = {r.subentry for r in spec.load_all() if r.in_exfor and r.corpus in SUPPLEMENT}
+    in_spec = {r.subentry for r in [r for cs in spec.available_sectors() for r in spec.load_sector(*cs)] if r.in_exfor and r.corpus in SUPPLEMENT}
 
     assert not in_spec - in_text, "spec contains subentries absent from the PDF"
     # These two appear only in the Test corpus Comments, which direct them to be

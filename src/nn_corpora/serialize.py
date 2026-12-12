@@ -133,7 +133,7 @@ def to_record(
     notes = getattr(measurement, "notes", None) or []
     payload["notes"] = list(notes) if isinstance(notes, list) else [notes]
     unresolved = getattr(measurement, "value_frame_unresolved", None)
-    if unresolved:  # review F: the value frame could not be resolved; taken as CM (frames.unresolved_reason)
+    if unresolved:  # review F: the value frame could not be resolved; taken as CM (kinematics.unresolved_reason)
         payload["value_frame_unresolved"] = unresolved
     bound = getattr(measurement, "summed_excitation_max_mev", None)
     if bound is not None:

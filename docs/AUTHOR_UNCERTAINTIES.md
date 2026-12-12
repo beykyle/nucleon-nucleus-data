@@ -340,9 +340,9 @@ correction from being applied twice.
   - a per-paper correction covers exactly those points;
   - Fricke's errors equal `ERR-DIG` ⊕ `ERR-1` wherever `ERR-1` is given.
 
-**Audit.** `uv run python scripts/audit_reader_errors.py [corpus ...]` lists every record with reader-only points in
-EXFOR, or with points whose error is below EXFOR's author error, and whether it is corrected. By default it covers the evaluated
-corpora; name a static corpus (`kduq`, `chuq`, `test`) to see what it carries.
+**Audit.** `author_errors.audit_record(record)` lists a record's reader-only points in EXFOR, and its points whose
+error is below EXFOR's author error, and whether it is corrected; `tests/test_reader_errors.py`
+(`test_every_reader_only_record_is_corrected`) runs it over every evaluated corpus.
 
 **Matching records to EXFOR rows.** Points are matched by angle (within 0.06°). Where EXFOR has several rows at
 one angle (22987002, 56Fe(n,n) at 96 MeV: 40.2 and 36.9 mb/sr at 33.6°), each record point there takes its own row,

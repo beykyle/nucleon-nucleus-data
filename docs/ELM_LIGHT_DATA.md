@@ -39,12 +39,11 @@ excluded, repaired and dropped in `docs/elm_light_curation_report.txt` (and, wit
 **IAS energies** (`spec.ELM_LIGHT_EX_IAS`): ENSDF via the IAEA LiveChart API (2026-11-10), the lowest 0⁺ level with
 T = (N−Z)/2 in (A, Z+1). They agree with elm_light's `LIGHT_EX_IAS` to 0.3 keV where both exist.
 
-## 1. Survey (scripts/survey_elm_light.py, 2026-11-10; X4-2025-12-31)
+## 1. Survey (2026-11-10; X4-2025-12-31; the survey script and its CSV were deleted 12-12, in the git history)
 
-Run before the decisions above, so it still lists 36S and 36Ar (and `survey_elm_light.py` now skips them). Read-only: what EXFOR holds per target and observable, before any curation decision. Raw counts, in the windows of
+Run before the decisions above, so it still lists 36S and 36Ar . Read-only: what EXFOR holds per target and observable, before any curation decision. Raw counts, in the windows of
 `spec` (elastic and Ay 0–200 MeV with ≥ 5 points; (p,n) to the IAS ±0.3 MeV, 5–200 MeV; σ_tot and σ_R 0.1–200 MeV).
-σ_R counts EXFOR (p,non) and (p,R) together. Excluded natural targets are listed for information only. Machine-readable:
-`docs/elm_light_survey.csv`.
+σ_R counts EXFOR (p,non) and (p,R) together. Excluded natural targets are listed for information only.
 
 EXFOR cells: entries/sets/points (energy span, MeV); 'unparsed': entries exfor_tools failed to parse (curation may recover them). Corpora: sets in kduq / test / chuq.
 

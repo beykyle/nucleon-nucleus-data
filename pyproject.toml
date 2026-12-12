@@ -35,7 +35,6 @@ dev = [
     "jitr>=2.5",
     "jupyter>=1.0",  # notebooks run with jupyter nbconvert --execute (the one runner)
     "ipykernel>=6.29",
-    "black>=24.0",
 ]
 
 [tool.uv.sources]
