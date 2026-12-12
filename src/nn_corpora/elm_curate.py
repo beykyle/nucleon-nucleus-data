@@ -52,7 +52,7 @@ class ElmSectorResult:
                 lines.append(f"  {label}")
                 lines.extend(f"    {i}" for i in items)
         if UNPARSEABLE_ENTRIES:
-            lines.append("  left out of the query: exfor_tools cannot parse (UNPARSEABLE_ENTRIES)")
+            lines.append("  left out of the query: exfor_tools cannot parse")
             lines.extend(f"    {k}: {v}" for k, v in sorted(UNPARSEABLE_ENTRIES.items()))
         return "\n".join(lines)
 

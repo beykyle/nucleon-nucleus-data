@@ -85,7 +85,7 @@ MANUAL_DROPS: dict[str, str] = {
     "O2096002": "Greenlees & Souch, PPS A 69, 686 (1956), Mg(p,p) 9.63 MeV coded as 24Mg: a 'piece of pure Mg foil', "
                 "i.e. natural Mg (79 % 24Mg, excluded); digitised from a figure (CAJAD), ~300x below Rutherford at 7 deg",
     "13946002": "Osborne, Brady & Romero, PRC 70, 054613 (2004), 12C 65-185 MeV: resolution 2.5-4.5 MeV does not resolve "
-                "the 4.44 MeV 2+; its contribution estimated with DWUCK4 (< 1 %; Kyle: no model-corrected inelastic)",
+                "the 4.44 MeV 2+; its contribution estimated with DWUCK4 (< 1 %); a model-corrected inelastic is not used",
     "20240003": "Deconninck & Meulders, PRC 1, 1326 (1970), 12C 17-20 MeV: 3.5 ns over 2 m (about 3-4 MeV at 20 MeV); "
                 "elastic and the 4.44 MeV state separated only by a two-Gaussian fit",
     "20240004": "Deconninck & Meulders, PRC 1, 1326 (1970), 12C: as 20240003",
@@ -287,14 +287,14 @@ READER_ONLY_DROPS: dict[tuple[str, float], str] = {
     ("F0256003", 35.0): "C_12 p elastic_diff_xs: 34 of 34 points carry only the EXFOR reader (digitisation) error",
     ("F0256004", 35.0): "Mg_24 p elastic_diff_xs: 30 of 30 points carry only the EXFOR reader (digitisation) error",
     ("F0256005", 35.0): "Si_28 p elastic_diff_xs: 25 of 25 points carry only the EXFOR reader (digitisation) error",
-    ("F0471003", 19.9): "no author error in the paper (checked 2026-11-11): Girod et al., J. Phys. 31 (1970) 125: no error stated; normalised to Dickens et al.",
-    ("F0471003", 21.2): "no author error in the paper (checked 2026-11-11): Girod et al., J. Phys. 31 (1970) 125: no error stated; normalised to Dickens et al.",
-    ("F0471003", 22.65): "no author error in the paper (checked 2026-11-11): Girod et al., J. Phys. 31 (1970) 125: no error stated; normalised to Dickens et al.",
-    ("F0471003", 24.1): "duplicate (paper checked 2026-11-11): Girod et al., J. Phys. 31 (1970) 125: 24.1 MeV is not among their measured energies (p.129): Dickens et al.'s data replotted",
-    ("F0471003", 24.4): "no author error in the paper (checked 2026-11-11): Girod et al., J. Phys. 31 (1970) 125: no error stated; normalised to Dickens et al.",
-    ("F0471003", 26.1): "duplicate (paper checked 2026-11-11): Girod et al., J. Phys. 31 (1970) 125: 26.1 MeV is not among their measured energies (p.129): Dickens et al.'s data replotted",
-    ("F0471003", 27.0): "no author error in the paper (checked 2026-11-11): Girod et al., J. Phys. 31 (1970) 125: no error stated; normalised to Dickens et al.",
-    ("F0471003", 28.85): "no author error in the paper (checked 2026-11-11): Girod et al., J. Phys. 31 (1970) 125: no error stated; normalised to Dickens et al.",
+    ("F0471003", 19.9): "no author error in the paper: Girod et al., J. Phys. 31 (1970) 125: no error stated; normalised to Dickens et al.",
+    ("F0471003", 21.2): "no author error in the paper: Girod et al., J. Phys. 31 (1970) 125: no error stated; normalised to Dickens et al.",
+    ("F0471003", 22.65): "no author error in the paper: Girod et al., J. Phys. 31 (1970) 125: no error stated; normalised to Dickens et al.",
+    ("F0471003", 24.1): "duplicate: Girod et al., J. Phys. 31 (1970) 125: 24.1 MeV is not among their measured energies (p.129): Dickens et al.'s data replotted",
+    ("F0471003", 24.4): "no author error in the paper: Girod et al., J. Phys. 31 (1970) 125: no error stated; normalised to Dickens et al.",
+    ("F0471003", 26.1): "duplicate: Girod et al., J. Phys. 31 (1970) 125: 26.1 MeV is not among their measured energies (p.129): Dickens et al.'s data replotted",
+    ("F0471003", 27.0): "no author error in the paper: Girod et al., J. Phys. 31 (1970) 125: no error stated; normalised to Dickens et al.",
+    ("F0471003", 28.85): "no author error in the paper: Girod et al., J. Phys. 31 (1970) 125: no error stated; normalised to Dickens et al.",
     ("F0866004", 6.05): "Mg_24 p elastic_diff_xs: 15 of 15 points carry only the EXFOR reader (digitisation) error",
     ("F0866004", 6.1): "Mg_24 p elastic_diff_xs: 15 of 15 points carry only the EXFOR reader (digitisation) error",
     ("F0866004", 6.15): "Mg_24 p elastic_diff_xs: 15 of 15 points carry only the EXFOR reader (digitisation) error",
@@ -345,16 +345,16 @@ READER_ONLY_DROPS: dict[tuple[str, float], str] = {
     ("O0254008", 17.8): "C_12 p elastic_diff_xs: 21 of 21 points carry only the EXFOR reader (digitisation) error",
     ("O0384022", 14.1): "Ar_40 p elastic_diff_xs: 27 of 27 points carry only the EXFOR reader (digitisation) error",
     ("O0384023", 16.9): "Ar_40 p elastic_diff_xs: 25 of 25 points carry only the EXFOR reader (digitisation) error",
-    ("O0480011", 49.4): "duplicate (paper checked 2026-11-11): Clarke et al., NPA 157 (1970) 145: a reading of the optical-model fit figure (Fig. 8); the data are Fannon et al. (forward) and O0480002 (backward, with the authors' errors)",
-    ("O0480012", 49.4): "duplicate (paper checked 2026-11-11): Clarke et al., NPA 157 (1970) 145: a reading of the optical-model fit figure (Fig. 9); the data are Fannon et al. (forward) and O0480005 (backward, with the authors' errors)",
-    ("O0486002", 19.8): "no author error in the paper (checked 2026-11-11): Karban et al., NPA 132 (1969) 548: no error stated beyond 'statistical errors smaller than the points' (Fig. 1)",
-    ("O0486002", 20.4): "no author error in the paper (checked 2026-11-11): Karban et al., NPA 132 (1969) 548: no error stated beyond 'statistical errors smaller than the points' (Fig. 1)",
-    ("O0486002", 20.8): "no author error in the paper (checked 2026-11-11): Karban et al., NPA 132 (1969) 548: no error stated beyond 'statistical errors smaller than the points' (Fig. 1)",
-    ("O0486002", 21.4): "no author error in the paper (checked 2026-11-11): Karban et al., NPA 132 (1969) 548: no error stated beyond 'statistical errors smaller than the points' (Fig. 1)",
-    ("O0486002", 22.1): "no author error in the paper (checked 2026-11-11): Karban et al., NPA 132 (1969) 548: no error stated beyond 'statistical errors smaller than the points' (Fig. 1)",
-    ("O0486002", 24.3): "no author error in the paper (checked 2026-11-11): Karban et al., NPA 132 (1969) 548: no error stated beyond 'statistical errors smaller than the points' (Fig. 1)",
-    ("O0486002", 26.2): "no author error in the paper (checked 2026-11-11): Karban et al., NPA 132 (1969) 548: no error stated beyond 'statistical errors smaller than the points' (Fig. 1)",
-    ("O0486002", 30.5): "no author error in the paper (checked 2026-11-11): Karban et al., NPA 132 (1969) 548: no error stated beyond 'statistical errors smaller than the points' (Fig. 1)",
+    ("O0480011", 49.4): "duplicate: Clarke et al., NPA 157 (1970) 145: a reading of the optical-model fit figure (Fig. 8); the data are Fannon et al. (forward) and O0480002 (backward, with the authors' errors)",
+    ("O0480012", 49.4): "duplicate: Clarke et al., NPA 157 (1970) 145: a reading of the optical-model fit figure (Fig. 9); the data are Fannon et al. (forward) and O0480005 (backward, with the authors' errors)",
+    ("O0486002", 19.8): "no author error in the paper: Karban et al., NPA 132 (1969) 548: no error stated beyond 'statistical errors smaller than the points' (Fig. 1)",
+    ("O0486002", 20.4): "no author error in the paper: Karban et al., NPA 132 (1969) 548: no error stated beyond 'statistical errors smaller than the points' (Fig. 1)",
+    ("O0486002", 20.8): "no author error in the paper: Karban et al., NPA 132 (1969) 548: no error stated beyond 'statistical errors smaller than the points' (Fig. 1)",
+    ("O0486002", 21.4): "no author error in the paper: Karban et al., NPA 132 (1969) 548: no error stated beyond 'statistical errors smaller than the points' (Fig. 1)",
+    ("O0486002", 22.1): "no author error in the paper: Karban et al., NPA 132 (1969) 548: no error stated beyond 'statistical errors smaller than the points' (Fig. 1)",
+    ("O0486002", 24.3): "no author error in the paper: Karban et al., NPA 132 (1969) 548: no error stated beyond 'statistical errors smaller than the points' (Fig. 1)",
+    ("O0486002", 26.2): "no author error in the paper: Karban et al., NPA 132 (1969) 548: no error stated beyond 'statistical errors smaller than the points' (Fig. 1)",
+    ("O0486002", 30.5): "no author error in the paper: Karban et al., NPA 132 (1969) 548: no error stated beyond 'statistical errors smaller than the points' (Fig. 1)",
     ("O0492002", 2.5): "O_16 p elastic_diff_xs: 23 of 23 points carry only the EXFOR reader (digitisation) error",
     ("O0492002", 3.0): "O_16 p elastic_diff_xs: 26 of 26 points carry only the EXFOR reader (digitisation) error",
     ("O0492002", 3.4): "O_16 p elastic_diff_xs: 26 of 26 points carry only the EXFOR reader (digitisation) error",
@@ -367,9 +367,9 @@ READER_ONLY_DROPS: dict[tuple[str, float], str] = {
     ("O0492003", 8.5): "O_16 p elastic_ay: 3 of 14 points carry only the EXFOR reader (digitisation) error",
     ("O0492003", 9.5): "O_16 p elastic_ay: 4 of 11 points carry only the EXFOR reader (digitisation) error",
     ("O0492003", 10.74): "O_16 p elastic_ay: 1 of 11 points carry only the EXFOR reader (digitisation) error",
-    ("O0551002", 30.0): "no author error in the paper (checked 2026-11-11): Rush, Burge & Smith, NPA 166 (1971) 378: no error stated for the elastic cross sections (figures only)",
-    ("O0551002", 50.0): "no author error in the paper (checked 2026-11-11): Rush, Burge & Smith, NPA 166 (1971) 378: no error stated for the elastic cross sections (figures only)",
-    ("O0551005", 50.0): "duplicate (paper checked 2026-11-11): Rush, Burge & Smith, NPA 166 (1971) 378, p.385: Fannon et al.'s 12C 50 MeV data reanalysed, not this experiment's",
+    ("O0551002", 30.0): "no author error in the paper: Rush, Burge & Smith, NPA 166 (1971) 378: no error stated for the elastic cross sections (figures only)",
+    ("O0551002", 50.0): "no author error in the paper: Rush, Burge & Smith, NPA 166 (1971) 378: no error stated for the elastic cross sections (figures only)",
+    ("O0551005", 50.0): "duplicate: Rush, Burge & Smith, NPA 166 (1971) 378, p.385: Fannon et al.'s 12C 50 MeV data reanalysed, not this experiment's",
     ("O0889003", 1.873): "Ar_40 p elastic_diff_xs: 5 of 5 points carry only the EXFOR reader (digitisation) error",
     ("O0889003", 1.874): "Ar_40 p elastic_diff_xs: 8 of 8 points carry only the EXFOR reader (digitisation) error",
     ("O0889003", 1.877): "Ar_40 p elastic_diff_xs: 7 of 7 points carry only the EXFOR reader (digitisation) error",
@@ -655,7 +655,7 @@ LAB_FRAME_USE_FLAGGED: dict[str, str] = {}
 for _k in [k for k in LAB_FRAME_EXCLUDED if k.startswith("E0823")]:
     LAB_FRAME_EXCLUDED.pop(_k)
     LAB_FRAME_USE_FLAGGED[_k] = ("no same-energy comparison: 28Si(p,p) 45-60 MeV, lab frame (newly readable with the "
-                                 "x4i3 fix), frame handled; no other 28Si(p,p) set within 3 % in energy (Kyle 12-10)")
+                                 "x4i3 fix), frame handled; no other 28Si(p,p) set within 3 % in energy")
 
 
 def mark_lab_frame_excluded(records) -> None:

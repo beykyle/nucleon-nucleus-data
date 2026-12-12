@@ -359,10 +359,10 @@ def apply(args) -> None:
                 note = "reaction (OM) = measured nonelastic + TALYS compound elastic"
                 if (~low).any():
                     note += (f"; compound elastic set to 0 above {CE_ZERO_ABOVE_MEV:g} MeV ({int((~low).sum())} "
-                             f"point(s); CE / sigma_R <= 1.3e-5 there in every TALYS run, decision 10)")
+                             f"point(s); CE / sigma_R <= 1.3e-5 there in every TALYS run)")
                 if not low.any():
                     note = (f"reaction (OM) = measured nonelastic: every point above {CE_ZERO_ABOVE_MEV:g} MeV, "
-                            "compound elastic set to 0 (CE / sigma_R <= 1.3e-5 there in every TALYS run, decision 10)")
+                            "compound elastic set to 0 (CE / sigma_R <= 1.3e-5 there in every TALYS run)")
             else:
                 table = load_angular(base / "angular.csv")
                 ratio = str(rec.get("y_units", "")).lower() in ("no-dim", "", "arb-units") and rec["projectile"] == "proton"

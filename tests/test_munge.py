@@ -260,7 +260,7 @@ class TestEnergyHandling:
         m = FakeMeasurement(x, np.ones_like(x), quantity="XS", x_units="MeV")
         munge.downsample_energy(m, max_per_mev=1.0)
         assert m.rows <= 21
-        assert m.chain[0].op == "drop" and m.chain[0].rule.startswith("downsample")
+        assert m.chain[0].op == "drop" and m.chain[0].kind == "downsample"
 
     def test_downsampling_keeps_the_endpoints(self):
         x = np.linspace(5.0, 100.0, 2000)
@@ -317,7 +317,7 @@ class TestBlankRows:
         np.testing.assert_allclose(m.x, [0.0, 3.1, 15.6])
         np.testing.assert_allclose(m.statistical_err, [0.075, 0.073, 0.047])
         assert m.rows == 3 and len(m.x_err) == 3 and munge.has_usable_uncertainties(m)
-        assert m.notes == [] and m.chain[0].rule == "blank value"
+        assert m.notes == [] and m.chain[0].kind == "blank"
 
     def test_a_missing_error_is_not_a_blank_row(self):
         """A value without an error stays, for the uncertainty checks to judge."""

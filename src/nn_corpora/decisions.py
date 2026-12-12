@@ -60,7 +60,7 @@ QUANTITY_REASONS = {
 #: subentry -> reason: a quantity code outside ACCEPTED_QUANTITIES taken on an explicit decision
 QUANTITY_EXCEPTIONS: dict[str, str] = {
     "E2616005": ("136Xe + p at 168 MeV/u (Sun et al., RIKEN), coded SIG,DERIV: sigma_R derived by the authors from "
-                 "their measured isotope-production cross sections; included by Kyle's decision 1 (12-09)"),
+                 "their measured isotope-production cross sections; included, flagged as a lower bound on sigma_R"),
 }
 
 #: the (beam nucleus) entries of the inverse-kinematics sector (decision 1): de Vismes (GANIL), RIKEN B/Be/C/Li/Ne/F
@@ -93,22 +93,22 @@ INVERSE_MEASURED = {"NON": "sigma_R", "R": "sigma_R", "INT": "sigma_I", "ABS": "
 EXCLUDED: dict[str, str] = {
     **{f"13569{k:03d}": "Finlay et al., PRC 47, 237 (1993): EXFOR STATUS 'final values being withheld pending "
                         "renormalization of data'" for k in (6, 7, 15, 16)},
-    "40585": ("Dyumin et al. (14.2 MeV, ten isotopes): EXFOR states the error source is not specified; dropped "
-              "(Kyle 12-09, decision 12)"),
+    "40585": ("Dyumin et al. (14.2 MeV, ten isotopes): EXFOR states the error source is not specified, so the "
+              "uncertainties cannot be classified; dropped"),
     "10377008": ("Perey et al. (1972), EXFOR 14-SI-OXI(N,TOT): a SiO2 sample filed as natural Si (used as 28Si in the "
-                 "stage-1 light corpus); sigma/[sigma(Si) + 2 sigma(O)] = 1.009 over 6-28 MeV (light audit 12-09). "
-                 "Dropped (D', Kyle 12-09); exfor_tools 5be41a9 no longer matches compound targets to the element"),
+                 "stage-1 light corpus); sigma/[sigma(Si) + 2 sigma(O)] = 1.009 over 6-28 MeV: the oxide's cross section, "
+                 "not silicon's; dropped"),
     "O0325005": ("19F sigma_R: EXFOR tabulates the teflon molecule (CF2), not fluorine (design N9); to be reported to "
                  "the NRDC"),
     "14203002": "the same data as 13766002 (identical values at all 5352 energies, ORELA natSi compiled twice); "
-                "13766002 kept (review default c, 12-09)",
-    "14203003": "the same data as 13766003 (identical values at all 5931 energies); 13766003 kept (review default c)",
+                "13766002 kept",
+    "14203003": "the same data as 13766003 (identical values at all 5931 energies); 13766003 kept",
     "22052003": "82 % of values identical to 22072010 (Weigmann, Geel natSi) at 3843 common energies; 22072010 kept "
-                "(review default c)",
-    "11460003": "subset of 11460002 (same entry, identical values at its 77 energies; review default c)",
+                "",
+    "11460003": "subset of 11460002 (same entry, identical values at its 77 energies)",
     "E2350003": "the same value as E2174002 (19C + p at 40 MeV/u; Yamaguchi 2011 re-reports Tanaka 2010); E2174002 "
-                "kept (the first publication; review bug 4)",
-    "E2350004": "the same value as E2174003 (20C + p at 40 MeV/u); E2174003 kept (review bug 4)",
+                "kept (the first publication)",
+    "E2350004": "the same value as E2174003 (20C + p at 40 MeV/u); E2174003 kept",
 }
 #: subentry -> (E_max MeV, reason): points above E_max removed (as elm_light.POINT_ENERGY_MAX)
 POINT_ENERGY_MAX: dict[str, tuple[float, str]] = {
@@ -122,7 +122,7 @@ EXFOR_ERRORS: dict[str, str] = {
     "T0108009": ("EXFOR energy error: EN 134.7 MeV, but the paper (Schwandt et al., PRC 26, 55 (1982), abstract: "
                  "'120Sn(p,p), E = 104 MeV'; no 120Sn at 134.7 MeV) has 120Sn only at 104 MeV; the 17 values are those of "
                  "T0152006 (Kailas et al., PRC 29, 2075 (1984), EN 103.5 MeV, kept), and the last error is 0.0073 mb/sr "
-                 "where T0152006 has 0.073 (a typo). Dropped (review F item 1, review G; for the NRDC)"),
+                 "where T0152006 has 0.073 (a typo). Dropped; reported to the NRDC as a compilation error"),
 }
 
 #: review F (3): drop every record whose subentry (or its entry's common subentry) carries EXFOR STATUS
@@ -157,11 +157,11 @@ DROP_DUPLICATES = {"O0211004", "O0211007", "O0211008", "O0211009",
                    "O0287004", "O0287005", "O0287006", "O0287007", "O0287008", "O0287009", "O0287010"}
 #: EXFOR entries (5 characters) or subentries (8) removed from every evaluated corpus as inconsistent -> reason
 DROP_INCONSISTENT = {
-    "14662004": ("dropped as inconsistent (2026-10-14): Pruitt, thesis (2019), 124Sn(n,n) 11 MeV lies 1.4-2.5x above "
+    "14662004": ("dropped as inconsistent: Pruitt, thesis (2019), 124Sn(n,n) 11 MeV lies 1.4-2.5x above "
                  "Rapaport et al. (10817010) at the same energy and 1.57x KD03 (median), while Pruitt's own 17 MeV set "
                  "(14662005) agrees with KD03 (0.95); neither TALYS compound elastic (0.003 mb) nor the 2+ inelastic "
                  "(2-5 mb/sr vs a 12-110 mb/sr excess) accounts for it; 10 % errors on both sets leave chi2 46/16"),
-    "C0622": ("dropped as inconsistent (elm_lane data audit, 2026-10-14): Moyer, Finlay et al., NPA 352, 221 (1981) "
+    "C0622": ("dropped as inconsistent: Moyer, Finlay et al., NPA 352, 221 (1981) "
               "92Mo(p,p) 25-45 MeV quotes 0.1-0.7 % errors with no normalisation, departs 1.4-2.5x from both KD03 and "
               "the ELM-Lane prior centre away from forward angles, and is ~2x off D0295010 at 30 MeV"),
 }
@@ -169,7 +169,7 @@ DROP_INCONSISTENT = {
 #: EXFOR entries (5 characters) or subentries (8) removed from every evaluated corpus because EXFOR misstates the
 #: data's units -> reason
 DROP_MISCOMPILED = {
-    "F1127": ("dropped as miscompiled in EXFOR (elm_lane data audit, 2026-10-15): Guzhovskii et al., Izv. AN SSSR "
+    "F1127": ("dropped as miscompiled in EXFOR: Guzhovskii et al., Izv. AN SSSR "
               "37, 1880 (1973), 118-124Sn(p,p) 6.5-7.5 MeV, sigma/sigma_Ruth tabulated as NO-DIM 1014, 985, ... "
               "below the Coulomb barrier, i.e. per mille: 1000x KD03 at every point (log offset -6.9)"),
 }
@@ -188,24 +188,27 @@ def drop_reason(subentry: str, corpus: str) -> str | None:
         return None
     sub = str(subentry)[:8]
     if sub in EXFOR_ERRORS:
-        return EXFOR_ERRORS[sub]
+        return "decisions.EXFOR_ERRORS", sub, EXFOR_ERRORS[sub]
     if corpus in SPSDD_DROP_CORPORA:
         sup, by = x4text.superseded(sub)
         if sup:
-            return ("superseded in EXFOR (STATUS SPSDD, "
-                    + (f"superseded by {by}" if by else "the superseding subentry not named") + "): dropped (review F "
-                    "item 3, decisions.SPSDD_DROP_CORPORA)")
-    if subentry[:8] in DROP_FLAGGED:
-        return ("dropped in reader-error cleaning: no author uncertainty source, data rest on the EXFOR reader "
-                "error (docs/AUTHOR_UNCERTAINTIES.md, section 6)")
-    if subentry[:8] in DROP_DUPLICATES:
-        return ("dropped in reader-error cleaning: figure digitisation duplicating the authors' table "
-                "(docs/AUTHOR_UNCERTAINTIES.md, section 6)")
-    for key in (subentry[:8], subentry[:5]):
+            return "decisions.SPSDD_DROP_CORPORA", sub, (
+                "superseded in EXFOR (STATUS SPSDD, " + (f"superseded by {by}" if by else
+                                                         "the superseding subentry not named")
+                + "): superseded data are not used next to the data that replace them")
+    if sub in DROP_FLAGGED:
+        return "decisions.DROP_FLAGGED", sub, (
+            "dropped in reader-error cleaning: no author statement of the per-point uncertainty was found (paper "
+            "unavailable or silent), so the data would rest on the EXFOR reader (digitisation) error alone")
+    if sub in DROP_DUPLICATES:
+        return "decisions.DROP_DUPLICATES", sub, (
+            "dropped in reader-error cleaning: a figure digitisation (reader errors only) duplicating the authors' "
+            "tabulated data, which are kept")
+    for key in (sub, sub[:5]):
         if key in DROP_INCONSISTENT:
-            return DROP_INCONSISTENT[key]
+            return "decisions.DROP_INCONSISTENT", key, DROP_INCONSISTENT[key]
         if key in DROP_MISCOMPILED:
-            return DROP_MISCOMPILED[key]
+            return "decisions.DROP_MISCOMPILED", key, DROP_MISCOMPILED[key]
     return None
 
 
@@ -246,7 +249,7 @@ ERROR_ROLES: dict[str, dict[str, str]] = {
 #: "normalization uncertainty is < x %" in a subentry's own ERR-ANALYS are read automatically
 #: (integral_curate.stated_norm); this table holds the rest.
 AUTHOR_NORM: dict[str, tuple[float, str]] = {
-    "14661": (0.01, "Pruitt et al., PRC 102, 034601 (2020), read by Kyle 12-09: overall normalisation about 1 % "
+    "14661": (0.01, "Pruitt et al., PRC 102, 034601 (2020): overall normalisation about 1 % "
                     "(DAQ effects a few tenths of a per cent; long and short natC samples agree within 1 %); "
                     "the EXFOR ERR-SYS of the solid samples is the thickness term only and is not the normalisation"),
     "10468002": (0.03, "Guenther et al., EXFOR DATA-ERR: 'statistical error (2 to 5%), systematic uncertainties "
@@ -310,7 +313,7 @@ POINTER_AVERAGE: dict[str, str] = {
     "14269002": ("Shane et al., NIM A 614, 468 (2010), natC: two samples (25.42 mm and 12.71 mm) in one run, ERR-S "
                  "counting only; pointer 2 (thinner) is +0.4 % on average (up to 2.4 %, 6 of 42 rows > 1 %, max "
                  "2.9 sigma): a sample-dependent systematic. Weighted mean of the two, half their difference as a "
-                 "per-point systematic (Kyle 12-09, decision 2)"),
+                 "per-point systematic"),
 }
 
 #: entries whose normalisation group is split by target (the authors renormalised targets separately)
@@ -321,14 +324,14 @@ NORM_GROUP_BY_TARGET: dict[str, str] = {
 #: review C (4): entries whose subentries are separate normalisation groups (different runs / samples)
 NORM_GROUP_BY_SUBENTRY: dict[str, str] = {
     "13766": "Harvey et al. 1977 (ORELA natSi): 13766002 and 13766003 are different runs with different sample "
-             "thicknesses (review C): one normalisation group each",
+             "thicknesses: one normalisation group each",
 }
 
 #: subentry -> (EXFOR column, value kept, reason): rows of a data set selected by a column (review bug 5)
 ROW_SELECT: dict[str, tuple[str, float, str]] = {
     **{s: ("MISC", 0.0, "Renberg et al. (O0213): one run, two Cu-absorber energy-loss cuts (MISC, g/cm2) at each "
                         "energy, not two samples; the 0-absorber value is kept (paper NPA 183, 81 not accessible "
-                        "here; flagged, review bug 5)") for s in ("O0213009", "O0213010")},
+                        "here; flagged)") for s in ("O0213009", "O0213010")},
 }
 
 #: subentry -> (fraction, reason): an uncertainty added in quadrature to every point (review bug 9)
@@ -381,12 +384,13 @@ HOREN_206PB_MAX_MEV = 3.25
 HOREN_OFFSET = 0.08
 _HOREN_WHY = ("Horen et al. 1979 206Pb (paper range 85-605 keV; EXFOR data to 9.4 MeV from D. Wiarda 1999, no stated "
               "limit): a steady -8 % offset against Hicks / Day / Foster / Carlson at 0.6-3.25 MeV, then a progressive "
-              "departure to -30 % at 9 MeV (build/s4/scripts_g/horen.py; Kyle deck review 12-10)")
+              "departure to -30 % at 9 MeV (Horen averaged over +-2 % at each point of the other sets, median per "
+              "factor-1.15 bin)")
 
 #: subentry -> normalisation contributions carried separately (payload["normalization_components"])
 NORM_COMPONENTS: dict[str, list[tuple[str, float, str]]] = {
-    **{sub: [("14661", 0.01, "Pruitt et al. 2020 entry normalisation (AUTHOR_NORM), shared by every Pruitt target"),
-             ("14661/water", WATER_TERM, "water-sample (H2O - H subtraction) term, Kyle 12-10: 5 %, shared by the 16O "
+    **{sub: [("14661", 0.01, "Pruitt et al. 2020 entry normalisation (the paper's overall 1 %), shared by every Pruitt target"),
+             ("14661/water", WATER_TERM, "water-sample (H2O - H subtraction) term 5 %, shared by the 16O "
                                          "and 18O water results; " + WATER_TERM_SOURCE.replace("size 5.6 %", "observed")
                                          + " (-5.6 %)")]
        for sub in ("14661010", "14661009")},
@@ -408,7 +412,7 @@ HIGH_E_DRIFT_FRACTION_PRUITT = 0.09
 HIGH_E_DRIFT_FRACTION_ANALOG = 0.05
 _DRIFT = ("high-energy drift between Pruitt 2020 and the LANSCE analog family (Finlay 1993 / Abfalterer 2001): 1-3 / "
           "4-5 / 6-9 / 7-10 % in 100-150 / 150-200 / 200-250 / 250-300 MeV (corpus comparison; Pruitt et al. p. 6: in "
-          "'one or both approaches'); zero-mean shape mode, 0 at 100 MeV, linear to {} % at 300 MeV (Kyle 12-10)")
+          "'one or both approaches'); zero-mean shape mode, 0 at 100 MeV, linear to {} % at 300 MeV")
 #: entry -> (E0, E1, fraction at E1, source): an energy-dependent systematic, zero below E0 and linear in E to the
 #: fraction at E1
 ENERGY_SYSTEMATIC: dict[str, tuple[float, float, float, str]] = {
@@ -461,21 +465,19 @@ THIN_PREFERRED_MIN_RATIO = 1.10
 THICKNESS_OVERRIDE: dict[str, dict] = {
     "20302008": {"atoms_per_b": round(1.0 / 9.984, 5), "all_atoms_per_b": [round(1.0 / 9.984, 5)],
                  "source": "EXFOR SAMPLE '9.984 atoms/barn, ... 1.18 cm in thick, reactor grade' (graphite): 1.18 cm "
-                           "x ~1.7 g/cm3 is ~0.10 atoms/b, so 9.984 is the inverse thickness in b/atom (inference; "
-                           "decisions.THICKNESS_OVERRIDE)"},
+                           "x ~1.7 g/cm3 is ~0.10 atoms/b, so 9.984 is the inverse thickness in b/atom (inference)"},
     # review 12-10: the SAMPLE values are b/atom (same misreading as 20302008): C 4.91 and 3.20 b/atom -> 0.204 and
     # 0.3125 atoms/b (2.54 cm diameter graphite cylinders; CH2 19.23 / 12.83 and CH 8.10 / 6.50 are b/atom too)
     "12715003": {
         "atoms_per_b": round(1 / 3.20, 4), "all_atoms_per_b": [round(1 / 4.91, 4), round(1 / 3.20, 4)],
         "source": "EXFOR 12715001 SAMPLE 'C 4.91 AND 3.20 ATOMS/B' read as inverse thicknesses (b/atom; as 20302008): "
-                  "0.204 and 0.3125 atoms/b, the larger used (review 12-10; decisions.THICKNESS_OVERRIDE)"},
+                  "0.204 and 0.3125 atoms/b, the larger used"},
     # review G: Horen's effective thickness is stated in EXFOR METHOD (not SAMPLE), so the self-shielding term used
     # tau = ln 2
     "10896002": {
         "atoms_per_b": 0.0989, "all_atoms_per_b": [0.0989],
         "source": "EXFOR 10896002 METHOD: 'Effective purity of sample is >99.5% 206Pb, effective thickness is "
-                  "0.0989-atoms/barn' (compensated 206Pb sample above 70 keV; below, 0.0257 atoms/b per the paper p. 479); "
-                  "review G"},
+                  "0.0989-atoms/barn' (compensated 206Pb sample above 70 keV; below, 0.0257 atoms/b per the paper p. 479)"},
 }
 #: Poenitz & Whalen (12853001 CORRECTION): 'corrected for dead-time, background and resonance self-shielding': no
 #: extra self-shielding mode, no thin-sample preference, flag kept (as other author corrections)
@@ -503,7 +505,7 @@ RESONANCE_TABLE = "external/resonance_limits.csv"
 #: (integral_curate.low_energy_limit). Review B item 6: 16O
 RESOLVED_MAX_MEV: dict[tuple[int, int], tuple[float, str]] = {
     (16, 8): (4.5, "16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at "
-                   "0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. "
+                   "0.4-4.4 MeV); ENDF/B-VIII.1 gives LRU = 0 over its whole range. "
                    "Bookkeeping: the light calibration windows start at 10-14 MeV"),
 }
 #: above this energy (MeV) a point is "smooth"; between the resolved limit and this, "unresolved", per corpus
@@ -514,7 +516,7 @@ SMOOTH_MIN_DEFAULT = {"elm": 3.0, "elm_light": 10.0}
 #: (12C: no resonance below the 2.08 MeV level; the evaluated 'resolved range' is a formal R-matrix range)
 SMOOTH_POTENTIAL: dict[tuple[int, int], str] = {
     (12, 6): ("12C: smooth potential scattering below the first resonance (2.08 MeV); keV data kept "
-              "(review A default b), the 2.08-4.5 MeV resonances excluded (EXCLUDED_BANDS_MEV)"),
+              "and used, the 2.08-4.5 MeV resonances excluded as a band"),
 }
 #: review B item 6: light resonance limits (bookkeeping: the light calibration windows start at 10-14 MeV, so none of
 #: these changes a calibration). ENDF/B-VIII.1 light evaluations often give the low-energy range as LRU = 0 (no
@@ -524,7 +526,7 @@ LRU0_MAX_MEV = 20.0
 #: (A, Z) -> (E_lo, E_hi, reason): a band of points not written inside a range the low-energy limit keeps
 EXCLUDED_BANDS_MEV: dict[tuple[int, int], tuple[float, float, str]] = {
     (12, 6): (2.08, 4.5, "12C: resonances from the 2.08 MeV resonance to about 4.5 MeV (the 5 %-of-E average "
-                         "fluctuates 4-16 %, review B); smooth potential scattering below 2.08 MeV is kept. "
+                         "fluctuates 4-16 %); smooth potential scattering below 2.08 MeV is kept. "
                          "Bookkeeping: the light calibration windows start at 10-14 MeV"),
 }
 #: per-target settings keyed by an isotope that also hold for the natural element's file (light structure bands)
@@ -549,31 +551,29 @@ FLUCTUATION_THRESHOLD = 0.05
 #: (2.56-5.12 MeV bin 4.9 +- 0.8 %, natural Ca no longer pooled with it; Kyle: ~2.5 MeV). Read every value +-1 bin
 E_LOW_TABLE: dict[tuple[int, int], tuple[float | None, float, str]] = {
     # target: (E_low, guard (I <= 0.3 E from), note)
-    (208, 82): (1.28, 0.322, "refreshed 12-11 (all points to the floor): unchanged"),
-    (206, 82): (1.28, 0.183, "refreshed 12-11: 0.64-1.28 MeV bin 7.3 +- 0.7 % (the 12-10 0.754 was the written-data "
-                             "start)"),
-    (0, 82): (0.64, 0.173, "refreshed 12-11: unchanged"),
-    (40, 20): (2.56, 0.356, "refreshed 12-11: the walk stops at 2.56 (2.56-5.12 MeV bin 4.9 +- 0.8 %, 1.28-2.56 "
-                            "9.5 +- 2.6 %); Kyle 12-10: ~2.5 MeV"),
+    (208, 82): (1.28, 0.322, ""),
+    (206, 82): (1.28, 0.183, "the 0.64-1.28 MeV bin fluctuates 7.3 +- 0.7 %"),
+    (0, 82): (0.64, 0.173, ""),
+    (40, 20): (2.56, 0.356, "the 2.56-5.12 MeV bin fluctuates 4.9 +- 0.8 %, the 1.28-2.56 MeV bin 9.5 +- 2.6 %"),
     # natural Ca at the 40Ca value (Kyle 12-11: the ~2.5 MeV allowance carried over); natural Ca as its own group
     # gives 5.12 (refreshed 12-11: 2.56-5.12 MeV bin 5.4 +- 0.4 %)
-    (0, 20): (2.56, 0.342, "natural Ca at the 40Ca value (Kyle 12-11)"),
-    (48, 20): (None, 1.84, "refreshed 12-11: no populated bin (Harvey 12955, 0.2-0.58 MeV, below the guard)"),
-    (90, 40): (0.64, 0.0376, "refreshed 12-11: unchanged"),
-    (0, 40): (0.64, 0.0168, "refreshed 12-11: 0.32-0.64 MeV bin 7.8 +- 2.3 % (the 12-10 0.471 was the written-data "
-                            "start)"),
-    (0, 28): (1.28, 0.101, "refreshed 12-11: unchanged (natural Ni, 58Ni D0)"),
+    (0, 20): (2.56, 0.342, "natural Ca (96.9 % 40Ca) at the 40Ca value; its own average gives 5.12 MeV "
+                            "(2.56-5.12 MeV bin 5.4 +- 0.4 %)"),
+    (48, 20): (None, 1.84, "no populated bin (Harvey 12955, 0.2-0.58 MeV, below the guard)"),
+    (90, 40): (0.64, 0.0376, ""),
+    (0, 40): (0.64, 0.0168, "the 0.32-0.64 MeV bin fluctuates 7.8 +- 2.3 %"),
+    (0, 28): (1.28, 0.101, "natural Ni, 58Ni D0"),
     (58, 28): (1.28, 0.101, "natural Ni value"),
-    (64, 28): (3.25, 0.224, "refreshed 12-11: unchanged (data start of the diagnostic's sets)"),
+    (64, 28): (3.25, 0.224, "the data start of the averaged sets"),
     (88, 38): (None, 0.12, "Koehler 13742 ends at 0.17 MeV"),
-    (112, 50): (3.89, 0.01, "refreshed 12-11: unchanged (data start)"),
-    (120, 50): (0.04, 0.0149, "refreshed 12-11: unchanged"),
-    (122, 50): (0.08, 0.0267, "refreshed 12-11: unchanged (0.16 with the envelope, within +-1 bin)"),
-    (124, 50): (2.56, 0.0284, "refreshed 12-11 with Carlton 13605002 written again: its 0.16-0.32 MeV bin "
-                              "fluctuates 9.2 +- 1.5 %; gap 0.32-2.56 MeV: unchanged"),
-    (0, 50): (0.02, 0.010, "refreshed 12-11: unchanged"),
-    (144, 62): (None, 0.013, "top bin fails at 21 %: the Macklin sets need curation (G)"),
-    (44, 20): (2.94, 0.243, "12-11 (rotor rule brings 44Ca): Foster 10047103 (2.27-14.9 MeV), the only 44Ca set; "
+    (112, 50): (3.89, 0.01, "the data start"),
+    (120, 50): (0.04, 0.0149, ""),
+    (122, 50): (0.08, 0.0267, "0.16 MeV with the envelope, within +-1 bin"),
+    (124, 50): (2.56, 0.0284, "Carlton 13605002's 0.16-0.32 MeV bin fluctuates 9.2 +- 1.5 %; no data at "
+                              "0.32-2.56 MeV"),
+    (0, 50): (0.02, 0.010, ""),
+    (144, 62): (None, 0.013, "the top bin fluctuates 21 % (Macklin sets)"),
+    (44, 20): (2.94, 0.243, "Foster 10047103 (2.27-14.9 MeV), the only 44Ca set; "
                             "2.56-5.12 MeV bin 3.3 +- 1.0 % (envelope 4.3 %), 5.12-10.2 1.0 %: the walk reaches the "
                             "data start, raised to the first edge-trimmed average 2.94 MeV"),
 }
@@ -601,21 +601,21 @@ WEIGMANN_MG_002_MAX_MEV = 39.807
 #: default (selection.default_use_e_range_MeV); a point-range selection, applied by the reader (review B item 9)
 DEFAULT_USE_E_RANGE: dict[str, tuple[tuple[float | None, float | None], str]] = {
     "14349007": ((0.8, None), "Rapp et al. 2012 (RPI) thick sample: biased low below about 0.8 MeV (thick-sample "
-                              "bias in the resonance region, review B); not used there by default"),
+                              "bias in the resonance region); not used there by default"),
     # 10896002 (Horen et al., ORELA 206Pb): EXFOR METHOD 'Below energy of 70 keV, no compensation sample is used', so
     # below 70 keV the sample is the 88.38 % 206Pb cylinder, not the > 99.5 % effective composition; above
     # HOREN_206PB_MAX_MEV it departs from the other 206Pb sets
     "10896002": ((0.07, HOREN_206PB_MAX_MEV), (
         "Horen et al. 206Pb, EXFOR METHOD: no compensation sample below 70 keV (88.38 % 206Pb there, not the > 99.5 % "
-        "effective composition of COMPOSITION_OVERRIDES): not used below 0.07 MeV by default"
+        "effective composition above it): not used below 0.07 MeV by default"
         + f"; not used above {HOREN_206PB_MAX_MEV:g} MeV: " + _HOREN_WHY)),
     **{s: ((None, CIERJACKS_MAX_MEV), (
         f"Cierjacks 1980 (KfK) departs from Finlay / Abfalterer / Pruitt above ~20 MeV (C +2 to +5 %, O -1 to -3 %, "
-        f"opposite signs; the 32 MeV edge point +12 %): default use <= {CIERJACKS_MAX_MEV:g} MeV (A-K review)"))
+        f"opposite signs; the 32 MeV edge point +12 %): default use <= {CIERJACKS_MAX_MEV:g} MeV"))
        for s in ("20742002", "20742003")},
     "10791010": ((WEIGMANN_MG_002_MAX_MEV + 1e-6, None), (
         "Weigmann 1976 natMg: not independent of 10791002 (identical y below 0.1 MeV, 38-74 % identical at 0.1-2 MeV); "
-        "10791002 kept (documented error budget); 10791010 used only above 10791002's range (review 12-10)")),
+        "10791002 kept (documented error budget); 10791010 used only above 10791002's range")),
 }
 
 #: Kyle 12-10 (answers to the rebuild report): a trim (thin-preferred rule, Cierjacks above 20 MeV, Horen above
@@ -706,8 +706,8 @@ _GUENTHER = ("P. Guenther, A. Smith, J. Whalen, PRC 12, 1797 (1975), p. 1797: 'f
 #: 3-10, 10-30, 30-100, 100-300 MeV (16-84 % of pairs within 0.92-1.03); natPb is 47.6 % other isotopes, so they
 #: differ from 208Pb by (r - 1) / 0.476 <= 1 % (median, below 100 MeV; <= 7 % for the 84th percentile), and 1 % of
 #: them shifts sigma_tot by <= 0.07 %: 0.1 % taken, added in quadrature to the normalisation
-_ORELA_208 = ("ORNL isotope-program 208Pb sample, enrichment not stated: assumed >= 99 % 208Pb (Kyle 12-10); "
-              "composition systematic 0.1 % in the normalisation (COMPOSITION_NORM)")
+_ORELA_208 = ("ORNL isotope-program 208Pb sample, enrichment not stated: assumed >= 99 % 208Pb; "
+              "composition systematic 0.1 % in the normalisation")
 #: Kyle 12-10 (4): Finlay 13569012 90Zr in use (the only isotopic 90Zr sigma_tot above 10 MeV), not core.
 #: Normalisation: the authors' 3 % for renormalised cases (AUTHOR_NORM, p. 241) (+) a 4 % term (COMPOSITION_NORM) for
 #: the -2.5 % renormalisation to ENDF/B-VI (taken whole as 1 sigma) and the unstated enrichment of the ZrO2 sample
@@ -729,15 +729,15 @@ COMPOSITION_OVERRIDES: dict[str, dict] = {
                  "208Pb in 206Pb sample. Effective purity of sample is >99.5% 206Pb' (the SAMPLE ENR codes, 88.38 % 206Pb "
                  "and a 92.4 % 207Pb compensating sample, are two samples, not one composition: they summed to 1.81). "
                  "'Below energy of 70 keV, no compensation sample is used': those points are not used by default "
-                 "(DEFAULT_USE_E_RANGE; review B item 3)"),
+                 ""),
     },
     "40617008": {
         "kind": "isotopic",
         "isotopes": [[90, 40, 0.0429], [91, 40, 0.0134], [92, 40, 0.0190], [94, 40, 0.922], [96, 40, 0.0027]],
         "other_elements": "ZrO2 oxide; the oxygen contribution as subtracted by the authors (water-layer transmission)",
         "note": ("Pasechnik et al. 94Zr, EXFOR SAMPLE text: Zr-90 4.29 %, Zr-91 1.34 %, Zr-92 1.90 %, Zr-94 92.2 %, Zr-96 "
-                 "0.27 %. EXFOR's code (40-ZR-100,ENR=0.922) names the wrong isotope (EXFOR error, design section 10 N11; "
-                 "review B item 4): recoded to 94Zr at 92.2 % from the listing"),
+                 "0.27 %. EXFOR's code (40-ZR-100,ENR=0.922) names the wrong isotope (an EXFOR "
+                 "coding error): recoded to 94Zr at 92.2 % from the listing"),
     },
     "13569018": {
         "kind": "isotopic",
@@ -745,8 +745,7 @@ COMPOSITION_OVERRIDES: dict[str, dict] = {
         "note": ("Finlay et al. 208Pb: EXFOR SAMPLE gives a radiogenic R206 sample and an 'R208 + natural Pb' sample with "
                  "matched 206Pb and 207Pb thicknesses (R206: 0.10592, 0.01026; R208 + natural Pb: 0.10612, 0.01024 "
                  "atoms/b) and 208Pb 0.00357 vs 0.29552 atoms/b: the difference of the two transmissions is 208Pb alone "
-                 "(0.292 atoms/b), the compensating-sample method of 10896002. Coded 82-PB-208. Not natural Pb (review A "
-                 "bug 1; review B item 8)"),
+                 "(0.292 atoms/b), the compensating-sample method of 10896002. Coded 82-PB-208. Not natural Pb"),
     },
     # paper enrichments (Kyle 12-10)
     "10468002": {"kind": "isotopic", "source": "paper (Guenther et al. 1975, Table I)",
@@ -768,7 +767,7 @@ COMPOSITION_OVERRIDES: dict[str, dict] = {
                           "(99.75%+-0.05%), Pb207 (0.05%), Pb206 (0.2%)' (checked on the page image)")},
     # the ORELA 208Pb sets (Kyle 12-10 (5))
     **{k: {"kind": "isotopic", "isotopes": [[208, 82, None]], "lower_bound": 0.99, "assumed_enrichment": True,
-           "source": f"assumed (Kyle 12-10; {who})", "note": _ORELA_208}
+           "source": f"assumed ({who})", "note": _ORELA_208}
        for k, who in (("13735002", "Carlton 1991, BAPS abstract"), ("13732002", "Harvey 1999, private communication"))},
     # Rapaport et al., NPA 341, 56 (1980), p. 57 (read 12-10): 'The scattering samples [footnote: Loaned by the Isotope
     # Division, ORNL] were all cylindrical in shape ... and had an enrichment greater than 90 %'; the total cross
@@ -791,17 +790,18 @@ COMPOSITION_OVERRIDES: dict[str, dict] = {
     # Finlay 90Zr (Kyle 12-10 (4))
     "13569012": {
         "kind": "isotopic", "isotopes": [[90, 40, None]], "lower_bound": 0.80, "assumed_enrichment": True,
-        "source": "Finlay et al., PRC 47, 237 (1993): 'ZrO2 sample enriched in 90Zr', no number (Kyle 12-10)",
+        "source": "Finlay et al., PRC 47, 237 (1993): 'ZrO2 sample enriched in 90Zr', no number",
         "note": "enrichment not stated; assumed >= 80 % 90Zr; the composition uncertainty is in the normalisation "
-                "(COMPOSITION_NORM, FINLAY_90ZR_EXTRA_NORM)"},
+                "(4 % in quadrature with the authors' 3 %)"},
 }
 #: subentry -> (fraction, reason): a composition systematic added in quadrature to the normalisation
 COMPOSITION_NORM: dict[str, tuple[float, str]] = {
-    **{k: (0.001, "<= 1 % other Pb isotopes (natPb / 208Pb corpus ratio, decisions note)")
+    **{k: (0.001, "<= 1 % other Pb isotopes: natPb / 208Pb of the dense sets is 0.98-1.00 below 300 MeV, so 1 % "
+                "of other isotopes moves sigma_tot by <= 0.07 %")
        for k in ("13735002", "13732002")},
     "13569012": (FINLAY_90ZR_EXTRA_NORM, (
         "renormalised -2.5 % to ENDF/B-VI by the authors (taken as 1 sigma) and unstated 90Zr enrichment of the ZrO2 "
-        "sample (other isotopes and O subtraction): 4 % in quadrature with the authors' 3 % (Kyle 12-10)")),
+        "sample (other isotopes and O subtraction): 4 % in quadrature with the authors' 3 %")),
 }
 
 # -- A. isotope-coded samples without a stated composition (Kyle 12-10 (late) A-K; docs/S4_ISOTOPE_CODED_REPORT.md) ----
@@ -855,8 +855,7 @@ for _s, _t in (("20302008", "reactor-grade graphite, 9.984 atoms/b"), ("20909002
     _ic("natural", _s, _GRAPHITE.format(_t))
 # natural: the silent C / O (Kyle 12-10; first kept as the coded isotope by abundance >= 98 %)
 _ic("natural", SILENT_CO, "no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample "
-                          "with nothing said: natural (Kyle 12-10: 98 % rule accepted, silent C / O recoded as "
-                          "natural, X_0 file, composition weights)")
+                          "with nothing said: natural (X_0 file, composition weights)")
 # paper silent or unavailable, abundance >= ISOTOPE_CODED_KEEP_ABUNDANCE
 _ic("abundance", "10047094", "Foster & Glasgow, PRC 3, 576 (1971), p. 586: elements > 99.0 % one isotope labelled by "
                              "that isotope: natural Th (232Th 99.98 %), mononuclidic")
@@ -890,19 +889,19 @@ _ic("exclude", "20435005", "EXFOR 20435001: 'unbroadened cross section' calculat
 # Johnson 10721002: natural Ca (worst case), composition-weighted, with the per-set low-energy systematic
 # (LOW_E_SET_SYSTEMATIC); first excluded as unknown
 _ic("natural", "10721002", "Johnson (ORNL) 1973, report unavailable, EXFOR states no composition; title 'Total "
-                           "neutron cross section of calcium': natural Ca (Kyle 12-10: Ca_0, composition-weighted, "
+                           "neutron cross section of calcium': natural Ca (Ca_0, composition-weighted, "
                            "the worst case)")
 _ic("exclude", "12524053", "Coon et al. 1952, Table I: 'Pb 206 Cast' (lead of atomic weight 206, radiogenic; no assay)")
 _ic("exclude", "10277002 10277006 10524006", "Lambropoulos 1973 / Smith 1975 (ANL, Mo oxides): composition not stated "
                                              "in EXFOR; NPA papers (Elsevier) unavailable; ANL-NDM-7 (OSTI) may give it")
 _ic("exclude", "12191006 12191010", "Day & Levin 1965, private communication: nothing stated")
 _ic("exclude", "40302009", "Dyumin 1973: oxides converted to fluorides, no enrichment stated")
-_ic("exclude", "40302010", "Dyumin 1973 (148Sm, natural abundance 11.25 %): same entry and SAMPLE text as 40302009, oxides converted to fluorides, no enrichment stated (Kyle 12-11: reviewed exclusion)")
+_ic("exclude", "40302010", "Dyumin 1973 (148Sm, natural abundance 11.25 %): same entry and SAMPLE text as 40302009, oxides converted to fluorides, no enrichment stated")
 _ic("exclude", "14121002", "Koehler 1997: 'isotopically enriched samples', percentage not stated")
 # Musaelyan 41005027-031: nothing in the total subentries; the assays of the sibling elastic subentries (SIBLING_ASSAY)
 for _s, (_sib, _a, _f) in SIBLING_ASSAY.items():
     _ic("isotopic", _s, f"assay from sibling subentry {_sib} (EXFOR SAMPLE '(50-SN-{_a},ENR={_f:.3f}) Metal sample "
-                        f"of {100 * _f:.1f}% enrichment'; same entry, same metal samples: inference, Kyle 12-10)",
+                        f"of {100 * _f:.1f}% enrichment'; same entry, same metal samples: inference)",
         isotopes=[[_a, 50, _f]], sibling_assay=_sib)
 _ic("exclude", "14261003", "Harvey 1998 (86Sr), private communication: thickness only")
 _ic("exclude", "11452011 11452012 11452013", "Newson et al., Ann. Phys. 8, 211 (1959) (Elsevier, unavailable)")
@@ -919,11 +918,11 @@ _ic("author_corrected", "41517005", "EXFOR SAMPLE: 231.6 g, Pb-206 1.08 %, Pb-20
 # newly readable (x4i3 fix), reviewed 12-10: Takahashi 1987 (OKTAVIAN) 22075221, C coded 12C, a single 14.1 MeV point;
 # Wilkins & Igo 1963 carbon O0741003; the silent carbons of the set-aside Meyer / Gooding entries
 _ic("natural", "22075221", "Takahashi 1987 (OKTAVIAN), single 14.1 MeV point, composition not stated: silent "
-                           "carbon sample, natural (Kyle 12-10: silent C / O recoded as natural)")
+                           "carbon sample, natural")
 _ic("natural", "O0741003", "Wilkins & Igo, PR 129, 2198 (1963): carbon coded 12C, composition not stated: silent "
-                           "carbon sample, natural (Kyle 12-10)")
+                           "carbon sample, natural")
 _ic("natural", "O0475002 O0732002", "carbon coded 12C, composition not stated: silent carbon sample, natural "
-                                   "(Kyle 12-10; the sets stay set aside)")
+                                   "(the sets stay set aside)")
 
 # -- B. no double correction ------------------------------------------------------------------------------------------
 #: subentry -> {"quote", "source", "systematic" (fraction or None), "measured" (the sample's assay, metadata)}: data the
@@ -950,11 +949,11 @@ AUTHOR_CORRECTED: dict[str, dict] = {
     "13569018": {"quote": "the R206 sample was the proper 'sample-out' compensator to obtain a true measure of "
                           "sigma_T(208Pb)", "source": "Finlay et al., PRC 47, 237 (1993), p. 240",
                  "systematic": 0.001, "measured": None,
-                 "note": "compensator 'better than three significant figures' (p. 238): 0.1 %, already in AUTHOR_NORM"},
+                 "note": "compensator 'better than three significant figures' (p. 238): 0.1 %, already in the normalisation"},
     "10896002": {"quote": "an effectively pure sample of 206Pb (i.e., >99.5%)", "source": "Horen et al., PRC 20, 478 "
                           "(1979), p. 479 (EXFOR METHOD: compensation sample above 70 keV only)",
                  "systematic": None, "measured": None,
-                 "note": "below 70 keV uncompensated (88.38 % 206Pb): not used there (DEFAULT_USE_E_RANGE)"},
+                 "note": "below 70 keV uncompensated (88.38 % 206Pb): not used there by default"},
     "13852008": {"quote": "Corrected for contributions of other isotopes in samples", "source": "Hicks et al., PRC 49, "
                           "103 (1994); EXFOR 13852001 CORRECTION (the paper describes the unfolding for the scattering "
                           "yields; that it covers sigma_tot is an inference)", "systematic": None,
@@ -971,7 +970,7 @@ AUTHOR_RENORMALISED: dict[str, dict] = {
                           "Oak Ridge",
                  "source": "Finlay et al., PRC 47, 237 (1993), p. 243", "shift": 0.02, "reference": "ORNL Ca",
                  "note": "the authors' 40Ca values (EXFOR target 40Ca) after a +2 % renormalisation to ORNL Ca; not "
-                         "an isotopic correction; 3 % normalisation (AUTHOR_NORM, p. 241)"}}
+                         "an isotopic correction; 3 % normalisation (p. 241)"}}
 
 # ---------------------------------------------------------------------------
 # Selection (stage-4 item 3/4; Kyle 12-09). Flags travel with the records (payload["selection"]); nothing here
@@ -994,40 +993,40 @@ FLAGGED: dict[str, str] = {
     "13766003": "duplicate 14203003 (identical values) dropped; this one kept",
     "22072010": "near-duplicate 22052003 (82 % identical values) dropped; this one kept",
     "11460002": "subset 11460003 dropped",
-    **{s: "two Cu-absorber cuts per energy in EXFOR: the 0-absorber value kept (ROW_SELECT)"
+    **{s: "two Cu-absorber cuts per energy in EXFOR: the 0-absorber value kept"
        for s in ("O0213009", "O0213010")},
     "E2616005": ("sigma_R as the sum of measured isotope-production cross sections (ANALYSIS): effectively a "
-                 "lower bound on sigma_R (review bug 9)"),
-    "13569018": ("208Pb by the difference of matched R206 and R208 + natural-Pb samples (COMPOSITION_OVERRIDES); "
+                 "lower bound on sigma_R"),
+    "13569018": ("208Pb by the difference of matched R206 and R208 + natural-Pb samples; "
                  "DATA-ERR is 0.008-0.03 % of the value, implausibly small for a difference measurement "
-                 "(review B item 8): the 0.5 % normalisation and the evaluation's statistical floor dominate"),
+                 "the 0.5 % normalisation and the evaluation's statistical floor dominate"),
     "13735002": "assumed_enrichment: " + _ORELA_208,
     "13732002": ("assumed_enrichment: " + _ORELA_208 + "; low-energy detector / background systematic 10 % below "
-                 "1.5 MeV vs Carlton 13735002 (LOW_E_SET_SYSTEMATIC)"),
-    **{k: ("Pruitt water sample (Kyle 12-10): in training with a 1 % entry term (14661) and a 5 % water term "
+                 "1.5 MeV vs Carlton 13735002"),
+    **{k: ("Pruitt water sample: in training with a 1 % entry term (14661) and a 5 % water term "
            "(14661/water, shared by 16O and 18O); 14661010 is -5.6 % from the accepted 16O members")
        for k in ("14661010", "14661009")},
     "13569010": ("author_renormalised: Finlay 40Ca, container mass numbers 'clearly erroneous' (p. 243), "
                  "renormalised +2 % to ORNL Ca by the authors (a renormalisation, not an isotopic correction); "
                  "the authors' values, 3 % normalisation"),
-    **{s: f"assay from sibling subentry {sib}: {a}Sn {100 * f:.1f} % (Kyle 12-10)"
+    **{s: f"assay from sibling subentry {sib}: {a}Sn {100 * f:.1f} %"
        for s, (sib, a, f) in SIBLING_ASSAY.items()},
     # newly readable sigma_R (x4i3 fix), reviewed 12-10: Wilkins & Igo 1963 (O0741, 10 MeV, LRL): Ni 0.666 / 0.700 b
     # vs D0314006 0.655 b at 10.2 MeV; Zr 0.79 b vs D0534007 0.88 b at 9.2 MeV (steep near the barrier); Sn, Mo, Pb
     # have no neighbour within 10 %; errors 6-14 % (Pb 68 %): kept, flagged. Turner 1964 (O0150, 28.5 MeV) agrees with
     # its neighbours (40Ca +4 %, 120Sn -1 %, 208Pb +3 %) but states no composition: stays excluded (unknown) until the
     # paper gives the enrichment
-    **{s: ("newly readable with the x4i3 fix (Wilkins & Igo 1963, 10 MeV): reviewed 12-10; Ni agrees with "
+    **{s: ("newly readable with the x4i3 fix (Wilkins & Igo 1963, 10 MeV): Ni agrees with "
            "D0314006 within 2-7 %, others without a neighbour; errors 6-14 % (Pb 68 %)")
        for s in ("O0741008", "O0741015", "O0741016", "O0741017", "O0741019")},
     # Pruitt C / Pb (14661014 / 015) carry their own 9 % drift mode (group 14661/config_not_stated): the paper does
     # not give their run configuration
     **{s: ("Pruitt run configuration not stated in the paper: own 9 % high-energy drift mode "
-           "14661/config_not_stated (review 12-10; for Kyle)") for s in ("14661014", "14661015")},
+           "14661/config_not_stated") for s in ("14661014", "14661015")},
     "10896002": ("R-matrix derived: EXFOR METHOD 'Cross sections derived from data using R-matrix least squares "
-                 "fit' (Horen et al., PRC 20, 478 (1979)); the paper analyses 85-605 keV only (review G)"),
+                 "fit' (Horen et al., PRC 20, 478 (1979)); the paper analyses 85-605 keV only"),
     "13569012": ("assumed_enrichment + author_renormalised: Finlay 90Zr (ZrO2, enrichment not stated, "
-                 "renormalised -2.5 % to ENDF/B-VI); 5 % total normalisation (Kyle 12-10)"),
+                 "renormalised -2.5 % to ENDF/B-VI); 5 % total normalisation"),
 }
 #: subentry -> reason: kept in the corpus, excluded by default (selection.default_use = False)
 SET_ASIDE: dict[str, str] = {
@@ -1057,9 +1056,9 @@ SET_ASIDE: dict[str, str] = {
     # Weigmann 1987 (Geel) natSi is compiled twice (22027002 and 22072010: same paper PRC 36, 585, same 0.07356
     # atoms/b sample); the "2-5 % low at 3-6 MeV" is the accepted 28Si member 22072010's -1.4 % to -3 % offset
     "22027002": ("duplicate compilation of Weigmann et al. 1987 (PRC 36, 585; Geel, 0.07356 atoms/b): 99.3 % of "
-                 "its y values are identical to 22072010 (28Si evaluation member): dropped (review 12-10)"),
+                 "its y values are identical to 22072010 (28Si evaluation member), which is used"),
     "12886002": ("34S Carlton 1984 (ORELA) covers 0.48-1.54 MeV only, below the light calibration windows "
-                 "(A-K review: out of default training unless the light windows reach below 1.5 MeV)"),
+                 "(out of default training unless the light windows reach below 1.5 MeV)"),
 }
 
 # ---------------------------------------------------------------------------
@@ -1107,7 +1106,7 @@ EVAL_12C_RULES = {
 EVAL_12C_ALTERNATIVES: dict[str, dict] = {
     "kellie_or_perey_clement": {
         "options": {"kellie": ("10888004",), "perey_clement": ("10377002", "10122003")},
-        "note": "Kellie 1979 (NBS) or Perey 1972 (ORELA) + Clement 1970 (RPI): use one of the two (light audit 12-09)"},
+        "note": "Kellie 1979 (NBS) or Perey 1972 (ORELA) + Clement 1970 (RPI): use one of the two"},
 }
 #: the cyclotron rule catches sets before this year: the audit's "40-190 MeV cyclotron points" are the pre-1980
 #: cyclotron / synchrocyclotron data (coordinator 12-10). Not caught: Franz 1988 22117003 (SIN, 160-300 MeV, mostly
@@ -1136,7 +1135,7 @@ EVAL_SETS: dict[str, dict] = {
                          "13766003": (None, "Harvey et al. 1977 (ORELA): +3.4 %")},
              "set_aside": {"22027002": (None, "duplicate compilation of 22072010 (Weigmann 1987)")},
              "flags": {"13766003": "member outside +-3 % of Finlay: median local ratio 1.034 over 1234 common energies "
-                                   "(5-20 MeV 1.034; eval_16o_28si.md); flagged, not dropped (Kyle 12-10)"}},
+                                   "(5-20 MeV 1.034); flagged, not dropped"}},
 }
 
 # ---------------------------------------------------------------------------
@@ -1150,16 +1149,15 @@ EVAL_SETS: dict[str, dict] = {
 #: docs/elm_integral/core_scan.md) only LISTED candidates to help the curator; a candidate becomes core only by being written into CORE with a
 #: reason. Keys: subentries (8 characters; review G: entry keys flagged unintended subentries). Status (use / excluded)
 #: is separate: an excluded core record is not used. Never set on elm_test records (annotate.block)
-CORE_CRITERIA = ("a curated, best-judgement list (Kyle 12-11): records we do not want our model to miss, because they "
+CORE_CRITERIA = ("a curated, best-judgement list: records we do not want our model to miss, because they "
                  "are accurate (agree with independent sets within their stated errors), precise (small, documented "
                  "errors) and/or the only data in a region of energy - A - Z; each entry carries its reason. No "
-                 "automatic threshold: a unique-coverage scan only lists candidates (docs/elm_integral/core_scan.md)")
+                 "automatic threshold: a unique-coverage scan only lists candidates")
 CORE: dict[str, str] = {
-    "14269003": "Shane et al. 48Ca sigma_tot: the only 48Ca sigma_tot above 10 MeV (unique coverage; review C anchor)",
-    "13735002": "Carlton et al. (ORELA 208Pb sigma_tot): dense, precise, the low-energy 208Pb reference (Kyle 12-10 (I) "
-                "anchor)",
+    "14269003": "Shane et al. 48Ca sigma_tot: the only 48Ca sigma_tot above 10 MeV (unique coverage)",
+    "13735002": "Carlton et al. (ORELA 208Pb sigma_tot): dense, precise, the low-energy 208Pb reference",
     "13569010": "Finlay et al. 1993 40Ca sigma_tot (LANSCE): the 40Ca reference to 600 MeV and the only 40Ca sigma_tot "
-                "above 80 MeV (unique coverage), 3 % normalisation (review C anchor)",
+                "above 80 MeV (unique coverage), 3 % normalisation",
     **{s: f"12C sigma_tot evaluation member ({EVAL_12C}): {note}" for s, (_, note) in EVAL_12C_MEMBERS.items()},
     **{s: f"{spec_['name']} member: {note}" for spec_ in EVAL_SETS.values()
        for s, (_, note) in spec_["members"].items()},
@@ -1190,7 +1188,7 @@ _CORE_ADOPTED: dict[str, tuple[str, str]] = {
               "Doering et al. (p,n) IAS on 48Ca and 90Zr: the only (p,n) IAS there at 30-80 MeV: unique coverage"),
     "D0049": ("D0049008 D0049011 D0049024 D0049031",
               "Carlson et al. (p,n) IAS at 22.8 MeV: the only (p,n) IAS on 26Mg, 40Ar, 96Zr and 118Sn: unique coverage"),
-    "13569": ("13569014 13569018", "Finlay et al. 1993 (LANSCE) sigma_tot (Kyle 12-10: the whole entry but 13569012): "
+    "13569": ("13569014 13569018", "Finlay et al. 1993 (LANSCE) sigma_tot (every used subentry but 13569012): "
                                    "1-2 % to 600 MeV; the only 208Pb sigma_tot above 80 MeV: accurate, precise, unique"),
     "13753": ("13753010 13753012 13753014 13753021 13753023 13753028",
               "Abfalterer et al. 2001 (LANSCE) sigma_tot, per subentry (never elm_test): ~1 % from 5 to 560 MeV, the "
@@ -1256,10 +1254,10 @@ OUT_OF_DOMAIN: dict[str, str] = {
     "deformed": (
         f"deformed target, a rotor (R4/2 = E(4+)/E(2+) >= {ROTOR_R42_MIN:g} from RIPL-3, external/rotor_table.csv; "
         f"a natural element with >= {NATURAL_ROTOR_MIN_FRACTION:.0%} rotor atoms): 232Th, 238U, natural U, natural "
-        "Sm (152Sm, 154Sm): a spherical optical model is not adequate (Kyle 12-09, 12-10, 12-11); an extrapolation test"),
-    "inverse-kinematics": "rare-isotope beam on hydrogen (inverse kinematics; decision 1): outside the stable targets "
+        "Sm (152Sm, 154Sm): a spherical optical model is not adequate; an extrapolation test"),
+    "inverse-kinematics": "rare-isotope beam on hydrogen (inverse kinematics): outside the stable targets "
                           "the model is calibrated on; an extrapolation test",
-    "odd-A": "odd-A target: not yet in the model's domain (Kyle 12-10); returns to elm / elm_light if the training "
+    "odd-A": "odd-A target: not yet in the model's domain; returns to elm / elm_light if the training "
              "domain extends to odd-A",
 }
 OUT_OF_DOMAIN_TO_TEST: dict[str, bool] = {"deformed": True, "inverse-kinematics": True, "odd-A": True}
@@ -1284,10 +1282,10 @@ HOLDOUT_NATURAL_AS_ISOTOPE = {(0, 90): (232, 90)}
 HOLDOUT_NATURAL_OWN_FILE: dict[tuple[int, int], tuple[int, int]] = {(0, 92): (238, 92)}
 HOLDOUT_E_MIN = 10.0
 HOLDOUT_E_MIN_REASON = (
-    "Kyle: start at about 10-20 MeV. The fluctuation analysis (fluctuation.estimate_set, 1-300 MeV) gives a "
-    "residual fluctuation of the 5 %-of-E Lorentz average <= 0.4 % in every dense 232Th/238U set from about 2 MeV "
-    "up, so fluctuations do not force a later start; the lowest start in Kyle's window keeps the most data. The "
-    "10-20 MeV window itself rests on model scope (deformation / coupled channels, fission), not on fluctuations")
+    "start at 10 MeV, the low end of a 10-20 MeV start set by model scope (deformation / coupled channels, "
+    "fission), not by fluctuations: the fluctuation analysis (fluctuation.estimate_set, 1-300 MeV) gives a residual "
+    "fluctuation of the 5 %-of-E Lorentz average <= 0.4 % in every dense 232Th/238U set from about 2 MeV up, so "
+    "fluctuations do not force a later start; the lowest start keeps the most data")
 HOLDOUT_REFERENCE = {(232, 90): "14825002", (238, 92): "14825005"}
 #: a set joins the hold-out if it has >= HOLDOUT_MIN_POINTS points in [E_MIN, E_MAX] and its median local ratio to
 #: the reference (Lisowski 2024), over the overlapping energies only, is within HOLDOUT_AGREEMENT of 1
@@ -1303,7 +1301,7 @@ HOLDOUT_EXCLUDED = {
 from . import rotor as _rotor  # noqa: E402  (rotor reads the constants above at call time)
 
 DEFORMED_TARGETS: dict[tuple[int, int], str] = {
-    t: f"rotor (Kyle 12-11 domain rule): {_rotor.reason(t)}" for t, role in query_targets().items()
+    t: f"rotor (the domain rule): {_rotor.reason(t)}" for t, role in query_targets().items()
     if not role.startswith("excluded") and corpus_of(t) in ROTOR_RULE_CORPORA and _rotor.is_rotor(t)}
 
 # -- curation flags (Kyle 12-11, second set): rotor flag in elm_light, Dicello 40Ca flags ----------------------------
@@ -1316,18 +1314,18 @@ ROTOR_FLAG_NOTES: dict[tuple[int, int], str] = {
 }
 _DICELLO_CE = ("compound_elastic_check: Dicello et al. 40Ca(p,p) 10-22 MeV (PRC 4, 1130): compound elastic likely "
                "important below ~16 MeV (the (p,n) threshold, per the paper); TALYS defaults do not explain the "
-               "enhanced backward angles (Kyle 12-11): recheck the compound elastic beyond TALYS defaults")
+               "enhanced backward angles: recheck the compound elastic beyond TALYS defaults")
 _DICELLO_SURF = ("low_E_sharp_surface: the authors' fits (PRC 4, 1130; sigma_R companion PRC 2, 488) need a sharper "
                  "surface at low energy (a ~0.3-0.4 fm in the low-energy bin, ~0.5 fm higher), consistent with "
                  "microscopic potentials; a candidate form test (energy-dependent surface diffuseness); revisit how the "
-                 "ELM posterior describes this set (Kyle 12-11)")
+                 "ELM posterior describes this set")
 #: ERR-3 of Dicello O0253 (documented, no numeric change): 25 % of the C/O forward-angle correction, applied below 30 deg
 #: lab where the C/O peaks are unresolved, is part of the authors' relative errors; EXFOR's re-digitised O0253017 carries
 #: only ERR-1 2 % / ERR-2 5 % / ERR-DIG 3 %. The correction is estimated at <~ 1 %, so its uncertainty is ~0.1-0.3 % of
 #: sigma: negligible (Kyle 12-11)
 DICELLO_ERR3_NOTE = ("ERR-3 (25 % of the C/O forward-angle correction, < 30 deg lab) is part of the authors' relative "
                      "errors, not in EXFOR's O0253017 (ERR-1 2 %, ERR-2 5 %, ERR-DIG 3 %); correction <~ 1 %, so "
-                     "~0.1-0.3 % of sigma: negligible, no numeric change (Kyle 12-11)")
+                     "~0.1-0.3 % of sigma: negligible, no numeric change")
 #: subentry -> flags (curation.flags). O0341003 is the 40Ca sigma_R companion (EXFOR REACTION 20-CA-40(P,NON)); O0341002
 #: (12C, elm_light) is not flagged
 CURATION_FLAGS: dict[str, list[str]] = {
@@ -1372,31 +1370,29 @@ ANGULAR_ERRORS: dict[str, dict] = {
                  "angle_err_deg": 1.9, "norm": 0.10,
                  "source": _HANSEN_PAPER + "; EXFOR ERR-ANALYS: angle reader 1.9 deg, reader 14-19 % (upper end)"},
 }
-_HANSEN_ERR = ("Errors (Kyle 12-10): the authors' (paper p. 1935 and Fig. {fig} bars: 10 % below 90 deg, DATA-ERR or "
-               "35 % beyond), in quadrature with dsigma/dtheta x 1.9 deg (angle reader); 10 % normalisation "
-               "(ANGULAR_ERRORS)")
+_HANSEN_ERR = ("Errors: the authors' (paper p. 1935 and Fig. {fig} bars: 10 % below 90 deg, DATA-ERR or "
+               "35 % beyond), in quadrature with dsigma/dtheta x 1.9 deg (angle reader); 10 % normalisation")
 #: (sector, subentry, energy MeV or None for all, action, reason); action "drop" or "flag" or "elm_test:odd-A". Hansen
 #: 197Au / 209Bi (p,n) IAS: odd-A, recorded for D-7 into elm_test (out_of_domain "odd-A")
 ANGULAR_SELECTION: tuple[tuple[str, str, float | None, str, str], ...] = (
     *(("elastic_diff_xs", f"E22110{k:02d}", None, "drop",
        "Oda 1959 32S(p,p) 4.95-5.45 MeV: sigma/sigma_Ruth 0.08-0.10 at 20 deg where p+32S is Rutherford within a few "
-       "%: about 10x low in EXFOR (STATUS CURVE; inferred axis read as mb/sr), light audit + review 12-09")
+       "%: about 10x low in EXFOR (STATUS CURVE; inferred axis read as mb/sr)")
       for k in (8, 9, 10, 11, 12)),
     *(("elastic_diff_xs", f"E22110{k:02d}", None, "flag",
        "Oda 1959 28Si(p,p): below Rutherford at about 20 deg (0.60-0.82; about 1.8 deg angle offset or 30 % "
-       "normalisation): suspect, small ELPD effect (light audit review 12-09)")
+       "normalisation): suspect, small ELPD effect")
       for k in (2, 3, 4, 5, 6, 7)),
     *(("elastic_diff_xs", "E1677002", e, "drop",
        "Aoki 1996 28Si(p,p) <= 16.5 MeV: forward-angle level inconsistent with Cohen 1961 (F1105003), Crawley 1967 "
-       "(C0618008) and Rutherford (normalisation / digitisation of Fig. 2a), not compound elastic (light audit "
-       "review 12-09)")
+       "(C0618008) and Rutherford (normalisation / digitisation of Fig. 2a), not compound elastic")
       for e in (12.5, 14.5, 15.5, 16.5)),
     ("elastic_diff_xs", "E1677002", 20.5, "flag",
      "Aoki 1996 28Si(p,p) 20.5 MeV (training): back angles flatten at sigma/sigma_Ruth about 2.5 at 140-170 deg where "
-     "every model gives 5-15; for Kyle"),
+     "every model gives 5-15; flagged for review"),
     *(("charge_exchange", "C2615004", e, "drop",
        "Wong et al. 1971 14C(p,n)14N(IAS) 7.2-13.3 MeV hold-out: resonance/compound-dominated, outside the direct "
-       "model's scope (light audit 12-09)")
+       "model's scope")
       for e in (7.2, 8.8, 10.4, 11.7, 12.6, 13.3)),
     ("charge_exchange", "T0112003", 27.0, "elm_test:odd-A",
      "Hansen et al., PRC 28, 1934 (1983), 197Au(p,n)197Hg IAS at 27 MeV (PAR,DA; LEVEL-PROP IAS-NUMB=0: the analog "
@@ -1413,7 +1409,7 @@ ANGULAR_OUT_OF_DOMAIN: dict[str, str] = {"T0112003": "odd-A", "T0112004": "odd-A
 ANGULAR_MISSING_ERRORS: dict[str, tuple[tuple[float, ...], str, str]] = {
     "C0136002": ((0.30, 4.05), "median relative ERR-S of the set's other points",
                  "Flanders et al. (PRC 40, 1985) 208Pb(p,n) IAS at 134 MeV: the two most forward points have no ERR-S "
-                 "in EXFOR; given the set's median relative ERR-S and flagged (review C), never zero error, never "
+                 "in EXFOR; given the set's median relative ERR-S and flagged, never zero error, never "
                  "dropped silently"),
 }
 
@@ -1447,7 +1443,7 @@ PN_HIGH_ENERGY: tuple[tuple[str, str, float, str, float | None, str], ...] = (
     ("charge_exchange", "C0132008", 135.0, "add_candidate", 0.0,
      "42Ca(p,n)42Sc IAS (the 0+ ground state, E-LVL 0.0) at 135 MeV, 4 angles 0-18.8 deg (lab ANG); Anderson et al., "
      "PRC 43, 1630 (1991); DATA-ERR 'no details given', ERR-1 12 %; parse fails like C0132009-011 (ERR-1 / DATA-ERR "
-     "ambiguity); 42Ca joined ELM with the rotor rule (Kyle 12-11)"),
+     "ambiguity); 42Ca is an ELM target (not a rotor)"),
     *(("charge_exchange", f"C08300{k:02d}", 134.0, "needs_paper", None,
        f"{t}(p,n) at 134 MeV (Flanders thesis / BAPS 17, 787 (1986)): 2-3 angles (0.3-8 deg) for 12-15 states; the "
        "IAS row is not identified in EXFOR (no LEVEL-PROP); read the thesis before use")

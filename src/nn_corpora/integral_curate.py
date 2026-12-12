@@ -592,7 +592,7 @@ def apply_exclusions(result: IntegralResult) -> None:
                 break
         if why is None and s.kinematics == "forward":
             why = D.excluded_target(s.nucleus)
-        if why is None:  # review F: EXFOR errors and EXFOR STATUS SPSDD, before any selection sees the set
+        if why is None:  # EXFOR errors and EXFOR STATUS SPSDD, before any selection sees the set
             why = D.drop_reason(s.subentry, D.TEST_CORPUS if s.kinematics == "inverse" else D.corpus_of(s.nucleus))
         if why is not None:
             result.excluded.append(f"{s.key} ({_label(s.nucleus)}): {why}")
@@ -753,7 +753,7 @@ def _per_point(s: IntegralSet) -> tuple[str | None, list[str]]:
             parts.append("the only stated error is constant: used per point (no statistical error tabulated)")
         if total is None and stat is None and sysp is None:
             if reader is not None:
-                return "only a reader (digitisation) error: no author uncertainty (docs/AUTHOR_UNCERTAINTIES.md)", []
+                return "only a reader (digitisation) error: no author uncertainty, so the set would rest on the reader error alone", []
             return "no stated uncertainty", []
         if total is not None:
             missing = np.all(blanks["total"], axis=0)
@@ -837,9 +837,11 @@ def _evaluate_errors(s: IntegralSet, parts: list[str]) -> None:
     if s.subentry in D.NORM_IN_POINT_ERROR:
         before = s.y_err.copy()
         floor = np.minimum(before, 0.02 * np.abs(s.y))
-        s.apply(ErrorSet(idx=list(range(s.n)), before=before.tolist(), source="published error (-) normalisation",
+        s.apply(ErrorSet(idx=list(range(s.n)), before=before.tolist(),
                          values=np.maximum(np.sqrt(np.maximum(before ** 2 - (norm * s.y) ** 2, 0.0)), floor).tolist(),
-                         reason="the stated normalisation is inside the published per-point error"))
+                         reason="published error (-) normalisation: the stated normalisation is inside the published "
+                                "per-point error, so it is removed in quadrature (not below 2 % of the value) and "
+                                "carried once, as the normalisation"))
         if s.y_err_stat is None:
             s.y_err_stat = s.y_err.copy()
     if s.subentry in D.ADDED_ERRORS:  # review bug 9
@@ -961,7 +963,7 @@ def composition(s: IntegralSet) -> dict:
         block.update(kind="isotopic", isotopes=[[A, Z, 1.0]], fraction_err=None,
                      composition_corrected_by_authors={k: corr[k] for k in ("quote", "source", "systematic")},
                      note=(f"corrected to pure {A}{_symbol(Z)} by the authors ({corr['source']}): no composition "
-                           "weights (decisions.AUTHOR_CORRECTED)" + (f"; {corr['note']}" if corr.get("note") else "")))
+                           "weights" + (f"; {corr['note']}" if corr.get("note") else "")))
         block.pop("lower_bound", None)
         if "isotope_coded" in block:
             block["isotope_coded"] = {"action": "author_corrected", "source": corr["source"]}
@@ -999,8 +1001,8 @@ def _isotope_coded(s: IntegralSet, other: str) -> dict | None:
                "note": f"isotope-coded, composition not stated; kept as {A}{_symbol(Z)}: {src}"}
         if act == "abundance":
             out["lower_bound"] = nat
-            out["note"] += (f" (natural abundance {nat:.4g} >= {D.ISOTOPE_CODED_KEEP_ABUNDANCE:.0%}, "
-                            "ISOTOPE_CODED_KEEP_ABUNDANCE)")
+            out["note"] += (f" (natural abundance {nat:.4g} >= {D.ISOTOPE_CODED_KEEP_ABUNDANCE:.0%}: if natural after all, the "
+                            "bias is below 0.2 %)")
         return out
     return {**base, "kind": "unknown", "isotopes": [[A, Z, None]], "source": src,
             "note": f"isotope-coded, composition not established ({act}): {src}"}
@@ -1023,8 +1025,7 @@ def _composition(s: IntegralSet) -> dict:
         for k in ("lower_bound", "assumed_enrichment"):
             if k in override:
                 block[k] = override[k]
-        block["source"] = override.get("source", "EXFOR SAMPLE / METHOD text, read by hand "
-                                                 "(decisions.COMPOSITION_OVERRIDES)")
+        block["source"] = override.get("source", "EXFOR SAMPLE / METHOD text, read by hand")
         return block
     if A == 0:
         return {"kind": "natural", "isotopes": natural_abundances(Z), "fraction_err": None,
@@ -1079,8 +1080,8 @@ def _composition(s: IntegralSet) -> dict:
     # Kyle 12-10 (A): no ">= natural abundance" rule; decided per record from its paper (decisions.ISOTOPE_CODED)
     return {"kind": "unknown", "isotopes": [[A, Z, None]], "fraction_err": None, "source": "none stated",
             "other_elements": other, "isotope_coded": {"action": "not_reviewed", "source": ""},
-            "note": (f"EXFOR codes {A}{_symbol(Z)} and states no composition (natural abundance {nat:.4g}); not in "
-                     "decisions.ISOTOPE_CODED: unknown until its paper is read")}
+            "note": (f"EXFOR codes {A}{_symbol(Z)} and states no composition (natural abundance {nat:.4g}); not yet "
+                     "decided from its paper: unknown until the paper is read")}
 
 
 
@@ -1175,7 +1176,7 @@ def assign_composition(result: IntegralResult) -> None:
                                   f"{ic_['action']} ({ic_['source']})")
         if s.composition["kind"] == "unknown":
             result.flagged.append(f"{s.key} ({_label(s.nucleus)}): composition unknown "
-                                  f"({s.composition['note']}); kept, excluded by default (decision 7)")
+                                  f"({s.composition['note']}); kept, excluded by default")
 
 
 # ---------------------------------------------------------------------------
@@ -1247,7 +1248,7 @@ def low_energy_limit(target: tuple[int, int], sets) -> tuple[float, str, dict]:
             cut, use = max(e_low / 2, D.E_FLOOR_MEV), e_low
             why = (f"E_low = {e_low:g} MeV (f = {D.AVERAGING_FRACTION:g}, X = {D.FLUCTUATION_THRESHOLD:.0%}"
                    + (f"; {note}" if note else "") + f"): written from E_low / 2 = {cut:.4g} MeV (one factor-2 bin "
-                   "below), used by default from E_low")
+                   "below), used by default from E_low (evidence/e_low.md)")
         det.update(E_low_MeV=e_low, guard_MeV=guard, default_use_from_MeV=use, default_use_reason=why,
                    source=D.E_LOW_TABLE_SOURCE)
         return cut, why, det
@@ -1276,7 +1277,7 @@ def low_energy_limit(target: tuple[int, int], sets) -> tuple[float, str, dict]:
             det["endf_lru0_top_MeV"] = e0
             if e0 <= D.LRU0_MAX_MEV:
                 cands.append((e0, f"top of the ENDF/B-VIII.1 LRU = 0 range ({e0:.4g} MeV): structure present, "
-                                  "light target (review B)"))
+                                  "light target"))
         if cands:
             base, why = min(cands)
         else:
@@ -1309,8 +1310,8 @@ def e_low(target: tuple[int, int]) -> tuple[float, str]:
     cut, why, det = low_energy_limit(target, [])
     if "default_use_from_MeV" in det:
         e = det["default_use_from_MeV"]
-        src = (f"decisions.E_LOW_TABLE, E_low {e:g} MeV" if det.get("E_low_MeV") is not None else
-               f"decisions.E_LOW_TABLE has no usable average: sigma_tot used from the smooth region {e:g} MeV")
+        src = ("the 5 %-of-E averaging limit, evidence/e_low.md" if det.get("E_low_MeV") is not None else
+               f"no usable 5 %-of-E average: sigma_tot used from the smooth region {e:g} MeV")
         return e, src
     return cut, why
 
@@ -1350,7 +1351,7 @@ def _window(s: IntegralSet, result: IntegralResult) -> str | None:
         return f"no point at or below {D.E_MAX:g} MeV{'/u' if s.kinematics == 'inverse' else ''}"
     if not keep.all():
         s.cut(keep, Window(hi=D.E_MAX, removed=np.flatnonzero(~keep).tolist(), units=units,
-                           reason="the curated energy range (decisions.E_MAX)"))
+                           reason=f"the curated energy range (up to {D.E_MAX:g} MeV)"))
     if s.subentry in D.POINT_ENERGY_MAX:
         emax, why = D.POINT_ENERGY_MAX[s.subentry]
         k = s.x <= emax
@@ -1378,7 +1379,7 @@ def _window(s: IntegralSet, result: IntegralResult) -> str | None:
             if inb.all():
                 return f"every point in the excluded band {lo:g}-{hi:g} MeV ({bwhy})"
             if inb.any():
-                s.cut(~inb, Drop(removed=np.flatnonzero(inb).tolist(), rule=f"band {lo:g}-{hi:g} MeV", reason=bwhy))
+                s.cut(~inb, Drop(removed=np.flatnonzero(inb).tolist(), kind="band", band=[lo, hi], reason=bwhy))
     order = np.argsort(s.x, kind="stable")
     if np.any(np.diff(s.x) < 0):
         s.chain.append(Sort(order=order.tolist()))
@@ -1593,7 +1594,7 @@ def _thicker_samples(records) -> dict[str, str]:
                 out[p["EXFORAccessionNumber"]] = (
                     f"thicker sample of entry {entry} (stated {n:.4g} atoms/b vs {n2:.4g} for the used, overlapping "
                     f"{q['EXFORAccessionNumber']}; extra shielding ~{100 * excess:.1f} % at 1 MeV): thin samples "
-                    "preferred in the resonance region (Kyle 12-10)")
+                    "preferred in the resonance region, where self-shielding grows with thickness")
     return out
 
 
@@ -1694,7 +1695,8 @@ def apply_selection(records) -> list[str]:
         # as any other record's (Kyle 12-10: no hold-out-only value)
         if p["composition"]["kind"] == "unknown":
             sel["default_use"] = False
-            sel["reasons"].append("composition unknown (decision 7)")
+            sel["reasons"].append("composition unknown: the sample's isotopic composition is not stated, so it cannot be "
+                                  "modelled")
         if sub in D.DEFAULT_USE_E_RANGE:  # review B item 9: a point range, applied by the reader
             (lo, hi), why = D.DEFAULT_USE_E_RANGE[sub]
             prev = sel.get("default_use_e_range_MeV") or [None, None]
