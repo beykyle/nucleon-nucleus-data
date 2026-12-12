@@ -1,6 +1,7 @@
 """Ordered diff of two data trees, record by record, ignoring only the ``chain`` field of each record.
 
 usage: python scripts/diff_chain.py OLD NEW [--tol 1e-12] [--max-show 5]
+       python scripts/diff_chain.py OLD NEW --numeric [--tol 1e-12] [--show 1e-6]
 
 Every file under OLD and NEW is compared (same relative paths):
 - ``*.json``: parsed and compared in order, strictly: list order, key order, value types (1 vs 1.0 vs True) and
@@ -14,6 +15,12 @@ Unlike diff_g.py nothing is keyed, so duplicate (subentry, energy) records canno
 
 A file whose only differences are floats with relative difference <= --tol is reported as float noise (listed,
 and not counted as a failure). Exit status: 0 if no file differs beyond noise, 1 otherwise.
+
+``--numeric``: only the numbers a calibration uses are compared: each record's data.x, data.y, data.y_err and
+systematic_normalization_error, records matched by (subentry, energy, pointer, occurrence). Printed: records only in
+one tree, a per-sector table (records and points changed, the largest relative change), every record changed by
+more than --show, and which other top-level fields changed how often (text, metadata). Exit status 1 if any number
+changed by more than --tol or a record appears or disappears.
 """
 from __future__ import annotations
 
@@ -67,13 +74,99 @@ def compare(fa: Path, fb: Path, tol):
     return out
 
 
+NUMERIC = ("x", "y", "y_err")
+
+
+def _key(r, seen):
+    k = (str(r.get("EXFORAccessionNumber")), r.get("energy"), r.get("pointer"))
+    seen[k] = seen.get(k, -1) + 1
+    return (*k, seen[k])
+
+
+def _rel(a, b):
+    a, b = float(a), float(b)
+    if a == b or (math.isnan(a) and math.isnan(b)):
+        return 0.0
+    return abs(a - b) / max(abs(a), abs(b))
+
+
+def numeric(a, tol, show):
+    files = sorted({p.relative_to(a.old) for p in a.old.rglob("*.json")} | {p.relative_to(a.new) for p in a.new.rglob("*.json")})
+    table, big, structural, other = {}, [], [], {}
+    for f in files:
+        pa, pb = a.old / f, a.new / f
+        da = json.loads(pa.read_text()) if pa.exists() else []
+        db = json.loads(pb.read_text()) if pb.exists() else []
+        if not (isinstance(da, list) and isinstance(db, list)) or not any(isinstance(r, dict) and "data" in r
+                                                                         for r in da + db):
+            continue
+        sa, sb = {}, {}
+        ra = {_key(r, sa): r for r in da}
+        rb = {_key(r, sb): r for r in db}
+        sector = "/".join(f.parts[:2])
+        row = table.setdefault(sector, [0, 0, 0, 0, 0.0])  # records, changed records, points, changed points, max rel
+        for k in sorted(set(ra) ^ set(rb), key=str):
+            structural.append(f"{'-' if k in ra else '+'} {f} {k[0]} E={k[1]}" + (f" #{k[2]}" if k[2] else ""))
+        for k in ra.keys() & rb.keys():
+            x, y = ra[k], rb[k]
+            row[0] += 1
+            dx, dy = x["data"], y["data"]
+            n = len(dx.get("x", []))
+            row[2] += n
+            worst, fields, changed_pts = 0.0, set(), set()
+            for c in NUMERIC:
+                u, v = dx.get(c, []), dy.get(c, [])
+                if len(u) != len(v):
+                    structural.append(f"! {f} {k[0]} E={k[1]}: {c} length {len(u)} -> {len(v)}")
+                    worst, fields = 1.0, fields | {c}
+                    continue
+                for i, (p, q) in enumerate(zip(u, v)):
+                    r = _rel(p, q)
+                    if r > tol:
+                        worst, fields = max(worst, r), fields | {c}
+                        changed_pts.add(i)
+            r = _rel(dx.get("systematic_normalization_error", 0.0), dy.get("systematic_normalization_error", 0.0))
+            if r > tol:
+                worst, fields = max(worst, r), fields | {"norm"}
+            if fields:
+                row[1] += 1
+                row[3] += len(changed_pts)
+                row[4] = max(row[4], worst)
+                if worst > show:
+                    big.append(f"{f} {k[0]} E={k[1]}" + (f" #{k[2]}" if k[2] else "") +
+                               f": {', '.join(sorted(fields))} max rel {worst:.3g}")
+            for key in set(x) | set(y):
+                if key not in ("data", "chain") and x.get(key) != y.get(key):
+                    other[key] = other.get(key, 0) + 1
+            for key in set(dx) | set(dy):
+                if key not in NUMERIC and key != "systematic_normalization_error" and dx.get(key) != dy.get(key):
+                    other["data." + key] = other.get("data." + key, 0) + 1
+    print(f"{'sector':45s} {'records':>8s} {'changed':>8s} {'points':>9s} {'changed':>8s} {'max rel':>9s}")
+    for sec, (nr, cr, npt, cp, mx) in sorted(table.items()):
+        if cr or a.all_rows:
+            print(f"{sec:45s} {nr:8d} {cr:8d} {npt:9d} {cp:8d} {mx:9.3g}")
+    tot = [sum(v[i] for v in table.values()) for i in range(4)]
+    print(f"{'total':45s} {tot[0]:8d} {tot[1]:8d} {tot[2]:9d} {tot[3]:8d}")
+    print(f"records added / removed / resized: {len(structural)}")
+    print("\n".join("  " + x for x in structural[:200]))
+    print(f"records changed by more than {show:g}: {len(big)}")
+    print("\n".join("  " + x for x in big[:500]))
+    print("other fields changed (records):", dict(sorted(other.items())))
+    return 1 if (tot[1] or structural) else 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("old", type=Path)
     ap.add_argument("new", type=Path)
     ap.add_argument("--tol", type=float, default=1e-12, help="relative float difference reported as noise")
     ap.add_argument("--max-show", type=int, default=5, help="differences shown per file")
+    ap.add_argument("--numeric", action="store_true", help="compare only x, y, y_err and the normalisation")
+    ap.add_argument("--show", type=float, default=1e-6, help="--numeric: list records changed by more than this")
+    ap.add_argument("--all-rows", action="store_true", help="--numeric: list unchanged sectors too")
     a = ap.parse_args(argv)
+    if a.numeric:
+        return numeric(a, a.tol, a.show)
     files_a = {p.relative_to(a.old) for p in a.old.rglob("*") if p.is_file()}
     files_b = {p.relative_to(a.new) for p in a.new.rglob("*") if p.is_file()}
     bad, noise, n_rec, n_chain = [], [], 0, 0
