@@ -120,6 +120,8 @@ def test_no_accession_invented_or_dropped():
     from the coordinate-based parser used to build the spec.
     """
     pdf = spec.REPO_ROOT / "supplement_experimentalCorpora.pdf"
+    if not pdf.exists():
+        pytest.skip("supplement_experimentalCorpora.pdf not present (not distributed; see README)")
     text = subprocess.run(
         ["pdftotext", "-f", "4", "-l", "33", str(pdf), "-"],
         capture_output=True, text=True, check=True,

@@ -1582,41 +1582,48 @@ name = "nn-corpora"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
-    { name = "exfor-tools" },
-    { name = "matplotlib" },
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "numpy", version = "2.5.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
-    { name = "pandas" },
     { name = "periodictable" },
-    { name = "x4i3" },
 ]
 
 [package.optional-dependencies]
+curate = [
+    { name = "exfor-tools" },
+    { name = "matplotlib" },
+    { name = "pandas" },
+    { name = "x4i3" },
+]
 dev = [
     { name = "black" },
+    { name = "exfor-tools" },
     { name = "ipykernel" },
     { name = "jitr" },
     { name = "jupyter" },
+    { name = "matplotlib" },
     { name = "nbmake" },
+    { name = "pandas" },
     { name = "pytest" },
+    { name = "x4i3" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "black", marker = "extra == 'dev'", specifier = ">=24.0" },
-    { name = "exfor-tools", editable = "external/exfor_tools" },
+    { name = "exfor-tools", marker = "extra == 'curate'", editable = "external/exfor_tools" },
     { name = "ipykernel", marker = "extra == 'dev'", specifier = ">=6.29" },
     { name = "jitr", marker = "extra == 'dev'", specifier = ">=2.5" },
     { name = "jupyter", marker = "extra == 'dev'", specifier = ">=1.0" },
-    { name = "matplotlib", specifier = ">=3.7" },
+    { name = "matplotlib", marker = "extra == 'curate'", specifier = ">=3.7" },
     { name = "nbmake", marker = "extra == 'dev'", specifier = ">=1.5" },
+    { name = "nn-corpora", extras = ["curate"], marker = "extra == 'dev'" },
     { name = "numpy", specifier = ">=1.24" },
-    { name = "pandas", specifier = ">=2.0" },
+    { name = "pandas", marker = "extra == 'curate'", specifier = ">=2.0" },
     { name = "periodictable", specifier = ">=1.6" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=8.0" },
-    { name = "x4i3", specifier = ">=1.2.6" },
+    { name = "x4i3", marker = "extra == 'curate'", specifier = ">=1.2.6" },
 ]
-provides-extras = ["dev"]
+provides-extras = ["curate", "dev"]
 
 [[package]]
 name = "notebook"

@@ -9,17 +9,25 @@ description = "Curation of nucleon-nucleus scattering data corpora (ELM, KDUQ, C
 readme = "README.md"
 requires-python = ">=3.11"
 authors = [{ name = "Kyle Beyer" }]
+# The core install is what reading corpora needs (nn_corpora.read, nn_corpora.snapshot): numpy and periodictable.
+# Curating them from EXFOR needs the "curate" extra (exfor_tools, x4i3, pandas, matplotlib).
 dependencies = [
-    "exfor-tools",
     "numpy>=1.24",
-    "pandas>=2.0",
-    "matplotlib>=3.7",
     "periodictable>=1.6",
-    "x4i3>=1.2.6",  # PyPI 1.2.6 carries the multi-line row fix ([0:66]); Kyle 12-11: the fork is dropped
 ]
 
+[project.scripts]
+nnd-snapshot = "nn_corpora.snapshot:main"
+
 [project.optional-dependencies]
+curate = [
+    "exfor-tools",
+    "pandas>=2.0",
+    "matplotlib>=3.7",
+    "x4i3>=1.2.6",  # PyPI 1.2.6 carries the multi-line row fix ([0:66]); Kyle 12-11: the fork is dropped
+]
 dev = [
+    "nn-corpora[curate]",
     "pytest>=8.0",
     # jitr is NOT a curation dependency. It is installed for tests only, to check
     # that src/nn_corpora/kinematics.py reproduces the Rutherford cross section and

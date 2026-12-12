@@ -19,6 +19,10 @@ KDUQ, CHUQ and Test are specified by the tables of
 [Pruitt, et al., *Phys. Rev. C* **107**, 014602 (2023)](https://journals.aps.org/prc/abstract/10.1103/PhysRevC.107.014602) - the paper which introduced CHUQ and KDUQ. 
 The ELM corpus is that used in [Beyer et al., arxiv:2603.28599](https://arxiv.org/abs/2603.28599). 
 
+The PDF is not distributed with this repository (it is the journal's supplemental material). To re-run
+`scripts/extract_corpus_tables.py` or the spec cross-check test, download it from the paper's supplemental material
+and place it at the repository root as `supplement_experimentalCorpora.pdf`.
+
 `supplement_experimentalCorpora.pdf` lists, per corpus and sector, the EXFOR
 subentry and scattering energy of every data set. Those tables are transcribed to
 `spec/*.csv` and are the ground truth for what belongs in each of the three.
@@ -31,6 +35,9 @@ record's experimental uncertainty, from the EXFOR entry and the publication, wit
 publication taking precedence. Each evaluated copy is its static corpus with that evaluation
 applied, so a user can choose either. See
 [docs/AUTHOR_UNCERTAINTIES.md](docs/AUTHOR_UNCERTAINTIES.md).
+
+**Snapshots.** Calibrations pin their data with a content-hashed, read-only export of `data/` at a commit, and read
+it back with `nn_corpora.read`: [docs/SNAPSHOTS.md](docs/SNAPSHOTS.md).
 
 **Adding a corpus.** A new corpus is a table of EXFOR subentries and energies, curated by the
 same pipeline as KDUQ, CHUQ and Test, with an optional evaluated copy:
@@ -225,6 +232,10 @@ uv sync --extra dev                       # environment, incl. the pinned exfor_
 source scripts/setup_exfor_db.sh 2025     # or 2024; exports X43I_DATAPATH
 uv run pytest tests/ -q                   # unit and data-integrity tests
 ```
+
+To only read corpora and snapshots (`nn_corpora.read`, `nn_corpora.snapshot`, `nnd-snapshot`), the core install
+needs numpy and periodictable alone, no submodule: `pip install "nn-corpora @ git+<repo-url>"`. Curation needs
+the `curate` extra (exfor_tools, x4i3, pandas, matplotlib), which `--extra dev` includes.
 
 Finally, run the notebooks to reproduce the data:
 ```bash
