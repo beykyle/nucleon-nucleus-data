@@ -22,7 +22,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from nn_corpora import annotate, author_errors, elm_curate, elm_evaluation, munge, serialize, sm3, spec  # noqa: E402
+from nn_corpora import annotate, author_errors, elm_curate, elm_evaluation, serialize, sm3, spec  # noqa: E402
 from nn_corpora.chain import ErrorSet, Norm, apply_to_measurement  # noqa: E402
 
 DATA = ROOT / "data"
@@ -75,7 +75,6 @@ def curated(pick: sm3.Pick, target) -> tuple[dict, str | None]:
         apply_to_measurement(m, ErrorSet(idx=list(range(m.rows)), values=(frac * np.abs(m.y)).tolist(),
                                          before=m.statistical_err.tolist(), reason=text))
         apply_to_measurement(m, Norm(to=norm, before=float(m.systematic_norm_err), reason=text))
-        munge.note(m, text)
     # keep only this measurement in the entry, then run the ELM munging and serialization
     entry.measurements[:] = [m]
     for qq in quantities:

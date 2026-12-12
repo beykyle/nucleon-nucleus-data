@@ -27,9 +27,10 @@ Usage::
 angular.csv (E, angle_cm, xs, direct, compound, ratio_rutherford) and integral.csv (E, compound_elastic,
 shape_elastic, reaction, total, nonelastic), plus talys.inp and meta.json (TALYS commit, settings). Raw TALYS output
 stays in a scratch directory. ``apply`` reads those and writes data/<corpus>/<sector>_direct/ (same file layout and
-records, with data.y the direct-only value, data.y_measured, data.compound_elastic, data.ce_fraction (CE / measured),
-data.talys_model (TALYS's elastic or sigma_R at the data points), data.ce_fraction_model (CE / talys_model),
-data.y_err_before_compound, data.compound_uncertainty and y_err = sqrt(y_err^2 + (CE_UNCERTAINTY * CE)^2)).
+records, with data.y the direct-only value and y_err = sqrt(y_err^2 + (CE_UNCERTAINTY * CE)^2), an AddModel step
+holding the compound elastic and the measured errors (``chain.measured``, ``chain.compound_elastic``), and
+data.ce_fraction (CE / measured), data.talys_model (TALYS's elastic or sigma_R at the data points),
+data.ce_fraction_model (CE / talys_model) and data.compound_uncertainty).
 
 TALYS settings: defaults, plus ``outangle y`` and ``fileelastic y`` (elastic angular distributions with the compound
 part angle-dependent from Hauser-Feshbach Legendre coefficients, up to 50 MeV; isotropic above) and, for protons,
@@ -373,23 +374,20 @@ def apply(args) -> None:
             meta = base / "meta.json"
             commit = json.loads(meta.read_text())["talys_commit"][:7] if meta.exists() else "not run"
             apply_to_payload(rec, AddModel(values=ce.tolist(), sign=sign, err_frac=CE_UNCERTAINTY, before=e.tolist(),
-                                           model=f"TALYS {commit} compound elastic", reason=note))
-            d["y_measured"] = y.tolist()
-            d["compound_elastic"] = ce.tolist()
+                                           model=f"TALYS {commit} compound elastic (default settings + outangle/cpang; "
+                                                 "scripts/talys_compound.py)", reason=note))
+            # the measured values and errors and the compound elastic are the AddModel step's (schema v2:
+            # chain.measured, chain.compound_elastic)
             d["ce_fraction"] = (np.abs(ce) / np.abs(y)).tolist()
             # TALYS's own elastic (measured-like: shape + compound) or sigma_R, and CE as a fraction of it: a model
             # quantity, so a cut on it does not select on the measured values (ce_fraction does)
             d["talys_model"] = [None if not np.isfinite(v) else float(v) for v in model]
             d["ce_fraction_model"] = [None if not np.isfinite(v) else float(v) for v in np.abs(ce) / np.abs(model)]
-            d["y_err_before_compound"] = e.tolist()
             d["compound_uncertainty"] = CE_UNCERTAINTY
-            rec.setdefault("notes", []).append(
-                f"{note} (TALYS {commit}, default settings + "
-                f"outangle/cpang; CE uncertainty {100 * CE_UNCERTAINTY:g} % in quadrature; scripts/talys_compound.py)")
             rec["sector"] = dst_sector
             if out_corpus:
                 rec["corpus"] = out_corpus
-                rec["notes"].append(f"derived from the {args.corpus} corpus")
+                rec.setdefault("notes", []).append(f"derived from the {args.corpus} corpus")
             out.append(rec)
             n_rec += 1
         (dst / path.name).write_text(serialize.dumps_records(out, dst_sector))

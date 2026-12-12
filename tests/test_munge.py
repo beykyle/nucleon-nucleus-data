@@ -89,7 +89,7 @@ class TestFrames:
         munge.to_cm_degrees(m, (208, 82), (1, 1))
         assert m.x_units == "CM-degrees"
         assert np.all(m.x > [30, 60])       # CM angle exceeds lab angle
-        assert any("CM frame" in n for n in m.notes)
+        assert [st.op for st in m.chain] == ["frame"] and m.notes == []  # schema v2: the step, no note
 
     def test_lab_values_get_the_jacobian_before_the_ratio(self):
         """Lab-frame fix (12-10): DATA (lab) with lab angles -> y and errors times dOmega_lab/dOmega_cm at theta_cm."""
@@ -103,7 +103,7 @@ class TestFrames:
         np.testing.assert_allclose(m.y, [4.0, 3.0, 2.0, 1.0] * J)
         np.testing.assert_allclose(m.statistical_err, [0.4, 0.3, 0.2, 0.1] * J)
         assert J[0] < 0.9 and J[-1] > 1.1  # 12C: forward lab values too high, backward too low
-        assert m.y_frame == "CM" and any("Jacobian" in n for n in m.notes)
+        assert m.y_frame == "CM" and m.chain[-1].values
         y = m.y.copy()
         munge.to_cm_degrees(m, (12, 6), (1, 1))  # idempotent
         np.testing.assert_array_equal(m.y, y)
@@ -115,7 +115,7 @@ class TestFrames:
         m = FakeMeasurement([30.0, 60.0], [1.0, 0.5], x_units="LAB-degrees")
         munge.to_cm_degrees(m, (12, 6), (1, 0))
         np.testing.assert_array_equal(m.y, [1.0, 0.5])
-        assert not any("Jacobian" in n for n in m.notes)
+        assert not any(st.values for st in m.chain)
 
     def test_ratios_and_ay_are_frame_invariant(self):
         for q, u in (("dXS/dRuth", "no-dim"), ("Ay", "no-dim")):
@@ -137,7 +137,7 @@ class TestFrames:
         munge.to_cm_degrees(m, (12, 6), (1, 0))
         ft = kin.frame_transform((12, 6), (1, 0), 65.0)
         np.testing.assert_allclose(m.y, [1.0, 0.5] * kin.dOmega_lab_dOmega_cm([30.0, 60.0], ft))
-        assert any("per the paper" in n for n in m.notes)
+        assert "per the paper" in m.chain[-1].reason and m.chain[-1].values  # the Frame step carries the verdict
 
     def test_angle_frame_override_and_paper_verdicts(self):
         """O0287012: coded lab ANG, angles already CM (paper check 12-10); values CM per the verdict table."""
@@ -150,7 +150,7 @@ class TestFrames:
         munge.to_cm_degrees(m, (208, 82), (1, 1))
         np.testing.assert_array_equal(m.x, [15.08, 90.4])
         np.testing.assert_array_equal(m.y, [1.0, 0.5])
-        assert m.x_units == "CM-degrees" and any("taken as CM" in n for n in m.notes)
+        assert m.x_units == "CM-degrees" and [st.kind for st in m.chain] == ["relabel"]
         assert any("frame of the values checked" in n for n in m.notes)
 
     @pytest.mark.parametrize("sub", ["O0287011", "O0287013", "O0287014", "O0287015", "O0287017"])
@@ -164,7 +164,7 @@ class TestFrames:
         munge.to_cm_degrees(m, (208, 82), (1, 1))
         np.testing.assert_array_equal(m.x, [15.08, 90.4])
         np.testing.assert_array_equal(m.y, [1.0, 0.5])
-        assert not any("Jacobian" in n or "converted scattering angles" in n for n in m.notes)
+        assert all(st.kind == "relabel" for st in m.chain)
 
     def test_clark_angles_are_cm_images_of_the_lab_grid(self):
         """Review F item 2: the CM -> lab images of the first Clark angles fall on the paper's 2.5-deg lab grid."""
@@ -230,7 +230,7 @@ class TestRutherfordRatio:
         m = FakeMeasurement([0.0, 0.5, 30.0, 60.0], [1.0, 1.0, 1.0, 1.0])
         munge.to_ratio_to_rutherford(m, (208, 82), (1, 1))
         assert m.rows == 2
-        assert any("diverges" in n for n in m.notes)
+        assert "diverges" in m.chain[0].reason and m.chain[0].op == "drop"
 
     def test_neutral_projectile_is_rejected(self):
         m = FakeMeasurement([30], [1.0])
@@ -249,7 +249,7 @@ class TestEnergyHandling:
                             x_units="MeV", y_units="barns")
         assert munge.restrict_to_energy_window(m, 3.0, 7.0)
         assert m.rows == 5 and m.x[0] == 3.0 and m.x[-1] == 7.0
-        assert any("energy range" in n for n in m.notes)
+        assert [st.op for st in m.chain] == ["window"] and "energy range" in m.chain[0].reason
 
     def test_window_outside_the_data_returns_false(self):
         m = FakeMeasurement([1.0, 2.0], [1.0, 1.0], quantity="XS", x_units="MeV")
@@ -260,7 +260,7 @@ class TestEnergyHandling:
         m = FakeMeasurement(x, np.ones_like(x), quantity="XS", x_units="MeV")
         munge.downsample_energy(m, max_per_mev=1.0)
         assert m.rows <= 21
-        assert any("downsampled" in n for n in m.notes)
+        assert m.chain[0].op == "drop" and m.chain[0].rule.startswith("downsample")
 
     def test_downsampling_keeps_the_endpoints(self):
         x = np.linspace(5.0, 100.0, 2000)
@@ -280,7 +280,7 @@ class TestUncertainties:
         m = FakeMeasurement([30, 60], [1.0, 0.5])
         munge.apply_default_norm_err(m)
         assert m.systematic_norm_err == munge.DEFAULT_SYSTEMATIC_NORM_ERR
-        assert any("default normalisation" in n for n in m.notes)
+        assert m.chain[0].op == "norm" and m.chain[0].default
 
     def test_reported_norm_err_is_left_alone(self):
         m = FakeMeasurement([30, 60], [1.0, 0.5])
@@ -317,7 +317,7 @@ class TestBlankRows:
         np.testing.assert_allclose(m.x, [0.0, 3.1, 15.6])
         np.testing.assert_allclose(m.statistical_err, [0.075, 0.073, 0.047])
         assert m.rows == 3 and len(m.x_err) == 3 and munge.has_usable_uncertainties(m)
-        assert len(m.notes) == 1 and "blank value" in m.notes[0]
+        assert m.notes == [] and m.chain[0].rule == "blank value"
 
     def test_a_missing_error_is_not_a_blank_row(self):
         """A value without an error stays, for the uncertainty checks to judge."""
@@ -331,4 +331,4 @@ def test_scale_records_its_reason():
     munge.scale(m, 1000.0, "units mismatch in EXFOR")
     np.testing.assert_allclose(m.y, [1000.0, 500.0])
     np.testing.assert_allclose(m.statistical_err, [100.0, 50.0])
-    assert "units mismatch in EXFOR" in m.notes[0]
+    assert m.chain[0].reason == "units mismatch in EXFOR" and m.notes == []

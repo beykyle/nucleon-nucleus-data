@@ -85,7 +85,6 @@ def to_cm_degrees(measurement, target: tuple[int, int], projectile: tuple[int, i
     if measurement.x_units == LAB_DEGREES and frames.ANGLE_FRAME.get(sub, ("",))[0] == "CM":
         measurement.x_units = CM_DEGREES
         apply_to_measurement(measurement, Frame(kind="relabel", reason=frames.ANGLE_FRAME[sub][1]))
-        note(measurement, f"angles taken as CM although EXFOR codes them lab: {frames.ANGLE_FRAME[sub][1]}")
     frame, why = frames.value_frame(measurement)
     if getattr(measurement, "y_label", None) is not None and sub in frames.VALUE_FRAME and frame == "CM":
         note(measurement, f"frame of the values checked (12-10): {why}")
@@ -106,18 +105,10 @@ def to_cm_degrees(measurement, target: tuple[int, int], projectile: tuple[int, i
                  residual=None if residual is None else list(residual), Ex=float(Ex),
                  angles=lab_angles, values=lab_values, reason=why if lab_values else "")
     apply_to_measurement(measurement, step)
-    channel = "" if ejectile is None else f", Ex = {float(Ex):g} MeV"
     if lab_angles:
         measurement.x_units = CM_DEGREES
-        note(measurement, "converted scattering angles from the lab to the CM frame (relativistic two-body "
-                          f"kinematics{channel})")
         if not np.all(np.diff(measurement.x) >= 0):
             raise ValueError(f"{measurement.subentry}: CM angles are not monotonic")
-    if lab_values:
-        J = step.jacobian(measurement.x)
-        note(measurement, f"lab-frame cross sections and uncertainties multiplied by the solid-angle Jacobian "
-                          f"dOmega_lab/dOmega_cm (relativistic two-body kinematics{channel}; J = {J.min():.4f} to "
-                          f"{J.max():.4f}): {why}")
     if frame != "invariant":
         measurement.y_frame, measurement.y_label = "CM", None
 
@@ -147,13 +138,9 @@ def to_ratio_to_rutherford(
 
     keep = measurement.x >= MIN_RATIO_ANGLE_DEG
     if not np.all(keep):
-        dropped = int((~keep).sum())
         apply_to_measurement(measurement, Drop(removed=np.flatnonzero(~keep).tolist(), stage="convert",
                                                rule=f"x < {MIN_RATIO_ANGLE_DEG:g} deg",
                                                reason="the Rutherford cross section diverges"))
-        note(measurement,
-             f"dropped {dropped} point(s) below {MIN_RATIO_ANGLE_DEG} degrees, where the "
-             "Rutherford cross section diverges")
     if measurement.rows == 0:
         return
 
@@ -165,9 +152,6 @@ def to_ratio_to_rutherford(
                                             projectile=list(projectile)))
     measurement.quantity = "dXS/dRuth"
     measurement.y_units = "no-dim"
-    note(measurement,
-         "divided by the Rutherford cross section (semi-relativistic kinematics) to "
-         "give a ratio to Rutherford")
 
 
 def _to_b_per_sr(units: str, subentry: str) -> float:
@@ -198,8 +182,6 @@ def drop_blank_rows(measurement, only=None) -> int:
         apply_to_measurement(measurement, Drop(removed=np.flatnonzero(~keep).tolist(), stage="read",
                                                rule="blank value", reason="EXFOR rows of another data set (pointer) "
                                                                           "of the same subentry"))
-        note(measurement, f"removed {n} row(s) with a blank value (EXFOR rows that belong to another data set "
-                          "(pointer) of the same subentry)")
     return n
 
 
@@ -235,13 +217,9 @@ def check_analyzing_power(measurement) -> str | None:
         return (f"{unphysical.sum()} of {measurement.rows} values exceed "
                 f"|Ay| = {AY_TOLERANCE}; this is not an analyzing power")
 
-    dropped = int(unphysical.sum())
     apply_to_measurement(measurement, Drop(removed=np.flatnonzero(unphysical).tolist(),
                                            rule=f"|Ay| > {AY_TOLERANCE}",
                                            reason="the analyzing power cannot physically exceed 1"))
-    note(measurement,
-         f"dropped {dropped} point(s) with |Ay| above {AY_TOLERANCE}, which the "
-         "analyzing power cannot physically exceed")
     return None
 
 
@@ -321,11 +299,8 @@ def restrict_to_energy_window(measurement, lo: float, hi: float) -> bool:
         return False
     if np.all(keep):
         return True
-    dropped = int((~keep).sum())
     apply_to_measurement(measurement, Window(lo=lo, hi=hi, removed=np.flatnonzero(~keep).tolist(),
                                              reason="the tabulated energy range"))
-    note(measurement,
-         f"restricted to the tabulated energy range {lo}-{hi} MeV, dropping {dropped} point(s)")
     return True
 
 
@@ -353,12 +328,8 @@ def downsample_energy(measurement, max_per_mev: float = 1.0) -> None:
     keep = np.zeros(measurement.rows, dtype=bool)
     keep[np.unique(np.abs(measurement.x[:, None] - grid[None, :]).argmin(axis=0))] = True
 
-    before = measurement.rows
     apply_to_measurement(measurement, Drop(removed=np.flatnonzero(~keep).tolist(),
                                            rule=f"downsample to {max_per_mev:g} per MeV"))
-    note(measurement,
-         f"downsampled from {before} to {measurement.rows} points, at most "
-         f"{max_per_mev:g} per MeV")
 
 
 def apply_default_norm_err(measurement, default: float = DEFAULT_SYSTEMATIC_NORM_ERR) -> None:
@@ -366,8 +337,6 @@ def apply_default_norm_err(measurement, default: float = DEFAULT_SYSTEMATIC_NORM
     if np.allclose(measurement.systematic_norm_err, 0):
         apply_to_measurement(measurement, Norm(to=default, before=float(measurement.systematic_norm_err),
                                                default=True, reason="none reported"))
-        note(measurement,
-             f"assigned a default normalisation uncertainty of {default:.0%}, none reported")
 
 
 def scale(measurement, factor: float, reason: str) -> None:
@@ -378,7 +347,6 @@ def scale(measurement, factor: float, reason: str) -> None:
     1000; the data as listed in EXFOR appear to be 1000 too small".
     """
     apply_to_measurement(measurement, Scale(factor=factor, reason=reason))
-    note(measurement, f"scaled values and uncertainties by {factor:g}: {reason}")
 
 
 def convert(measurement, target: tuple[int, int], projectile: tuple[int, int], *, angular: bool = True,

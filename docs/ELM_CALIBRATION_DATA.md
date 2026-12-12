@@ -28,12 +28,13 @@ data audit of the ELM-Lane calibration (`elm/calibrations/elm_lane/DATA_AUDIT.md
 `scripts/apply_author_errors.py --elm`:
 - **Excluded targets:** 148Sm (deformed, β2 0.142).
 - **Relative error floor:** y_err = max(y_err, 2 % |y|) on cross sections (elastic, charge exchange, σ_tot, σ_R).
-  Analysing powers are exempt, since they cross zero. The errors before the floor are kept in
-  `data.y_err_before_floor`, and `elm_evaluation.revert` restores them. `scripts/curate_sm3.py` does this, so sm3
+  Analysing powers are exempt, since they cross zero. The floor is an `error_floor` step of the record's
+  chain (`chain.pre_floor_errors` gives the errors before it; v1 records: `data.y_err_before_floor`), and
+  `elm_evaluation.revert` restores them. `scripts/curate_sm3.py` does this, so sm3
   keeps the published errors.
 - **Point-level choices for single records** (2026-12-01; `EXCLUDED_POINTS`, `ADDED_ERRORS`): points removed, and an
-  error allowance added in quadrature over an angle range (all angles for D0049008) (errors before it in
-  `data.y_err_before_added_error`; `revert` does not undo it). So far only elm_light's D0049008 (26Mg IAS, unresolved
+  error allowance added in quadrature over an angle range (all angles for D0049008) (errors before it:
+  `chain.errors_before_added_error`; `revert` does not undo it). So far only elm_light's D0049008 (26Mg IAS, unresolved
   triplet; ELM_LIGHT_DATA.md §7); no data/elm record matches it.
 - **Pointer data sets** (`elm_curate.merge_pointer_sets`, 2026-12-01): rows of a multi-pointer subentry that another
   pointer fills are removed from each set, and sets of one observable are merged (ELM_LIGHT_DATA.md §7). In data/elm
@@ -63,8 +64,9 @@ total uncertainty for entry 10817 (§4.2).
     resolved-resonance limit (`elm_integral.RESOLVED_MAX_MEV`, from `nn_corpora.fluctuation.boundary`), with no
     thinning. The residual fluctuation of the energy-averaged data is an uncertainty the calibration computes
     (`nn_corpora.fluctuation`), not a reason to drop data.
-  - Every error column is classified (stat, sys_point, total, norm, ...); records carry `error_model`,
-    `norm_err_source`, `norm_group`, `composition` (natural targets are kept, D-8) and `digitized`.
+  - Every error column is classified (stat, sys_point, total, norm, ...); the per-point rule is the Read step's reason
+    and the normalisation a Norm step (`chain.norm_source`); records carry `error_roles`, `error_model` (remarks
+    only, where any), `norm_group`, `composition` (natural targets are kept, D-8) and `digitized`.
   - Only isotopic measurements are kept. Shane et al.'s σ_tot labelled 40Ca (14269004) is a natural-Ca sample and
     is removed from ELM (`EXCLUDED_SUBENTRIES`). Finlay et al.'s enriched 40Ca (13569010) covers the same energies.
   - Errors: the authors' normalisations where stated (Finlay 3 % and 0.5 %, Auce 2–4 %, Dicello & Igo 4.5 %,
@@ -104,12 +106,13 @@ fluctuations out of the fit: energy-average there, or start above it.
 
 The optical model describes shape (direct) elastic scattering. Compound-nucleus elastic scattering (CE) is part of
 its absorption. So:
-- **Elastic angular data:** direct = measured − CE(θ). The record keeps `y_measured`, `compound_elastic` and
-  `ce_fraction` = |CE|/|measured|, and y_err = √(y_err² + (0.3 CE)²).
+- **Elastic angular data:** direct = measured − CE(θ). The record's `add_model` step keeps the compound elastic
+  and the measured errors (`chain.compound_elastic`, `chain.measured`; v1: `y_measured`, `compound_elastic`), the
+  record keeps `ce_fraction` = |CE|/|measured|, and y_err = √(y_err² + (0.3 CE)²).
   - It also keeps `talys_model` (TALYS's own elastic, shape + compound, at the data angles) and
     `ce_fraction_model` = |CE|/talys_model. **Cut on `ce_fraction_model`, not `ce_fraction`:** the latter divides
     by the measured value, so a cut on it masks points that fluctuate low and keeps those that fluctuate high.
-  - `y_err_before_compound` and `compound_uncertainty` (0.3) let a calibration treat the CE uncertainty as one
+  - `chain.measured(record).y_err` (v1 `y_err_before_compound`) and `compound_uncertainty` (0.3) let a calibration treat the CE uncertainty as one
     correlated scale per data set, as TALYS's CE is, instead of the independent per-point term folded into y_err.
 - **Proton reaction:** σ_R(OM) = σ_nonel + σ_CE (`talys_model` is TALYS's σ_R).
 - **Neutron total:** no correction.

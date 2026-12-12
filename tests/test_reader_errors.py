@@ -12,12 +12,12 @@ See docs/AUTHOR_UNCERTAINTIES.md.
 from __future__ import annotations
 
 import json
-import re
 
 import numpy as np
 import pytest
 
 from nn_corpora import author_errors as ae
+from nn_corpora import chain
 from nn_corpora.spec import DATA_DIR
 
 #: corpora the corrections apply to, and the static ones they must never touch
@@ -59,7 +59,7 @@ def keys(corpus):
 @pytest.mark.parametrize("corpus", STATIC)
 def test_static_corpora_are_not_corrected(corpus):
     bad = [rec["EXFORAccessionNumber"] for _, rec in records(corpus)
-           if any("author-errors" in n or "from the authors" in n or "Doering thesis" in n for n in rec["notes"])]
+           if ae.MARK in rec.get("evaluations", []) or any(s.get("stage") == "evaluate" for s in rec.get("chain", []))]
     assert not bad, f"{corpus} is static, but records carry author-uncertainty corrections: {bad[:10]}"
 
 
@@ -79,9 +79,9 @@ def test_no_dropped_record_remains(corpus):
     assert not left, f"{corpus}: dropped subentries still present: {left}"
 
 
-def author_y_err(data):
+def author_y_err(rec):
     """The author-error evaluation's y_err: an ELM record may have had it raised by the ELM error floor since."""
-    return data.get("y_err_before_floor", data["y_err"])
+    return chain.pre_floor_errors(rec)
 
 
 def test_doering_is_the_thesis_table():
@@ -95,7 +95,7 @@ def test_doering_is_the_thesis_table():
                 rows = table[sub]
                 assert rec["data"]["x"] == [a for a, _, _ in rows]
                 assert np.allclose(rec["data"]["y"], [1e-3 * v for _, v, _ in rows])
-                assert np.allclose(np.asarray(author_y_err(rec["data"])) / np.asarray(rec["data"]["y"]),
+                assert np.allclose(np.asarray(author_y_err(rec)) / np.asarray(rec["data"]["y"]),
                                    [e / 100 for _, _, e in rows])
                 assert rec["data"]["systematic_normalization_error"] == pytest.approx(np.hypot(0.10, 0.05))
     assert seen == 24, "12 Doering sets in each of elm and sm3"
@@ -113,7 +113,7 @@ def test_corrected_once():
     seen = 0
     for corpus in CORRECTED:
         for _, rec in records(corpus):
-            n = rec["notes"].count(ae.MARK)
+            n = rec.get("evaluations", []).count(ae.MARK)
             assert n <= 1, (corpus, rec["EXFORAccessionNumber"])
             seen += n
     assert seen
@@ -139,16 +139,16 @@ def test_same_record_same_corrections_in_every_corpus():
     seen = {}
     for corpus in CORRECTED:
         for _, rec in records(corpus):
-            if ae.MARK not in rec["notes"]:
+            if ae.MARK not in rec.get("evaluations", []):
                 continue
             key = (rec["EXFORAccessionNumber"], rec.get("energy"), tuple(rec["data"]["x"]), tuple(rec["data"]["y"]))
             d = rec["data"]
             if key in seen:
                 other, (y_err, norm) = seen[key]
-                assert np.allclose(author_y_err(d), y_err), f"{key[:2]}: y_err {corpus} vs {other}"
+                assert np.allclose(author_y_err(rec), y_err), f"{key[:2]}: y_err {corpus} vs {other}"
                 assert d["systematic_normalization_error"] == pytest.approx(norm), f"{key[:2]}: norm {corpus} vs {other}"
             else:
-                seen[key] = (corpus, (author_y_err(d), d["systematic_normalization_error"]))
+                seen[key] = (corpus, (author_y_err(rec), d["systematic_normalization_error"]))
 
 
 def test_analysing_powers_take_only_their_own_normalisation():
@@ -194,10 +194,11 @@ def test_fricke_is_reader_plus_authors_column():
             has = col > 0
             ay = rec["type"] == "APower"
             # _direct copies: y is measured - compound elastic; the EXFOR comparison needs the measured value
-            scale = 1.0 if ay else np.abs(np.asarray(rec["data"].get("y_measured", rec["data"]["y"])) / p.data[idx])
+            measured = chain.measured(rec)  # _direct copies: the points before the compound-elastic step
+            scale = 1.0 if ay else np.abs(measured.y / p.data[idx])
             want = np.hypot(p.reader[idx], col) * scale
             # _direct copies add the compound-elastic uncertainty in quadrature: compare the error before it
-            err = rec["data"].get("y_err_before_compound", rec["data"]["y_err"])
+            err = measured.y_err
             assert np.allclose(np.asarray(err)[has], want[has], rtol=1e-6), rec["EXFORAccessionNumber"]
             checked += 1
     assert checked >= 11
@@ -221,11 +222,12 @@ def test_every_reader_only_record_is_corrected(corpus):
         elif found["n_reader_only"] and not found["corrected"]:
             bad.append((rec["EXFORAccessionNumber"], rec.get("energy"), f"{found['n_reader_only']} reader-only"))
         else:  # a per-paper correction must cover exactly the reader-only points
-            for note in rec["notes"] if found["n_reader_only"] else []:
-                m = re.search(r"author uncertainty at (\d+) of (\d+) points", note)
-                if m and int(m.group(1)) != found["n_reader_only"]:
-                    bad.append((rec["EXFORAccessionNumber"], rec.get("energy"),
-                                f"corrected {m.group(1)} points, {found['n_reader_only']} reader-only"))
+            for st in rec.get("chain", []) if found["n_reader_only"] else []:
+                if st["op"] == "error_set" and st.get("source") == "reader (+) the paper's author error":
+                    n = len(chain.unruns(st["idx"]))
+                    if n != found["n_reader_only"]:
+                        bad.append((rec["EXFORAccessionNumber"], rec.get("energy"),
+                                    f"corrected {n} points, {found['n_reader_only']} reader-only"))
     assert not bad, f"{corpus}: records resting on reader errors: {bad[:10]}"
 
 

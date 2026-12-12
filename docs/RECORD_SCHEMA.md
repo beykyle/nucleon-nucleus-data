@@ -10,12 +10,13 @@ Scope: every record of `spec.ELM_CORPORA` = `elm`, `elm_light`, `elm_test`, incl
 
 | field | meaning |
 |---|---|
-| `curation.status` | `"use"` or `"excluded"`. It mirrors `selection.default_use`, which is now only `true` / `false` (`"holdout_only"` no longer exists). Records without a `selection` block (most angular records) are used. A used record may still be limited to an energy range (`selection.default_use_e_range_MeV`). |
+| `curation.status` | `"use"` or `"excluded"`, set from the curation's selection (`default_use`, only `true` / `false`; `"holdout_only"` no longer exists). Records the curation does not select (most angular records) are used. A used record may still be limited to an energy range (`selection.default_use_e_range_MeV`). |
 | `curation.reasons` | Why the record is excluded (empty when it is used). A quality problem is a reason to exclude, never a reason to hold out. |
 | `curation.core`, `curation.core_reason` | `elm_integral.CORE` (subentry keys; never set on `elm_test`), with criteria `elm_integral.CORE_CRITERIA`: a curated, best-judgement list (Kyle 12-11: what we don't want our model to miss; accurate, precise and/or the only data in a region of E–A–Z), each subentry with its reason; no automatic threshold (`scripts/core_scan.py` only lists candidates). A calibration's split should pin core records (and their groups) to training. `elm_integral.CORE_PROPOSED` is the historical 12-10 proposal list. |
 | `curation.group` | The split unit: the whole EXFOR entry (Kyle 12-10; review G). Keep a group whole. The normalisation group stays its own top-level field (`norm_group`), which can be finer (13569 per target, 13766 per run). |
 | `curation.stratum` | `sector` (the source sector, so `*_direct` copies share it), `a_tier` (12C, light, Ca, Ni-Sr, Zr-Sn, heavy; natural targets by Z), `energy_bands` (points per band: 0-10, 10-30, 30-80, >80 MeV; for inverse kinematics, the equal-velocity proton energy) and `energy_band_majority`. |
-| `curation.flags` | Review flags: `value_frame_unresolved: ...` and, for integral records, the `selection.flags`. |
+| `curation.flags` | Review flags: `value_frame_unresolved: ...`, the curation's selection flags (integral records, elm_light lab-frame sets) and `elm_integral.extra_flags` (rotor, Dicello). |
+| `selection` | Only what `curation` does not hold (schema v2; `annotate.SELECTION_KEPT`): `default_use_e_range_MeV`, `evaluation_sets` (e.g. the 12C evaluation set) and a used record's `reasons` (remarks such as the low-energy default limit); left out when empty. `annotate.selection(record)` returns the full v1-style view (`default_use`, `reasons`, `flags`, ...). |
 | `value_frame_unresolved` | Top level, on any corpus. EXFOR codes the values `DATA` with `ANG-CM`, and neither the entry text nor the paper settles the frame. The values are taken as CM and the reason is given (verdict table `docs/labframe/frame_verdicts.tsv`). A calibration may test its sensitivity to these sets. |
 | `out_of_domain`, `out_of_domain_reason` | Only in `elm_test`: `"deformed"`, `"inverse-kinematics"` or `"odd-A"` (`elm_integral.OUT_OF_DOMAIN`). |
 
@@ -48,5 +49,31 @@ are left out. `nn_corpora.chain` holds the step classes: `Chain.from_json(record
 Steps that change values (`frame`, `ratio`, `scale`, `sort`, `error_*`, `norm`, `add_model`) store what they need to
 be undone exactly; steps that discard (`window`, `drop`) list the removed point indices and why (point indices,
 `removed`, `idx` and `order`, are written as runs: `"801-2046,2050"`); `combine` holds the
-chains of its inputs. `scripts/check_chain.py [--replay] [--inverse]` checks the chains of a data tree. The legacy
-fields (`y_err_before_floor`, `y_err_before_added_error`, `y_measured`, `curation_notes`) are still written.
+chains of its inputs. `scripts/check_chain.py [--replay] [--inverse]` checks the chains of a data tree. Each step
+of a written chain is one line of the file, and a `read` step leaves out the arguments the record already holds
+(`subentry`, `entry`, and for EXFOR reads the energy `E`); `chain.chain_of(record)` puts them back.
+
+## Schema version 2 (every corpus)
+
+Every record starts with `"schema_version": 2` (`serialize.SCHEMA_VERSION`). Version 2 drops the fields that copied
+what the chain holds; read them through `nn_corpora.chain` (or `nn_corpora.annotate`):
+
+| v1 field | v2: read with |
+|---|---|
+| `data.y_err_before_floor` | `chain.pre_floor_errors(record)` (the errors before the ELM 2 % floor; in a `*_direct` copy also before the compound-elastic uncertainty, as in v1) |
+| `data.y_err_before_added_error` | `chain.errors_before_added_error(record)` |
+| `data.y_measured`, `data.y_err_before_compound` | `chain.measured(record).y`, `.y_err` (the points before the `add_model` step) |
+| `data.compound_elastic` | `chain.compound_elastic(record)` (the `add_model` step's values; None without one) |
+| `norm_err_source` (integral records) | `chain.norm_source(record)` (the reason of the last `norm` step) |
+| `error_model` (integral records) | the per-point rule is the `read` step's reason, the roles `error_roles`, the normalisation the `norm` step, shape components `normalization_components`, digitisation `digitized`. `error_model` is kept only for remarks none of those carries (e.g. a constant component removed into the normalisation), and left out otherwise. |
+| `selection.default_use`, `selection.flags`, an excluded record's `selection.reasons` | `curation.status`, `curation.flags`, `curation.reasons` (`annotate.default_use`, `annotate.selection`) |
+| `regions.note` | the fixed sentence is gone: below `low_energy_limit_MeV` nothing is written; between it and `smooth_min_MeV` the data are resonances or fluctuations to be energy-averaged (`nn_corpora.fluctuation`); above, smooth |
+| notes that a step carries (default normalisation, lab → CM, Jacobian, ratio to Rutherford, the ELM floor / point removals / added errors, the author-uncertainty corrections, energy cuts, the compound-elastic sentence) | the steps' `reason`s; `chain.has_step(record, "ratio")` for "divided by the Rutherford cross section" |
+| the notes `"author-errors v4 (...)"`, `"elm-evaluation v1 (...)"` | `evaluations`: the list of evaluations that have seen the record (`"author-errors v4"`, `"elm-evaluation v1"`; an evaluation that changes nothing leaves no step, so the chain alone cannot say it ran) |
+
+`notes` keeps the provenance remarks no step carries (natural targets, EXFOR reassignments, frame verdicts, point
+fixes, "derived from" / "copied from" lines). Kept as metadata: `data.ce_fraction`, `data.ce_fraction_model`,
+`data.talys_model`, `data.compound_uncertainty`.
+
+Loaders written for v1 (the frozen stage 0-3 calibrations, `elm_lane*/elm_lane/data.py` and its copies) need a v1
+snapshot: they read `y_err_before_compound`, `compound_elastic` and `y_measured` directly and raise without them.

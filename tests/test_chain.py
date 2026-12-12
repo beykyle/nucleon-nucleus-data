@@ -223,3 +223,47 @@ def test_records_written_one_step_per_line():
         assert '{"op": "read", "args": {"rank": 0}},' in lines
         assert '{"op": "round"}' in lines
         assert json.loads(text)[0]["chain"][1] == {"op": "round"}
+
+
+def _rec(y, e, steps, norm=0.05):
+    return {"EXFORAccessionNumber": "X0000002", "data": {"x": list(range(len(y))), "y": list(y), "y_err": list(e),
+                                                         "systematic_normalization_error": norm},
+            "chain": [s.to_dict() for s in steps]}
+
+
+def test_schema_v2_helpers_read_the_history_from_the_chain():
+    """The fields schema v1 copied from the chain (y_err_before_floor, y_measured, y_err_before_compound,
+    compound_elastic, y_err_before_added_error, norm_err_source) come back from the steps."""
+    p0 = C.Points(x=np.array([1.0, 2.0]), y=np.array([1.0, 2.0]), y_err=np.array([0.001, 0.1]), norm=0.0)
+    steps = [C.Norm(to=0.05, before=0.0, default=True, reason="none reported"),
+             C.ErrorAdd(idx=[0, 1], frac=0.1, before=[0.001, 0.1], reason="allowance"),
+             C.ErrorFloor(frac=0.2, idx=[0], before=[float(np.hypot(0.001, 0.1))], reason="floor"),
+             C.AddModel(values=[0.5, 0.25], sign=-1.0, err_frac=0.3, before=[0.2, float(np.hypot(0.1, 0.2))],
+                        model="TALYS", reason="direct")]
+    p = p0
+    for s in steps:
+        p = s.apply(p)
+    rec = _rec(p.y, p.y_err, steps)
+    assert C.compound_elastic(rec) == pytest.approx([0.5, 0.25])
+    m = C.measured(rec)
+    assert m.y == pytest.approx([1.0, 2.0]) and m.y_err == pytest.approx([0.2, np.hypot(0.1, 0.2)])
+    assert C.pre_floor_errors(rec) == pytest.approx([np.hypot(0.001, 0.1), np.hypot(0.1, 0.2)])
+    assert C.errors_before_added_error(rec) == pytest.approx([0.001, 0.1])
+    assert C.norm_source(rec) == "none reported"
+    assert C.has_step(rec, "add_model") and not C.has_step(rec, "ratio")
+    plain = _rec([1.0], [0.1], [])
+    assert C.pre_floor_errors(plain) == pytest.approx([0.1]) and C.compound_elastic(plain) is None
+    assert C.measured(plain).y == pytest.approx([1.0]) and C.norm_source(plain) == ""
+    avg = _rec([1.0], [0.1], [C.Combine(how="average", inputs=[[{"op": "norm", "reason": "author: 2 %"}]])])
+    assert C.norm_source(avg) == "author: 2 %"
+
+
+def test_marks_record_an_evaluation_once():
+    p = {}
+    C.mark(p, "a v1")
+    C.mark(p, "a v1")
+    C.mark(p, "b v2")
+    assert p["evaluations"] == ["a v1", "b v2"]
+    C.unmark(p, "a v1")
+    C.unmark(p, "b v2")
+    assert "evaluations" not in p

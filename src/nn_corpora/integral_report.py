@@ -15,7 +15,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import spec
+from . import annotate, chain, spec
 
 #: relative half-window (fraction of E) of the top-hat average used to compare two sets at one energy
 WINDOW = 0.02
@@ -49,8 +49,7 @@ def _arr(p, k):
 
 
 def _err_before_floor(p):
-    d = p["data"]
-    return np.asarray(d.get("y_err_before_floor") or d["y_err"], dtype=float)
+    return chain.pre_floor_errors(p)
 
 
 def matched(a: dict, b: dict):
@@ -161,7 +160,7 @@ def table_comparison(new: list[dict], sector: str, data_root: Path, logs: dict[s
                        max_abs_rel_diff=float(np.max(np.abs(rel))) if rel else None,
                        median_err_ratio=float(np.median(err_ratio)) if err_ratio else None,
                        table_norm=tn, new_norm=nn,
-                       new_norm_source=nps[0].get("norm_err_source", ""))
+                       new_norm_source=chain.norm_source(nps[0]))
             if tps and nps and tps[0]["target"] != nps[0]["target"]:
                 row["note"] = f"target {tps[0]['target']} in the table corpus, {nps[0]['target']} here"
             rows.append(row)
@@ -222,13 +221,12 @@ def changelog(new: list[dict], old: list[dict], label: str) -> list[dict]:
             xn = np.concatenate([_arr(p, "x") for p in n])
             row.update(new_emin=float(xn.min()), new_emax=float(xn.max()),
                        new_norm=n[0]["data"].get("systematic_normalization_error"),
-                       new_norm_source=n[0].get("norm_err_source", ""))
+                       new_norm_source=chain.norm_source(n[0]))
         if n:
-            sel = [p.get("selection") or {} for p in n]
-            off = [x for x in sel if x.get("default_use") is not True]
+            off = [p for p in n if not annotate.default_use(p)]
             if off:
-                row["new_default_use"] = ",".join(sorted({str(x.get("default_use")) for x in off}))
-                row["excluded_why"] = "; ".join(sorted({r for x in off for r in x.get("reasons", [])}))[:300]
+                row["new_default_use"] = "False"
+                row["excluded_why"] = "; ".join(sorted({r for p in off for r in annotate.excluded_reasons(p)}))[:300]
         if n and o:
             rel, er = [], []
             for a in o:

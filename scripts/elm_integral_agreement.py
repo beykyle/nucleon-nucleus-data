@@ -156,7 +156,7 @@ def eval_12c_section(out_dir: Path) -> list[str]:
         x = np.asarray(p["data"]["x"])
         if p is ref or (x >= 5).sum() < 30:
             continue
-        st = p["selection"]["evaluation_sets"].get(D.EVAL_12C, {})
+        st = (p.get("selection") or {}).get("evaluation_sets", {}).get(D.EVAL_12C, {})
         row = dict(set=p["EXFORAccessionNumber"], author=p["exfor"]["author"], year=p["exfor"]["year"],
                    status=st.get("status", ""), norm=p["data"]["systematic_normalization_error"],
                    facility=p["exfor"]["facility"][:30])
@@ -181,7 +181,7 @@ def eval_12c_section(out_dir: Path) -> list[str]:
            "from `elm_integral.EVAL_12C_*`, carried in each record's `selection.evaluation_sets`.", ""]
     out += R.md_table(rows, ["set", "author", "year", "status", "norm", "ratio overlap", "n overlap", "ratio 6-30 MeV",
                              "n 6-30 MeV", "facility"]) + [""]
-    sa = [p for p in recs if p["selection"]["evaluation_sets"].get(D.EVAL_12C, {}).get("status") == "set_aside"]
+    sa = [p for p in recs if (p.get("selection") or {}).get("evaluation_sets", {}).get(D.EVAL_12C, {}).get("status") == "set_aside"]
     out += [f"Set aside ({len(sa)} records): " + ", ".join(
         f"{p['EXFORAccessionNumber']} ({p['exfor']['author']} {p['exfor']['year']})" for p in sa), ""]
     return out

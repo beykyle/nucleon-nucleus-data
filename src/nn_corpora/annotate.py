@@ -4,10 +4,11 @@ nnd does not assign a train / hold-out role. Each record of ``spec.ELM_CORPORA``
 what a calibration needs to make any split itself (docs/RECORD_SCHEMA.md):
 
 ``curation.status``
-    ``"use"`` or ``"excluded"``; ``curation.reasons`` lists why a record is excluded (empty when used). It mirrors
-    ``selection.default_use`` (True / False) where the record has a selection block (angle-integrated sectors and the
-    elm_light lab-frame exclusions); records without one are used. A used record may still be restricted to an energy
-    range (``selection.default_use_e_range_MeV``).
+    ``"use"`` or ``"excluded"``; ``curation.reasons`` lists why a record is excluded (empty when used). It is set
+    from the curation's selection (``selection.default_use``, True / False: angle-integrated sectors and the elm_light
+    lab-frame exclusions); records without one are used. Schema v2: the written ``selection`` block keeps only what
+    ``curation`` does not hold (``SELECTION_KEPT``): a used record's energy range (``default_use_e_range_MeV``) and
+    remarks (``reasons``), and the evaluation-set memberships; a record whose curation is already set keeps it.
 ``curation.core``, ``curation.core_reason``
     ``elm_integral.CORE`` (criteria ``elm_integral.CORE_CRITERIA``): accurate, precise and/or uniquely covering.
 ``curation.group``
@@ -35,6 +36,8 @@ Z_TIERS = (("12C", 6, 6), ("light", 1, 19), ("Ca", 20, 20), ("Ni-Sr", 21, 39), (
 #: lab energy bands (MeV); for inverse kinematics the equal-velocity proton energy (the record's x)
 E_BANDS = ((0.0, 10.0), (10.0, 30.0), (30.0, 80.0), (80.0, 1e9))
 VERSION = 2  # review G: group = entry; never core in elm_test
+#: selection keys written (schema v2); default_use, flags and an excluded record's reasons are in ``curation``
+SELECTION_KEPT = ("default_use_e_range_MeV", "evaluation_sets")
 
 
 def a_tier(A: int, Z: int) -> str:
@@ -70,8 +73,15 @@ def group_of(p: dict) -> str:
 def block(p: dict, sector: str, target: tuple[int, int], corpus: str | None = None) -> dict:
     from . import elm_integral as D
 
-    sel = p.get("selection")
-    use = True if sel is None else sel.get("default_use", True)
+    sel, prev = p.get("selection"), p.get("curation")
+    extra = D.extra_flags(p["EXFORAccessionNumber"], target, corpus)  # Kyle 12-11: rotor_R42, Dicello
+    if sel and "default_use" in sel:  # fresh from the curation
+        use, reasons, sel_flags = sel["default_use"], sel.get("reasons") or [], list(sel.get("flags") or [])
+    elif prev:  # written already (schema v2 keeps the selection's status and flags only here)
+        use, reasons = prev["status"] == "use", prev["reasons"]
+        sel_flags = [f for f in prev["flags"] if not f.startswith("value_frame_unresolved: ") and f not in extra]
+    else:
+        use, reasons, sel_flags = True, [], []
     if use not in (True, False):
         raise ValueError(f"{p['EXFORAccessionNumber']}: selection.default_use {use!r} (only True / False exist)")
     counts: dict[str, int] = {}
@@ -84,13 +94,11 @@ def block(p: dict, sector: str, target: tuple[int, int], corpus: str | None = No
     flags = []
     if p.get("value_frame_unresolved"):
         flags.append(f"value_frame_unresolved: {p['value_frame_unresolved']}")
-    if sel:
-        flags += list(sel.get("flags") or [])
-    flags += D.extra_flags(p["EXFORAccessionNumber"], target, corpus)  # Kyle 12-11: rotor_R42, Dicello
+    flags += sel_flags + extra
     return {
         "version": VERSION,
         "status": "use" if use else "excluded",
-        "reasons": [] if use else list(sel.get("reasons") or ["not stated"]),
+        "reasons": [] if use else list(reasons or ["not stated"]),
         "core": core is not None, "core_reason": core,
         "group": group_of(p),
         "stratum": {"sector": sector.removesuffix("_direct"), "a_tier": a_tier(*target),
@@ -109,3 +117,48 @@ def apply(records, corpus: str, sector: str) -> None:
         return
     for r in records:
         r.payload["curation"] = block(r.payload, sector, tuple(r.target), corpus)
+        slim_selection(r.payload)
+
+
+def slim_selection(p: dict) -> None:
+    """Schema v2: the selection block without what ``curation`` holds (``SELECTION_KEPT``, and a used record's
+    remarks); left out when nothing remains."""
+    sel = p.get("selection")
+    if sel is None:
+        return
+    out = {k: sel[k] for k in SELECTION_KEPT if sel.get(k)}
+    if sel.get("default_use", p["curation"]["status"] == "use") is True and sel.get("reasons"):
+        out["reasons"] = list(sel["reasons"])
+    if out:
+        p["selection"] = out
+    else:
+        del p["selection"]
+
+
+def default_use(p: dict) -> bool:
+    """Whether a record is used by default: ``curation.status`` (schema v2), else ``selection.default_use`` (v1 and
+    records not yet annotated), else True."""
+    if "curation" in p:
+        return p["curation"]["status"] == "use"
+    return (p.get("selection") or {}).get("default_use", True) is True
+
+
+def excluded_reasons(p: dict) -> list[str]:
+    """Why a record is not used by default (``curation.reasons``; v1 and unannotated: ``selection.reasons``)."""
+    if default_use(p):
+        return []
+    return list(p["curation"]["reasons"] if "curation" in p else (p.get("selection") or {}).get("reasons") or [])
+
+
+def selection(p: dict) -> dict:
+    """The record's full selection view, as schema v1 wrote it: default_use, reasons (why excluded, or a used record's
+    remarks), flags (``curation.flags``), evaluation_sets and default_use_e_range_MeV where set."""
+    sel = dict(p.get("selection") or {})
+    if "curation" not in p:
+        return sel
+    use = default_use(p)
+    out = {"default_use": use, "reasons": excluded_reasons(p) if not use else list(sel.get("reasons") or []),
+           "flags": list(p["curation"]["flags"])}
+    out.update({k: sel[k] for k in SELECTION_KEPT if k in sel})
+    out.setdefault("evaluation_sets", {})
+    return out

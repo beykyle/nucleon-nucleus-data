@@ -8,7 +8,7 @@ import pytest
 from periodictable import elements
 
 from nn_corpora import author_errors, elm_evaluation, spec
-from nn_corpora.chain import chain_of, payload_points
+from nn_corpora.chain import chain_of, errors_before_added_error, payload_points, pre_floor_errors
 from nn_corpora.serialize import Record
 
 ELM = spec.DATA_DIR / "elm"
@@ -22,13 +22,13 @@ def _payload(y, e, notes=None):
 def test_floor_raises_only_small_errors_and_keeps_the_originals():
     p = elm_evaluation.evaluate(_payload([1.0, 2.0, 4.0], [0.001, 0.1, 0.5]), "elastic_diff_xs", (208, 82))
     assert p["data"]["y_err"] == pytest.approx([0.02, 0.1, 0.5])
-    assert p["data"]["y_err_before_floor"] == pytest.approx([0.001, 0.1, 0.5])
-    assert elm_evaluation.MARK in p["notes"]
+    assert pre_floor_errors(p) == pytest.approx([0.001, 0.1, 0.5])
+    assert p["evaluations"] == [elm_evaluation.MARK] and p["notes"] == []  # schema v2: no floor note
 
 
 def test_no_floor_on_analysing_powers():
     p = elm_evaluation.evaluate(_payload([0.1, -0.2], [0.0001, 0.0001]), "elastic_ay", (208, 82))
-    assert p["data"]["y_err"] == [0.0001, 0.0001] and "y_err_before_floor" not in p["data"]
+    assert p["data"]["y_err"] == [0.0001, 0.0001] and "chain" not in p
 
 
 def test_steps_recorded_in_the_chain():
@@ -38,7 +38,7 @@ def test_steps_recorded_in_the_chain():
     again = elm_evaluation.evaluate(copy.deepcopy(p), "elastic_diff_xs", (40, 20))
     assert again == p  # never twice (MARK)
     q = elm_evaluation.evaluate(_payload([0.1], [0.5]), "elastic_diff_xs", (40, 20))
-    assert "chain" not in q and elm_evaluation.MARK in q["notes"]  # nothing changed: no step
+    assert "chain" not in q and elm_evaluation.MARK in q["evaluations"]  # nothing changed: no step
 
 
 def test_excluded_targets_dropped(monkeypatch):
@@ -54,8 +54,8 @@ def test_excluded_targets_dropped(monkeypatch):
 def test_revert_restores_the_published_errors():
     p = elm_evaluation.evaluate(_payload([1.0, 2.0], [0.001, 0.1]), "elastic_diff_xs", (40, 20))
     r = elm_evaluation.revert(p)
-    assert r["data"]["y_err"] == [0.001, 0.1] and elm_evaluation.MARK not in r["notes"]
-    assert r["chain"] == [] and "y_err_before_floor" not in r["data"]
+    assert r["data"]["y_err"] == [0.001, 0.1] and "evaluations" not in r
+    assert r["chain"] == []
 
 
 def _d0049008(x, y, e):
@@ -74,10 +74,9 @@ def test_d0049008_triplet_points_and_allowance():
     p = elm_evaluation.evaluate(_d0049008(x, y, e), "charge_exchange", (26, 12))
     d = p["data"]
     assert d["x"] == [10.45, 33.89, 57.13, 64.8]
-    assert d["y_err_before_added_error"] == pytest.approx([0.18, 0.34, 0.07, 0.05])
+    assert errors_before_added_error(p) == pytest.approx([0.18, 0.34, 0.07, 0.05])
     assert d["y_err"] == pytest.approx([np.hypot(0.18, 0.3), np.hypot(0.34, 0.6), np.hypot(0.07, 0.3),
                                         np.hypot(0.05, 0.3)])
-    assert any("removed 2 point(s)" in n for n in p["notes"]) and any("added error 30 %" in n for n in p["notes"])
     assert [s["op"] for s in p["chain"]] == ["drop", "error_add"] and p["chain"][0]["removed"] == "1-2"
     # other final states / energies of the subentry untouched
     q = _d0049008(x, y, e)
@@ -121,7 +120,7 @@ def test_elm_data_carry_the_evaluation():
         if path.parent.name.endswith("_direct"):
             continue
         n += 1
-        assert elm_evaluation.MARK in rec.get("notes", []), path
+        assert elm_evaluation.MARK in rec.get("evaluations", []), path
         assert not any(path.stem == f"{elements[Z].symbol}_{A}" for A, Z in elm_evaluation.EXCLUDED_TARGETS), path
         assert not str(rec["EXFORAccessionNumber"]).startswith("C0622"), path
         assert elm_evaluation.excluded_record(rec) is None, (path, rec["EXFORAccessionNumber"], rec.get("energy"))
@@ -150,7 +149,7 @@ def test_integral_normalisations_and_systematics():
                 seen.add(key)
                 break
         if sub[:5] in author_errors.SYS_COLUMN:
-            e = np.asarray(d.get("y_err_before_floor", d["y_err"])) / np.abs(d["y"])
+            e = pre_floor_errors(rec) / np.abs(d["y"])
             assert np.all(e > 0.004), sub  # ERR-S (+) ERR-SYS, ERR-SYS alone ~0.5 %
             seen.add(sub[:5])
     assert {"13569010", "13569018", "D0356006", "O0341", "O0081", "14661"} <= seen

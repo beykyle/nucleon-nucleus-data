@@ -61,8 +61,8 @@ def cells(sector: str, setup: str = "") -> list:
     out = [md(INTRO[sector]),
            code("%matplotlib inline\nimport json\nfrom collections import Counter\nfrom pathlib import Path\n\n"
                 "import numpy as np\nfrom matplotlib import pyplot as plt\n\n"
-                "from nn_corpora import elm_integral as D\nfrom nn_corpora import fluctuation, integral_curate as ic, "
-                "serialize, spec\n\n"
+                "from nn_corpora import elm_integral as D\nfrom nn_corpora import annotate, chain, fluctuation, "
+                "integral_curate as ic, serialize, spec\n\n"
                 f"SECTOR = {sector!r}\nresult = ic.IntegralResult(SECTOR)" + setup)]
     if inverse:
         out += [md("## Query\n\nEvery heavy beam (A >= 9) on 1-H-1 / natural H in the EXFOR index; the entries of "
@@ -91,9 +91,10 @@ def cells(sector: str, setup: str = "") -> list:
                "Normalisation: the authors' (`AUTHOR_NORM`, or a number stated in ERR-ANALYS), else EXFOR's constant "
                "columns, else 5 %. Sets resting on a reader error alone, or with no uncertainty, are dropped."),
             code("ic.classify_errors(result)\nprint('\\n'.join(result.dropped) or 'nothing dropped')\n"
-                 "print(Counter(s.norm_err_source.split(':')[0].split(' (')[0] for s in result.sets))\n"
-                 "for s in result.sets:\n    if not s.norm_err_source.startswith('default'):\n"
-                 "        print(f'  {s.key:12s} {100 * s.norm_err:5.2f} %  {s.norm_err_source[:110]}')"),
+                 "src = {s.key: chain.norm_source({'chain': s.chain.to_json()}) for s in result.sets}\n"
+                 "print(Counter(v.split(':')[0].split(' (')[0] for v in src.values()))\n"
+                 "for s in result.sets:\n    if not src[s.key].startswith('default'):\n"
+                 "        print(f'  {s.key:12s} {100 * s.norm_err:5.2f} %  {src[s.key][:110]}')"),
             md("## Pointers measured on several samples (decision 2)"),
             code("ic.average_pointers(result)\nprint('\\n'.join(result.repaired) or 'none')"),
             md("## Composition (D-8, decision 7)\n\nFrom EXFOR SAMPLE (ENR= codes, enrichment text, 'natural'), or "
@@ -122,7 +123,7 @@ def cells(sector: str, setup: str = "") -> list:
                "(`default_use` with reasons, review `flags`, evaluation-set membership) from `elm_integral` "
                "(`FLAGGED`, unknown compositions excluded, `SET_ASIDE`, the evaluation sets)."),
             code("log = ic.apply_selection(result.records)\nresult.flagged += log\nprint('\\n'.join(log) or 'no flags')\n"
-                 "print(Counter(str(r.payload['selection']['default_use']) for r in result.records))")]
+                 "print(Counter(str(annotate.default_use(r.payload)) for r in result.records))")]
     if sector == "neutron_total":
         out += [md("## Fluctuation at I = 0.05 E\n\nThe residual relative fluctuation of the Lorentz-averaged data "
                    "about a smooth local reference, per set, for the densest sets of each target: the input an "

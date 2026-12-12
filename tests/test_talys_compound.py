@@ -6,6 +6,8 @@ from pathlib import Path
 import numpy as np
 import pytest
 
+from nn_corpora import chain
+
 ROOT = Path(__file__).resolve().parents[1]
 spec_ = importlib.util.spec_from_file_location("talys_compound", ROOT / "scripts" / "talys_compound.py")
 tc = importlib.util.module_from_spec(spec_)
@@ -70,12 +72,16 @@ def test_apply_subtracts_and_inflates_errors(tmp_path, monkeypatch):
     monkeypatch.setattr(tc.spec, "DATA_DIR", data)
     monkeypatch.setattr(tc, "CACHE", tmp_path / "cache")
     tc.apply(type("A", (), {"corpus": "elm", "sector": "elastic_diff_xs"})())
-    out = json.loads((data / "elm" / "elastic_diff_xs_direct" / "Sn_120.json").read_text())[0]["data"]
+    whole = json.loads((data / "elm" / "elastic_diff_xs_direct" / "Sn_120.json").read_text())[0]
+    out = whole["data"]
     assert out["y"] == pytest.approx([0.010, 0.018])
-    assert out["compound_elastic"] == pytest.approx([0.010, 0.012])
+    assert chain.compound_elastic(whole) == pytest.approx([0.010, 0.012])
     assert out["y_err"] == pytest.approx(np.hypot([0.001, 0.001], 0.3 * np.array([0.010, 0.012])))
-    assert out["y_measured"] == pytest.approx([0.020, 0.030])
-    assert out["y_err_before_compound"] == pytest.approx([0.001, 0.001]) and out["compound_uncertainty"] == 0.3
+    measured = chain.measured(whole)
+    assert measured.y == pytest.approx([0.020, 0.030])
+    assert measured.y_err == pytest.approx([0.001, 0.001]) and out["compound_uncertainty"] == 0.3
+    assert not {"y_measured", "compound_elastic", "y_err_before_compound"} & set(out)  # schema v2
+    assert whole["schema_version"] == 2 and whole["notes"] == []
     # the model fraction uses TALYS's elastic (20, 30 mb/sr), not the measured values
     assert out["talys_model"] == pytest.approx([0.020, 0.030])
     assert out["ce_fraction_model"] == pytest.approx([0.5, 0.4])
@@ -141,9 +147,9 @@ def test_kduq_evaluated_direct_follows_kduq_evaluated():
                 assert a["EXFORAccessionNumber"] == b["EXFORAccessionNumber"] and a.get("energy") == b.get("energy")
                 da, db = a["data"], b["data"]
                 assert da["x"] == db["x"]
-                if "y_measured" in da:  # corrected
-                    assert da["y_measured"] == pytest.approx(db["y"]) and da["y_err_before_compound"] == \
-                        pytest.approx(db["y_err"])
+                if chain.compound_elastic(a) is not None:  # corrected
+                    measured = chain.measured(a)
+                    assert measured.y == pytest.approx(db["y"]) and measured.y_err == pytest.approx(db["y_err"])
                     assert np.all(np.asarray(da["y_err"]) >= np.asarray(db["y_err"]) * (1 - 1e-12))
                 else:
                     assert sector_dir.name in ("neutron_total", "neutron_ay", "proton_ay"), path

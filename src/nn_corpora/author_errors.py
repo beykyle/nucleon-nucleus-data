@@ -26,8 +26,8 @@ publication behind it, is documented in ``docs/AUTHOR_UNCERTAINTIES.md``; the qu
    (``NORM``) or, separately, of the analysing powers (``NORM_AY``, e.g. a beam-polarisation uncertainty).
 
 Which error columns are author or reader columns is read from each subentry's ERR-ANALYS text (``classify``), not
-from the labels, which EXFOR has changed between releases. A corrected record carries ``MARK`` in its notes and is
-never corrected twice; each
+from the labels, which EXFOR has changed between releases. A corrected record carries ``MARK`` in its ``evaluations`` list
+and is never corrected twice; each
 correction is a step of the record's chain, and the corrections run once, in the evaluation stage
 (``serialize.evaluate``).
 """
@@ -43,10 +43,10 @@ from pathlib import Path
 import numpy as np
 
 from . import spec, x4text
-from .chain import Combine, ErrorAdd, ErrorSet, Norm, Read, apply_to_payload
+from .chain import Combine, ErrorAdd, ErrorSet, Norm, Read, apply_to_payload, mark
 from .errors import candidate_labels, entry_data_sets
 
-MARK = "author-errors v4 (docs/AUTHOR_UNCERTAINTIES.md)"
+MARK = "author-errors v4"  # docs/AUTHOR_UNCERTAINTIES.md
 ROOT = Path(__file__).resolve().parents[2]
 DOERING_CSV = ROOT / "external" / "doering_1974_table5.csv"
 #: static (tabulated) corpus -> its evaluated copy, for those registered with one (``spec.TABULATED``)
@@ -514,7 +514,7 @@ def audit_record(rec: dict) -> dict | None:
     return dict(subentry=sub, energy=rec.get("energy"), n_points=len(x), n_reader_only=int(mask.sum()),
                 reader_only_angles=[float(a) for a in x[mask]], unmatched_angles=[float(a) for a in x[~hit]],
                 author_unused_angles=unused, reader_cols=p.reader_cols, author_cols=list(p.author),
-                corrected=MARK in (rec.get("notes") or []))
+                corrected=MARK in (rec.get("evaluations") or []))
 
 
 def _fill(th, known):
@@ -537,10 +537,6 @@ def doering_table() -> dict[str, list[tuple[float, float, float]]]:
             out.setdefault(r["exfor_subentry"], []).append(
                 (float(r["theta_cm_deg"]), float(r["dsdo_mb_sr"]), float(r["err_pct"])))
     return {k: sorted(v) for k, v in out.items()}
-
-
-def _note(p, text):
-    p.setdefault("notes", []).append(text)
 
 
 def _set_errors(payload: dict, new, idx=None, **kw) -> None:
@@ -618,18 +614,16 @@ def _correct_integral(payload: dict, sub: str, entry: str) -> dict:
         rel = np.interp(x, *col)  # matched energies, or interpolated where the record was rebinned
         apply_to_payload(payload, ErrorAdd(idx=list(range(x.size)), added=(rel * np.abs(y)).tolist(),
                                            before=list(data["y_err"]), reason=f"EXFOR {label}: {cite}"))
-        _note(payload, f"per-point error = curated error (+) EXFOR {label} at all {len(x)} points: {cite}")
         changed = True
     for key in (sub, entry):
         if key in NORM:
             val, why = NORM[key]
             if abs(float(data.get("systematic_normalization_error") or 0.0) - val) > 1e-9:
                 _set_norm(payload, val, why)
-                _note(payload, f"normalisation uncertainty {100 * val:.1f} % from the authors: {why}")
                 changed = True
             break
     if changed:
-        _note(payload, MARK)
+        mark(payload, MARK)
     return payload
 
 
@@ -637,15 +631,15 @@ def correct(payload: dict, corpus: str) -> dict | None:
     """The corrected payload, or None if the record is dropped. Applied once, in the evaluation stage
     (``serialize.evaluate``); each change is a step of the record's chain. A record already corrected (``MARK``), or
     an ELM record already through the ELM evaluation (which runs after this step), is returned unchanged."""
-    notes = payload.get("notes") or []
-    if corpus not in SCOPE or MARK in notes or "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)" in notes:
+    marks = payload.get("evaluations") or []
+    if corpus not in SCOPE or MARK in marks or "elm-evaluation v1" in marks:
         return payload
     sub = str(payload.get("EXFORAccessionNumber", ""))[:8]
     entry = sub[:5]
     if drop_reason(sub, corpus):
         return None
     if "deg" not in str(payload.get("x_units", "")).lower():  # energy distributions: sections 3e and 4 only
-        if "error_model" in payload:
+        if "normalization_components" in payload:
             # classified column by column by the integral curation (integral_curate.classify_errors, which holds
             # the rules of NORM / SYS_COLUMN for these sets): applying them again would count them twice
             return payload
@@ -659,13 +653,10 @@ def correct(payload: dict, corpus: str) -> dict | None:
     changed = False
 
     if sub in doering_table():  # 2. the thesis tabulation
-        t = doering_table()[sub]
         scale = 1e-3 if payload.get("y_units") == "b/sr" else 1.0
         table = Read(source="doering", args={"subentry": sub, "scale": scale})
         apply_to_payload(payload, Combine(how="replace", inputs=[[table.to_dict()]], stage="evaluate",
                                           reason="Doering thesis (MSU 1974) Table 5"))
-        _note(payload, f"values and errors replaced by Doering thesis (MSU 1974) Table 5, {len(t)} rows "
-                       f"(EXFOR {len(x)} digitised points); external/doering_1974_table5.csv")
         changed = True
     elif sub in PERCENT_ERR:  # 3. an error column in per cent, labelled with the data's units
         label, why = PERCENT_ERR[sub]
@@ -674,7 +665,6 @@ def correct(payload: dict, corpus: str) -> dict | None:
         if not (pct > 0).all():
             raise ValueError(f"{sub} at {energy} MeV: no {label} at {list(x[pct <= 0])} deg")
         _set_errors(payload, pct / 100.0 * np.abs(y), source=f"EXFOR {label} as per cent", reason=why)
-        _note(payload, f"per-point error = EXFOR {label} read as per cent of the value: {why}")
         changed = True
     elif entry in COLUMN_AUTHOR:  # 3a. the authors' column, filled where blank
         p, idx = _matched(sub, x, energy, is_ay)
@@ -687,10 +677,6 @@ def correct(payload: dict, corpus: str) -> dict | None:
         author = _fill(x, known)
         new = np.hypot(reader, author) * (1.0 if is_ay else np.abs(y))
         _set_errors(payload, new, source=f"EXFOR reader (+) {COLUMN_AUTHOR[entry]}", reason=COLUMN_AUTHOR_WHY[entry])
-        _note(payload, f"per-point error = EXFOR {'+'.join(p.reader_cols)} (reader) (+) {COLUMN_AUTHOR[entry]} "
-                       f"({COLUMN_AUTHOR_WHY[entry]}); "
-                       f"{int(np.isnan(known).sum())} of {len(x)} points without {COLUMN_AUTHOR[entry]} filled by "
-                       f"linear interpolation in angle, flat beyond the ends")
         changed = True
     elif columns_rule(sub):  # 3b. the columns ERR-ANALYS names
         per_point, norm_cols, why = columns_rule(sub)
@@ -700,12 +686,11 @@ def correct(payload: dict, corpus: str) -> dict | None:
             raise ValueError(f"{sub} at {energy} MeV: no {'+'.join(per_point)} at "
                              f"{list(x[author <= 0])} deg")
         new = to_record(np.hypot(p.reader[idx], author), p, idx, y, is_ay)
-        parts = []
         # a record already carrying these columns (to rounding, or from a source with slightly different values,
         # e.g. Test's 22987) is left as it is
         if not np.allclose(new, ye, rtol=0.05, atol=0):
             _set_errors(payload, new, source="EXFOR " + " (+) ".join(p.reader_cols + per_point), reason=why)
-            parts.append(f"per-point error = EXFOR {' (+) '.join(p.reader_cols + per_point)}")
+            changed = True
         if norm_cols:
             rel = [p.systematic[lab][idx] / np.abs(p.data[idx]) for lab in norm_cols]
             if any(np.ptp(r) > 1e-6 for r in rel):
@@ -713,10 +698,7 @@ def correct(payload: dict, corpus: str) -> dict | None:
             norm = float(np.sqrt(sum(r[0] ** 2 for r in rel)))
             if abs(float(data.get("systematic_normalization_error") or 0.0) - norm) > 1e-9:
                 _set_norm(payload, norm, f"EXFOR {' (+) '.join(norm_cols)} (ERR-ANALYS: {why})")
-                parts.append(f"normalisation {' (+) '.join(norm_cols)} = {100 * norm:.1f} %")
-        if parts:
-            _note(payload, f"{'; '.join(parts)} (ERR-ANALYS: {why})")
-            changed = True
+                changed = True
     elif entry in PER_PAPER:  # 3c. the paper's statement where EXFOR has no author error
         rule, cite = PER_PAPER[entry]
         try:
@@ -744,13 +726,9 @@ def correct(payload: dict, corpus: str) -> dict | None:
             author = rule(x, y, is_ay, payload.get("target", ""))
             new[blank] = np.hypot(reader[blank], author[blank])
             _set_errors(payload, new, blank, source="reader (+) the paper's author error", reason=cite)
-            _note(payload, f"author uncertainty at {int(blank.sum())} of {len(x)} points without one in EXFOR "
-                           f"(added in quadrature to the reader error): {cite}")
         if low.any():
             new[low] = np.hypot(reader[low], exfor_author[low])
             _set_errors(payload, new, low, source="reader (+) EXFOR's author error")
-            _note(payload, f"EXFOR's author error, not the reader error alone, at {int(low.sum())} of {len(x)} "
-                           f"points: reader (+) author")
         if blank.any() or low.any():
             changed = True
 
@@ -760,8 +738,6 @@ def correct(payload: dict, corpus: str) -> dict | None:
         cur = np.asarray(data["y_err"], dtype=float)
         if np.any(total > cur):
             _set_errors(payload, np.maximum(cur, total), total > cur, source="the authors' total", reason=cite)
-            _note(payload, f"per-point error = max(EXFOR DATA-ERR, the authors' total) at {int((total > cur).sum())} "
-                           f"of {len(x)} points: {cite}")
             changed = True
 
     # 4. normalisation: cross-section figures (target thickness, beam integration, efficiency) cancel in an analysing
@@ -772,12 +748,11 @@ def correct(payload: dict, corpus: str) -> dict | None:
             val, why = norms[key]
             if abs(float(data.get("systematic_normalization_error") or 0.0) - val) > 1e-9:
                 _set_norm(payload, val, why)
-                _note(payload, f"normalisation uncertainty {100 * val:.1f} % from the authors: {why}")
                 changed = True
             break
 
     if changed:
-        _note(payload, MARK)
+        mark(payload, MARK)
     return payload
 
 

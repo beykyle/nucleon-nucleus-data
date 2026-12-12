@@ -14,7 +14,7 @@ import pytest
 
 from exfor_tools.distribution import AngularDistribution, EnergyDistribution
 
-from nn_corpora import report, serialize, spec
+from nn_corpora import chain, report, serialize, spec
 
 DATA_DIR = spec.DATA_DIR
 
@@ -131,7 +131,7 @@ def test_cross_sections_are_positive(records):
         if record["type"] in ("ECS", "ECS_Rutherford", "CS"):
             # a compound-elastic-corrected record may go negative where TALYS's CE exceeds the measurement (low
             # energy, resonances); it carries its ce_fraction for calibrations to cut on, and the measurement stays
-            y = np.asarray(record["data"].get("y_measured", record["data"]["y"]))
+            y = chain.measured(record).y
             if record.get("corpus") in spec.ELM_CORPORA and record.get("sector", "").startswith(
                     ("neutron_total", "proton_reaction")):
                 # the ELM integral curation keeps sigma_tot points <= 0 (transmission at resonance minima): dropping

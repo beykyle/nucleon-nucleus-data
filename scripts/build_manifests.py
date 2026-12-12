@@ -45,11 +45,6 @@ def sector_stats(corpus: str, sector: str) -> dict:
                     isotopes.add(f"{z}-{a}")
         stats["composition_kinds"] = dict(sorted(kinds.items()))
         stats["isotopes_in_samples"] = sorted(isotopes, key=lambda k: tuple(int(v) for v in k.split("-")))
-    if any("selection" in r for r in records):
-        use = defaultdict(int)
-        for r in records:
-            use[str((r.get("selection") or {}).get("default_use", True))] += 1
-        stats["default_use"] = dict(sorted(use.items()))
     if records and all("curation" in r for r in records):  # Kyle 12-10: quality status, core, out-of-domain (no split here)
         status = defaultdict(int)
         for r in records:

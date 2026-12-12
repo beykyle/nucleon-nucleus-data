@@ -176,15 +176,20 @@ def write_sector(
 COMPACT_SECTORS = {"neutron_total", "proton_reaction", "proton_reaction_inverse"}
 
 
+#: the record schema written (docs/RECORD_SCHEMA.md); 2 since the chain replaced the fields that copied it
+SCHEMA_VERSION = 2
+
+
 def dumps_records(payloads: list[dict], sector: str) -> str:
     """The text of a data file: the records indented as ``json.dumps(indent=4)`` (lists of numbers on one line in
     ``COMPACT_SECTORS``), each step of a record's ``chain`` on one line, the Read's arguments the record holds left out
-    (``chain.slim_reads``; ``chain.chain_of`` puts them back)."""
+    (``chain.slim_reads``; ``chain.chain_of`` puts them back). Every record gets ``schema_version`` (first key)."""
     from .chain import slim_reads
 
     steps: list[str] = []
 
     def mark(p):
+        p = {"schema_version": SCHEMA_VERSION, **{k: v for k, v in p.items() if k != "schema_version"}}
         if "chain" not in p:
             return p
         keys = []

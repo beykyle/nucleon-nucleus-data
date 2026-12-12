@@ -98,9 +98,9 @@ def test_every_elm_family_record_has_the_curation_block():
         sub = r["EXFORAccessionNumber"]
         assert cur["status"] in ("use", "excluded"), (path, sub)
         assert (cur["status"] == "excluded") == bool(cur["reasons"]), (path, sub)
-        if "selection" in r:
-            assert r["selection"]["default_use"] in (True, False), (path, sub)
-            assert (cur["status"] == "use") is r["selection"]["default_use"], (path, sub)
+        # schema v2: the selection block keeps only what curation does not hold
+        assert not {"default_use", "flags"} & set(r.get("selection", {})), (path, sub)
+        assert not (cur["status"] == "excluded" and r.get("selection", {}).get("reasons")), (path, sub)
         want = None if c == D.TEST_CORPUS else D.core_reason(sub)
         assert cur["core"] is (want is not None) and cur["core_reason"] == want
         assert cur["group"] == sub[:5]
@@ -148,8 +148,8 @@ def test_clark_sets_are_not_converted_twice_and_unresolved_frames_are_flagged():
         sub, notes = r["EXFORAccessionNumber"], r["notes"] if isinstance(r["notes"], list) else [r["notes"]]
         if sub.startswith("O0287") and sub[:8] in ("O0287011", "O0287013", "O0287014", "O0287015", "O0287017"):
             clark += 1
-            assert any("angles taken as CM although EXFOR codes them lab" in n for n in notes), sub
-            assert not any("Jacobian" in n or "converted scattering angles" in n for n in notes), sub
+            frames = [s for s in r["chain"] if s["op"] == "frame"]
+            assert [s.get("kind") for s in frames] == ["relabel"], sub  # angles taken as CM: relabelled, not converted
         if any("inconsistent coding" in n for n in notes):
             assert r["value_frame_unresolved"].startswith("value frame unresolved"), (path, sub)
             assert any(f.startswith("value_frame_unresolved") for f in r["curation"]["flags"]), (path, sub)
@@ -203,10 +203,10 @@ def test_review_g_fixes_in_the_written_data():
         assert sup not in elm_light.MANUAL_DROPS and any(c == "elm_light" for c, _, _ in subs[sup]), sup
     for c, path, r in subs["O0287011"]:  # the EXFOR-flagged point removed (review G 5)
         assert not any(abs(x - 63.92) < 0.06 for x in r["data"]["x"])
-        assert any("EXFOR FLAG 1" in n for n in r["notes"])
+        assert any("EXFOR FLAG 1" in s.get("reason", "") for s in r["chain"] if s["op"] == "drop")
     (h,) = [r for c, p, r in subs["10896002"] if p.parent.name == "neutron_total"]
     assert h["sample_thickness"]["atoms_per_b"] == 0.0989 and "METHOD" in h["sample_thickness"]["source"]
-    assert D.FLAGGED["10896002"] in h["selection"]["flags"]
+    assert D.FLAGGED["10896002"] in h["curation"]["flags"]
     for c, path, r in records((D.TEST_CORPUS,)):
         assert r["curation"]["core"] is False
 

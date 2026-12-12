@@ -9,17 +9,16 @@ calibration reading ``data/elm`` uses exactly this data:
 2. A per-point relative error floor on cross sections (``REL_ERR_FLOOR``, 2 %): y_err = max(y_err, floor * |y|).
    Unrecognised systematic uncertainties of this size are typical; without a floor a few sets with sub-percent errors
    dominate any calibration that does not first learn a model error. Analysing powers (sector elastic_ay) are exempt:
-   they cross zero, so a relative floor is meaningless there. The errors before the floor are kept in
-   ``data["y_err_before_floor"]`` (only for records the floor changed), so a derived corpus that must stay faithful to
-   the published errors (sm3) can undo the step (``revert``).
+   they cross zero, so a relative floor is meaningless there. The floor is an ErrorFloor step of the record's chain
+   (``chain.pre_floor_errors`` gives the errors before it), so a derived corpus that must stay faithful to the
+   published errors (sm3) can undo it (``revert``).
 3. Point-level choices for single records, applied before the floor: points removed (``EXCLUDED_POINTS``) and an
    added per-point error allowance, in quadrature, over an angle range (``ADDED_ERRORS``), for a systematic the
-   published errors do not carry. The errors before the allowance are kept in ``data["y_err_before_added_error"]``.
-   ``revert`` does not undo these (they are calibration choices about the data, not the floor).
+   published errors do not carry (``chain.errors_before_added_error`` gives the errors before it). ``revert`` does not undo these (they are calibration choices about the data, not the floor).
 
 Each change is a step of the record's chain (``nn_corpora.chain``: Drop, ErrorAdd, ErrorFloor), and every record this
-evaluation sees gets ``MARK`` as a note. It runs once, in the evaluation stage (``serialize.evaluate``); a record
-already carrying ``MARK`` is returned unchanged. The audit
+evaluation sees gets ``MARK`` in its ``evaluations`` list (an evaluation that changes nothing leaves no step). It runs
+once, in the evaluation stage (``serialize.evaluate``); a record already carrying ``MARK`` is returned unchanged. The audit
 behind these choices: elm/calibrations/elm_lane/DATA_AUDIT.md (2026-10-14).
 """
 from __future__ import annotations
@@ -29,9 +28,9 @@ import copy
 import numpy as np
 
 from . import spec
-from .chain import Drop, ErrorAdd, ErrorFloor, apply_to_payload, chain_of, payload_points
+from .chain import Drop, ErrorAdd, ErrorFloor, apply_to_payload, chain_of, mark, payload_points, unmark
 
-MARK = "elm-evaluation v1 (src/nn_corpora/elm_evaluation.py)"
+MARK = "elm-evaluation v1"
 #: (A, Z) -> reason. None since the rotor rule (Kyle 12-11, spec.elm_targets) replaced the beta2 cut: 148Sm (R4/2
 #: 2.15), excluded here from 2026-10-14 as deformed (beta2 0.142), is not a rotor and is an ELM target
 EXCLUDED_TARGETS: dict[tuple[int, int], str] = {}
@@ -84,14 +83,13 @@ POINT_ANGLE_TOL = 0.06
 REL_ERR_FLOOR = 0.02
 #: sectors the relative error floor applies to (cross sections, not analysing powers)
 FLOOR_SECTORS = {"elastic_diff_xs", "charge_exchange", "neutron_total", "proton_reaction", "proton_reaction_inverse"}
-FLOOR_NOTE = "relative error floor"
 
 
 def evaluate(payload: dict, sector: str, target: tuple[int, int]) -> dict | None:
     """The evaluated payload, or None if the record is excluded."""
     if tuple(target) in EXCLUDED_TARGETS or excluded_record(payload):
         return None
-    if MARK in (payload.get("notes") or []):  # evaluated already: never twice
+    if MARK in (payload.get("evaluations") or []):  # evaluated already: never twice
         return payload
     _exclude_points(payload)
     _add_errors(payload)
@@ -103,11 +101,7 @@ def evaluate(payload: dict, sector: str, target: tuple[int, int]) -> dict | None
         if raised.size:
             apply_to_payload(payload, ErrorFloor(frac=REL_ERR_FLOOR, idx=raised.tolist(), before=e[raised].tolist(),
                                                  reason="ELM calibration evaluation"))
-            data["y_err_before_floor"] = e.tolist()
-            payload.setdefault("notes", []).append(
-                f"{FLOOR_NOTE} {100 * REL_ERR_FLOOR:g} % applied at {raised.size} of {y.size} points "
-                "(ELM calibration evaluation; errors before the floor in data.y_err_before_floor)")
-    payload.setdefault("notes", []).append(MARK)
+    mark(payload, MARK)
     return payload
 
 
@@ -136,9 +130,6 @@ def _exclude_points(payload: dict) -> None:
         drop |= hit
     apply_to_payload(payload, Drop(removed=np.flatnonzero(drop).tolist(), rule="EXCLUDED_POINTS", reason=why,
                                    stage="evaluate"))
-    payload.setdefault("notes", []).append(
-        f"removed {int(drop.sum())} point(s) at {', '.join(f'{a:g}' for a in angles)} deg (ELM calibration "
-        f"evaluation): {why}")
 
 
 def _add_errors(payload: dict) -> None:
@@ -154,10 +145,6 @@ def _add_errors(payload: dict) -> None:
         raise ValueError(f"{key}: no point in {lo}-{hi} deg for the added error (EXFOR changed?)")
     idx = np.flatnonzero(on)
     apply_to_payload(payload, ErrorAdd(idx=idx.tolist(), frac=frac, before=e[idx].tolist(), reason=why))
-    data["y_err_before_added_error"] = e.tolist()
-    payload.setdefault("notes", []).append(
-        f"added error {100 * frac:g} % x |y| in quadrature at {int(on.sum())} of {x.size} points, {lo:g}-{hi:g} deg "
-        f"(ELM calibration evaluation; errors before it in data.y_err_before_added_error): {why}")
 
 
 def excluded_record(payload: dict) -> str | None:
@@ -185,7 +172,7 @@ def apply(records, corpus: str, sector: str):
 
 def revert(payload: dict) -> dict:
     """A copy of an ELM record with the error floor undone (the inverse of its ErrorFloor step, which leaves the chain;
-    the evaluation's notes dropped), for derived corpora."""
+    the evaluation's mark dropped), for derived corpora."""
     p = copy.deepcopy(payload)
     data = p["data"]
     chain = chain_of(p)
@@ -194,9 +181,7 @@ def revert(payload: dict) -> dict:
         (i,) = floors
         if i != len(chain) - 1:
             raise ValueError(f"{p.get('EXFORAccessionNumber')}: steps after the error floor; cannot revert it alone")
-        before_floor = chain[i].undo(payload_points(p)).y_err
-        del data["y_err_before_floor"]
-        data["y_err"] = before_floor.tolist()
+        data["y_err"] = chain[i].undo(payload_points(p)).y_err.tolist()
         p["chain"] = p["chain"][:i]
-    p["notes"] = [n for n in (p.get("notes") or []) if n != MARK and not str(n).startswith(FLOOR_NOTE)]
+    unmark(p, MARK)
     return p

@@ -349,6 +349,7 @@ tabulates the levels separately. In `elm_evaluation` (ELM calibration evaluation
   is 0.32-0.68 of the triplet sum, least at back angles. The partition is uncertain at the tens-of-per-cent level at
   all angles, most at back angles, where the stated errors (5-14 %) are smallest. 30 % is the middle of the data
   check's 25-35 %. (The first version, fe38be3, applied it at 10-57° only, on the reason that the neighbours are
-  weaker at back angles; the review found the reverse.) Errors before it: `data.y_err_before_added_error`.
+  weaker at back angles; the review found the reverse.) Errors before it: `chain.errors_before_added_error` (v1:
+  `data.y_err_before_added_error`).
 - The ±11 % normalisation (`author_errors.NORM`, D0049) is unchanged. No shared normalisation group for the Carlson
   sets (26Mg, 40Ar D0049011): a calibration decision, pending. E1667009 (34S) unchanged.

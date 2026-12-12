@@ -795,3 +795,95 @@ def chain_of(payload: dict) -> Chain:
         keys = ("subentry", "entry", "E") if source == "exfor_entry" else ("subentry", "entry")
         items[0] = {**items[0], "args": {**{k: derived[k] for k in keys}, **items[0]["args"]}}
     return Chain.from_json(items)
+
+
+# --------------------------------------------------------------------------------------------------------------------
+# reading a record's history from its chain (schema v2: these replace the fields that copied it)
+# --------------------------------------------------------------------------------------------------------------------
+
+def points_before(payload: dict, op: str) -> Points | None:
+    """The record's points just before its last ``op`` step (the steps from the end back to and including it
+    undone), or None if the chain has no such step. Raises if a step on the way has no inverse."""
+    chain = chain_of(payload)
+    last = [i for i, s in enumerate(chain) if s.op == op]
+    return _undo_to(payload, last[-1]) if last else None
+
+
+def pre_floor_errors(payload: dict) -> np.ndarray:
+    """y_err before the ELM 2 % error floor (and, in the _direct sectors, before the compound-elastic uncertainty
+    added after it): schema v1's data.y_err_before_floor. The record's y_err if no floor was applied."""
+    p = points_before(payload, "error_floor")
+    return np.asarray(payload["data"]["y_err"], dtype=float) if p is None else p.y_err
+
+
+def errors_before_added_error(payload: dict) -> np.ndarray:
+    """y_err before the ELM evaluation's added error (ADDED_ERRORS): schema v1's data.y_err_before_added_error."""
+    for i, s in enumerate(chain_of(payload)):
+        if s.op == "error_add" and s.stage == "evaluate" and s.frac is not None:
+            break
+    else:
+        return pre_floor_errors(payload)
+    return _undo_to(payload, i).y_err
+
+
+def _undo_to(payload: dict, i: int) -> Points:
+    """The record's points before step ``i`` of its chain (the steps from the end back to ``i`` undone)."""
+    chain, p = chain_of(payload), payload_points(payload)
+    for step in reversed(chain[i:]):
+        if isinstance(step, (Drop, Window)):
+            raise ValueError(f"{payload.get('EXFORAccessionNumber')}: points removed after step {i}")
+        p = step.undo(p)
+    return p
+
+
+def measured(payload: dict) -> Points:
+    """The record's points before its model step (TALYS compound elastic): y is schema v1's data.y_measured, y_err
+    its data.y_err_before_compound. The record's own points if it has no model step."""
+    p = points_before(payload, "add_model")
+    return payload_points(payload) if p is None else p
+
+
+def compound_elastic(payload: dict) -> np.ndarray | None:
+    """The TALYS compound elastic the model step subtracted or added (schema v1's data.compound_elastic), or None."""
+    for s in reversed(chain_of(payload)):
+        if s.op == "add_model":
+            return np.asarray(s.values, dtype=float)
+    return None
+
+
+def norm_source(payload: dict) -> str:
+    """Why the record has its normalisation uncertainty: the reason of its last Norm step (schema v1's
+    norm_err_source), or "". Before a Combine, its first input's."""
+    return _norm_reason(payload.get("chain") or [])
+
+
+def _norm_reason(steps: list) -> str:
+    for s in reversed(steps):
+        if s.get("op") == "norm":
+            return s.get("reason", "")
+        if s.get("op") == "combine" and s.get("inputs"):
+            return _norm_reason(s["inputs"][0])
+    return ""
+
+
+def has_step(payload: dict, op: str) -> bool:
+    """Whether the record's chain has an ``op`` step (e.g. "ratio": divided by the Rutherford cross section, with the
+    semi-relativistic kinematics of ``kinematics.rutherford_xs_b_per_sr``)."""
+    return any(s.get("op") == op for s in payload.get("chain") or [])
+
+
+def mark(payload: dict, name: str) -> None:
+    """Record that the evaluation ``name`` (e.g. "author-errors v4") has seen the record: its ``evaluations`` list.
+    An evaluation that changes nothing leaves no step, so the chain alone cannot say it ran; the mark keeps an
+    evaluation from being applied twice."""
+    marks = payload.setdefault("evaluations", [])
+    if name not in marks:
+        marks.append(name)
+
+
+def unmark(payload: dict, name: str) -> None:
+    marks = [m for m in payload.get("evaluations") or [] if m != name]
+    if marks:
+        payload["evaluations"] = marks
+    else:
+        payload.pop("evaluations", None)

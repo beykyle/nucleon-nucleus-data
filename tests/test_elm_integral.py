@@ -9,7 +9,7 @@ import numpy as np
 import pytest
 
 from nn_corpora import elm_integral as D
-from nn_corpora import errors, integral_curate as ic, x4text
+from nn_corpora import chain, errors, integral_curate as ic, x4text
 
 pytestmark = pytest.mark.slow
 
@@ -142,7 +142,8 @@ def test_every_record_is_well_formed(sigtot, sigr, inverse):
     for res in (sigtot, sigr, inverse):
         for r in res.records:
             p = r.payload
-            assert p["error_model"] and p["norm_err_source"] and p["norm_group"]
+            assert chain.norm_source(p) and p["norm_group"] and p["chain"][0]["op"] in ("read", "combine")
+            assert p.get("error_model", "x") and "norm_err_source" not in p  # schema v2: remarks only, if any
             d = p["data"]
             assert len(d["x"]) == len(d["y"]) == len(d["y_err"]) > 0
             assert np.all(np.asarray(d["y_err"]) > 0) and np.all(np.isfinite(np.asarray(d["y"], dtype=float)))
@@ -287,7 +288,8 @@ def test_xe136_flagged_and_widened(inverse):
 def test_pointer_average_names_both_pointers(sigtot):
     """bug 10: 'pointers 1, 2', not 'pointers , 2'."""
     (p,) = _rec(sigtot, "14269002")
-    assert "pointers 1, 2" in p["error_model"]
+    (avg,) = [s for s in p["chain"] if s["op"] == "combine"]
+    assert [i[0]["args"]["pointer"] for i in avg["inputs"]] == ["1", "2"] and "error_model" not in p
 
 
 def test_low_energy_limits(sigtot, lead):
@@ -390,7 +392,7 @@ def test_orela_208pb_assumed_enrichment(lead):
             assert p["composition"]["assumed_enrichment"] and p["composition"]["lower_bound"] == 0.99
             assert p["selection"]["default_use"] is True
             assert any(f.startswith("assumed_enrichment") for f in p["selection"]["flags"])
-            assert "composition" in p["norm_err_source"]
+            assert "composition" in chain.norm_source(p)
 
 
 def test_rapaport_enrichment_from_the_paper():

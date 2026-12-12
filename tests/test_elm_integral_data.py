@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 
 from nn_corpora import elm_integral as D
-from nn_corpora import spec
+from nn_corpora import annotate, spec
 
 INTEGRAL = ("neutron_total", "proton_reaction", "proton_reaction_inverse")
 
@@ -25,7 +25,7 @@ pytestmark = pytest.mark.skipif(not (spec.DATA_DIR / D.TEST_CORPUS / "neutron_to
 
 def test_every_record_has_a_selection_block():
     for path, r in records():
-        sel = r["selection"]
+        sel = annotate.selection(r)
         assert sel["default_use"] in (True, False), path  # Kyle 12-10: no "holdout_only"
         if sel["default_use"] is not True:
             assert sel["reasons"], (path, r["EXFORAccessionNumber"])
@@ -39,40 +39,40 @@ def test_flagged_keys_match_records_and_carry_the_flag():
         seen[r["EXFORAccessionNumber"]] = r
     for key, why in D.FLAGGED.items():
         assert key in seen, key
-        assert why in seen[key]["selection"]["flags"]
+        assert why in annotate.selection(seen[key])["flags"]
 
 
 def test_12c_evaluation_set():
     recs = {r["EXFORAccessionNumber"]: r for p, r in records(("neutron_total",), ("elm_light",))
             if p.stem in ("C_12", "C_0")}
     for sub in D.EVAL_12C_MEMBERS:
-        assert recs[sub]["selection"]["evaluation_sets"][D.EVAL_12C]["status"] == "member", sub
+        assert annotate.selection(recs[sub])["evaluation_sets"][D.EVAL_12C]["status"] == "member", sub
     for sub, (rng, _) in D.EVAL_12C_SET_ASIDE.items():
-        st = recs[sub]["selection"]["evaluation_sets"][D.EVAL_12C]
+        st = annotate.selection(recs[sub])["evaluation_sets"][D.EVAL_12C]
         if sub in D.EVAL_12C_MEMBERS:  # review B item 10: a member with a set-aside range (Larson 1980 above 70 MeV)
             assert st["status"] == "member" and st["set_aside_e_range_MeV"] == list(rng), sub
         else:
             assert st["status"] == "set_aside", sub
     # no non-member status starts with "member"; the Kellie / Perey + Clement alternatives are labelled
     for r in recs.values():
-        st = r["selection"]["evaluation_sets"][D.EVAL_12C]
+        st = annotate.selection(r)["evaluation_sets"][D.EVAL_12C]
         assert st["status"] in ("member", "set_aside", "not_selected")
     for group, alt in D.EVAL_12C_ALTERNATIVES.items():
         for option, subs in alt["options"].items():
             for sub in subs:
-                st = recs[sub]["selection"]["evaluation_sets"][D.EVAL_12C]
+                st = annotate.selection(recs[sub])["evaluation_sets"][D.EVAL_12C]
                 assert (st["alternative_group"], st["alternative"]) == (group, option)
     # the cyclotron rule is the pre-1980 data (coordinator 12-10): Franz 1988, Gordon 1983 not caught
     for sub in ("22117003", "12839003"):
-        assert recs[sub]["selection"]["evaluation_sets"][D.EVAL_12C]["status"] == "not_selected", sub
+        assert annotate.selection(recs[sub])["evaluation_sets"][D.EVAL_12C]["status"] == "not_selected", sub
     assert recs["22117003"]["exfor"]["year"] == "1988"
     rules = [r for r in recs.values()
-             if r["selection"]["evaluation_sets"][D.EVAL_12C]["reason"] in D.EVAL_12C_RULES.values()]
+             if annotate.selection(r)["evaluation_sets"][D.EVAL_12C]["reason"] in D.EVAL_12C_RULES.values()]
     assert len(rules) >= 5  # the single-point 14 MeV and 40-190 MeV cyclotron groups are found
     # no record is both a member and set aside, and none outside 12C carries the set
     for p, r in records(("neutron_total",)):
         if p.stem not in ("C_12", "C_0"):
-            assert D.EVAL_12C not in r["selection"]["evaluation_sets"]
+            assert D.EVAL_12C not in annotate.selection(r)["evaluation_sets"]
 
 
 def test_actinide_sigtot_in_elm_test():
@@ -87,7 +87,7 @@ def test_actinide_sigtot_in_elm_test():
     for _, r in recs:
         x = np.asarray(r["data"]["x"])
         assert x.min() >= D.HOLDOUT_E_MIN and x.max() <= D.E_MAX
-        assert r["selection"]["default_use"] in (True, False) and r["out_of_domain"] == "deformed"
+        assert annotate.selection(r)["default_use"] in (True, False) and r["out_of_domain"] == "deformed"
         assert r["corpus"] == D.TEST_CORPUS and r["sector"] == "neutron_total"
         # review B item 12: the neutron_total region keys
         assert {"low_energy_limit_MeV", "smooth_min_MeV", "limit_reason", "limit_details"} <= set(r["regions"])
@@ -126,13 +126,13 @@ def test_known_compositions_are_used_and_weights_resolve():
     for path, r in records(("neutron_total", "proton_reaction")):
         kind = r["composition"]["kind"]
         if kind == "unknown":
-            assert r["selection"]["default_use"] is False
+            assert annotate.selection(r)["default_use"] is False
             continue
-        if r["selection"]["default_use"] is True:
+        if annotate.selection(r)["default_use"] is True:
             w = C.weights(r, min_fraction=D.CALIBRATION_MIN_FRACTION, remainder=D.CALIBRATION_REMAINDER)
             assert sum(f for *_, f in w.isotopes) == pytest.approx(1.0), (path, r["EXFORAccessionNumber"])
         if kind in ("natural", "enriched"):  # never excluded for their composition
-            assert not any(x.startswith(("natural element", "enriched <")) for x in r["selection"]["reasons"]), \
+            assert not any(x.startswith(("natural element", "enriched <")) for x in annotate.selection(r)["reasons"]), \
                 (path, r["EXFORAccessionNumber"])
 
 
@@ -157,18 +157,18 @@ def test_16o_28si_evaluation_sets_and_pruitt_water_components():
         stem = {(16, 8): ("O_16", "O_0"), (28, 14): ("Si_28", "Si_0")}[spec_["target"]]
         recs = {r["EXFORAccessionNumber"]: r for p, r in records(("neutron_total",), ("elm_light",)) if p.stem in stem}
         for sub in spec_["members"]:
-            assert recs[sub]["selection"]["evaluation_sets"][spec_["name"]]["status"] == "member", sub
+            assert annotate.selection(recs[sub])["evaluation_sets"][spec_["name"]]["status"] == "member", sub
         for sub in spec_["set_aside"]:
-            assert recs[sub]["selection"]["evaluation_sets"][spec_["name"]]["status"] == "set_aside", sub
+            assert annotate.selection(recs[sub])["evaluation_sets"][spec_["name"]]["status"] == "set_aside", sub
         for sub, note in spec_["flags"].items():
-            assert note in recs[sub]["selection"]["flags"]
+            assert note in annotate.selection(recs[sub])["flags"]
     for p, r in records(("neutron_total",)):
         comps = [c for c in r["normalization_components"] if c["kind"] == "scale"]
         assert r["data"]["systematic_normalization_error"] == pytest.approx(
             float(np.sqrt(sum(c["fraction"] ** 2 for c in comps))))
         if r["EXFORAccessionNumber"] in ("14661010", "14661009"):  # (NORM_COMPONENTS also holds Horen's offset term)
             assert [c["group"] for c in comps] == ["14661", "14661/water"]
-            assert comps[1]["fraction"] == D.WATER_TERM and r["selection"]["default_use"] is True
+            assert comps[1]["fraction"] == D.WATER_TERM and annotate.selection(r)["default_use"] is True
         elif r["EXFORAccessionNumber"].startswith("14661"):  # the other Pruitt targets: entry term only
             assert [c["group"] for c in comps] == ["14661"]
 
@@ -188,7 +188,7 @@ def test_pruitt_energy_systematic_and_run_configuration():
         assert len(shape) == 1 and shape[0]["fraction_at_E1"] == f1 and shape[0]["group"].endswith("/high_energy_drift")
         rc = r.get("run_configuration", {}).get("group", "14661/config_not_stated")
         assert shape[0]["group"] == f"{rc}/high_energy_drift"
-        assert "energy_dependent_systematic" not in r and "not in y_err" in r["error_model"]
+        assert "energy_dependent_systematic" not in r
     assert seen >= 8
 
 
@@ -200,11 +200,11 @@ def test_review_c_interim_switches():
     for p, r in records(("neutron_total",), ("elm",)):
         sub = r["EXFORAccessionNumber"]
         if p.stem == "Pb_208":
-            assert r["selection"]["default_use_e_range_MeV"][0] >= lo
+            assert annotate.selection(r)["default_use_e_range_MeV"][0] >= lo
         if sub.startswith("13766"):
             assert r["norm_group"] == sub
         if sub == "13569012":
-            assert r["selection"]["default_use"] is True and "shape_only" not in r["selection"]
+            assert annotate.selection(r)["default_use"] is True and "shape_only" not in annotate.selection(r)
             assert r["curation"]["status"] == "use" and not r["curation"]["core"]
             assert r["composition"]["kind"] == "isotopic" and r["composition"]["assumed_enrichment"]
             assert r["data"]["systematic_normalization_error"] == pytest.approx(float(np.hypot(0.03, 0.04)))
@@ -213,7 +213,7 @@ def test_review_c_interim_switches():
         if sub.startswith("13766"):
             assert r["norm_group"] == sub
         if sub in ("14661010", "14661009"):
-            assert r["selection"]["default_use"] is True  # Kyle 12-10 (D): the water samples in training
+            assert annotate.selection(r)["default_use"] is True  # Kyle 12-10 (D): the water samples in training
     assert "13569010" in D.FLAGGED
 
 
@@ -250,14 +250,14 @@ def test_kyle_1210_late_decisions_in_the_written_data():
                 assert c.get("zero_mean") is True, (sub, c["group"])
                 groups.setdefault(c["group"], set()).add(sub[:5])
         if sub in ("14661010", "14661009"):
-            assert r["selection"]["default_use"] is True
+            assert annotate.selection(r)["default_use"] is True
             assert {c["group"]: c["fraction"] for c in r["normalization_components"] if c["kind"] == "scale"} == {
                 "14661": 0.01, "14661/water": 0.05}
         if sub == "10342003":  # Perey thick natNi: not used in the resonance region
-            assert r["selection"]["default_use_e_range_MeV"][0] == D.SELF_SHIELDING_S[-1][0]
+            assert annotate.selection(r)["default_use_e_range_MeV"][0] == D.SELF_SHIELDING_S[-1][0]
         if sub == "13732002":
             assert any(c["group"] == "13732002/low_energy" for c in r["normalization_components"])
-        assert all("high_energy_drift" not in x for x in r["error_model"].split(";") if "in y_err" in x
+        assert all("high_energy_drift" not in x for x in r.get("error_model", "").split(";") if "in y_err" in x
                    and "not in y_err" not in x)
     assert groups.get("lanl_analog/high_energy_drift") == {"13569", "13753"}
     assert {g for g in groups if g.startswith("14661/")} >= {"14661/sn_o/high_energy_drift",
@@ -276,7 +276,7 @@ def test_kyle_1210_answers_in_the_written_data():
     seen = {}
     for path, r in records(("neutron_total", "proton_reaction")):
         sub = r["EXFORAccessionNumber"]
-        sel = r["selection"]
+        sel = annotate.selection(r)
         seen.setdefault(sub, []).append((path, r))
         if sub == "10721002":  # Johnson: natural Ca, 8 % below 2.5 MeV
             assert path.stem == "Ca_0" and r["composition"]["kind"] == "natural" and sel["default_use"] is True
@@ -317,7 +317,7 @@ def test_kyle_1210_answers_in_the_written_data():
         assert sub in seen, sub
     # Perey natNi thin / thick pair: the thick sample still loses the resonance region
     (_, perey), = [v for v in seen["10342003"]]
-    assert perey["selection"]["default_use_e_range_MeV"][0] == D.SELF_SHIELDING_S[-1][0]
+    assert annotate.selection(perey)["default_use_e_range_MeV"][0] == D.SELF_SHIELDING_S[-1][0]
 
 
 def test_review_1210_rebuild_in_the_written_data():
@@ -331,10 +331,10 @@ def test_review_1210_rebuild_in_the_written_data():
         comps = [c["group"] for c in r["normalization_components"]]
         if sub.startswith("12853"):
             assert not any(g.endswith("/self_shielding") for g in comps), sub
-            assert any(f.startswith("self_shielding_corrected_by_authors") for f in r["selection"]["flags"]), sub
-            assert not any(x.startswith("thicker sample") for x in r["selection"]["reasons"]), sub
+            assert any(f.startswith("self_shielding_corrected_by_authors") for f in annotate.selection(r)["flags"]), sub
+            assert not any(x.startswith("thicker sample") for x in annotate.selection(r)["reasons"]), sub
         if sub == "10791010":
-            assert r["selection"]["default_use_e_range_MeV"][0] > 39.8
+            assert annotate.selection(r)["default_use_e_range_MeV"][0] > 39.8
         if sub in ("10225015", "10225016", "10225017"):
             assert r["composition"]["kind"] == "compound" and "Zircaloy" in r["composition"]["note"]
     assert {"12853016", "10791010", "10225017"} <= seen
@@ -345,15 +345,15 @@ def test_review_1210_rebuild_in_the_written_data():
                 for r in json.loads(path.read_text()):
                     sub = r["EXFORAccessionNumber"]
                     if sub in elm_light.LAB_FRAME_EXCLUDED:
-                        assert r["selection"]["default_use"] is False
+                        assert annotate.selection(r)["default_use"] is False
                         n += 1
                     if sub in elm_light.LAB_FRAME_USE_FLAGGED:  # Kyle 12-10: E0823003-006 used, flagged
-                        assert r["selection"]["default_use"] is True and r["curation"]["status"] == "use"
-                        assert r["selection"]["flags"][0].startswith("no same-energy comparison")
+                        assert annotate.selection(r)["default_use"] is True and r["curation"]["status"] == "use"
+                        assert annotate.selection(r)["flags"][0].startswith("no same-energy comparison")
                         n += 1
                     if sub.startswith("20007") or sub == "22075177":  # returned after the lab-frame fix (12-10)
-                        assert r.get("selection", {}).get("default_use", True) is not False, sub
-                        assert any("Jacobian" in x for x in r["notes"]), sub
+                        assert annotate.selection(r).get("default_use", True) is not False, sub
+                        assert any(s["op"] == "frame" and s.get("values") for s in r["chain"]), sub  # the Jacobian
     assert n >= 5
 
 
@@ -361,16 +361,16 @@ def test_horen_206pb_trim_and_offset_term():
     """Kyle deck review 12-10: Horen 10896002 not used above HOREN_206PB_MAX_MEV (covered by Foster / Carlson); the
     steady -8 % offset below carried as a second scale term (switches in elm_integral, last section)."""
     (r,) = [r for p, r in records(("neutron_total",), ("elm",)) if r["EXFORAccessionNumber"] == "10896002"]
-    lo, hi = r["selection"]["default_use_e_range_MeV"]
+    lo, hi = annotate.selection(r)["default_use_e_range_MeV"]
     assert hi == D.HOREN_206PB_MAX_MEV == 3.25 and lo >= 0.07
-    assert any("not used above 3.25 MeV" in x for x in r["selection"]["reasons"])
+    assert any("not used above 3.25 MeV" in x for x in annotate.selection(r)["reasons"])
     assert not any(c["group"].startswith("10896002/drift") for c in r["normalization_components"])  # covered above
     scale = {c["group"]: c["fraction"] for c in r["normalization_components"] if c["kind"] == "scale"}
     assert scale == {"10896": 0.05, "10896002/offset": D.HOREN_OFFSET}
     assert r["data"]["systematic_normalization_error"] == pytest.approx(float(np.hypot(0.05, D.HOREN_OFFSET)))
     for sub in ("10047091", "11497030"):  # the covering sets stay in use above the cut
         (o,) = [x for p, x in records(("neutron_total",), ("elm",)) if x["EXFORAccessionNumber"] == sub]
-        assert o["selection"]["default_use"] is True and o["selection"]["default_use_e_range_MeV"][1] is None
+        assert annotate.selection(o)["default_use"] is True and annotate.selection(o)["default_use_e_range_MeV"][1] is None
 
 
 def test_natural_sm_sigtot_in_elm_test():
