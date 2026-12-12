@@ -17,7 +17,7 @@ A file whose only differences are floats with relative difference <= --tol is re
 and not counted as a failure). Exit status: 0 if no file differs beyond noise, 1 otherwise.
 
 ``--numeric``: only the numbers a calibration uses are compared: each record's data.x, data.y, data.y_err and
-systematic_normalization_error, records matched by (subentry, energy, pointer, occurrence). Printed: records only in
+systematic_normalization_error, records matched by (subentry, energy to 9 decimals, pointer, occurrence). Printed: records only in
 one tree, a per-sector table (records and points changed, the largest relative change), every record changed by
 more than --show, and which other fields changed how often (chain, text, metadata). Exit status 1 if any number
 changed by more than --tol or a record appears or disappears.
@@ -78,7 +78,10 @@ NUMERIC = ("x", "y", "y_err")
 
 
 def _key(r, seen):
-    k = (str(r.get("EXFORAccessionNumber")), r.get("energy"), r.get("pointer"))
+    e = r.get("energy")
+    if isinstance(e, float):
+        e = round(e, 9)  # F1: an energy written with its full float, not 10 decimals, is the same record
+    k = (str(r.get("EXFORAccessionNumber")), e, r.get("pointer"))
     seen[k] = seen.get(k, -1) + 1
     return (*k, seen[k])
 
