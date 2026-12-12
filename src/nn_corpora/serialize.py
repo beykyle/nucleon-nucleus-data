@@ -24,15 +24,17 @@ These fields are added, because the ELM corpus format cannot express them:
 from __future__ import annotations
 
 import json
+import math
 import re
 from dataclasses import dataclass
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 from exfor_tools.reaction import get_exfor_particle_symbol
 
-from .chain import Chain, Round
+from .chain import Chain
 from .spec import DATA_DIR
 
 #: Corpus-sector -> the ``type`` values its records may carry.
@@ -82,6 +84,21 @@ def parse_target_symbol(symbol: str) -> tuple[int, int]:
     return int(A), int(periodictable.elements.symbol(sym.capitalize()).number)
 
 
+def _plain(o):
+    """Python numbers and lists for JSON (numpy scalars and arrays converted, NaN as None)."""
+    if isinstance(o, dict):
+        return {k: _plain(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple, np.ndarray)):
+        return [_plain(v) for v in o]
+    if isinstance(o, (float, np.floating)):
+        return None if math.isnan(o) else float(o)
+    if isinstance(o, (bool, np.bool_)):
+        return bool(o)
+    if isinstance(o, (int, np.integer)):
+        return int(o)
+    return o
+
+
 @dataclass
 class Record:
     """One serialized measurement, ready to be written."""
@@ -101,7 +118,8 @@ def to_record(
 ) -> Record:
     """Build one JSON record from a parsed measurement."""
     frame: pd.DataFrame = measurement.to_dataframe(citation)
-    payload = json.loads(frame.to_json(orient="records"))[0]
+    # the values as computed (F1: no 10-decimal rounding; pandas to_json rounded them), NaN written as null
+    payload = _plain(frame.to_dict(orient="records")[0])
 
     payload["corpus"] = corpus
     payload["sector"] = sector
@@ -115,8 +133,8 @@ def to_record(
     bound = getattr(measurement, "summed_excitation_max_mev", None)
     if bound is not None:
         payload["summed_excitation_max_MeV"] = bound
-    # the chain of steps that made the points, and the rounding to_json above just did
-    payload["chain"] = Chain([*(getattr(measurement, "chain", None) or []), Round()]).to_json()
+    # the chain of steps that made the points
+    payload["chain"] = Chain(list(getattr(measurement, "chain", None) or [])).to_json()
 
     return Record(target=target, payload=payload)
 

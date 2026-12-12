@@ -41,7 +41,7 @@ are left out. `nn_corpora.chain` holds the step classes: `Chain.from_json(record
 | stage | steps |
 |---|---|
 | `read` | `read` (source `exfor_entry`: the exfor_tools query and the subentry, energy and rank; `doering`; `integral_set`: `integral_curate.read_integral`), blank rows dropped |
-| `convert` | `frame` (lab → CM, relabel, inverse → forward kinematics), `ratio` (to Rutherford), unit `scale`, the default 5 % `norm`, `round` (the 10-decimal JSON writer of angular records) |
+| `convert` | `frame` (lab → CM, relabel, inverse → forward kinematics), `ratio` (to Rutherford), unit `scale`, the default 5 % `norm`; `round` only in chains written before F1 (the 10-decimal JSON writer of angular records) |
 | `curate` | `window`, `drop`, `sort`, `scale` (point fixes), `error_set` (repaired uncertainties), `combine` (`merge` pointers of one measurement, `average` pointers of one run, `replace` by another source), `error_add` |
 | `evaluate` | author uncertainties (`error_set`, `error_add`, `norm`, `combine` replace), ELM evaluation (`drop`, `error_add`, `error_floor`) |
 | `model` | `add_model` (TALYS compound elastic subtracted from or added to the data, with its uncertainty) |
