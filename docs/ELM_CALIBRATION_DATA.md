@@ -24,8 +24,8 @@ data audit of the ELM-Lane calibration (`elm/calibrations/elm_lane/DATA_AUDIT.md
 
 ## 1. The ELM calibration evaluation
 
-`elm_evaluation.apply` runs after `author_errors` when ELM sectors are written (`serialize.write_sector`), and in
-`scripts/apply_author_errors.py --elm`:
+`elm_evaluation.apply` runs when ELM sectors are written (`serialize.write_sector`), on records already read and
+curated with the author errors (`author_errors`):
 - **Excluded targets:** 148Sm (deformed, β2 0.142).
 - **Relative error floor:** y_err = max(y_err, 2 % |y|) on cross sections (elastic, charge exchange, σ_tot, σ_R).
   Analysing powers are exempt, since they cross zero. The floor is an `error_floor` step of the record's
@@ -199,7 +199,7 @@ for s in neutron_total neutron_ay proton_ay; do
 uv run python scripts/build_manifests.py
 ```
 
-After `kduq_evaluated` is rebuilt (`scripts/apply_author_errors.py`), rerun `apply`/`copy`; rerun TALYS only if
+After `kduq_evaluated` is rebuilt (`scripts/curate_corpus.py kduq`), rerun `apply`/`copy`; rerun TALYS only if
 its energies or targets change.
 
 **Tests:**

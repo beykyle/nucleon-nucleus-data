@@ -292,66 +292,55 @@ legible bars. The last column is what the paper does offer: a set could be resto
 
 ## 7. How the corrections are applied and checked
 
-**Where.** [src/nn_corpora/author_errors.py](../src/nn_corpora/author_errors.py) holds every rule: `DROP_FLAGGED`,
-`DROP_DUPLICATES`, `DROP_INCONSISTENT`, `DROP_MISCOMPILED`, the Doering table, `COLUMN_AUTHOR`, `COLUMNS`, `COMMON`, `PER_PAPER`, `TOTAL`, `NORM` and `NORM_AY`. `author_errors.SCOPE`
-lists the corpora they apply to, and `author_errors.EVALUATED` names the evaluated copy of each static corpus.
+**Where.** [src/nn_corpora/author_errors.py](../src/nn_corpora/author_errors.py) holds the uncertainty rules: the
+Doering table, `COLUMN_AUTHOR`, `COLUMNS`, `COMMON`, `PERCENT_ERR`, `PER_PAPER`, `TOTAL`, `SYS_COLUMN`, `NORM` and
+`NORM_AY`; the removals (`DROP_FLAGGED`, `DROP_DUPLICATES`, `DROP_INCONSISTENT`, `DROP_MISCOMPILED`,
+`decisions.drop_reason`) are in [src/nn_corpora/decisions.py](../src/nn_corpora/decisions.py) with the other record
+exclusions. `author_errors.SCOPE` lists the corpora they apply to, and `author_errors.EVALUATED` names the evaluated
+copy of each static corpus.
 
-- **ELM:** removals take effect in `elm_curate.finalize`, and every record passes through `author_errors.correct`
-  in `serialize.write_sector`, so rebuilding ELM (`scripts/build.py`) applies them all. sm3 is corrected the same way
-  when `scripts/curate_sm3.py` writes it.
-- **`scripts/apply_author_errors.py`:**
-  - builds the evaluated copy of each static corpus registered with one (`kduq_evaluated`, `chuq_evaluated`,
-    `test_evaluated`, and any newly added tabulated corpus, [ADDING_A_CORPUS.md](ADDING_A_CORPUS.md));
-  - with `--elm`, also re-corrects ELM in `data/` directly, starting from the uncorrected records at a fixed git
-    revision, so a rule change reaches ELM without rebuilding it. Do not pass it after rebuilding ELM
-    (`scripts/build.py`): it would replace the rebuild with that revision's data;
-  - writes [AUTHOR_ERRORS_DIFF.md](AUTHOR_ERRORS_DIFF.md) (`--report`; ELM rows only with `--elm`).
+Since 12-12 (Kyle) the corrections are part of how a record is read and curated, not a pass over written records:
 
-  It never writes to the static corpora.
-- **ELM calibration evaluation:** after these corrections, ELM records also pass through
+- **Read** (`author_errors.read_rule`, applied by `chain.stamp(..., evaluated=True)`): which of the subentry's EXFOR
+  error columns make the per-point error, before any unit, frame or Rutherford conversion: ERR-ANALYS's
+  classification (`classify`), `COLUMN_AUTHOR`, `COLUMNS` (and their constant normalisation columns), `PERCENT_ERR`,
+  the reader ⊕ author column of `PER_PAPER` entries, and `SYS_COLUMN`. The rule is the `read` step's `errors`
+  argument, so a replay repeats it. The columns come from the same parsed data set as the values, so no row matching
+  and no unit factor is needed.
+- **Curate** (`author_errors.curate`, on each record as it is built: `elm_curate.finalize`, `corpus.curate`): the
+  Doering table (`combine` replace), `PER_PAPER` (`error_add` at the points the Read found without an author column),
+  `TOTAL` (`error_set`) and `NORM` / `NORM_AY` (`norm`), each with its citation as the reason, stage `curate`.
+- **ELM, elm_light, elm_test, sm3** are read and curated this way by `scripts/build.py`; sm3 takes its own EXFOR
+  picks through `elm_curate.finalize` too.
+- **The evaluated copies** (`kduq_evaluated`, `chuq_evaluated`, `test_evaluated`, and any newly added tabulated
+  corpus, [ADDING_A_CORPUS.md](ADDING_A_CORPUS.md)) are built by `scripts/curate_corpus.py` right after their static
+  corpus, from the same spec rows (`corpus.curate(..., evaluated=True)`), holding only the static corpus's records
+  less the removals. The static corpora are never touched.
+- **ELM calibration evaluation:** ELM records then pass through
   [src/nn_corpora/elm_evaluation.py](../src/nn_corpora/elm_evaluation.py) (excluded targets, a 2 % error floor;
   [ELM_CALIBRATION_DATA.md](ELM_CALIBRATION_DATA.md)). sm3 undoes it for the records it copies.
 
-Since the ELM rebuild from 0 MeV (2026-10-14), ELM is rebuilt from EXFOR (`scripts/build.py`), so `--elm` writes only the report
-(`--dry-run`); ELM's rows in it compare the 10–200 MeV records of the baseline:
-
 ```bash
 source scripts/setup_exfor_db.sh 2025
-uv run python scripts/build.py --corpus elm elm_test elm_light
-uv run python scripts/apply_author_errors.py
-uv run python scripts/apply_author_errors.py --elm --dry-run --report docs/AUTHOR_ERRORS_DIFF.md
-uv run python scripts/curate_sm3.py && uv run python scripts/build_manifests.py
+uv run python scripts/build.py
 ```
 
-**Provenance in each record.** A corrected record's `notes` say what was done, at how many points, and from which
-publication, and end with the marker `author-errors v4 (docs/AUTHOR_UNCERTAINTIES.md)`. The marker also keeps the
-correction from being applied twice.
+**Provenance in each record.** The `read` step's `errors` names the columns read, and each curate step's `reason`
+cites the publication; `author_errors.steps_of(record)` lists them. [AUTHOR_ERRORS_DIFF.md](AUTHOR_ERRORS_DIFF.md)
+was generated by the removed `scripts/apply_author_errors.py` and is kept as of 12-11.
 
 **Tests** ([tests/test_reader_errors.py](../tests/test_reader_errors.py)):
 - the static corpora carry no correction, and each evaluated copy holds the same records less the removals;
 - no removed record remains in an evaluated corpus;
 - the Doering records equal the thesis table;
-- correcting a corrected record changes nothing;
 - a corrected record has the same uncertainties and normalisation in every evaluated corpus it appears in;
 - analysing powers carry only an Ay normalisation;
 - the following check each record against its EXFOR subentry (marked `slow`; they need the EXFOR database):
   - every record with reader-only points is corrected;
   - no point's error is below the author error EXFOR gives for it;
-  - a per-paper correction covers exactly those points;
   - Fricke's errors equal `ERR-DIG` ⊕ `ERR-1` wherever `ERR-1` is given.
 
-**Audit.** `author_errors.audit_record(record)` lists a record's reader-only points in EXFOR, and its points whose
-error is below EXFOR's author error, and whether it is corrected; `tests/test_reader_errors.py`
+**Audit.** `author_errors.audit_record(record)` replays the record's chain with each of its EXFOR error columns
+(`chain.replay_columns`: the columns at the record's points, in its units) and lists its reader-only points and its
+points whose error is below EXFOR's author error; `tests/test_reader_errors.py`
 (`test_every_reader_only_record_is_corrected`) runs it over every evaluated corpus.
-
-**Matching records to EXFOR rows.** Points are matched by angle (within 0.06°). Where EXFOR has several rows at
-one angle (22987002, 56Fe(n,n) at 96 MeV: 40.2 and 36.9 mb/sr at 33.6°), each record point there takes its own row,
-by value, then by order. Where EXFOR gives laboratory angles
-and the corpus converted them to centre-of-mass, the points are matched in order instead. This is allowed only when
-the record has the same number of points and no angle moved by more than 8°. A record that can't be matched stops
-the correction with an error rather than being corrected blindly.
-
-**Units.** EXFOR's absolute errors are converted to a record's units by an exact factor: EXFOR's DATA unit to
-barns/ster (x4i3's conversion) times the record's chain (unit scales, the solid-angle Jacobian of lab-frame values,
-a ratio to Rutherford; `author_errors.unit_factor`). A value the curation changed (ELM's point fixes, e.g. one
-12701005 point by 10) keeps EXFOR's absolute error, converted like its neighbours.

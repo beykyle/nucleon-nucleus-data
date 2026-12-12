@@ -40,10 +40,10 @@ are left out. `nn_corpora.chain` holds the step classes: `Chain.from_json(record
 
 | stage | steps |
 |---|---|
-| `read` | `read` (source `exfor_entry`: the exfor_tools query and the subentry, energy and rank; `doering`; `integral_set`: `integral_curate.read_integral`), blank rows dropped |
+| `read` | `read` (source `exfor_entry`: the exfor_tools query and the subentry, energy and rank, and in the evaluated corpora `errors`, the authors' error columns the Read takes: `author_errors.read_rule`, since 12-12; `doering`; `integral_set`: `integral_curate.read_integral`), blank rows dropped |
 | `convert` | `frame` (lab → CM, relabel, inverse → forward kinematics), `ratio` (to Rutherford), unit `scale`, the default 5 % `norm`; `round` only in chains written before F1 (the 10-decimal JSON writer of angular records) |
-| `curate` | `window`, `drop`, `sort`, `scale` (point fixes), `error_set` (repaired uncertainties), `combine` (`merge` pointers of one measurement, `average` pointers of one run, `replace` by another source), `error_add` |
-| `evaluate` | author uncertainties (`error_set`, `error_add`, `norm`, `combine` replace), ELM evaluation (`drop`, `error_add`, `error_floor`) |
+| `curate` | `window`, `drop`, `sort`, `scale` (point fixes), `error_set` (repaired uncertainties), `combine` (`merge` pointers of one measurement, `average` pointers of one run, `replace` by another source), `error_add`; in the evaluated corpora the papers' uncertainties (`author_errors.curate`: Doering `combine` replace, `error_add` at points without an author column, `error_set` the authors' total, `norm`) |
+| `evaluate` | ELM evaluation (`drop`, `error_add`, `error_floor`); author uncertainties only in chains written before 12-12 |
 | `model` | `add_model` (TALYS compound elastic subtracted from or added to the data, with its uncertainty) |
 
 Steps that change values (`frame`, `ratio`, `scale`, `sort`, `error_*`, `norm`, `add_model`) store what they need to
@@ -70,7 +70,7 @@ what the chain holds; read them through `nn_corpora.chain` (or `nn_corpora.annot
 | `selection.default_use`, `selection.flags`, an excluded record's `selection.reasons` | `curation.status`, `curation.flags`, `curation.reasons` (`annotate.default_use`, `annotate.selection`) |
 | `regions.note` | the fixed sentence is gone: below `low_energy_limit_MeV` nothing is written; between it and `smooth_min_MeV` the data are resonances or fluctuations to be energy-averaged (`nn_corpora.fluctuation`); above, smooth |
 | notes that a step carries (default normalisation, lab → CM, Jacobian, ratio to Rutherford, the ELM floor / point removals / added errors, the author-uncertainty corrections, energy cuts, the compound-elastic sentence) | the steps' `reason`s; `chain.has_step(record, "ratio")` for "divided by the Rutherford cross section" |
-| the notes `"author-errors v4 (...)"`, `"elm-evaluation v1 (...)"` | `evaluations`: the list of evaluations that have seen the record (`"author-errors v4"`, `"elm-evaluation v1"`; an evaluation that changes nothing leaves no step, so the chain alone cannot say it ran) |
+| the notes `"author-errors v4 (...)"`, `"elm-evaluation v1 (...)"` | `evaluations`: the list of evaluations that have seen the record (`"elm-evaluation v1"`; an evaluation that changes nothing leaves no step, so the chain alone cannot say it ran). Since 12-12 the author errors are part of the read and curation and leave no mark: `author_errors.steps_of(record)` lists their steps |
 
 `notes` keeps the provenance remarks no step carries (natural targets, EXFOR reassignments, frame verdicts, point
 fixes, "derived from" / "copied from" lines). Kept as metadata: `data.ce_fraction`, `data.ce_fraction_model`,

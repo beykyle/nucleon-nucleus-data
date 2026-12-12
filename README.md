@@ -320,7 +320,6 @@ uv run python scripts/talys_compound.py apply --sector elastic_diff_xs # from th
 uv run python scripts/talys_compound.py apply --sector proton_reaction
 uv run python scripts/talys_compound.py run --corpus elm_light --sector elastic_diff_xs   # and proton_reaction
 uv run python scripts/talys_compound.py apply --corpus elm_light --sector elastic_diff_xs # and proton_reaction
-uv run python scripts/apply_author_errors.py  # the *_evaluated corpora (ELM is corrected as it is written)
 for s in neutron_elastic proton_elastic proton_reaction; do  # kduq_evaluated_direct, from compound_elastic/
   uv run python scripts/talys_compound.py apply --corpus kduq_evaluated --sector $s --out-corpus kduq_evaluated_direct; done
 for s in neutron_total neutron_ay proton_ay; do

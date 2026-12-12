@@ -20,8 +20,7 @@ uv run python scripts/new_corpus.py NAME --sectors proton_elastic proton_ay   # 
 #   fill spec/NAME_<sector>.csv                                               # 2. the tables
 uv run python scripts/curate_corpus.py NAME --allow-unresolved                # 3. first build
 uv run python scripts/refresh_known_missing.py --corpus NAME                  # 4. after review
-uv run python scripts/curate_corpus.py NAME                                   # 3. checked build
-uv run python scripts/apply_author_errors.py                                  # 6. evaluated copy
+uv run python scripts/curate_corpus.py NAME                                   # 3. checked build (and 6. the evaluated copy)
 uv run python scripts/build_manifests.py                                      # 7. manifests
 uv run pytest tests/                                                          # 7. checks
 ```
@@ -151,13 +150,11 @@ publication. An override can name the error columns (`parsing_kwargs`), rescale 
 ## 6. The evaluated copy
 
 ```bash
-uv run python scripts/apply_author_errors.py
 uv run pytest tests/test_reader_errors.py -k reader_only   # the audit (author_errors.audit_record)
 ```
 
-`apply_author_errors.py` rebuilds every evaluated copy, including `data/NAME_evaluated`, from its static corpus; it
-does not touch ELM (`--elm` is for the maintainers' re-correction of ELM, §7 of AUTHOR_UNCERTAINTIES.md). The
-existing corrections apply wherever the new corpus shares their EXFOR entries. The audit then lists any record that
+`scripts/curate_corpus.py NAME` builds `data/NAME_evaluated` after `data/NAME`: the same rows, read and curated with
+the author errors (§7 of AUTHOR_UNCERTAINTIES.md). The existing corrections apply wherever the new corpus shares their EXFOR entries. The audit then lists any record that
 still rests on EXFOR's data-point reader (digitisation) uncertainty alone, or whose error is below the authors' error
 in EXFOR. The slow tests require the audit to come back clean:
 
@@ -174,15 +171,11 @@ what that statement gives:
 | an uncertainty in the text | a `PER_PAPER` rule |
 | error columns that EXFOR mislabels | a `COLUMNS` (or `COMMON`) entry |
 | a normalisation | a `NORM` / `NORM_AY` entry |
-| nothing usable | the subentry in `DROP_FLAGGED` |
+| nothing usable | the subentry in `decisions.DROP_FLAGGED` |
 
 Document each rule in [AUTHOR_UNCERTAINTIES.md](AUTHOR_UNCERTAINTIES.md), and quote its source in
 [AUTHOR_UNCERTAINTY_SOURCES.md](AUTHOR_UNCERTAINTY_SOURCES.md). The rules apply to every evaluated corpus holding
-the subentry, so check the per-record changes it prints as well, and regenerate the committed report:
-
-```bash
-uv run python scripts/apply_author_errors.py --elm --report docs/AUTHOR_ERRORS_DIFF.md
-```
+the subentry, so rebuild those corpora (`scripts/build.py`) and compare with `scripts/diff_chain.py --numeric`.
 
 ## 7. Manifests, README and tests
 
