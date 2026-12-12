@@ -5,8 +5,7 @@ out of domain). sigma_tot(n) (``neutron_total``), sigma_R(p) on the target nucle
 inverse kinematics, a rare-isotope beam on a hydrogen target (``proton_reaction_inverse``), for the ELM (Z >= 20)
 and ELM-light (Z <= 18) corpora. The route is the one of the other ELM sectors: an EXFOR query
 (:mod:`nn_corpora.integral_curate`, re-exported by :mod:`nn_corpora.elm_curate`) plus the recorded judgements here,
-applied in a readable order by the notebooks ``notebooks/elm/{neutron_total,proton_reaction,
-proton_reaction_inverse}.ipynb``. Design and decisions: ``docs/ELM_INTEGRAL_CURATION_DESIGN.md`` (Kyle 12-09,
+applied in a readable order by ``scripts/build.py`` (``integral``, ``elm_test_neutron_total``). Design and decisions: ``docs/ELM_INTEGRAL_CURATION_DESIGN.md`` (Kyle 12-09,
 section 11); stage-4 plan ``elm/calibrations/consolidation/08_S4_DATA_PLAN.md`` item D-5.
 
 Nothing here rescales a measured value. Every drop, flag, error role and normalisation has a reason string; the
@@ -526,7 +525,7 @@ E_LOW_TABLE_SOURCE = ("diagnostics_s4/averaging/REPORT.md rev 2 method, refreshe
                       "docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin")
 #: True: a target of E_LOW_TABLE is written from E_low / 2 (the guard when E_low is None). False: written from the
 #: floor (E_FLOOR_MEV), default-use limits unchanged; only for the scratch build that refreshes E_LOW_TABLE (a refresh
-#: cannot walk below what is written): scripts/make_integral_notebooks.py --no-e-low-write-cut. Never commit data
+#: cannot walk below what is written): scripts/build.py --no-e-low-write-cut. Never commit data
 #: built with it off
 E_LOW_WRITE_CUT = True
 
@@ -1233,7 +1232,7 @@ HOLDOUT_NATURAL_AS_ISOTOPE = {(0, 90): (232, 90)}
 HOLDOUT_NATURAL_OWN_FILE: dict[tuple[int, int], tuple[int, int]] = {(0, 92): (238, 92)}
 HOLDOUT_E_MIN = 10.0
 HOLDOUT_E_MIN_REASON = (
-    "Kyle: start at about 10-20 MeV. The fluctuation analysis (notebooks/elm_test/neutron_total.ipynb) gives a "
+    "Kyle: start at about 10-20 MeV. The fluctuation analysis (fluctuation.estimate_set, 1-300 MeV) gives a "
     "residual fluctuation of the 5 %-of-E Lorentz average <= 0.4 % in every dense 232Th/238U set from about 2 MeV "
     "up, so fluctuations do not force a later start; the lowest start in Kyle's window keeps the most data. The "
     "10-20 MeV window itself rests on model scope (deformation / coupled channels, fission), not on fluctuations")

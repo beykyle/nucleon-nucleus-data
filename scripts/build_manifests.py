@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write a provenance manifest for each corpus in ``data/``.
 
-Reads what the notebooks wrote rather than re-running curation, so the manifest always
+Reads what the build wrote rather than re-running curation, so the manifest always
 describes the files actually on disk. Records the EXFOR database and library versions
 used, and, for the tabulated corpora, how much of each sector's specification the files
 account for.

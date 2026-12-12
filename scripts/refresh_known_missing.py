@@ -4,7 +4,7 @@
 Every row of a tabulated corpus's spec tables must be accounted for. Rows that do not
 resolve are listed in the allowlist with a reason, and any row that stops resolving
 later -- because EXFOR was revised, or because a change here silently dropped it --
-fails its notebook instead of passing unnoticed.
+fails the build instead of passing unnoticed.
 
 Run this only after reviewing why the rows in question do not resolve: it records the
 current state, it does not judge it.

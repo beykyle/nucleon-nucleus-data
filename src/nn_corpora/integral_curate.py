@@ -3,8 +3,8 @@
 The ELM-notebook route (design ``docs/ELM_INTEGRAL_CURATION_DESIGN.md``): an EXFOR query over every ELM and ELM-light
 target and its natural element (and, for the inverse sector, every rare-isotope beam on hydrogen in
 ``decisions.INVERSE_ENTRIES``), then the judgements of :mod:`nn_corpora.decisions` applied in order, each one
-reported. The functions are re-exported by :mod:`nn_corpora.elm_curate`; the notebooks
-``notebooks/elm/{neutron_total,proton_reaction,proton_reaction_inverse}.ipynb`` call them.
+reported. The functions are re-exported by :mod:`nn_corpora.elm_curate`; ``scripts/build.py``
+(``integral``, ``elm_test_neutron_total``) calls them.
 
 Order (one ``IntegralResult`` collects what each step did):
 
@@ -1824,8 +1824,8 @@ def curate_holdout() -> IntegralResult:
 
 def deformed_from_main(sector: str = "neutron_total") -> tuple[list[serialize.Record], dict[str, str], list[str]]:
     """(records, bibtex, log) of the deformed targets of the main query (decisions.DEFORMED_TARGETS: natural Sm),
-    curated exactly as the main sector (curate_sector), routed by D.route: the elm_test notebook writes those that go to
-    elm_test; the main notebook skips them."""
+    curated exactly as the main sector (curate_sector), routed by D.route: the elm_test build writes those that go to
+    elm_test; the elm build skips them."""
     res = curate_sector(sector, list(D.DEFORMED_TARGETS))
     recs = [r for r in res.records if r.payload["corpus"] == D.TEST_CORPUS]
     return recs, dict(res.bibtex), list(res.flagged)
@@ -1833,7 +1833,7 @@ def deformed_from_main(sector: str = "neutron_total") -> tuple[list[serialize.Re
 
 def deformed_in_domain() -> tuple[list[serialize.Record], dict[str, str]]:
     """(records, bibtex) of the actinide sigma_tot routed to elm (OUT_OF_DOMAIN_TO_TEST["deformed"] False), for the elm
-    neutron_total notebook to write with its sector; nothing while the switch sends them to elm_test (no query then)."""
+    neutron_total build to write with its sector; nothing while the switch sends them to elm_test (no query then)."""
     if D.OUT_OF_DOMAIN_TO_TEST["deformed"]:
         return [], {}
     res = curate_holdout()
@@ -1884,7 +1884,7 @@ def reader_point_errors(subentry: str) -> dict:
 
 
 def curate_sector(sector: str, targets=None) -> IntegralResult:
-    """Every step in order (the notebooks run them one by one)."""
+    """Every step in order (scripts/build.py runs them one by one)."""
     result = query_inverse() if sector == "proton_reaction_inverse" else query_integral(sector, targets)
     apply_exclusions(result)
     classify_errors(result)

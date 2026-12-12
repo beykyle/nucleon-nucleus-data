@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Curate the ELM-light corpus (data/elm_light; docs/ELM_LIGHT_DATA.md).
 
-Sectors, as the ELM corpus (notebooks/elm):
+Sectors, as the ELM corpus (run by scripts/build.py --corpus elm_light):
 
     elastic_diff_xs   (n,n) dsigma/dOmega and (p,p) ratio to Rutherford, 0-200 MeV, >= 5 angles
     elastic_ay        n and p analysing powers, 0-200 MeV, >= 5 angles
     charge_exchange   (p,n) to the isobaric analog state, 5-200 MeV, IAS +- 0.3 MeV (spec.ELM_LIGHT_EX_IAS)
 
 The angle-integrated sectors (neutron_total, proton_reaction, proton_reaction_inverse) of ELM and ELM-light are
-curated together since stage 4 (D-5): notebooks/elm/{neutron_total,proton_reaction,proton_reaction_inverse}.ipynb
+curated together since stage 4 (D-5): scripts/build.py --corpus elm (and elm_test)
 (nn_corpora.integral_curate, decisions in nn_corpora.decisions).
 
 on spec.ELM_LIGHT_TARGETS, plus natural C, O, Ne, Si, S and Ar as their dominant isotope (>= 90 %; spec.ELM_LIGHT_NATURAL; other

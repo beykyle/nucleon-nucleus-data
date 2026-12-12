@@ -165,7 +165,7 @@ def test_derived_and_other_corpora_carry_no_curation_block():
 
 def test_deformed_switch_end_to_end(monkeypatch):
     """Review G (4): with OUT_OF_DOMAIN_TO_TEST["deformed"] off, the actinide records route to elm (D.route in
-    integral_curate._record) and the elm neutron_total notebook writes them (deformed_in_domain); on, nothing goes there
+    integral_curate._record) and the elm neutron_total build (scripts/build.py) writes them (deformed_in_domain); on, nothing goes there
     (and no query runs). curate_holdout is stubbed: its query is the slow part, its routing is D.route."""
     import importlib.util
     from types import SimpleNamespace
@@ -185,11 +185,13 @@ def test_deformed_switch_end_to_end(monkeypatch):
     monkeypatch.setitem(D.OUT_OF_DOMAIN_TO_TEST, "deformed", False)
     recs, bib = ic.deformed_in_domain()
     assert [r.payload["corpus"] for r in recs] == ["elm"] and bib and "out_of_domain" not in recs[0].payload
-    spec_ = importlib.util.spec_from_file_location("mkn", spec.REPO_ROOT / "scripts" / "make_integral_notebooks.py")
-    mkn = importlib.util.module_from_spec(spec_)
-    spec_.loader.exec_module(mkn)
-    assert any("ic.deformed_in_domain()" in c.source for c in mkn.cells("neutron_total"))
-    assert any("payload['corpus'] == D.TEST_CORPUS" in c.source for c in mkn.holdout_cells())
+    import inspect
+
+    spec_ = importlib.util.spec_from_file_location("build", spec.REPO_ROOT / "scripts" / "build.py")
+    build = importlib.util.module_from_spec(spec_)
+    spec_.loader.exec_module(build)
+    assert "ic.deformed_in_domain()" in inspect.getsource(build.integral)
+    assert 'payload["corpus"] == D.TEST_CORPUS' in inspect.getsource(build.elm_test_neutron_total)
 
 
 @built

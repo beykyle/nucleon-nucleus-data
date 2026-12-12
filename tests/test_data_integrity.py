@@ -33,7 +33,7 @@ def load(path: Path) -> list[dict]:
 
 
 if not corpus_files():
-    pytest.skip("no curated data yet; run the notebooks first", allow_module_level=True)
+    pytest.skip("no curated data yet; run scripts/build.py first", allow_module_level=True)
 
 
 @pytest.fixture(scope="module")

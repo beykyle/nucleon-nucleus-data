@@ -6,7 +6,7 @@ docs/elm_integral_agreement.md and docs/elm_integral/*.csv.
 
 --main: a copy of data/ before the curation (the previous main), --stage1-*: snapshot roots (corpus_6f9ace3,
 corpus_c149506). Each is optional. Reads the curated sectors from data/ and the curation logs from
-docs/elm_integral/<sector>_log.json (written by the notebooks).
+docs/elm_integral/<sector>_log.json (written by scripts/build.py).
 """
 from __future__ import annotations
 

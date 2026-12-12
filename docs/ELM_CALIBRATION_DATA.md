@@ -54,8 +54,8 @@ total uncertainty for entry 10817 (§4.2).
   Guzhovskii et al.'s Sn(p,p) at 6.5–7.5 MeV (F1127) is removed too: EXFOR tabulates its σ/σ_Ruth per mille as
   NO-DIM (§6, `DROP_MISCOMPILED`).
 - **Angle-integrated sectors** (since stage 4, D-5): curated from scratch from an EXFOR query over every ELM and
-  ELM-light target and natural element, in `notebooks/elm/{neutron_total,proton_reaction}.ipynb` (out-of-domain data:
-  `notebooks/elm_test/{neutron_total,proton_reaction_inverse}.ipynb`, corpus `elm_test`; docs/RECORD_SCHEMA.md)
+  ELM-light target and natural element, by `scripts/build.py --corpus elm` (out-of-domain data:
+  `--corpus elm_test`, corpus `elm_test`; docs/RECORD_SCHEMA.md)
   (`nn_corpora.integral_curate`; decisions with reasons in `nn_corpora.decisions`; design
   [ELM_INTEGRAL_CURATION_DESIGN.md](ELM_INTEGRAL_CURATION_DESIGN.md); agreement with the kduq/test tables and the
   earlier corpora in [elm_integral_agreement.md](elm_integral_agreement.md)). This replaced

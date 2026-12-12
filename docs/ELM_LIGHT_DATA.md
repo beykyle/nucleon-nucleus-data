@@ -32,8 +32,7 @@ the CE report below.
 
 `spec.ELM_LIGHT_TARGETS` is therefore 12 targets: 12,14C, 16,18O, 20Ne, 24,26Mg, 28,30Si, 32,34S, 40Ar.
 
-**How it is built.** ELM's curation runs as notebooks (`notebooks/elm/`); ELM-light runs as one script,
-`scripts/curate_elm_light.py`, with every decision in `src/nn_corpora/elm_light.py` and the full record of what was
+**How it is built.** `scripts/build.py --corpus elm_light` runs `scripts/curate_elm_light.py`, with every decision in `src/nn_corpora/elm_light.py` and the full record of what was
 excluded, repaired and dropped in `docs/elm_light_curation_report.txt` (and, with `--plots`, every data set plotted in
 `build/elm_light_plots.pdf`, not committed). Tests: `tests/test_elm_light_evaluation.py`.
 

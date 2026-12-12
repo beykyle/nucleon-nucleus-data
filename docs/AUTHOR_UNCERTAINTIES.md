@@ -297,14 +297,14 @@ legible bars. The last column is what the paper does offer: a set could be resto
 lists the corpora they apply to, and `author_errors.EVALUATED` names the evaluated copy of each static corpus.
 
 - **ELM:** removals take effect in `elm_curate.finalize`, and every record passes through `author_errors.correct`
-  in `serialize.write_sector`, so rebuilding ELM from its notebooks applies them all. sm3 is corrected the same way
+  in `serialize.write_sector`, so rebuilding ELM (`scripts/build.py`) applies them all. sm3 is corrected the same way
   when `scripts/curate_sm3.py` writes it.
 - **`scripts/apply_author_errors.py`:**
   - builds the evaluated copy of each static corpus registered with one (`kduq_evaluated`, `chuq_evaluated`,
     `test_evaluated`, and any newly added tabulated corpus, [ADDING_A_CORPUS.md](ADDING_A_CORPUS.md));
   - with `--elm`, also re-corrects ELM in `data/` directly, starting from the uncorrected records at a fixed git
-    revision, so a rule change reaches ELM without rerunning its notebooks. Do not pass it after rebuilding ELM
-    from the notebooks: it would replace the rebuild with that revision's data;
+    revision, so a rule change reaches ELM without rebuilding it. Do not pass it after rebuilding ELM
+    (`scripts/build.py`): it would replace the rebuild with that revision's data;
   - writes [AUTHOR_ERRORS_DIFF.md](AUTHOR_ERRORS_DIFF.md) (`--report`; ELM rows only with `--elm`).
 
   It never writes to the static corpora.
@@ -312,12 +312,12 @@ lists the corpora they apply to, and `author_errors.EVALUATED` names the evaluat
   [src/nn_corpora/elm_evaluation.py](../src/nn_corpora/elm_evaluation.py) (excluded targets, a 2 % error floor;
   [ELM_CALIBRATION_DATA.md](ELM_CALIBRATION_DATA.md)). sm3 undoes it for the records it copies.
 
-Since the ELM rebuild from 0 MeV (2026-10-14), ELM is rebuilt from its notebooks, so `--elm` writes only the report
+Since the ELM rebuild from 0 MeV (2026-10-14), ELM is rebuilt from EXFOR (`scripts/build.py`), so `--elm` writes only the report
 (`--dry-run`); ELM's rows in it compare the 10–200 MeV records of the baseline:
 
 ```bash
 source scripts/setup_exfor_db.sh 2025
-for nb in notebooks/elm/*.ipynb; do uv run jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 $nb; done
+uv run python scripts/build.py --corpus elm elm_test elm_light
 uv run python scripts/apply_author_errors.py
 uv run python scripts/apply_author_errors.py --elm --dry-run --report docs/AUTHOR_ERRORS_DIFF.md
 uv run python scripts/curate_sm3.py && uv run python scripts/build_manifests.py

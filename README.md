@@ -124,10 +124,10 @@ scattering angles. All 122 are listed with reasons in `spec/known_missing.csv`.
 ```
 spec/                    the tables of the tabulated corpora (KDUQ, CHUQ and Test transcribed
                          from the supplement), plus the known-missing allowlist
-scripts/                 PDF table extraction, EXFOR database setup, notebook scaffolding (ELM),
+scripts/                 PDF table extraction, EXFOR database setup, the build (build.py), view notebooks,
                          building and adding tabulated corpora, author-uncertainty corrections
 src/nn_corpora/          the curation library
-notebooks/elm*/          the ELM sector notebooks
+notebooks/elm*/          views of the ELM sectors (read and plot data/; scripts/make_notebooks.py)
 data/<corpus>/<sector>/  <Target>.json, <sector>.bib, and a per-corpus manifest.json
 ```
 
@@ -237,9 +237,10 @@ To only read corpora and snapshots (`nn_corpora.read`, `nn_corpora.snapshot`, `n
 needs numpy and periodictable alone, no submodule: `pip install "nn-corpora @ git+<repo-url>"`. Curation needs
 the `curate` extra (exfor_tools, x4i3, pandas, matplotlib), which `--extra dev` includes.
 
-Finally, run the notebooks to reproduce the data:
+Finally, build the data (section "Reproducing"); the notebooks only read and plot it:
 ```bash
-uv run jupyter lab notebooks/             # the curation notebooks
+uv run python scripts/build.py --corpus elm   # e.g. one corpus
+uv run jupyter lab notebooks/                 # the views
 ```
 
 ## How the cleaning works
@@ -283,7 +284,7 @@ each energy".
 ## Coverage
 
 Every row of every corpus table is accounted for: it either produces data, or it appears
-in `spec/known_missing.csv` with a reason. A row that stops resolving fails its notebook
+in `spec/known_missing.csv` with a reason. A row that stops resolving fails the build
 rather than disappearing quietly. The categories are:
 
 - `absent-from-exfor` — the supplement itself marks the row as not locatable
@@ -306,17 +307,17 @@ record's `notes`.
 
 ```bash
 python scripts/extract_corpus_tables.py     # PDF -> spec/*.csv
-for c in kduq chuq test; do uv run python scripts/curate_corpus.py $c; done   # the tabulated corpora
+uv run python scripts/build.py --corpus kduq chuq test elm elm_test elm_light   # every corpus from EXFOR
+#   kduq/chuq/test: scripts/curate_corpus.py; elm: ELM angular sectors, then neutron_total / proton_reaction of ELM
+#   and ELM-light (one query); elm_test: out of domain (actinide sigma_tot, inverse kinematics); elm_light: the
+#   ELM-light angular sectors (scripts/curate_elm_light.py). Record schema: docs/RECORD_SCHEMA.md
 python scripts/refresh_known_missing.py     # regenerate the allowlist after review
-#   ELM / ELM-light neutron total, proton reaction: notebooks/elm/{neutron_total,proton_reaction}.ipynb; out of domain
-#   (corpus elm_test: actinide sigma_tot, inverse kinematics): notebooks/elm_test/{neutron_total,proton_reaction_inverse}.ipynb
-#   (scripts/make_integral_notebooks.py), then scripts/elm_integral_agreement.py. Record schema: docs/RECORD_SCHEMA.md
+uv run python scripts/elm_integral_agreement.py   # the integral agreement report
 uv run python scripts/talys_compound.py build   # optional: TALYS (submodule, ~9 GB) for the compound elastic
 #   or point NN_TALYS_DIR at an existing TALYS build (e.g. another worktree's external/talys)
 uv run python scripts/talys_compound.py run --sector elastic_diff_xs   # and --sector proton_reaction
 uv run python scripts/talys_compound.py apply --sector elastic_diff_xs # from the cache in compound_elastic/
 uv run python scripts/talys_compound.py apply --sector proton_reaction
-uv run python scripts/curate_elm_light.py   # ELM-light, all sectors (decisions in src/nn_corpora/elm_light.py)
 uv run python scripts/talys_compound.py run --corpus elm_light --sector elastic_diff_xs   # and proton_reaction
 uv run python scripts/talys_compound.py apply --corpus elm_light --sector elastic_diff_xs # and proton_reaction
 uv run python scripts/apply_author_errors.py  # the *_evaluated corpora (ELM is corrected as it is written)

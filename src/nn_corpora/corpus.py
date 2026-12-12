@@ -1,8 +1,7 @@
 """End-to-end curation of one corpus-sector: retrieve, correct, munge, serialize.
 
-The notebooks drive this module. Each does the same thing -- load a sector's spec,
-retrieve it, report coverage, plot for inspection, write JSON -- with the sector's own
-judgement calls kept visible in the notebook rather than hidden here.
+``scripts/curate_corpus.py`` (``scripts/build.py --corpus kduq chuq test``) drives this module: for each
+sector, load its spec, retrieve it, report coverage, write JSON.
 """
 
 from __future__ import annotations
