@@ -16,6 +16,12 @@ jobs:
         with:
           submodules: true
 
+      # The repository is public: publications (PDFs) are never tracked (papers/INDEX.md, README)
+      - name: No tracked PDF
+        run: |
+          pdfs=$(git ls-files -- '*.pdf' '*.PDF')
+          if [ -n "$pdfs" ]; then echo "tracked PDF files:"; echo "$pdfs"; exit 1; fi
+
       - uses: astral-sh/setup-uv@v5
         with:
           enable-cache: true
