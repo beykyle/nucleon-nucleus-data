@@ -42,7 +42,9 @@ Rule: no data change; every corpus byte-identical except the new per-record fiel
   Combine), 2 problems: O2575002 at 5.393 MeV in elm_light elastic_diff_xs(_direct) replays 65.8057002158 where the
   file has ...157 (a tie at the 10th decimal; the replayed pre-rounding value matches the build path; open).
 - Reports (docs/elm_integral etc.): deterministic; the committed ones were stale (fixed in 3e97701).
-- Final full gate at e28dae1: job 22762322.
+- e28dae1 (22762322) and the head b73cf7d (22763634): 0 differing, 0 noise; check_chain 15805 replayed, 15779
+  inverted, 0 problems; pytest 529 passed, 10 skipped; jitr frame tests 133 passed. The O2575002 tie above is
+  CPU-dependent (1 ulp in numpy transcendental functions between node types; F10).
 
 ## Size
 Record JSON 83.5 -> 121.3 MB (+45 %) with index runs. Mostly indentation (indent=4: one key per line); one line per
@@ -61,5 +63,7 @@ step would give +19 %; see the final report for the breakdown and proposals.
   always-True ones (ISOTOPE_CODED_FLAG_RULE, LRU0_AS_STRUCTURE, D0_FALLBACK_NEAREST_EVEN_EVEN, SELF_SHIELDING,
   DROP_ONLY_WHERE_COVERED, EXCLUDE_UNKNOWN_COMPOSITION).
 - F8 stale prose naming deleted switches (integral_curate docstring, make_integral_notebooks markdown, notebooks).
+- F10 numpy transcendental functions differ by 1 ulp between CPU types: one exact 10-decimal tie (O2575002
+  5.393 MeV, elm_light O_16) replays ...158 on some nodes, ...157 on others; builds could flip it the same way.
 - F9 a default normalisation with a composition term added (e.g. 208Pb sigma_tot 5.001 %) is labelled stage
   convert (hidden by trace); arguably curate.
