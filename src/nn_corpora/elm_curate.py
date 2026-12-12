@@ -336,7 +336,8 @@ def finalize(data: dict, sector: str, projectile: str, result: ElmSectorResult,
                 why = getattr(entry, "failed_parses", None) or getattr(entry, "failed_parses_by_subentry", None)
                 exclusions.entry_level(result.corpus, result.sector, entry_id,
                                        "the entry does not parse (exfor_tools)" + (f": {_short(why)}" if why else ""),
-                                       stage="read", target=target, projectile=projectile, quantity=quantity)
+                                       stage="read", target=target, projectile=projectile, quantity=quantity,
+                                       subentry=_failed_subentry(why))
             for entry_id, entry in entries.entries.items():
                 citation = entry.meta.citation() if entry.meta is not None else ""
                 merge_pointer_sets(entry, result)
@@ -370,6 +371,15 @@ def finalize(data: dict, sector: str, projectile: str, result: ElmSectorResult,
                         result.bibtex[entry_id] = entry.bibtex()
                     except Exception:  # noqa: BLE001 - a missing citation is not fatal
                         result.bibtex[entry_id] = None
+
+
+def _failed_subentry(why) -> str | None:
+    """The subentry a failed parse names (exfor_tools reports ``{entry: (subentry, error)}``), if one."""
+    if isinstance(why, dict):
+        for v in why.values():
+            if isinstance(v, tuple) and v and isinstance(v[0], str):
+                return v[0]
+    return None
 
 
 def _short(why) -> str:

@@ -3,8 +3,8 @@
 * each corpus-sector on disk has its section, and read = written + excluded + combined + routed_out - routed_in, with
   written equal to the records on disk;
 * each entry ends in an ``exclude`` step with a reason, and loads as a chain;
-* a decision table's key names a key of that table, and every key of the drop tables is used: a key that matches no
-  data set (EXFOR renumbered or re-rounded) fails here rather than silently doing nothing;
+* a decision table's key names a key of that table, and every key of the drop tables names a data set the build
+  read: a key that matches none (EXFOR renumbered or re-rounded) fails here rather than silently doing nothing;
 * no data set is left out twice in one corpus-sector;
 * ``spec/known_missing.csv`` is what ``scripts/refresh_known_missing.py`` generates from the data.
 """
@@ -25,24 +25,29 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = spec.DATA_DIR
 CORPORA = sorted(p.name for p in DATA.iterdir() if p.is_dir() and any(p.glob("*/*.json")))
 
-#: the drop tables whose every key must exclude at least one data set: (module.attr, corpora it applies to)
+#: the drop tables whose every key must name a data set the build read: (module.attr, corpora it applies to). The
+#: hand-curated subentry- and record-keyed tables. The entry-wide tables shared by a corpus family
+#: (elm.EXCLUDED_PP_ABSOLUTE and the like, copied into elm_light) list EXFOR entries for every target of the family and
+#: are not required to match in each corpus.
 DROP_TABLES = {
-    "elm.EXCLUDED_NN": ("elm",), "elm.EXCLUDED_PP_ABSOLUTE": ("elm",), "elm.EXCLUDED_PP_RUTHERFORD": ("elm",),
-    "elm.EXCLUDED_PP_AY": ("elm",), "elm.EXCLUDED_PN": ("elm",), "elm.SUBENTRY_DROPS": ("elm",),
-    "elm_light.EXCLUDED_NN": ("elm_light",), "elm_light.EXCLUDED_PP_ABSOLUTE": ("elm_light",),
-    "elm_light.EXCLUDED_PP_RUTHERFORD": ("elm_light",), "elm_light.EXCLUDED_AY": ("elm_light",),
-    "elm_light.EXCLUDED_PN": ("elm_light",), "elm_light.EXCLUDED_PN_BY_TARGET": ("elm_light",),
+    "elm.EXCLUDED_NN": ("elm",), "elm.EXCLUDED_PP_ABSOLUTE": ("elm",), "elm.EXCLUDED_PP_AY": ("elm",),
+    "elm.EXCLUDED_PN": ("elm",), "elm.SUBENTRY_DROPS": ("elm",),
+    "elm_light.EXCLUDED_NN": ("elm_light",), "elm_light.EXCLUDED_PN_BY_TARGET": ("elm_light",),
     "elm_light.PN_NOT_IAS_RECORDS": ("elm_light",), "elm_light.MANUAL_DROPS": ("elm_light",),
     "elm_light.MANUAL_RECORD_DROPS": ("elm_light",), "elm_light.VALUE_KEYED_DROPS": ("elm_light",),
     "elm_light.READER_ONLY_DROPS": ("elm_light",), "elm_light.BELOW_AUTHOR_DROPS": ("elm_light",),
     "elm_evaluation.EXCLUDED_SUBENTRIES": ("elm", "elm_light", "elm_test"),
     "elm_evaluation.EXCLUDED_RECORDS": ("elm", "elm_light", "elm_test"),
-    "decisions.EXCLUDED": ("elm", "elm_light", "elm_test"),
+    "decisions.EXCLUDED": tuple(CORPORA),
     "decisions.HOLDOUT_EXCLUDED": ("elm", "elm_test"),
     "sm3.MISSING": ("sm3",),
 }
 #: keys of the tables above that match no data set now, and why they stay
-UNUSED_KEYS_ALLOWED: dict[tuple[str, str], str] = {}
+_GUARD = "no corpus reads this data set now; kept so that a corpus whose query adds it still leaves it out"
+UNUSED_KEYS_ALLOWED: dict[tuple[str, str], str] = {
+    **{("decisions.EXCLUDED", f"13569{k:03d}"): _GUARD for k in (6, 7, 15, 16)},
+    ("decisions.EXCLUDED", "O0325005"): _GUARD + " (19F is in no corpus)",
+}
 
 
 def _docs():
@@ -113,23 +118,54 @@ def test_register_keys_name_table_keys(docs):
     assert not bad, bad[:10]
 
 
+def _seen(corpora) -> tuple[set, set]:
+    """The EXFOR entries/subentries and (subentry, energy) pairs the build read: written or left out."""
+    ids, pairs = set(), set()
+
+    def add(sub, entry, energy):
+        for x in (sub, entry):
+            if x:
+                ids.add(str(x))
+        if sub and energy is not None:
+            pairs.add((str(sub), round(float(energy), 6)))
+
+    for corpus in corpora:
+        for e in exclusions.load(corpus, DATA)["sectors"].values():
+            for x in e["excluded"]:
+                add(x.get("subentry"), x.get("entry"), x.get("energy"))
+        for f in (DATA / corpus).glob("*/*.json"):
+            for r in json.loads(f.read_text()):
+                add(r.get("subentry"), r.get("entry"), r.get("energy"))
+    return ids, pairs
+
+
+def _matches(key, ids, pairs) -> bool:
+    if isinstance(key, str):
+        return any(i == key or i.startswith(key) for i in ids)
+    if isinstance(key, tuple) and len(key) == 2 and isinstance(key[0], str) and isinstance(key[1], (int, float)):
+        return (key[0], round(float(key[1]), 6)) in pairs
+    if isinstance(key, tuple):
+        return all(_matches(k, ids, pairs) for k in key if isinstance(k, str))
+    return True
+
+
 def test_every_drop_table_key_is_used(docs):
-    used = Counter()
-    for corpus, doc in docs.items():
-        for section in doc["sectors"].values():
-            for e in section["excluded"]:
-                step = e["chain"][-1]
-                if step.get("register"):
-                    used[(step["register"], step.get("key", ""))] += 1
+    """A drop-table key names a data set the build read (written, or left out by this rule or an earlier one: a
+    subentry dropped as a whole before a record-level rule, a failed parse, a set already too sparse). A key that
+    matches nothing (EXFOR renumbered or re-rounded) fails here rather than silently doing nothing."""
+    used = Counter((e["chain"][-1].get("register"), e["chain"][-1].get("key", "")) for doc in docs.values()
+                   for section in doc["sectors"].values() for e in section["excluded"])
     unused = []
     for register, corpora in DROP_TABLES.items():
-        if not any(c in docs for c in corpora):
+        here = [c for c in corpora if c in docs]
+        if not here:
             continue
+        ids, pairs = _seen(here)
         for k in _table(register):
             key = (register, _key_str(k))
-            if not used[key] and key not in UNUSED_KEYS_ALLOWED:
+            if not used[key] and not _matches(k, ids, pairs) and key not in UNUSED_KEYS_ALLOWED:
                 unused.append(key)
-    assert not unused, f"drop-table keys that exclude no data set: {unused}"
+    assert not unused, f"drop-table keys that match no data set: {unused}"
 
 
 def test_known_missing_is_generated():

@@ -22,6 +22,7 @@ Plain metadata (composition, normalisation components, regions, selection, the c
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import MISSING, dataclass, field, fields, replace
 from functools import lru_cache
 from typing import ClassVar
@@ -77,11 +78,17 @@ def runs(idx) -> str:
     return ",".join(out)
 
 
+_RUN = re.compile(r"(-?\d+)(?:-(-?\d+))?")
+
+
 def unruns(text: str) -> list[int]:
     out = []
     for part in filter(None, text.split(",")):
-        a, _, b = part.partition("-")
-        a, b = int(a), int(b or a)
+        m = _RUN.fullmatch(part.strip())
+        if m is None:
+            raise ValueError(f"not an index run: {part!r}")
+        a = int(m[1])
+        b = int(m[2]) if m[2] is not None else a
         out += list(range(a, b + 1)) if a <= b else list(range(a, b - 1, -1))
     return out
 

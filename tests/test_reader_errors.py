@@ -43,7 +43,7 @@ ALLOWLIST = {
 
 def records(corpus):
     for path in sorted((DATA_DIR / corpus).rglob("*.json")):
-        if path.name == "manifest.json":
+        if path.name in ("manifest.json", "excluded.json"):
             continue
         for rec in json.loads(path.read_text()):
             yield path, rec

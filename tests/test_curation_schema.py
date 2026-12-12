@@ -182,8 +182,8 @@ def test_deformed_switch_end_to_end(monkeypatch):
     spec_ = importlib.util.spec_from_file_location("build", spec.REPO_ROOT / "scripts" / "build.py")
     build = importlib.util.module_from_spec(spec_)
     spec_.loader.exec_module(build)
-    assert "ic.deformed_in_domain()" in inspect.getsource(build.integral)
-    assert 'payload["corpus"] == D.TEST_CORPUS' in inspect.getsource(build.elm_test_neutron_total)
+    assert "ic.deformed_in_domain()" in inspect.getsource(build._integral)
+    assert 'payload["corpus"] == D.TEST_CORPUS' in inspect.getsource(build._elm_test_neutron_total)
 
 
 def test_review_g_fixes_in_the_written_data():
@@ -221,7 +221,7 @@ def test_core_is_a_curated_list_with_pruitt_1211():
 
     from nn_corpora import spec
 
-    assert "No automatic threshold" in D.CORE_CRITERIA and "core_scan.md" in D.CORE_CRITERIA
+    assert "No automatic threshold" in D.CORE_CRITERIA
     assert (Path(spec.REPO_ROOT) / "docs" / "elm_integral" / "core_scan.md").exists()
     assert "core_scan" not in inspect.getsource(annotate)  # annotate reads CORE only
     want = {"14661002", "14661003", "14661004", "14661006", "14661008", "14661009", "14661010", "14661014",

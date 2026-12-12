@@ -461,11 +461,11 @@ def exclude_pn_by_target(pn: dict, result) -> None:
         if entry_id in store.entries:
             for m in store.entries[entry_id].measurements:
                 result.exclude(m, reason, target=target, projectile="proton", register="elm_light.EXCLUDED_PN_BY_TARGET",
-                               key=f"{label(target)} {entry_id}")
+                               key=str((target, entry_id)))
         elif entry_id in store.failed_parses:
             _exclusions.entry_level(result.corpus, result.sector, entry_id, reason, target=target, projectile="proton",
                                     quantity="dXS/dA", register="elm_light.EXCLUDED_PN_BY_TARGET",
-                                    key=f"{label(target)} {entry_id}")
+                                    key=str((target, entry_id)))
         for s in (store.entries, store.failed_parses):
             if entry_id in s:
                 del s[entry_id]
