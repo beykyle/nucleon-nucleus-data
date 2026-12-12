@@ -19,7 +19,7 @@ and not counted as a failure). Exit status: 0 if no file differs beyond noise, 1
 ``--numeric``: only the numbers a calibration uses are compared: each record's data.x, data.y, data.y_err and
 systematic_normalization_error, records matched by (subentry, energy, pointer, occurrence). Printed: records only in
 one tree, a per-sector table (records and points changed, the largest relative change), every record changed by
-more than --show, and which other top-level fields changed how often (text, metadata). Exit status 1 if any number
+more than --show, and which other fields changed how often (chain, text, metadata). Exit status 1 if any number
 changed by more than --tol or a record appears or disappears.
 """
 from __future__ import annotations
@@ -136,7 +136,7 @@ def numeric(a, tol, show):
                     big.append(f"{f} {k[0]} E={k[1]}" + (f" #{k[2]}" if k[2] else "") +
                                f": {', '.join(sorted(fields))} max rel {worst:.3g}")
             for key in set(x) | set(y):
-                if key not in ("data", "chain") and x.get(key) != y.get(key):
+                if key != "data" and x.get(key) != y.get(key):
                     other[key] = other.get(key, 0) + 1
             for key in set(dx) | set(dy):
                 if key not in NUMERIC and key != "systematic_normalization_error" and dx.get(key) != dy.get(key):

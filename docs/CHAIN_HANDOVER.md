@@ -1,7 +1,10 @@
 # Transform-chain refactor: handover (running log)
 
 Plan: `/mnt/home/beyerkyl/.claude/plans/glittery-stargazing-hanrahan.md` section 2.0; audit `docs/curation/CHAIN_REFACTOR_PLAN.md`.
-Rule: no data change; every corpus byte-identical except the new per-record field `chain`.
+Phase 1 rule: no data change; every corpus byte-identical except the new per-record field `chain`.
+Phase 2 (Kyle 12-11): size option A, schema v2, follow-ups F1-F10; no-data commits gated on zero change in x, y,
+y_err and the normalisation (`diff_chain.py --numeric`), each data-changing commit with its own rebuild and change
+table (below).
 
 ## Where things are
 - Branch `s4-chain-refactor` (from 17b0415) in `~/nnd-s4-integral`. Push to origin after each passing gate; never to
@@ -34,6 +37,21 @@ Rule: no data change; every corpus byte-identical except the new per-record fiel
 - bd6c2b5 replay parses each EXFOR entry once; e28dae1 descending runs
 - d7a8d0f MARK guards restored; O0393 tests read the pre-floor errors from the chain
 
+Phase 2 (one scratch worktree per commit, `wt6`-`wt13`, so every commit has its own build):
+- b067d5f size A: one line per chain step; Read args the record holds left out (`chain.slim_reads` / `chain_of`)
+- e55f95c F7 dead and always-on switches deleted; F8 stale prose fixed
+- b865ffc `diff_chain.py --numeric` (per-sector change table)
+- dc68e53 merge origin/main (snapshot tools, supplement PDF untracked; x4i3 >= 1.2.6 in the curate extra)
+- bc56cb6 schema v2 (fields copied from the chain removed; chain / annotate helpers; `schema_version`;
+  `evaluations` marks; selection slimmed; RECORD_SCHEMA v1 -> v2 table)
+- 916d78a F1 no 10-decimal rounding (resolves F10)
+- 701888f F2 exact EXFOR-units factor from the chain (`chain.exfor_units_factor`)
+- 285679a F3 one uncertainty check, after the Ay drop
+- 159abc0 F5 Combine replace drops the replaced points' per-point arrays (Doering x_err)
+- 58d303e F9 a default normalisation with a composition term is stage curate
+- df1e44f F6 one natural-target note (`composition.natural_note`), one plotter of written records
+  (`plotting.record_figures`)
+
 ## Gate results (diff_chain vs the C0 baseline; all 1153 files, 15805 records)
 - C0 (17b0415, job 22757682) vs committed data: 0 differing, 14 float-noise files (<= 3.5e-15, unit_factor polyfit).
 - 5f07cb2 (22758569), 28a5de3 (22758607), 0cba4a0 (22760174): 0 differing, 0 noise, every record has a chain.
@@ -50,7 +68,7 @@ Rule: no data change; every corpus byte-identical except the new per-record fiel
 Record JSON 83.5 -> 121.3 MB (+45 %) with index runs. Mostly indentation (indent=4: one key per line); one line per
 step would give +19 %; see the final report for the breakdown and proposals.
 
-## Follow-ups (not applied: they change data or the schema)
+## Follow-ups (phase 1 list; all applied in phase 2 except F4 = schema v2 and F10, resolved by F1)
 - F1 10-decimal rounding of angular records (pandas to_json), now a visible Round step.
 - F2 author_errors unit_factor polyfit float noise (1e-16) between builds.
 - F3 two uncertainty checks (supplement: any err <= 0, before the Ay drop; ELM: per-quantity floor, after).
