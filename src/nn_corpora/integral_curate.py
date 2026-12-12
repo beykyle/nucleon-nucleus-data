@@ -829,7 +829,10 @@ def _evaluate_errors(s: IntegralSet, parts: list[str]) -> None:
         frac, why = D.COMPOSITION_NORM[s.subentry]
         norm, src = float(np.hypot(norm, frac)), f"{src} (+) {100 * frac:g} % composition: {why}"
         s.norm_components = [(norm_group(s), float(np.hypot(s.norm_components[0][1], frac)), src)]
-    s.apply(Norm(to=norm, before=0.0, default=src.startswith("default"), reason=src))
+    # F9: only the bare default is the convert-stage default; with a composition term (or components) it is a
+    # curation choice (stage curate)
+    bare_default = src == f"default {100 * D.DEFAULT_NORM:g} % (none stated)"
+    s.apply(Norm(to=norm, before=0.0, default=bare_default, reason=src))
     if s.subentry in D.NORM_IN_POINT_ERROR:
         before = s.y_err.copy()
         floor = np.minimum(before, 0.02 * np.abs(s.y))
