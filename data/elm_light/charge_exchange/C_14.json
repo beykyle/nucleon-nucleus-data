@@ -640,7 +640,7 @@
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [14, 6], "projectile": [1, 1], "product": [1, 0], "residual": [14, 7]}, "settings": {"Einc_range": [5.0, 200.0], "Ex_range": [2.012798, 2.6127979999999997], "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0,2-3", "before": [0.000237, 0.000152, 9.7e-05]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0,2-3", "before": [0.000237, 0.000152, 9.7e-05]}
         ],
         "evaluations": [
             "elm-evaluation v1"

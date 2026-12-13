@@ -54,14 +54,14 @@
         "regions": {
             "low_energy_limit_MeV": 1.84,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "no usable low-energy average at f = 0.05 (refreshed 12-11: no populated bin (Harvey 12955, 0.2-0.58 MeV, below the guard)): written from the I <= 0.3 E guard 1.84 MeV, used by default from the smooth region 3 MeV",
+            "limit_reason": "no usable low-energy average at f = 0.05 (no populated bin (Harvey 12955, 0.2-0.58 MeV, below the guard)): written from the I <= 0.3 E guard 1.84 MeV, used by default from the smooth region 3 MeV",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "E_low_MeV": null,
                 "guard_MeV": 1.84,
                 "default_use_from_MeV": 3.0,
-                "default_use_reason": "no usable low-energy average at f = 0.05 (refreshed 12-11: no populated bin (Harvey 12955, 0.2-0.58 MeV, below the guard)): written from the I <= 0.3 E guard 1.84 MeV, used by default from the smooth region 3 MeV",
-                "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
+                "default_use_reason": "no usable low-energy average at f = 0.05 (no populated bin (Harvey 12955, 0.2-0.58 MeV, below the guard)): written from the I <= 0.3 E guard 1.84 MeV, used by default from the smooth region 3 MeV",
+                "source": "5 %-of-E averages of the dense sigma_tot sets, from a build with every point written to the 10 keV floor (f = 0.05, k = 5, X = 5 %); read +-1 factor-2 bin; per target: evidence/e_low.md"
             }
         },
         "sample_thickness": {
@@ -72,12 +72,12 @@
         "chain": [
             {"op": "read", "reason": "per-point = DATA-ERR (total)", "source": "integral_set", "args": {"sector": "neutron_total", "pointer": "", "nucleus": [48, 20], "reaction": "N,TOT", "raw": false}},
             {"op": "norm", "reason": "author: Shane et al., NIM A 614, 468 (2010), EXFOR DATA-ERR: 'counting statistics and systematic uncertainty due to oxidation of sample (up to 1.5%)'", "to": 0.015},
-            {"op": "error_set", "reason": "the stated normalisation is inside the published per-point error", "idx": "0-68", "values": [0.057253160393117175, 0.05242, 0.047, 0.043, 0.041, 0.041, 0.039, 0.038, 0.038, 0.037, 0.037, 0.037, 0.038, 0.038, 0.037, 0.037, 0.037, 0.036, 0.036, 0.035, 0.034, 0.034, 0.034, 0.033, 0.032, 0.032, 0.031, 0.031, 0.03, 0.03, 0.029, 0.028, 0.028, 0.027, 0.027, 0.026, 0.026, 0.025, 0.025, 0.024, 0.024, 0.024, 0.023, 0.023, 0.023, 0.022, 0.022, 0.022, 0.021, 0.021, 0.021, 0.021, 0.021, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.01914, 0.01898, 0.0188, 0.01848, 0.01798, 0.01814, 0.01756, 0.01764, 0.01744, 0.01704], "before": [0.07, 0.053, 0.047, 0.043, 0.041, 0.041, 0.039, 0.038, 0.038, 0.037, 0.037, 0.037, 0.038, 0.038, 0.037, 0.037, 0.037, 0.036, 0.036, 0.035, 0.034, 0.034, 0.034, 0.033, 0.032, 0.032, 0.031, 0.031, 0.03, 0.03, 0.029, 0.028, 0.028, 0.027, 0.027, 0.026, 0.026, 0.025, 0.025, 0.024, 0.024, 0.024, 0.023, 0.023, 0.023, 0.022, 0.022, 0.022, 0.021, 0.021, 0.021, 0.021, 0.021, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.019], "source": "published error (-) normalisation"},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "2-58", "before": [0.047, 0.043, 0.041, 0.041, 0.039, 0.038, 0.038, 0.037, 0.037, 0.037, 0.038, 0.038, 0.037, 0.037, 0.037, 0.036, 0.036, 0.035, 0.034, 0.034, 0.034, 0.033, 0.032, 0.032, 0.031, 0.031, 0.03, 0.03, 0.029, 0.028, 0.028, 0.027, 0.027, 0.026, 0.026, 0.025, 0.025, 0.024, 0.024, 0.024, 0.023, 0.023, 0.023, 0.022, 0.022, 0.022, 0.021, 0.021, 0.021, 0.021, 0.021, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02]}
+            {"op": "error_set", "reason": "published error (-) normalisation: the stated normalisation is inside the published per-point error, so it is removed in quadrature (not below 2 % of the value) and carried once, as the normalisation", "idx": "0-68", "values": [0.057253160393117175, 0.05242, 0.047, 0.043, 0.041, 0.041, 0.039, 0.038, 0.038, 0.037, 0.037, 0.037, 0.038, 0.038, 0.037, 0.037, 0.037, 0.036, 0.036, 0.035, 0.034, 0.034, 0.034, 0.033, 0.032, 0.032, 0.031, 0.031, 0.03, 0.03, 0.029, 0.028, 0.028, 0.027, 0.027, 0.026, 0.026, 0.025, 0.025, 0.024, 0.024, 0.024, 0.023, 0.023, 0.023, 0.022, 0.022, 0.022, 0.021, 0.021, 0.021, 0.021, 0.021, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.01914, 0.01898, 0.0188, 0.01848, 0.01798, 0.01814, 0.01756, 0.01764, 0.01744, 0.01704], "before": [0.07, 0.053, 0.047, 0.043, 0.041, 0.041, 0.039, 0.038, 0.038, 0.037, 0.037, 0.037, 0.038, 0.038, 0.037, 0.037, 0.037, 0.036, 0.036, 0.035, 0.034, 0.034, 0.034, 0.033, 0.032, 0.032, 0.031, 0.031, 0.03, 0.03, 0.029, 0.028, 0.028, 0.027, 0.027, 0.026, 0.026, 0.025, 0.025, 0.024, 0.024, 0.024, 0.023, 0.023, 0.023, 0.022, 0.022, 0.022, 0.021, 0.021, 0.021, 0.021, 0.021, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.019]},
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "2-58", "before": [0.047, 0.043, 0.041, 0.041, 0.039, 0.038, 0.038, 0.037, 0.037, 0.037, 0.038, 0.038, 0.037, 0.037, 0.037, 0.036, 0.036, 0.035, 0.034, 0.034, 0.034, 0.033, 0.032, 0.032, 0.031, 0.031, 0.03, 0.03, 0.029, 0.028, 0.028, 0.027, 0.027, 0.026, 0.026, 0.025, 0.025, 0.024, 0.024, 0.024, 0.023, 0.023, 0.023, 0.022, 0.022, 0.022, 0.021, 0.021, 0.021, 0.021, 0.021, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02]}
         ],
         "selection": {
             "default_use_e_range_MeV": [3.0, null],
-            "reasons": ["low-energy default limit 3 MeV (no usable low-energy average at f = 0.05 (refreshed 12-11: no populated bin (Harvey 12955, 0.2-0.58 MeV, below the guard)): written from the I <= 0.3 E guard 1.84 MeV, used by default from the smooth region 3 MeV)"]
+            "reasons": ["low-energy default limit 3 MeV (no usable low-energy average at f = 0.05 (no populated bin (Harvey 12955, 0.2-0.58 MeV, below the guard)): written from the I <= 0.3 E guard 1.84 MeV, used by default from the smooth region 3 MeV)"]
         },
         "evaluations": ["elm-evaluation v1"],
         "curation": {
@@ -85,7 +85,7 @@
             "status": "use",
             "reasons": [],
             "core": true,
-            "core_reason": "Shane et al. 48Ca sigma_tot: the only 48Ca sigma_tot above 10 MeV (unique coverage; review C anchor)",
+            "core_reason": "Shane et al. 48Ca sigma_tot: the only 48Ca sigma_tot above 10 MeV (unique coverage)",
             "group": "14269",
             "stratum": {
                 "sector": "neutron_total",

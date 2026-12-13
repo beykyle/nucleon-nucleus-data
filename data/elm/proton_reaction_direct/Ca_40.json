@@ -63,7 +63,7 @@
                 "action": "not_reviewed",
                 "source": ""
             },
-            "note": "EXFOR codes 40Ca and states no composition (natural abundance 0.9694); not in decisions.ISOTOPE_CODED: unknown until its paper is read",
+            "note": "EXFOR codes 40Ca and states no composition (natural abundance 0.9694); not yet decided from its paper: unknown until the paper is read",
             "composition_corrected_by_authors": null
         },
         "digitized": false,
@@ -88,7 +88,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "composition unknown (decision 7)"
+                "composition unknown: the sample's isotopic composition is not stated, so it cannot be modelled"
             ],
             "core": false,
             "core_reason": null,
@@ -102,7 +102,7 @@
                 "energy_band_majority": "10-30"
             },
             "flags": [
-                "isotope_coded_no_stated_composition: not_reviewed (); docs/S4_ISOTOPE_CODED_REPORT.md"
+                "isotope_coded_no_stated_composition: not_reviewed (); evidence/composition.md"
             ]
         }
     },
@@ -458,9 +458,9 @@
                 "energy_band_majority": "10-30"
             },
             "flags": [
-                "isotope_coded_no_stated_composition: isotopic (Dicello et al., PRC 2, 488 (1970), p. 490: foils from ORNL, 99.97 % 40Ca); docs/S4_ISOTOPE_CODED_REPORT.md",
-                "compound_elastic_check: Dicello et al. 40Ca(p,p) 10-22 MeV (PRC 4, 1130): compound elastic likely important below ~16 MeV (the (p,n) threshold, per the paper); TALYS defaults do not explain the enhanced backward angles (Kyle 12-11): recheck the compound elastic beyond TALYS defaults",
-                "low_E_sharp_surface: the authors' fits (PRC 4, 1130; sigma_R companion PRC 2, 488) need a sharper surface at low energy (a ~0.3-0.4 fm in the low-energy bin, ~0.5 fm higher), consistent with microscopic potentials; a candidate form test (energy-dependent surface diffuseness); revisit how the ELM posterior describes this set (Kyle 12-11)"
+                "isotope_coded_no_stated_composition: isotopic (Dicello et al., PRC 2, 488 (1970), p. 490: foils from ORNL, 99.97 % 40Ca); evidence/composition.md",
+                "compound_elastic_check: Dicello et al. 40Ca(p,p) 10-22 MeV (PRC 4, 1130): compound elastic likely important below ~16 MeV (the (p,n) threshold, per the paper); TALYS defaults do not explain the enhanced backward angles: recheck the compound elastic beyond TALYS defaults",
+                "low_E_sharp_surface: the authors' fits (PRC 4, 1130; sigma_R companion PRC 2, 488) need a sharper surface at low energy (a ~0.3-0.4 fm in the low-energy bin, ~0.5 fm higher), consistent with microscopic potentials; a candidate form test (energy-dependent surface diffuseness); revisit how the ELM posterior describes this set"
             ]
         }
     }

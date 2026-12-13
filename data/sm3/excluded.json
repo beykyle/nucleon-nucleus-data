@@ -1,0 +1,19 @@
+{
+ "corpus": "sm3",
+ "sectors": {
+  "charge_exchange": {
+   "read": 12,
+   "written": 12,
+   "excluded_count": 0,
+   "excluded": []
+  },
+  "elastic_diff_xs": {
+   "read": 35,
+   "written": 34,
+   "excluded_count": 1,
+   "excluded": [
+    {"target": "Sn-120", "projectile": "proton", "energy": 39.6, "chain": [{"op": "exclude", "stage": "read", "reason": "used in the paper (Boyd & Greenlees), but not in EXFOR", "register": "sm3.MISSING", "key": "('elastic_diff_xs', 'proton', (120, 50), 39.6)"}]}
+   ]
+  }
+ }
+}

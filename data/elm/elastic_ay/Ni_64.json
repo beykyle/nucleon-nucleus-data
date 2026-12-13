@@ -193,7 +193,7 @@
         "notes": [],
         "chain": [
             {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [64, 28], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
-            {"op": "drop", "stage": "read", "reason": "EXFOR rows of another data set (pointer) of the same subentry", "removed": "0-1,3,5,7,9,11,13,15,17,19,21,23,25,27,29,31,33,35,37,39,41,43,45,47,49,51,53,55,57-58", "rule": "blank value"},
+            {"op": "drop", "stage": "read", "reason": "EXFOR rows of another data set (pointer) of the same subentry", "removed": "0-1,3,5,7,9,11,13,15,17,19,21,23,25,27,29,31,33,35,37,39,41,43,45,47,49,51,53,55,57-58", "kind": "blank"},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "evaluations": [

@@ -18,7 +18,7 @@
         "sector": "proton_reaction_inverse",
         "projectile": "proton",
         "target": "Xe-136",
-        "notes": ["quantity SIG,DERIV taken: 136Xe + p at 168 MeV/u (Sun et al., RIKEN), coded SIG,DERIV: sigma_R derived by the authors from their measured isotope-production cross sections; included by Kyle's decision 1 (12-09)", "x is the equal-velocity proton energy on the nucleus at rest; the beam energy per nucleon is in data.energy_per_nucleon"],
+        "notes": ["quantity SIG,DERIV taken: 136Xe + p at 168 MeV/u (Sun et al., RIKEN), coded SIG,DERIV: sigma_R derived by the authors from their measured isotope-production cross sections; included, flagged as a lower bound on sigma_R", "x is the equal-velocity proton energy on the nucleus at rest; the beam energy per nucleon is in data.energy_per_nucleon"],
         "error_roles": {
             "ERR-S": "stat",
             "ERR-SYS": "sys_point"
@@ -53,7 +53,7 @@
             "exfor_target": "Xe-136"
         },
         "out_of_domain": "inverse-kinematics",
-        "out_of_domain_reason": "rare-isotope beam on hydrogen (inverse kinematics; decision 1): outside the stable targets the model is calibrated on; an extrapolation test",
+        "out_of_domain_reason": "rare-isotope beam on hydrogen (inverse kinematics): outside the stable targets the model is calibrated on; an extrapolation test",
         "inverse_kinematics": true,
         "nucleus": "Xe-136",
         "measured_quantity": "sigma_R",
@@ -80,7 +80,7 @@
                 },
                 "energy_band_majority": ">80"
             },
-            "flags": ["sigma_R as the sum of measured isotope-production cross sections (ANALYSIS): effectively a lower bound on sigma_R (review bug 9)"]
+            "flags": ["sigma_R as the sum of measured isotope-production cross sections (ANALYSIS): effectively a lower bound on sigma_R"]
         }
     }
 ]

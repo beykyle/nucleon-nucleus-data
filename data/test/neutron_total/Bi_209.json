@@ -20,7 +20,7 @@
         "chain": [
             {"op": "read", "args": {"quantity": "XS", "reaction": {"target": [209, 83], "projectile": [1, 0], "process": "tot"}, "settings": {"elastic_only": false, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "window", "reason": "the tabulated energy range", "lo": 0.632, "hi": 0.7320000000000001, "removed": "68-499"},
-            {"op": "drop", "removed": "1-66", "rule": "downsample to 1 per MeV"},
+            {"op": "drop", "reason": "the corpus reproduces its source tables, which give neutron total cross sections at about one point per MeV: the points nearest an even grid over the set's range are kept", "removed": "1-66", "kind": "downsample", "limit": 1.0},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     }

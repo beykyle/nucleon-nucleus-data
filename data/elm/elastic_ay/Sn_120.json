@@ -108,7 +108,7 @@
         "notes": [],
         "chain": [
             {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [120, 50], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
-            {"op": "drop", "stage": "read", "reason": "EXFOR rows of another data set (pointer) of the same subentry", "removed": "0,2,12,19,32", "rule": "blank value"},
+            {"op": "drop", "stage": "read", "reason": "EXFOR rows of another data set (pointer) of the same subentry", "removed": "0,2,12,19,32", "kind": "blank"},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "evaluations": [

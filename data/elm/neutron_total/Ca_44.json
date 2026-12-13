@@ -69,14 +69,14 @@
         "regions": {
             "low_energy_limit_MeV": 1.47,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "E_low = 2.94 MeV (f = 0.05, X = 5%; 12-11 (rotor rule brings 44Ca): Foster 10047103 (2.27-14.9 MeV), the only 44Ca set; 2.56-5.12 MeV bin 3.3 +- 1.0 % (envelope 4.3 %), 5.12-10.2 1.0 %: the walk reaches the data start, raised to the first edge-trimmed average 2.94 MeV): written from E_low / 2 = 1.47 MeV (one factor-2 bin below), used by default from E_low",
+            "limit_reason": "E_low = 2.94 MeV (f = 0.05, X = 5%; Foster 10047103 (2.27-14.9 MeV), the only 44Ca set; 2.56-5.12 MeV bin 3.3 +- 1.0 % (envelope 4.3 %), 5.12-10.2 1.0 %: the walk reaches the data start, raised to the first edge-trimmed average 2.94 MeV): written from E_low / 2 = 1.47 MeV (one factor-2 bin below), used by default from E_low (evidence/e_low.md)",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "E_low_MeV": 2.94,
                 "guard_MeV": 0.243,
                 "default_use_from_MeV": 2.94,
-                "default_use_reason": "E_low = 2.94 MeV (f = 0.05, X = 5%; 12-11 (rotor rule brings 44Ca): Foster 10047103 (2.27-14.9 MeV), the only 44Ca set; 2.56-5.12 MeV bin 3.3 +- 1.0 % (envelope 4.3 %), 5.12-10.2 1.0 %: the walk reaches the data start, raised to the first edge-trimmed average 2.94 MeV): written from E_low / 2 = 1.47 MeV (one factor-2 bin below), used by default from E_low",
-                "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
+                "default_use_reason": "E_low = 2.94 MeV (f = 0.05, X = 5%; Foster 10047103 (2.27-14.9 MeV), the only 44Ca set; 2.56-5.12 MeV bin 3.3 +- 1.0 % (envelope 4.3 %), 5.12-10.2 1.0 %: the walk reaches the data start, raised to the first edge-trimmed average 2.94 MeV): written from E_low / 2 = 1.47 MeV (one factor-2 bin below), used by default from E_low (evidence/e_low.md)",
+                "source": "5 %-of-E averages of the dense sigma_tot sets, from a build with every point written to the 10 keV floor (f = 0.05, k = 5, X = 5 %); read +-1 factor-2 bin; per target: evidence/e_low.md"
             }
         },
         "sample_thickness": {
@@ -87,11 +87,11 @@
         "chain": [
             {"op": "read", "reason": "per-point = ERR-T (total)", "source": "integral_set", "args": {"sector": "neutron_total", "pointer": "", "nucleus": [44, 20], "reaction": "N,TOT", "raw": false}},
             {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "234-239", "before": [0.0448, 0.0437, 0.0429, 0.043, 0.0432, 0.0437]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "234-239", "before": [0.0448, 0.0437, 0.0429, 0.043, 0.0432, 0.0437]}
         ],
         "selection": {
             "default_use_e_range_MeV": [2.94, null],
-            "reasons": ["low-energy default limit 2.94 MeV (E_low = 2.94 MeV (f = 0.05, X = 5%; 12-11 (rotor rule brings 44Ca): Foster 10047103 (2.27-14.9 MeV), the only 44Ca set; 2.56-5.12 MeV bin 3.3 +- 1.0 % (envelope 4.3 %), 5.12-10.2 1.0 %: the walk reaches the data start, raised to the first edge-trimmed average 2.94 MeV): written from E_low / 2 = 1.47 MeV (one factor-2 bin below), used by default from E_low)"]
+            "reasons": ["low-energy default limit 2.94 MeV (E_low = 2.94 MeV (f = 0.05, X = 5%; Foster 10047103 (2.27-14.9 MeV), the only 44Ca set; 2.56-5.12 MeV bin 3.3 +- 1.0 % (envelope 4.3 %), 5.12-10.2 1.0 %: the walk reaches the data start, raised to the first edge-trimmed average 2.94 MeV): written from E_low / 2 = 1.47 MeV (one factor-2 bin below), used by default from E_low (evidence/e_low.md))"]
         },
         "evaluations": ["elm-evaluation v1"],
         "curation": {

@@ -38,7 +38,7 @@
             "fraction_err": null,
             "source": "EXFOR SAMPLE text",
             "other_elements": "",
-            "note": "corrected to pure 120Sn by the authors (Carlson et al., Can. J. Phys. 73, 512 (1995) (paper not obtained): EXFOR C0424001 CORRECTION 'Corrected for ... isotopic impurities'): no composition weights (decisions.AUTHOR_CORRECTED)",
+            "note": "corrected to pure 120Sn by the authors (Carlson et al., Can. J. Phys. 73, 512 (1995) (paper not obtained): EXFOR C0424001 CORRECTION 'Corrected for ... isotopic impurities'): no composition weights",
             "composition_corrected_by_authors": {
                 "quote": "Corrected for ... isotopic impurities",
                 "source": "Carlson et al., Can. J. Phys. 73, 512 (1995) (paper not obtained): EXFOR C0424001 CORRECTION 'Corrected for ... isotopic impurities'",
@@ -62,7 +62,7 @@
         "chain": [
             {"op": "read", "reason": "per-point = DATA-ERR (total)", "source": "integral_set", "args": {"sector": "proton_reaction", "pointer": "", "nucleus": [120, 50], "reaction": "P,NON", "raw": false}},
             {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "2,6", "before": [0.031, 0.026000000000000002]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "2,6", "before": [0.031, 0.026000000000000002]}
         ],
         "evaluations": ["elm-evaluation v1"],
         "curation": {
@@ -121,7 +121,7 @@
             "fraction_err": null,
             "source": "EXFOR C1217001: 'Data corrected for samples impurities' (Ingemarsson-type correction to the pure isotope; enrichment itself not stated): read as isotopic",
             "other_elements": "",
-            "note": "corrected to pure 120Sn by the authors (Dicello & Igo, PR 157, 1001 (1967), p. 1013: '(sigma_R)corr, which is the value of (sigma_R)av corrected for isotope impurities in the targets' (EXFOR C1217001: 'Data corrected for samples impurities')): no composition weights (decisions.AUTHOR_CORRECTED)",
+            "note": "corrected to pure 120Sn by the authors (Dicello & Igo, PR 157, 1001 (1967), p. 1013: '(sigma_R)corr, which is the value of (sigma_R)av corrected for isotope impurities in the targets' (EXFOR C1217001: 'Data corrected for samples impurities')): no composition weights",
             "composition_corrected_by_authors": {
                 "quote": "(sigma_R)corr ... corrected for isotope impurities in the targets",
                 "source": "Dicello & Igo, PR 157, 1001 (1967), p. 1013: '(sigma_R)corr, which is the value of (sigma_R)av corrected for isotope impurities in the targets' (EXFOR C1217001: 'Data corrected for samples impurities')",
@@ -280,7 +280,7 @@
                 "action": "not_reviewed",
                 "source": ""
             },
-            "note": "EXFOR codes 120Sn and states no composition (natural abundance 0.3258); not in decisions.ISOTOPE_CODED: unknown until its paper is read",
+            "note": "EXFOR codes 120Sn and states no composition (natural abundance 0.3258); not yet decided from its paper: unknown until the paper is read",
             "composition_corrected_by_authors": null
         },
         "digitized": false,
@@ -301,7 +301,7 @@
         "curation": {
             "version": 2,
             "status": "excluded",
-            "reasons": ["composition unknown (decision 7)"],
+            "reasons": ["composition unknown: the sample's isotopic composition is not stated, so it cannot be modelled"],
             "core": false,
             "core_reason": null,
             "group": "O0150",
@@ -313,7 +313,7 @@
                 },
                 "energy_band_majority": "10-30"
             },
-            "flags": ["isotope_coded_no_stated_composition: not_reviewed (); docs/S4_ISOTOPE_CODED_REPORT.md"]
+            "flags": ["isotope_coded_no_stated_composition: not_reviewed (); evidence/composition.md"]
         }
     },
     {

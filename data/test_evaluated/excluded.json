@@ -1,0 +1,48 @@
+{
+ "corpus": "test_evaluated",
+ "sectors": {
+  "neutron_ay": {
+   "read": 8,
+   "written": 8,
+   "excluded_count": 0,
+   "excluded": []
+  },
+  "neutron_elastic": {
+   "read": 196,
+   "written": 192,
+   "excluded_count": 4,
+   "excluded": [
+    {"subentry": "14662004", "entry": "14662", "target": "Sn-124", "projectile": "neutron", "quantity": "dXS/dA", "energy": 11.0, "category": "dropped-in-cleaning", "spec_row": {"subentry": "14662004", "target": "124Sn", "projectile": "neutron", "energy": 11.0}, "chain": [{"op": "read", "args": {"entry": "14662", "quantity": "dXS/dA", "reaction": {"target": [124, 50], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "subentry": "14662004", "E": 11.0, "rank": 0}}, {"op": "exclude", "reason": "dropped as inconsistent: Pruitt, thesis (2019), 124Sn(n,n) 11 MeV lies 1.4-2.5x above Rapaport et al. (10817010) at the same energy and 1.57x KD03 (median), while Pruitt's own 17 MeV set (14662005) agrees with KD03 (0.95); neither TALYS compound elastic (0.003 mb) nor the 2+ inelastic (2-5 mb/sr vs a 12-110 mb/sr excess) accounts for it; 10 % errors on both sets leave chi2 46/16", "register": "decisions.DROP_INCONSISTENT", "key": "14662004"}]},
+    {"subentry": "22987005", "entry": "22987", "target": "Fe-56", "projectile": "neutron", "quantity": "dXS/dA", "energy": 96.0, "category": "dropped-in-cleaning", "spec_row": {"subentry": "22987005", "target": "56Fe", "projectile": "neutron", "energy": 96.0}, "chain": [{"op": "read", "args": {"entry": "22987", "quantity": "dXS/dA", "reaction": {"target": [56, 26], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "subentry": "22987005", "E": 96.0, "rank": 0}}, {"op": "exclude", "stage": "convert", "reason": "only 1 scattering angle(s); too sparse to constrain an optical potential"}]},
+    {"subentry": "22987007", "entry": "22987", "target": "Pb-208", "projectile": "neutron", "quantity": "dXS/dA", "energy": 96.0, "category": "dropped-in-cleaning", "spec_row": {"subentry": "22987007", "target": "208Pb", "projectile": "neutron", "energy": 96.0}, "chain": [{"op": "read", "args": {"entry": "22987", "quantity": "dXS/dA", "reaction": {"target": [208, 82], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "subentry": "22987007", "E": 96.0, "rank": 0}}, {"op": "exclude", "stage": "convert", "reason": "only 1 scattering angle(s); too sparse to constrain an optical potential"}]},
+    {"subentry": "31687002", "entry": "31687", "target": "Pb-0", "projectile": "neutron", "quantity": "dXS/dA", "energy": 2.9, "category": "dropped-in-cleaning", "spec_row": {"subentry": "31687002", "target": "natPb", "projectile": "neutron", "energy": 2.9}, "chain": [{"op": "read", "args": {"entry": "31687", "quantity": "dXS/dA", "reaction": {"target": [0, 82], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "subentry": "31687002", "E": 2.9, "rank": 0}}, {"op": "exclude", "stage": "convert", "reason": "only 2 scattering angle(s); too sparse to constrain an optical potential"}]}
+   ]
+  },
+  "neutron_total": {
+   "read": 28,
+   "written": 28,
+   "excluded_count": 0,
+   "excluded": []
+  },
+  "proton_ay": {
+   "read": 14,
+   "written": 14,
+   "excluded_count": 0,
+   "excluded": []
+  },
+  "proton_elastic": {
+   "read": 12,
+   "written": 11,
+   "excluded_count": 1,
+   "excluded": [
+    {"subentry": "O2165003", "entry": "O2165", "target": "Zn-64", "projectile": "proton", "energy": 24.0, "category": "x4i3-parse-failure", "spec_row": {"subentry": "O2165003", "target": "64Zn", "projectile": "proton", "energy": 24.0}, "chain": [{"op": "exclude", "stage": "read", "reason": "parse failed: Error while parsing O2165003: Expected only one DATA column, found 0"}]}
+   ]
+  },
+  "proton_reaction": {
+   "read": 4,
+   "written": 4,
+   "excluded_count": 0,
+   "excluded": []
+  }
+ }
+}

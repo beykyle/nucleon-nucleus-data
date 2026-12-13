@@ -108,7 +108,7 @@
         "chain": [
             {"op": "read", "reason": "per-point = DATA-ERR (total)", "source": "integral_set", "args": {"sector": "proton_reaction", "pointer": "", "nucleus": [24, 12], "reaction": "P,NON", "raw": false}},
             {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "1-6", "before": [0.013000000000000001, 0.011, 0.011, 0.011, 0.01, 0.01]},
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "1-6", "before": [0.013000000000000001, 0.011, 0.011, 0.011, 0.01, 0.01]},
             {"op": "add_model", "reason": "reaction (OM) = measured nonelastic + TALYS compound elastic", "values": [0.00259275, 6.924890000000001e-05, 5.46669e-06, 5.17503e-07, 5.49203e-08, 6.16394e-09, 1.67829e-09], "sign": 1.0, "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.017, 0.015460000000000002, 0.01448, 0.013460000000000001, 0.0129, 0.01236, 0.01202]}
         ],
         "evaluations": [

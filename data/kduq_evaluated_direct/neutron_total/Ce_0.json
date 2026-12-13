@@ -19,7 +19,7 @@
         "notes": ["derived from the kduq corpus", "copied unchanged from kduq_evaluated: no compound-elastic correction (sigma_tot already contains compound elastic; analysing powers as in ELM; scripts/talys_compound.py)"],
         "chain": [
             {"op": "read", "args": {"quantity": "XS", "reaction": {"target": [0, 58], "projectile": [1, 0], "process": "tot"}, "settings": {"elastic_only": false, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
-            {"op": "drop", "removed": "1-73,75-116,118-147,149-169,171-187,189-201,203-213,215-223,225-232,234-240,242-246,248-252", "rule": "downsample to 1 per MeV"},
+            {"op": "drop", "reason": "the corpus reproduces its source tables, which give neutron total cross sections at about one point per MeV: the points nearest an even grid over the set's range are kept", "removed": "1-73,75-116,118-147,149-169,171-187,189-201,203-213,215-223,225-232,234-240,242-246,248-252", "kind": "downsample", "limit": 1.0},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
@@ -91,7 +91,7 @@
         "chain": [
             {"op": "read", "args": {"quantity": "XS", "reaction": {"target": [0, 58], "projectile": [1, 0], "process": "tot"}, "settings": {"elastic_only": false, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "window", "reason": "the tabulated energy range", "lo": 0.9629999999999999, "hi": 1.063, "removed": "6-100"},
-            {"op": "drop", "removed": "1-4", "rule": "downsample to 1 per MeV"},
+            {"op": "drop", "reason": "the corpus reproduces its source tables, which give neutron total cross sections at about one point per MeV: the points nearest an even grid over the set's range are kept", "removed": "1-4", "kind": "downsample", "limit": 1.0},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     }

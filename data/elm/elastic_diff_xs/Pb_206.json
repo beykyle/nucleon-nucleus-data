@@ -129,7 +129,7 @@
         "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS, private comm. Day) no frame statement. Cosines 0.93784 -> 20.31,30.41,40.50,...,90.52 deg: offset from round lab grows ~sin(theta) but 2-3x larger than the Pb kinematic shift, so neither lab nor a correct CM conversion. [EXFOR text]",
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [206, 82], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-33", "before": [0.008674, 0.008532000000000001, 0.007282, 0.007403999999999999, 0.006246000000000001, 0.006259, 0.0063739999999999995, 0.00618, 0.0062050000000000004, 0.00588, 0.005104, 0.00521, 0.004289, 0.0043560000000000005, 0.0038430000000000005, 0.0038360000000000004, 0.0034920000000000003, 0.0036360000000000003, 0.003538, 0.003558, 0.003543, 0.0034920000000000003, 0.0035110000000000002, 0.0035610000000000004, 0.003727, 0.0037280000000000004, 0.0037789999999999994, 0.003725, 0.003921, 0.003944, 0.003923, 0.003976, 0.00418, 0.004201]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-33", "before": [0.008674, 0.008532000000000001, 0.007282, 0.007403999999999999, 0.006246000000000001, 0.006259, 0.0063739999999999995, 0.00618, 0.0062050000000000004, 0.00588, 0.005104, 0.00521, 0.004289, 0.0043560000000000005, 0.0038430000000000005, 0.0038360000000000004, 0.0034920000000000003, 0.0036360000000000003, 0.003538, 0.003558, 0.003543, 0.0034920000000000003, 0.0035110000000000002, 0.0035610000000000004, 0.003727, 0.0037280000000000004, 0.0037789999999999994, 0.003725, 0.003921, 0.003944, 0.003923, 0.003976, 0.00418, 0.004201]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -138,7 +138,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 1.28 MeV (decisions.E_LOW_TABLE, E_low 1.28 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+                "excluded: neutron elastic below the target's sigma_tot E_low = 1.28 MeV (the 5 %-of-E averaging limit, evidence/e_low.md). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
             ],
             "core": false,
             "core_reason": null,
@@ -220,7 +220,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 1.28 MeV (decisions.E_LOW_TABLE, E_low 1.28 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+                "excluded: neutron elastic below the target's sigma_tot E_low = 1.28 MeV (the 5 %-of-E averaging limit, evidence/e_low.md). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
             ],
             "core": false,
             "core_reason": null,
@@ -314,7 +314,7 @@
         "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS, private comm. Day) no frame statement. Cosines 0.93784 -> 20.31,30.41,40.50,...,90.52 deg: offset from round lab grows ~sin(theta) but 2-3x larger than the Pb kinematic shift, so neither lab nor a correct CM conversion. [EXFOR text]",
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [206, 82], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-15", "before": [0.0114, 0.0086, 0.005798, 0.00368, 0.0023769999999999998, 0.002034, 0.002247, 0.0027600000000000003, 0.002811, 0.003237, 0.003331, 0.0031090000000000002, 0.002696, 0.002349, 0.002227, 0.0022080000000000003]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-15", "before": [0.0114, 0.0086, 0.005798, 0.00368, 0.0023769999999999998, 0.002034, 0.002247, 0.0027600000000000003, 0.002811, 0.003237, 0.003331, 0.0031090000000000002, 0.002696, 0.002349, 0.002227, 0.0022080000000000003]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -323,7 +323,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 1.28 MeV (decisions.E_LOW_TABLE, E_low 1.28 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+                "excluded: neutron elastic below the target's sigma_tot E_low = 1.28 MeV (the 5 %-of-E averaging limit, evidence/e_low.md). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
             ],
             "core": false,
             "core_reason": null,
@@ -435,7 +435,7 @@
         "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS, private comm. Day) no frame statement. Cosines 0.93784 -> 20.31,30.41,40.50,...,90.52 deg: offset from round lab grows ~sin(theta) but 2-3x larger than the Pb kinematic shift, so neither lab nor a correct CM conversion. [EXFOR text]",
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [206, 82], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-21", "before": [0.02598, 0.02052, 0.01489, 0.010010000000000002, 0.006373, 0.006306000000000001, 0.00404, 0.002148, 0.0008100000000000001, 0.001007, 0.001323, 0.0015580000000000001, 0.002117, 0.002087, 0.0023669999999999997, 0.0024690000000000003, 0.0018530000000000003, 0.00111, 0.000803, 0.0006420000000000001, 0.001144, 0.001696]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-21", "before": [0.02598, 0.02052, 0.01489, 0.010010000000000002, 0.006373, 0.006306000000000001, 0.00404, 0.002148, 0.0008100000000000001, 0.001007, 0.001323, 0.0015580000000000001, 0.002117, 0.002087, 0.0023669999999999997, 0.0024690000000000003, 0.0018530000000000003, 0.00111, 0.000803, 0.0006420000000000001, 0.001144, 0.001696]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -538,7 +538,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [206, 82], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 2.53, "target": [206, 82], "projectile": [1, 0], "values": true},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "2,8-9", "before": [0.031095288587730766, 0.002140928358208719, 0.003058971454179164]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "2,8-9", "before": [0.031095288587730766, 0.002140928358208719, 0.003058971454179164]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -627,7 +627,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [206, 82], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 4.21, "target": [206, 82], "projectile": [1, 0], "values": true},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-1", "before": [0.03963274659472801, 0.024788389494719926]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-1", "before": [0.03963274659472801, 0.024788389494719926]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -849,7 +849,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [206, 82], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 8.0, "target": [206, 82], "projectile": [1, 0], "values": true},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "2,4", "before": [0.008521959933820697, 0.004797251033655599]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "2,4", "before": [0.008521959933820697, 0.004797251033655599]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -1359,7 +1359,7 @@
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [206, 82], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-3", "before": [0.05416, 0.04691, 0.03456, 0.02549]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-3", "before": [0.05416, 0.04691, 0.03456, 0.02549]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -1491,7 +1491,7 @@
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 35.0, "target": [206, 82], "projectile": [1, 1], "values": true},
             {"op": "ratio", "E": 35.0, "target": [206, 82], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-26", "before": [0.0011156866065617152, 0.001124779317377639, 0.010119804470851666, 0.0006893402088473374, 0.00121610473187823, 0.00035383936166232877, 0.00037623630678266487, 0.00030824623487828525, 0.00038720794174867116, 0.0004843408707052467, 0.00043753213656679365, 0.0005015287061962996, 0.00041310296473757497, 0.0003191940155412922, 0.00037119297524833804, 0.0004731330354253381, 0.0003259748392792318, 0.0006274506463299359, 0.00034167949002613003, 0.00032121530721059596, 0.0005006720582402363, 0.0005427909091042743, 0.0005429758964399986, 0.0004802625680849411, 0.0003143050886462961, 0.0005378695299866301, 0.0006908968199261503]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-26", "before": [0.0011156866065617152, 0.001124779317377639, 0.010119804470851666, 0.0006893402088473374, 0.00121610473187823, 0.00035383936166232877, 0.00037623630678266487, 0.00030824623487828525, 0.00038720794174867116, 0.0004843408707052467, 0.00043753213656679365, 0.0005015287061962996, 0.00041310296473757497, 0.0003191940155412922, 0.00037119297524833804, 0.0004731330354253381, 0.0003259748392792318, 0.0006274506463299359, 0.00034167949002613003, 0.00032121530721059596, 0.0005006720582402363, 0.0005427909091042743, 0.0005429758964399986, 0.0004802625680849411, 0.0003143050886462961, 0.0005378695299866301, 0.0006908968199261503]}
         ],
         "evaluations": [
             "elm-evaluation v1"

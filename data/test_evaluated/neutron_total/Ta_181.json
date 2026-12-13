@@ -20,7 +20,7 @@
         "chain": [
             {"op": "read", "args": {"quantity": "XS", "reaction": {"target": [181, 73], "projectile": [1, 0], "process": "tot"}, "settings": {"elastic_only": false, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "window", "reason": "the tabulated energy range", "lo": 0.4, "hi": 24.72, "removed": "6217-6222"},
-            {"op": "drop", "removed": "1-3337,3339-4236,4238-4700,4702-4993,4995-5201,5203-5358,5360-5481,5483-5582,5584-5666,5668-5738,5740-5800,5802-5854,5856-5902,5904-5945,5947-5984,5986-6018,6020-6050,6052-6080,6082-6107,6109-6131,6133-6155,6157-6176,6178-6196,6198-6215", "rule": "downsample to 1 per MeV"},
+            {"op": "drop", "reason": "the corpus reproduces its source tables, which give neutron total cross sections at about one point per MeV: the points nearest an even grid over the set's range are kept", "removed": "1-3337,3339-4236,4238-4700,4702-4993,4995-5201,5203-5358,5360-5481,5483-5582,5584-5666,5668-5738,5740-5800,5802-5854,5856-5902,5904-5945,5947-5984,5986-6018,6020-6050,6052-6080,6082-6107,6109-6131,6133-6155,6157-6176,6178-6196,6198-6215", "kind": "downsample", "limit": 1.0},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     },
@@ -45,7 +45,7 @@
         "chain": [
             {"op": "read", "args": {"quantity": "XS", "reaction": {"target": [181, 73], "projectile": [1, 0], "process": "tot"}, "settings": {"elastic_only": false, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "window", "reason": "the tabulated energy range", "lo": 0.4, "hi": 24.72, "removed": "6217-6222"},
-            {"op": "drop", "removed": "1-3337,3339-4236,4238-4700,4702-4993,4995-5201,5203-5358,5360-5481,5483-5582,5584-5666,5668-5738,5740-5800,5802-5854,5856-5902,5904-5945,5947-5984,5986-6018,6020-6050,6052-6080,6082-6107,6109-6131,6133-6155,6157-6176,6178-6196,6198-6215", "rule": "downsample to 1 per MeV"},
+            {"op": "drop", "reason": "the corpus reproduces its source tables, which give neutron total cross sections at about one point per MeV: the points nearest an even grid over the set's range are kept", "removed": "1-3337,3339-4236,4238-4700,4702-4993,4995-5201,5203-5358,5360-5481,5483-5582,5584-5666,5668-5738,5740-5800,5802-5854,5856-5902,5904-5945,5947-5984,5986-6018,6020-6050,6052-6080,6082-6107,6109-6131,6133-6155,6157-6176,6178-6196,6198-6215", "kind": "downsample", "limit": 1.0},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     }

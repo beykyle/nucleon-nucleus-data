@@ -57,7 +57,7 @@
         "chain": [
             {"op": "read", "reason": "per-point = ERR-S", "source": "integral_set", "args": {"sector": "proton_reaction", "pointer": "", "nucleus": [208, 82], "reaction": "P,NON", "raw": false}},
             {"op": "norm", "reason": "author: Auce et al., PRC 71, 064606 (2005): ERR-SYS 4 % (208Pb)", "to": 0.04},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "5", "before": [0.03]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "5", "before": [0.03]}
         ],
         "evaluations": ["elm-evaluation v1"],
         "curation": {
@@ -194,7 +194,7 @@
                 "action": "not_reviewed",
                 "source": ""
             },
-            "note": "EXFOR codes 208Pb and states no composition (natural abundance 0.524); not in decisions.ISOTOPE_CODED: unknown until its paper is read",
+            "note": "EXFOR codes 208Pb and states no composition (natural abundance 0.524); not yet decided from its paper: unknown until the paper is read",
             "composition_corrected_by_authors": null
         },
         "digitized": false,
@@ -215,7 +215,7 @@
         "curation": {
             "version": 2,
             "status": "excluded",
-            "reasons": ["composition unknown (decision 7)"],
+            "reasons": ["composition unknown: the sample's isotopic composition is not stated, so it cannot be modelled"],
             "core": false,
             "core_reason": null,
             "group": "O0150",
@@ -227,7 +227,7 @@
                 },
                 "energy_band_majority": "10-30"
             },
-            "flags": ["isotope_coded_no_stated_composition: not_reviewed (); docs/S4_ISOTOPE_CODED_REPORT.md"]
+            "flags": ["isotope_coded_no_stated_composition: not_reviewed (); evidence/composition.md"]
         }
     },
     {
@@ -285,7 +285,7 @@
             {"op": "read", "reason": "per-point = DATA-ERR (total)", "source": "integral_set", "args": {"sector": "proton_reaction", "pointer": "", "nucleus": [208, 82], "reaction": "P,NON", "raw": false}},
             {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
             {"op": "sort", "order": "8-0"},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "4-5,7", "before": [0.038, 0.037, 0.037]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "4-5,7", "before": [0.038, 0.037, 0.037]}
         ],
         "evaluations": ["elm-evaluation v1"],
         "curation": {

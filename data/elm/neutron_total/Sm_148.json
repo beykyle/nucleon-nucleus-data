@@ -86,7 +86,7 @@
         "chain": [
             {"op": "read", "reason": "per-point = ERR-S", "source": "integral_set", "args": {"sector": "neutron_total", "pointer": "", "nucleus": [148, 62], "reaction": "N,TOT", "raw": false}},
             {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-26", "before": [0.043, 0.041, 0.037, 0.034, 0.033, 0.031, 0.037, 0.039, 0.04, 0.035, 0.049, 0.049, 0.038, 0.051, 0.035, 0.05, 0.035, 0.05, 0.029, 0.037, 0.034, 0.035, 0.036, 0.04, 0.05, 0.048, 0.049]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-26", "before": [0.043, 0.041, 0.037, 0.034, 0.033, 0.031, 0.037, 0.039, 0.04, 0.035, 0.049, 0.049, 0.038, 0.051, 0.035, 0.05, 0.035, 0.05, 0.029, 0.037, 0.034, 0.035, 0.036, 0.04, 0.05, 0.048, 0.049]}
         ],
         "evaluations": ["elm-evaluation v1"],
         "curation": {
@@ -142,14 +142,14 @@
             "other_elements": "compound or chemical sample ('oxide' in EXFOR SAMPLE); the other elements' contribution as subtracted by the authors",
             "isotope_coded": {
                 "action": "exclude",
-                "source": "Dyumin 1973 (148Sm, natural abundance 11.25 %): same entry and SAMPLE text as 40302009, oxides converted to fluorides, no enrichment stated (Kyle 12-11: reviewed exclusion)"
+                "source": "Dyumin 1973 (148Sm, natural abundance 11.25 %): same entry and SAMPLE text as 40302009, oxides converted to fluorides, no enrichment stated"
             },
             "kind": "unknown",
             "isotopes": [
                 [148, 62, null]
             ],
-            "source": "Dyumin 1973 (148Sm, natural abundance 11.25 %): same entry and SAMPLE text as 40302009, oxides converted to fluorides, no enrichment stated (Kyle 12-11: reviewed exclusion)",
-            "note": "isotope-coded, composition not established (exclude): Dyumin 1973 (148Sm, natural abundance 11.25 %): same entry and SAMPLE text as 40302009, oxides converted to fluorides, no enrichment stated (Kyle 12-11: reviewed exclusion)",
+            "source": "Dyumin 1973 (148Sm, natural abundance 11.25 %): same entry and SAMPLE text as 40302009, oxides converted to fluorides, no enrichment stated",
+            "note": "isotope-coded, composition not established (exclude): Dyumin 1973 (148Sm, natural abundance 11.25 %): same entry and SAMPLE text as 40302009, oxides converted to fluorides, no enrichment stated",
             "composition_corrected_by_authors": null
         },
         "digitized": false,
@@ -184,13 +184,13 @@
         "chain": [
             {"op": "read", "reason": "per-point = DATA-ERR (total)", "source": "integral_set", "args": {"sector": "neutron_total", "pointer": "", "nucleus": [148, 62], "reaction": "N,TOT", "raw": false}},
             {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0", "before": [0.04]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0", "before": [0.04]}
         ],
         "evaluations": ["elm-evaluation v1"],
         "curation": {
             "version": 2,
             "status": "excluded",
-            "reasons": ["composition unknown (decision 7)"],
+            "reasons": ["composition unknown: the sample's isotopic composition is not stated, so it cannot be modelled"],
             "core": false,
             "core_reason": null,
             "group": "40302",
@@ -202,7 +202,7 @@
                 },
                 "energy_band_majority": "10-30"
             },
-            "flags": ["isotope_coded_no_stated_composition: exclude (Dyumin 1973 (148Sm, natural abundance 11.25 %): same entry and SAMPLE text as 40302009, oxides converted to fluorides, no enrichment stated (Kyle 12-11: reviewed exclusion)); docs/S4_ISOTOPE_CODED_REPORT.md"]
+            "flags": ["isotope_coded_no_stated_composition: exclude (Dyumin 1973 (148Sm, natural abundance 11.25 %): same entry and SAMPLE text as 40302009, oxides converted to fluorides, no enrichment stated); evidence/composition.md"]
         }
     }
 ]

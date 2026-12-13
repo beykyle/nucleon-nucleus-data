@@ -73,7 +73,7 @@
                 "guard_MeV": 0.12,
                 "default_use_from_MeV": 3.0,
                 "default_use_reason": "no usable low-energy average at f = 0.05 (Koehler 13742 ends at 0.17 MeV): written from the I <= 0.3 E guard 0.12 MeV, used by default from the smooth region 3 MeV",
-                "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
+                "source": "5 %-of-E averages of the dense sigma_tot sets, from a build with every point written to the 10 keV floor (f = 0.05, k = 5, X = 5 %); read +-1 factor-2 bin; per target: evidence/e_low.md"
             }
         },
         "sample_thickness": {
@@ -86,7 +86,7 @@
             {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
             {"op": "window", "reason": "no usable low-energy average at f = 0.05 (Koehler 13742 ends at 0.17 MeV): written from the I <= 0.3 E guard 0.12 MeV, used by default from the smooth region 3 MeV", "lo": 0.12, "removed": "203-4841"},
             {"op": "sort", "order": "202-0"},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "7-8,10-12", "before": [0.71364, 0.83728, 0.92333, 0.77512, 0.63634]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "7-8,10-12", "before": [0.71364, 0.83728, 0.92333, 0.77512, 0.63634]}
         ],
         "selection": {
             "default_use_e_range_MeV": [3.0, null]
@@ -95,7 +95,7 @@
         "curation": {
             "version": 2,
             "status": "excluded",
-            "reasons": ["88Sr Koehler 2000 (ORELA): ends at 0.171 MeV, in resolved resonances (D0 = 23.7 keV: I = 0.05 E covers 5 D0 only above ~2.4 MeV); no usable average (averaging REPORT, E_low none). 88Sr is served by the natural Sr sets (Sr_0, 82.6 % 88Sr) with composition weights (G)", "low-energy default limit 3 MeV (no usable low-energy average at f = 0.05 (Koehler 13742 ends at 0.17 MeV): written from the I <= 0.3 E guard 0.12 MeV, used by default from the smooth region 3 MeV)"],
+            "reasons": ["88Sr Koehler 2000 (ORELA): ends at 0.171 MeV, in resolved resonances (D0 = 23.7 keV: I = 0.05 E covers 5 D0 only above ~2.4 MeV); no usable 5 %-of-E average. 88Sr is served by the natural Sr sets (Sr_0, 82.6 % 88Sr) with composition weights", "low-energy default limit 3 MeV (no usable low-energy average at f = 0.05 (Koehler 13742 ends at 0.17 MeV): written from the I <= 0.3 E guard 0.12 MeV, used by default from the smooth region 3 MeV)"],
             "core": false,
             "core_reason": null,
             "group": "13742",
