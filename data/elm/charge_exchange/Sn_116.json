@@ -61,7 +61,7 @@
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [116, 50], "projectile": [1, 1], "product": [1, 0], "residual": [116, 51]}, "settings": {"Einc_range": [5.0, 200.0], "Ex_range": [8.07419, 8.674190000000001], "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-3", "before": [9.5e-05, 8.5e-05, 5.5e-05, 4.1e-05]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-3", "before": [9.5e-05, 8.5e-05, 5.5e-05, 4.1e-05]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -195,7 +195,7 @@
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [116, 50], "projectile": [1, 1], "product": [1, 0], "residual": [116, 51]}, "settings": {"Einc_range": [5.0, 200.0], "parsing_kwargs": {"statistical_err_labels": ["+ERR-T", "-ERR-T"], "statistical_err_treatment": "sum", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0,5", "before": [0.00010494000000000001, 1.5209999999999998e-05]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0,5", "before": [0.00010494000000000001, 1.5209999999999998e-05]}
         ],
         "evaluations": [
             "elm-evaluation v1"

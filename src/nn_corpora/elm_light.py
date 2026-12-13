@@ -8,7 +8,7 @@ compound elastic (``scripts/talys_compound.py``). Targets, natural-target mappin
 
 Origin: ``elm/elm_light/curate_light.py`` (2026-09-24), a curation for the old elm_light calibration that used this
 package as a library, 10-100 MeV, elastic and (p,n) only. Its manual drops and (p,n) exclusions are ported unchanged;
-the energy range, sectors and natural-target handling follow the ELM corpus. See docs/ELM_LIGHT_DATA.md.
+the energy range, sectors and natural-target handling follow the ELM corpus. Methods: docs/METHODS.md.
 
 Entry point: ``scripts/curate_elm_light.py``.
 """
@@ -20,6 +20,7 @@ from collections import defaultdict
 import numpy as np
 
 from . import composition, elm, elm_curate, errors, serialize, spec, x4text
+from . import exclusions as _exclusions
 
 CORPUS = "elm_light"
 
@@ -85,7 +86,7 @@ MANUAL_DROPS: dict[str, str] = {
     "O2096002": "Greenlees & Souch, PPS A 69, 686 (1956), Mg(p,p) 9.63 MeV coded as 24Mg: a 'piece of pure Mg foil', "
                 "i.e. natural Mg (79 % 24Mg, excluded); digitised from a figure (CAJAD), ~300x below Rutherford at 7 deg",
     "13946002": "Osborne, Brady & Romero, PRC 70, 054613 (2004), 12C 65-185 MeV: resolution 2.5-4.5 MeV does not resolve "
-                "the 4.44 MeV 2+; its contribution estimated with DWUCK4 (< 1 %; Kyle: no model-corrected inelastic)",
+                "the 4.44 MeV 2+; its contribution estimated with DWUCK4 (< 1 %); a model-corrected inelastic is not used",
     "20240003": "Deconninck & Meulders, PRC 1, 1326 (1970), 12C 17-20 MeV: 3.5 ns over 2 m (about 3-4 MeV at 20 MeV); "
                 "elastic and the 4.44 MeV state separated only by a two-Gaussian fit",
     "20240004": "Deconninck & Meulders, PRC 1, 1326 (1970), 12C: as 20240003",
@@ -188,12 +189,9 @@ MANUAL_RECORD_DROPS: dict[tuple[str, float], str] = {
 }
 
 #: (subentry, energy MeV) -> reason: records whose uncertainties rest, at some or all points, only on the EXFOR
-#: compilers' data-point reader (digitisation) error. ELM resolved such records paper by paper (docs/AUTHOR_UNCERTAINTIES.md);
-#: the light-target papers were not available, so these were dropped (Kyle, 2026-11-10). 2026-11-11: twelve papers
-#: (Kyle) restored O1242, O1367 and F0996 (author_errors.PER_PAPER) and confirmed the drops of O0486, F0471, O0480011/012
-#: and O0551 (no author error, or a duplicate; reasons below; Kyle: drop those without one). Restore a record by
-#: supplying its author uncertainty in author_errors.py and removing it here (docs/ELM_LIGHT_DATA.md section 4 lists the
-#: papers). Generated from author_errors.audit_record over the curated sectors, 2026-11-10.
+#: compilers' data-point reader (digitisation) error, with no author uncertainty found in the paper (or the paper
+#: unavailable), or a duplicate. Restore a record by supplying its author uncertainty in author_errors.py and removing
+#: it here. Generated from author_errors.audit_record over the curated sectors.
 #: Not here: D0498002 (Daehnick, 16O(p,p)), whose DATA-ERR is the authors' random uncertainty; the reader detector
 #: (x4text.READER) matched "angular readings" in its ERR-ANALYS text (data review, 2026-11-10).
 READER_ONLY_DROPS: dict[tuple[str, float], str] = {
@@ -287,14 +285,14 @@ READER_ONLY_DROPS: dict[tuple[str, float], str] = {
     ("F0256003", 35.0): "C_12 p elastic_diff_xs: 34 of 34 points carry only the EXFOR reader (digitisation) error",
     ("F0256004", 35.0): "Mg_24 p elastic_diff_xs: 30 of 30 points carry only the EXFOR reader (digitisation) error",
     ("F0256005", 35.0): "Si_28 p elastic_diff_xs: 25 of 25 points carry only the EXFOR reader (digitisation) error",
-    ("F0471003", 19.9): "no author error in the paper (checked 2026-11-11): Girod et al., J. Phys. 31 (1970) 125: no error stated; normalised to Dickens et al.",
-    ("F0471003", 21.2): "no author error in the paper (checked 2026-11-11): Girod et al., J. Phys. 31 (1970) 125: no error stated; normalised to Dickens et al.",
-    ("F0471003", 22.65): "no author error in the paper (checked 2026-11-11): Girod et al., J. Phys. 31 (1970) 125: no error stated; normalised to Dickens et al.",
-    ("F0471003", 24.1): "duplicate (paper checked 2026-11-11): Girod et al., J. Phys. 31 (1970) 125: 24.1 MeV is not among their measured energies (p.129): Dickens et al.'s data replotted",
-    ("F0471003", 24.4): "no author error in the paper (checked 2026-11-11): Girod et al., J. Phys. 31 (1970) 125: no error stated; normalised to Dickens et al.",
-    ("F0471003", 26.1): "duplicate (paper checked 2026-11-11): Girod et al., J. Phys. 31 (1970) 125: 26.1 MeV is not among their measured energies (p.129): Dickens et al.'s data replotted",
-    ("F0471003", 27.0): "no author error in the paper (checked 2026-11-11): Girod et al., J. Phys. 31 (1970) 125: no error stated; normalised to Dickens et al.",
-    ("F0471003", 28.85): "no author error in the paper (checked 2026-11-11): Girod et al., J. Phys. 31 (1970) 125: no error stated; normalised to Dickens et al.",
+    ("F0471003", 19.9): "no author error in the paper: Girod et al., J. Phys. 31 (1970) 125: no error stated; normalised to Dickens et al.",
+    ("F0471003", 21.2): "no author error in the paper: Girod et al., J. Phys. 31 (1970) 125: no error stated; normalised to Dickens et al.",
+    ("F0471003", 22.65): "no author error in the paper: Girod et al., J. Phys. 31 (1970) 125: no error stated; normalised to Dickens et al.",
+    ("F0471003", 24.1): "duplicate: Girod et al., J. Phys. 31 (1970) 125: 24.1 MeV is not among their measured energies (p.129): Dickens et al.'s data replotted",
+    ("F0471003", 24.4): "no author error in the paper: Girod et al., J. Phys. 31 (1970) 125: no error stated; normalised to Dickens et al.",
+    ("F0471003", 26.1): "duplicate: Girod et al., J. Phys. 31 (1970) 125: 26.1 MeV is not among their measured energies (p.129): Dickens et al.'s data replotted",
+    ("F0471003", 27.0): "no author error in the paper: Girod et al., J. Phys. 31 (1970) 125: no error stated; normalised to Dickens et al.",
+    ("F0471003", 28.85): "no author error in the paper: Girod et al., J. Phys. 31 (1970) 125: no error stated; normalised to Dickens et al.",
     ("F0866004", 6.05): "Mg_24 p elastic_diff_xs: 15 of 15 points carry only the EXFOR reader (digitisation) error",
     ("F0866004", 6.1): "Mg_24 p elastic_diff_xs: 15 of 15 points carry only the EXFOR reader (digitisation) error",
     ("F0866004", 6.15): "Mg_24 p elastic_diff_xs: 15 of 15 points carry only the EXFOR reader (digitisation) error",
@@ -345,16 +343,16 @@ READER_ONLY_DROPS: dict[tuple[str, float], str] = {
     ("O0254008", 17.8): "C_12 p elastic_diff_xs: 21 of 21 points carry only the EXFOR reader (digitisation) error",
     ("O0384022", 14.1): "Ar_40 p elastic_diff_xs: 27 of 27 points carry only the EXFOR reader (digitisation) error",
     ("O0384023", 16.9): "Ar_40 p elastic_diff_xs: 25 of 25 points carry only the EXFOR reader (digitisation) error",
-    ("O0480011", 49.4): "duplicate (paper checked 2026-11-11): Clarke et al., NPA 157 (1970) 145: a reading of the optical-model fit figure (Fig. 8); the data are Fannon et al. (forward) and O0480002 (backward, with the authors' errors)",
-    ("O0480012", 49.4): "duplicate (paper checked 2026-11-11): Clarke et al., NPA 157 (1970) 145: a reading of the optical-model fit figure (Fig. 9); the data are Fannon et al. (forward) and O0480005 (backward, with the authors' errors)",
-    ("O0486002", 19.8): "no author error in the paper (checked 2026-11-11): Karban et al., NPA 132 (1969) 548: no error stated beyond 'statistical errors smaller than the points' (Fig. 1)",
-    ("O0486002", 20.4): "no author error in the paper (checked 2026-11-11): Karban et al., NPA 132 (1969) 548: no error stated beyond 'statistical errors smaller than the points' (Fig. 1)",
-    ("O0486002", 20.8): "no author error in the paper (checked 2026-11-11): Karban et al., NPA 132 (1969) 548: no error stated beyond 'statistical errors smaller than the points' (Fig. 1)",
-    ("O0486002", 21.4): "no author error in the paper (checked 2026-11-11): Karban et al., NPA 132 (1969) 548: no error stated beyond 'statistical errors smaller than the points' (Fig. 1)",
-    ("O0486002", 22.1): "no author error in the paper (checked 2026-11-11): Karban et al., NPA 132 (1969) 548: no error stated beyond 'statistical errors smaller than the points' (Fig. 1)",
-    ("O0486002", 24.3): "no author error in the paper (checked 2026-11-11): Karban et al., NPA 132 (1969) 548: no error stated beyond 'statistical errors smaller than the points' (Fig. 1)",
-    ("O0486002", 26.2): "no author error in the paper (checked 2026-11-11): Karban et al., NPA 132 (1969) 548: no error stated beyond 'statistical errors smaller than the points' (Fig. 1)",
-    ("O0486002", 30.5): "no author error in the paper (checked 2026-11-11): Karban et al., NPA 132 (1969) 548: no error stated beyond 'statistical errors smaller than the points' (Fig. 1)",
+    ("O0480011", 49.4): "duplicate: Clarke et al., NPA 157 (1970) 145: a reading of the optical-model fit figure (Fig. 8); the data are Fannon et al. (forward) and O0480002 (backward, with the authors' errors)",
+    ("O0480012", 49.4): "duplicate: Clarke et al., NPA 157 (1970) 145: a reading of the optical-model fit figure (Fig. 9); the data are Fannon et al. (forward) and O0480005 (backward, with the authors' errors)",
+    ("O0486002", 19.8): "no author error in the paper: Karban et al., NPA 132 (1969) 548: no error stated beyond 'statistical errors smaller than the points' (Fig. 1)",
+    ("O0486002", 20.4): "no author error in the paper: Karban et al., NPA 132 (1969) 548: no error stated beyond 'statistical errors smaller than the points' (Fig. 1)",
+    ("O0486002", 20.8): "no author error in the paper: Karban et al., NPA 132 (1969) 548: no error stated beyond 'statistical errors smaller than the points' (Fig. 1)",
+    ("O0486002", 21.4): "no author error in the paper: Karban et al., NPA 132 (1969) 548: no error stated beyond 'statistical errors smaller than the points' (Fig. 1)",
+    ("O0486002", 22.1): "no author error in the paper: Karban et al., NPA 132 (1969) 548: no error stated beyond 'statistical errors smaller than the points' (Fig. 1)",
+    ("O0486002", 24.3): "no author error in the paper: Karban et al., NPA 132 (1969) 548: no error stated beyond 'statistical errors smaller than the points' (Fig. 1)",
+    ("O0486002", 26.2): "no author error in the paper: Karban et al., NPA 132 (1969) 548: no error stated beyond 'statistical errors smaller than the points' (Fig. 1)",
+    ("O0486002", 30.5): "no author error in the paper: Karban et al., NPA 132 (1969) 548: no error stated beyond 'statistical errors smaller than the points' (Fig. 1)",
     ("O0492002", 2.5): "O_16 p elastic_diff_xs: 23 of 23 points carry only the EXFOR reader (digitisation) error",
     ("O0492002", 3.0): "O_16 p elastic_diff_xs: 26 of 26 points carry only the EXFOR reader (digitisation) error",
     ("O0492002", 3.4): "O_16 p elastic_diff_xs: 26 of 26 points carry only the EXFOR reader (digitisation) error",
@@ -367,9 +365,9 @@ READER_ONLY_DROPS: dict[tuple[str, float], str] = {
     ("O0492003", 8.5): "O_16 p elastic_ay: 3 of 14 points carry only the EXFOR reader (digitisation) error",
     ("O0492003", 9.5): "O_16 p elastic_ay: 4 of 11 points carry only the EXFOR reader (digitisation) error",
     ("O0492003", 10.74): "O_16 p elastic_ay: 1 of 11 points carry only the EXFOR reader (digitisation) error",
-    ("O0551002", 30.0): "no author error in the paper (checked 2026-11-11): Rush, Burge & Smith, NPA 166 (1971) 378: no error stated for the elastic cross sections (figures only)",
-    ("O0551002", 50.0): "no author error in the paper (checked 2026-11-11): Rush, Burge & Smith, NPA 166 (1971) 378: no error stated for the elastic cross sections (figures only)",
-    ("O0551005", 50.0): "duplicate (paper checked 2026-11-11): Rush, Burge & Smith, NPA 166 (1971) 378, p.385: Fannon et al.'s 12C 50 MeV data reanalysed, not this experiment's",
+    ("O0551002", 30.0): "no author error in the paper: Rush, Burge & Smith, NPA 166 (1971) 378: no error stated for the elastic cross sections (figures only)",
+    ("O0551002", 50.0): "no author error in the paper: Rush, Burge & Smith, NPA 166 (1971) 378: no error stated for the elastic cross sections (figures only)",
+    ("O0551005", 50.0): "duplicate: Rush, Burge & Smith, NPA 166 (1971) 378, p.385: Fannon et al.'s 12C 50 MeV data reanalysed, not this experiment's",
     ("O0889003", 1.873): "Ar_40 p elastic_diff_xs: 5 of 5 points carry only the EXFOR reader (digitisation) error",
     ("O0889003", 1.874): "Ar_40 p elastic_diff_xs: 8 of 8 points carry only the EXFOR reader (digitisation) error",
     ("O0889003", 1.877): "Ar_40 p elastic_diff_xs: 7 of 7 points carry only the EXFOR reader (digitisation) error",
@@ -457,6 +455,14 @@ def exclude_pn_by_target(pn: dict, result) -> None:
         if multi is None:
             continue
         store = multi.data["dXS/dA"]
+        if entry_id in store.entries:
+            for m in store.entries[entry_id].measurements:
+                result.exclude(m, reason, target=target, projectile="proton", register="elm_light.EXCLUDED_PN_BY_TARGET",
+                               key=str((target, entry_id)))
+        elif entry_id in store.failed_parses:
+            _exclusions.entry_level(result.corpus, result.sector, entry_id, reason, target=target, projectile="proton",
+                                    quantity="dXS/dA", register="elm_light.EXCLUDED_PN_BY_TARGET",
+                                    key=str((target, entry_id)))
         for s in (store.entries, store.failed_parses):
             if entry_id in s:
                 del s[entry_id]
@@ -504,6 +510,8 @@ def drop_pn_not_ias(records, result) -> list:
         key = (p["EXFORAccessionNumber"], p.get("energy"), p.get("ex_energy"))
         if key in PN_NOT_IAS_RECORDS:
             result.excluded.append(f"{key[0]} ({label(r.target)} {key[1]} MeV, Ex {key[2]}): {PN_NOT_IAS_RECORDS[key]}")
+            _exclusions.exclude_payload(result.corpus, result.sector, p, PN_NOT_IAS_RECORDS[key],
+                                        register="elm_light.PN_NOT_IAS_RECORDS", key=str(key))
         else:
             keep.append(r)
     return keep
@@ -552,9 +560,11 @@ def apply_natural_samples(records, result) -> list:
             continue
         ab = _DOMINANT[Z][1]
         if ab < spec.ELM_LIGHT_NATURAL_MIN:
+            why = (f"natural sample (EXFOR SAMPLE), {ab:.1%} {label(r.target)}: below the "
+                   f"{spec.ELM_LIGHT_NATURAL_MIN:.0%} natural-target threshold")
             result.dropped.append(f"{r.payload['EXFORAccessionNumber']} ({label(r.target)} {r.payload.get('energy')}): "
-                                  f"natural sample (EXFOR SAMPLE), {ab:.1%} {label(r.target)}: below the "
-                                  f"{spec.ELM_LIGHT_NATURAL_MIN:.0%} natural-target threshold")
+                                  + why)
+            _exclusions.exclude_payload(result.corpus, result.sector, r.payload, why)
             continue
         r.payload["natural_target"] = True
         r.payload.setdefault("notes", []).append(composition.natural_note(
@@ -570,22 +580,26 @@ def apply_manual_drops(records, result) -> list:
         sub = r.payload["EXFORAccessionNumber"]
         rec_key = next((k for k in MANUAL_RECORD_DROPS
                         if k[0] == sub and "energy" in r.payload and abs(float(r.payload["energy"]) - k[1]) < 1e-6), None)
+        vkey = (sub, r.payload.get("energy"), (r.payload["data"]["y"] or [None])[0])
         if sub in MANUAL_DROPS:
-            result.dropped.append(f"{sub} ({label(r.target)} {r.payload.get('energy')}): {MANUAL_DROPS[sub]}")
+            why, reg, key = MANUAL_DROPS[sub], "MANUAL_DROPS", sub
         elif rec_key is not None:
-            result.dropped.append(f"{sub} ({label(r.target)} {r.payload['energy']}): {MANUAL_RECORD_DROPS[rec_key]}")
-        elif (sub, r.payload.get("energy"), (r.payload["data"]["y"] or [None])[0]) in VALUE_KEYED_DROPS:
-            why = VALUE_KEYED_DROPS[(sub, r.payload.get("energy"), r.payload["data"]["y"][0])]
-            result.dropped.append(f"{sub} ({label(r.target)} {r.payload.get('energy')}): {why}")
+            why, reg, key = MANUAL_RECORD_DROPS[rec_key], "MANUAL_RECORD_DROPS", str(rec_key)
+        elif vkey in VALUE_KEYED_DROPS:
+            why, reg, key = VALUE_KEYED_DROPS[vkey], "VALUE_KEYED_DROPS", str(vkey)
         elif "energy" in r.payload and len(set(np.round(r.payload["data"]["x"], 2))) < MIN_DISTINCT_ANGLES:
-            result.dropped.append(f"{sub} ({label(r.target)} {r.payload['energy']}): only "
-                                  f"{len(set(np.round(r.payload['data']['x'], 2)))} distinct angles")
+            why, reg, key = (f"only {len(set(np.round(r.payload['data']['x'], 2)))} distinct angles (fewer than "
+                             f"{MIN_DISTINCT_ANGLES})"), "", ""
         elif _reader_key(r) is not None:
             key = _reader_key(r)
-            why = READER_ONLY_DROPS.get(key) or BELOW_AUTHOR_DROPS[key]
-            result.dropped.append(f"{sub} ({label(r.target)} {r.payload.get('energy')}): dropped for now: {why}")
+            reg = "READER_ONLY_DROPS" if key in READER_ONLY_DROPS else "BELOW_AUTHOR_DROPS"
+            why, key = READER_ONLY_DROPS.get(key) or BELOW_AUTHOR_DROPS[key], str(key)
         else:
             keep.append(r)
+            continue
+        result.dropped.append(f"{sub} ({label(r.target)} {r.payload.get('energy')}): {why}")
+        _exclusions.exclude_payload(result.corpus, result.sector, r.payload, why, stage="curate",
+                                    register=f"elm_light.{reg}" if reg else "", key=key)
     return keep
 
 
@@ -655,7 +669,7 @@ LAB_FRAME_USE_FLAGGED: dict[str, str] = {}
 for _k in [k for k in LAB_FRAME_EXCLUDED if k.startswith("E0823")]:
     LAB_FRAME_EXCLUDED.pop(_k)
     LAB_FRAME_USE_FLAGGED[_k] = ("no same-energy comparison: 28Si(p,p) 45-60 MeV, lab frame (newly readable with the "
-                                 "x4i3 fix), frame handled; no other 28Si(p,p) set within 3 % in energy (Kyle 12-10)")
+                                 "x4i3 fix), frame handled; no other 28Si(p,p) set within 3 % in energy")
 
 
 def mark_lab_frame_excluded(records) -> None:

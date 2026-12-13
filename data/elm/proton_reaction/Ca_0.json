@@ -64,7 +64,7 @@
         "chain": [
             {"op": "read", "reason": "per-point = ERR-S", "source": "integral_set", "args": {"sector": "proton_reaction", "pointer": "", "nucleus": [40, 20], "reaction": "P,NON", "raw": false}},
             {"op": "norm", "reason": "author: Auce et al., PRC 71, 064606 (2005): ERR-SYS (thickness and uniformity of the targets, 1-4 %) 2 % (40Ca)", "to": 0.02},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "3-5", "before": [0.008, 0.008, 0.007]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "3-5", "before": [0.008, 0.008, 0.007]}
         ],
         "evaluations": ["elm-evaluation v1"],
         "curation": {

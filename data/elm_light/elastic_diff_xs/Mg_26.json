@@ -44,7 +44,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.3, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.026130447099468445, 0.03341364376430713, 0.030558457472305258, 0.035880687583440735, 0.04449831402614625, 0.05739272283513554]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.026130447099468445, 0.03341364376430713, 0.030558457472305258, 0.035880687583440735, 0.04449831402614625, 0.05739272283513554]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -112,7 +112,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.31, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.02520029518007924, 0.030959548256778626, 0.030673569033455507, 0.03601584761128629, 0.04466593604701382, 0.057608917187556744]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.02520029518007924, 0.030959548256778626, 0.030673569033455507, 0.03601584761128629, 0.04466593604701382, 0.057608917187556744]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -180,7 +180,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.32, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.02271391661335687, 0.025896625229247284, 0.026390482135060702, 0.03615126035434766, 0.03586709718307961, 0.04626041261517959]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.02271391661335687, 0.025896625229247284, 0.026390482135060702, 0.03615126035434766, 0.03586709718307961, 0.04626041261517959]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -248,7 +248,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.33, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.019690179763102663, 0.01819566555513235, 0.02207459845578354, 0.02902954064394326, 0.03600169624968739, 0.05804251856707907]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.019690179763102663, 0.01819566555513235, 0.02207459845578354, 0.02902954064394326, 0.03600169624968739, 0.05804251856707907]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -316,7 +316,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.34, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.015083000965375805, 0.013045585830887168, 0.022157282191774076, 0.043707412746407395, 0.06323895555215665, 0.11651985113913667]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.015083000965375805, 0.013045585830887168, 0.022157282191774076, 0.043707412746407395, 0.06323895555215665, 0.11651985113913667]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -384,7 +384,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.35, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-3,5", "before": [0.013051198653150704, 0.010475486560538979, 0.022240119649173936, 0.05849442367661308, 0.15204211558674477]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-3,5", "before": [0.013051198653150704, 0.010475486560538979, 0.022240119649173936, 0.05849442367661308, 0.15204211558674477]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -452,7 +452,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.36, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.013099900472975424, 0.018400509504379266, 0.035716977317286944, 0.08072996431471186, 0.1092209931000784, 0.1643486659877149]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.013099900472975424, 0.018400509504379266, 0.035716977317286944, 0.08072996431471186, 0.1092209931000784, 0.1643486659877149]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -520,7 +520,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.37, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.01683032639468133, 0.023745914009604602, 0.0448125114189704, 0.08839707486864888, 0.10962779872460568, 0.15317788636871132]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.01683032639468133, 0.023745914009604602, 0.0448125114189704, 0.08839707486864888, 0.10962779872460568, 0.15317788636871132]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -588,7 +588,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.38, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.01689289564033642, 0.02648243664717963, 0.049477019466681774, 0.08872570416334846, 0.11003535639806793, 0.14192062890537785]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.01689289564033642, 0.02648243664717963, 0.049477019466681774, 0.08872570416334846, 0.11003535639806793, 0.14192062890537785]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -656,7 +656,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.39, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.018015304110037406, 0.03455491700239755, 0.049660614518417384, 0.08905493984532235, 0.11044366609756898, 0.14244725572095995]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.018015304110037406, 0.03455491700239755, 0.049660614518417384, 0.08905493984532235, 0.11044366609756898, 0.14244725572095995]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -724,7 +724,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.4, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.020209326827997823, 0.03468290164546103, 0.04984454770578436, 0.08193605007144147, 0.1016150004835391, 0.1429748524498872]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.020209326827997823, 0.03468290164546103, 0.04984454770578436, 0.08193605007144147, 0.1016150004835391, 0.1429748524498872]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -792,7 +792,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.41, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.02135162010056312, 0.032133342981564006, 0.045480744562262275, 0.0822389611058354, 0.10199066302621194, 0.1554620373178509]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.02135162010056312, 0.032133342981564006, 0.045480744562262275, 0.0822389611058354, 0.10199066302621194, 0.1554620373178509]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -860,7 +860,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.42, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.021966169118003143, 0.02956425724909818, 0.04108371418328323, 0.07503857085861008, 0.10236701486313624, 0.1680384481179407]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.021966169118003143, 0.02956425724909818, 0.04108371418328323, 0.07503857085861008, 0.10236701486313624, 0.1680384481179407]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -928,7 +928,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.43, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.02204707553890587, 0.026975590150016097, 0.04123503489169185, 0.07531495506403124, 0.10274405597333529, 0.15661041697325712]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.02204707553890587, 0.026975590150016097, 0.04123503489169185, 0.07531495506403124, 0.10274405597333529, 0.15661041697325712]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -996,7 +996,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.44, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.020508998408018706, 0.027074763764969405, 0.04138663222284171, 0.07559184451527985, 0.10312178633582876, 0.14509493790852568]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.020508998408018706, 0.027074763764969405, 0.04138663222284171, 0.07559184451527985, 0.10312178633582876, 0.14509493790852568]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -1064,7 +1064,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.45, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.020042567975205133, 0.02445670650467758, 0.04153850616831105, 0.0758692391969738, 0.10350020592963238, 0.14562738376131082]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.020042567975205133, 0.02445670650467758, 0.04153850616831105, 0.0758692391969738, 0.10350020592963238, 0.14562738376131082]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -1132,7 +1132,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.46, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.019028631139899294, 0.02181892309215457, 0.041690656719682445, 0.08376185300311279, 0.11332288880047939, 0.15834086596283958]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.019028631139899294, 0.02181892309215457, 0.041690656719682445, 0.08376185300311279, 0.11332288880047939, 0.15834086596283958]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -1200,7 +1200,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.47, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.01691555087706234, 0.021898696271559125, 0.04649231540948449, 0.0764255441901963, 0.09478101157024584, 0.14669518464601478]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.01691555087706234, 0.021898696271559125, 0.04649231540948449, 0.0764255441901963, 0.09478101157024584, 0.14669518464601478]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -1268,7 +1268,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.48, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.016429628835733862, 0.02472594098021193, 0.04199578760645427, 0.053693118129680126, 0.07610152719211019, 0.12269211634908686]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.016429628835733862, 0.02472594098021193, 0.04199578760645427, 0.053693118129680126, 0.07610152719211019, 0.12269211634908686]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -1336,7 +1336,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.49, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.017039127194380985, 0.027573346108711944, 0.03278237505279185, 0.04619032195241254, 0.05728405974460288, 0.12313905353288833]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.017039127194380985, 0.027573346108711944, 0.03278237505279185, 0.04619032195241254, 0.05728405974460288, 0.12313905353288833]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -1404,7 +1404,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.5, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.0171010830660274, 0.022138884314163918, 0.028201349877206596, 0.0386318952619848, 0.057492349982267904, 0.1359454786050068]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.0171010830660274, 0.022138884314163918, 0.028201349877206596, 0.0386318952619848, 0.057492349982267904, 0.1359454786050068]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -1472,7 +1472,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.51, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.016609500717865926, 0.019441831921584374, 0.018869137009072185, 0.03877210813272186, 0.05770101609563786, 0.12403535192130366]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.016609500717865926, 0.019441831921584374, 0.018869137009072185, 0.03877210813272186, 0.05770101609563786, 0.12403535192130366]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -1540,7 +1540,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.52, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-4", "before": [0.017780986031773922, 0.016724800039129156, 0.023671871266894382, 0.03891257356486936, 0.05791005807327496]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-4", "before": [0.017780986031773922, 0.016724800039129156, 0.023671871266894382, 0.03891257356486936, 0.05791005807327496]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -1608,7 +1608,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.53, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.018402951910926398, 0.016785281265631575, 0.0237574749096572, 0.0468639498608861, 0.06780605522102597, 0.0874544175214736]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.018402951910926398, 0.016785281265631575, 0.0237574749096572, 0.0468639498608861, 0.06780605522102597, 0.0874544175214736]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -1676,7 +1676,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.54, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.017909702771405155, 0.014038225864636577, 0.019074585747964765, 0.05487196691570698, 0.07777235943412183, 0.13792444510582577]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.017909702771405155, 0.014038225864636577, 0.019074585747964765, 0.05487196691570698, 0.07777235943412183, 0.13792444510582577]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -1744,7 +1744,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.55, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-3,5", "before": [0.018535929057899487, 0.014088807793018082, 0.01914331447049094, 0.04720258218349139, 0.1635889373207518]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-3,5", "before": [0.018535929057899487, 0.014088807793018082, 0.01914331447049094, 0.04720258218349139, 0.1635889373207518]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -1812,7 +1812,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.56, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.018602596131968834, 0.022623168272669317, 0.02401520761445537, 0.03158156860307075, 0.048958320331432784, 0.126290236866264]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.018602596131968834, 0.022623168272669317, 0.02401520761445537, 0.03158156860307075, 0.048958320331432784, 0.126290236866264]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -1880,7 +1880,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.57, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.017537904492410633, 0.025542437389352815, 0.02892171091116745, 0.023771213326650054, 0.0196536351750398, 0.0633718187413323]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.017537904492410633, 0.025542437389352815, 0.02892171091116745, 0.023771213326650054, 0.0196536351750398, 0.0633718187413323]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -1948,7 +1948,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.58, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.013626390736849195, 0.022785754018025385, 0.029025357021590613, 0.01590426780678445, 0.009862033741360614, 0.025439569183501647]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.013626390736849195, 0.022785754018025385, 0.029025357021590613, 0.01590426780678445, 0.009862033741360614, 0.025439569183501647]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -2016,7 +2016,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.59, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.010826148937819734, 0.025725671944575906, 0.03398405204017384, 0.023941741598272153, 0.009897312525902651, 0.012765286214621117]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.010826148937819734, 0.025725671944575906, 0.03398405204017384, 0.023941741598272153, 0.009897312525902651, 0.012765286214621117]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -2084,7 +2084,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.62, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.018429185315320232, 0.03466899290421817, 0.03925571295615964, 0.03226489365849704, 0.020007049289359497, 0.01290227573496844]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.018429185315320232, 0.03466899290421817, 0.03925571295615964, 0.03226489365849704, 0.020007049289359497, 0.01290227573496844]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -2152,7 +2152,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.63, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.020228512312677686, 0.03769146979926676, 0.04431952863962964, 0.032379488138862086, 0.020078107865941792, 0.012948100450804313]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.020228512312677686, 0.03769146979926676, 0.04431952863962964, 0.032379488138862086, 0.020078107865941792, 0.012948100450804313]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -2220,7 +2220,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.64, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.02030022936725675, 0.037825099062505516, 0.044476656658004696, 0.032494284594587676, 0.020149291684870663, 0.01299400593373711]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.02030022936725675, 0.037825099062505516, 0.044476656658004696, 0.032494284594587676, 0.020149291684870663, 0.01299400593373711]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -2288,7 +2288,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.65, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.020954131815631383, 0.04087888369255491, 0.044634061122395575, 0.0326092830195301, 0.020220600742336465, 0.013039992181310049]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.020954131815631383, 0.04087888369255491, 0.044634061122395575, 0.0326092830195301, 0.020220600742336465, 0.013039992181310049]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -2356,7 +2356,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.66, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.021612272974240232, 0.03809306289099948, 0.04479174202439055, 0.024543362555657876, 0.010146017517264221, 0.013086059191065627]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.021612272974240232, 0.03809306289099948, 0.04479174202439055, 0.024543362555657876, 0.010146017517264221, 0.013086059191065627]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -2424,7 +2424,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.67, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-3,5", "before": [0.021688488294422468, 0.0352868284079515, 0.03496087727656079, 0.016419942876241777, 0.013132206960546403]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-3,5", "before": [0.021688488294422468, 0.0352868284079515, 0.03496087727656079, 0.016419942876241777, 0.013132206960546403]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -2492,7 +2492,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.68, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.019411881639036416, 0.026558284897727574, 0.025059962837528676, 0.01647774502410364, 0.01021763965392522, 0.026356870974592602]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.019411881639036416, 0.026558284897727574, 0.025059962837528676, 0.01647774502410364, 0.01021763965392522, 0.026356870974592602]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -2560,7 +2560,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.69, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.017709177611823352, 0.023690321096301318, 0.02514802403994408, 0.02480347221642721, 0.02050708928136121, 0.039674234306573554]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.017709177611823352, 0.023690321096301318, 0.02514802403994408, 0.02480347221642721, 0.02050708928136121, 0.039674234306573554]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -2628,7 +2628,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.7, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.018956051447734948, 0.029716778119829864, 0.03533073432016515, 0.033187304467426994, 0.020579024474358738, 0.026542269605548674]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.018956051447734948, 0.029716778119829864, 0.03533073432016515, 0.033187304467426994, 0.020579024474358738, 0.026542269605548674]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -2696,7 +2696,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.71, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.020805781481790665, 0.03578500282173477, 0.030389528536055307, 0.024977635933977664, 0.010325542441517045, 0.02663521117317889]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.020805781481790665, 0.03578500282173477, 0.030389528536055307, 0.024977635933977664, 0.010325542441517045, 0.02663521117317889]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -2764,7 +2764,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.72, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.021475036637945897, 0.029925074059722716, 0.03049575477006799, 0.025064944962041664, 0.020723270503577636, 0.02672831423569275]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.021475036637945897, 0.029925074059722716, 0.03049575477006799, 0.025064944962041664, 0.020723270503577636, 0.02672831423569275]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -2832,7 +2832,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.73, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0,2-5", "before": [0.021549970644781657, 0.030602165256575106, 0.025152405430155834, 0.02079558133218086, 0.05364315757635632]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0,2-5", "before": [0.021549970644781657, 0.030602165256575106, 0.025152405430155834, 0.02079558133218086, 0.05364315757635632]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -2900,7 +2900,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.74, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.024628511397528346, 0.033147502539353356, 0.03070875998997041, 0.025240017333712294, 0.03130202604755108, 0.0942025168900251]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.024628511397528346, 0.033147502539353356, 0.03070875998997041, 0.025240017333712294, 0.03130202604755108, 0.0942025168900251]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -2968,7 +2968,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.75, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.027125284866430545, 0.03326276138847387, 0.025679615803875525, 0.033770374224140864, 0.04188115719665909, 0.12153866554535223]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.027125284866430545, 0.03326276138847387, 0.025679615803875525, 0.033770374224140864, 0.04188115719665909, 0.12153866554535223]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -3036,7 +3036,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.76, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.026009686068097268, 0.024275068439556253, 0.025768751812509573, 0.04235949238121604, 0.052533162570647385, 0.12196053601351499]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.026009686068097268, 0.024275068439556253, 0.025768751812509573, 0.04235949238121604, 0.052533162570647385, 0.12196053601351499]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -3104,7 +3104,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.77, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.024278893438651618, 0.021314284524304967, 0.031029649615447522, 0.04250626935162837, 0.04217215330202625, 0.06799062949895919]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.024278893438651618, 0.021314284524304967, 0.031029649615447522, 0.04250626935162837, 0.04217215330202625, 0.06799062949895919]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -3172,7 +3172,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.78, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.024971946070057618, 0.024443440809024775, 0.02594748440029699, 0.03412263894699091, 0.0317385201941775, 0.05458064745648483]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.024971946070057618, 0.024443440809024775, 0.02594748440029699, 0.03412263894699091, 0.0317385201941775, 0.05458064745648483]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -3240,7 +3240,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.79, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-3,5", "before": [0.025058174109545202, 0.02146186343153734, 0.01041483238804464, 0.034240464295895945, 0.054769114234802095]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-3,5", "before": [0.025058174109545202, 0.02146186343153734, 0.01041483238804464, 0.034240464295895945, 0.054769114234802095]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -3308,7 +3308,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.8, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-4", "before": [0.022078141365589016, 0.012306195823644926, 0.015676098630588813, 0.01717924576093905, 0.02130526263814986]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-4", "before": [0.022078141365589016, 0.012306195823644926, 0.015676098630588813, 0.01717924576093905, 0.02130526263814986]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -3376,7 +3376,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.81, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.017846368992146037, 0.009261406492958757, 0.047190122348823804, 0.008619180154698732, 0.032067862491190265, 0.08272052477272314]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.017846368992146037, 0.009261406492958757, 0.047190122348823804, 0.008619180154698732, 0.032067862491190265, 0.08272052477272314]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -3444,7 +3444,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.82, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.016672661109236656, 0.02478192091916145, 0.0526135834544147, 0.02594636368538223, 0.05363003130972981, 0.08300467799630558]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.016672661109236656, 0.02478192091916145, 0.0526135834544147, 0.02594636368538223, 0.05363003130972981, 0.08300467799630558]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -3512,7 +3512,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.83, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.016729834577775955, 0.037300353685058366, 0.04751460416381011, 0.05207067660132294, 0.05381393805909388, 0.08328931554246234]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.016729834577775955, 0.037300353685058366, 0.04751460416381011, 0.05207067660132294, 0.05381393805909388, 0.08328931554246234]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -3580,7 +3580,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.84, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.018652339251534488, 0.04054704645786841, 0.04237978622660489, 0.04354077384221497, 0.04319852617911294, 0.09750351029587224]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.018652339251534488, 0.04054704645786841, 0.04237978622660489, 0.04354077384221497, 0.04319852617911294, 0.09750351029587224]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -3648,7 +3648,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.85, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-1,3,5", "before": [0.01871608150232591, 0.037555948969529344, 0.03495165559304072, 0.08386004354357503]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-1,3,5", "before": [0.01871608150232591, 0.037555948969529344, 0.03495165559304072, 0.08386004354357503]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -3716,7 +3716,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.86, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.020657925019055386, 0.03454373260661752, 0.03200226600827425, 0.026303170464412242, 0.032620521457031475, 0.08414613396907335]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.020657925019055386, 0.03454373260661752, 0.03200226600827425, 0.026303170464412242, 0.032620521457031475, 0.08414613396907335]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -3784,7 +3784,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.87, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.022612668297341897, 0.03466137745810562, 0.03211125544131267, 0.02639275060962096, 0.032731616469431526, 0.07036059054852592]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.022612668297341897, 0.03466137745810562, 0.03211125544131267, 0.02639275060962096, 0.032731616469431526, 0.07036059054852592]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -3852,7 +3852,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.88, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.022689548083054498, 0.031617473730745214, 0.026850357535667835, 0.017654988083868426, 0.032842899208253326, 0.05647984506421297]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.022689548083054498, 0.031617473730745214, 0.026850357535667835, 0.017654988083868426, 0.032842899208253326, 0.05647984506421297]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -3920,7 +3920,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.89, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.020236940049600225, 0.02537982802742928, 0.021553191204760368, 0.02657236500835463, 0.03295436966778877, 0.056671540512409475]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.020236940049600225, 0.02537982802742928, 0.021553191204760368, 0.02657236500835463, 0.03295436966778877, 0.056671540512409475]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -3988,7 +3988,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.9, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.019036413926362027, 0.022282593934201737, 0.010813109576242784, 0.026662399252672782, 0.04408803712310388, 0.07107944846698852]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.019036413926362027, 0.022282593934201737, 0.010813109576242784, 0.026662399252672782, 0.04408803712310388, 0.07107944846698852]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -4056,7 +4056,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.91, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.017827417647366832, 0.012775979907588176, 0.010849684933988737, 0.02675258485415549, 0.04423716496821859, 0.0855838497569146]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.017827417647366832, 0.012775979907588176, 0.010849684933988737, 0.02675258485415549, 0.04423716496821859, 0.0855838497569146]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -4124,7 +4124,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.92, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.016609929596575708, 0.009614340956737228, 0.021772643347502927, 0.02684292180820026, 0.033289907313588975, 0.07156070461956295]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.016609929596575708, 0.009614340956737228, 0.021772643347502927, 0.02684292180820026, 0.033289907313588975, 0.07156070461956295]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -4192,7 +4192,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.93, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.014101934145589993, 0.016077918651912233, 0.02730754948415995, 0.017955606740135722, 0.0222680857325959, 0.07180193792111833]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.014101934145589993, 0.016077918651912233, 0.02730754948415995, 0.017955606740135722, 0.0222680857325959, 0.07180193792111833]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -4260,7 +4260,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.94, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-1,3-5", "before": [0.012219929212581079, 0.022584836475305035, 0.01801603317037641, 0.022343025050915157, 0.07204357468982961]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-1,3-5", "before": [0.012219929212581079, 0.022584836475305035, 0.01801603317037641, 0.022343025050915157, 0.07204357468982961]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -4328,7 +4328,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.95, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.011615668799563023, 0.022660713316423702, 0.021993200332947833, 0.018076560493120238, 0.02241808949354472, 0.07228561491342556]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.011615668799563023, 0.022660713316423702, 0.021993200332947833, 0.018076560493120238, 0.02241808949354472, 0.07228561491342556]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -4396,7 +4396,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.96, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.010359668786972257, 0.02273671663218839, 0.022066964831277618, 0.018137188705300226, 0.03373991858502153, 0.07252805857964184]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.010359668786972257, 0.02273671663218839, 0.022066964831277618, 0.018137188705300226, 0.03373991858502153, 0.07252805857964184]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -4464,7 +4464,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.97, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.010394356265661344, 0.022812846418753634, 0.027676065093722446, 0.01819791780384884, 0.03385289060477966, 0.0582167245409694]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.010394356265661344, 0.022812846418753634, 0.027676065093722446, 0.01819791780384884, 0.03385289060477966, 0.0582167245409694]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -4532,7 +4532,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.98, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.014340014379982351, 0.03269871810324808, 0.02776857757539542, 0.01825874778569828, 0.03396605029388454, 0.0730141561908676]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.014340014379982351, 0.03269871810324808, 0.02776857757539542, 0.01825874778569828, 0.03396605029388454, 0.0730141561908676]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -4600,7 +4600,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 5.99, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.020273814174406296, 0.039369403523835125, 0.03343349217534209, 0.02747951797167249, 0.04543919686217465, 0.11721249617815262]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.020273814174406296, 0.039369403523835125, 0.03343349217534209, 0.02747951797167249, 0.04543919686217465, 0.11721249617815262]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -4668,7 +4668,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 6.0, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0,2-5", "before": [0.024278392749411692, 0.039135687921716796, 0.02757106558054727, 0.06838586531462537, 0.14700373485075738]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0,2-5", "before": [0.024278392749411692, 0.039135687921716796, 0.02757106558054727, 0.06838586531462537, 0.14700373485075738]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -4736,7 +4736,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 6.01, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.02435914053148549, 0.036329276022464434, 0.03926584975047654, 0.03688368600076174, 0.08004886241385667, 0.1769911874896875]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.02435914053148549, 0.036329276022464434, 0.03926584975047654, 0.03688368600076174, 0.08004886241385667, 0.1769911874896875]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -4804,7 +4804,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 6.02, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.02311893930436901, 0.029822647215862596, 0.033768194015127435, 0.055509229454288864, 0.08031465313587516, 0.1923770996811435]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.02311893930436901, 0.029822647215862596, 0.033768194015127435, 0.055509229454288864, 0.08031465313587516, 0.1923770996811435]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -4872,7 +4872,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 6.03, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-3", "before": [0.019881920920462714, 0.026596892353858818, 0.028233441226217612, 0.055693232511334616]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-3", "before": [0.019881920920462714, 0.026596892353858818, 0.028233441226217612, 0.055693232511334616]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -4940,7 +4940,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 6.04, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.019947716174714396, 0.030020523151031743, 0.033992249006669646, 0.04656461513589939, 0.046198598887055055, 0.13406783466922864]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.019947716174714396, 0.030020523151031743, 0.033992249006669646, 0.04656461513589939, 0.046198598887055055, 0.13406783466922864]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -5008,7 +5008,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 6.05, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.020680740097228385, 0.036812972740796694, 0.03410455261515767, 0.02803107320016252, 0.03476342238007671, 0.1046194862575184]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.020680740097228385, 0.036812972740796694, 0.03410455261515767, 0.02803107320016252, 0.03476342238007671, 0.1046194862575184]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -5076,7 +5076,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 6.06, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.02141827278914876, 0.04029206579904125, 0.039919880339882585, 0.028123528606935497, 0.034878083218569056, 0.07497468188749587]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.02141827278914876, 0.04029206579904125, 0.039919880339882585, 0.028123528606935497, 0.034878083218569056, 0.07497468188749587]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -5144,7 +5144,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 6.07, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.020817275045591166, 0.04379347018901971, 0.040051330701184225, 0.0282161352972608, 0.03499293167506627, 0.07522156261305606]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.020817275045591166, 0.04379347018901971, 0.040051330701184225, 0.0282161352972608, 0.03499293167506627, 0.07522156261305606]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -5212,7 +5212,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 6.08, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.020211977358527828, 0.04393743722488807, 0.040182995795061134, 0.028308893266539646, 0.035107967743865105, 0.04528130798044601]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.020211977358527828, 0.04393743722488807, 0.040182995795061134, 0.028308893266539646, 0.035107967743865105, 0.04528130798044601]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -5280,7 +5280,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 6.09, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.020278312679764446, 0.04069074373793203, 0.03455560766998574, 0.0284018025101717, 0.0234821276128402, 0.045429920362976196]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.020278312679764446, 0.04069074373793203, 0.03455560766998574, 0.0284018025101717, 0.0234821276128402, 0.045429920362976196]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -5348,7 +5348,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 6.1, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.0210229145380339, 0.04422607565550141, 0.03466883156093764, 0.028494863023561023, 0.023559068463701413, 0.045578774708072804]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.0210229145380339, 0.04422607565550141, 0.03466883156093764, 0.028494863023561023, 0.023559068463701413, 0.045578774708072804]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -5416,7 +5416,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 6.11, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.02449356879551701, 0.044370747035974795, 0.034782239491598026, 0.019058716534738913, 0.03545420156703666, 0.060970494677838834]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.02449356879551701, 0.044370747035974795, 0.034782239491598026, 0.019058716534738913, 0.03545420156703666, 0.060970494677838834]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -5484,7 +5484,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 6.12, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.017064972209689895, 0.0410913721695797, 0.02907985954697804, 0.019120958560811023, 0.04742665070401682, 0.12233922468411128]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.017064972209689895, 0.0410913721695797, 0.02907985954697804, 0.019120958560811023, 0.04742665070401682, 0.12233922468411128]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -5549,7 +5549,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 6.13, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-4", "before": [0.027392978623142064, 0.03435445699351795, 0.029174672874724323, 0.038366602848382225, 0.07137192414555317]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-4", "before": [0.027392978623142064, 0.03435445699351795, 0.029174672874724323, 0.038366602848382225, 0.07137192414555317]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -5617,7 +5617,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 6.14, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.0267950920555531, 0.027573027539955774, 0.029269639554911183, 0.03849149024363097, 0.07160424739125866, 0.10774542698970598]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.0267950920555531, 0.027573027539955774, 0.029269639554911183, 0.03849149024363097, 0.07160424739125866, 0.10774542698970598]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -5685,7 +5685,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 6.15, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.022057165404567307, 0.02420480470107422, 0.029364759582875773, 0.03861657930123634, 0.04789129718782309, 0.06176890081949649]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.022057165404567307, 0.02420480470107422, 0.029364759582875773, 0.03861657930123634, 0.04789129718782309, 0.06176890081949649]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -5753,7 +5753,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 6.16, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.01659654707513097, 0.020814288602109064, 0.0353520395447503, 0.038741870015070796, 0.04804667953705484, 0.07746163596778359]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.01659654707513097, 0.020814288602109064, 0.0353520395447503, 0.038741870015070796, 0.04804667953705484, 0.07746163596778359]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -5821,7 +5821,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 6.17, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0,2-5", "before": [0.013875255401077084, 0.03546655159619818, 0.03886736237900463, 0.06025288995949891, 0.09325505891561331]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0,2-5", "before": [0.013875255401077084, 0.03546655159619818, 0.03886736237900463, 0.06025288995949891, 0.09325505891561331]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -5889,7 +5889,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 6.18, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.013224120546517289, 0.02793231986649884, 0.029651039706835813, 0.04874132048363758, 0.048358194471856436, 0.07796386539780109]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.013224120546517289, 0.02793231986649884, 0.029651039706835813, 0.04874132048363758, 0.048358194471856436, 0.07796386539780109]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -5957,7 +5957,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 6.19, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.013965070363735699, 0.02802250406267823, 0.023797418463447892, 0.04889869004082251, 0.048514327042225636, 0.06257246788791912]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.013965070363735699, 0.02802250406267823, 0.023797418463447892, 0.04889869004082251, 0.048514327042225636, 0.06257246788791912]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -6025,7 +6025,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 6.2, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.017512607271105114, 0.02459872860890824, 0.029842659776260907, 0.039245049310120586, 0.06083838708888384, 0.07846770747038558]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.017512607271105114, 0.02459872860890824, 0.029842659776260907, 0.039245049310120586, 0.06083838708888384, 0.07846770747038558]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -6093,7 +6093,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 6.21, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-1,3-5", "before": [0.020380001210076295, 0.02115247932132001, 0.03937134821317007, 0.06103417793862661, 0.09446427986041096]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-1,3-5", "before": [0.020380001210076295, 0.02115247932132001, 0.03937134821317007, 0.06103417793862661, 0.09446427986041096]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -6161,7 +6161,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 6.22, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.02044548235102774, 0.0318306636628685, 0.048055828999928295, 0.0394978487356784, 0.03673816880550633, 0.06317852967001361]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.02044548235102774, 0.0318306636628685, 0.048055828999928295, 0.0394978487356784, 0.03673816880550633, 0.06317852967001361]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -6229,7 +6229,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 6.23, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.019096511450430367, 0.039028942114080964, 0.04820998362780996, 0.049530688589401184, 0.0368560183746247, 0.03169059762786537]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.019096511450430367, 0.039028942114080964, 0.04820998362780996, 0.049530688589401184, 0.0368560183746247, 0.03169059762786537]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -6297,7 +6297,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 6.24, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.017738584238205794, 0.035594489389189986, 0.0423188356019064, 0.03975145461456947, 0.03697405546483096, 0.03179209166047814]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.017738584238205794, 0.035594489389189986, 0.0423188356019064, 0.03975145461456947, 0.03697405546483096, 0.03179209166047814]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -6365,7 +6365,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 6.25, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.017083491255984993, 0.032137472546909795, 0.030324392965095703, 0.03987855995869829, 0.049456373427236654, 0.047840620391918984]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.017083491255984993, 0.032137472546909795, 0.030324392965095703, 0.03987855995869829, 0.049456373427236654, 0.047840620391918984]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -6433,7 +6433,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 6.26, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.015709859003780913, 0.02865783742719165, 0.024336959608853695, 0.04000586689778061, 0.062017820309525865, 0.06399112685073774]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.015709859003780913, 0.02865783742719165, 0.024336959608853695, 0.04000586689778061, 0.062017820309525865, 0.06399112685073774]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -6501,7 +6501,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 6.27, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.01575993018459956, 0.021561882747584478, 0.030518159348903482, 0.05016671928211323, 0.07465858360999446, 0.09629262344354249]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.01575993018459956, 0.021561882747584478, 0.030518159348903482, 0.05016671928211323, 0.07465858360999446, 0.09629262344354249]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -6569,7 +6569,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 6.28, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-5", "before": [0.01652872054855397, 0.025235578347258585, 0.03673832696873706, 0.05032635692037956, 0.06241346487095998, 0.0804992002262091]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-5", "before": [0.01652872054855397, 0.025235578347258585, 0.03673832696873706, 0.05032635692037956, 0.06241346487095998, 0.0804992002262091]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -6637,7 +6637,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 6.29, "target": [26, 12], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-2,4-5", "before": [0.016581233204492028, 0.03254882550452101, 0.03685504665784924, 0.05008940471033844, 0.0646039604967558]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-2,4-5", "before": [0.016581233204492028, 0.03254882550452101, 0.03685504665784924, 0.05008940471033844, 0.0646039604967558]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -6978,7 +6978,7 @@
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [26, 12], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-3", "before": [0.018420000000000002, 0.009519999999999999, 0.0077599999999999995, 0.00404]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-3", "before": [0.018420000000000002, 0.009519999999999999, 0.0077599999999999995, 0.00404]}
         ],
         "evaluations": [
             "elm-evaluation v1"

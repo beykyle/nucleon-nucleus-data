@@ -61,17 +61,17 @@
         },
         "natural_target": true,
         "out_of_domain": "deformed",
-        "out_of_domain_reason": "deformed target, a rotor (R4/2 = E(4+)/E(2+) >= 2.9 from RIPL-3, external/rotor_table.csv; a natural element with >= 10% rotor atoms): 232Th, 238U, natural U, natural Sm (152Sm, 154Sm): a spherical optical model is not adequate (Kyle 12-09, 12-10, 12-11); an extrapolation test",
+        "out_of_domain_reason": "deformed target, a rotor (R4/2 = E(4+)/E(2+) >= 2.9 from RIPL-3, external/rotor_table.csv; a natural element with >= 10% rotor atoms): 232Th, 238U, natural U, natural Sm (152Sm, 154Sm): a spherical optical model is not adequate; an extrapolation test",
         "chain": [
             {"op": "read", "reason": "per-point = DATA-ERR (total)", "source": "integral_set", "args": {"sector": "neutron_total", "pointer": "", "nucleus": [0, 92], "reaction": "N,TOT", "raw": false}},
             {"op": "norm", "reason": "author: Bowen et al., NP 22, 640 (1961), EXFOR ERR-ANALYS: systematic errors 'less than 1% for the other cross section' (than hydrogen)", "to": 0.01},
-            {"op": "window", "reason": "Kyle: start at about 10-20 MeV. The fluctuation analysis (fluctuation.estimate_set, 1-300 MeV) gives a residual fluctuation of the 5 %-of-E Lorentz average <= 0.4 % in every dense 232Th/238U set from about 2 MeV up, so fluctuations do not force a later start; the lowest start in Kyle's window keeps the most data. The 10-20 MeV window itself rests on model scope (deformation / coupled channels, fission), not on fluctuations", "lo": 10.0, "hi": 300.0},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "34-46", "before": [0.104, 0.101, 0.096, 0.09, 0.088, 0.083, 0.082, 0.079, 0.074, 0.073, 0.069, 0.068, 0.065]}
+            {"op": "window", "reason": "start at 10 MeV, the low end of a 10-20 MeV start set by model scope (deformation / coupled channels, fission), not by fluctuations: the fluctuation analysis (fluctuation.estimate_set, 1-300 MeV) gives a residual fluctuation of the 5 %-of-E Lorentz average <= 0.4 % in every dense 232Th/238U set from about 2 MeV up, so fluctuations do not force a later start; the lowest start keeps the most data", "lo": 10.0, "hi": 300.0},
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "34-46", "before": [0.104, 0.101, 0.096, 0.09, 0.088, 0.083, 0.082, 0.079, 0.074, 0.073, 0.069, 0.068, 0.065]}
         ],
         "regions": {
             "low_energy_limit_MeV": 10.0,
             "smooth_min_MeV": 10.0,
-            "limit_reason": "Kyle: start at about 10-20 MeV. The fluctuation analysis (fluctuation.estimate_set, 1-300 MeV) gives a residual fluctuation of the 5 %-of-E Lorentz average <= 0.4 % in every dense 232Th/238U set from about 2 MeV up, so fluctuations do not force a later start; the lowest start in Kyle's window keeps the most data. The 10-20 MeV window itself rests on model scope (deformation / coupled channels, fission), not on fluctuations",
+            "limit_reason": "start at 10 MeV, the low end of a 10-20 MeV start set by model scope (deformation / coupled channels, fission), not by fluctuations: the fluctuation analysis (fluctuation.estimate_set, 1-300 MeV) gives a residual fluctuation of the 5 %-of-E Lorentz average <= 0.4 % in every dense 232Th/238U set from about 2 MeV up, so fluctuations do not force a later start; the lowest start keeps the most data",
             "limit_details": {
                 "holdout_e_min_MeV": 10.0,
                 "floor_MeV": 0.01

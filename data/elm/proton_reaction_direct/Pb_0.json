@@ -122,7 +122,7 @@
             {"op": "read", "reason": "per-point = ERR-T (total)", "source": "integral_set", "args": {"sector": "proton_reaction", "pointer": "", "nucleus": [0, 82], "reaction": "P,NON", "raw": false}},
             {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
             {"op": "sort", "order": "3-0"},
-            {"op": "add_model", "reason": "reaction (OM) = measured nonelastic: every point above 50 MeV, compound elastic set to 0 (CE / sigma_R <= 1.3e-5 there in every TALYS run, decision 10)", "values": [0.0, 0.0, 0.0, 0.0], "sign": 1.0, "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.06, 0.067, 0.056, 0.062]}
+            {"op": "add_model", "reason": "reaction (OM) = measured nonelastic: every point above 50 MeV, compound elastic set to 0 (CE / sigma_R <= 1.3e-5 there in every TALYS run)", "values": [0.0, 0.0, 0.0, 0.0], "sign": 1.0, "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.06, 0.067, 0.056, 0.062]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -179,7 +179,7 @@
         "projectile": "proton",
         "target": "Pb-0",
         "notes": [
-            "4 of 8 rows removed, MISC = 0 kept: Renberg et al. (O0213): one run, two Cu-absorber energy-loss cuts (MISC, g/cm2) at each energy, not two samples; the 0-absorber value is kept (paper NPA 183, 81 not accessible here; flagged, review bug 5)",
+            "4 of 8 rows removed, MISC = 0 kept: Renberg et al. (O0213): one run, two Cu-absorber energy-loss cuts (MISC, g/cm2) at each energy, not two samples; the 0-absorber value is kept (paper NPA 183, 81 not accessible here; flagged)",
             "measured on a natural Pb target; kept as the natural element; the composition block gives the isotopes"
         ],
         "error_roles": {
@@ -238,8 +238,8 @@
         "chain": [
             {"op": "read", "reason": "per-point = ERR-T (total)", "source": "integral_set", "args": {"sector": "proton_reaction", "pointer": "", "nucleus": [0, 82], "reaction": "P,NON", "raw": false}},
             {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
-            {"op": "window", "reason": "the curated energy range (decisions.E_MAX)", "hi": 300.0, "removed": "0-2"},
-            {"op": "add_model", "reason": "reaction (OM) = measured nonelastic: every point above 50 MeV, compound elastic set to 0 (CE / sigma_R <= 1.3e-5 there in every TALYS run, decision 10)", "values": [0.0], "sign": 1.0, "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.047]}
+            {"op": "window", "reason": "the curated energy range (up to 300 MeV)", "hi": 300.0, "removed": "0-2"},
+            {"op": "add_model", "reason": "reaction (OM) = measured nonelastic: every point above 50 MeV, compound elastic set to 0 (CE / sigma_R <= 1.3e-5 there in every TALYS run)", "values": [0.0], "sign": 1.0, "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.047]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -260,7 +260,7 @@
                 "energy_band_majority": ">80"
             },
             "flags": [
-                "two Cu-absorber cuts per energy in EXFOR: the 0-absorber value kept (ROW_SELECT)"
+                "two Cu-absorber cuts per energy in EXFOR: the 0-absorber value kept"
             ]
         }
     },
@@ -356,7 +356,7 @@
         "chain": [
             {"op": "read", "reason": "per-point = ERR-T (total)", "source": "integral_set", "args": {"sector": "proton_reaction", "pointer": "", "nucleus": [0, 82], "reaction": "P,NON", "raw": false}},
             {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
-            {"op": "add_model", "reason": "reaction (OM) = measured nonelastic: every point above 50 MeV, compound elastic set to 0 (CE / sigma_R <= 1.3e-5 there in every TALYS run, decision 10)", "values": [0.0], "sign": 1.0, "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.051267999999999994]}
+            {"op": "add_model", "reason": "reaction (OM) = measured nonelastic: every point above 50 MeV, compound elastic set to 0 (CE / sigma_R <= 1.3e-5 there in every TALYS run)", "values": [0.0], "sign": 1.0, "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.051267999999999994]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -590,7 +590,7 @@
         "chain": [
             {"op": "read", "reason": "per-point = ERR-S", "source": "integral_set", "args": {"sector": "proton_reaction", "pointer": "", "nucleus": [0, 82], "reaction": "P,NON", "raw": false}},
             {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
-            {"op": "add_model", "reason": "reaction (OM) = measured nonelastic: every point above 50 MeV, compound elastic set to 0 (CE / sigma_R <= 1.3e-5 there in every TALYS run, decision 10)", "values": [0.0], "sign": 1.0, "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.077]}
+            {"op": "add_model", "reason": "reaction (OM) = measured nonelastic: every point above 50 MeV, compound elastic set to 0 (CE / sigma_R <= 1.3e-5 there in every TALYS run)", "values": [0.0], "sign": 1.0, "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.077]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -599,7 +599,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "Meyer (O0475), newly readable with the x4i3 fix: sigma_R ~30 % low for Sn, ~12 % for Pb, C 0.20 b vs 0.29-0.31 b of the other sets (A-K review; Kyle 12-10: set aside)"
+                "Meyer (O0475), newly readable with the x4i3 fix: sigma_R ~30 % low for Sn, ~12 % for Pb, C 0.20 b vs 0.29-0.31 b of the other sets"
             ],
             "core": false,
             "core_reason": null,
@@ -721,7 +721,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "Gooding (O0732), newly readable with the x4i3 fix: sigma_R(Sn) > sigma_R(Pb), unphysical (A-K review; Kyle 12-10: set aside)"
+                "Gooding (O0732), newly readable with the x4i3 fix: sigma_R(Sn) > sigma_R(Pb), unphysical "
             ],
             "core": false,
             "core_reason": null,
@@ -852,7 +852,7 @@
                 "energy_band_majority": "0-10"
             },
             "flags": [
-                "newly readable with the x4i3 fix (Wilkins & Igo 1963, 10 MeV): reviewed 12-10; Ni agrees with D0314006 within 2-7 %, others without a neighbour; errors 6-14 % (Pb 68 %)"
+                "newly readable with the x4i3 fix (Wilkins & Igo 1963, 10 MeV): Ni agrees with D0314006 within 2-7 %, others without a neighbour; errors 6-14 % (Pb 68 %)"
             ]
         }
     },
@@ -953,7 +953,7 @@
         "chain": [
             {"op": "read", "reason": "per-point = ERR-S", "source": "integral_set", "args": {"sector": "proton_reaction", "pointer": "", "nucleus": [0, 82], "reaction": "P,NON", "raw": false}},
             {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
-            {"op": "add_model", "reason": "reaction (OM) = measured nonelastic: every point above 50 MeV, compound elastic set to 0 (CE / sigma_R <= 1.3e-5 there in every TALYS run, decision 10)", "values": [0.0], "sign": 1.0, "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.14300000000000002]}
+            {"op": "add_model", "reason": "reaction (OM) = measured nonelastic: every point above 50 MeV, compound elastic set to 0 (CE / sigma_R <= 1.3e-5 there in every TALYS run)", "values": [0.0], "sign": 1.0, "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.14300000000000002]}
         ],
         "evaluations": [
             "elm-evaluation v1"

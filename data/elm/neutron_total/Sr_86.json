@@ -88,7 +88,7 @@
             {"op": "read", "reason": "per-point = DATA-ERR (total)", "source": "integral_set", "args": {"sector": "neutron_total", "pointer": "", "nucleus": [86, 38], "reaction": "N,TOT", "raw": false}},
             {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
             {"op": "window", "reason": "top of the ENDF/B-VIII.1 resolved-resonance range (0.03 MeV)", "lo": 0.03, "removed": "0-4329"},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "3719-3722,3889-3890,3950,3955,3970-3972,4152-4156,4169-4172,4267-4268", "before": [0.087047, 0.083988, 0.083187, 0.079211, 0.087126, 0.087449, 0.10549, 0.11039, 0.075479, 0.078258, 0.078476, 0.0973, 0.10057, 0.10529, 0.10431, 0.10406, 0.092509, 0.090724, 0.087901, 0.089799, 0.10366, 0.10121]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "3719-3722,3889-3890,3950,3955,3970-3972,4152-4156,4169-4172,4267-4268", "before": [0.087047, 0.083988, 0.083187, 0.079211, 0.087126, 0.087449, 0.10549, 0.11039, 0.075479, 0.078258, 0.078476, 0.0973, 0.10057, 0.10529, 0.10431, 0.10406, 0.092509, 0.090724, 0.087901, 0.089799, 0.10366, 0.10121]}
         ],
         "evaluations": ["elm-evaluation v1"],
         "curation": {
@@ -205,7 +205,7 @@
         "curation": {
             "version": 2,
             "status": "excluded",
-            "reasons": ["composition unknown (decision 7)"],
+            "reasons": ["composition unknown: the sample's isotopic composition is not stated, so it cannot be modelled"],
             "core": true,
             "core_reason": "Harvey (ORELA) 86Sr sigma_tot: the only 86Sr sigma_tot: unique coverage",
             "group": "14261",
@@ -217,7 +217,7 @@
                 },
                 "energy_band_majority": "0-10"
             },
-            "flags": ["isotope_coded_no_stated_composition: exclude (Harvey 1998 (86Sr), private communication: thickness only); docs/S4_ISOTOPE_CODED_REPORT.md"]
+            "flags": ["isotope_coded_no_stated_composition: exclude (Harvey 1998 (86Sr), private communication: thickness only); evidence/composition.md"]
         }
     }
 ]

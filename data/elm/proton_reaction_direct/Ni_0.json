@@ -488,7 +488,7 @@
         "chain": [
             {"op": "read", "reason": "per-point = ERR-T (total)", "source": "integral_set", "args": {"sector": "proton_reaction", "pointer": "", "nucleus": [0, 28], "reaction": "P,NON", "raw": false}},
             {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
-            {"op": "add_model", "reason": "reaction (OM) = measured nonelastic: every point above 50 MeV, compound elastic set to 0 (CE / sigma_R <= 1.3e-5 there in every TALYS run, decision 10)", "values": [0.0], "sign": 1.0, "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.021588]}
+            {"op": "add_model", "reason": "reaction (OM) = measured nonelastic: every point above 50 MeV, compound elastic set to 0 (CE / sigma_R <= 1.3e-5 there in every TALYS run)", "values": [0.0], "sign": 1.0, "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.021588]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -878,7 +878,7 @@
                 "energy_band_majority": "0-10"
             },
             "flags": [
-                "newly readable with the x4i3 fix (Wilkins & Igo 1963, 10 MeV): reviewed 12-10; Ni agrees with D0314006 within 2-7 %, others without a neighbour; errors 6-14 % (Pb 68 %)"
+                "newly readable with the x4i3 fix (Wilkins & Igo 1963, 10 MeV): Ni agrees with D0314006 within 2-7 %, others without a neighbour; errors 6-14 % (Pb 68 %)"
             ]
         }
     }

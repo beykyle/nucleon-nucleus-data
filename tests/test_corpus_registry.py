@@ -1,7 +1,7 @@
 """The registry of tabulated corpora (``spec.TABULATED``), and the tools that add one.
 
 A spec table that no registered corpus owns would never be curated, and a registered corpus
-without tables would be empty; both fail here. See docs/ADDING_A_CORPUS.md.
+without tables would be empty; both fail here. See docs/PIPELINE.md.
 """
 
 from __future__ import annotations

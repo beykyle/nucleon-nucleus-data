@@ -72,7 +72,7 @@
         "chain": [
             {"op": "read", "reason": "per-point = DATA-ERR (total)", "source": "integral_set", "args": {"sector": "neutron_total", "pointer": "", "nucleus": [118, 50], "reaction": "N,TOT", "raw": false}},
             {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-56,58-59,61", "before": [0.04190000000000001, 0.04, 0.041100000000000005, 0.0425, 0.044550000000000006, 0.04411, 0.045540000000000004, 0.048960000000000004, 0.04871999999999999, 0.04836, 0.05136, 0.05088, 0.05112, 0.0567, 0.05445, 0.0432, 0.0434, 0.042699999999999995, 0.0425, 0.0421, 0.042699999999999995, 0.0424, 0.0426, 0.0425, 0.0434, 0.042699999999999995, 0.0429, 0.042300000000000004, 0.0429, 0.043, 0.042800000000000005, 0.042699999999999995, 0.0429, 0.0424, 0.0425, 0.0421, 0.0425, 0.0421, 0.0433, 0.0431, 0.0429, 0.0434, 0.0433, 0.043, 0.0432, 0.0438, 0.044000000000000004, 0.0437, 0.044000000000000004, 0.0433, 0.0432, 0.0435, 0.0435, 0.0434, 0.0443, 0.045, 0.044000000000000004, 0.08039999999999999, 0.07339999999999999, 0.07139999999999999]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-56,58-59,61", "before": [0.04190000000000001, 0.04, 0.041100000000000005, 0.0425, 0.044550000000000006, 0.04411, 0.045540000000000004, 0.048960000000000004, 0.04871999999999999, 0.04836, 0.05136, 0.05088, 0.05112, 0.0567, 0.05445, 0.0432, 0.0434, 0.042699999999999995, 0.0425, 0.0421, 0.042699999999999995, 0.0424, 0.0426, 0.0425, 0.0434, 0.042699999999999995, 0.0429, 0.042300000000000004, 0.0429, 0.043, 0.042800000000000005, 0.042699999999999995, 0.0429, 0.0424, 0.0425, 0.0421, 0.0425, 0.0421, 0.0433, 0.0431, 0.0429, 0.0434, 0.0433, 0.043, 0.0432, 0.0438, 0.044000000000000004, 0.0437, 0.044000000000000004, 0.0433, 0.0432, 0.0435, 0.0435, 0.0434, 0.0443, 0.045, 0.044000000000000004, 0.08039999999999999, 0.07339999999999999, 0.07139999999999999]}
         ],
         "evaluations": ["elm-evaluation v1"],
         "curation": {
@@ -188,7 +188,7 @@
         "chain": [
             {"op": "read", "reason": "per-point error from the paper: Harper et al., PRC 26, 1432 (1982), EXFOR ERR-ANALYS: 1.0-1.8 % below 2.3 MeV, 2.0-2.4 % from 2.3 to 5.0 MeV (fluctuations included; the upper end of each range is used); EXFOR's DATA-ERR is a 10 % placeholder for the digitised curves", "source": "integral_set", "args": {"sector": "neutron_total", "pointer": "", "nucleus": [118, 50], "reaction": "N,TOT", "raw": false}},
             {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-33", "before": [0.11644199999999999, 0.11570399999999999, 0.11386799999999998, 0.11570399999999999, 0.11570399999999999, 0.11937599999999998, 0.120852, 0.118638, 0.11937599999999998, 0.11827799999999998, 0.11608199999999999, 0.114246, 0.11644199999999999, 0.11644199999999999, 0.115344, 0.115344, 0.115344, 0.11386799999999998, 0.11276999999999998, 0.11093399999999999, 0.11276999999999998, 0.11093399999999999, 0.11093399999999999, 0.108738, 0.10542599999999999, 0.10506599999999999, 0.10323, 0.10358999999999999, 0.10175399999999998, 0.099558, 0.09845999999999999, 0.09698399999999999, 0.094788, 0.09075599999999999]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-33", "before": [0.11644199999999999, 0.11570399999999999, 0.11386799999999998, 0.11570399999999999, 0.11570399999999999, 0.11937599999999998, 0.120852, 0.118638, 0.11937599999999998, 0.11827799999999998, 0.11608199999999999, 0.114246, 0.11644199999999999, 0.11644199999999999, 0.115344, 0.115344, 0.115344, 0.11386799999999998, 0.11276999999999998, 0.11093399999999999, 0.11276999999999998, 0.11093399999999999, 0.11093399999999999, 0.108738, 0.10542599999999999, 0.10506599999999999, 0.10323, 0.10358999999999999, 0.10175399999999998, 0.099558, 0.09845999999999999, 0.09698399999999999, 0.094788, 0.09075599999999999]}
         ],
         "evaluations": ["elm-evaluation v1"],
         "curation": {
@@ -283,7 +283,7 @@
         "chain": [
             {"op": "read", "reason": "per-point = DATA-ERR (total)", "source": "integral_set", "args": {"sector": "neutron_total", "pointer": "", "nucleus": [118, 50], "reaction": "N,TOT", "raw": false}},
             {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0", "before": [0.07]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0", "before": [0.07]}
         ],
         "evaluations": ["elm-evaluation v1"],
         "curation": {
@@ -354,14 +354,14 @@
             "other_elements": "",
             "isotope_coded": {
                 "action": "isotopic",
-                "source": "assay from sibling subentry 41005033 (EXFOR SAMPLE '(50-SN-118,ENR=0.985) Metal sample of 98.5% enrichment'; same entry, same metal samples: inference, Kyle 12-10)"
+                "source": "assay from sibling subentry 41005033 (EXFOR SAMPLE '(50-SN-118,ENR=0.985) Metal sample of 98.5% enrichment'; same entry, same metal samples: inference)"
             },
             "kind": "isotopic",
             "isotopes": [
                 [118, 50, 0.985]
             ],
-            "source": "assay from sibling subentry 41005033 (EXFOR SAMPLE '(50-SN-118,ENR=0.985) Metal sample of 98.5% enrichment'; same entry, same metal samples: inference, Kyle 12-10)",
-            "note": "118Sn 0.985 (assay from sibling subentry 41005033 (EXFOR SAMPLE '(50-SN-118,ENR=0.985) Metal sample of 98.5% enrichment'; same entry, same metal samples: inference, Kyle 12-10))",
+            "source": "assay from sibling subentry 41005033 (EXFOR SAMPLE '(50-SN-118,ENR=0.985) Metal sample of 98.5% enrichment'; same entry, same metal samples: inference)",
+            "note": "118Sn 0.985 (assay from sibling subentry 41005033 (EXFOR SAMPLE '(50-SN-118,ENR=0.985) Metal sample of 98.5% enrichment'; same entry, same metal samples: inference))",
             "composition_corrected_by_authors": null
         },
         "digitized": false,
@@ -414,7 +414,7 @@
                 },
                 "energy_band_majority": "0-10"
             },
-            "flags": ["isotope_coded_no_stated_composition: isotopic (assay from sibling subentry 41005033 (EXFOR SAMPLE '(50-SN-118,ENR=0.985) Metal sample of 98.5% enrichment'; same entry, same metal samples: inference, Kyle 12-10)); docs/S4_ISOTOPE_CODED_REPORT.md", "assay from sibling subentry 41005033: 118Sn 98.5 % (Kyle 12-10)"]
+            "flags": ["isotope_coded_no_stated_composition: isotopic (assay from sibling subentry 41005033 (EXFOR SAMPLE '(50-SN-118,ENR=0.985) Metal sample of 98.5% enrichment'; same entry, same metal samples: inference)); evidence/composition.md", "assay from sibling subentry 41005033: 118Sn 98.5 %"]
         }
     },
     {

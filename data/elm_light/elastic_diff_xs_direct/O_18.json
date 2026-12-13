@@ -1809,7 +1809,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [18, 8], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 6.041, "target": [18, 8], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "3", "before": [0.17993431213632374]},
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "3", "before": [0.17993431213632374]},
             {"op": "add_model", "reason": "direct (shape) elastic = measured - TALYS compound elastic", "values": [0.11958483864421736, 0.18763772377189802, 0.31761872631642074, 0.48851670167732664, 0.8153638151838128, 0.7180715130446574], "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.03507774800241833, 0.0737398092840279, 0.10030571845508746, 0.1960151137033721, 0.359325022805807, 0.34156374735215983]}
         ],
         "evaluations": [
@@ -2020,7 +2020,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [18, 8], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 6.076, "target": [18, 8], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "2", "before": [0.19184174024404868]},
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "2", "before": [0.19184174024404868]},
             {"op": "add_model", "reason": "direct (shape) elastic = measured - TALYS compound elastic", "values": [0.11907476924695877, 0.31683585103387124, 0.48762179581324594, 0.8143477886528657, 0.7139008724922418], "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.041398170656867864, 0.10761738986149416, 0.19775326384567293, 0.2952112278865929, 0.3665091116999683]}
         ],
         "evaluations": [
@@ -7309,7 +7309,7 @@
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [18, 8], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "4", "before": [0.00121]},
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "4", "before": [0.00121]},
             {"op": "add_model", "reason": "direct (shape) elastic = measured - TALYS compound elastic", "values": [1.3121388849316922e-05, 1.0014085405152627e-05, 7.857068152908228e-06, 6.567342530534241e-06, 5.866650466902972e-06, 5.474291447371148e-06, 5.163975526921614e-06, 4.858240152829447e-06, 4.565611473737447e-06, 4.326533769398349e-06, 4.174945531804591e-06, 4.102440742098275e-06, 4.085205646140789e-06, 4.086166536992905e-06, 4.085545676566992e-06, 4.114291272790642e-06, 4.363233284210805e-06, 4.880328217693241e-06, 5.454363865137873e-06, 6.369145944036304e-06, 9.053137896174286e-06], "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.0252, 0.0155, 0.00824, 0.004059999999999999, 0.0013482, 0.000989, 0.0013000000000000002, 0.0014399999999999999, 0.0009230000000000001, 0.0008269999999999999, 0.0008900000000000001, 0.000656, 0.000528, 0.000422, 0.00038500000000000003, 0.00035099999999999997, 0.000364, 0.000296, 0.000311, 0.000453, 0.000252]}
         ],
         "evaluations": [

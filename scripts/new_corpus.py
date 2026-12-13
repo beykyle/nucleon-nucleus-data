@@ -3,7 +3,7 @@
 
 Writes ``spec/<name>_<sector>.csv`` with the header row only, and prints the entry to add to
 ``nn_corpora.spec.TABULATED`` and the next steps. It never overwrites a spec table and never edits
-the source: registering the corpus is a one-line change to review. See docs/ADDING_A_CORPUS.md.
+the source: registering the corpus is a one-line change to review. See docs/PIPELINE.md.
 
 Usage::
 
@@ -61,7 +61,7 @@ def main() -> None:
     for p in paths:
         print(f"wrote {p}")
     print(f"""
-Next (docs/ADDING_A_CORPUS.md):
+Next (docs/PIPELINE.md):
 1. Register the corpus in src/nn_corpora/spec.py, in TABULATED:
 
     TabulatedCorpus(

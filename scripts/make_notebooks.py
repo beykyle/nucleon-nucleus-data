@@ -4,8 +4,8 @@ the written data and plot it. They never build data; scripts/build.py does. Run 
 
     uv run jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 notebooks/elm/<sector>.ipynb
 
-Each shows the sector's records by curation status, the curation log of the angle-integrated sectors
-(docs/elm_integral/<sector>_log.json), and every record, one figure per target (plotting.record_figures).
+Each shows the sector's records by curation status, the data sets left out (data/<corpus>/excluded.json), and every
+record, one figure per target (plotting.record_figures).
 Regenerating overwrites hand edits.
 """
 from pathlib import Path
@@ -39,12 +39,6 @@ WHERE = {
 }
 
 
-def log_name(corpus: str, sector: str) -> str | None:
-    if sector not in ("neutron_total", "proton_reaction", "proton_reaction_inverse"):
-        return None
-    return "elm_test_neutron_total" if (corpus, sector) == ("elm_test", "neutron_total") else sector
-
-
 def cells(corpus: str, sector: str) -> list:
     md, code = nbf.v4.new_markdown_cell, nbf.v4.new_code_cell
     out = [md(f"# {corpus}: {TITLE[sector]}\n\nA view of `data/{corpus}/{sector}`: it reads the written records and "
@@ -54,12 +48,15 @@ def cells(corpus: str, sector: str) -> list:
                 f"records = plotting.load_records(spec.DATA_DIR / {corpus!r} / {sector!r})\n"
                 "print(len(records), 'records,', sum(len(r['data']['x']) for r in records), 'points')\n"
                 "print(Counter(r['curation']['status'] for r in records if 'curation' in r))")]
-    log = log_name(corpus, sector)
-    if log:
-        out += [md("## Curation log\n\nWhat the build screened, excluded, dropped, repaired and flagged "
-                   f"(`docs/elm_integral/{log}_log.json`, shared by ELM and ELM-light)."),
-                code(f"log = json.loads((spec.REPO_ROOT / 'docs' / 'elm_integral' / '{log}_log.json').read_text())\n"
-                     "for k, v in log.items():\n    print(f'== {k}: {len(v)}')\n    for line in v:\n        print('  ', line)")]
+    out += [md("## Left out\n\nThe data sets the build read but did not write, with the reason of each "
+               f"(`data/{corpus}/excluded.json`; docs/CHAIN.md)."),
+            code(f"section = json.loads((spec.DATA_DIR / {corpus!r} / 'excluded.json').read_text())['sectors'].get({sector!r}, {{}})\n"
+                 "print({k: v for k, v in section.items() if k != 'excluded'})\n"
+                 "for e in section.get('excluded', []):\n"
+                 "    step = e['chain'][-1]\n"
+                 "    energy = e.get('energy', '') if 'energies' not in e else f\"{e['energies'][0]}-{e['energies'][-1]} ({e['count']} energies)\"\n"
+                 "    print(f\"  {e.get('subentry') or e.get('entry')} {e.get('target', '')} {energy} "
+                 "[{step.get('stage', 'curate')}] {step['reason']}\")")]
     out += [md("## Records\n\nEvery record, one figure per target and projectile."),
             code("n = 0\nfor fig, chunk in plotting.record_figures(records):\n    n += len(chunk)\n    plt.show()\n"
                  "assert n == len(records), (n, len(records))")]

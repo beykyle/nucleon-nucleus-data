@@ -54,7 +54,7 @@ import numpy as np
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "src"))
-from nn_corpora import serialize, spec  # noqa: E402
+from nn_corpora import exclusions, serialize, spec  # noqa: E402
 from nn_corpora.chain import AddModel, apply_to_payload  # noqa: E402
 
 #: the TALYS checkout (git submodule); NN_TALYS_DIR points at a built one elsewhere, e.g. another worktree's
@@ -359,10 +359,10 @@ def apply(args) -> None:
                 note = "reaction (OM) = measured nonelastic + TALYS compound elastic"
                 if (~low).any():
                     note += (f"; compound elastic set to 0 above {CE_ZERO_ABOVE_MEV:g} MeV ({int((~low).sum())} "
-                             f"point(s); CE / sigma_R <= 1.3e-5 there in every TALYS run, decision 10)")
+                             f"point(s); CE / sigma_R <= 1.3e-5 there in every TALYS run)")
                 if not low.any():
                     note = (f"reaction (OM) = measured nonelastic: every point above {CE_ZERO_ABOVE_MEV:g} MeV, "
-                            "compound elastic set to 0 (CE / sigma_R <= 1.3e-5 there in every TALYS run, decision 10)")
+                            "compound elastic set to 0 (CE / sigma_R <= 1.3e-5 there in every TALYS run)")
             else:
                 table = load_angular(base / "angular.csv")
                 ratio = str(rec.get("y_units", "")).lower() in ("no-dim", "", "arb-units") and rec["projectile"] == "proton"
@@ -393,6 +393,7 @@ def apply(args) -> None:
         (dst / path.name).write_text(serialize.dumps_records(out, dst_sector))
     for bib in src.glob("*.bib"):
         shutil.copy(bib, dst / f"{dst_sector}.bib")
+    exclusions.flush(out_corpus or args.corpus, dst_sector, n_rec, spec.DATA_DIR)  # every source record written
     print(f"wrote {dst} ({n_rec} records)")
 
 
@@ -416,6 +417,7 @@ def copy(args) -> None:
         (dst / path.name).write_text(serialize.dumps_records(out, args.sector))
     for bib in src.glob("*.bib"):
         shutil.copy(bib, dst / bib.name)
+    exclusions.flush(args.out_corpus, args.sector, n_rec, spec.DATA_DIR)  # every source record written
     print(f"wrote {dst} ({n_rec} records)")
 
 

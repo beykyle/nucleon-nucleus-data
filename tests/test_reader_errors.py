@@ -6,7 +6,7 @@
   (``decisions.drop_reason``), or is allowlisted here with a reason.
 - The static corpora (KDUQ, CHUQ, Test) reproduce the published corpora and carry no correction.
 
-See docs/AUTHOR_UNCERTAINTIES.md.
+See docs/METHODS.md.
 """
 
 from __future__ import annotations
@@ -43,7 +43,7 @@ ALLOWLIST = {
 
 def records(corpus):
     for path in sorted((DATA_DIR / corpus).rglob("*.json")):
-        if path.name == "manifest.json":
+        if path.name in ("manifest.json", "excluded.json"):
             continue
         for rec in json.loads(path.read_text()):
             yield path, rec

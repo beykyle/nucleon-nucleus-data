@@ -168,8 +168,9 @@ def write_sector(
     bibtex: dict[str, str] | None = None,
     data_dir: Path = DATA_DIR,
 ) -> Path:
-    """Write one corpus-sector as given: ``<Target>.json`` per target, plus a ``.bib``. Records of the evaluated corpora
-    pass through ``evaluate`` first, once, in the driver."""
+    """Write one corpus-sector as given: ``<Target>.json`` per target, plus a ``.bib``, and the data sets its build left
+    out (``exclusions.flush``: ``data/<corpus>/excluded.json``). Records of the evaluated corpora pass through
+    ``evaluate`` first, once, in the driver."""
     out = data_dir / corpus / sector
     out.mkdir(parents=True, exist_ok=True)
 
@@ -189,6 +190,9 @@ def write_sector(
         entries = [b for _, b in sorted(bibtex.items()) if b]
         (out / f"{sector}.bib").write_text("\n".join(entries) + "\n")
 
+    from . import exclusions
+
+    exclusions.flush(corpus, sector, len(records), data_dir)
     return out
 
 

@@ -26,7 +26,6 @@ The notebooks (notebooks/elm*/) only read and plot what this writes.
 from __future__ import annotations
 
 import argparse
-import json
 import sys
 from pathlib import Path
 
@@ -35,12 +34,11 @@ sys.path.insert(0, str(REPO_ROOT / "src"))
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
 from nn_corpora import decisions as D  # noqa: E402
-from nn_corpora import elm, elm_curate, integral_curate as ic, serialize, spec  # noqa: E402
+from nn_corpora import elm, elm_curate, exclusions, integral_curate as ic, serialize, spec  # noqa: E402
 
-TABULATED = ("kduq", "chuq", "test")
+TABULATED = tuple(spec.TABULATED)  # kduq, chuq, test and any corpus registered since (docs/PIPELINE.md)
 ELM_SECTORS = ("elastic_diff_xs", "elastic_ay", "charge_exchange", "neutron_total", "proton_reaction")
 ELM_TEST_SECTORS = ("proton_reaction_inverse", "neutron_total")
-LOG_DIR = REPO_ROOT / "docs" / "elm_integral"
 
 
 def _write_angular(result, sector: str) -> None:
@@ -58,9 +56,12 @@ def elm_elastic_diff_xs() -> None:
     result = elm_curate.ElmSectorResult(sector="elastic_diff_xs")
     elm_curate.repair_failed_parses(nn, ("dXS/dA",), result)
     elm_curate.repair_failed_parses(pp, ("dXS/dA", "dXS/dRuth"), result)
-    elm_curate.exclude_entries(nn, "dXS/dA", elm.EXCLUDED_NN, result)
-    elm_curate.exclude_entries(pp, "dXS/dA", elm.EXCLUDED_PP_ABSOLUTE, result)
-    elm_curate.exclude_entries(pp, "dXS/dRuth", elm.EXCLUDED_PP_RUTHERFORD, result)
+    result.read_sets(nn, "neutron")
+    result.read_sets(pp, "proton")
+    elm_curate.exclude_entries(nn, "dXS/dA", elm.EXCLUDED_NN, result, "elm.EXCLUDED_NN", "neutron")
+    elm_curate.exclude_entries(pp, "dXS/dA", elm.EXCLUDED_PP_ABSOLUTE, result, "elm.EXCLUDED_PP_ABSOLUTE", "proton")
+    elm_curate.exclude_entries(pp, "dXS/dRuth", elm.EXCLUDED_PP_RUTHERFORD, result, "elm.EXCLUDED_PP_RUTHERFORD",
+                               "proton")
     # nn and pp are keyed by target: merged, the proton entries would shadow the neutron ones and skip any
     # correction aimed at a neutron entry
     for data in (nn, pp):
@@ -79,8 +80,10 @@ def elm_elastic_ay() -> None:
     result = elm_curate.ElmSectorResult(sector="elastic_ay")
     elm_curate.repair_failed_parses(nn, ("Ay",), result)
     elm_curate.repair_failed_parses(pp, ("Ay",), result)
+    result.read_sets(nn, "neutron")
+    result.read_sets(pp, "proton")
     # 48Ca: E0249 and O0032 are kept for Ay, though excluded from the cross sections, where they duplicate E0166
-    elm_curate.exclude_entries(pp, "Ay", {"E0773": "duplicate", "E0904": "no uncertainties"}, result)
+    elm_curate.exclude_entries(pp, "Ay", elm.EXCLUDED_PP_AY, result, "elm.EXCLUDED_PP_AY", "proton")
     elm_curate.finalize(nn, "elastic_ay", "neutron", result)
     elm_curate.finalize(pp, "elastic_ay", "proton", result)
     _write_angular(result, "elastic_ay")
@@ -109,22 +112,25 @@ def elm_charge_exchange() -> None:
             else:
                 kw["parsing_kwargs"] = elm.PARSE_RECIPES[entry].parsing_kwargs
             elm_curate.readd_entry(pn, target, entry, result, **kw)
-    elm_curate.exclude_entries(pn, "dXS/dA", elm.EXCLUDED_PN, result)
-    elm_curate.drop_subentries(pn, "dXS/dA", elm.SUBENTRY_DROPS, result)
+    result.read_sets(pn, "proton")
+    elm_curate.exclude_entries(pn, "dXS/dA", elm.EXCLUDED_PN, result, "elm.EXCLUDED_PN", "proton")
+    elm_curate.drop_subentries(pn, "dXS/dA", elm.SUBENTRY_DROPS, result, "elm.SUBENTRY_DROPS", "proton")
     elm_curate.apply_repairs(pn, result)
     elm_curate.finalize(pn, "charge_exchange", "proton", result)
     _write_angular(result, "charge_exchange")
 
 
-def _write_log(result, name: str) -> None:
-    LOG_DIR.mkdir(exist_ok=True)
-    (LOG_DIR / f"{name}_log.json").write_text(json.dumps(
-        {k: getattr(result, k) for k in ("screened", "excluded", "dropped", "repaired", "flagged")}, indent=1) + "\n")
-
-
 def integral(sector: str) -> None:
     """neutron_total / proton_reaction of elm and elm_light, or proton_reaction_inverse (elm_test): query, exclusions,
-    error roles, pointer averages, composition, (sigma_tot) low-energy limits, records, selection, write."""
+    error roles, pointer averages, composition, (sigma_tot) low-energy limits, records, selection, write. The data
+    sets of the corpora this build does not write (the deformed targets elm_test writes) are accounted for by the
+    elm_test build (exclusions.scoped)."""
+    keep = {D.TEST_CORPUS} if sector == "proton_reaction_inverse" else {"elm", "elm_light"}
+    with exclusions.scoped(keep, sector):
+        _integral(sector)
+
+
+def _integral(sector: str) -> None:
     result = ic.IntegralResult(sector)
     if sector == "proton_reaction_inverse":
         ic.query_inverse(result)
@@ -153,11 +159,15 @@ def integral(sector: str) -> None:
             out = serialize.write_sector(serialize.evaluate(recs, corpus, sector), corpus=corpus, sector=sector,
                                          bibtex=bib)
             print(f"wrote {len(recs)} records to {out}")
-    _write_log(result, sector)
 
 
 def elm_test_neutron_total() -> None:
     """The deformed actinides (ic.curate_holdout) and the deformed targets of the main query (natural Sm)."""
+    with exclusions.scoped({D.TEST_CORPUS}, "neutron_total"):
+        _elm_test_neutron_total()
+
+
+def _elm_test_neutron_total() -> None:
     result = ic.curate_holdout()
     print(result.summary())
     recs_m, bib_m, log_m = ic.deformed_from_main()
@@ -171,7 +181,6 @@ def elm_test_neutron_total() -> None:
         print(f"wrote {len(recs)} records to {out}")
     else:
         print("deformed actinides routed to elm (written by the elm neutron_total build)")
-    _write_log(result, "elm_test_neutron_total")
 
 
 ELM = {"elastic_diff_xs": elm_elastic_diff_xs, "elastic_ay": elm_elastic_ay, "charge_exchange": elm_charge_exchange,

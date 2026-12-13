@@ -23834,7 +23834,7 @@
         "notes": [],
         "chain": [
             {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [12, 6], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
-            {"op": "drop", "reason": "the analyzing power cannot physically exceed 1", "removed": "15", "rule": "|Ay| > 1.1"},
+            {"op": "drop", "reason": "the analyzing power cannot physically exceed 1", "removed": "15", "kind": "bound", "limit": 1.1},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ],
         "evaluations": [

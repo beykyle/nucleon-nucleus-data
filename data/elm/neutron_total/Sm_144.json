@@ -66,14 +66,14 @@
         "regions": {
             "low_energy_limit_MeV": 0.013,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "no usable low-energy average at f = 0.05 (top bin fails at 21 %: the Macklin sets need curation (G)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV",
+            "limit_reason": "no usable low-energy average at f = 0.05 (the top bin fluctuates 21 % (Macklin sets)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "E_low_MeV": null,
                 "guard_MeV": 0.013,
                 "default_use_from_MeV": 3.0,
-                "default_use_reason": "no usable low-energy average at f = 0.05 (top bin fails at 21 %: the Macklin sets need curation (G)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV",
-                "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
+                "default_use_reason": "no usable low-energy average at f = 0.05 (the top bin fluctuates 21 % (Macklin sets)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV",
+                "source": "5 %-of-E averages of the dense sigma_tot sets, from a build with every point written to the 10 keV floor (f = 0.05, k = 5, X = 5 %); read +-1 factor-2 bin; per target: evidence/e_low.md"
             }
         },
         "sample_thickness": {
@@ -84,7 +84,7 @@
         "chain": [
             {"op": "read", "reason": "per-point = DATA-ERR (total)", "source": "integral_set", "args": {"sector": "neutron_total", "pointer": "", "nucleus": [144, 62], "reaction": "N,TOT", "raw": false}},
             {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
-            {"op": "window", "reason": "no usable low-energy average at f = 0.05 (top bin fails at 21 %: the Macklin sets need curation (G)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV", "lo": 0.013, "removed": "199-5353"},
+            {"op": "window", "reason": "no usable low-energy average at f = 0.05 (the top bin fluctuates 21 % (Macklin sets)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV", "lo": 0.013, "removed": "199-5353"},
             {"op": "sort", "order": "198-0"}
         ],
         "selection": {
@@ -94,7 +94,7 @@
         "curation": {
             "version": 2,
             "status": "excluded",
-            "reasons": ["144Sm Macklin 1993 thick reprocessed Sm2O3 sample: the oxygen (1.5 O / Sm) appears not subtracted (inference: 16O 434 keV resonance at full size in the companion runs; +4.6-6.2 b over the thin run 13587007 ~ 1.5 sigma(16O)); not usable without an oxygen subtraction (G; Kyle 12-10: drop)", "low-energy default limit 3 MeV (no usable low-energy average at f = 0.05 (top bin fails at 21 %: the Macklin sets need curation (G)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV)"],
+            "reasons": ["144Sm Macklin 1993 thick reprocessed Sm2O3 sample: the oxygen (1.5 O / Sm) appears not subtracted (inference: 16O 434 keV resonance at full size in the companion runs; +4.6-6.2 b over the thin run 13587007 ~ 1.5 sigma(16O)); not usable without an oxygen subtraction", "low-energy default limit 3 MeV (no usable low-energy average at f = 0.05 (the top bin fluctuates 21 % (Macklin sets)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV)"],
             "core": false,
             "core_reason": null,
             "group": "13587",
@@ -176,14 +176,14 @@
         "regions": {
             "low_energy_limit_MeV": 0.013,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "no usable low-energy average at f = 0.05 (top bin fails at 21 %: the Macklin sets need curation (G)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV",
+            "limit_reason": "no usable low-energy average at f = 0.05 (the top bin fluctuates 21 % (Macklin sets)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "E_low_MeV": null,
                 "guard_MeV": 0.013,
                 "default_use_from_MeV": 3.0,
-                "default_use_reason": "no usable low-energy average at f = 0.05 (top bin fails at 21 %: the Macklin sets need curation (G)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV",
-                "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
+                "default_use_reason": "no usable low-energy average at f = 0.05 (the top bin fluctuates 21 % (Macklin sets)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV",
+                "source": "5 %-of-E averages of the dense sigma_tot sets, from a build with every point written to the 10 keV floor (f = 0.05, k = 5, X = 5 %); read +-1 factor-2 bin; per target: evidence/e_low.md"
             }
         },
         "sample_thickness": {
@@ -194,7 +194,7 @@
         "chain": [
             {"op": "read", "reason": "per-point = DATA-ERR (total)", "source": "integral_set", "args": {"sector": "neutron_total", "pointer": "", "nucleus": [144, 62], "reaction": "N,TOT", "raw": false}},
             {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
-            {"op": "window", "reason": "no usable low-energy average at f = 0.05 (top bin fails at 21 %: the Macklin sets need curation (G)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV", "lo": 0.013, "removed": "2784-6780"},
+            {"op": "window", "reason": "no usable low-energy average at f = 0.05 (the top bin fluctuates 21 % (Macklin sets)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV", "lo": 0.013, "removed": "2784-6780"},
             {"op": "sort", "order": "2783-0"}
         ],
         "selection": {
@@ -204,7 +204,7 @@
         "curation": {
             "version": 2,
             "status": "excluded",
-            "reasons": ["144Sm Macklin 1993 thin capture disk (0.00161 atoms/b): per-point errors ~100 %, below 0.2 MeV only, in resolved resonances (averaging REPORT: E_low none) (G; Kyle 12-10: drop)", "low-energy default limit 3 MeV (no usable low-energy average at f = 0.05 (top bin fails at 21 %: the Macklin sets need curation (G)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV)"],
+            "reasons": ["144Sm Macklin 1993 thin capture disk (0.00161 atoms/b): per-point errors ~100 %, below 0.2 MeV only, in resolved resonances (no usable 5 %-of-E average)", "low-energy default limit 3 MeV (no usable low-energy average at f = 0.05 (the top bin fluctuates 21 % (Macklin sets)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV)"],
             "core": false,
             "core_reason": null,
             "group": "13587",
@@ -286,14 +286,14 @@
         "regions": {
             "low_energy_limit_MeV": 0.013,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "no usable low-energy average at f = 0.05 (top bin fails at 21 %: the Macklin sets need curation (G)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV",
+            "limit_reason": "no usable low-energy average at f = 0.05 (the top bin fluctuates 21 % (Macklin sets)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "E_low_MeV": null,
                 "guard_MeV": 0.013,
                 "default_use_from_MeV": 3.0,
-                "default_use_reason": "no usable low-energy average at f = 0.05 (top bin fails at 21 %: the Macklin sets need curation (G)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV",
-                "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
+                "default_use_reason": "no usable low-energy average at f = 0.05 (the top bin fluctuates 21 % (Macklin sets)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV",
+                "source": "5 %-of-E averages of the dense sigma_tot sets, from a build with every point written to the 10 keV floor (f = 0.05, k = 5, X = 5 %); read +-1 factor-2 bin; per target: evidence/e_low.md"
             }
         },
         "sample_thickness": {
@@ -304,7 +304,7 @@
         "chain": [
             {"op": "read", "reason": "per-point = DATA-ERR (total)", "source": "integral_set", "args": {"sector": "neutron_total", "pointer": "", "nucleus": [144, 62], "reaction": "N,TOT", "raw": false}},
             {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
-            {"op": "window", "reason": "no usable low-energy average at f = 0.05 (top bin fails at 21 %: the Macklin sets need curation (G)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV", "lo": 0.013, "removed": "7288-10985"},
+            {"op": "window", "reason": "no usable low-energy average at f = 0.05 (the top bin fluctuates 21 % (Macklin sets)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV", "lo": 0.013, "removed": "7288-10985"},
             {"op": "sort", "order": "7287-0"}
         ],
         "selection": {
@@ -314,7 +314,7 @@
         "curation": {
             "version": 2,
             "status": "excluded",
-            "reasons": ["144Sm Macklin 1993 thick Sm2O3 run: 4.6-6.2 b above 13587007 at 20-190 keV (ratio 0.94 -> 0.57), the 16O resonances at 0.434, 1.0, 1.31 MeV present: oxygen not subtracted (inference); EXFOR 96.47 % vs the paper's compensated 99.61 % (G; Kyle 12-10: drop)", "low-energy default limit 3 MeV (no usable low-energy average at f = 0.05 (top bin fails at 21 %: the Macklin sets need curation (G)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV)"],
+            "reasons": ["144Sm Macklin 1993 thick Sm2O3 run: 4.6-6.2 b above 13587007 at 20-190 keV (ratio 0.94 -> 0.57), the 16O resonances at 0.434, 1.0, 1.31 MeV present: oxygen not subtracted (inference); EXFOR 96.47 % vs the paper's compensated 99.61 %", "low-energy default limit 3 MeV (no usable low-energy average at f = 0.05 (the top bin fluctuates 21 % (Macklin sets)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV)"],
             "core": false,
             "core_reason": null,
             "group": "13587",
@@ -396,14 +396,14 @@
         "regions": {
             "low_energy_limit_MeV": 0.013,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "no usable low-energy average at f = 0.05 (top bin fails at 21 %: the Macklin sets need curation (G)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV",
+            "limit_reason": "no usable low-energy average at f = 0.05 (the top bin fluctuates 21 % (Macklin sets)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "E_low_MeV": null,
                 "guard_MeV": 0.013,
                 "default_use_from_MeV": 3.0,
-                "default_use_reason": "no usable low-energy average at f = 0.05 (top bin fails at 21 %: the Macklin sets need curation (G)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV",
-                "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
+                "default_use_reason": "no usable low-energy average at f = 0.05 (the top bin fluctuates 21 % (Macklin sets)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV",
+                "source": "5 %-of-E averages of the dense sigma_tot sets, from a build with every point written to the 10 keV floor (f = 0.05, k = 5, X = 5 %); read +-1 factor-2 bin; per target: evidence/e_low.md"
             }
         },
         "sample_thickness": {
@@ -414,7 +414,7 @@
         "chain": [
             {"op": "read", "reason": "per-point = DATA-ERR (total)", "source": "integral_set", "args": {"sector": "neutron_total", "pointer": "", "nucleus": [144, 62], "reaction": "N,TOT", "raw": false}},
             {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
-            {"op": "window", "reason": "no usable low-energy average at f = 0.05 (top bin fails at 21 %: the Macklin sets need curation (G)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV", "lo": 0.013, "removed": "8265-8609"},
+            {"op": "window", "reason": "no usable low-energy average at f = 0.05 (the top bin fluctuates 21 % (Macklin sets)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV", "lo": 0.013, "removed": "8265-8609"},
             {"op": "sort", "order": "8264-0"}
         ],
         "selection": {
@@ -424,7 +424,7 @@
         "curation": {
             "version": 2,
             "status": "excluded",
-            "reasons": ["144Sm Macklin 1993 thick Sm2O3 run: as 13587008, and 13 b at 10-23 MeV against 5.1 b at 14.2 MeV (40302009): unreliable above ~3 MeV (G; Kyle 12-10: drop)", "low-energy default limit 3 MeV (no usable low-energy average at f = 0.05 (top bin fails at 21 %: the Macklin sets need curation (G)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV)"],
+            "reasons": ["144Sm Macklin 1993 thick Sm2O3 run: as 13587008, and 13 b at 10-23 MeV against 5.1 b at 14.2 MeV (40302009): unreliable above ~3 MeV", "low-energy default limit 3 MeV (no usable low-energy average at f = 0.05 (the top bin fluctuates 21 % (Macklin sets)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV)"],
             "core": false,
             "core_reason": null,
             "group": "13587",
@@ -497,14 +497,14 @@
         "regions": {
             "low_energy_limit_MeV": 0.013,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "no usable low-energy average at f = 0.05 (top bin fails at 21 %: the Macklin sets need curation (G)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV",
+            "limit_reason": "no usable low-energy average at f = 0.05 (the top bin fluctuates 21 % (Macklin sets)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "E_low_MeV": null,
                 "guard_MeV": 0.013,
                 "default_use_from_MeV": 3.0,
-                "default_use_reason": "no usable low-energy average at f = 0.05 (top bin fails at 21 %: the Macklin sets need curation (G)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV",
-                "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
+                "default_use_reason": "no usable low-energy average at f = 0.05 (the top bin fluctuates 21 % (Macklin sets)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV",
+                "source": "5 %-of-E averages of the dense sigma_tot sets, from a build with every point written to the 10 keV floor (f = 0.05, k = 5, X = 5 %); read +-1 factor-2 bin; per target: evidence/e_low.md"
             }
         },
         "sample_thickness": {
@@ -515,7 +515,7 @@
         "chain": [
             {"op": "read", "reason": "per-point = DATA-ERR (total)", "source": "integral_set", "args": {"sector": "neutron_total", "pointer": "", "nucleus": [144, 62], "reaction": "N,TOT", "raw": false}},
             {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0", "before": [0.06]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0", "before": [0.06]}
         ],
         "selection": {
             "default_use_e_range_MeV": [3.0, null]
@@ -524,7 +524,7 @@
         "curation": {
             "version": 2,
             "status": "excluded",
-            "reasons": ["composition unknown (decision 7)", "low-energy default limit 3 MeV (no usable low-energy average at f = 0.05 (top bin fails at 21 %: the Macklin sets need curation (G)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV)"],
+            "reasons": ["composition unknown: the sample's isotopic composition is not stated, so it cannot be modelled", "low-energy default limit 3 MeV (no usable low-energy average at f = 0.05 (the top bin fluctuates 21 % (Macklin sets)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV)"],
             "core": false,
             "core_reason": null,
             "group": "40302",
@@ -536,7 +536,7 @@
                 },
                 "energy_band_majority": "10-30"
             },
-            "flags": ["isotope_coded_no_stated_composition: exclude (Dyumin 1973: oxides converted to fluorides, no enrichment stated); docs/S4_ISOTOPE_CODED_REPORT.md"]
+            "flags": ["isotope_coded_no_stated_composition: exclude (Dyumin 1973: oxides converted to fluorides, no enrichment stated); evidence/composition.md"]
         }
     }
 ]

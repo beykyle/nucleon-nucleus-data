@@ -24,7 +24,7 @@
         "chain": [
             {"op": "read", "args": {"quantity": "XS", "reaction": {"target": [208, 82], "projectile": [1, 1], "process": "non"}, "settings": {"elastic_only": false, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "add_model", "reason": "reaction (OM) = measured nonelastic + TALYS compound elastic; compound elastic set to 0 above 50 MeV (1 point(s); CE / sigma_R <= 1.3e-5 there in every TALYS run, decision 10)", "values": [1.00022e-10, 9.999999999999999e-11, 9.999999999999999e-11, 0.0], "sign": 1.0, "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.09, 0.1, 0.093, 0.095]}
+            {"op": "add_model", "reason": "reaction (OM) = measured nonelastic + TALYS compound elastic; compound elastic set to 0 above 50 MeV (1 point(s); CE / sigma_R <= 1.3e-5 there in every TALYS run)", "values": [1.00022e-10, 9.999999999999999e-11, 9.999999999999999e-11, 0.0], "sign": 1.0, "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.09, 0.1, 0.093, 0.095]}
         ]
     },
     {
@@ -108,7 +108,7 @@
         "chain": [
             {"op": "read", "args": {"quantity": "XS", "reaction": {"target": [208, 82], "projectile": [1, 1], "process": "non"}, "settings": {"elastic_only": false, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "add_model", "reason": "reaction (OM) = measured nonelastic: every point above 50 MeV, compound elastic set to 0 (CE / sigma_R <= 1.3e-5 there in every TALYS run, decision 10)", "values": [0.0], "sign": 1.0, "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.0545]}
+            {"op": "add_model", "reason": "reaction (OM) = measured nonelastic: every point above 50 MeV, compound elastic set to 0 (CE / sigma_R <= 1.3e-5 there in every TALYS run)", "values": [0.0], "sign": 1.0, "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.0545]}
         ]
     }
 ]

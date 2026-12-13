@@ -1,0 +1,41 @@
+{
+ "corpus": "kduq_evaluated_direct",
+ "sectors": {
+  "neutron_ay": {
+   "read": 30,
+   "written": 30,
+   "excluded_count": 0,
+   "excluded": []
+  },
+  "neutron_elastic": {
+   "read": 583,
+   "written": 583,
+   "excluded_count": 0,
+   "excluded": []
+  },
+  "neutron_total": {
+   "read": 66,
+   "written": 66,
+   "excluded_count": 0,
+   "excluded": []
+  },
+  "proton_ay": {
+   "read": 54,
+   "written": 54,
+   "excluded_count": 0,
+   "excluded": []
+  },
+  "proton_elastic": {
+   "read": 100,
+   "written": 100,
+   "excluded_count": 0,
+   "excluded": []
+  },
+  "proton_reaction": {
+   "read": 81,
+   "written": 81,
+   "excluded_count": 0,
+   "excluded": []
+  }
+ }
+}

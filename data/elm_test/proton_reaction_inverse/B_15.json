@@ -50,7 +50,7 @@
             "exfor_target": "B-15"
         },
         "out_of_domain": "inverse-kinematics",
-        "out_of_domain_reason": "rare-isotope beam on hydrogen (inverse kinematics; decision 1): outside the stable targets the model is calibrated on; an extrapolation test",
+        "out_of_domain_reason": "rare-isotope beam on hydrogen (inverse kinematics): outside the stable targets the model is calibrated on; an extrapolation test",
         "inverse_kinematics": true,
         "nucleus": "B-15",
         "measured_quantity": "sigma_R",
@@ -59,7 +59,7 @@
             {"op": "read", "reason": "per-point = DATA-ERR (total)", "source": "integral_set", "args": {"sector": "proton_reaction_inverse", "pointer": "", "nucleus": [15, 5], "reaction": "5-B-15,NON", "raw": false}},
             {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
             {"op": "frame", "kind": "inverse_to_forward", "target": [15, 5]},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "4", "before": [0.006]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "4", "before": [0.006]}
         ],
         "evaluations": ["elm-evaluation v1"],
         "curation": {

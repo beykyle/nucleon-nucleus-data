@@ -22,6 +22,7 @@ Plain metadata (composition, normalisation components, regions, selection, the c
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import MISSING, dataclass, field, fields, replace
 from functools import lru_cache
 from typing import ClassVar
@@ -77,11 +78,17 @@ def runs(idx) -> str:
     return ",".join(out)
 
 
+_RUN = re.compile(r"(-?\d+)(?:-(-?\d+))?")
+
+
 def unruns(text: str) -> list[int]:
     out = []
     for part in filter(None, text.split(",")):
-        a, _, b = part.partition("-")
-        a, b = int(a), int(b or a)
+        m = _RUN.fullmatch(part.strip())
+        if m is None:
+            raise ValueError(f"not an index run: {part!r}")
+        a = int(m[1])
+        b = int(m[2]) if m[2] is not None else a
         out += list(range(a, b + 1)) if a <= b else list(range(a, b - 1, -1))
     return out
 
@@ -135,10 +142,24 @@ class Step:
     @staticmethod
     def from_dict(d: dict) -> "Step":
         d = {k: unruns(v) if k in INDEX_FIELDS and isinstance(v, str) else v for k, v in d.items()}
-        return STEPS[d.pop("op")](**d)
+        op = d.pop("op")
+        return STEPS[op](**_legacy(op, d))
 
     def describe(self) -> str:
         return str(self) + (f": {self.reason}" if self.reason else "")
+
+
+def _legacy(op: str, d: dict) -> dict:
+    """Step dicts written before the reason / parameter split (Drop ``rule``, Scale ``what``, ErrorSet ``source``):
+    the free text joins the reason, so older data still load."""
+    for key in {"drop": ("rule",), "scale": ("what",), "error_set": ("source",)}.get(op, ()):
+        if key in d:
+            text = d.pop(key)
+            if key == "what":
+                d["units"] = text
+            elif text:
+                d["reason"] = f"{text}: {d['reason']}" if d.get("reason") else text
+    return d
 
 
 def _same(a, b) -> bool:
@@ -214,12 +235,16 @@ class Read(Step):
 
 @dataclass(kw_only=True)
 class Drop(Step):
-    """Remove the points at ``removed`` (indices into the points as they were)."""
+    """Remove the points at ``removed`` (indices into the points as they were). ``kind`` names the rule (``blank``:
+    no value; ``bound``: |y| above ``limit``; ``angle``: x below ``limit``; ``downsample``: at most ``limit`` points
+    per MeV; ``band``: x inside ``band``; ``point``: points named one by one); the reason says why."""
 
     op = "drop"
     invertible = False
     removed: list = field(default_factory=list)
-    rule: str = ""
+    kind: str = ""
+    limit: float | None = None
+    band: list | None = None
 
     def apply(self, p):
         keep = np.ones(p.n, dtype=bool)
@@ -227,7 +252,12 @@ class Drop(Step):
         return p.take(keep)
 
     def __str__(self):
-        return f"drop {len(self.removed)} pt" + (f" ({self.rule})" if self.rule else "")
+        what = {"blank": "blank value", "bound": f"|y| > {self.limit:g}" if self.limit is not None else "bound",
+                "angle": f"x < {self.limit:g} deg" if self.limit is not None else "angle",
+                "downsample": f"downsample to {self.limit:g} per MeV" if self.limit is not None else "downsample",
+                "band": f"band {self.band[0]:g}-{self.band[1]:g} MeV" if self.band else "band",
+                "point": "single points"}.get(self.kind, self.kind)
+        return f"drop {len(self.removed)} pt" + (f" ({what})" if what else "")
 
 
 @dataclass(kw_only=True)
@@ -284,13 +314,14 @@ class Sort(Step):
 
 @dataclass(kw_only=True)
 class Scale(Step):
-    """Multiply values (and, if ``errors``, uncertainties) by ``factor``, at ``idx`` (None: every point)."""
+    """Multiply values (and, if ``errors``, uncertainties) by ``factor``, at ``idx`` (None: every point); ``units``:
+    the unit change the factor makes ("mb/sr → b/sr"), if that is what it is."""
 
     op = "scale"
     factor: float = 1.0
     idx: list | None = None
     errors: bool = True
-    what: str = ""
+    units: str = ""
 
     def apply(self, p):
         if self.idx is None:
@@ -312,7 +343,7 @@ class Scale(Step):
 
     def __str__(self):
         at = "" if self.idx is None else f" at {len(self.idx)} pt"
-        return f"scale ×{self.factor:g}{at}" + (f" ({self.what})" if self.what else "")
+        return f"scale ×{self.factor:g}{at}" + (f" (units {self.units})" if self.units else "")
 
 
 @dataclass(kw_only=True)
@@ -432,13 +463,14 @@ class _StoresBefore:
 
 @dataclass(kw_only=True)
 class ErrorSet(_StoresBefore, Step):
-    """Replace the uncertainties at ``idx`` by ``values`` (one value for all, or one per index)."""
+    """Replace the uncertainties at ``idx`` by ``values`` (one value for all, or one per index); ``from_subentry``:
+    the data set the values are taken from, if another."""
 
     op = "error_set"
     idx: list = field(default_factory=list)
     values: list | float = 0.0
     before: list = field(default_factory=list)
-    source: str = ""
+    from_subentry: str = ""
 
     def apply(self, p):
         e = p.y_err.copy()
@@ -446,7 +478,7 @@ class ErrorSet(_StoresBefore, Step):
         return replace(p, y_err=e)
 
     def __str__(self):
-        return f"set uncertainty at {len(self.idx)} pt" + (f" ({self.source})" if self.source else "")
+        return f"set uncertainty at {len(self.idx)} pt" + (f" (from {self.from_subentry})" if self.from_subentry else "")
 
 
 @dataclass(kw_only=True)
@@ -627,6 +659,26 @@ class Round(Step):
 
     def __str__(self):
         return f"round to {self.decimals} decimals (JSON writer)"
+
+
+@dataclass(kw_only=True)
+class Exclude(Step):
+    """The whole data set is left out of the corpus: the last step of an entry of ``data/<corpus>/excluded.json``
+    (``nn_corpora.exclusions``). ``register`` and ``key``: the decision table that holds the decision and its key,
+    where one does (``elm.EXCLUDED_NN``, ``"10817"``); a rule applied to every data set (no uncertainty, too few
+    points) has none."""
+
+    op = "exclude"
+    invertible = False
+    register: str = ""
+    key: str = ""
+
+    def apply(self, p):
+        return p if p is None else p.take(np.zeros(p.n, dtype=bool))
+
+    def __str__(self):
+        where = f" ({self.register}" + (f" {self.key}" if self.key else "") + ")" if self.register else ""
+        return "exclude the data set" + where
 
 
 # --------------------------------------------------------------------------------------------------------------------

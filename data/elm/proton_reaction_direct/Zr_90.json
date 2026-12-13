@@ -56,7 +56,7 @@
             "fraction_err": null,
             "source": "EXFOR C1217001: 'Data corrected for samples impurities' (Ingemarsson-type correction to the pure isotope; enrichment itself not stated): read as isotopic",
             "other_elements": "",
-            "note": "corrected to pure 90Zr by the authors (Dicello & Igo, PR 157, 1001 (1967), p. 1013: '(sigma_R)corr, which is the value of (sigma_R)av corrected for isotope impurities in the targets' (EXFOR C1217001: 'Data corrected for samples impurities')): no composition weights (decisions.AUTHOR_CORRECTED)",
+            "note": "corrected to pure 90Zr by the authors (Dicello & Igo, PR 157, 1001 (1967), p. 1013: '(sigma_R)corr, which is the value of (sigma_R)av corrected for isotope impurities in the targets' (EXFOR C1217001: 'Data corrected for samples impurities')): no composition weights",
             "composition_corrected_by_authors": {
                 "quote": "(sigma_R)corr ... corrected for isotope impurities in the targets",
                 "source": "Dicello & Igo, PR 157, 1001 (1967), p. 1013: '(sigma_R)corr, which is the value of (sigma_R)av corrected for isotope impurities in the targets' (EXFOR C1217001: 'Data corrected for samples impurities')",
@@ -237,7 +237,7 @@
         "chain": [
             {"op": "read", "reason": "per-point = ERR-S", "source": "integral_set", "args": {"sector": "proton_reaction", "pointer": "", "nucleus": [90, 40], "reaction": "P,NON", "raw": false}},
             {"op": "norm", "reason": "author: Auce et al., PRC 71, 064606 (2005): ERR-SYS 2 % (90Zr)", "to": 0.02},
-            {"op": "add_model", "reason": "reaction (OM) = measured nonelastic: every point above 50 MeV, compound elastic set to 0 (CE / sigma_R <= 1.3e-5 there in every TALYS run, decision 10)", "values": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "sign": 1.0, "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.06, 0.06, 0.05, 0.034, 0.027, 0.02]}
+            {"op": "add_model", "reason": "reaction (OM) = measured nonelastic: every point above 50 MeV, compound elastic set to 0 (CE / sigma_R <= 1.3e-5 there in every TALYS run)", "values": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "sign": 1.0, "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.06, 0.06, 0.05, 0.034, 0.027, 0.02]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -352,7 +352,7 @@
         "chain": [
             {"op": "read", "reason": "per-point = DATA-ERR (total)", "source": "integral_set", "args": {"sector": "proton_reaction", "pointer": "", "nucleus": [90, 40], "reaction": "P,NON", "raw": false}},
             {"op": "norm", "reason": "author: Menet et al., PRC 4, 1114 (1971), ERR-ANALYS: ERR-1 2 % for the thick targets, 5 % for the thin (which is which not given): 5 %", "to": 0.05},
-            {"op": "add_model", "reason": "reaction (OM) = measured nonelastic + TALYS compound elastic; compound elastic set to 0 above 50 MeV (1 point(s); CE / sigma_R <= 1.3e-5 there in every TALYS run, decision 10)", "values": [1.67564e-10, 1.00087e-10, 9.999999999999999e-11, 0.0], "sign": 1.0, "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.045, 0.065, 0.059000000000000004, 0.042]}
+            {"op": "add_model", "reason": "reaction (OM) = measured nonelastic + TALYS compound elastic; compound elastic set to 0 above 50 MeV (1 point(s); CE / sigma_R <= 1.3e-5 there in every TALYS run)", "values": [1.67564e-10, 1.00087e-10, 9.999999999999999e-11, 0.0], "sign": 1.0, "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.045, 0.065, 0.059000000000000004, 0.042]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -449,7 +449,7 @@
         "chain": [
             {"op": "read", "reason": "per-point = ERR-T (total)", "source": "integral_set", "args": {"sector": "proton_reaction", "pointer": "", "nucleus": [90, 40], "reaction": "P,NON", "raw": false}},
             {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
-            {"op": "add_model", "reason": "reaction (OM) = measured nonelastic: every point above 50 MeV, compound elastic set to 0 (CE / sigma_R <= 1.3e-5 there in every TALYS run, decision 10)", "values": [0.0], "sign": 1.0, "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.032]}
+            {"op": "add_model", "reason": "reaction (OM) = measured nonelastic: every point above 50 MeV, compound elastic set to 0 (CE / sigma_R <= 1.3e-5 there in every TALYS run)", "values": [0.0], "sign": 1.0, "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.032]}
         ],
         "evaluations": [
             "elm-evaluation v1"

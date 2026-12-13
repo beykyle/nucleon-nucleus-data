@@ -1,6 +1,6 @@
 """Curation of the ELM angle-integrated sectors from scratch: sigma_tot(n), sigma_R(p), sigma_R(p) in inverse kinematics.
 
-The ELM-notebook route (design ``docs/ELM_INTEGRAL_CURATION_DESIGN.md``): an EXFOR query over every ELM and ELM-light
+The ELM-notebook route (methods: ``docs/METHODS.md``): an EXFOR query over every ELM and ELM-light
 target and its natural element (and, for the inverse sector, every rare-isotope beam on hydrogen in
 ``decisions.INVERSE_ENTRIES``), then the judgements of :mod:`nn_corpora.decisions` applied in order, each one
 reported. The functions are re-exported by :mod:`nn_corpora.elm_curate`; ``scripts/build.py``
@@ -36,7 +36,7 @@ from pathlib import Path
 import numpy as np
 
 from . import decisions as D
-from . import errors, serialize, spec, x4text
+from . import errors, exclusions, serialize, spec, x4text
 from . import composition as C
 from .composition import natural_abundances, natural_source
 from .chain import Chain, Combine, Drop, ErrorAdd, ErrorSet, Frame, Norm, Points, Read, Sort, Window
@@ -101,6 +101,8 @@ class IntegralSet:
     #: the arguments of read_set that read this set (the chain's Read), and the chain of steps
     read_args: dict = field(default_factory=dict)
     chain: Chain = field(default_factory=Chain)
+    #: the corpus the set was counted as read into (nn_corpora.exclusions; set_corpus at the read)
+    ledger: str = ""
 
     @property
     def key(self) -> str:
@@ -147,6 +149,19 @@ class IntegralResult:
     bibtex: dict = field(default_factory=dict)
     #: sigma_tot: file target -> (low-energy limit MeV, reason, details) (low_energy_limit)
     limits: dict = field(default_factory=dict)
+    #: record every data set read and left out in nn_corpora.exclusions (off for a replay's read)
+    ledger: bool = True
+
+    @property
+    def ledger_sector(self) -> str:
+        """The sector the records are written to (the hold-out sets are written as neutron_total)."""
+        return "neutron_total" if self.sector == D.HOLDOUT_SECTOR else self.sector
+
+    def exclude(self, s: "IntegralSet", why: str, stage: str = "curate", **kw) -> None:
+        """Record a set left out (``exclusions.exclude``), with the steps applied before."""
+        if self.ledger:
+            exclusions.exclude(s.ledger or target_corpus(self, s.nucleus, s.kinematics), self.ledger_sector, why,
+                               stage=stage, chain=list(s.chain), **set_identity(s), **kw)
 
     def summary(self) -> str:
         n_pts = sum(len(r.payload["data"]["x"]) for r in self.records)
@@ -159,6 +174,45 @@ class IntegralResult:
                 lines.append(f"  {label} ({len(items)})")
                 lines.extend(f"    {i}" for i in items)
         return "\n".join(lines)
+
+
+def target_corpus(result: IntegralResult, nucleus, kinematics: str = "forward") -> str:
+    """The corpus a set of this target is written to, as ``_record`` routes it (``decisions.route``); a row with no
+    single target (a compound target code) is counted in elm."""
+    t = tuple(nucleus) if isinstance(nucleus, (tuple, list)) else None
+    corpus = "elm" if t is None else D.corpus_of(t)
+    if kinematics == "inverse" or result.sector == "proton_reaction_inverse":
+        return D.route("inverse-kinematics", corpus)[0]
+    if result.sector == D.HOLDOUT_SECTOR or (t is not None and t in D.DEFORMED_TARGETS):
+        return D.route("deformed", corpus)[0]
+    return corpus
+
+
+def set_identity(s: "IntegralSet") -> dict:
+    t = s.file_target or s.nucleus
+    return {"subentry": s.subentry, "entry": s.entry, "pointer": s.pointer or None, "target": _label(t),
+            "projectile": "neutron" if s.sector.startswith("neutron") else "proton", "quantity": ",".join(s.quantity),
+            "kinematics": s.kinematics if s.kinematics != "forward" else None}
+
+
+def _screen(result: IntegralResult, key: str, nucleus, why: str, kinematics: str = "forward") -> None:
+    """An index row not taken (read stage): listed in ``result.screened`` and recorded as a data set left out."""
+    tlabel = nucleus if isinstance(nucleus, str) else ("?" if nucleus is None else _label(nucleus))
+    result.screened.append((key, tlabel, why))
+    if result.ledger:
+        sub, _, ptr = key.partition("#")
+        exclusions.exclude(target_corpus(result, None if isinstance(nucleus, str) else nucleus, kinematics),
+                           result.ledger_sector, why, stage="read", read=True, subentry=sub, entry=sub[:5],
+                           pointer=ptr or None, target=tlabel,
+                           projectile="neutron" if result.sector.startswith("neutron") else "proton")
+
+
+def _taken(result: IntegralResult, s: "IntegralSet") -> None:
+    """A set read: counted as read into its corpus (``exclusions``)."""
+    result.sets.append(s)
+    if result.ledger:
+        s.ledger = target_corpus(result, s.nucleus, s.kinematics)
+        exclusions.count(s.ledger, result.ledger_sector, read=1)
 
 
 # ---------------------------------------------------------------------------
@@ -396,7 +450,7 @@ def read_set(sector: str, entry: str, subentry: str, pointer: str, nucleus, reac
     from exfor_tools.parsing import parse_energy_dependent_xs, parse_inc_energy
 
     key = subentry + (f"#{pointer}" if pointer else "")
-    tlabel = "?" if nucleus is None else _label(nucleus)
+    kin = "inverse" if sector.endswith("inverse") else "forward"
     try:
         ds = _data_set(entry, subentry, pointer)
     except errors.EntryUnavailable:
@@ -406,29 +460,28 @@ def read_set(sector: str, entry: str, subentry: str, pointer: str, nucleus, reac
             ds = next((v for k, v in raw_entry_data_sets(entry).items()
                        if k[1] == subentry and k[2].strip() == pointer), None)
         except Exception as exc:  # noqa: BLE001 - reported
-            result.screened.append((key, tlabel, f"not in the x4i3 index and its .x4 file does not parse "
-                                                 f"({type(exc).__name__}: {str(exc)[:80]}); found by the raw-file "
-                                                 "search (design section 9 step 5), to report to x4i3 / the NRDC"))
+            _screen(result, key, nucleus, f"not in the x4i3 index and its .x4 file does not parse "
+                                          f"({type(exc).__name__}: {str(exc)[:80]}); found by a search of the raw "
+                                          "EXFOR files, to report to x4i3 / the NRDC", kin)
             return None
     if ds is None:
-        result.screened.append((key, tlabel, "index row with no x4i3 data set under this (subentry, pointer) "
-                                             "(design issue X10)"))
+        _screen(result, key, nucleus, "index row with no x4i3 data set under this (subentry, pointer)", kin)
         return None
     match, why = _match_member(ds, sector, nucleus)
     if match is None:
-        result.screened.append((key, tlabel, why))
+        _screen(result, key, nucleus, why, kin)
         return None
     member, process = match
     if process not in D.CURATED_PROCESSES[sector]:
-        result.screened.append((key, tlabel, f"reaction {reaction}: process {process} is not curated "
-                                             "(P,TOT: widths/attenuation; TCC: charge-changing)"))
+        _screen(result, key, nucleus, f"reaction {reaction}: process {process} is not curated "
+                                      "(P,TOT: widths/attenuation; TCC: charge-changing)", kin)
         return None
     q = _quantity(member)
     why = _quantity_reason(q)
     if why is not None and subentry in D.QUANTITY_EXCEPTIONS:
         why = None
     if why is not None:
-        result.screened.append((key, tlabel, why))
+        _screen(result, key, nucleus, why, kin)
         return None
     labels = list(ds.labels)
     err_labels = [lab for lab in labels if _DATA_ERR.match(lab)]
@@ -436,11 +489,11 @@ def read_set(sector: str, entry: str, subentry: str, pointer: str, nucleus, reac
         x, x_err, x_units = parse_inc_energy(ds)
         y, errs, _ = parse_energy_dependent_xs(ds, data_error_columns=err_labels)
     except Exception as exc:  # noqa: BLE001 - reported, not raised
-        result.screened.append((key, tlabel, f"parse failed: {type(exc).__name__}: {exc}"))
+        _screen(result, key, nucleus, f"parse failed: {type(exc).__name__}: {exc}", kin)
         return None
     want_units = "MEV/A" if sector == "proton_reaction_inverse" else "MeV"
     if x_units != want_units:
-        result.screened.append((key, tlabel, f"incident energy in {x_units!r}, expected {want_units}"))
+        _screen(result, key, nucleus, f"incident energy in {x_units!r}, expected {want_units}", kin)
         return None
     x, x_err, y = (np.asarray(a, dtype=float) for a in (x, x_err, y))
     # blank cells of each error column (x4i3 reads them as 0): from the raw table, occurrence by occurrence
@@ -488,7 +541,7 @@ def read_set(sector: str, entry: str, subentry: str, pointer: str, nucleus, reac
 
 def read_integral(sector, entry, subentry, pointer, nucleus, reaction, raw) -> Points:
     """Replay of an integral set's Read: ``read_set`` and the per-point uncertainty (``_per_point``)."""
-    result = IntegralResult(sector)
+    result = IntegralResult(sector, ledger=False)
     s = read_set(sector, entry, subentry, pointer, tuple(nucleus), reaction, result, raw=raw)
     if s is None or _per_point(s)[0] is not None:
         raise LookupError(f"{subentry}#{pointer}: not readable now ({result.screened})")
@@ -530,24 +583,24 @@ def query_integral(sector: str, targets=None, result: IntegralResult | None = No
     targets = list(targets or D.query_targets())
     for (sub, ptr), info in sorted(index_candidates(sector, targets).items()):
         if info.get("target") is None:
-            result.screened.append((sub + (f"#{ptr}" if ptr else ""), info["compound"],
-                                    f"compound/chemical target code {info['compound']} (e.g. SiO2), not the element"))
+            _screen(result, sub + (f"#{ptr}" if ptr else ""), info["compound"],
+                    f"compound/chemical target code {info['compound']} (e.g. SiO2), not the element")
             continue
         s = read_set(sector, sub[:5], sub, ptr, info["target"], info["reaction"], result)
         if s is not None:
-            result.sets.append(s)
+            _taken(result, s)
     # design section 9 step 5: REACTION fields of the raw files that the index does not list
     indexed = {sub for sub, _ in index_candidates(sector, targets)}
     for sub, t, rx in raw_only_candidates(sector, targets, indexed):
         try:
             sets = {k: v for k, v in raw_entry_data_sets(sub[:5]).items() if k[1] == sub}
         except Exception as exc:  # noqa: BLE001
-            result.screened.append((sub, _label(t), f"not in the x4i3 index and its .x4 file does not parse "
-                                                    f"({type(exc).__name__}: {str(exc)[:80]}); found by the raw-file "
-                                                    "search (design section 9 step 5), to report to x4i3 / the NRDC"))
+            _screen(result, sub, t, f"not in the x4i3 index and its .x4 file does not parse "
+                                    f"({type(exc).__name__}: {str(exc)[:80]}); found by a search of the raw EXFOR "
+                                    "files, to report to x4i3 / the NRDC")
             continue
         if not sets:
-            result.screened.append((sub, _label(t), "raw-file REACTION match, but x4i3 returns no data set"))
+            _screen(result, sub, t, "REACTION match in the raw EXFOR file, but x4i3 returns no data set")
             continue
         for (_, _, ptr) in sets:
             s = read_set(sector, sub[:5], sub, ptr.strip(), t, rx, result, raw=True)
@@ -555,7 +608,7 @@ def query_integral(sector: str, targets=None, result: IntegralResult | None = No
                 s.notes.append("not listed in the x4i3 index; read from the raw .x4 file (raw-file search, design "
                                "section 9 step 5)")
                 result.repaired.append(f"{s.key} ({_label(t)}): found by the raw-file search, read from the .x4 file")
-                result.sets.append(s)
+                _taken(result, s)
     return result
 
 
@@ -568,12 +621,12 @@ def query_inverse(result: IntegralResult | None = None) -> IntegralResult:
         if sub[:5] not in D.INVERSE_ENTRIES:
             rx = info["reaction"]
             why = ("TCC: total charge-changing, not sigma_R" if rx.endswith(",TCC") else
-                   "not in the inverse-kinematics scope (decisions.INVERSE_ENTRIES, decision 1)")
-            result.screened.append((key, _label(info["target"]), why))
+                   "not one of the curated inverse-kinematics entries")
+            _screen(result, key, info["target"], why, "inverse")
             continue
         s = read_set("proton_reaction_inverse", sub[:5], sub, ptr, info["target"], info["reaction"], result)
         if s is not None:
-            result.sets.append(s)
+            _taken(result, s)
     return result
 
 
@@ -585,17 +638,22 @@ def query_inverse(result: IntegralResult | None = None) -> IntegralResult:
 def apply_exclusions(result: IntegralResult) -> None:
     keep, used = [], set()
     for s in result.sets:
-        why = None
+        why, reg = None, {}
         for key in (s.key, s.subentry, s.entry):
             if key in D.EXCLUDED:
                 why, _ = D.EXCLUDED[key], used.add(key)
+                reg = {"register": "decisions.EXCLUDED", "key": key}
                 break
         if why is None and s.kinematics == "forward":
             why = D.excluded_target(s.nucleus)
-        if why is None:  # review F: EXFOR errors and EXFOR STATUS SPSDD, before any selection sees the set
-            why = D.drop_reason(s.subentry, D.TEST_CORPUS if s.kinematics == "inverse" else D.corpus_of(s.nucleus))
+            reg = {"register": "decisions.query_targets", "key": _label(s.nucleus)} if why else {}
+        if why is None:  # EXFOR errors and EXFOR STATUS SPSDD, before any selection sees the set
+            rule = D.drop_rule(s.subentry, D.TEST_CORPUS if s.kinematics == "inverse" else D.corpus_of(s.nucleus))
+            if rule is not None:
+                why, reg = rule[2], {"register": rule[0], "key": rule[1]}
         if why is not None:
             result.excluded.append(f"{s.key} ({_label(s.nucleus)}): {why}")
+            result.exclude(s, why, **reg)
         else:
             keep.append(s)
     result.sets = keep
@@ -676,6 +734,7 @@ def classify_errors(result: IntegralResult) -> None:
         why = _classify(s)
         if why is not None:
             result.dropped.append(f"{s.key} ({_label(s.nucleus)}): {why}")
+            result.exclude(s, why, stage="convert")
             continue
         keep.append(s)
     result.sets = keep
@@ -753,7 +812,7 @@ def _per_point(s: IntegralSet) -> tuple[str | None, list[str]]:
             parts.append("the only stated error is constant: used per point (no statistical error tabulated)")
         if total is None and stat is None and sysp is None:
             if reader is not None:
-                return "only a reader (digitisation) error: no author uncertainty (docs/AUTHOR_UNCERTAINTIES.md)", []
+                return "only a reader (digitisation) error: no author uncertainty, so the set would rest on the reader error alone", []
             return "no stated uncertainty", []
         if total is not None:
             missing = np.all(blanks["total"], axis=0)
@@ -837,9 +896,11 @@ def _evaluate_errors(s: IntegralSet, parts: list[str]) -> None:
     if s.subentry in D.NORM_IN_POINT_ERROR:
         before = s.y_err.copy()
         floor = np.minimum(before, 0.02 * np.abs(s.y))
-        s.apply(ErrorSet(idx=list(range(s.n)), before=before.tolist(), source="published error (-) normalisation",
+        s.apply(ErrorSet(idx=list(range(s.n)), before=before.tolist(),
                          values=np.maximum(np.sqrt(np.maximum(before ** 2 - (norm * s.y) ** 2, 0.0)), floor).tolist(),
-                         reason="the stated normalisation is inside the published per-point error"))
+                         reason="published error (-) normalisation: the stated normalisation is inside the published "
+                                "per-point error, so it is removed in quadrature (not below 2 % of the value) and "
+                                "carried once, as the normalisation"))
         if s.y_err_stat is None:
             s.y_err_stat = s.y_err.copy()
     if s.subentry in D.ADDED_ERRORS:  # review bug 9
@@ -896,6 +957,8 @@ def average_pointers(result: IntegralResult) -> None:
                                f"energies (median |difference|/2 = {np.median(half_spread / mean):.2%})")
         merged = {id(o) for o in sets[1:]}
         result.sets = [s for s in result.sets if id(s) not in merged]
+        if result.ledger:
+            exclusions.count(base.ledger, result.ledger_sector, combined=len(sets) - 1)
 
 
 # ---------------------------------------------------------------------------
@@ -961,7 +1024,7 @@ def composition(s: IntegralSet) -> dict:
         block.update(kind="isotopic", isotopes=[[A, Z, 1.0]], fraction_err=None,
                      composition_corrected_by_authors={k: corr[k] for k in ("quote", "source", "systematic")},
                      note=(f"corrected to pure {A}{_symbol(Z)} by the authors ({corr['source']}): no composition "
-                           "weights (decisions.AUTHOR_CORRECTED)" + (f"; {corr['note']}" if corr.get("note") else "")))
+                           "weights" + (f"; {corr['note']}" if corr.get("note") else "")))
         block.pop("lower_bound", None)
         if "isotope_coded" in block:
             block["isotope_coded"] = {"action": "author_corrected", "source": corr["source"]}
@@ -999,8 +1062,8 @@ def _isotope_coded(s: IntegralSet, other: str) -> dict | None:
                "note": f"isotope-coded, composition not stated; kept as {A}{_symbol(Z)}: {src}"}
         if act == "abundance":
             out["lower_bound"] = nat
-            out["note"] += (f" (natural abundance {nat:.4g} >= {D.ISOTOPE_CODED_KEEP_ABUNDANCE:.0%}, "
-                            "ISOTOPE_CODED_KEEP_ABUNDANCE)")
+            out["note"] += (f" (natural abundance {nat:.4g} >= {D.ISOTOPE_CODED_KEEP_ABUNDANCE:.0%}: if natural after all, the "
+                            "bias is below 0.2 %)")
         return out
     return {**base, "kind": "unknown", "isotopes": [[A, Z, None]], "source": src,
             "note": f"isotope-coded, composition not established ({act}): {src}"}
@@ -1023,8 +1086,7 @@ def _composition(s: IntegralSet) -> dict:
         for k in ("lower_bound", "assumed_enrichment"):
             if k in override:
                 block[k] = override[k]
-        block["source"] = override.get("source", "EXFOR SAMPLE / METHOD text, read by hand "
-                                                 "(decisions.COMPOSITION_OVERRIDES)")
+        block["source"] = override.get("source", "EXFOR SAMPLE / METHOD text, read by hand")
         return block
     if A == 0:
         return {"kind": "natural", "isotopes": natural_abundances(Z), "fraction_err": None,
@@ -1079,8 +1141,8 @@ def _composition(s: IntegralSet) -> dict:
     # Kyle 12-10 (A): no ">= natural abundance" rule; decided per record from its paper (decisions.ISOTOPE_CODED)
     return {"kind": "unknown", "isotopes": [[A, Z, None]], "fraction_err": None, "source": "none stated",
             "other_elements": other, "isotope_coded": {"action": "not_reviewed", "source": ""},
-            "note": (f"EXFOR codes {A}{_symbol(Z)} and states no composition (natural abundance {nat:.4g}); not in "
-                     "decisions.ISOTOPE_CODED: unknown until its paper is read")}
+            "note": (f"EXFOR codes {A}{_symbol(Z)} and states no composition (natural abundance {nat:.4g}); not yet "
+                     "decided from its paper: unknown until the paper is read")}
 
 
 
@@ -1175,7 +1237,7 @@ def assign_composition(result: IntegralResult) -> None:
                                   f"{ic_['action']} ({ic_['source']})")
         if s.composition["kind"] == "unknown":
             result.flagged.append(f"{s.key} ({_label(s.nucleus)}): composition unknown "
-                                  f"({s.composition['note']}); kept, excluded by default (decision 7)")
+                                  f"({s.composition['note']}); kept, excluded by default")
 
 
 # ---------------------------------------------------------------------------
@@ -1247,7 +1309,7 @@ def low_energy_limit(target: tuple[int, int], sets) -> tuple[float, str, dict]:
             cut, use = max(e_low / 2, D.E_FLOOR_MEV), e_low
             why = (f"E_low = {e_low:g} MeV (f = {D.AVERAGING_FRACTION:g}, X = {D.FLUCTUATION_THRESHOLD:.0%}"
                    + (f"; {note}" if note else "") + f"): written from E_low / 2 = {cut:.4g} MeV (one factor-2 bin "
-                   "below), used by default from E_low")
+                   "below), used by default from E_low (evidence/e_low.md)")
         det.update(E_low_MeV=e_low, guard_MeV=guard, default_use_from_MeV=use, default_use_reason=why,
                    source=D.E_LOW_TABLE_SOURCE)
         return cut, why, det
@@ -1276,7 +1338,7 @@ def low_energy_limit(target: tuple[int, int], sets) -> tuple[float, str, dict]:
             det["endf_lru0_top_MeV"] = e0
             if e0 <= D.LRU0_MAX_MEV:
                 cands.append((e0, f"top of the ENDF/B-VIII.1 LRU = 0 range ({e0:.4g} MeV): structure present, "
-                                  "light target (review B)"))
+                                  "light target"))
         if cands:
             base, why = min(cands)
         else:
@@ -1309,8 +1371,8 @@ def e_low(target: tuple[int, int]) -> tuple[float, str]:
     cut, why, det = low_energy_limit(target, [])
     if "default_use_from_MeV" in det:
         e = det["default_use_from_MeV"]
-        src = (f"decisions.E_LOW_TABLE, E_low {e:g} MeV" if det.get("E_low_MeV") is not None else
-               f"decisions.E_LOW_TABLE has no usable average: sigma_tot used from the smooth region {e:g} MeV")
+        src = ("the 5 %-of-E averaging limit, evidence/e_low.md" if det.get("E_low_MeV") is not None else
+               f"no usable 5 %-of-E average: sigma_tot used from the smooth region {e:g} MeV")
         return e, src
     return cut, why
 
@@ -1337,8 +1399,13 @@ def to_records(result: IntegralResult) -> None:
         why = _window(s, result)
         if why is not None:
             result.dropped.append(f"{s.key} ({_label(s.nucleus)}): {why}")
+            result.exclude(s, why, stage="curate")
             continue
-        result.records.append(_record(s, result.limits))
+        rec = _record(s, result.limits)
+        result.records.append(rec)
+        if result.ledger and s.ledger and rec.payload["corpus"] != s.ledger:  # routed by its file target
+            exclusions.count(s.ledger, result.ledger_sector, routed_out=1)
+            exclusions.count(rec.payload["corpus"], result.ledger_sector, routed_in=1)
         if s.entry not in result.bibtex:
             result.bibtex[s.entry] = bibtex(s.entry)
 
@@ -1350,7 +1417,7 @@ def _window(s: IntegralSet, result: IntegralResult) -> str | None:
         return f"no point at or below {D.E_MAX:g} MeV{'/u' if s.kinematics == 'inverse' else ''}"
     if not keep.all():
         s.cut(keep, Window(hi=D.E_MAX, removed=np.flatnonzero(~keep).tolist(), units=units,
-                           reason="the curated energy range (decisions.E_MAX)"))
+                           reason=f"the curated energy range (up to {D.E_MAX:g} MeV)"))
     if s.subentry in D.POINT_ENERGY_MAX:
         emax, why = D.POINT_ENERGY_MAX[s.subentry]
         k = s.x <= emax
@@ -1378,7 +1445,7 @@ def _window(s: IntegralSet, result: IntegralResult) -> str | None:
             if inb.all():
                 return f"every point in the excluded band {lo:g}-{hi:g} MeV ({bwhy})"
             if inb.any():
-                s.cut(~inb, Drop(removed=np.flatnonzero(inb).tolist(), rule=f"band {lo:g}-{hi:g} MeV", reason=bwhy))
+                s.cut(~inb, Drop(removed=np.flatnonzero(inb).tolist(), kind="band", band=[lo, hi], reason=bwhy))
     order = np.argsort(s.x, kind="stable")
     if np.any(np.diff(s.x) < 0):
         s.chain.append(Sort(order=order.tolist()))
@@ -1593,7 +1660,7 @@ def _thicker_samples(records) -> dict[str, str]:
                 out[p["EXFORAccessionNumber"]] = (
                     f"thicker sample of entry {entry} (stated {n:.4g} atoms/b vs {n2:.4g} for the used, overlapping "
                     f"{q['EXFORAccessionNumber']}; extra shielding ~{100 * excess:.1f} % at 1 MeV): thin samples "
-                    "preferred in the resonance region (Kyle 12-10)")
+                    "preferred in the resonance region, where self-shielding grows with thickness")
     return out
 
 
@@ -1694,7 +1761,8 @@ def apply_selection(records) -> list[str]:
         # as any other record's (Kyle 12-10: no hold-out-only value)
         if p["composition"]["kind"] == "unknown":
             sel["default_use"] = False
-            sel["reasons"].append("composition unknown (decision 7)")
+            sel["reasons"].append("composition unknown: the sample's isotopic composition is not stated, so it cannot be "
+                                  "modelled")
         if sub in D.DEFAULT_USE_E_RANGE:  # review B item 9: a point range, applied by the reader
             (lo, hi), why = D.DEFAULT_USE_E_RANGE[sub]
             prev = sel.get("default_use_e_range_MeV") or [None, None]
@@ -1716,7 +1784,7 @@ def apply_selection(records) -> list[str]:
         ic_ = p["composition"].get("isotope_coded")
         if ic_ is not None:  # Kyle 12-10 (A): flag every isotope-coded record without a stated composition
             sel["flags"].append(f"isotope_coded_no_stated_composition: {ic_['action']} ({ic_['source']}); "
-                                "docs/S4_ISOTOPE_CODED_REPORT.md")
+                                "evidence/composition.md")
             if ic_["action"] == "superseded":
                 sel["default_use"] = False
                 sel["reasons"].append(f"superseded: {ic_['source']}")
@@ -1800,24 +1868,30 @@ def curate_holdout() -> IntegralResult:
         t = D.HOLDOUT_NATURAL_OWN_FILE.get(t, t)  # the reference of a natural element: its dominant isotope's
         if s.subentry in D.HOLDOUT_EXCLUDED:
             result.excluded.append(f"{s.key} ({_label(t)}): {D.HOLDOUT_EXCLUDED[s.subentry]}")
+            result.exclude(s, D.HOLDOUT_EXCLUDED[s.subentry], register="decisions.HOLDOUT_EXCLUDED", key=s.subentry)
             continue
         if s.subentry == D.HOLDOUT_REFERENCE.get(t):
             s.notes.append(f"reference set (Lisowski et al. 2024); {D.HOLDOUT_E_MIN_REASON}")
         else:
             if m.sum() < D.HOLDOUT_MIN_POINTS:
-                result.dropped.append(f"{s.key} ({_label(t)}): {int(m.sum())} point(s) in {D.HOLDOUT_E_MIN:g}-"
-                                      f"{D.E_MAX:g} MeV, fewer than {D.HOLDOUT_MIN_POINTS} (not dense)")
+                why = (f"{int(m.sum())} point(s) in {D.HOLDOUT_E_MIN:g}-{D.E_MAX:g} MeV, fewer than "
+                       f"{D.HOLDOUT_MIN_POINTS} (not dense)")
+                result.dropped.append(f"{s.key} ({_label(t)}): {why}")
+                result.exclude(s, why)
                 continue
             a = {"EXFORAccessionNumber": s.subentry, "data": {"x": s.x[m].tolist(), "y": s.y[m].tolist()}}
             _, ratio = R.local_ratio(a, refs[t])
             if ratio.size < 3:
-                result.dropped.append(f"{s.key} ({_label(t)}): fewer than 3 energies overlap the reference")
+                why = f"fewer than 3 energies overlap the reference set {D.HOLDOUT_REFERENCE[t]}"
+                result.dropped.append(f"{s.key} ({_label(t)}): {why}")
+                result.exclude(s, why)
                 continue
             med = float(np.median(ratio))
             if abs(med - 1) > D.HOLDOUT_AGREEMENT:
-                result.dropped.append(f"{s.key} ({_label(t)}): median local ratio to {D.HOLDOUT_REFERENCE[t]} "
-                                      f"{med:.4f} over {ratio.size} common energies, outside +-"
-                                      f"{100 * D.HOLDOUT_AGREEMENT:g} %")
+                why = (f"median local ratio to the reference set {D.HOLDOUT_REFERENCE[t]} {med:.4f} over {ratio.size} "
+                       f"common energies, outside +-{100 * D.HOLDOUT_AGREEMENT:g} %")
+                result.dropped.append(f"{s.key} ({_label(t)}): {why}")
+                result.exclude(s, why)
                 continue
             s.notes.append(f"agrees with the reference {D.HOLDOUT_REFERENCE[t]}: median local ratio {med:.4f} over "
                            f"{ratio.size} common energies (+-2 % windows, overlap only)")

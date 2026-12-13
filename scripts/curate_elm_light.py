@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Curate the ELM-light corpus (data/elm_light; docs/ELM_LIGHT_DATA.md).
+"""Curate the ELM-light corpus (data/elm_light; docs/PIPELINE.md).
 
 Sectors, as the ELM corpus (run by scripts/build.py --corpus elm_light):
 
@@ -13,8 +13,9 @@ curated together since stage 4 (D-5): scripts/build.py --corpus elm (and elm_tes
 
 on spec.ELM_LIGHT_TARGETS, plus natural C, O, Ne, Si, S and Ar as their dominant isotope (>= 90 %; spec.ELM_LIGHT_NATURAL; other
 natural targets are not used). Decisions: nn_corpora.elm_light. Records pass through the author-error and ELM
-evaluations (serialize.evaluate). Writes data/elm_light/<sector>/ and docs/elm_light_curation_report.txt; with
---plots, build/elm_light_plots.pdf (every angular distribution, for review; not committed).
+evaluations (serialize.evaluate). Writes data/elm_light/<sector>/ and the data sets left out
+(data/elm_light/excluded.json); prints a curation report (review aids: near duplicates, (p,n) final states, summed
+records); with --plots, build/elm_light_plots.pdf (every angular distribution, for review; not committed).
 
     source scripts/setup_exfor_db.sh 2025
     uv run python scripts/curate_elm_light.py [--sectors ...] [--plots]
@@ -35,7 +36,6 @@ from nn_corpora import elm_curate, elm_light, serialize, spec  # noqa: E402
 from nn_corpora.elm_light import CORPUS, label  # noqa: E402
 
 SECTORS = ("elastic_diff_xs", "elastic_ay", "charge_exchange")
-REPORT = REPO_ROOT / "docs" / "elm_light_curation_report.txt"
 QUERY_TARGETS = list(spec.ELM_LIGHT_TARGETS) + list(spec.ELM_LIGHT_NATURAL)
 
 
@@ -48,20 +48,21 @@ def finalize_with_natural(data, sector, projectile, result):
 
 
 def curate_elastic(sector: str):
-    result = elm_curate.ElmSectorResult(sector=sector)
+    result = elm_curate.ElmSectorResult(sector=sector, corpus=CORPUS)
     if sector == "elastic_diff_xs":
-        plan = (("neutron", ("dXS/dA",), {"dXS/dA": elm_light.EXCLUDED_NN}),
-                ("proton", ("dXS/dA", "dXS/dRuth"), {"dXS/dA": elm_light.EXCLUDED_PP_ABSOLUTE,
-                                                     "dXS/dRuth": elm_light.EXCLUDED_PP_RUTHERFORD}))
+        plan = (("neutron", ("dXS/dA",), {"dXS/dA": "EXCLUDED_NN"}),
+                ("proton", ("dXS/dA", "dXS/dRuth"), {"dXS/dA": "EXCLUDED_PP_ABSOLUTE",
+                                                     "dXS/dRuth": "EXCLUDED_PP_RUTHERFORD"}))
     else:
-        plan = (("neutron", ("Ay",), {}), ("proton", ("Ay",), {"Ay": elm_light.EXCLUDED_AY}))
+        plan = (("neutron", ("Ay",), {}), ("proton", ("Ay",), {"Ay": "EXCLUDED_AY"}))
     for proj, quantities, exclusions in plan:
         data = elm_curate.query_elastic(spec.PROJECTILES[proj], quantities, QUERY_TARGETS,
                                         spec.ELM_LIGHT_ELASTIC_EINC_RANGE, spec.ELM_MIN_NUM_PTS)
         elm_curate.repair_failed_parses(data, quantities, result)
         elm_light.repair_by_supplement_rule(data, quantities, result)
-        for q, excl in exclusions.items():
-            elm_curate.exclude_entries(data, q, excl, result)
+        result.read_sets(data, proj)
+        for q, name in exclusions.items():
+            elm_curate.exclude_entries(data, q, getattr(elm_light, name), result, f"elm_light.{name}", proj)
         elm_light.record_failed_parses(data, result, proj)
         finalize_with_natural(data, sector, proj, result)
         result.data.update({t: m for t, m in data.items() if t[0] != 0})
@@ -70,13 +71,14 @@ def curate_elastic(sector: str):
 
 
 def curate_pn():
-    result = elm_curate.ElmSectorResult(sector="charge_exchange")
+    result = elm_curate.ElmSectorResult(sector="charge_exchange", corpus=CORPUS)
     targets = spec.elm_light_pn_targets()
     pn = elm_curate.query_pn(targets, spec.ELM_LIGHT_PN_EINC_RANGE, spec.ELM_IAS_WINDOW,
                              ex_ias=spec.ELM_LIGHT_EX_IAS)
     elm_curate.repair_failed_parses(pn, ("dXS/dA",), result)
     elm_light.repair_by_supplement_rule(pn, ("dXS/dA",), result)
-    elm_curate.exclude_entries(pn, "dXS/dA", elm_light.EXCLUDED_PN, result)
+    result.read_sets(pn, "proton")
+    elm_curate.exclude_entries(pn, "dXS/dA", elm_light.EXCLUDED_PN, result, "elm_light.EXCLUDED_PN", "proton")
     elm_light.exclude_pn_by_target(pn, result)
     elm_light.record_failed_parses(pn, result, "proton")
     elm_curate.finalize(pn, "charge_exchange", "proton", result, corpus=CORPUS)
@@ -111,43 +113,12 @@ def compact_summary(res) -> str:
     sparse = Counter(d.split(":")[0] for d in res.dropped if SPARSE in d)
     keep = [d for d in res.dropped if SPARSE not in d]
     dropped, res.dropped = res.dropped, keep
-    text = res.summary().replace("elm/", f"{CORPUS}/", 1)
+    text = res.summary()
     res.dropped = dropped
     if sparse:
         text += (f"\n  dropped as {SPARSE} (< {spec.ELM_MIN_NUM_PTS} angles): {sum(sparse.values())} measurements of "
                  f"{len(sparse)} subentries\n" + "\n".join(f"    {s}: {n}" for s, n in sorted(sparse.items())))
     return text
-
-
-def unused_drop_keys(results) -> list[str]:
-    """Drop-table keys that matched no record (EXFOR re-numbered or re-rounded): checked by subentry and energy."""
-    text = "\n".join(s for res in results.values() for s in res.dropped + res.excluded)
-    out = [f"MANUAL_DROPS {k}" for k in elm_light.MANUAL_DROPS if k not in text]
-    for name in ("MANUAL_RECORD_DROPS", "READER_ONLY_DROPS", "BELOW_AUTHOR_DROPS", "VALUE_KEYED_DROPS",
-                 "PN_NOT_IAS_RECORDS"):
-        for k in getattr(elm_light, name):
-            if f"{k[0]} ({label(_target_of(k[0], results))} {k[1]}" not in text and \
-                    f"{k[0]} ({label(_target_of(k[0], results))} {k[1]} MeV" not in text:
-                out.append(f"{name} {k}")
-    for (t, entry), _ in elm_light.EXCLUDED_PN_BY_TARGET.items():
-        if f"{entry} ({label(t)})" not in text:
-            out.append(f"EXCLUDED_PN_BY_TARGET {label(t)} {entry}")
-    return out
-
-
-def _target_of(sub, results):
-    for res in results.values():
-        for r in res.records:
-            if r.payload["EXFORAccessionNumber"] == sub:
-                return tuple(r.target)
-    for res in results.values():  # dropped: the target is in its message
-        for s in res.dropped + res.excluded:
-            if s.startswith(sub + " ("):
-                stem = s.split("(")[1].split(" ")[0].rstrip(")")
-                sym, A = stem.split("_")
-                Z = {v: k for k, v in {6: "C", 8: "O", 10: "Ne", 12: "Mg", 14: "Si", 16: "S", 18: "Ar"}.items()}[sym]
-                return (int(A), Z)
-    return (0, 6)
 
 
 def counts_table(results) -> list[str]:
@@ -200,11 +171,10 @@ def main() -> None:
         elm_light.mark_lab_frame_excluded(res.records)  # review 12-10: new lab-frame sets excluded (quality status)
         res.records = serialize.evaluate(res.records, CORPUS, sector)  # once, before the report counts them
         if len(res.records) < n0:
-            res.dropped.append(f"{n0 - len(res.records)} record(s) removed by the author-error / ELM evaluations")
+            res.dropped.append(f"{n0 - len(res.records)} record(s) removed by the ELM evaluation (excluded.json)")
         print(compact_summary(res), flush=True)
         if not a.no_write:
             serialize.write_sector(res.records, corpus=CORPUS, sector=sector, bibtex=res.bibtex)
-    unused = unused_drop_keys(results)
     report = ["# ELM-light curation report (scripts/curate_elm_light.py)", "",
               f"EXFOR {serialize.exfor_database_tag()}; exfor_tools {_exfor_tools_version()} (from "
               f"{_exfor_tools_source()})", ""]
@@ -227,14 +197,9 @@ def main() -> None:
             ok = "below" if b < elm_light.FIRST_EXCITED[r.target] else "ABOVE"
             report.append(f"  {label(r.target)} {r.payload['EXFORAccessionNumber']} {r.payload.get('energy')}: bound "
                           f"{b} MeV, {ok} first excited state {elm_light.FIRST_EXCITED[r.target]} MeV")
-    if set(a.sectors) == set(SECTORS):
-        report += ["", "## drop-table keys matching no record", ""] + ([f"  {u}" for u in unused] or ["  none"])
     n_dup = Counter(v for v, _ in dups)["LIKELY DUPLICATE"]
     report += ["", f"{len(all_records)} records; {n_dup} likely-duplicate pairs to review"]
-    if not a.no_write:
-        REPORT.write_text("\n".join(report) + "\n")
-        print(f"wrote {REPORT}")
-    print("\n".join(report[:40]))
+    print("\n".join(report))
     if a.plots:
         out = REPO_ROOT / "build" / "elm_light_plots.pdf"
         plot(all_records, out)

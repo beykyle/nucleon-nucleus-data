@@ -23,7 +23,7 @@ def same(a, b, rtol=1e-12):
 
 INVERTIBLE = [
     C.Sort(order=[5, 4, 3, 2, 1, 0], key="x descending"),
-    C.Scale(factor=1e-3, what="units mb/sr → b/sr"),
+    C.Scale(factor=1e-3, units="mb/sr → b/sr"),
     C.Scale(factor=10.0, idx=[2], errors=False, reason="mistranscribed point"),
     C.Frame(E=10.0, target=[40, 20], projectile=[1, 1], values=True),
     C.Frame(E=30.0, target=[48, 20], projectile=[1, 1], ejectile=[1, 0], residual=[48, 21], Ex=7.17),
@@ -45,7 +45,7 @@ def test_apply_then_undo(step):
 
 def error_steps(p):
     i = [1, 3]
-    yield C.ErrorSet(idx=i, values=[0.2, 0.3], before=p.y_err[i].tolist(), source="paper")
+    yield C.ErrorSet(idx=i, values=[0.2, 0.3], before=p.y_err[i].tolist(), reason="paper")
     yield C.ErrorAdd(idx=i, frac=0.1, before=p.y_err[i].tolist())
     yield C.ErrorAdd(idx=i, added=[0.01, 0.02], before=p.y_err[i].tolist())
     floor = 0.2 * np.abs(p.y)
@@ -75,7 +75,7 @@ def test_floor_raises_only_below():
 
 def test_drop_and_window():
     p = pts()
-    d = C.Drop(removed=[0, 4], rule="x < 1 deg")
+    d = C.Drop(removed=[0, 4], kind="angle", limit=1.0)
     q = d.apply(p)
     assert q.n == 4 and q.aligned["x_err"].size == 4
     np.testing.assert_array_equal(q.x, np.delete(p.x, [0, 4]))
@@ -139,12 +139,12 @@ def test_chain_record_run_describe_json():
     p = pts()
     ch = C.Chain()
     q = ch.record(C.Frame(E=10.0, target=[40, 20], projectile=[1, 1]), p)
-    q = ch.record(C.Drop(removed=[0], rule="test", reason="why"), q)
+    q = ch.record(C.Drop(removed=[0], kind="point", reason="why"), q)
     q = ch.record(C.ErrorFloor(frac=0.02, idx=[], before=[]), q)
     same(ch.run(p), q)
     back = C.Chain.from_json(json.loads(json.dumps(ch.to_json())))
     same(back.run(p), q)
-    assert ch.describe() == ["drop 1 pt (test): why", "error floor 2 % (0 pt raised)"]
+    assert ch.describe() == ["drop 1 pt (single points): why", "error floor 2 % (0 pt raised)"]
     assert C.Chain(ch[2:]).undo(q).n == q.n
 
 
@@ -277,3 +277,15 @@ def test_replace_takes_the_per_point_arrays_with_the_points(monkeypatch):
                     "systematic_normalization_error": 0.1}}
     C.apply_to_payload(rec, C.Combine(how="replace", inputs=[[C.Read(source="test").to_dict()]]))
     assert rec["data"] == {"x": [5.0, 6.0], "y": [1.0, 2.0], "y_err": [0.1, 0.2], "systematic_normalization_error": 0.1}
+
+
+def test_legacy_step_fields_load():
+    """Step dicts written before the reason / parameter split still load: the free text joins the reason."""
+    d = C.Step.from_dict({"op": "drop", "removed": "0-1", "rule": "blank value", "reason": "why"})
+    assert d.reason == "blank value: why" and d.removed == [0, 1]
+    s = C.Step.from_dict({"op": "scale", "factor": 2.0, "what": "units mb/sr → b/sr"})
+    assert s.units == "units mb/sr → b/sr"
+    e = C.Step.from_dict({"op": "error_set", "idx": "0", "values": 1.0, "source": "the authors' total"})
+    assert e.reason == "the authors' total"
+    r = C.Step.from_dict({"op": "read", "source": "exfor_entry", "args": {}})
+    assert r.source == "exfor_entry"

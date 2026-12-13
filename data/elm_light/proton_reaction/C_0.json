@@ -235,7 +235,7 @@
                 },
                 "energy_band_majority": "10-30"
             },
-            "flags": ["isotope_coded_no_stated_composition: natural (Slaus et al., PRC 12, 1093 (1975), p. 1093: 'natural targets'); docs/S4_ISOTOPE_CODED_REPORT.md", "rotor_R42: 2.996 (12C: alpha-cluster structure (oblate ground-state band; R4/2 from the broad 4+ at 13.3 MeV); the rotor rule is not applied to elm_light)"]
+            "flags": ["isotope_coded_no_stated_composition: natural (Slaus et al., PRC 12, 1093 (1975), p. 1093: 'natural targets'); evidence/composition.md", "rotor_R42: 2.996 (12C: alpha-cluster structure (oblate ground-state band; R4/2 from the broad 4+ at 13.3 MeV); the rotor rule is not applied to elm_light)"]
         }
     },
     {
@@ -299,7 +299,7 @@
         "chain": [
             {"op": "read", "reason": "per-point = DATA-ERR (total)", "source": "integral_set", "args": {"sector": "proton_reaction", "pointer": "2", "nucleus": [12, 6], "reaction": "P,NON", "raw": false}},
             {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-19", "before": [0.0064, 0.0068, 0.0074, 0.007, 0.0070999999999999995, 0.006500000000000001, 0.0073, 0.0067, 0.007, 0.006500000000000001, 0.0063, 0.0067, 0.007200000000000001, 0.005900000000000001, 0.0063, 0.005900000000000001, 0.007, 0.0066, 0.0063, 0.0060999999999999995]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-19", "before": [0.0064, 0.0068, 0.0074, 0.007, 0.0070999999999999995, 0.006500000000000001, 0.0073, 0.0067, 0.007, 0.006500000000000001, 0.0063, 0.0067, 0.007200000000000001, 0.005900000000000001, 0.0063, 0.005900000000000001, 0.007, 0.0066, 0.0063, 0.0060999999999999995]}
         ],
         "evaluations": ["elm-evaluation v1"],
         "curation": {
@@ -318,7 +318,7 @@
                 },
                 "energy_band_majority": "10-30"
             },
-            "flags": ["isotope_coded_no_stated_composition: natural (Slaus et al., PRC 12, 1093 (1975), p. 1093: 'natural targets'); docs/S4_ISOTOPE_CODED_REPORT.md", "rotor_R42: 2.996 (12C: alpha-cluster structure (oblate ground-state band; R4/2 from the broad 4+ at 13.3 MeV); the rotor rule is not applied to elm_light)"]
+            "flags": ["isotope_coded_no_stated_composition: natural (Slaus et al., PRC 12, 1093 (1975), p. 1093: 'natural targets'); evidence/composition.md", "rotor_R42: 2.996 (12C: alpha-cluster structure (oblate ground-state band; R4/2 from the broad 4+ at 13.3 MeV); the rotor rule is not applied to elm_light)"]
         }
     },
     {
@@ -382,7 +382,7 @@
         "chain": [
             {"op": "read", "reason": "per-point = ERR-S", "source": "integral_set", "args": {"sector": "proton_reaction", "pointer": "", "nucleus": [12, 6], "reaction": "P,NON", "raw": false}},
             {"op": "norm", "reason": "author: EXFOR constant column(s) ERR-SYS", "to": 0.01},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "4-5", "before": [0.004, 0.003]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "4-5", "before": [0.004, 0.003]}
         ],
         "evaluations": ["elm-evaluation v1"],
         "curation": {
@@ -610,7 +610,7 @@
         "chain": [
             {"op": "read", "reason": "per-point = ERR-T (total)", "source": "integral_set", "args": {"sector": "proton_reaction", "pointer": "", "nucleus": [12, 6], "reaction": "P,NON", "raw": false}},
             {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
-            {"op": "window", "reason": "the curated energy range (decisions.E_MAX)", "hi": 300.0, "removed": "0-5"}
+            {"op": "window", "reason": "the curated energy range (up to 300 MeV)", "hi": 300.0, "removed": "0-5"}
         ],
         "evaluations": ["elm-evaluation v1"],
         "curation": {
@@ -667,7 +667,7 @@
             "other_elements": "",
             "isotope_coded": {
                 "action": "natural",
-                "source": "no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (Kyle 12-10: 98 % rule accepted, silent C / O recoded as natural, X_0 file, composition weights)"
+                "source": "no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (X_0 file, composition weights)"
             },
             "kind": "natural",
             "isotopes": [
@@ -675,7 +675,7 @@
                 [13, 6, 0.010599999999999998]
             ],
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
-            "note": "EXFOR codes 12C; natural sample (no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (Kyle 12-10: 98 % rule accepted, silent C / O recoded as natural, X_0 file, composition weights))",
+            "note": "EXFOR codes 12C; natural sample (no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (X_0 file, composition weights))",
             "recoded_from": [12, 6],
             "composition_corrected_by_authors": null
         },
@@ -694,7 +694,7 @@
         "chain": [
             {"op": "read", "reason": "per-point = ERR-T (total)", "source": "integral_set", "args": {"sector": "proton_reaction", "pointer": "", "nucleus": [12, 6], "reaction": "P,NON", "raw": false}},
             {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0", "before": [0.007]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0", "before": [0.007]}
         ],
         "evaluations": ["elm-evaluation v1"],
         "curation": {
@@ -712,7 +712,7 @@
                 },
                 "energy_band_majority": ">80"
             },
-            "flags": ["isotope_coded_no_stated_composition: natural (no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (Kyle 12-10: 98 % rule accepted, silent C / O recoded as natural, X_0 file, composition weights)); docs/S4_ISOTOPE_CODED_REPORT.md", "rotor_R42: 2.996 (12C: alpha-cluster structure (oblate ground-state band; R4/2 from the broad 4+ at 13.3 MeV); the rotor rule is not applied to elm_light)"]
+            "flags": ["isotope_coded_no_stated_composition: natural (no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (X_0 file, composition weights)); evidence/composition.md", "rotor_R42: 2.996 (12C: alpha-cluster structure (oblate ground-state band; R4/2 from the broad 4+ at 13.3 MeV); the rotor rule is not applied to elm_light)"]
         }
     },
     {
@@ -776,7 +776,7 @@
             {"op": "read", "reason": "per-point = ERR-T (total)", "source": "integral_set", "args": {"sector": "proton_reaction", "pointer": "", "nucleus": [0, 6], "reaction": "P,NON", "raw": false}},
             {"op": "norm", "reason": "author: EXFOR constant column(s) ERR-1", "to": 0.01},
             {"op": "sort", "order": "13-0"},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "9,13", "before": [0.007139180625253853, 0.006113256088207004]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "9,13", "before": [0.007139180625253853, 0.006113256088207004]}
         ],
         "evaluations": ["elm-evaluation v1"],
         "curation": {
@@ -833,7 +833,7 @@
             "other_elements": "",
             "isotope_coded": {
                 "action": "natural",
-                "source": "no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (Kyle 12-10: 98 % rule accepted, silent C / O recoded as natural, X_0 file, composition weights)"
+                "source": "no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (X_0 file, composition weights)"
             },
             "kind": "natural",
             "isotopes": [
@@ -841,7 +841,7 @@
                 [13, 6, 0.010599999999999998]
             ],
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
-            "note": "EXFOR codes 12C; natural sample (no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (Kyle 12-10: 98 % rule accepted, silent C / O recoded as natural, X_0 file, composition weights))",
+            "note": "EXFOR codes 12C; natural sample (no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (X_0 file, composition weights))",
             "recoded_from": [12, 6],
             "composition_corrected_by_authors": null
         },
@@ -876,7 +876,7 @@
                 },
                 "energy_band_majority": ">80"
             },
-            "flags": ["isotope_coded_no_stated_composition: natural (no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (Kyle 12-10: 98 % rule accepted, silent C / O recoded as natural, X_0 file, composition weights)); docs/S4_ISOTOPE_CODED_REPORT.md", "rotor_R42: 2.996 (12C: alpha-cluster structure (oblate ground-state band; R4/2 from the broad 4+ at 13.3 MeV); the rotor rule is not applied to elm_light)"]
+            "flags": ["isotope_coded_no_stated_composition: natural (no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (X_0 file, composition weights)); evidence/composition.md", "rotor_R42: 2.996 (12C: alpha-cluster structure (oblate ground-state band; R4/2 from the broad 4+ at 13.3 MeV); the rotor rule is not applied to elm_light)"]
         }
     },
     {
@@ -993,7 +993,7 @@
             "other_elements": "",
             "isotope_coded": {
                 "action": "natural",
-                "source": "no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (Kyle 12-10: 98 % rule accepted, silent C / O recoded as natural, X_0 file, composition weights)"
+                "source": "no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (X_0 file, composition weights)"
             },
             "kind": "natural",
             "isotopes": [
@@ -1001,7 +1001,7 @@
                 [13, 6, 0.010599999999999998]
             ],
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
-            "note": "EXFOR codes 12C; natural sample (no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (Kyle 12-10: 98 % rule accepted, silent C / O recoded as natural, X_0 file, composition weights))",
+            "note": "EXFOR codes 12C; natural sample (no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (X_0 file, composition weights))",
             "recoded_from": [12, 6],
             "composition_corrected_by_authors": null
         },
@@ -1036,7 +1036,7 @@
                 },
                 "energy_band_majority": "10-30"
             },
-            "flags": ["isotope_coded_no_stated_composition: natural (no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (Kyle 12-10: 98 % rule accepted, silent C / O recoded as natural, X_0 file, composition weights)); docs/S4_ISOTOPE_CODED_REPORT.md", "rotor_R42: 2.996 (12C: alpha-cluster structure (oblate ground-state band; R4/2 from the broad 4+ at 13.3 MeV); the rotor rule is not applied to elm_light)"]
+            "flags": ["isotope_coded_no_stated_composition: natural (no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (X_0 file, composition weights)); evidence/composition.md", "rotor_R42: 2.996 (12C: alpha-cluster structure (oblate ground-state band; R4/2 from the broad 4+ at 13.3 MeV); the rotor rule is not applied to elm_light)"]
         }
     },
     {
@@ -1073,7 +1073,7 @@
             "other_elements": "",
             "isotope_coded": {
                 "action": "natural",
-                "source": "no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (Kyle 12-10: 98 % rule accepted, silent C / O recoded as natural, X_0 file, composition weights)"
+                "source": "no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (X_0 file, composition weights)"
             },
             "kind": "natural",
             "isotopes": [
@@ -1081,7 +1081,7 @@
                 [13, 6, 0.010599999999999998]
             ],
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
-            "note": "EXFOR codes 12C; natural sample (no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (Kyle 12-10: 98 % rule accepted, silent C / O recoded as natural, X_0 file, composition weights))",
+            "note": "EXFOR codes 12C; natural sample (no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (X_0 file, composition weights))",
             "recoded_from": [12, 6],
             "composition_corrected_by_authors": null
         },
@@ -1116,7 +1116,7 @@
                 },
                 "energy_band_majority": "10-30"
             },
-            "flags": ["isotope_coded_no_stated_composition: natural (no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (Kyle 12-10: 98 % rule accepted, silent C / O recoded as natural, X_0 file, composition weights)); docs/S4_ISOTOPE_CODED_REPORT.md", "rotor_R42: 2.996 (12C: alpha-cluster structure (oblate ground-state band; R4/2 from the broad 4+ at 13.3 MeV); the rotor rule is not applied to elm_light)"]
+            "flags": ["isotope_coded_no_stated_composition: natural (no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (X_0 file, composition weights)); evidence/composition.md", "rotor_R42: 2.996 (12C: alpha-cluster structure (oblate ground-state band; R4/2 from the broad 4+ at 13.3 MeV); the rotor rule is not applied to elm_light)"]
         }
     },
     {
@@ -1155,7 +1155,7 @@
             "other_elements": "",
             "isotope_coded": {
                 "action": "natural",
-                "source": "carbon coded 12C, composition not stated: silent carbon sample, natural (Kyle 12-10; the sets stay set aside)"
+                "source": "carbon coded 12C, composition not stated: silent carbon sample, natural (the sets stay set aside)"
             },
             "kind": "natural",
             "isotopes": [
@@ -1163,7 +1163,7 @@
                 [13, 6, 0.010599999999999998]
             ],
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
-            "note": "EXFOR codes 12C; natural sample (carbon coded 12C, composition not stated: silent carbon sample, natural (Kyle 12-10; the sets stay set aside))",
+            "note": "EXFOR codes 12C; natural sample (carbon coded 12C, composition not stated: silent carbon sample, natural (the sets stay set aside))",
             "recoded_from": [12, 6],
             "composition_corrected_by_authors": null
         },
@@ -1186,7 +1186,7 @@
         "curation": {
             "version": 2,
             "status": "excluded",
-            "reasons": ["Meyer (O0475), newly readable with the x4i3 fix: sigma_R ~30 % low for Sn, ~12 % for Pb, C 0.20 b vs 0.29-0.31 b of the other sets (A-K review; Kyle 12-10: set aside)"],
+            "reasons": ["Meyer (O0475), newly readable with the x4i3 fix: sigma_R ~30 % low for Sn, ~12 % for Pb, C 0.20 b vs 0.29-0.31 b of the other sets"],
             "core": false,
             "core_reason": null,
             "group": "O0475",
@@ -1198,7 +1198,7 @@
                 },
                 "energy_band_majority": "30-80"
             },
-            "flags": ["isotope_coded_no_stated_composition: natural (carbon coded 12C, composition not stated: silent carbon sample, natural (Kyle 12-10; the sets stay set aside)); docs/S4_ISOTOPE_CODED_REPORT.md", "rotor_R42: 2.996 (12C: alpha-cluster structure (oblate ground-state band; R4/2 from the broad 4+ at 13.3 MeV); the rotor rule is not applied to elm_light)"]
+            "flags": ["isotope_coded_no_stated_composition: natural (carbon coded 12C, composition not stated: silent carbon sample, natural (the sets stay set aside)); evidence/composition.md", "rotor_R42: 2.996 (12C: alpha-cluster structure (oblate ground-state band; R4/2 from the broad 4+ at 13.3 MeV); the rotor rule is not applied to elm_light)"]
         }
     },
     {
@@ -1314,7 +1314,7 @@
             "other_elements": "",
             "isotope_coded": {
                 "action": "natural",
-                "source": "carbon coded 12C, composition not stated: silent carbon sample, natural (Kyle 12-10; the sets stay set aside)"
+                "source": "carbon coded 12C, composition not stated: silent carbon sample, natural (the sets stay set aside)"
             },
             "kind": "natural",
             "isotopes": [
@@ -1322,7 +1322,7 @@
                 [13, 6, 0.010599999999999998]
             ],
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
-            "note": "EXFOR codes 12C; natural sample (carbon coded 12C, composition not stated: silent carbon sample, natural (Kyle 12-10; the sets stay set aside))",
+            "note": "EXFOR codes 12C; natural sample (carbon coded 12C, composition not stated: silent carbon sample, natural (the sets stay set aside))",
             "recoded_from": [12, 6],
             "composition_corrected_by_authors": null
         },
@@ -1345,7 +1345,7 @@
         "curation": {
             "version": 2,
             "status": "excluded",
-            "reasons": ["Gooding (O0732), newly readable with the x4i3 fix: sigma_R(Sn) > sigma_R(Pb), unphysical (A-K review; Kyle 12-10: set aside)"],
+            "reasons": ["Gooding (O0732), newly readable with the x4i3 fix: sigma_R(Sn) > sigma_R(Pb), unphysical "],
             "core": false,
             "core_reason": null,
             "group": "O0732",
@@ -1357,7 +1357,7 @@
                 },
                 "energy_band_majority": "30-80"
             },
-            "flags": ["isotope_coded_no_stated_composition: natural (carbon coded 12C, composition not stated: silent carbon sample, natural (Kyle 12-10; the sets stay set aside)); docs/S4_ISOTOPE_CODED_REPORT.md", "rotor_R42: 2.996 (12C: alpha-cluster structure (oblate ground-state band; R4/2 from the broad 4+ at 13.3 MeV); the rotor rule is not applied to elm_light)"]
+            "flags": ["isotope_coded_no_stated_composition: natural (carbon coded 12C, composition not stated: silent carbon sample, natural (the sets stay set aside)); evidence/composition.md", "rotor_R42: 2.996 (12C: alpha-cluster structure (oblate ground-state band; R4/2 from the broad 4+ at 13.3 MeV); the rotor rule is not applied to elm_light)"]
         }
     },
     {
@@ -1395,7 +1395,7 @@
             "other_elements": "",
             "isotope_coded": {
                 "action": "natural",
-                "source": "Wilkins & Igo, PR 129, 2198 (1963): carbon coded 12C, composition not stated: silent carbon sample, natural (Kyle 12-10)"
+                "source": "Wilkins & Igo, PR 129, 2198 (1963): carbon coded 12C, composition not stated: silent carbon sample, natural"
             },
             "kind": "natural",
             "isotopes": [
@@ -1403,7 +1403,7 @@
                 [13, 6, 0.010599999999999998]
             ],
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
-            "note": "EXFOR codes 12C; natural sample (Wilkins & Igo, PR 129, 2198 (1963): carbon coded 12C, composition not stated: silent carbon sample, natural (Kyle 12-10))",
+            "note": "EXFOR codes 12C; natural sample (Wilkins & Igo, PR 129, 2198 (1963): carbon coded 12C, composition not stated: silent carbon sample, natural)",
             "recoded_from": [12, 6],
             "composition_corrected_by_authors": null
         },
@@ -1440,7 +1440,7 @@
                 },
                 "energy_band_majority": "0-10"
             },
-            "flags": ["isotope_coded_no_stated_composition: natural (Wilkins & Igo, PR 129, 2198 (1963): carbon coded 12C, composition not stated: silent carbon sample, natural (Kyle 12-10)); docs/S4_ISOTOPE_CODED_REPORT.md", "rotor_R42: 2.996 (12C: alpha-cluster structure (oblate ground-state band; R4/2 from the broad 4+ at 13.3 MeV); the rotor rule is not applied to elm_light)"]
+            "flags": ["isotope_coded_no_stated_composition: natural (Wilkins & Igo, PR 129, 2198 (1963): carbon coded 12C, composition not stated: silent carbon sample, natural); evidence/composition.md", "rotor_R42: 2.996 (12C: alpha-cluster structure (oblate ground-state band; R4/2 from the broad 4+ at 13.3 MeV); the rotor rule is not applied to elm_light)"]
         }
     },
     {
@@ -1478,7 +1478,7 @@
             "other_elements": "",
             "isotope_coded": {
                 "action": "natural",
-                "source": "no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (Kyle 12-10: 98 % rule accepted, silent C / O recoded as natural, X_0 file, composition weights)"
+                "source": "no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (X_0 file, composition weights)"
             },
             "kind": "natural",
             "isotopes": [
@@ -1486,7 +1486,7 @@
                 [13, 6, 0.010599999999999998]
             ],
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
-            "note": "EXFOR codes 12C; natural sample (no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (Kyle 12-10: 98 % rule accepted, silent C / O recoded as natural, X_0 file, composition weights))",
+            "note": "EXFOR codes 12C; natural sample (no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (X_0 file, composition weights))",
             "recoded_from": [12, 6],
             "composition_corrected_by_authors": null
         },
@@ -1522,7 +1522,7 @@
                 },
                 "energy_band_majority": "10-30"
             },
-            "flags": ["isotope_coded_no_stated_composition: natural (no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (Kyle 12-10: 98 % rule accepted, silent C / O recoded as natural, X_0 file, composition weights)); docs/S4_ISOTOPE_CODED_REPORT.md", "rotor_R42: 2.996 (12C: alpha-cluster structure (oblate ground-state band; R4/2 from the broad 4+ at 13.3 MeV); the rotor rule is not applied to elm_light)"]
+            "flags": ["isotope_coded_no_stated_composition: natural (no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (X_0 file, composition weights)); evidence/composition.md", "rotor_R42: 2.996 (12C: alpha-cluster structure (oblate ground-state band; R4/2 from the broad 4+ at 13.3 MeV); the rotor rule is not applied to elm_light)"]
         }
     },
     {
@@ -1561,7 +1561,7 @@
             "other_elements": "",
             "isotope_coded": {
                 "action": "natural",
-                "source": "no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (Kyle 12-10: 98 % rule accepted, silent C / O recoded as natural, X_0 file, composition weights)"
+                "source": "no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (X_0 file, composition weights)"
             },
             "kind": "natural",
             "isotopes": [
@@ -1569,7 +1569,7 @@
                 [13, 6, 0.010599999999999998]
             ],
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
-            "note": "EXFOR codes 12C; natural sample (no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (Kyle 12-10: 98 % rule accepted, silent C / O recoded as natural, X_0 file, composition weights))",
+            "note": "EXFOR codes 12C; natural sample (no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (X_0 file, composition weights))",
             "recoded_from": [12, 6],
             "composition_corrected_by_authors": null
         },
@@ -1604,7 +1604,7 @@
                 },
                 "energy_band_majority": ">80"
             },
-            "flags": ["isotope_coded_no_stated_composition: natural (no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (Kyle 12-10: 98 % rule accepted, silent C / O recoded as natural, X_0 file, composition weights)); docs/S4_ISOTOPE_CODED_REPORT.md", "rotor_R42: 2.996 (12C: alpha-cluster structure (oblate ground-state band; R4/2 from the broad 4+ at 13.3 MeV); the rotor rule is not applied to elm_light)"]
+            "flags": ["isotope_coded_no_stated_composition: natural (no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (X_0 file, composition weights)); evidence/composition.md", "rotor_R42: 2.996 (12C: alpha-cluster structure (oblate ground-state band; R4/2 from the broad 4+ at 13.3 MeV); the rotor rule is not applied to elm_light)"]
         }
     }
 ]

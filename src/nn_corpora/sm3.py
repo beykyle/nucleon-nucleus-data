@@ -81,10 +81,11 @@ SELECTION: dict[tuple[int, int], tuple[Pick, ...]] = {
     ),
 }
 
-#: the paper's data sets that EXFOR does not have
-MISSING = (
-    "120Sn(p,p) 39.6 MeV, Boyd & Greenlees: not in EXFOR",
-)
+#: the paper's data sets that EXFOR does not have: (sector, projectile, target, energy MeV) -> reason (recorded in
+#: data/sm3/excluded.json)
+MISSING: dict[tuple[str, str, tuple[int, int], float], str] = {
+    ("elastic_diff_xs", "proton", (120, 50), 39.6): "used in the paper (Boyd & Greenlees), but not in EXFOR",
+}
 
 #: per-subentry treatment of sets curated from EXFOR here: (statistical fraction, norm error, note)
 EXFOR_UNCERTAINTIES = {

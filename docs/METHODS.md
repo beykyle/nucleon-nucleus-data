@@ -1,0 +1,549 @@
+# Methods
+
+This page describes how the curation changes EXFOR data, one method per section. Every change to a data set's points
+is a step of the record's `chain`: an `op`, a `stage` (`read`, `convert`, `curate`, `evaluate`, `model`) and a
+`reason` ([CHAIN.md](CHAIN.md); step classes in [src/nn_corpora/chain.py](../src/nn_corpora/chain.py)). A data set
+left out of a corpus ends its chain in an `exclude` step. The record fields are in
+[RECORD_SCHEMA.md](RECORD_SCHEMA.md); the order in which the builders run the steps is in [PIPELINE.md](PIPELINE.md).
+
+Conventions for every corpus: energies in MeV (lab), angles in CM degrees, neutron and (p,n) differential cross
+sections in b/sr, charged-particle elastic cross sections as a ratio to Rutherford, analysing powers dimensionless,
+angle-integrated cross sections in b ([src/nn_corpora/munge.py](../src/nn_corpora/munge.py)).
+
+Two kinds of corpus are built. The static corpora (`kduq`, `chuq`, `test`) reproduce the published corpora by their
+supplements' rules. The evaluated corpora (`elm`, `elm_light`, `elm_test`, `sm3`, and the `*_evaluated` copies of the
+static corpora) apply the author-uncertainty rules below. The ELM family (`elm`, `elm_light`, `elm_test`) also passes
+through the ELM evaluation (error floor, exclusions) and has `_direct` copies with the compound elastic removed.
+
+## Angle and energy frames
+
+Op: `frame` (convert). Code: `nn_corpora.kinematics`, `munge.to_cm_degrees`; inverse kinematics
+`integral_curate.equivalent_proton_energy`.
+
+**Lab to CM.** Angles coded lab (`ANG`) are converted to CM with relativistic two-body kinematics
+(`kinematics.frame_transform`) for `projectile + target -> ejectile + residual(Ex)` at the lab energy. Elastic
+scattering by default. For (p,n) to the isobaric analogue state the ejectile is a neutron, the residual is
+(A, Z + 1) and Ex is the state's excitation energy: the measurement's own, else the tabulated IAS energy
+(`elm_curate.channel_kwargs`). Masses are nuclear masses: `periodictable` atomic masses less Z electron masses; a
+natural target (A = 0) takes the abundance-weighted mass. With gamma the Lorentz factor of the CM frame and rho the
+CM velocity over the ejectile's CM velocity:
+
+- tan theta_lab = sin theta_cm / (gamma (cos theta_cm + rho));
+- theta_cm = x + arcsin(rho sin x), with tan x = gamma tan theta_lab (single valued only for rho < 1; the code
+  raises otherwise);
+- the converted CM angles must be monotonic, or the data set is rejected.
+
+**Values.** An absolute cross section given in the lab frame is multiplied, value and uncertainty, by the solid-angle
+Jacobian at the CM angle:
+
+  J = dOmega_lab / dOmega_cm = gamma (1 + rho cos theta) / (sin^2 theta + gamma^2 (cos theta + rho)^2)^(3/2),
+  sigma_cm(theta_cm) = sigma_lab(theta_lab) J(theta_cm).
+
+Ratios to Rutherford and analysing powers are frame invariant and are not scaled. A data set with an absolute
+offset uncertainty in the lab frame is refused (the offset is not a constant in the CM frame). The frame step runs
+before the ratio to Rutherford and before any compound-elastic subtraction. Its parameters (E, masses, Ex, whether
+angles and/or values were converted) are stored, so the step is invertible.
+
+**Frame of the values** (`kinematics.value_frame`). EXFOR codes the frame of the values (`DATA` lab, `DATA-CM`) apart
+from the frame of the angles (`ANG`, `ANG-CM`). The rules, in order:
+
+1. a per-subentry verdict from the entry text or the paper (`kinematics.VALUE_FRAME`) overrides the coding;
+2. `dXS/dRuth` and `Ay` are invariant;
+3. `DATA-CM` gives CM values; `DATA` with lab angles gives lab values (J applied);
+4. `DATA` with CM angles is an inconsistent coding: the values are taken as CM (a missing "-CM" is assumed). Where no
+   verdict resolves it, the record carries a note and the flag `value_frame_unresolved`, so a calibration can test
+   its sensitivity;
+5. `DATA-CM` with lab angles follows the coding: CM values, angles converted.
+
+The verdicts (one row per subentry: coding, value frame, angle frame, confidence, quoted evidence, source) are in
+[evidence/frame_verdicts.tsv](../evidence/frame_verdicts.tsv).
+
+**Relabelled angles** (`frame`, kind `relabel`). Where the check found the angle coding itself wrong with high
+confidence (`kinematics.ANGLE_FRAME`), the angles are taken as CM without conversion; the values do not change. The
+Clark-collection 208Pb(p,p) sets O0287011–017 are coded lab, but their angles are the CM images of the paper's
+2.5° lab grid (PRC 10, 307: "in 2.5 deg steps between 15 and 167.5 deg (lab)") to within 0.063°. Three sets coded
+`COS-CM` whose angles look lab (11286004, 20265003, 11465007) are not relabelled: the confidence is low and the papers
+were not obtained.
+
+**Inverse kinematics.** EXFOR gives rare-isotope beams on hydrogen as an energy per nucleon (`MEV/A`).
+
+- Angular data in inverse kinematics are not curated (`munge.inverse_kinematics_reason`): EXFOR does not say
+  uniformly whose CM angle (the proton's or the beam nucleus's, pi - theta) is tabulated. They are excluded with this
+  reason.
+- Angle-integrated data (`proton_reaction_inverse`) are kept. `frame` (kind `inverse_to_forward`) sets x to the
+  equal-velocity proton energy on the nucleus at rest: T_p = m_p (gamma - 1) with gamma - 1 = A t / M, i.e.
+  T_p = m_p A t / M, where t is the beam energy per nucleon and M the nuclear mass (AME2020 atomic mass less Z
+  electrons; A u if not tabulated). The energy per nucleon is kept in `data.energy_per_nucleon`. The record carries
+  `inverse_kinematics`, `nucleus` and `measured_quantity`: `sigma_R` (EXFOR `NON`, `R`) or `sigma_I` (`INT`, `ABS`,
+  interaction cross section); the two are never mixed. These records go to `elm_test` (see
+  [the rotor domain rule](#the-rotor-domain-rule)).
+
+## Ratio to Rutherford
+
+Op: `ratio` (convert); with `drop` (kind `angle`) and `scale` (units). Code: `munge.to_ratio_to_rutherford`,
+`kinematics.rutherford_xs_b_per_sr`.
+
+Charged-particle elastic cross sections are stored as sigma / sigma_Ruth whether or not EXFOR reports them that way.
+This keeps the forward Coulomb divergence out of the data, matches what the ELM corpus and `rxmc` work in, and is
+exactly invertible from the energy and target. (The KDUQ supplement rescales the other way, into mb/sr.) Steps, after
+the frame step:
+
+1. points below 1° CM are dropped (`drop`, kind `angle`, stage convert): the Rutherford cross section diverges and
+   the ratio there is set by the angular resolution;
+2. mb/sr is converted to b/sr (`scale`, stage convert, with the unit change);
+3. values and uncertainties are divided by the Rutherford cross section at each CM angle (`ratio`).
+
+The Rutherford cross section uses the semi-relativistic kinematics of Ingemarsson (Phys. Scr. 9, 156 (1974)), ported
+from `jitr` (`kinematics.semi_relativistic_kinematics`), so that a model divided by its own Rutherford cross section
+compares exactly. Data EXFOR already gives as a ratio (`dXS/dRuth`) are not divided again.
+
+## Units and documented corrections
+
+Op: `scale` (convert for units, curate for corrections). Code: `munge.scale`, `nn_corpora.overrides`,
+`elm_curate.apply_repairs` (`elm.POINT_FIXES`).
+
+A `scale` step multiplies values (and, unless stated, uncertainties) by a factor, at all points or at named points.
+Unit conversions are convert steps and record the unit change. Corrections are curate steps with the source as the
+reason: a data set a factor of 1000 out through a units mismatch (stated in the KDUQ / Test supplements and encoded in
+`overrides`), or a single point mistranscribed in EXFOR (`elm.POINT_FIXES`, with the inferred value's uncertainty set
+by `error_set`). No other step rescales a measured value.
+
+## Quasi-elastic (summed scattering) data sets
+
+Not a step: a record field (`summed_excitation_max_MeV`) and a note. Code: `retrieve.summed_scattering_bound`,
+`elm_curate._flag_summed_scattering`, `serialize.to_record`.
+
+EXFOR compiles some measurements under the scattering code `SCT`, "Total scattering (elastic + inelastic)", and states
+separately which residual excitation the data cover. Where it resolves the excitation to a level and gives the ground
+state, the data are elastic. Where it gives only an upper bound (an `E-LVL-MAX`, `E-EXC-MAX` or `E-EXC-MX-A` column),
+the data are summed over the ground state and every level below the bound, which the experiment could not separate:
+quasi-elastic, not elastic. In the published corpora twelve of the twenty-two `SCT` subentries in elastic sectors are
+of this kind, with bounds from 30 keV (93Nb, just under its 30.8 keV isomer) to 800 keV.
+
+The supplements count them as elastic, and so do the corpora here: dropping them would depart from the corpora being
+reproduced. Each such record carries `summed_excitation_max_MeV` (the bound, the largest if several) and a note. The
+tabulated corpora flag them during retrieval, the ELM family when the record is built. A consumer fitting an optical
+potential can filter on the field.
+
+## Uncertainty columns
+
+Op: the `read` step's error rule (read); `error_set`, `error_add`, `norm` (curate). Code: `nn_corpora.errors`,
+`nn_corpora.author_errors`; angle-integrated sets `integral_curate.default_roles`.
+
+**The column rule of the static corpora** (`errors.resolve`). EXFOR data sets often carry several uncertainty
+columns with no machine-readable statement of how they relate. The KDUQ supplement states a preference, and
+`errors.PREFERENCE` implements it, extended where the supplement is silent:
+
+1. `ERR-T`; then the average of `+ERR-T` and `-ERR-T`;
+2. the average of `+DATA-ERR` and `-DATA-ERR`;
+3. `DATA-ERR` (an overall uncertainty, ranked below the explicit totals and above the partial ones);
+4. `ERR-S`, `ERR-DIG`, `ERR-SYS`.
+
+A label repeated in one subentry (partial uncertainties split across columns, one in per cent and one absolute) and
+numbered `DATA-ERRn` columns without a preferred label are added in quadrature, as the CHUQ notes direct. Columns that
+qualify the independent variables (`ANG`, `EN`, `E-LVL`, `E-EXC`) are never candidates. Subentries the rule cannot
+resolve are handled in `nn_corpora.overrides` or recorded as unresolved. The supplement assigns one overall
+uncertainty per point; the correlated part is the normalisation uncertainty ([below](#default-normalisation-uncertainty)).
+
+**Reader (digitisation) uncertainties.** Many angular distributions in EXFOR were read off published figures. Their
+only per-point uncertainty is then the compilers' estimate of how precisely each point could be read (the "data-point
+reader" uncertainty), which says nothing about the measurement and can be far smaller than the authors' error. In the
+evaluated corpora no point rests on a reader uncertainty alone. The columns of each subentry are classified from the
+ERR-ANALYS text of the subentry and of the entry's common subentry 001, not from the labels, which EXFOR has changed
+between releases (`DATA-ERR` renamed `ERR-DIG`; author columns relabelled `ERR-n`) (`author_errors.classify`):
+
+- reader: `ERR-DIG`, or any column ERR-ANALYS describes as a reader, reading or digitisation uncertainty;
+- systematic: a numbered `ERR-n` column with one value in every row; `ERR-SYS`, monitor, beam-polarisation and
+  auxiliary-quantity (`MISC`) columns; and columns an entry's text shows to be common (`author_errors.COMMON`);
+- author: every other uncertainty column on the observable.
+
+A point is reader-only if a reader column is present and every author column is blank or zero there.
+
+**Author uncertainties** (`author_errors`). The per-point uncertainty at a reader-only point becomes
+sigma = sigma_reader (+) sigma_author (sum in quadrature), sigma_reader the largest reader column. The reader term is
+kept because the values were read off a figure. sigma_author comes from the best source available, in order:
+
+1. a tabulation by the authors that replaces EXFOR's digitisation (a `combine` step, `how = replace`; Doering's (p,n)
+   thesis table, [Pointer averages and merges](#pointer-averages-and-merges));
+2. EXFOR's author column, interpolated linearly in angle where it is blank and held constant beyond the first and
+   last filled point (relative for cross sections, absolute for analysing powers; `COLUMN_AUTHOR`);
+3. a statement in the paper's text: relative for cross sections, absolute for analysing powers (`PER_PAPER`, an
+   `error_add` step at the points without an author column, stage curate).
+
+Where EXFOR does give the authors' error, a record's error may not fall below it at any point. Where a label rule took
+the wrong column, or folded a normalisation into the per-point error, the per-point error is rebuilt from the columns
+ERR-ANALYS describes (`COLUMNS`: reader (+) the authors' per-point columns, normalisation from their constant
+columns); a column EXFOR labels with the data's units but which holds per cent is read as per cent (`PERCENT_ERR`).
+Where EXFOR files only part of the authors' stated total, the total is set where it is larger (`TOTAL`, `error_set`).
+Records with reader-only points and no usable author statement are excluded (`decisions.DROP_FLAGGED`).
+
+The column choice is the `errors` argument of the record's `read` step, made before any unit, frame or Rutherford
+conversion, so a replay repeats it. The values the papers state are curate steps whose reason cites the paper.
+[evidence/author_uncertainty_sources.md](../evidence/author_uncertainty_sources.md) holds the statements in each
+publication behind these rules (page, table or figure, and the quoted text).
+
+**Angle-integrated sets** (`integral_curate`). Every column of a sigma_tot or sigma_R set gets a role: `stat`
+(per-point, uncorrelated), `sys_point` (per-point systematic varying with energy), `total` (the authors' combined
+per-point error), `norm` (an overall scale), `norm_component` (a constant component of a total), `reader`, or
+`ignore`. Roles come from the label and the ERR-ANALYS text (`default_roles`), with explicit overrides
+(`decisions.ERROR_ROLES`). Then:
+
+- per-point error = the total columns in quadrature, or else stat (+) sys_point (+) reader;
+- constant components inside a total are removed from it in quadrature into the normalisation, but only if they are
+  below the total at every point; otherwise the total does not contain them and stays per point;
+- a set whose only stated error is constant uses it per point (the normalisation then takes its default);
+- a set with only a reader error, or none, is excluded (stage convert); points without an uncertainty are removed;
+- where the paper gives the per-point error and EXFOR's column is a placeholder, the paper's is used
+  (`decisions.PAPER_ERRORS`);
+- where a stated normalisation is inside the published per-point error, it is removed in quadrature, not below 2 % of
+  the value, and carried once as the normalisation (`error_set`; `decisions.NORM_IN_POINT_ERROR`);
+- an added allowance in quadrature where the entry states a term the columns lack (`error_add`;
+  `decisions.ADDED_ERRORS`).
+
+The record keeps `y_err` (the per-point uncertainty), `y_err_stat`, `y_err_sys_point` where known, `error_roles`,
+and `error_model` (remarks no step carries). The per-point rule is the reason of the `read` step.
+
+## Default normalisation uncertainty
+
+Op: `norm` (convert when it is the default; curate when it is the authors'). Code: `munge.apply_default_norm_err`,
+`author_errors.NORM`, `NORM_AY`, `integral_curate._evaluate_errors`.
+
+Every record carries a correlated normalisation uncertainty, `data.systematic_normalization_error` (a fraction).
+Where the data set reports none, it is 5 % (`munge.DEFAULT_SYSTEMATIC_NORM_ERR`, `decisions.DEFAULT_NORM`): a `norm`
+step marked `default`, stage convert. The same 5 % is used by the ELM notebooks, and the KDUQ / CHUQ analyses
+likewise carry an uncertainty beyond the tabulated errors.
+
+Where the authors state their own, a `norm` step (stage curate) sets it, with the statement as the reason. Cross
+sections and analysing powers are treated apart: target thickness, beam integration and detector efficiency scale an
+absolute cross section but cancel in an analysing power, whose scale is the beam polarisation. Analysing powers take
+only an analysing-power statement (`NORM_AY`). Several papers normalised their data to an optical-model fit or to
+other measurements and state no uncertainty; those keep the default, and a fit is better off treating the
+normalisation as free.
+
+For angle-integrated sets the normalisation is, in order: the authors' (`decisions.AUTHOR_NORM`), a number stated in
+the subentry's ERR-ANALYS ("normalization uncertainty is < 3 %", read automatically, `stated_norm`), EXFOR's constant
+columns in quadrature, else the 5 % default. A composition term is added in quadrature where the sample's enrichment
+is assumed (`decisions.COMPOSITION_NORM`; [evidence/composition.md](../evidence/composition.md)). Only the bare default
+is a convert step.
+
+## Normalisation components and shape terms
+
+Not a step: record metadata. Code: `integral_curate._evaluate_errors`, `_record`; `decisions.NORM_COMPONENTS`,
+`ENERGY_SYSTEMATIC`, `LOW_E_SET_SYSTEMATIC`, `SELF_SHIELDING_S`.
+
+Angle-integrated records list their correlated terms in `normalization_components`, one object per term: `group`
+(the mode it belongs to; records of one group share it), `fraction`, `reason`, and `kind`:
+
+- `scale`: an overall normalisation. The default is one component per record, in the record's `norm_group`. A
+  record's normalisation can be split into separately correlated contributions (`NORM_COMPONENTS`), e.g. an entry-wide
+  term shared by every sample of one experiment and a term shared only by its water samples; then
+  `systematic_normalization_error` is their quadrature sum.
+- `shape`: a zero-mean, energy-dependent mode, never added to `y_err`. Forms:
+  - `linear above E0`: zero below E0, linear in E to `fraction_at_E1` at E1 (a high-energy drift between facilities,
+    one mode per run configuration or per facility family; `ENERGY_SYSTEMATIC`);
+  - `step below E_max`: a set-specific systematic below E_max where two sets disagree there and the cause is not
+    identified (`LOW_E_SET_SYSTEMATIC`);
+  - `tabulated`: resonance-region self-shielding of a transmission sample, `E_MeV` and `fraction_profile`.
+
+**Self-shielding.** A transmission sample of optical depth tau = n sigma_bar (n atoms/b) measures
+sigma_eff = -ln<T>/n, below <sigma>, where sigma fluctuates within the resolution. The bias is delta(E) = tau(E) s(E),
+with s(E) the bias per unit optical depth taken as an envelope from a thin / thick sample pair of the same
+experiment (natNi, 0.2304 and 0.9211 atoms/b): s = 0.04 below 1.63 MeV, 0.024 to 3.26 MeV, 0 above. The
+5 %-of-E fluctuation does not predict s, because the shielding comes from structure inside the resolution. The sample
+thickness is parsed from the EXFOR SAMPLE text (`sample_thickness`); where it is not stated tau = ln 2 (about 50 %
+transmission) is assumed and noted. Each component is capped at 30 %. Records whose authors corrected for
+self-shielding carry `self_shielding_corrected_by_authors` and no such component.
+
+`norm_group` names the normalisation mode a calibration should share between sets: the EXFOR entry (one experiment)
+by default, split by target where the authors renormalised targets separately (`decisions.NORM_GROUP_BY_TARGET`) and
+by subentry where subentries are different runs or samples (`NORM_GROUP_BY_SUBENTRY`).
+
+## Sparse sets, blanks, A_y bounds, downsampling
+
+Op: `drop` (kinds `blank`, `bound`, `angle`, `downsample`, `band`, `point`). Code: `munge`.
+
+A `drop` step removes points and records their indices; it has no inverse.
+
+- **Blank rows** (kind `blank`, stage read). One EXFOR subentry can hold several data sets in one DATA table, one per
+  pointer. `exfor_tools` keeps every row in every set, so a set carries the rows only another set fills, with a NaN
+  value and a zero error. A row is removed only if its value is blank there and another pointer fills that row in the
+  raw table (matched by angle at the set's energy; `elm_curate.drop_other_pointers_rows`). A blank that no pointer
+  fills, and every blank of a single-pointer set, is left for the uncertainty check.
+- **Analysing-power bounds** (kind `bound`). |A_y| cannot exceed 1. Points with |A_y| > 1.1 are dropped (excursions up
+  to 1.1 are ordinary statistical fluctuations). If more than 20 % of a set's points exceed 1.1 the set is not an
+  analysing power (a polarisation cross section, or a column that lost its normalisation) and is excluded. A data set
+  matched as `Ay` but given in cross-section units is a polarisation cross section and is excluded too.
+- **Downsampling of sigma_tot** (kind `downsample`, static corpora only). Neutron total cross sections are trimmed to
+  the tabulated energy range (`window`) and thinned to at most one point per MeV: the points nearest a uniform grid
+  over the set's range, endpoints kept. This reproduces the source tables, which state that the cross section varies
+  slowly enough here that tens of thousands of energy bins add nothing an optical-model fit can use. The ELM sectors
+  are not thinned.
+- **Single points** (kind `point`, stage evaluate): points named one by one with the reason (an EXFOR-flagged angle off
+  the paper's grid; levels of an unresolved multiplet not fitted at some angles; `elm_evaluation.EXCLUDED_POINTS`).
+- **Bands** (kind `band`): see [sigma_tot low-energy limit](#sigma_tot-low-energy-limit-e_low).
+
+**Sparse sets** are left out whole (`exclude`, stage convert), not thinned: an angular distribution with fewer than 3
+angles (static corpora) or 5 (ELM family, `spec.ELM_MIN_NUM_PTS`) cannot constrain a potential. The count is made
+after the subentry is unrolled into one data set per energy, because a subentry that scans many energies at a few
+angles passes a row count of the whole subentry. This is the supplement's criterion for data that "included over 100
+scattering energies but only a few angles for each energy". The angle-integrated sectors have no minimum: a
+one-point set is kept.
+
+A data set any of whose remaining points has an uncertainty <= 0 is excluded (stage convert): the supplement lists the
+cross-section error as a necessary feature. The ELM family also requires the uncertainty to be above a small floor per
+quantity (`elm.MIN_STAT_ERR`). Points <= 0 of a sigma_tot set (transmission data at resonance minima) are kept:
+dropping them would bias an energy average upward.
+
+## Exclusions
+
+Op: `exclude` (any stage). Code: `nn_corpora.exclusions`, `chain.Exclude`.
+
+Every data set a build reads but does not write is an entry of `data/<corpus>/excluded.json`, per sector (the data
+sets of one subentry left out at many energies by one rule share an entry with `energies` and `count`). An entry
+holds the data set's identity (subentry, entry, target, projectile, quantity, energy, as far as known when it was left
+out) and a chain that ends in an `exclude` step: its stage, its reason, and, where a decision table holds the decision,
+the table (`register`) and `key`. Where the set was read, the chain starts with its `read` and carries the steps applied
+before it was left out. Each sector section states its counts, and
+
+  read = written + excluded + combined + routed_out - routed_in,
+
+where `combined` counts data sets merged into another record and `routed_out` / `routed_in` count sets one build reads
+for another corpus (the out-of-domain routing to `elm_test`). `tests/test_exclusions.py` checks the balance.
+
+Sets are left out at these stages:
+
+- **read:** the entry does not parse (`exfor_tools` or x4i3 fails on it); an EXFOR index row screened out by reaction
+  or quantity (only `SIG` and `SIG,,EXP` are curated for the angle-integrated sectors; not calculated, ratio, derived,
+  transmission or partial quantities); a tabulated row whose subentry cannot be retrieved.
+- **convert:** too sparse; no or zero uncertainty; only a reader uncertainty (angle-integrated); not an analysing
+  power; a polarisation cross section; angular data in inverse kinematics; no point left above the minimum ratio angle.
+- **curate:** the decision tables, each entry with its reason: no author source of uncertainty, duplicates of tabulated
+  data, sets inconsistent with independent data, sets miscompiled in EXFOR (`decisions.DROP_FLAGGED`,
+  `DROP_DUPLICATES`, `DROP_INCONSISTENT`, `DROP_MISCOMPILED`, `EXFOR_ERRORS`; the compilation errors are reported in
+  [EXFOR_ERRORS_FOR_NRDC.md](EXFOR_ERRORS_FOR_NRDC.md)); data superseded per EXFOR STATUS `SPSDD` (ELM family only);
+  per-corpus tables (`decisions.EXCLUDED`, `elm_light.MANUAL_DROPS`, ...); sets with every point outside the curated
+  energy window or below the low-energy limit.
+- **evaluate:** the ELM evaluation (`elm_evaluation.EXCLUDED_SUBENTRIES`, `EXCLUDED_RECORDS`), e.g. neutron elastic
+  sets in the isolated-resonance region of 208Pb that disagree with an energy-averaged model by factors of 1.5–2.7.
+
+Records kept but not used by default are records, not exclusions: they stay in the corpus with
+`selection.default_use = false` and the reasons (e.g. neutron elastic below E_low; unknown sample composition; sets
+set aside after comparison with other data).
+
+## The ELM relative error floor
+
+Op: `error_floor` (evaluate). Code: `elm_evaluation.evaluate` (`REL_ERR_FLOOR`, `FLOOR_REASON`).
+
+On cross sections of the ELM family (sectors `elastic_diff_xs`, `charge_exchange`, `neutron_total`,
+`proton_reaction`, `proton_reaction_inverse`): y_err = max(y_err, 0.02 |y|). The reason: unrecognised systematic
+uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration
+that does not first learn a model error. Analysing powers are exempt: they cross zero, so a relative floor means
+nothing there.
+
+The step stores the indices of the points it raised and their uncertainties before, so it is invertible:
+`chain.pre_floor_errors` gives the errors before it, and `elm_evaluation.revert` removes it. `sm3`, which copies ELM
+records, reverts the floor and keeps the published errors. The evaluation also applies, before the floor, the
+point-level choices for single records (`drop` kind `point`; an `error_add` allowance over an angle range for a
+systematic the published errors lack), and marks the record `elm-evaluation v1` in `evaluations` so it is never applied
+twice.
+
+## TALYS compound-elastic subtraction
+
+Op: `add_model` (model). Code: [scripts/talys_compound.py](../scripts/talys_compound.py).
+
+The optical model describes shape (direct) elastic scattering; compound-nucleus elastic scattering (CE) is part of its
+absorption. The `_direct` sectors are copies with CE from TALYS:
+
+- elastic angular data: direct = measured - CE(theta) (`sign` = -1);
+- proton reaction cross sections: sigma_R(OM) = sigma_nonel + sigma_CE (`sign` = +1), since CE is in the model's
+  absorption but not in the measured nonelastic cross section;
+- neutron total cross sections: no correction (sigma_tot = sigma_SE + sigma_R(OM) already contains CE);
+- analysing powers: no `_direct` copy.
+
+The `add_model` step stores CE at the data points and the measured uncertainties, and adds err_frac CE in quadrature:
+y_err = sqrt(y_err^2 + (0.3 CE)^2) (`CE_UNCERTAINTY` = 0.30, also kept as `data.compound_uncertainty`). The stored
+values are replayed, never recomputed; `chain.measured` and `chain.compound_elastic` give the measured points and CE.
+A calibration can instead treat the CE uncertainty as one correlated scale per set, as TALYS's CE is.
+
+The record also keeps `ce_fraction` = |CE| / |measured|, `talys_model` (TALYS's own elastic, shape + compound, or its
+sigma_R, at the data points) and `ce_fraction_model` = |CE| / talys_model. Cut on `ce_fraction_model`, not
+`ce_fraction`: the latter divides by the measured value, so a cut on it masks points that fluctuate low and keeps those
+that fluctuate high. Below about 2 MeV, where the energy-averaged CE can exceed a measurement in the resonance region,
+direct values can be negative (`ce_fraction` > 1).
+
+TALYS runs with its defaults (KD03 or its local optical potentials; Hauser–Feshbach with width fluctuations) plus
+`outangle y`, `fileelastic y`, `filetotal y`, and `cpang y` for protons. CE is interpolated to the data angles in
+cos theta; for (p,p) ratio data CE / sigma_Ruth uses TALYS's own Rutherford cross section (xs / (xs/Rutherford)); for a
+natural (p,p) target, the mean of the per-isotope Rutherford cross sections. Natural targets run as natural (`mass 0`,
+abundance-weighted). For sigma_R, CE is set to zero above 50 MeV (`CE_ZERO_ABOVE_MEV`) and TALYS is not run there: the
+largest CE / sigma_R at 50 MeV in every run is 1.3e-5. `run` caches the parsed TALYS results in
+`compound_elastic/<corpus>/<sector>/`; `apply` reads only that cache.
+
+## Composition
+
+Not a step: record metadata (`composition`). Code: `integral_curate.composition`, `nn_corpora.composition`;
+`decisions.COMPOSITION_OVERRIDES`, `ISOTOPE_CODED`, `AUTHOR_CORRECTED`, `ENRICHMENT`, `ISOTOPIC_MIN`.
+
+The angle-integrated records carry a `composition` block: `kind` (`isotopic`, `enriched`, `natural`, `compound`,
+`unknown`), `isotopes` ([A, Z, atom fraction] of the element measured), `fraction_err`, `source`, `other_elements`,
+`note`. Sources, in order: a hand-read override; the decision for an isotope-coded sample read from its paper; EXFOR
+`ENR=` codes in SAMPLE; an isotope listing in the SAMPLE text; an enrichment stated in the entry text
+(`decisions.ENRICHMENT`); a percentage in the SAMPLE text; natural abundances (periodictable: IUPAC/CIAAW
+representative abundances) for a natural sample. [evidence/composition.md](../evidence/composition.md) gives the paper
+and EXFOR evidence for every sample decided by hand.
+
+- **Isotopic and enriched.** A sample is modelled as its coded isotope at or above 90 % of that isotope
+  (`ISOTOPIC_MIN`, kind `isotopic`), and as a mixture below (kind `enriched`). An isotopic code with only a lower bound
+  (">= 90 %") is that isotope.
+- **Natural targets.** Natural samples are written to the element's own file (EXFOR A = 0: `Ca_0`, `Pb_0`, ...) with
+  the natural composition. A sample EXFOR codes as an isotope but the SAMPLE text or the paper shows to be natural
+  (graphite, water, O2 gas, "natural silicon") is recoded as natural (`recoded_from`).
+- **Isotope-coded samples with no stated composition** are decided one by one from the paper and EXFOR text: natural,
+  a stated assay, corrected by the authors, or unknown. Where the paper is silent or unavailable, a coded isotope of
+  natural abundance >= 98 % is kept as that isotope and flagged (`ISOTOPE_CODED_KEEP_ABUNDANCE`): if the sample was
+  natural after all the bias is at most (1 - a) max_i |sigma_i / sigma_A - 1|, and isotopes of one element differ in
+  sigma_tot by <~ 10 %, so a >= 0.98 bounds it by 0.2 %, below the smallest stated normalisation (0.5 %). A sample
+  whose composition cannot be established is `unknown`: kept and not used by default.
+- **Corrected by the authors.** Data the authors already corrected to the pure isotope are the pure isotope, never
+  composition-weighted (no double correction); the quote and source are in `composition_corrected_by_authors`, the
+  sample's assay in `measured_sample_isotopes`.
+- **Compound samples** (oxides, Zircaloy, teflon, water) carry the other elements and whether the authors subtracted
+  them (`other_elements`).
+- **Natural as isotope (ELM-light angular data).** In `elm_light`, natural targets whose dominant isotope is at least
+  90 % abundant (C, O, Ne, Si, S, Ar) are filed under the dominant isotope with `natural_target: true` and a note
+  (`spec.ELM_LIGHT_NATURAL`); natural samples EXFOR codes as the dominant isotope are found from the SAMPLE text
+  (`elm_light.natural_sample`). Natural Mg (79 % 24Mg) is below the threshold and its samples are excluded. In the
+  ELM angle-integrated sectors natural samples always go to the `X_0` file.
+
+**Composition weights** (`composition.weights`). For an observable linear in the target density (sigma_tot, sigma_R,
+dsigma/dOmega) a sample's value is sum_i w_i O_i with w_i the atom fractions; an analysing power is
+sigma-weighted, sum_i w_i sigma_i A_y,i / sum_i w_i sigma_i. Nothing is renormalised silently: stated fractions summing
+above 1 (beyond a 0.002 rounding tolerance) raise an error; a partial listing raises unless the caller asks for the
+remainder to be filled with the element's other isotopes in natural proportions (recorded in `filled`); isotopes below
+a threshold can be left out with the amount recorded (the calibration setting is 0.1 %,
+`decisions.CALIBRATION_MIN_FRACTION`). A record without a composition block is its target isotope.
+
+## sigma_tot low-energy limit E_low
+
+Op: `window` (curate); `drop` (kind `band`). Code: `integral_curate.low_energy_limit`, `e_low`; `decisions.E_LOW_TABLE`,
+`E_FLOOR_MEV`, `AVERAGING_FRACTION`, `LEVEL_SPACINGS`, `FLUCTUATION_THRESHOLD`, `RESOLVED_MAX_MEV`, `SMOOTH_POTENTIAL`,
+`EXCLUDED_BANDS_MEV`.
+
+An optical model gives the energy-averaged cross section. At low energy sigma_tot shows isolated or overlapping
+resonances that an average over an interval I(E) smooths only if I covers several level spacings. E_low is the energy
+from which a target's sigma_tot is used by default. It is set per target from the data:
+
+- the averaging interval is a Lorentzian of half-width I(E) = max(f E, k D(E)) with f = 0.05 (`AVERAGING_FRACTION`)
+  and k = 5 (`LEVEL_SPACINGS`), D the s-wave level spacing;
+- the residual fluctuation of the averaged data about a smooth local reference, beyond statistics
+  ([Fluctuations](#fluctuations)), is computed in factor-2 energy bins for each dense set;
+- walking down from the top populated bin, E_low is the lower edge of the last bin in which every bin with at least 3
+  averages has a fluctuation <= X = 5 % (`FLUCTUATION_THRESHOLD`);
+- the guard is the energy from which I <= 0.3 E; below it the interval is too wide to be an energy average;
+- each value is uncertain by one factor-2 bin.
+
+The per-target values, with the limiting bin and the method's settings, are in
+[evidence/e_low.md](../evidence/e_low.md) (`decisions.E_LOW_TABLE`). What the curation does with them:
+
+- no point below 10 keV is written for any target (`E_FLOOR_MEV`): thermal and solid-state data (Bragg edges, chemical
+  binding) are not optical-model observables;
+- a target with an E_low is written from E_low / 2 (a `window` step: one bin below, so a later refresh can move the
+  limit down) and used by default from E_low (`regions.limit_details.default_use_from_MeV`);
+- a target with no usable average is written from the guard and used by default from the smooth region (3 MeV for
+  `elm`, 10 MeV for `elm_light`; `decisions.SMOOTH_MIN_DEFAULT`).
+
+Targets not in the table get a computed limit: the lower of (a) the energy where the 5 %-of-E average covers 5 s-wave
+spacings, E = 5 D0 / 0.05 (D0 from RIPL-3), and (b) the top of the ENDF/B-VIII.1 resolved-resonance range (LRU = 1);
+for a light target an LRU = 0 range below 20 MeV (tabulated structure, no parameters) also counts. Both inputs are in
+`external/resonance_limits.csv` (`scripts/make_resonance_limits.py`). Spacings shrink fast with excitation, which is
+why the thermal D0 alone would set far too high a limit and the lower of the two is taken. A natural target uses its
+most abundant isotope. Above that limit `fluctuation.boundary` is run on the dense sets: for heavy targets (threshold
+X = 5 %) its result sets the default-use limit; for light targets (threshold 25 %) it raises the written limit.
+Manual limits (`RESOLVED_MAX_MEV`: 16O resonances to about 4.5 MeV) override the computation. 12C is smooth potential
+scattering below its first resonance at 2.08 MeV and is kept down to the floor, with the resonances at 2.08–4.5 MeV
+left out as a band (`drop`, kind `band`; `EXCLUDED_BANDS_MEV`). These light-target rules apply to the natural element's
+file too.
+
+Records carry the limits in `regions` (`low_energy_limit_MeV`, `smooth_min_MeV`, `limit_reason`, `limit_details`).
+Neutron elastic angular records of the ELM family below their target's E_low (a natural target uses the natural
+element's) are kept with curation status "excluded" (`elm_evaluation.below_e_low`): there the averaging cannot reduce
+the resonance structure to 5 %, the region includes resolved resonances, and TALYS's energy-averaged compound elastic
+does not hold.
+
+## Fluctuations
+
+Not a step: a library. Code: [src/nn_corpora/fluctuation.py](../src/nn_corpora/fluctuation.py).
+
+Averaging the data over I leaves a residual fluctuation that depends on I, on the level density and on the
+experiment's resolution. That residual is an energy-dependent uncertainty a likelihood can use. Since I is the
+calibration's choice, nothing is stored; the module estimates the fluctuation for a given I(E) from the curated
+records. Per data set (sets are never mixed: resolution and normalisation differ):
+
+1. averages A_j at independent energies spaced by 2 I(E_j): a Lorentzian of half-width I(E_j), truncated at 3 I
+   (full Lorentz tails bias the result), each point weighted by the energy interval it represents so dense stretches do
+   not dominate;
+2. a smooth reference R(E_j): a leave-one-out local quadratic fit in ln E of the neighbouring averages within
+   +-m I (default m = 10). A wide average as reference would carry the curvature of sigma(E) as a spurious
+   fluctuation; leaving E_j out keeps its own fluctuation from being fitted away;
+3. in logarithmic energy bins, fluct = sqrt(max(0, <r^2> - <s^2>)) with r = A/R - 1 and s the propagated statistical
+   error of the averages, with the number of averages.
+
+`relative_width(c)` gives I(E) = c E (a fixed width means nothing at keV energies); `pooled` combines per-set estimates
+per target, weighted by the number of averages; `point_scatter` gives the unaveraged scatter; `boundary` proposes the
+energy below which even a 5 %-of-E average fluctuates more than a threshold (isolated resonances). The functions are
+deterministic and are tested on a synthetic resonance ladder.
+
+## Pointer averages and merges
+
+Op: `combine` (curate). Code: `chain.Combine`; `elm_curate.merge_pointer_sets`, `integral_curate.average_pointers`,
+`author_errors.curate`.
+
+A `combine` step makes one data set from several. Its `inputs` are the chains of the inputs; it is replayed by running
+them and combining by `how`:
+
+- `merge`: the pointer data sets of one subentry that are one measurement (same quantity, energy, final-state level,
+  units and normalisation) are concatenated and sorted by angle (stable), so they share one normalisation. Sets of
+  different quantities sharing rows (a cross section and an analysing power) stay separate.
+- `average`: pointers measured on two samples in one run. The 1/y_err^2-weighted mean on their common energies, with
+  y_err = statistical (+) half the spread of the inputs, the two parts kept as `y_err_stat` and `y_err_sys_point`
+  (`decisions.POINTER_AVERAGE`).
+- `replace`: x, y and y_err taken from another tabulation of the same data (the authors' thesis table instead of
+  EXFOR's digitisation of a figure), keeping the normalisation.
+
+Merged inputs count as `combined` in `excluded.json`. `combine` has no inverse.
+
+## The rotor domain rule
+
+Not a step: routing (`corpus`, `out_of_domain`). Code: [src/nn_corpora/rotor.py](../src/nn_corpora/rotor.py),
+`decisions.DEFORMED_TARGETS`, `OUT_OF_DOMAIN`, `route`; `spec.elm_targets`.
+
+A spherical optical model is not adequate for a deformed target. A target is out of the ELM domain if it is a rotor:
+R4/2 = E(4+_1) / E(2+_1) >= 2.9 (`decisions.ROTOR_R42_MIN`; the rigid-rotor limit is 10/3, a vibrator 2), taken from
+an evaluated level table (`external/rotor_table.csv`, RIPL-3 discrete levels; `scripts/make_rotor_table.py`), not from
+a B(E2)-derived beta2. Odd-A isotopes have no R4/2 and are not rotors. A natural element is a rotor if its rotor
+isotopes make up at least 10 % of its atoms (`NATURAL_ROTOR_MIN_FRACTION`; natural Sm: 152Sm + 154Sm, 49.5 %). The
+ELM elements have nothing between R4/2 = 2.64 and 2.996, so the threshold is not delicate.
+
+- The ELM target list is the candidates that are not rotors (`spec.elm_targets`).
+- In the `elm` queries, rotor targets (`DEFORMED_TARGETS`: natural Sm; 232Th and 238U) are written to `elm_test` with
+  `out_of_domain: "deformed"` and the reason. `elm_test` holds out-of-domain data curated exactly as `elm` / `elm_light`
+  (same sectors and error treatment): deformed targets, inverse kinematics and odd-A targets
+  (`OUT_OF_DOMAIN_TO_TEST`).
+- `elm_light` is not ruled: it holds the light even-even nuclei whether deformed or not, and its rotors (12C, 24Mg)
+  carry the flag `rotor_R42`.
+- The deformed actinides' sigma_tot (232Th, 238U, natural U) are hold-out data from 10 MeV, where model scope
+  (deformation, fission) rather than fluctuation sets the start; a set is taken if it has at least 20 points there and
+  its median local ratio to the reference set is within 3 % of 1.
+
+## Sorting and rounding
+
+Ops: `sort` (curate), `round` (convert). Code: `chain.Sort`, `chain.Round`; `integral_curate._window`.
+
+`sort` reorders the points (stored as the permutation; invertible). Angle-integrated sets whose energies are not
+ascending are sorted by energy, with every per-point array (x_err, y_err_stat, energy_resolution, ...) following. A
+`combine` merge sorts by angle itself.
+
+`round` rounds every number to a number of decimals, as a JSON writer that rounds would. It makes such rounding a
+visible step. The writers write the values as computed, so records carry no `round` step; in particular the
+angle-integrated sectors never have one. Only the record's `energy` field is written to 10 decimals, so that tables
+keyed by energy find the record; that is not a change to the points.

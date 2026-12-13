@@ -35,13 +35,13 @@ from .chain import Drop, ErrorAdd, ErrorFloor, apply_to_payload, chain_of, mark,
 MARK = "elm-evaluation v1"
 # Deformed targets are not excluded here: the rotor rule (Kyle 12-11, spec.elm_targets) replaced the beta2 cut that
 # excluded 148Sm here from 2026-10-14 (R4/2 2.15, not a rotor: an ELM target)
-_RES = ("in the isolated-resonance region and {r} the TALYS (KD03 + compound) elastic; removed (2026-10-14). "
+_RES = ("in the isolated-resonance region and {r} the TALYS (KD03 + compound) elastic; removed. "
         "Resonance structure in sigma_tot exceeds 20 % (beyond statistics) up to ~3 MeV in 208Pb (13735002) and "
-        "40Ca (10721002), which an energy-averaged optical model does not describe (docs/ELM_CALIBRATION_DATA.md)")
+        "40Ca (10721002), which an energy-averaged optical model does not describe")
 #: subentry -> reason: every measurement of the subentry removed from the ELM calibrations
 EXCLUDED_SUBENTRIES: dict[str, str] = {
     "12217002": ("Fowler, PR 147, 870 (1966), 208Pb(n,n) 0.7-1.8 MeV: all in the isolated-resonance region, 1.33x the "
-                 "TALYS (KD03 + compound) elastic (median over its energies, up to 2.7x); removed (2026-10-14)"),
+                 "TALYS (KD03 + compound) elastic (median over its energies, up to 2.7x); removed"),
     # 14269004 (Shane, natural Ca coded 40Ca) was removed here on 2026-10-14; since stage 4 (D-8) the integral
     # curation recodes it as natural Ca with its composition (integral_curate.composition), and it is kept
 }
@@ -55,8 +55,7 @@ EXCLUDED_RECORDS: dict[tuple[str, float], str] = {
 _D0049008_TRIPLET = (
     "Carlson et al., NPA 249 (1975) 29 (EXFOR D0049008), 26Mg(p,n)26Al IAS (0.229 MeV) at 23 MeV: the IAS is one peak of "
     "a 5+ (g.s.) / 0+ (0.229) / 3+ (0.418) triplet spaced 229 and 189 keV, fitted at 50-200 keV resolution; EXFOR "
-    "tabulates the three levels separately (Kyle, 2026-12-01; elm_lane_light_s1/runs/stage2L/DATA_CHECK_pn.md section "
-    "1 and REVIEW_nnd_pn_fixes.md M2)")
+    "tabulates the three levels separately")
 #: (subentry, energy MeV, ex_energy MeV or None) -> (CM angles deg, reason): points removed from one record
 EXCLUDED_POINTS: dict[tuple, tuple[tuple[float, ...], str]] = {
     ("D0049008", 23.0, 0.229): ((18.28, 26.1), "the 3+ (0.418 MeV) was not fitted at these angles (EXFOR tabulates no "
@@ -68,7 +67,7 @@ EXCLUDED_POINTS: dict[tuple, tuple[tuple[float, ...], str]] = {
 # 2.5-deg lab grid in both frames and ~12 % (~5 sigma) above its neighbours
 EXCLUDED_POINTS[("O0287011", 21.0, None)] = ((63.92,), (
     "EXFOR FLAG 1 on this point (compiler: the angle should be 69.32 deg; B. Clark: no misprint); off the paper's "
-    "2.5-deg lab grid in both frames and ~12 % (~5 sigma) above its neighbours: removed (review G)"))
+    "2.5-deg lab grid in both frames and ~12 % (~5 sigma) above its neighbours: removed"))
 #: (subentry, energy MeV, ex_energy MeV or None) -> (theta_min, theta_max deg CM, fraction, reason): an allowance
 #: fraction x |y| added in quadrature to y_err at theta_min <= theta <= theta_max
 ADDED_ERRORS: dict[tuple, tuple[float, float, float, str]] = {
@@ -82,12 +81,16 @@ ADDED_ERRORS: dict[tuple, tuple[float, float, float, str]] = {
 #: largest CM angle difference (deg) at which an EXCLUDED_POINTS angle is the record's point
 POINT_ANGLE_TOL = 0.06
 REL_ERR_FLOOR = 0.02
+#: why the floor (the step's reason)
+FLOOR_REASON = ("relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about "
+                "2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration "
+                "that does not first learn a model error (analysing powers are exempt: they cross zero)")
 #: sectors the relative error floor applies to (cross sections, not analysing powers)
 FLOOR_SECTORS = {"elastic_diff_xs", "charge_exchange", "neutron_total", "proton_reaction", "proton_reaction_inverse"}
 
 
 #: Kyle 12-12: why a neutron elastic record below its target's sigma_tot E_low is excluded ({e}: E_low, {src}: its source)
-BELOW_E_LOW = ("excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = {e:g} MeV ({src}). There "
+BELOW_E_LOW = ("excluded: neutron elastic below the target's sigma_tot E_low = {e:g} MeV ({src}). There "
                "the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; "
                "this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not "
                "hold there")
@@ -135,7 +138,7 @@ def evaluate(payload: dict, sector: str, target: tuple[int, int]) -> dict | None
         raised = np.flatnonzero(e < REL_ERR_FLOOR * np.abs(y))
         if raised.size:
             apply_to_payload(payload, ErrorFloor(frac=REL_ERR_FLOOR, idx=raised.tolist(), before=e[raised].tolist(),
-                                                 reason="ELM calibration evaluation"))
+                                                 reason=FLOOR_REASON))
     mark(payload, MARK)
     return payload
 
@@ -163,7 +166,7 @@ def _exclude_points(payload: dict) -> None:
         if not hit.any():
             raise ValueError(f"{key}: no point at {a} deg to remove (EXFOR changed?)")
         drop |= hit
-    apply_to_payload(payload, Drop(removed=np.flatnonzero(drop).tolist(), rule="EXCLUDED_POINTS", reason=why,
+    apply_to_payload(payload, Drop(removed=np.flatnonzero(drop).tolist(), kind="point", reason=why,
                                    stage="evaluate"))
 
 
@@ -182,26 +185,38 @@ def _add_errors(payload: dict) -> None:
     apply_to_payload(payload, ErrorAdd(idx=idx.tolist(), frac=frac, before=e[idx].tolist(), reason=why))
 
 
-def excluded_record(payload: dict) -> str | None:
+def excluded_rule(payload: dict) -> tuple[str, str, str] | None:
+    """(register, key, reason) of the rule that removes a record from the ELM calibrations, or None."""
     sub, energy = str(payload.get("EXFORAccessionNumber", ""))[:8], payload.get("energy")
     if sub in EXCLUDED_SUBENTRIES:
-        return EXCLUDED_SUBENTRIES[sub]
+        return "elm_evaluation.EXCLUDED_SUBENTRIES", sub, EXCLUDED_SUBENTRIES[sub]
     for (s, e), why in EXCLUDED_RECORDS.items():
         if s == sub and energy is not None and abs(float(energy) - e) < 1e-3:
-            return why
+            return "elm_evaluation.EXCLUDED_RECORDS", str((s, e)), why
     return None
+
+
+def excluded_record(payload: dict) -> str | None:
+    rule = excluded_rule(payload)
+    return None if rule is None else rule[2]
 
 
 def apply(records, corpus: str, sector: str):
     """Evaluate a sector's records (serialize.Record) of an ELM-family corpus; excluded records removed."""
     if corpus not in spec.ELM_CORPORA:
         return records
+    from . import exclusions
+
     out = []
     for r in records:
+        rule = excluded_rule(r.payload)
         p = evaluate(r.payload, sector, r.target)
         if p is not None:
             r.payload = p
             out.append(r)
+        else:
+            exclusions.exclude_payload(corpus, sector, r.payload, rule[2], stage="evaluate", register=rule[0],
+                                       key=rule[1])
     return out
 
 

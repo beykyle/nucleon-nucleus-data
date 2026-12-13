@@ -53,14 +53,14 @@
         "regions": {
             "low_energy_limit_MeV": 0.04,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "E_low = 0.08 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged (0.16 with the envelope, within +-1 bin)): written from E_low / 2 = 0.04 MeV (one factor-2 bin below), used by default from E_low",
+            "limit_reason": "E_low = 0.08 MeV (f = 0.05, X = 5%; 0.16 MeV with the envelope, within +-1 bin): written from E_low / 2 = 0.04 MeV (one factor-2 bin below), used by default from E_low (evidence/e_low.md)",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "E_low_MeV": 0.08,
                 "guard_MeV": 0.0267,
                 "default_use_from_MeV": 0.08,
-                "default_use_reason": "E_low = 0.08 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged (0.16 with the envelope, within +-1 bin)): written from E_low / 2 = 0.04 MeV (one factor-2 bin below), used by default from E_low",
-                "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
+                "default_use_reason": "E_low = 0.08 MeV (f = 0.05, X = 5%; 0.16 MeV with the envelope, within +-1 bin): written from E_low / 2 = 0.04 MeV (one factor-2 bin below), used by default from E_low (evidence/e_low.md)",
+                "source": "5 %-of-E averages of the dense sigma_tot sets, from a build with every point written to the 10 keV floor (f = 0.05, k = 5, X = 5 %); read +-1 factor-2 bin; per target: evidence/e_low.md"
             }
         },
         "sample_thickness": {
@@ -71,11 +71,11 @@
         "chain": [
             {"op": "read", "reason": "per-point = DATA-ERR (total)", "source": "integral_set", "args": {"sector": "neutron_total", "pointer": "", "nucleus": [122, 50], "reaction": "N,TOT", "raw": false}},
             {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0,3,12", "before": [0.05577, 0.0426, 0.042800000000000005]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0,3,12", "before": [0.05577, 0.0426, 0.042800000000000005]}
         ],
         "selection": {
             "default_use_e_range_MeV": [0.08, null],
-            "reasons": ["low-energy default limit 0.08 MeV (E_low = 0.08 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged (0.16 with the envelope, within +-1 bin)): written from E_low / 2 = 0.04 MeV (one factor-2 bin below), used by default from E_low)"]
+            "reasons": ["low-energy default limit 0.08 MeV (E_low = 0.08 MeV (f = 0.05, X = 5%; 0.16 MeV with the envelope, within +-1 bin): written from E_low / 2 = 0.04 MeV (one factor-2 bin below), used by default from E_low (evidence/e_low.md))"]
         },
         "evaluations": ["elm-evaluation v1"],
         "curation": {
@@ -172,14 +172,14 @@
         "regions": {
             "low_energy_limit_MeV": 0.04,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "E_low = 0.08 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged (0.16 with the envelope, within +-1 bin)): written from E_low / 2 = 0.04 MeV (one factor-2 bin below), used by default from E_low",
+            "limit_reason": "E_low = 0.08 MeV (f = 0.05, X = 5%; 0.16 MeV with the envelope, within +-1 bin): written from E_low / 2 = 0.04 MeV (one factor-2 bin below), used by default from E_low (evidence/e_low.md)",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "E_low_MeV": 0.08,
                 "guard_MeV": 0.0267,
                 "default_use_from_MeV": 0.08,
-                "default_use_reason": "E_low = 0.08 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged (0.16 with the envelope, within +-1 bin)): written from E_low / 2 = 0.04 MeV (one factor-2 bin below), used by default from E_low",
-                "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
+                "default_use_reason": "E_low = 0.08 MeV (f = 0.05, X = 5%; 0.16 MeV with the envelope, within +-1 bin): written from E_low / 2 = 0.04 MeV (one factor-2 bin below), used by default from E_low (evidence/e_low.md)",
+                "source": "5 %-of-E averages of the dense sigma_tot sets, from a build with every point written to the 10 keV floor (f = 0.05, k = 5, X = 5 %); read +-1 factor-2 bin; per target: evidence/e_low.md"
             }
         },
         "sample_thickness": {
@@ -190,11 +190,11 @@
         "chain": [
             {"op": "read", "reason": "per-point error from the paper: Harper et al., PRC 26, 1432 (1982), EXFOR ERR-ANALYS: 1.0-1.8 % below 2.3 MeV, 2.0-2.4 % from 2.3 to 5.0 MeV (fluctuations included; the upper end of each range is used); EXFOR's DATA-ERR is a 10 % placeholder for the digitised curves", "source": "integral_set", "args": {"sector": "neutron_total", "pointer": "", "nucleus": [122, 50], "reaction": "N,TOT", "raw": false}},
             {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-29", "before": [0.11276999999999998, 0.114246, 0.11682, 0.11827799999999998, 0.120114, 0.121968, 0.12268799999999999, 0.12526199999999998, 0.12526199999999998, 0.12232799999999999, 0.120852, 0.11975399999999999, 0.11827799999999998, 0.11827799999999998, 0.11827799999999998, 0.11644199999999999, 0.11572199999999999, 0.11241, 0.111672, 0.108738, 0.10542599999999999, 0.10542599999999999, 0.106524, 0.10542599999999999, 0.10323, 0.10027799999999999, 0.097344, 0.09808199999999999, 0.096606, 0.09477]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-29", "before": [0.11276999999999998, 0.114246, 0.11682, 0.11827799999999998, 0.120114, 0.121968, 0.12268799999999999, 0.12526199999999998, 0.12526199999999998, 0.12232799999999999, 0.120852, 0.11975399999999999, 0.11827799999999998, 0.11827799999999998, 0.11827799999999998, 0.11644199999999999, 0.11572199999999999, 0.11241, 0.111672, 0.108738, 0.10542599999999999, 0.10542599999999999, 0.106524, 0.10542599999999999, 0.10323, 0.10027799999999999, 0.097344, 0.09808199999999999, 0.096606, 0.09477]}
         ],
         "selection": {
             "default_use_e_range_MeV": [0.08, null],
-            "reasons": ["low-energy default limit 0.08 MeV (E_low = 0.08 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged (0.16 with the envelope, within +-1 bin)): written from E_low / 2 = 0.04 MeV (one factor-2 bin below), used by default from E_low)"]
+            "reasons": ["low-energy default limit 0.08 MeV (E_low = 0.08 MeV (f = 0.05, X = 5%; 0.16 MeV with the envelope, within +-1 bin): written from E_low / 2 = 0.04 MeV (one factor-2 bin below), used by default from E_low (evidence/e_low.md))"]
         },
         "evaluations": ["elm-evaluation v1"],
         "curation": {
@@ -282,14 +282,14 @@
         "regions": {
             "low_energy_limit_MeV": 0.04,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "E_low = 0.08 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged (0.16 with the envelope, within +-1 bin)): written from E_low / 2 = 0.04 MeV (one factor-2 bin below), used by default from E_low",
+            "limit_reason": "E_low = 0.08 MeV (f = 0.05, X = 5%; 0.16 MeV with the envelope, within +-1 bin): written from E_low / 2 = 0.04 MeV (one factor-2 bin below), used by default from E_low (evidence/e_low.md)",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "E_low_MeV": 0.08,
                 "guard_MeV": 0.0267,
                 "default_use_from_MeV": 0.08,
-                "default_use_reason": "E_low = 0.08 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged (0.16 with the envelope, within +-1 bin)): written from E_low / 2 = 0.04 MeV (one factor-2 bin below), used by default from E_low",
-                "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
+                "default_use_reason": "E_low = 0.08 MeV (f = 0.05, X = 5%; 0.16 MeV with the envelope, within +-1 bin): written from E_low / 2 = 0.04 MeV (one factor-2 bin below), used by default from E_low (evidence/e_low.md)",
+                "source": "5 %-of-E averages of the dense sigma_tot sets, from a build with every point written to the 10 keV floor (f = 0.05, k = 5, X = 5 %); read +-1 factor-2 bin; per target: evidence/e_low.md"
             }
         },
         "sample_thickness": {
@@ -300,11 +300,11 @@
         "chain": [
             {"op": "read", "reason": "per-point = DATA-ERR (total)", "source": "integral_set", "args": {"sector": "neutron_total", "pointer": "", "nucleus": [122, 50], "reaction": "N,TOT", "raw": false}},
             {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
-            {"op": "window", "reason": "E_low = 0.08 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged (0.16 with the envelope, within +-1 bin)): written from E_low / 2 = 0.04 MeV (one factor-2 bin below), used by default from E_low", "lo": 0.04, "removed": "0-1049"}
+            {"op": "window", "reason": "E_low = 0.08 MeV (f = 0.05, X = 5%; 0.16 MeV with the envelope, within +-1 bin): written from E_low / 2 = 0.04 MeV (one factor-2 bin below), used by default from E_low (evidence/e_low.md)", "lo": 0.04, "removed": "0-1049"}
         ],
         "selection": {
             "default_use_e_range_MeV": [0.08, null],
-            "reasons": ["low-energy default limit 0.08 MeV (E_low = 0.08 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged (0.16 with the envelope, within +-1 bin)): written from E_low / 2 = 0.04 MeV (one factor-2 bin below), used by default from E_low)"]
+            "reasons": ["low-energy default limit 0.08 MeV (E_low = 0.08 MeV (f = 0.05, X = 5%; 0.16 MeV with the envelope, within +-1 bin): written from E_low / 2 = 0.04 MeV (one factor-2 bin below), used by default from E_low (evidence/e_low.md))"]
         },
         "evaluations": ["elm-evaluation v1"],
         "curation": {
@@ -380,14 +380,14 @@
         "regions": {
             "low_energy_limit_MeV": 0.04,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "E_low = 0.08 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged (0.16 with the envelope, within +-1 bin)): written from E_low / 2 = 0.04 MeV (one factor-2 bin below), used by default from E_low",
+            "limit_reason": "E_low = 0.08 MeV (f = 0.05, X = 5%; 0.16 MeV with the envelope, within +-1 bin): written from E_low / 2 = 0.04 MeV (one factor-2 bin below), used by default from E_low (evidence/e_low.md)",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "E_low_MeV": 0.08,
                 "guard_MeV": 0.0267,
                 "default_use_from_MeV": 0.08,
-                "default_use_reason": "E_low = 0.08 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged (0.16 with the envelope, within +-1 bin)): written from E_low / 2 = 0.04 MeV (one factor-2 bin below), used by default from E_low",
-                "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
+                "default_use_reason": "E_low = 0.08 MeV (f = 0.05, X = 5%; 0.16 MeV with the envelope, within +-1 bin): written from E_low / 2 = 0.04 MeV (one factor-2 bin below), used by default from E_low (evidence/e_low.md)",
+                "source": "5 %-of-E averages of the dense sigma_tot sets, from a build with every point written to the 10 keV floor (f = 0.05, k = 5, X = 5 %); read +-1 factor-2 bin; per target: evidence/e_low.md"
             }
         },
         "sample_thickness": {
@@ -398,11 +398,11 @@
         "chain": [
             {"op": "read", "reason": "per-point = DATA-ERR (total)", "source": "integral_set", "args": {"sector": "neutron_total", "pointer": "", "nucleus": [122, 50], "reaction": "N,TOT", "raw": false}},
             {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0", "before": [0.0004]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0", "before": [0.0004]}
         ],
         "selection": {
             "default_use_e_range_MeV": [0.08, null],
-            "reasons": ["low-energy default limit 0.08 MeV (E_low = 0.08 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged (0.16 with the envelope, within +-1 bin)): written from E_low / 2 = 0.04 MeV (one factor-2 bin below), used by default from E_low)"]
+            "reasons": ["low-energy default limit 0.08 MeV (E_low = 0.08 MeV (f = 0.05, X = 5%; 0.16 MeV with the envelope, within +-1 bin): written from E_low / 2 = 0.04 MeV (one factor-2 bin below), used by default from E_low (evidence/e_low.md))"]
         },
         "evaluations": ["elm-evaluation v1"],
         "curation": {
@@ -473,14 +473,14 @@
             "other_elements": "",
             "isotope_coded": {
                 "action": "isotopic",
-                "source": "assay from sibling subentry 41005035 (EXFOR SAMPLE '(50-SN-122,ENR=0.957) Metal sample of 95.7% enrichment'; same entry, same metal samples: inference, Kyle 12-10)"
+                "source": "assay from sibling subentry 41005035 (EXFOR SAMPLE '(50-SN-122,ENR=0.957) Metal sample of 95.7% enrichment'; same entry, same metal samples: inference)"
             },
             "kind": "isotopic",
             "isotopes": [
                 [122, 50, 0.957]
             ],
-            "source": "assay from sibling subentry 41005035 (EXFOR SAMPLE '(50-SN-122,ENR=0.957) Metal sample of 95.7% enrichment'; same entry, same metal samples: inference, Kyle 12-10)",
-            "note": "122Sn 0.957 (assay from sibling subentry 41005035 (EXFOR SAMPLE '(50-SN-122,ENR=0.957) Metal sample of 95.7% enrichment'; same entry, same metal samples: inference, Kyle 12-10))",
+            "source": "assay from sibling subentry 41005035 (EXFOR SAMPLE '(50-SN-122,ENR=0.957) Metal sample of 95.7% enrichment'; same entry, same metal samples: inference)",
+            "note": "122Sn 0.957 (assay from sibling subentry 41005035 (EXFOR SAMPLE '(50-SN-122,ENR=0.957) Metal sample of 95.7% enrichment'; same entry, same metal samples: inference))",
             "composition_corrected_by_authors": null
         },
         "digitized": false,
@@ -497,14 +497,14 @@
         "regions": {
             "low_energy_limit_MeV": 0.04,
             "smooth_min_MeV": 3.0,
-            "limit_reason": "E_low = 0.08 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged (0.16 with the envelope, within +-1 bin)): written from E_low / 2 = 0.04 MeV (one factor-2 bin below), used by default from E_low",
+            "limit_reason": "E_low = 0.08 MeV (f = 0.05, X = 5%; 0.16 MeV with the envelope, within +-1 bin): written from E_low / 2 = 0.04 MeV (one factor-2 bin below), used by default from E_low (evidence/e_low.md)",
             "limit_details": {
                 "floor_MeV": 0.01,
                 "E_low_MeV": 0.08,
                 "guard_MeV": 0.0267,
                 "default_use_from_MeV": 0.08,
-                "default_use_reason": "E_low = 0.08 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged (0.16 with the envelope, within +-1 bin)): written from E_low / 2 = 0.04 MeV (one factor-2 bin below), used by default from E_low",
-                "source": "diagnostics_s4/averaging/REPORT.md rev 2 method, refreshed 12-11 at the final curation head (build with every point to the floor; f = 0.05, k = 5, X = 5 %; docs/elm_integral/e_low_refresh_1211.md); read +-1 factor-2 bin"
+                "default_use_reason": "E_low = 0.08 MeV (f = 0.05, X = 5%; 0.16 MeV with the envelope, within +-1 bin): written from E_low / 2 = 0.04 MeV (one factor-2 bin below), used by default from E_low (evidence/e_low.md)",
+                "source": "5 %-of-E averages of the dense sigma_tot sets, from a build with every point written to the 10 keV floor (f = 0.05, k = 5, X = 5 %); read +-1 factor-2 bin; per target: evidence/e_low.md"
             }
         },
         "sample_thickness": {
@@ -518,7 +518,7 @@
         ],
         "selection": {
             "default_use_e_range_MeV": [0.08, null],
-            "reasons": ["low-energy default limit 0.08 MeV (E_low = 0.08 MeV (f = 0.05, X = 5%; refreshed 12-11: unchanged (0.16 with the envelope, within +-1 bin)): written from E_low / 2 = 0.04 MeV (one factor-2 bin below), used by default from E_low)"]
+            "reasons": ["low-energy default limit 0.08 MeV (E_low = 0.08 MeV (f = 0.05, X = 5%; 0.16 MeV with the envelope, within +-1 bin): written from E_low / 2 = 0.04 MeV (one factor-2 bin below), used by default from E_low (evidence/e_low.md))"]
         },
         "evaluations": ["elm-evaluation v1"],
         "curation": {
@@ -536,7 +536,7 @@
                 },
                 "energy_band_majority": "0-10"
             },
-            "flags": ["isotope_coded_no_stated_composition: isotopic (assay from sibling subentry 41005035 (EXFOR SAMPLE '(50-SN-122,ENR=0.957) Metal sample of 95.7% enrichment'; same entry, same metal samples: inference, Kyle 12-10)); docs/S4_ISOTOPE_CODED_REPORT.md", "assay from sibling subentry 41005035: 122Sn 95.7 % (Kyle 12-10)"]
+            "flags": ["isotope_coded_no_stated_composition: isotopic (assay from sibling subentry 41005035 (EXFOR SAMPLE '(50-SN-122,ENR=0.957) Metal sample of 95.7% enrichment'; same entry, same metal samples: inference)); evidence/composition.md", "assay from sibling subentry 41005035: 122Sn 95.7 %"]
         }
     }
 ]

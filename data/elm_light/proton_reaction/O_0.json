@@ -56,7 +56,7 @@
         "chain": [
             {"op": "read", "reason": "per-point = DATA-ERR (total)", "source": "integral_set", "args": {"sector": "proton_reaction", "pointer": "", "nucleus": [16, 8], "reaction": "P,NON", "raw": false}},
             {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "4,7,9-10,12-14,16,18,20,22-26", "before": [0.008199999999999999, 0.0078, 0.0075, 0.008400000000000001, 0.008400000000000001, 0.0078, 0.0076, 0.0075, 0.0073, 0.0070999999999999995, 0.0076, 0.0086, 0.0067, 0.0073, 0.0086]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "4,7,9-10,12-14,16,18,20,22-26", "before": [0.008199999999999999, 0.0078, 0.0075, 0.008400000000000001, 0.008400000000000001, 0.0078, 0.0076, 0.0075, 0.0073, 0.0070999999999999995, 0.0076, 0.0086, 0.0067, 0.0073, 0.0086]}
         ],
         "evaluations": ["elm-evaluation v1"],
         "curation": {
@@ -114,7 +114,7 @@
             "other_elements": "",
             "isotope_coded": {
                 "action": "natural",
-                "source": "no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (Kyle 12-10: 98 % rule accepted, silent C / O recoded as natural, X_0 file, composition weights)"
+                "source": "no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (X_0 file, composition weights)"
             },
             "kind": "natural",
             "isotopes": [
@@ -123,7 +123,7 @@
                 [18, 8, 0.002045003067504601]
             ],
             "source": "IUPAC/CIAAW representative isotopic abundances as tabulated by periodictable 2.1.0 (centre of the CIAAW range; Pb and Ar per periodictable's notes)",
-            "note": "EXFOR codes 16O; natural sample (no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (Kyle 12-10: 98 % rule accepted, silent C / O recoded as natural, X_0 file, composition weights))",
+            "note": "EXFOR codes 16O; natural sample (no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (X_0 file, composition weights))",
             "recoded_from": [16, 8],
             "composition_corrected_by_authors": null
         },
@@ -159,7 +159,7 @@
                 },
                 "energy_band_majority": ">80"
             },
-            "flags": ["isotope_coded_no_stated_composition: natural (no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (Kyle 12-10: 98 % rule accepted, silent C / O recoded as natural, X_0 file, composition weights)); docs/S4_ISOTOPE_CODED_REPORT.md"]
+            "flags": ["isotope_coded_no_stated_composition: natural (no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample with nothing said: natural (X_0 file, composition weights)); evidence/composition.md"]
         }
     },
     {
@@ -321,7 +321,7 @@
                 },
                 "energy_band_majority": "30-80"
             },
-            "flags": ["isotope_coded_no_stated_composition: natural (EXFOR SAMPLE: 62.0 mg/cm2 SiO2 (a natural chemical form: inference that the isotopic composition is natural)); docs/S4_ISOTOPE_CODED_REPORT.md"]
+            "flags": ["isotope_coded_no_stated_composition: natural (EXFOR SAMPLE: 62.0 mg/cm2 SiO2 (a natural chemical form: inference that the isotopic composition is natural)); evidence/composition.md"]
         }
     }
 ]

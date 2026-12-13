@@ -16,11 +16,17 @@ jobs:
         with:
           submodules: true
 
-      # The repository is public: publications (PDFs) are never tracked (papers/INDEX.md, README)
+      # The repository is public: publications (PDFs) are never tracked (evidence/papers.md, README)
       - name: No tracked PDF
         run: |
           pdfs=$(git ls-files -- '*.pdf' '*.PDF')
           if [ -n "$pdfs" ]; then echo "tracked PDF files:"; echo "$pdfs"; exit 1; fi
+
+      # Public: no local file-system paths or user names in tracked documents (tests/test_docs.py checks the same)
+      - name: No local paths in documents
+        run: |
+          hits=$(git ls-files -- '*.md' 'docs/**' 'evidence/**' | xargs grep -lE '/mnt/|/home/|/Users/|/scratch/' || true)
+          if [ -n "$hits" ]; then echo "local paths in:"; echo "$hits"; exit 1; fi
 
       - uses: astral-sh/setup-uv@v5
         with:
@@ -55,6 +61,12 @@ jobs:
       # excluded here.
       - name: Test
         run: uv run pytest tests/ -q -m "not slow"
+
+      # The generated views and the known-missing allowlist are read off data/: regenerate and fail on a difference
+      - name: Generated views are up to date
+        run: |
+          uv run python scripts/decision_views.py --check
+          uv run python scripts/refresh_known_missing.py --check
 
       - name: Check the corpus tables still parse from the supplement (local copy only)
         run: |

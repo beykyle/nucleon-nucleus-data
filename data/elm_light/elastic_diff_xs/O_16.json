@@ -51,7 +51,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+                "excluded: neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
             ],
             "core": false,
             "core_reason": null,
@@ -119,7 +119,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+                "excluded: neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
             ],
             "core": false,
             "core_reason": null,
@@ -203,7 +203,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+                "excluded: neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
             ],
             "core": false,
             "core_reason": null,
@@ -269,7 +269,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+                "excluded: neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
             ],
             "core": false,
             "core_reason": null,
@@ -353,7 +353,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+                "excluded: neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
             ],
             "core": false,
             "core_reason": null,
@@ -437,7 +437,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+                "excluded: neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
             ],
             "core": false,
             "core_reason": null,
@@ -599,7 +599,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+                "excluded: neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
             ],
             "core": false,
             "core_reason": null,
@@ -684,7 +684,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+                "excluded: neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
             ],
             "core": false,
             "core_reason": null,
@@ -775,7 +775,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+                "excluded: neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
             ],
             "core": false,
             "core_reason": null,
@@ -861,7 +861,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+                "excluded: neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
             ],
             "core": false,
             "core_reason": null,
@@ -950,7 +950,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+                "excluded: neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
             ],
             "core": false,
             "core_reason": null,
@@ -1112,7 +1112,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+                "excluded: neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
             ],
             "core": false,
             "core_reason": null,
@@ -1205,7 +1205,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+                "excluded: neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
             ],
             "core": false,
             "core_reason": null,
@@ -1291,7 +1291,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+                "excluded: neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
             ],
             "core": false,
             "core_reason": null,
@@ -1414,7 +1414,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+                "excluded: neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
             ],
             "core": false,
             "core_reason": null,
@@ -1534,7 +1534,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+                "excluded: neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
             ],
             "core": false,
             "core_reason": null,
@@ -1699,7 +1699,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+                "excluded: neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
             ],
             "core": false,
             "core_reason": null,
@@ -1843,7 +1843,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+                "excluded: neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
             ],
             "core": false,
             "core_reason": null,
@@ -2194,7 +2194,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+                "excluded: neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
             ],
             "core": false,
             "core_reason": null,
@@ -2338,7 +2338,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+                "excluded: neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
             ],
             "core": false,
             "core_reason": null,
@@ -2452,7 +2452,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+                "excluded: neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
             ],
             "core": false,
             "core_reason": null,
@@ -2618,7 +2618,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+                "excluded: neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
             ],
             "core": false,
             "core_reason": null,
@@ -2740,7 +2740,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+                "excluded: neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
             ],
             "core": false,
             "core_reason": null,
@@ -2829,7 +2829,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+                "excluded: neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
             ],
             "core": false,
             "core_reason": null,
@@ -2918,7 +2918,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+                "excluded: neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
             ],
             "core": false,
             "core_reason": null,
@@ -3050,7 +3050,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+                "excluded: neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
             ],
             "core": false,
             "core_reason": null,
@@ -3126,7 +3126,7 @@
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 8], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0,8-9", "before": [0.0145, 0.0045000000000000005, 0.0050999999999999995]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0,8-9", "before": [0.0145, 0.0045000000000000005, 0.0050999999999999995]}
         ],
         "natural_target": true,
         "evaluations": [
@@ -3136,7 +3136,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+                "excluded: neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
             ],
             "core": false,
             "core_reason": null,
@@ -3227,7 +3227,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+                "excluded: neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
             ],
             "core": false,
             "core_reason": null,
@@ -3368,7 +3368,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+                "excluded: neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
             ],
             "core": false,
             "core_reason": null,
@@ -3457,7 +3457,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+                "excluded: neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
             ],
             "core": false,
             "core_reason": null,
@@ -3546,7 +3546,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+                "excluded: neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
             ],
             "core": false,
             "core_reason": null,
@@ -3635,7 +3635,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+                "excluded: neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
             ],
             "core": false,
             "core_reason": null,
@@ -3732,7 +3732,7 @@
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 8], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "3", "before": [0.0050999999999999995]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "3", "before": [0.0050999999999999995]}
         ],
         "natural_target": true,
         "evaluations": [
@@ -3742,7 +3742,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+                "excluded: neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
             ],
             "core": false,
             "core_reason": null,
@@ -3888,7 +3888,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+                "excluded: neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
             ],
             "core": false,
             "core_reason": null,
@@ -3970,7 +3970,7 @@
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 8], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-1,3,11", "before": [0.0137, 0.0132, 0.006900000000000001, 0.004]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-1,3,11", "before": [0.0137, 0.0132, 0.006900000000000001, 0.004]}
         ],
         "natural_target": true,
         "evaluations": [
@@ -3980,7 +3980,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+                "excluded: neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
             ],
             "core": false,
             "core_reason": null,
@@ -4071,7 +4071,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+                "excluded: neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
             ],
             "core": false,
             "core_reason": null,
@@ -4191,7 +4191,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+                "excluded: neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
             ],
             "core": false,
             "core_reason": null,
@@ -4279,7 +4279,7 @@
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 8], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "3", "before": [0.0056]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "3", "before": [0.0056]}
         ],
         "natural_target": true,
         "evaluations": [
@@ -4289,7 +4289,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+                "excluded: neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
             ],
             "core": false,
             "core_reason": null,
@@ -4380,7 +4380,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+                "excluded: neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
             ],
             "core": false,
             "core_reason": null,
@@ -4545,7 +4545,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+                "excluded: neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
             ],
             "core": false,
             "core_reason": null,
@@ -4645,7 +4645,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+                "excluded: neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
             ],
             "core": false,
             "core_reason": null,
@@ -4736,7 +4736,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+                "excluded: neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
             ],
             "core": false,
             "core_reason": null,
@@ -4825,7 +4825,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+                "excluded: neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
             ],
             "core": false,
             "core_reason": null,
@@ -4914,7 +4914,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+                "excluded: neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
             ],
             "core": false,
             "core_reason": null,
@@ -5003,7 +5003,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+                "excluded: neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
             ],
             "core": false,
             "core_reason": null,
@@ -5159,7 +5159,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+                "excluded: neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
             ],
             "core": false,
             "core_reason": null,
@@ -5248,7 +5248,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+                "excluded: neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
             ],
             "core": false,
             "core_reason": null,
@@ -5337,7 +5337,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+                "excluded: neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
             ],
             "core": false,
             "core_reason": null,
@@ -5493,7 +5493,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+                "excluded: neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
             ],
             "core": false,
             "core_reason": null,
@@ -5653,7 +5653,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+                "excluded: neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
             ],
             "core": false,
             "core_reason": null,
@@ -5874,7 +5874,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+                "excluded: neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
             ],
             "core": false,
             "core_reason": null,
@@ -6389,7 +6389,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+                "excluded: neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
             ],
             "core": false,
             "core_reason": null,
@@ -6527,7 +6527,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+                "excluded: neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
             ],
             "core": false,
             "core_reason": null,
@@ -7042,7 +7042,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+                "excluded: neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
             ],
             "core": false,
             "core_reason": null,
@@ -7864,7 +7864,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV, review B); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+                "excluded: neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
             ],
             "core": false,
             "core_reason": null,
@@ -17221,7 +17221,7 @@
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 8], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "10", "before": [0.0015]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "10", "before": [0.0015]}
         ],
         "natural_target": true,
         "evaluations": [
@@ -17958,7 +17958,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [16, 8], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}}, "rank": 0}},
             {"op": "ratio", "E": 6.87, "target": [16, 8], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0", "before": [0.005841519937559022]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0", "before": [0.005841519937559022]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -18169,7 +18169,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [16, 8], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}}, "rank": 0}},
             {"op": "ratio", "E": 7.13, "target": [16, 8], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-2,14-15", "before": [0.006290416725014225, 0.010315491251000276, 0.02373334279830316, 1.1914204336640768, 1.2756242230616655]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-2,14-15", "before": [0.006290416725014225, 0.010315491251000276, 0.02373334279830316, 1.1914204336640768, 1.2756242230616655]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -18609,7 +18609,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [16, 8], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}}, "rank": 0}},
             {"op": "ratio", "E": 7.53, "target": [16, 8], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-3", "before": [0.006394414954824551, 0.011500812855896924, 0.026460468757769133, 0.06059507336627324]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-3", "before": [0.006394414954824551, 0.011500812855896924, 0.026460468757769133, 0.06059507336627324]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -19234,7 +19234,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [16, 8], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}}, "rank": 0}},
             {"op": "ratio", "E": 8.04, "target": [16, 8], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-2", "before": [0.006502773213706539, 0.013104823774121897, 0.030150893193034184]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-2", "before": [0.006502773213706539, 0.013104823774121897, 0.030150893193034184]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -19452,7 +19452,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [16, 8], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}}, "rank": 0}},
             {"op": "ratio", "E": 8.44, "target": [16, 8], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-2", "before": [0.006300052005997919, 0.012737209189811936, 0.03321245208705074]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-2", "before": [0.006300052005997919, 0.012737209189811936, 0.03321245208705074]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -19678,7 +19678,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [16, 8], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}}, "rank": 0}},
             {"op": "ratio", "E": 8.66, "target": [16, 8], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-1", "before": [0.00663132706978821, 0.013406968706534666]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-1", "before": [0.00663132706978821, 0.013406968706534666]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -20032,7 +20032,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [16, 8], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}}, "rank": 0}},
             {"op": "ratio", "E": 9.42, "target": [16, 8], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-2", "before": [0.006873803356043365, 0.015851491674767883, 0.04133298746303194]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-2", "before": [0.006873803356043365, 0.015851491674767883, 0.04133298746303194]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -20710,7 +20710,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [16, 8], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}}, "rank": 0}},
             {"op": "ratio", "E": 10.2, "target": [16, 8], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-1", "before": [0.00692059875260505, 0.016713849883669522]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-1", "before": [0.00692059875260505, 0.016713849883669522]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -20826,7 +20826,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [16, 8], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}}, "rank": 0}},
             {"op": "ratio", "E": 10.5, "target": [16, 8], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-1", "before": [0.007331507827420062, 0.018362017494646086]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-1", "before": [0.007331507827420062, 0.018362017494646086]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -21033,7 +21033,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [16, 8], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}}, "rank": 0}},
             {"op": "ratio", "E": 10.8, "target": [16, 8], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-1", "before": [0.007754140229998763, 0.019420515112411746]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-1", "before": [0.007754140229998763, 0.019420515112411746]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -21273,7 +21273,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [16, 8], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}}, "rank": 0}},
             {"op": "ratio", "E": 11.1, "target": [16, 8], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-1", "before": [0.006848551601314853, 0.020508348292019016]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-1", "before": [0.006848551601314853, 0.020508348292019016]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -21654,7 +21654,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [16, 8], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}}, "rank": 0}},
             {"op": "ratio", "E": 11.4, "target": [16, 8], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-1", "before": [0.007221609948052871, 0.021625491149886836]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-1", "before": [0.007221609948052871, 0.021625491149886836]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -21867,7 +21867,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [16, 8], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}}, "rank": 0}},
             {"op": "ratio", "E": 11.9, "target": [16, 8], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-1", "before": [0.007865100790456301, 0.02187013989842414]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-1", "before": [0.007865100790456301, 0.02187013989842414]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -22336,7 +22336,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [16, 8], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}}, "rank": 0}},
             {"op": "ratio", "E": 12.9, "target": [16, 8], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-1", "before": [0.007627603721420756, 0.02567495113571198]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-1", "before": [0.007627603721420756, 0.02567495113571198]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -22690,7 +22690,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [16, 8], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}}, "rank": 0}},
             {"op": "ratio", "E": 13.9, "target": [16, 8], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-1", "before": [0.008847315285024424, 0.02978057013991399]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-1", "before": [0.008847315285024424, 0.02978057013991399]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -23615,7 +23615,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [16, 8], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}}, "rank": 0}},
             {"op": "ratio", "E": 14.3, "target": [16, 8], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-1", "before": [0.009360163547809773, 0.0315068467751396]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-1", "before": [0.009360163547809773, 0.0315068467751396]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -23731,7 +23731,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [16, 8], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}}, "rank": 0}},
             {"op": "ratio", "E": 14.5, "target": [16, 8], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-1", "before": [0.009621928690158009, 0.032387963241632144]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-1", "before": [0.009621928690158009, 0.032387963241632144]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -23847,7 +23847,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [16, 8], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}}, "rank": 0}},
             {"op": "ratio", "E": 14.7, "target": [16, 8], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-1", "before": [0.009887251732687929, 0.03328105580397954]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-1", "before": [0.009887251732687929, 0.03328105580397954]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -24589,7 +24589,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [16, 8], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}}, "rank": 0}},
             {"op": "ratio", "E": 15.2, "target": [16, 8], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-1", "before": [0.010566111521972801, 0.035566136748725094]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-1", "before": [0.010566111521972801, 0.035566136748725094]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -25008,7 +25008,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [16, 8], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}}, "rank": 0}},
             {"op": "ratio", "E": 15.6, "target": [16, 8], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-1", "before": [0.011125178776649786, 0.03600768188335516]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-1", "before": [0.011125178776649786, 0.03600768188335516]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -26725,7 +26725,7 @@
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 8], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "1-2", "before": [0.01320345052, 0.010277745679999999]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "1-2", "before": [0.01320345052, 0.010277745679999999]}
         ],
         "natural_target": true,
         "evaluations": [
@@ -27700,7 +27700,7 @@
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 8], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "1,4", "before": [0.0168042798, 0.0095293197]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "1,4", "before": [0.0168042798, 0.0095293197]}
         ],
         "natural_target": true,
         "evaluations": [
@@ -27866,7 +27866,7 @@
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [16, 8], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-8", "before": [0.0218, 0.01923, 0.01656, 0.01512, 0.01306, 0.01028, 0.00833, 0.0070999999999999995, 0.00545]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-8", "before": [0.0218, 0.01923, 0.01656, 0.01512, 0.01306, 0.01028, 0.00833, 0.0070999999999999995, 0.00545]}
         ],
         "natural_target": true,
         "evaluations": [
@@ -28244,7 +28244,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [16, 8], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 23.4, "target": [16, 8], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-63", "before": [0.011342000853667952, 0.011650697656953273, 0.01592853278366683, 0.015926913859018288, 0.023218098561614286, 0.031994784752631095, 0.04239962622263221, 0.06865291012923037, 0.09744214340606655, 0.10757652592122713, 0.12970201700205033, 0.1439250105238931, 0.1484208116880485, 0.1270169158303777, 0.1040086982215142, 0.07324083361802787, 0.05287296151316662, 0.04963855711507565, 0.048196296890738684, 0.0690173421868632, 0.08765639350627988, 0.09618340461316748, 0.10147136044311043, 0.10041382628620499, 0.10985605900180473, 0.11797966779697541, 0.12218598332635938, 0.14310283628463147, 0.15850448210608523, 0.15061481600547225, 0.1423901126787912, 0.12972575689077362, 0.12065057662394671, 0.13626341341223122, 0.12470318266834038, 0.10684066021585444, 0.08848463727468626, 0.09658087078777841, 0.09933032567497124, 0.08040853661572532, 0.07515314126633459, 0.06057303407210594, 0.04848597404199534, 0.04095560776522744, 0.03709625106182082, 0.03918904098728282, 0.04235915089365901, 0.060096914412276756, 0.08271418111823514, 0.08712438139296334, 0.09477478037526149, 0.10480560472704904, 0.1110009878323489, 0.10228996817887662, 0.08459292231477228, 0.08591126216372195, 0.08382728889813354, 0.07877707490954237, 0.07172135002270325, 0.07773009611185869, 0.07821646402345812, 0.06383466919606486, 0.04541276275886182, 0.03331555151173341]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-63", "before": [0.011342000853667952, 0.011650697656953273, 0.01592853278366683, 0.015926913859018288, 0.023218098561614286, 0.031994784752631095, 0.04239962622263221, 0.06865291012923037, 0.09744214340606655, 0.10757652592122713, 0.12970201700205033, 0.1439250105238931, 0.1484208116880485, 0.1270169158303777, 0.1040086982215142, 0.07324083361802787, 0.05287296151316662, 0.04963855711507565, 0.048196296890738684, 0.0690173421868632, 0.08765639350627988, 0.09618340461316748, 0.10147136044311043, 0.10041382628620499, 0.10985605900180473, 0.11797966779697541, 0.12218598332635938, 0.14310283628463147, 0.15850448210608523, 0.15061481600547225, 0.1423901126787912, 0.12972575689077362, 0.12065057662394671, 0.13626341341223122, 0.12470318266834038, 0.10684066021585444, 0.08848463727468626, 0.09658087078777841, 0.09933032567497124, 0.08040853661572532, 0.07515314126633459, 0.06057303407210594, 0.04848597404199534, 0.04095560776522744, 0.03709625106182082, 0.03918904098728282, 0.04235915089365901, 0.060096914412276756, 0.08271418111823514, 0.08712438139296334, 0.09477478037526149, 0.10480560472704904, 0.1110009878323489, 0.10228996817887662, 0.08459292231477228, 0.08591126216372195, 0.08382728889813354, 0.07877707490954237, 0.07172135002270325, 0.07773009611185869, 0.07821646402345812, 0.06383466919606486, 0.04541276275886182, 0.03331555151173341]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -28358,7 +28358,7 @@
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [16, 8], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "11", "before": [0.000317]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "11", "before": [0.000317]}
         ],
         "natural_target": true,
         "evaluations": [
@@ -28595,7 +28595,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [16, 8], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 24.5, "target": [16, 8], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-12,14-61", "before": [0.012599181459384252, 0.012950971748122292, 0.014832043541375598, 0.01808951162712524, 0.026456631714296658, 0.04099342820438705, 0.05417553074007735, 0.07729716018920126, 0.10035980131552419, 0.12007761402492503, 0.14351988235197094, 0.1580930815457512, 0.1596419419731422, 0.11893362216572549, 0.07826080741480121, 0.051437482056412624, 0.028913382100302983, 0.05219015110889228, 0.07520086910014788, 0.09820886976914771, 0.11206567909230972, 0.1350177176873007, 0.12147382034635167, 0.11615340175739296, 0.12239965393724149, 0.1454592731265662, 0.14386772452993407, 0.1593422001535921, 0.16601640971719067, 0.1668515233354581, 0.14750041798654168, 0.1434280737968839, 0.12284403278539821, 0.10712828332313891, 0.09261353257660056, 0.07546712557399576, 0.06720062051203052, 0.06640879262830227, 0.05369515604718138, 0.048174569203465266, 0.04729283480822008, 0.046096832618102185, 0.04279621374257912, 0.038841041197419636, 0.03616079768814006, 0.03312189039613554, 0.03522658825751849, 0.04334572803312265, 0.060369291333459904, 0.0707819298416902, 0.07664029041104148, 0.10157764691505707, 0.13182934856434667, 0.11692971557929212, 0.10428107508228997, 0.09724387749027434, 0.09772026138281446, 0.09601308648819551, 0.07671978836925748, 0.06759404979284232, 0.06000716530747032]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-12,14-61", "before": [0.012599181459384252, 0.012950971748122292, 0.014832043541375598, 0.01808951162712524, 0.026456631714296658, 0.04099342820438705, 0.05417553074007735, 0.07729716018920126, 0.10035980131552419, 0.12007761402492503, 0.14351988235197094, 0.1580930815457512, 0.1596419419731422, 0.11893362216572549, 0.07826080741480121, 0.051437482056412624, 0.028913382100302983, 0.05219015110889228, 0.07520086910014788, 0.09820886976914771, 0.11206567909230972, 0.1350177176873007, 0.12147382034635167, 0.11615340175739296, 0.12239965393724149, 0.1454592731265662, 0.14386772452993407, 0.1593422001535921, 0.16601640971719067, 0.1668515233354581, 0.14750041798654168, 0.1434280737968839, 0.12284403278539821, 0.10712828332313891, 0.09261353257660056, 0.07546712557399576, 0.06720062051203052, 0.06640879262830227, 0.05369515604718138, 0.048174569203465266, 0.04729283480822008, 0.046096832618102185, 0.04279621374257912, 0.038841041197419636, 0.03616079768814006, 0.03312189039613554, 0.03522658825751849, 0.04334572803312265, 0.060369291333459904, 0.0707819298416902, 0.07664029041104148, 0.10157764691505707, 0.13182934856434667, 0.11692971557929212, 0.10428107508228997, 0.09724387749027434, 0.09772026138281446, 0.09601308648819551, 0.07671978836925748, 0.06759404979284232, 0.06000716530747032]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -28966,7 +28966,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [16, 8], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 27.3, "target": [16, 8], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-63", "before": [0.0128407666009468, 0.012756727204957956, 0.015378643362547894, 0.020005751306232937, 0.027496204631569616, 0.043844512354493485, 0.062437435443361264, 0.09376059380750247, 0.12708878506741325, 0.15566952889076868, 0.1754124279498866, 0.18610019671818157, 0.18320268010571786, 0.1593942783592133, 0.13053533052325395, 0.08923967362042591, 0.061818755917244395, 0.06765628094522073, 0.08385734457973099, 0.08917696339693827, 0.09323329743245223, 0.09969397608349313, 0.10927807121361338, 0.11380466393833442, 0.1364473231216236, 0.13217176974461037, 0.1554320513609346, 0.1621398799292828, 0.17946808774268377, 0.18289814412093816, 0.17484447811229595, 0.1678167513746974, 0.15984578198417337, 0.1261813676553231, 0.09804341010814936, 0.08029336849673871, 0.07116486473666328, 0.06463851861750416, 0.059072607057424065, 0.052506419578186414, 0.05387181276756884, 0.05364400794956051, 0.05257463150610039, 0.052549710508880076, 0.05182215055925198, 0.05259779082527131, 0.049918941730470394, 0.047529760555245694, 0.05010452710369407, 0.06899464566907747, 0.09085404756680489, 0.10331144992821574, 0.11763060087862376, 0.12619026303660516, 0.14242256886265586, 0.1459578266287253, 0.13627061052642886, 0.13195652427599036, 0.12897265974867184, 0.12246582818520492, 0.11090736538455441, 0.12353868239479472, 0.13019519296216628, 0.13276972216114993]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-63", "before": [0.0128407666009468, 0.012756727204957956, 0.015378643362547894, 0.020005751306232937, 0.027496204631569616, 0.043844512354493485, 0.062437435443361264, 0.09376059380750247, 0.12708878506741325, 0.15566952889076868, 0.1754124279498866, 0.18610019671818157, 0.18320268010571786, 0.1593942783592133, 0.13053533052325395, 0.08923967362042591, 0.061818755917244395, 0.06765628094522073, 0.08385734457973099, 0.08917696339693827, 0.09323329743245223, 0.09969397608349313, 0.10927807121361338, 0.11380466393833442, 0.1364473231216236, 0.13217176974461037, 0.1554320513609346, 0.1621398799292828, 0.17946808774268377, 0.18289814412093816, 0.17484447811229595, 0.1678167513746974, 0.15984578198417337, 0.1261813676553231, 0.09804341010814936, 0.08029336849673871, 0.07116486473666328, 0.06463851861750416, 0.059072607057424065, 0.052506419578186414, 0.05387181276756884, 0.05364400794956051, 0.05257463150610039, 0.052549710508880076, 0.05182215055925198, 0.05259779082527131, 0.049918941730470394, 0.047529760555245694, 0.05010452710369407, 0.06899464566907747, 0.09085404756680489, 0.10331144992821574, 0.11763060087862376, 0.12619026303660516, 0.14242256886265586, 0.1459578266287253, 0.13627061052642886, 0.13195652427599036, 0.12897265974867184, 0.12246582818520492, 0.11090736538455441, 0.12353868239479472, 0.13019519296216628, 0.13276972216114993]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -29208,7 +29208,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [16, 8], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 30.1, "target": [16, 8], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-63", "before": [0.014340550478914579, 0.014387764194038134, 0.020056030170418508, 0.02300904673553227, 0.0390704264746945, 0.061210638590670656, 0.07853389786378102, 0.10943272341464781, 0.13813617592106364, 0.15962823516180222, 0.17372815486245932, 0.1858487762352615, 0.18313837755065165, 0.15776066473882466, 0.12942004567573095, 0.0867724660235483, 0.06572162328098195, 0.07273395665646891, 0.09589773531419078, 0.09723101842868463, 0.091445326894413, 0.1110578941794346, 0.10799897750608735, 0.09820969603267943, 0.12712928300930587, 0.14906721652400864, 0.16861991869803447, 0.15260228225245637, 0.15600966619338807, 0.15638839859453435, 0.13889806222284082, 0.13425007295435512, 0.1162695820746366, 0.09292626364121438, 0.07445523950314986, 0.05977782412927515, 0.04918065356554627, 0.04631129541750725, 0.05068837368240433, 0.04182914809943892, 0.03978566474337791, 0.04704070784191269, 0.048195012120014785, 0.046923057931561964, 0.0366561575343851, 0.038426446991241016, 0.03386072861489081, 0.026916102959197656, 0.02482469733010662, 0.039799245092063236, 0.054636262454642155, 0.07124572117783043, 0.07547773360155864, 0.08448743981711895, 0.08215084966981402, 0.08511711814009268, 0.08221732166599673, 0.0769577417766191, 0.07963194108613736, 0.06964442257746858, 0.07585986879354356, 0.08733557467573404, 0.09457978129127316, 0.0810783674112884]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-63", "before": [0.014340550478914579, 0.014387764194038134, 0.020056030170418508, 0.02300904673553227, 0.0390704264746945, 0.061210638590670656, 0.07853389786378102, 0.10943272341464781, 0.13813617592106364, 0.15962823516180222, 0.17372815486245932, 0.1858487762352615, 0.18313837755065165, 0.15776066473882466, 0.12942004567573095, 0.0867724660235483, 0.06572162328098195, 0.07273395665646891, 0.09589773531419078, 0.09723101842868463, 0.091445326894413, 0.1110578941794346, 0.10799897750608735, 0.09820969603267943, 0.12712928300930587, 0.14906721652400864, 0.16861991869803447, 0.15260228225245637, 0.15600966619338807, 0.15638839859453435, 0.13889806222284082, 0.13425007295435512, 0.1162695820746366, 0.09292626364121438, 0.07445523950314986, 0.05977782412927515, 0.04918065356554627, 0.04631129541750725, 0.05068837368240433, 0.04182914809943892, 0.03978566474337791, 0.04704070784191269, 0.048195012120014785, 0.046923057931561964, 0.0366561575343851, 0.038426446991241016, 0.03386072861489081, 0.026916102959197656, 0.02482469733010662, 0.039799245092063236, 0.054636262454642155, 0.07124572117783043, 0.07547773360155864, 0.08448743981711895, 0.08215084966981402, 0.08511711814009268, 0.08221732166599673, 0.0769577417766191, 0.07963194108613736, 0.06964442257746858, 0.07585986879354356, 0.08733557467573404, 0.09457978129127316, 0.0810783674112884]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -29534,7 +29534,7 @@
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 31.0, "target": [16, 8], "projectile": [1, 1], "values": true},
             {"op": "ratio", "E": 31.0, "target": [16, 8], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-2,4,6,31,33,35,37", "before": [0.1930025316925518, 0.21957568021674667, 0.1736594857478196, 0.1407794868120634, 0.26709231834701475, 0.18235850679492083, 0.1921826167583402, 0.20122972897022473, 0.2089763591335045]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-2,4,6,31,33,35,37", "before": [0.1930025316925518, 0.21957568021674667, 0.1736594857478196, 0.1407794868120634, 0.26709231834701475, 0.18235850679492083, 0.1921826167583402, 0.20122972897022473, 0.2089763591335045]}
         ],
         "natural_target": true,
         "evaluations": [
@@ -29777,7 +29777,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [16, 8], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 34.1, "target": [16, 8], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-63", "before": [0.012685497428236303, 0.017305742065295216, 0.030469358874871226, 0.02922808895270017, 0.05648429716292175, 0.0856146611199699, 0.10783986366569775, 0.1313444209705983, 0.16356620947057673, 0.2004479770653102, 0.22142234409224318, 0.19293208713331872, 0.16497289201781323, 0.14712960340966552, 0.1145179418556882, 0.08918386287717259, 0.07419713149533909, 0.0865100690567278, 0.11471609118662796, 0.11401750310335566, 0.08892091410235987, 0.08329427546959485, 0.11048416239585428, 0.13213414055617712, 0.14474585640555515, 0.1567016844806775, 0.149769997414955, 0.14715354550014043, 0.13522546488901724, 0.12154291338758505, 0.10980726404976845, 0.10527637531314782, 0.09659354166703588, 0.0702214562388907, 0.0480025851356599, 0.04623114789853033, 0.04499503788089159, 0.05092078902647448, 0.04879301475716802, 0.05300860080616, 0.04781902368938867, 0.048164045425345456, 0.04636010093410079, 0.047304482848000824, 0.04021690884498099, 0.035702330227540456, 0.02696939200687089, 0.022958886286767153, 0.021257272362963375, 0.03009550493375642, 0.04451061537251231, 0.05085982777853212, 0.06197248214305036, 0.07367007881722189, 0.084954028767554, 0.07891109921656254, 0.06581320316693091, 0.06893622495125815, 0.06253365362189409, 0.06095263415668688, 0.056890085547448115, 0.05852176212175806, 0.056549595800358086, 0.04498009795075279]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-63", "before": [0.012685497428236303, 0.017305742065295216, 0.030469358874871226, 0.02922808895270017, 0.05648429716292175, 0.0856146611199699, 0.10783986366569775, 0.1313444209705983, 0.16356620947057673, 0.2004479770653102, 0.22142234409224318, 0.19293208713331872, 0.16497289201781323, 0.14712960340966552, 0.1145179418556882, 0.08918386287717259, 0.07419713149533909, 0.0865100690567278, 0.11471609118662796, 0.11401750310335566, 0.08892091410235987, 0.08329427546959485, 0.11048416239585428, 0.13213414055617712, 0.14474585640555515, 0.1567016844806775, 0.149769997414955, 0.14715354550014043, 0.13522546488901724, 0.12154291338758505, 0.10980726404976845, 0.10527637531314782, 0.09659354166703588, 0.0702214562388907, 0.0480025851356599, 0.04623114789853033, 0.04499503788089159, 0.05092078902647448, 0.04879301475716802, 0.05300860080616, 0.04781902368938867, 0.048164045425345456, 0.04636010093410079, 0.047304482848000824, 0.04021690884498099, 0.035702330227540456, 0.02696939200687089, 0.022958886286767153, 0.021257272362963375, 0.03009550493375642, 0.04451061537251231, 0.05085982777853212, 0.06197248214305036, 0.07367007881722189, 0.084954028767554, 0.07891109921656254, 0.06581320316693091, 0.06893622495125815, 0.06253365362189409, 0.06095263415668688, 0.056890085547448115, 0.05852176212175806, 0.056549595800358086, 0.04498009795075279]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -30115,7 +30115,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [16, 8], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 36.8, "target": [16, 8], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-60,63", "before": [0.010013466702590873, 0.014006974892452466, 0.020152655396838227, 0.0290139788777643, 0.051408661140425714, 0.08016378712732472, 0.1132542932682084, 0.15288388120833754, 0.1868789036006482, 0.20559601475615663, 0.22709190177222094, 0.21287590540942955, 0.17861839422906028, 0.13337621649937634, 0.09985724927766389, 0.07298509130149315, 0.062484272912035434, 0.08141138123291547, 0.10112306771778698, 0.10603862655401104, 0.09174478003368908, 0.09996506592499604, 0.10496960930954294, 0.12585331378315207, 0.13707541309295912, 0.1272682152251599, 0.12768159868928106, 0.11026412334289126, 0.10529055071074003, 0.09105199315281334, 0.0791035339313965, 0.060982519986868496, 0.05630335170218829, 0.04808721050732404, 0.03509331212311294, 0.03474032758767487, 0.040215724657549023, 0.042900191658532656, 0.04076850033638787, 0.04431874996349287, 0.046065487576354515, 0.039064389784205664, 0.03601072980745128, 0.035263747182213916, 0.032284300708260286, 0.0335916157072152, 0.01859031663286357, 0.014529214470641826, 0.01344155251781977, 0.020922600930839554, 0.0323404058483403, 0.03846867872346925, 0.04805582068502481, 0.052818989578299856, 0.05617797040195734, 0.05729056752525465, 0.0584062479312048, 0.05713029734072335, 0.04640371660616109, 0.0859100521966774, 0.10469667439874754, 0.08750814583485193]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-60,63", "before": [0.010013466702590873, 0.014006974892452466, 0.020152655396838227, 0.0290139788777643, 0.051408661140425714, 0.08016378712732472, 0.1132542932682084, 0.15288388120833754, 0.1868789036006482, 0.20559601475615663, 0.22709190177222094, 0.21287590540942955, 0.17861839422906028, 0.13337621649937634, 0.09985724927766389, 0.07298509130149315, 0.062484272912035434, 0.08141138123291547, 0.10112306771778698, 0.10603862655401104, 0.09174478003368908, 0.09996506592499604, 0.10496960930954294, 0.12585331378315207, 0.13707541309295912, 0.1272682152251599, 0.12768159868928106, 0.11026412334289126, 0.10529055071074003, 0.09105199315281334, 0.0791035339313965, 0.060982519986868496, 0.05630335170218829, 0.04808721050732404, 0.03509331212311294, 0.03474032758767487, 0.040215724657549023, 0.042900191658532656, 0.04076850033638787, 0.04431874996349287, 0.046065487576354515, 0.039064389784205664, 0.03601072980745128, 0.035263747182213916, 0.032284300708260286, 0.0335916157072152, 0.01859031663286357, 0.014529214470641826, 0.01344155251781977, 0.020922600930839554, 0.0323404058483403, 0.03846867872346925, 0.04805582068502481, 0.052818989578299856, 0.05617797040195734, 0.05729056752525465, 0.0584062479312048, 0.05713029734072335, 0.04640371660616109, 0.0859100521966774, 0.10469667439874754, 0.08750814583485193]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -30354,7 +30354,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [16, 8], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 39.7, "target": [16, 8], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-42,44-49,51-62", "before": [0.006440954842283773, 0.010773090580362736, 0.020693244614500683, 0.03708077665542228, 0.05543855316606954, 0.0858083042024233, 0.12790201844638402, 0.16571505860293032, 0.20055163409688007, 0.22565014130788125, 0.23497273317793357, 0.20874205127119286, 0.17722893209958177, 0.13353746358338306, 0.08751020881204852, 0.06227369128248032, 0.06612680538432791, 0.08958591365588467, 0.10058219275529978, 0.07480989620192822, 0.08441270148771782, 0.09494358638096913, 0.09843451548312158, 0.11188173645561951, 0.12564825832963047, 0.1167016448556014, 0.11525111653034138, 0.106147354377065, 0.0839142174013516, 0.06805794671513402, 0.05642177660579118, 0.055810843524042836, 0.05473526746438223, 0.03284843947399015, 0.03133999925245018, 0.034029590500169744, 0.03603308516619093, 0.03689691907724952, 0.03855958224563444, 0.03811335726488131, 0.03876098672588485, 0.036093840500020846, 0.045764566264414885, 0.023745557823437395, 0.015154305456783155, 0.014789696485559778, 0.011651263536211777, 0.011305579747331214, 0.01859325008202425, 0.036171988648948036, 0.03780431522297939, 0.039123845795119815, 0.04063106197277729, 0.04216677657324589, 0.05496284111145129, 0.03946326297761625, 0.041833662863327986, 0.039865901439977244, 0.038391767914696485, 0.037140101714532775, 0.036381410940182074]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-42,44-49,51-62", "before": [0.006440954842283773, 0.010773090580362736, 0.020693244614500683, 0.03708077665542228, 0.05543855316606954, 0.0858083042024233, 0.12790201844638402, 0.16571505860293032, 0.20055163409688007, 0.22565014130788125, 0.23497273317793357, 0.20874205127119286, 0.17722893209958177, 0.13353746358338306, 0.08751020881204852, 0.06227369128248032, 0.06612680538432791, 0.08958591365588467, 0.10058219275529978, 0.07480989620192822, 0.08441270148771782, 0.09494358638096913, 0.09843451548312158, 0.11188173645561951, 0.12564825832963047, 0.1167016448556014, 0.11525111653034138, 0.106147354377065, 0.0839142174013516, 0.06805794671513402, 0.05642177660579118, 0.055810843524042836, 0.05473526746438223, 0.03284843947399015, 0.03133999925245018, 0.034029590500169744, 0.03603308516619093, 0.03689691907724952, 0.03855958224563444, 0.03811335726488131, 0.03876098672588485, 0.036093840500020846, 0.045764566264414885, 0.023745557823437395, 0.015154305456783155, 0.014789696485559778, 0.011651263536211777, 0.011305579747331214, 0.01859325008202425, 0.036171988648948036, 0.03780431522297939, 0.039123845795119815, 0.04063106197277729, 0.04216677657324589, 0.05496284111145129, 0.03946326297761625, 0.041833662863327986, 0.039865901439977244, 0.038391767914696485, 0.037140101714532775, 0.036381410940182074]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -30596,7 +30596,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [16, 8], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 43.1, "target": [16, 8], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-43,48,52-63", "before": [0.007274143714466631, 0.01145534903455311, 0.022013755623603196, 0.03687946293458106, 0.06367830463573962, 0.09723381150237614, 0.1359315288289283, 0.1757487621810362, 0.20414565096775703, 0.23289713763231665, 0.2216239598024218, 0.1957259765077288, 0.15470253744024567, 0.10680478679275038, 0.07873822761111626, 0.06626572408940005, 0.0680740092270971, 0.08261183263081424, 0.09730893473404348, 0.09637084943277595, 0.08745165171756335, 0.10380632196218216, 0.11429038431228725, 0.10421682333158913, 0.10661177546143404, 0.10179367949151794, 0.08677452343935406, 0.07208675398481779, 0.06310075492991617, 0.06217895674201731, 0.0568845808498902, 0.05438584487291327, 0.05345023309744738, 0.05590921007601614, 0.05549119102156772, 0.04470049407233873, 0.03876351978661564, 0.04041722099191683, 0.03693018836063201, 0.035800761515009154, 0.03335816079079398, 0.031363753577393995, 0.029028485152126977, 0.023168265741042894, 0.012034658085214, 0.03207799010243582, 0.035585414627796866, 0.03515036245139927, 0.03877126670305079, 0.03932539356383183, 0.03794916392979948, 0.038573637265003874, 0.03975462293688097, 0.03498480061067174, 0.04528555735119662, 0.04459057051001556, 0.0449579313252829]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-43,48,52-63", "before": [0.007274143714466631, 0.01145534903455311, 0.022013755623603196, 0.03687946293458106, 0.06367830463573962, 0.09723381150237614, 0.1359315288289283, 0.1757487621810362, 0.20414565096775703, 0.23289713763231665, 0.2216239598024218, 0.1957259765077288, 0.15470253744024567, 0.10680478679275038, 0.07873822761111626, 0.06626572408940005, 0.0680740092270971, 0.08261183263081424, 0.09730893473404348, 0.09637084943277595, 0.08745165171756335, 0.10380632196218216, 0.11429038431228725, 0.10421682333158913, 0.10661177546143404, 0.10179367949151794, 0.08677452343935406, 0.07208675398481779, 0.06310075492991617, 0.06217895674201731, 0.0568845808498902, 0.05438584487291327, 0.05345023309744738, 0.05590921007601614, 0.05549119102156772, 0.04470049407233873, 0.03876351978661564, 0.04041722099191683, 0.03693018836063201, 0.035800761515009154, 0.03335816079079398, 0.031363753577393995, 0.029028485152126977, 0.023168265741042894, 0.012034658085214, 0.03207799010243582, 0.035585414627796866, 0.03515036245139927, 0.03877126670305079, 0.03932539356383183, 0.03794916392979948, 0.038573637265003874, 0.03975462293688097, 0.03498480061067174, 0.04528555735119662, 0.04459057051001556, 0.0449579313252829]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -30838,7 +30838,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [16, 8], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 46.1, "target": [16, 8], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-37,50-60", "before": [0.007334986753810927, 0.011974518966225495, 0.02687759190394759, 0.11450683895319108, 0.09991516956122358, 0.17222274493711165, 0.1800994199143082, 0.18280619031907194, 0.2103917123790184, 0.17507237508547624, 0.16955469417712116, 0.14622527135163116, 0.11310958309670284, 0.07489795210600533, 0.06942636466254617, 0.059520906328859986, 0.07770551170426836, 0.09250149841938023, 0.135580722252853, 0.13322997696654554, 0.08349367756714707, 0.09474812916072094, 0.08914198022736665, 0.10200678499261878, 0.0786126829315608, 0.07460963220360455, 0.06279991985980803, 0.07082813070755745, 0.05254551742025589, 0.048152093231137595, 0.04228511427584311, 0.06737748611694881, 0.04909661066084262, 0.05215172980519195, 0.049361220922895216, 0.07400342871554844, 0.057158250473112994, 0.03924328374975519, 0.02031318297242764, 0.019324111895111233, 0.018431063114172554, 0.01784849662026035, 0.02418955816002873, 0.026241254622144758, 0.029538594153941358, 0.027646241454596113, 0.028078424168672088, 0.02863582479130909, 0.046615425460950606]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-37,50-60", "before": [0.007334986753810927, 0.011974518966225495, 0.02687759190394759, 0.11450683895319108, 0.09991516956122358, 0.17222274493711165, 0.1800994199143082, 0.18280619031907194, 0.2103917123790184, 0.17507237508547624, 0.16955469417712116, 0.14622527135163116, 0.11310958309670284, 0.07489795210600533, 0.06942636466254617, 0.059520906328859986, 0.07770551170426836, 0.09250149841938023, 0.135580722252853, 0.13322997696654554, 0.08349367756714707, 0.09474812916072094, 0.08914198022736665, 0.10200678499261878, 0.0786126829315608, 0.07460963220360455, 0.06279991985980803, 0.07082813070755745, 0.05254551742025589, 0.048152093231137595, 0.04228511427584311, 0.06737748611694881, 0.04909661066084262, 0.05215172980519195, 0.049361220922895216, 0.07400342871554844, 0.057158250473112994, 0.03924328374975519, 0.02031318297242764, 0.019324111895111233, 0.018431063114172554, 0.01784849662026035, 0.02418955816002873, 0.026241254622144758, 0.029538594153941358, 0.027646241454596113, 0.028078424168672088, 0.02863582479130909, 0.046615425460950606]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -31050,7 +31050,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [16, 8], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}}, "rank": 0}},
             {"op": "ratio", "E": 49.48, "target": [16, 8], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "18,20", "before": [0.1764562345260448, 0.22760945095636445]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "18,20", "before": [0.1764562345260448, 0.22760945095636445]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -31148,7 +31148,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [16, 8], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 61.0, "target": [16, 8], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-1,3-4,6,9", "before": [0.04139653707847184, 0.0898713993415943, 0.04264581516610149, 0.0992194418433352, 0.05441773700444074, 0.07410000178884255]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-1,3-4,6,9", "before": [0.04139653707847184, 0.0898713993415943, 0.04264581516610149, 0.0992194418433352, 0.05441773700444074, 0.07410000178884255]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -31279,7 +31279,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [16, 8], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 65.0, "target": [16, 8], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-18", "before": [0.028833472155423007, 0.04341569704543978, 0.058212027724460595, 0.0387544967868362, 0.059623545979933266, 0.045398951296063667, 0.045556965605830925, 0.04758644201069414, 0.05575860895663745, 0.04747468921453576, 0.06147328796905297, 0.07274101523913733, 0.09574138083676974, 0.06609601037607865, 0.09475732042462057, 0.1027210931007989, 0.07389621924966842, 0.054077633969523496, 0.04034789490920992]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-18", "before": [0.028833472155423007, 0.04341569704543978, 0.058212027724460595, 0.0387544967868362, 0.059623545979933266, 0.045398951296063667, 0.045556965605830925, 0.04758644201069414, 0.05575860895663745, 0.04747468921453576, 0.06147328796905297, 0.07274101523913733, 0.09574138083676974, 0.06609601037607865, 0.09475732042462057, 0.1027210931007989, 0.07389621924966842, 0.054077633969523496, 0.04034789490920992]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -31434,7 +31434,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [16, 8], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 135.0, "target": [16, 8], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "4,13,16,18,29,32-33", "before": [0.1163413655178251, 0.07555420957401231, 0.027696768921248595, 0.060780837949634, 0.0024605450873937617, 0.003307365577755655, 0.0018223688058415502]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "4,13,16,18,29,32-33", "before": [0.1163413655178251, 0.07555420957401231, 0.027696768921248595, 0.060780837949634, 0.0024605450873937617, 0.003307365577755655, 0.0018223688058415502]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -31773,7 +31773,7 @@
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 179.9, "target": [16, 8], "projectile": [1, 1], "values": true},
             {"op": "ratio", "E": 179.9, "target": [16, 8], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "1-28", "before": [0.09267884356794662, 0.12686502787101311, 0.16027843838233652, 0.1597503144599787, 0.19122409682417668, 0.1693301964675979, 0.21617451393929193, 0.18646313611120768, 0.2303798232329334, 0.20233825178289686, 0.22960383782351956, 0.1467428685928523, 0.07222741458399262, 0.041364200299187255, 0.064899986020862, 0.03334991944682525, 0.06580093794724905, 0.04963830717218696, 0.03841546450658884, 0.03339615381910819, 0.0215125898236389, 0.014829530876297722, 0.003634285336626205, 0.0033163438230791723, 0.004147028499591571, 0.004436503564585244, 0.0019319204550018634, 0.000859741337590458]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "1-28", "before": [0.09267884356794662, 0.12686502787101311, 0.16027843838233652, 0.1597503144599787, 0.19122409682417668, 0.1693301964675979, 0.21617451393929193, 0.18646313611120768, 0.2303798232329334, 0.20233825178289686, 0.22960383782351956, 0.1467428685928523, 0.07222741458399262, 0.041364200299187255, 0.064899986020862, 0.03334991944682525, 0.06580093794724905, 0.04963830717218696, 0.03841546450658884, 0.03339615381910819, 0.0215125898236389, 0.014829530876297722, 0.003634285336626205, 0.0033163438230791723, 0.004147028499591571, 0.004436503564585244, 0.0019319204550018634, 0.000859741337590458]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -31973,7 +31973,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [16, 8], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 200.0, "target": [16, 8], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-33", "before": [0.010054376169553928, 0.031724619213813324, 0.060727218110423434, 0.06279953648034103, 0.07381126560489719, 0.06259316438062132, 0.057079027863392334, 0.02377882072249892, 0.016984012225571783, 0.030979271179949724, 0.023006411381860655, 0.01776479363122123, 0.025319574116357258, 0.021658705351895974, 0.02051357968737407, 0.017010147886395554, 0.018803613392257116, 0.012674771043928014, 0.00991114265928119, 0.004803532547900635, 0.006089638184316067, 0.004873382699314962, 0.004208097646961748, 0.004184540389657088, 0.0015350264742620611, 0.0017494867795506666, 0.0017301364655024523, 0.0013899382965151784, 0.0012482554315159974, 0.001394900069732778, 0.0007721724349973084, 0.0008558366429543241, 0.0003762081733479348, 0.00021158927396525932]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-33", "before": [0.010054376169553928, 0.031724619213813324, 0.060727218110423434, 0.06279953648034103, 0.07381126560489719, 0.06259316438062132, 0.057079027863392334, 0.02377882072249892, 0.016984012225571783, 0.030979271179949724, 0.023006411381860655, 0.01776479363122123, 0.025319574116357258, 0.021658705351895974, 0.02051357968737407, 0.017010147886395554, 0.018803613392257116, 0.012674771043928014, 0.00991114265928119, 0.004803532547900635, 0.006089638184316067, 0.004873382699314962, 0.004208097646961748, 0.004184540389657088, 0.0015350264742620611, 0.0017494867795506666, 0.0017301364655024523, 0.0013899382965151784, 0.0012482554315159974, 0.001394900069732778, 0.0007721724349973084, 0.0008558366429543241, 0.0003762081733479348, 0.00021158927396525932]}
         ],
         "evaluations": [
             "elm-evaluation v1"

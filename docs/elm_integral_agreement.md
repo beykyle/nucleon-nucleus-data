@@ -53,7 +53,7 @@ Only in the tables:
 
 | table | subentry | table_target | status |
 |---|---|---|---|
-| kduq | 11540002 | natS | ONLY IN TABLE: dropped: 11540002 (S_0): every point below the low-energy limit 1.566 MeV (top of the ENDF/B-VIII.1 resolved-resonance range (1.566 MeV)) |
+| kduq | 11540002 | natS | ONLY IN TABLE: excluded: every point below the low-energy limit 1.566 MeV (top of the ENDF/B-VIII.1 resolved-resonance range (1.566 MeV)) |
 
 ### Only in the search: 547 sets (by file target: Ar-0 5, Ba-0 8, C-0 127, C-12 1, Ca-0 24, Ca-40 7, Ca-44 1, Mg-0 31, Mg-24 1, Mo-0 20, Mo-92 3, Mo-94 1, Ne-0 3, Ne-20 1, Ni-0 29, Ni-64 1, O-0 42, O-18 5, Pb-0 58, Pb-206 9, Pb-208 7, S-0 22, S-34 1, Si-0 29, Sm-144 5, Sm-148 2, Sn-0 28, Sn-112 1, Sn-116 4, Sn-118 5, Sn-120 4, Sn-122 5, Sn-124 4, Sr-0 7, Sr-86 2, Sr-88 1, Zr-0 30, Zr-90 5, Zr-92 5, Zr-94 3)
 
@@ -266,8 +266,8 @@ Sets in previous main now excluded by default (2):
 
 | subentry | new_target | new_default_use | excluded_why |
 |---|---|---|---|
-| 11370002 | O-18 | False | composition unknown (decision 7) |
-| 20907022 | O-18 | False | composition unknown (decision 7) |
+| 11370002 | O-18 | False | composition unknown: the sample's isotopic composition is not stated, so it cannot be modelled |
+| 20907022 | O-18 | False | composition unknown: the sample's isotopic composition is not stated, so it cannot be modelled |
 
 Removed relative to previous main (40):
 
@@ -538,8 +538,8 @@ Sets in stage-1 light c149506 now excluded by default (2):
 
 | subentry | new_target | new_default_use | excluded_why |
 |---|---|---|---|
-| 11370002 | O-18 | False | composition unknown (decision 7) |
-| 20907022 | O-18 | False | composition unknown (decision 7) |
+| 11370002 | O-18 | False | composition unknown: the sample's isotopic composition is not stated, so it cannot be modelled |
+| 20907022 | O-18 | False | composition unknown: the sample's isotopic composition is not stated, so it cannot be modelled |
 
 Removed relative to stage-1 light c149506 (40):
 

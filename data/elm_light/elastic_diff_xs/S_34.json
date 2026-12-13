@@ -888,7 +888,7 @@
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [34, 16], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-2,9-13", "before": [0.004, 0.0045000000000000005, 0.0017, 0.0014, 0.002, 0.0014, 0.0017, 0.0012]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-2,9-13", "before": [0.004, 0.0045000000000000005, 0.0017, 0.0014, 0.002, 0.0014, 0.0017, 0.0012]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -1054,7 +1054,7 @@
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [34, 16], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-4,6,8-11,13", "before": [0.00553, 0.00755, 0.00266, 0.0028, 0.00122, 0.00102, 0.00123, 0.00193, 0.00123, 0.00175, 0.00101]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-4,6,8-11,13", "before": [0.00553, 0.00755, 0.00266, 0.0028, 0.00122, 0.00102, 0.00123, 0.00193, 0.00123, 0.00175, 0.00101]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -1152,10 +1152,10 @@
         "target": "S-34",
         "notes": [],
         "chain": [
-            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [34, 16], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0, "errors": {"rule": "per_cent", "column": "DATA-ERR", "factor": 0.001, "source": "EXFOR DATA-ERR as per cent", "reason": "Alarcon et al., PRC 31, 697 (1985), 34S(p,p) 29.8 MeV: DATA-ERR filed as MB/SR but the values are per cent (14.5, 11.1, ..., 9.1 against 1867 ... 0.33 mb/sr; read as mb/sr the error reaches 2700 % at 121 deg) (ELM-light review, 2026-11-11)"}}},
+            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [34, 16], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0, "errors": {"rule": "per_cent", "column": "DATA-ERR", "factor": 0.001, "source": "EXFOR DATA-ERR as per cent", "reason": "Alarcon et al., PRC 31, 697 (1985), 34S(p,p) 29.8 MeV: DATA-ERR filed as MB/SR but the values are per cent (14.5, 11.1, ..., 9.1 against 1867 ... 0.33 mb/sr; read as mb/sr the error reaches 2700 % at 121 deg)"}}},
             {"op": "ratio", "E": 29.8, "target": [34, 16], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "norm", "reason": "Alarcon et al., PRC 31, 697 (1985): normalised to an optical-model value calculated at 15 deg (EXFOR MONITOR ... CALC), no absolute uncertainty given: 10 % (ELM-light review, 2026-11-11)", "to": 0.1, "before": 0.05}
+            {"op": "norm", "reason": "Alarcon et al., PRC 31, 697 (1985): normalised to an optical-model value calculated at 15 deg (EXFOR MONITOR ... CALC), no absolute uncertainty given: 10 %", "to": 0.1, "before": 0.05}
         ],
         "evaluations": [
             "elm-evaluation v1"

@@ -128,8 +128,8 @@
         "chain": [
             {"op": "read", "reason": "per-point = ERR-S", "source": "integral_set", "args": {"sector": "proton_reaction", "pointer": "", "nucleus": [208, 82], "reaction": "P,NON", "raw": false}},
             {"op": "norm", "reason": "author: Auce et al., PRC 71, 064606 (2005): ERR-SYS 4 % (208Pb)", "to": 0.04},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "5", "before": [0.03]},
-            {"op": "add_model", "reason": "reaction (OM) = measured nonelastic: every point above 50 MeV, compound elastic set to 0 (CE / sigma_R <= 1.3e-5 there in every TALYS run, decision 10)", "values": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "sign": 1.0, "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.08, 0.09, 0.06, 0.04, 0.04, 0.0344]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "5", "before": [0.03]},
+            {"op": "add_model", "reason": "reaction (OM) = measured nonelastic: every point above 50 MeV, compound elastic set to 0 (CE / sigma_R <= 1.3e-5 there in every TALYS run)", "values": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "sign": 1.0, "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.08, 0.09, 0.06, 0.04, 0.04, 0.0344]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -244,7 +244,7 @@
         "chain": [
             {"op": "read", "reason": "per-point = DATA-ERR (total)", "source": "integral_set", "args": {"sector": "proton_reaction", "pointer": "", "nucleus": [208, 82], "reaction": "P,NON", "raw": false}},
             {"op": "norm", "reason": "author: Menet et al., PRC 4, 1114 (1971), ERR-ANALYS: ERR-1 2 % for the thick targets, 5 % for the thin (which is which not given): 5 %", "to": 0.05},
-            {"op": "add_model", "reason": "reaction (OM) = measured nonelastic + TALYS compound elastic; compound elastic set to 0 above 50 MeV (1 point(s); CE / sigma_R <= 1.3e-5 there in every TALYS run, decision 10)", "values": [1.00022e-10, 9.999999999999999e-11, 9.999999999999999e-11, 0.0], "sign": 1.0, "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.09, 0.1, 0.093, 0.095]}
+            {"op": "add_model", "reason": "reaction (OM) = measured nonelastic + TALYS compound elastic; compound elastic set to 0 above 50 MeV (1 point(s); CE / sigma_R <= 1.3e-5 there in every TALYS run)", "values": [1.00022e-10, 9.999999999999999e-11, 9.999999999999999e-11, 0.0], "sign": 1.0, "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.09, 0.1, 0.093, 0.095]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -331,7 +331,7 @@
                 "action": "not_reviewed",
                 "source": ""
             },
-            "note": "EXFOR codes 208Pb and states no composition (natural abundance 0.524); not in decisions.ISOTOPE_CODED: unknown until its paper is read",
+            "note": "EXFOR codes 208Pb and states no composition (natural abundance 0.524); not yet decided from its paper: unknown until the paper is read",
             "composition_corrected_by_authors": null
         },
         "digitized": false,
@@ -356,7 +356,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "composition unknown (decision 7)"
+                "composition unknown: the sample's isotopic composition is not stated, so it cannot be modelled"
             ],
             "core": false,
             "core_reason": null,
@@ -370,7 +370,7 @@
                 "energy_band_majority": "10-30"
             },
             "flags": [
-                "isotope_coded_no_stated_composition: not_reviewed (); docs/S4_ISOTOPE_CODED_REPORT.md"
+                "isotope_coded_no_stated_composition: not_reviewed (); evidence/composition.md"
             ]
         }
     },
@@ -507,7 +507,7 @@
             {"op": "read", "reason": "per-point = DATA-ERR (total)", "source": "integral_set", "args": {"sector": "proton_reaction", "pointer": "", "nucleus": [208, 82], "reaction": "P,NON", "raw": false}},
             {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
             {"op": "sort", "order": "8-0"},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "4-5,7", "before": [0.038, 0.037, 0.037]},
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "4-5,7", "before": [0.038, 0.037, 0.037]},
             {"op": "add_model", "reason": "reaction (OM) = measured nonelastic + TALYS compound elastic", "values": [3.6450600000000003e-10, 1.0896299999999999e-10, 1.00871e-10, 1.0001700000000001e-10, 9.999999999999999e-11, 9.999999999999999e-11, 9.999999999999999e-11, 9.999999999999999e-11, 9.999999999999999e-11], "sign": 1.0, "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.064, 0.052000000000000005, 0.049, 0.041, 0.03948, 0.04024, 0.041, 0.04046, 0.048]}
         ],
         "evaluations": [
@@ -608,7 +608,7 @@
         "chain": [
             {"op": "read", "reason": "per-point = ERR-T (total)", "source": "integral_set", "args": {"sector": "proton_reaction", "pointer": "", "nucleus": [208, 82], "reaction": "P,NON", "raw": false}},
             {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
-            {"op": "add_model", "reason": "reaction (OM) = measured nonelastic: every point above 50 MeV, compound elastic set to 0 (CE / sigma_R <= 1.3e-5 there in every TALYS run, decision 10)", "values": [0.0], "sign": 1.0, "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.0545]}
+            {"op": "add_model", "reason": "reaction (OM) = measured nonelastic: every point above 50 MeV, compound elastic set to 0 (CE / sigma_R <= 1.3e-5 there in every TALYS run)", "values": [0.0], "sign": 1.0, "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.0545]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -705,7 +705,7 @@
         "chain": [
             {"op": "read", "reason": "per-point = ERR-T (total)", "source": "integral_set", "args": {"sector": "proton_reaction", "pointer": "", "nucleus": [208, 82], "reaction": "P,NON", "raw": false}},
             {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
-            {"op": "add_model", "reason": "reaction (OM) = measured nonelastic: every point above 50 MeV, compound elastic set to 0 (CE / sigma_R <= 1.3e-5 there in every TALYS run, decision 10)", "values": [0.0], "sign": 1.0, "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.09]}
+            {"op": "add_model", "reason": "reaction (OM) = measured nonelastic: every point above 50 MeV, compound elastic set to 0 (CE / sigma_R <= 1.3e-5 there in every TALYS run)", "values": [0.0], "sign": 1.0, "err_frac": 0.3, "model": "TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py)", "before": [0.09]}
         ],
         "evaluations": [
             "elm-evaluation v1"

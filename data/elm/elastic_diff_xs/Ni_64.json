@@ -61,7 +61,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 3.25 MeV (decisions.E_LOW_TABLE, E_low 3.25 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+                "excluded: neutron elastic below the target's sigma_tot E_low = 3.25 MeV (the 5 %-of-E averaging limit, evidence/e_low.md). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
             ],
             "core": false,
             "core_reason": null,
@@ -139,7 +139,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 3.25 MeV (decisions.E_LOW_TABLE, E_low 3.25 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+                "excluded: neutron elastic below the target's sigma_tot E_low = 3.25 MeV (the 5 %-of-E averaging limit, evidence/e_low.md). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
             ],
             "core": false,
             "core_reason": null,
@@ -217,7 +217,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 3.25 MeV (decisions.E_LOW_TABLE, E_low 3.25 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+                "excluded: neutron elastic below the target's sigma_tot E_low = 3.25 MeV (the 5 %-of-E averaging limit, evidence/e_low.md). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
             ],
             "core": false,
             "core_reason": null,
@@ -295,7 +295,7 @@
             "version": 2,
             "status": "excluded",
             "reasons": [
-                "excluded (Kyle 12-12): neutron elastic below the target's sigma_tot E_low = 3.25 MeV (decisions.E_LOW_TABLE, E_low 3.25 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
+                "excluded: neutron elastic below the target's sigma_tot E_low = 3.25 MeV (the 5 %-of-E averaging limit, evidence/e_low.md). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there"
             ],
             "core": false,
             "core_reason": null,
@@ -947,18 +947,18 @@
         "projectile": "proton",
         "target": "Ni-64",
         "notes": [
-            "50.7 deg point corrected from 286 to 186 mb/sr (inferred transcription slip; docs/ELM_CALIBRATION_DATA.md section 4)",
-            "uncertainty at 50.7 deg set to 10 % of the corrected 186 mb/sr: the value is an inferred correction of EXFOR's 286 mb/sr (POINT_FIXES; docs/ELM_CALIBRATION_DATA.md section 4)",
+            "50.7 deg point corrected from 286 to 186 mb/sr (inferred transcription slip: sigma/sigma_R 0.852 between 0.678 at 48.2 and 0.503 at 53.2 deg, ~15 sigma off the smooth trend; 186 gives 0.554, on the trend and on the 11.0-12.0 MeV sets)",
+            "uncertainty at 50.7 deg set to 10 % of the corrected 186 mb/sr: the value is an inferred correction of EXFOR's 286 mb/sr (the scale step before this one)",
             "frame of the values checked (12-10): values in the CM frame per O0393_PRC3_1231.pdf (page image) (medium confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)"
         ],
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [64, 28], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
-            {"op": "scale", "reason": "50.7 deg point corrected from 286 to 186 mb/sr (inferred transcription slip; docs/ELM_CALIBRATION_DATA.md section 4)", "factor": 0.6503496503496503, "idx": "14"},
-            {"op": "error_set", "reason": "uncertainty at 50.7 deg set to 10 % of the corrected 186 mb/sr: the value is an inferred correction of EXFOR's 286 mb/sr (POINT_FIXES; docs/ELM_CALIBRATION_DATA.md section 4)", "idx": "14", "values": 0.0186, "before": [0.0026013986013986015]},
-            {"op": "drop", "stage": "read", "reason": "EXFOR rows of another data set (pointer) of the same subentry", "removed": "42", "rule": "blank value"},
+            {"op": "scale", "reason": "50.7 deg point corrected from 286 to 186 mb/sr (inferred transcription slip: sigma/sigma_R 0.852 between 0.678 at 48.2 and 0.503 at 53.2 deg, ~15 sigma off the smooth trend; 186 gives 0.554, on the trend and on the 11.0-12.0 MeV sets)", "factor": 0.6503496503496503, "idx": "14"},
+            {"op": "error_set", "reason": "uncertainty at 50.7 deg set to 10 % of the corrected 186 mb/sr: the value is an inferred correction of EXFOR's 286 mb/sr (the scale step before this one)", "idx": "14", "values": 0.0186, "before": [0.0026013986013986015]},
+            {"op": "drop", "stage": "read", "reason": "EXFOR rows of another data set (pointer) of the same subentry", "removed": "42", "kind": "blank"},
             {"op": "ratio", "E": 9.69, "target": [64, 28], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-13,18,20,22,25,32,41", "before": [0.013565005345434582, 0.015239911370228815, 0.013682997679191995, 0.013534278029633206, 0.01449964041966545, 0.014974848899150718, 0.016977449859125353, 0.017308992020236526, 0.015487038383683815, 0.016101540735282586, 0.012846328629531752, 0.0146556455037834, 0.014113671516172696, 0.01232538296604999, 0.005814351533928362, 0.004656214580719488, 0.005016977751310056, 0.00848952536682774, 0.016226632016254034, 0.009633858286037102]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-13,18,20,22,25,32,41", "before": [0.013565005345434582, 0.015239911370228815, 0.013682997679191995, 0.013534278029633206, 0.01449964041966545, 0.014974848899150718, 0.016977449859125353, 0.017308992020236526, 0.015487038383683815, 0.016101540735282586, 0.012846328629531752, 0.0146556455037834, 0.014113671516172696, 0.01232538296604999, 0.005814351533928362, 0.004656214580719488, 0.005016977751310056, 0.00848952536682774, 0.016226632016254034, 0.009633858286037102]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -1649,7 +1649,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [64, 28], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 65.0, "target": [64, 28], "projectile": [1, 1]},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-33", "before": [0.008132116889354559, 0.008708378268287333, 0.009155616407301522, 0.007404141704289532, 0.007641295026692907, 0.005977702183831769, 0.004031772655438652, 0.003151255306867574, 0.003884402659508199, 0.006420127447138672, 0.0064618291580569795, 0.009827439804620875, 0.018570350458034592, 0.012623468965154445, 0.016621754758234044, 0.015273766692021545, 0.01541893269381579, 0.011562528819830217, 0.010893010376226238, 0.008772010282626235, 0.008287216986516511, 0.00945315670005614, 0.00943182341131628, 0.010244885729099543, 0.012610468568675549, 0.014002522986681972, 0.014331270889583737, 0.01194385330516844, 0.008936128580788854, 0.0062066198558985925, 0.00631765585200366, 0.005940637894704265, 0.008290229713631818, 0.008980180578737323]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-33", "before": [0.008132116889354559, 0.008708378268287333, 0.009155616407301522, 0.007404141704289532, 0.007641295026692907, 0.005977702183831769, 0.004031772655438652, 0.003151255306867574, 0.003884402659508199, 0.006420127447138672, 0.0064618291580569795, 0.009827439804620875, 0.018570350458034592, 0.012623468965154445, 0.016621754758234044, 0.015273766692021545, 0.01541893269381579, 0.011562528819830217, 0.010893010376226238, 0.008772010282626235, 0.008287216986516511, 0.00945315670005614, 0.00943182341131628, 0.010244885729099543, 0.012610468568675549, 0.014002522986681972, 0.014331270889583737, 0.01194385330516844, 0.008936128580788854, 0.0062066198558985925, 0.00631765585200366, 0.005940637894704265, 0.008290229713631818, 0.008980180578737323]}
         ],
         "evaluations": [
             "elm-evaluation v1"

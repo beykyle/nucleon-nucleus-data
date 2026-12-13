@@ -4,8 +4,7 @@ weights a model combines them with.
 The record's ``composition`` block (written by ``integral_curate.composition``) holds atom fractions of the element
 measured. For an observable linear in the target density (sigma_tot, sigma_R, dsigma/dOmega) the sample's value is
 sum_i w_i O_i with w_i the atom fractions; an analysing power is sigma-weighted, sum_i w_i sigma_i Ay_i / sum_i w_i
-sigma_i. This module gives the weights; the model side (rxmc composite target) is designed in
-docs/RXMC_COMPOSITE_TARGET_DESIGN.md.
+sigma_i. This module gives the weights; the model side (an rxmc composite target) is designed in the elm repository.
 
 Nothing is renormalised silently (review B, 12-10):
 

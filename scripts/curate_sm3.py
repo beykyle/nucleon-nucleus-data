@@ -22,7 +22,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from nn_corpora import annotate, elm_curate, elm_evaluation, serialize, sm3, spec  # noqa: E402
+from nn_corpora import annotate, elm_curate, elm_evaluation, exclusions, serialize, sm3, spec  # noqa: E402
 from nn_corpora.chain import ErrorSet, Norm, apply_to_measurement  # noqa: E402
 
 DATA = ROOT / "data"
@@ -57,6 +57,11 @@ def copied(pick: sm3.Pick, target) -> tuple[dict, str | None]:
 
 def curated(pick: sm3.Pick, target) -> tuple[dict, str | None]:
     """Curate one EXFOR subentry at one energy with the ELM machinery."""
+    with exclusions.scoped((), pick.sector):  # the query's other data sets are not sm3's to account for
+        return _curated(pick, target)
+
+
+def _curated(pick: sm3.Pick, target) -> tuple[dict, str | None]:
     proj = PROJECTILE_TUPLE[pick.projectile]
     quantities = ("dXS/dA", "dXS/dRuth") if pick.projectile == "proton" else ("dXS/dA",)
     data = elm_curate.query_elastic(proj, quantities, [target],
@@ -98,11 +103,16 @@ def main():
     for target, picks in sm3.SELECTION.items():
         for pick in picks:
             rec, b = (curated if pick.source == "exfor" else copied)(pick, target)
+            exclusions.count("sm3", pick.sector, read=1)
             by_sector[pick.sector].append((serialize.Record(target=target, payload=rec), pick.source == "elm"))
             if b:
                 bib[pick.sector][pick.subentry[:5]] = b
             print(f"{serialize.target_filename(target):7s} {pick.sector:16s} {pick.projectile:8s} "
                   f"{pick.subentry} {pick.energy:7.3f}  {len(rec['data']['x']):3d} pts  from {pick.source}")
+    for (sector, projectile, target, energy), why in sm3.MISSING.items():
+        exclusions.exclude("sm3", sector, why, stage="read", read=True, register="sm3.MISSING",
+                           key=str((sector, projectile, target, energy)),
+                           target=serialize.get_exfor_particle_symbol(*target), projectile=projectile, energy=energy)
     for sector, items in by_sector.items():
         # a record copied from elm was evaluated there (its error floor reverted in ``copied``); the others were read
         # and curated with the author errors (elm_curate.finalize). sm3 carries no curation block.
@@ -110,7 +120,7 @@ def main():
         annotate.apply(records, "sm3", sector)
         out = serialize.write_sector(records, corpus="sm3", sector=sector, bibtex=bib[sector])
         print(f"wrote {out} ({len(records)} measurements)")
-    print("missing from EXFOR:", *sm3.MISSING, sep="\n  ")
+    print("missing from EXFOR:", *(f"{k}: {v}" for k, v in sm3.MISSING.items()), sep="\n  ")
 
 
 if __name__ == "__main__":

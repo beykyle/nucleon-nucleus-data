@@ -30,7 +30,7 @@ def test_no_floor_on_analysing_powers():
 
 def test_steps_recorded_in_the_chain():
     p = elm_evaluation.evaluate(_payload([1.0, 2.0], [0.001, 0.1]), "elastic_diff_xs", (40, 20))
-    assert p["chain"] == [{"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0",
+    assert p["chain"] == [{"op": "error_floor", "reason": elm_evaluation.FLOOR_REASON, "frac": 0.02, "idx": "0",
                            "before": [0.001]}]
     again = elm_evaluation.evaluate(copy.deepcopy(p), "elastic_diff_xs", (40, 20))
     assert again == p  # never twice (MARK)

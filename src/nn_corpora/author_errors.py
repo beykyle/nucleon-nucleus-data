@@ -8,8 +8,8 @@ and the publication, and where the two disagree the publication wins.
 
 No data point may rest on EXFOR's data-point reader (digitisation) uncertainty alone: that is the compilers' estimate
 of how precisely they read a point off a published figure, not a measurement uncertainty. What each rule does, and the
-publication behind it, is documented in ``docs/AUTHOR_UNCERTAINTIES.md``; the quotes from the papers in
-``docs/AUTHOR_UNCERTAINTY_SOURCES.md``. Each part sits where it naturally fits (Kyle 12-12):
+publication behind it, is documented in ``docs/METHODS.md``; the quotes from the papers in
+``evidence/author_uncertainty_sources.md``. Each part sits where it naturally fits:
 
 1. Read (``read_rule``, ``read_errors``; applied by ``chain.stamp`` to the parsed data set, before any unit, frame
    or Rutherford conversion, and stored in the Read's ``errors`` argument so a replay repeats it). Which EXFOR error
@@ -153,7 +153,7 @@ COLUMNS = {
 PERCENT_ERR = {
     "C0826002": ("DATA-ERR", "Alarcon et al., PRC 31, 697 (1985), 34S(p,p) 29.8 MeV: DATA-ERR filed as MB/SR but the "
                  "values are per cent (14.5, 11.1, ..., 9.1 against 1867 ... 0.33 mb/sr; read as mb/sr the error "
-                 "reaches 2700 % at 121 deg) (ELM-light review, 2026-11-11)"),
+                 "reaches 2700 % at 121 deg)"),
 }
 #: entry -> columns ERR-ANALYS (or their values) show to be a common uncertainty, not a per-point one
 COMMON = {
@@ -209,7 +209,7 @@ NORM = {
     "D0049": (0.11, "Carlson et al., NPA 249 (1975) 29, p.36: error bars are relative only; absolute cross sections "
               "+-11 %"),
     "C0826002": (0.10, "Alarcon et al., PRC 31, 697 (1985): normalised to an optical-model value calculated at "
-                 "15 deg (EXFOR MONITOR ... CALC), no absolute uncertainty given: 10 % (ELM-light review, 2026-11-11)"),
+                 "15 deg (EXFOR MONITOR ... CALC), no absolute uncertainty given: 10 %"),
     "D0049035": (0.25, "Carlson et al., NPA 249 (1975) 29, p.36: absolute cross sections +-25 % for 208Pb"),
 }
 # angle-integrated (energy-distribution) records: neutron total and proton reaction cross sections
@@ -468,7 +468,7 @@ def curate(payload: dict, blank=None) -> None:
         if np.any(total > cur):
             idx = np.flatnonzero(total > cur)
             apply_to_payload(payload, ErrorSet(idx=idx.tolist(), values=total[idx].tolist(), before=cur[idx].tolist(),
-                                               source="the authors' total", reason=cite))
+                                               reason=f"the authors' total: {cite}"))
     # cross-section figures (target thickness, beam integration, efficiency) cancel in an analysing power, which has
     # its own scale (the beam polarisation)
     _norm(payload, NORM_AY if is_ay else NORM, (sub, entry))

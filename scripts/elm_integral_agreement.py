@@ -5,24 +5,23 @@ docs/elm_integral_agreement.md and docs/elm_integral/*.csv.
     uv run python scripts/elm_integral_agreement.py [--main DIR] [--stage1-heavy DIR] [--stage1-light DIR]
 
 --main: a copy of data/ before the curation (the previous main), --stage1-*: snapshot roots (corpus_6f9ace3,
-corpus_c149506). Each is optional. Reads the curated sectors from data/ and the curation logs from
-docs/elm_integral/<sector>_log.json (written by scripts/build.py).
+corpus_c149506). Each is optional. Reads the curated sectors from data/ and the data sets left out from
+data/<corpus>/excluded.json (written by scripts/build.py).
 """
 from __future__ import annotations
 
 import argparse
-import json
 import sys
 from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from nn_corpora import integral_report as R  # noqa: E402
+from nn_corpora import exclusions, integral_report as R  # noqa: E402
 
 CORPORA = ("elm", "elm_light")
-#: report label -> (corpora, sector) of the curated data; out-of-domain data in elm_test (Kyle 12-10). The label names
-#: the curation log (docs/elm_integral/<label>_log.json) and the csv tables
+#: report label -> (corpora, sector) of the curated data; out-of-domain data in elm_test. The label names the csv
+#: tables
 SECTORS = {"neutron_total": (CORPORA, "neutron_total"), "proton_reaction": (CORPORA, "proton_reaction"),
            "proton_reaction_inverse": (("elm_test",), "proton_reaction_inverse"),
            "elm_test_neutron_total": (("elm_test",), "neutron_total")}
@@ -31,18 +30,15 @@ OLD_SOURCES = {"proton_reaction_inverse": [(c, "proton_reaction_inverse") for c 
                "elm_test_neutron_total": [("elm", "neutron_total_holdout")]}
 
 
-def logs_by_subentry(sector: str) -> dict[str, str]:
-    path = ROOT / "docs" / "elm_integral" / f"{sector}_log.json"
-    if not path.exists():
-        return {}
-    log = json.loads(path.read_text())
+def logs_by_subentry(label: str) -> dict[str, str]:
+    """subentry -> why the build left it out (data/<corpus>/excluded.json): "screened" at the read, else "excluded"."""
+    corpora, sector = SECTORS[label]
     out = {}
-    for key, _, why in log["screened"]:
-        out.setdefault(key.split("#")[0], f"screened: {why}")
-    for kind in ("excluded", "dropped"):
-        for line in log[kind]:
-            sub = line.split(" ")[0].split("#")[0]
-            out.setdefault(sub, f"{kind}: {line}")
+    for c in corpora:
+        for e in exclusions.load(c, ROOT / "data")["sectors"].get(sector, {}).get("excluded", []):
+            sub = e.get("subentry") or e.get("entry") or ""
+            last = e["chain"][-1]
+            out.setdefault(sub, f"{'screened' if last.get('stage') == 'read' else 'excluded'}: {last['reason']}")
     return out
 
 

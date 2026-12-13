@@ -6,7 +6,7 @@ the data over an interval I (a Lorentzian of half-width I, as the calibrations d
 depends on I, on the level density and on the experiment's own resolution. That residual is what a likelihood needs
 as an extra, energy-dependent uncertainty (stage-4 item G), generalising the fixed 2 % ``fluct`` term of the vb
 sigma_tot variant. Since I is the calibration's choice, nothing is stored: this module estimates the fluctuation for
-a given I(E) from the curated records (design note ``docs/ELM_INTEGRAL_CURATION_DESIGN.md`` section 4.1; Kyle 12-09:
+a given I(E) from the curated records (``docs/METHODS.md``:
 curate low energies, smooth the resonances and attach an uncertainty, do not drop them).
 
 Method, per data set (sets are never mixed: resolution and normalisation differ):

@@ -367,7 +367,7 @@ def test_heavy_limits_from_the_averaging_e_low_table():
                     ((206, 82), 1.28), ((0, 40), 0.64), ((124, 50), 2.56)):  # 12-11 refresh (natCa own group)
         v, why, det = ic.low_energy_limit(t, [])
         assert det["default_use_from_MeV"] == want and v == pytest.approx(max(want / 2, D.E_FLOOR_MEV))
-    assert D.E_LOW_TABLE[(0, 20)][0] == 2.56 and D.E_LOW_WRITE_CUT and "12-11" in D.E_LOW_TABLE_SOURCE
+    assert D.E_LOW_TABLE[(0, 20)][0] == 2.56 and D.E_LOW_WRITE_CUT and "evidence/e_low.md" in D.E_LOW_TABLE_SOURCE
     v, why, det = ic.low_energy_limit((88, 38), [])
     assert det["E_low_MeV"] is None and v == 0.12 and det["default_use_from_MeV"] == 3.0
 

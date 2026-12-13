@@ -20,7 +20,7 @@
         "chain": [
             {"op": "read", "args": {"quantity": "XS", "reaction": {"target": [58, 28], "projectile": [1, 0], "process": "tot"}, "settings": {"elastic_only": false, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0, "errors": {"rule": "add", "column": "ERR-SYS", "source": "the parse's error (+) EXFOR ERR-SYS", "reason": "Pruitt et al., PRC 102, 034601 (2020): ERR-SYS systematic uncertainty per point"}}},
             {"op": "window", "reason": "the tabulated energy range", "lo": 2.505, "hi": 290.209, "removed": "0,489-499"},
-            {"op": "drop", "removed": "1-83,85-138,140-177,179-206,208-230,232-249,251-265,267-278,280-290,292-300,302-309,311-318,320-325,327-332,334-338,340-343,345-349,351-353,355-358,360-362,364-366,368-369,371-373,375-376,378-379,381-382,384-385,387,389-390,392,394,396,398,400,402,404,406,409,411,415,419,426", "rule": "downsample to 1 per MeV"},
+            {"op": "drop", "reason": "the corpus reproduces its source tables, which give neutron total cross sections at about one point per MeV: the points nearest an even grid over the set's range are kept", "removed": "1-83,85-138,140-177,179-206,208-230,232-249,251-265,267-278,280-290,292-300,302-309,311-318,320-325,327-332,334-338,340-343,345-349,351-353,355-358,360-362,364-366,368-369,371-373,375-376,378-379,381-382,384-385,387,389-390,392,394,396,398,400,402,404,406,409,411,415,419,426", "kind": "downsample", "limit": 1.0},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
         ]
     }

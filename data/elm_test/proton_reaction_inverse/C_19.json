@@ -50,7 +50,7 @@
             "exfor_target": "C-19"
         },
         "out_of_domain": "inverse-kinematics",
-        "out_of_domain_reason": "rare-isotope beam on hydrogen (inverse kinematics; decision 1): outside the stable targets the model is calibrated on; an extrapolation test",
+        "out_of_domain_reason": "rare-isotope beam on hydrogen (inverse kinematics): outside the stable targets the model is calibrated on; an extrapolation test",
         "inverse_kinematics": true,
         "nucleus": "C-19",
         "measured_quantity": "sigma_R",

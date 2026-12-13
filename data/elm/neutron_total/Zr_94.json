@@ -98,7 +98,7 @@
         "curation": {
             "version": 2,
             "status": "excluded",
-            "reasons": ["composition unknown (decision 7)"],
+            "reasons": ["composition unknown: the sample's isotopic composition is not stated, so it cannot be modelled"],
             "core": false,
             "core_reason": null,
             "group": "11452",
@@ -110,7 +110,7 @@
                 },
                 "energy_band_majority": "0-10"
             },
-            "flags": ["isotope_coded_no_stated_composition: exclude (Newson et al., Ann. Phys. 8, 211 (1959) (Elsevier, unavailable)); docs/S4_ISOTOPE_CODED_REPORT.md"]
+            "flags": ["isotope_coded_no_stated_composition: exclude (Newson et al., Ann. Phys. 8, 211 (1959) (Elsevier, unavailable)); evidence/composition.md"]
         }
     },
     {
@@ -161,7 +161,7 @@
             "kind": "isotopic",
             "fraction_err": null,
             "other_elements": "ZrO2 oxide; the oxygen contribution as subtracted by the authors (water-layer transmission)",
-            "note": "Pasechnik et al. 94Zr, EXFOR SAMPLE text: Zr-90 4.29 %, Zr-91 1.34 %, Zr-92 1.90 %, Zr-94 92.2 %, Zr-96 0.27 %. EXFOR's code (40-ZR-100,ENR=0.922) names the wrong isotope (EXFOR error, design section 10 N11; review B item 4): recoded to 94Zr at 92.2 % from the listing",
+            "note": "Pasechnik et al. 94Zr, EXFOR SAMPLE text: Zr-90 4.29 %, Zr-91 1.34 %, Zr-92 1.90 %, Zr-94 92.2 %, Zr-96 0.27 %. EXFOR's code (40-ZR-100,ENR=0.922) names the wrong isotope (an EXFOR coding error): recoded to 94Zr at 92.2 % from the listing",
             "isotopes": [
                 [90, 40, 0.0429],
                 [91, 40, 0.0134],
@@ -169,7 +169,7 @@
                 [94, 40, 0.922],
                 [96, 40, 0.0027]
             ],
-            "source": "EXFOR SAMPLE / METHOD text, read by hand (decisions.COMPOSITION_OVERRIDES)",
+            "source": "EXFOR SAMPLE / METHOD text, read by hand",
             "composition_corrected_by_authors": null
         },
         "digitized": false,
@@ -204,7 +204,7 @@
         "chain": [
             {"op": "read", "reason": "per-point = ERR-S", "source": "integral_set", "args": {"sector": "neutron_total", "pointer": "", "nucleus": [94, 40], "reaction": "N,TOT", "raw": false}},
             {"op": "norm", "stage": "convert", "reason": "default 5 % (none stated)", "to": 0.05, "default": true},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "3", "before": [0.11]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "3", "before": [0.11]}
         ],
         "evaluations": ["elm-evaluation v1"],
         "curation": {
@@ -336,7 +336,7 @@
                 },
                 "energy_band_majority": "0-10"
             },
-            "flags": ["isotope_coded_no_stated_composition: isotopic (EXFOR SAMPLE: ZrO2, Zr-94 92.20 % (full assay)); docs/S4_ISOTOPE_CODED_REPORT.md"]
+            "flags": ["isotope_coded_no_stated_composition: isotopic (EXFOR SAMPLE: ZrO2, Zr-94 92.20 % (full assay)); evidence/composition.md"]
         }
     }
 ]

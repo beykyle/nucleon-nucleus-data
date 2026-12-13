@@ -137,7 +137,7 @@ def to_ratio_to_rutherford(
     keep = measurement.x >= MIN_RATIO_ANGLE_DEG
     if not np.all(keep):
         apply_to_measurement(measurement, Drop(removed=np.flatnonzero(~keep).tolist(), stage="convert",
-                                               rule=f"x < {MIN_RATIO_ANGLE_DEG:g} deg",
+                                               kind="angle", limit=float(MIN_RATIO_ANGLE_DEG),
                                                reason="the Rutherford cross section diverges"))
     if measurement.rows == 0:
         return
@@ -145,7 +145,7 @@ def to_ratio_to_rutherford(
     scale = _to_b_per_sr(measurement.y_units, measurement.subentry)
     if scale != 1.0:
         apply_to_measurement(measurement, Scale(factor=scale, stage="convert",
-                                                what=f"units {measurement.y_units} → b/sr"))
+                                                units=f"{measurement.y_units} → b/sr"))
     apply_to_measurement(measurement, Ratio(E=float(measurement.Einc), target=list(target),
                                             projectile=list(projectile)))
     measurement.quantity = "dXS/dRuth"
@@ -178,7 +178,7 @@ def drop_blank_rows(measurement, only=None) -> int:
     n = int((~keep).sum())
     if n:
         apply_to_measurement(measurement, Drop(removed=np.flatnonzero(~keep).tolist(), stage="read",
-                                               rule="blank value", reason="EXFOR rows of another data set (pointer) "
+                                               kind="blank", reason="EXFOR rows of another data set (pointer) "
                                                                           "of the same subentry"))
     return n
 
@@ -216,7 +216,7 @@ def check_analyzing_power(measurement) -> str | None:
                 f"|Ay| = {AY_TOLERANCE}; this is not an analyzing power")
 
     apply_to_measurement(measurement, Drop(removed=np.flatnonzero(unphysical).tolist(),
-                                           rule=f"|Ay| > {AY_TOLERANCE}",
+                                           kind="bound", limit=float(AY_TOLERANCE),
                                            reason="the analyzing power cannot physically exceed 1"))
     return None
 
@@ -302,6 +302,11 @@ def restrict_to_energy_window(measurement, lo: float, hi: float) -> bool:
     return True
 
 
+#: why a tabulated corpus thins neutron total cross sections (corpus.NEUTRON_TOTAL_POINTS_PER_MEV)
+DOWNSAMPLE_REASON = ("the corpus reproduces its source tables, which give neutron total cross sections at about one "
+                     "point per MeV: the points nearest an even grid over the set's range are kept")
+
+
 def downsample_energy(measurement, max_per_mev: float = 1.0) -> None:
     """Thin an energy-dependent measurement to at most ``max_per_mev`` points per MeV.
 
@@ -326,8 +331,8 @@ def downsample_energy(measurement, max_per_mev: float = 1.0) -> None:
     keep = np.zeros(measurement.rows, dtype=bool)
     keep[np.unique(np.abs(measurement.x[:, None] - grid[None, :]).argmin(axis=0))] = True
 
-    apply_to_measurement(measurement, Drop(removed=np.flatnonzero(~keep).tolist(),
-                                           rule=f"downsample to {max_per_mev:g} per MeV"))
+    apply_to_measurement(measurement, Drop(removed=np.flatnonzero(~keep).tolist(), kind="downsample",
+                                           limit=float(max_per_mev), reason=DOWNSAMPLE_REASON))
 
 
 def apply_default_norm_err(measurement, default: float = DEFAULT_SYSTEMATIC_NORM_ERR) -> None:

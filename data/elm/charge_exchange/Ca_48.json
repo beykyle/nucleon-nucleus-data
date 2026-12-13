@@ -124,7 +124,7 @@
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [48, 20], "projectile": [1, 1], "product": [1, 0], "residual": [48, 21]}, "settings": {"Einc_range": [5.0, 200.0], "parsing_kwargs": {"statistical_err_labels": ["ERR-T", "DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": ["ERR-1"]}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "combine", "reason": "Doering thesis (MSU 1974) Table 5", "how": "replace", "inputs": [[{"op": "read", "source": "doering", "args": {"subentry": "O0178008", "scale": 0.001}}]]},
             {"op": "norm", "reason": "Doering: neutron-detection efficiency about 10 % (+) target thickness, beam integration and neutron attenuation, less than 5 %", "to": 0.1118033988749895, "before": 0.09999999999999999},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "1", "before": [4.408e-05]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "1", "before": [4.408e-05]}
         ],
         "evaluations": [
             "elm-evaluation v1"
@@ -574,7 +574,7 @@
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [48, 20], "projectile": [1, 1], "product": [1, 0], "residual": [48, 21]}, "settings": {"Einc_range": [5.0, 200.0], "Ex_range": [6.3775, 6.9775], "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": ["ERR-SYS"]}}, "rank": 0}},
             {"op": "error_set", "reason": "missing uncertainties set to the size of the first reported one, read from Fig. 5 of Phys. Rev. C 31 (1985) 1147", "idx": "0-4", "values": 3e-05, "before": [0.0, 0.0, 0.0, 0.0, 0.0]},
-            {"op": "error_floor", "reason": "ELM calibration evaluation", "frac": 0.02, "idx": "0-2", "before": [3e-05, 3e-05, 3e-05]}
+            {"op": "error_floor", "reason": "relative error floor for the ELM calibrations: unrecognised systematic uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration that does not first learn a model error (analysing powers are exempt: they cross zero)", "frac": 0.02, "idx": "0-2", "before": [3e-05, 3e-05, 3e-05]}
         ],
         "evaluations": [
             "elm-evaluation v1"
