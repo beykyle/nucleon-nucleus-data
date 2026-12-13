@@ -1,0 +1,203 @@
+"""Review tooling (nn_corpora.review): the trace, the plot grouping (energy slots, ordering, offsets), the palette, and
+a smoke test that renders one figure of each kind from the committed data (Agg backend, no KD03)."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
+import pytest  # noqa: E402
+
+from nn_corpora import chain as C  # noqa: E402
+from nn_corpora.review import common as R  # noqa: E402
+from nn_corpora.review import plots as P  # noqa: E402
+from nn_corpora.review import trace as T  # noqa: E402
+
+DATA = Path(__file__).resolve().parents[1] / "data"
+
+
+def _rec(E, sub="X0001002", y=(1.0, 0.5, 0.2), sector="elastic_diff_xs", typ="ECS", status="use"):
+    n = len(y)
+    return {"EXFORAccessionNumber": sub, "energy": E, "sector": sector, "type": typ, "projectile": "neutron",
+            "source": "A.Author, B.Other, et al., Journal 1, 1 (1999);  Data taken from EXFOR",
+            "data": {"x": list(np.linspace(20, 160, n)), "y": list(y), "y_err": [0.1 * v for v in y]},
+            "curation": {"status": status, "reasons": [] if status == "use" else ["why"]}, "chain": []}
+
+
+# --------------------------------------------------------------------------------------------------------------------
+# trace
+# --------------------------------------------------------------------------------------------------------------------
+
+def _synthetic():
+    """A record built through a chain: read (stand-in), convert (ratio-like scale), curate scale at one point,
+    error_set, evaluate floor; the record holds the final points and the chain."""
+    p = C.Points([10.0, 20.0, 30.0, 40.0], [2.0, 1.0, 0.5, 0.25], [0.2, 0.01, 0.05, 0.002], 0.05)
+    ch = C.Chain()
+    p = ch.record(C.Scale(factor=1000.0, stage="convert", what="b -> mb"), p)
+    p = ch.record(C.Scale(factor=0.5, idx=[1], reason="point fix"), p)
+    p = ch.record(C.ErrorSet(idx=[2], values=40.0, before=[float(p.y_err[2])], reason="repair"), p)
+    floor = 0.02 * np.abs(p.y)
+    raised = np.flatnonzero(p.y_err < floor)
+    p = ch.record(C.ErrorFloor(frac=0.02, idx=raised.tolist(), before=p.y_err[raised].tolist(),
+                               reason="ELM floor"), p)
+    rec = {"EXFORAccessionNumber": "Z9999002", "energy": 10.0, "sector": "elastic_diff_xs", "type": "ECS",
+           "target": "Ca-40", "corpus": "elm",
+           "data": {"x": p.x.tolist(), "y": p.y.tolist(), "y_err": p.y_err.tolist(),
+                    "systematic_normalization_error": p.norm},
+           "chain": [s.to_dict() for s in ch]}
+    return rec
+
+
+def test_trace_canonical_from_json():
+    rec = _synthetic()
+    assert T.has_review_steps(rec)
+    t = T.trace_record(rec, "canonical", allow_replay=False)
+    assert t.method == "json"
+    assert [s.index for s in t.steps] == [1, 2, 3]           # the conversion (step 0) is not shown
+    np.testing.assert_allclose(t.start.y, [2000.0, 1000.0, 500.0, 250.0])   # canonical: converted, not curated
+    np.testing.assert_allclose(t.final.y, rec["data"]["y"])
+    ids, x, dy, de = t.steps[0].changes()
+    np.testing.assert_allclose(dy, [0, -0.5, 0, 0])
+    ids, x, dy, de = t.steps[1].changes()
+    np.testing.assert_allclose(de, [0, 0, 40.0 / 50.0 - 1, 0])
+    assert all(s.removed().size == 0 for s in t.steps)
+    text = "\n".join(t.text())
+    assert "chain.py" in text and "point fix" in text
+
+
+def test_trace_skips_unchanged_and_code_locations():
+    rec = _synthetic()
+    rec["chain"] = rec["chain"][:1]
+    assert not T.has_review_steps(rec)
+    assert T.class_location("error_floor").startswith("src/nn_corpora/chain.py:")
+    assert T.cited("as decisions.E_MAX says")[0].startswith("decisions.E_MAX src/nn_corpora/decisions.py:")
+
+
+def test_trace_drop_without_exfor_is_partial():
+    rec = _synthetic()
+    d = C.Drop(removed=[0], rule="test")
+    p = C.payload_points(rec)
+    rec["chain"] = rec["chain"][:2] + [d.to_dict()] + rec["chain"][2:3]
+    rec["data"]["x"], rec["data"]["y"], rec["data"]["y_err"] = p.x[1:].tolist(), p.y[1:].tolist(), p.y_err[1:].tolist()
+    rec["chain"][3]["idx"] = "1"   # error_set after the drop: point 2 is now index 1
+    t = T.trace_record(rec, "canonical", allow_replay=False)
+    assert t.method == "partial" and "needs EXFOR" in "\n".join(t.text())
+    assert [s.index for s in t.steps] == [3]
+
+
+def test_trace_real_records_invert_exactly():
+    """JSON-only traces of real records end on the record's points and start on the canonical ones."""
+    n = 0
+    for path, rec in T.find(["Ca_40"], "elm", DATA):
+        if not T.has_review_steps(rec):
+            continue
+        t = T.trace_record(rec, "canonical", path, allow_replay=False)
+        np.testing.assert_allclose(t.final.y, rec["data"]["y"])
+        if t.method == "json":
+            for st in t.steps:
+                assert st.removed().size == 0
+            n += 1
+    assert n > 20
+
+
+def test_trace_figure_renders():
+    t = T.trace_record(_synthetic(), "canonical", allow_replay=False)
+    fig = T.figure(t)
+    assert len(fig.axes) == 3
+    plt.close(fig)
+
+
+# --------------------------------------------------------------------------------------------------------------------
+# grouping
+# --------------------------------------------------------------------------------------------------------------------
+
+def test_energy_slots_within_one_mev_and_sorted():
+    recs = [_rec(E, f"X{i:04d}002") for i, E in enumerate([14.1, 10.0, 10.9, 12.0, 11.2, 30.0, 13.9])]
+    slots = P.energy_slots(recs)
+    assert [round(s.lo, 2) for s in slots] == [10.0, 11.2, 13.9, 30.0]
+    assert [len(s.records) for s in slots] == [2, 2, 2, 1]
+    assert all(s.hi - s.lo <= 1.0 + 1e-9 for s in slots)
+    assert slots[0].E == pytest.approx(10.45)
+
+
+def test_pages_at_most_ten_lowest_first():
+    recs = [_rec(float(E)) for E in range(0, 50, 2)]       # 25 slots
+    pg = P.pages(P.energy_slots(recs))
+    assert [len(p) for p in pg] == [9, 9, 7]
+    assert pg[0][0].lo == 0 and pg[-1][-1].lo == 48
+    assert all(len(p) <= P.SLOTS_PER_FIGURE for p in pg)
+
+
+def test_offsets_top_is_lowest_energy():
+    slots = P.energy_slots([_rec(E) for E in (5.0, 10.0, 20.0)])
+    o = P.offsets("dsdo", slots)
+    assert o[0] == 1.0 and o[0] > o[1] > o[2] and np.allclose(np.log10(o[0] / o[1]), np.log10(o[1] / o[2]))
+    a = P.offsets("ay", slots)
+    assert a == [0.0, -2.0, -4.0]
+    r = P.offsets("ratio", P.energy_slots([_rec(E, typ="ECS_Rutherford", y=(1.0, 2.6, 0.3)) for E in (5.0, 10.0)]))
+    assert r[0] == 0.0 and r[1] <= -2.5
+
+
+def test_palette_fixed_and_distinct():
+    recs = {"elastic_diff_xs": [_rec(E, f"X{i:04d}002") for i, E in enumerate([5.0, 7.0, 9.0])],
+            "elastic_diff_xs_direct": [dict(_rec(5.0, "X0000002"), sector="elastic_diff_xs_direct")]}
+    pal = R.Palette(recs)
+    cols = [pal.of(r) for r in recs["elastic_diff_xs"]]
+    assert len({str(c) for c in cols}) == 3
+    assert pal.of(recs["elastic_diff_xs_direct"][0]) == cols[0]       # a set and its direct copy share a colour
+    assert R.Palette(recs).of(recs["elastic_diff_xs"][1]) == cols[1]  # deterministic
+
+
+def test_labels():
+    r = _rec(10.0)
+    assert R.author_year(r) == ("Author", "1999")
+    assert R.set_label(r) == "X0001002 Author 1999"
+    assert R.status(_rec(1.0, status="excluded")) == "excluded"
+    assert R.stem_plain("Ca_0") == "natCa" and R.stem_plain("Pb_208") == "208Pb"
+
+
+# --------------------------------------------------------------------------------------------------------------------
+# smoke: one figure of each kind from real data
+# --------------------------------------------------------------------------------------------------------------------
+
+def test_smoke_real_figures(tmp_path):
+    recs = R.system_records("elm", "Ca_40", DATA)
+    pal = R.Palette(recs)
+    g = P.differential_groups(recs)
+    for key in (("dsdo", "neutron"), ("ratio", "proton"), ("ay", "proton")):
+        fig, page = next(P.differential_figures("Ca_40", *key, g[key], pal, "elm", kd=False))
+        assert 1 <= len(page) <= P.SLOTS_PER_FIGURE
+        fig.savefig(tmp_path / f"{key[0]}.png", dpi=40)
+        plt.close(fig)
+    fig = P.integral_figure("Ca_40", "neutron_total", recs["neutron_total"], pal, "elm", kd=False)
+    fig.savefig(tmp_path / "int.png", dpi=40)
+    plt.close(fig)
+    by = {s: R.system_records("elm", s, DATA).get("proton_reaction", []) for s in ("Ca_40", "Pb_208")}
+    fig = P.sector_overview("elm", "proton_reaction", by, kd=False)
+    fig.savefig(tmp_path / "ov.png", dpi=40)
+    plt.close(fig)
+    r = max(recs["neutron_total"], key=lambda r: len(r["data"]["x"]))
+    assert P.excluded_ranges(r)
+    fig = P.sigma_tot_figure(r, "Ca_40", pal.of(r), None, "elm", compute=False)
+    fig.savefig(tmp_path / "avg.png", dpi=40)
+    plt.close(fig)
+    assert len(list(tmp_path.glob("*.png"))) == 6
+
+
+def test_tooling_does_not_write_data():
+    before = {p: p.stat().st_mtime_ns for p in (DATA / "elm" / "neutron_total").glob("*.json")}
+    list(T.traces(["Ca_40"], "elm", data=DATA, allow_replay=False))
+    after = {p: p.stat().st_mtime_ns for p in (DATA / "elm" / "neutron_total").glob("*.json")}
+    assert before == after
+    json.loads((DATA / "elm" / "manifest.json").read_text())
+
+
+def test_dense_energies_cap_the_slot():
+    recs = [_rec(1.0 + 0.01 * i, f"X{i:04d}002") for i in range(20)]
+    slots = P.energy_slots(recs)
+    assert [len(s.records) for s in slots] == [6, 6, 6, 2]
+    assert all(s.hi - s.lo <= 1.0 for s in slots)

@@ -1530,22 +1530,37 @@ dev = [
     { name = "pytest" },
     { name = "x4i3" },
 ]
+review = [
+    { name = "exfor-tools" },
+    { name = "ipykernel" },
+    { name = "jitr" },
+    { name = "matplotlib" },
+    { name = "nbconvert" },
+    { name = "nbformat" },
+    { name = "pandas" },
+    { name = "x4i3" },
+]
 
 [package.metadata]
 requires-dist = [
     { name = "exfor-tools", marker = "extra == 'curate'", editable = "external/exfor_tools" },
     { name = "ipykernel", marker = "extra == 'dev'", specifier = ">=6.29" },
+    { name = "ipykernel", marker = "extra == 'review'", specifier = ">=6.29" },
     { name = "jitr", marker = "extra == 'dev'", specifier = ">=2.5" },
+    { name = "jitr", marker = "extra == 'review'" },
     { name = "jupyter", marker = "extra == 'dev'", specifier = ">=1.0" },
     { name = "matplotlib", marker = "extra == 'curate'", specifier = ">=3.7" },
+    { name = "nbconvert", marker = "extra == 'review'", specifier = ">=7.0" },
+    { name = "nbformat", marker = "extra == 'review'", specifier = ">=5.9" },
     { name = "nn-corpora", extras = ["curate"], marker = "extra == 'dev'" },
+    { name = "nn-corpora", extras = ["curate"], marker = "extra == 'review'" },
     { name = "numpy", specifier = ">=1.24" },
     { name = "pandas", marker = "extra == 'curate'", specifier = ">=2.0" },
     { name = "periodictable", specifier = ">=1.6" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=8.0" },
     { name = "x4i3", marker = "extra == 'curate'", specifier = ">=1.2.6" },
 ]
-provides-extras = ["curate", "dev"]
+provides-extras = ["curate", "review", "dev"]
 
 [[package]]
 name = "notebook"
