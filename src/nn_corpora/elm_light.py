@@ -648,7 +648,7 @@ def near_duplicates(records) -> list[tuple[str, str]]:
 
 
 #: review of the x4i3-fix rebuild (12-10): newly readable angular sets in the LAB frame were held out of training until
-#: the lab-frame handling was verified. After the Jacobian fix (12-10, build/s4/scripts_f/labholdout_check.py: log ratio
+#: the lab-frame handling was verified. After the Jacobian fix (12-10; the check: log ratio
 #: to default-use sets of the same target at the same energy) Kyle's rule "if sane, return them to default use":
 #: 20007002-032 (12C n 0.5-2 MeV; vs 10394002 / 14784003 / 11214010 / 11269002 the cos-theta slope of the log ratio
 #: falls from ~+0.25 to ~+0.1, scatter from ~15 % to ~6 %) and 22075177 (12C n 14.1 MeV; median slope +0.33 -> +0.16)

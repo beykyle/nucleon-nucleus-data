@@ -217,7 +217,7 @@ def drop_reason(subentry: str, corpus: str) -> str | None:
     return None if rule is None else rule[2]
 
 
-#: the SPSDD subentries of the corpora (scan of every corpus, build/s4/scripts_g/spsdd_scan.py), with the
+#: the SPSDD subentries of the corpora (a one-off scan of every corpus), with the
 #: superseding subentry EXFOR names (None: not named) and whether that one is in the corpus; a test checks the rule
 #: drops each
 SPSDD_KNOWN: dict[str, tuple[str | None, bool]] = {
@@ -374,7 +374,7 @@ RUN_CONFIGURATION: dict[str, dict] = {
 #: Horen, Harvey & Hill, PRC 20, 478 (1979) (EXFOR 10896002, ORELA, 0.38-9.4 MeV): the paper analyses and plots only
 #: 85-605 keV; EXFOR's table to 9.4 MeV was received from D. Wiarda in 1999 (STATUS), with no stated upper limit or
 #: caveat (BIB: U filter against the gamma flash; compensation sample above 70 keV). Overlapping-range comparison
-#: (build/s4/scripts_g/horen.py: Horen averaged over +-2 % at each point of Hicks 13852008, Day 12191006, Foster
+#: (Horen averaged over +-2 % at each point of Hicks 13852008, Day 12191006, Foster
 #: 10047091, Carlson 11497030; median per factor-1.15 bin): a steady -8 % offset from 0.6 to 3.25 MeV against all four
 #: (median -0.078 over 123 points; -6.5 to -9.3 % per bin), then a progressive departure: -10 % at 3.3-3.7, -11 % at
 #: 3.7-4.3, -13 % at 4.3-5, -19 % at 5.7-6.5, -28 to -30 % at 7.5-10 MeV. Departure energy: the first bin more than 2 %
@@ -444,7 +444,7 @@ LOW_E_SET_SYSTEMATIC: dict[str, tuple[float, float, str]] = {
 #: a transmission sample of optical depth tau = n sigma_bar (n atoms/b) measures sigma_eff = -ln<T>/n below <sigma>
 #: where sigma fluctuates within the resolution: the bias is delta(E) = tau(E) * s(E). s(E), the bias per unit optical
 #: depth, from the thin/thick pair Perey natNi 10342002 (0.2304 atoms/b) / 10342003 (0.9211 atoms/b), I = 0.05 E
-#: averages (build/s4/scripts_d/ss_cal2.py): thick/thin - 1 = -7.7 / -7.9 / -9.1 / -5.3 / -1.4 % in 0.20-0.41 / 0.41-0.81
+#: averages: thick/thin - 1 = -7.7 / -7.9 / -9.1 / -5.3 / -1.4 % in 0.20-0.41 / 0.41-0.81
 #: / 0.81-1.63 / 1.63-3.26 / 3.26-6.51 MeV, Delta tau = 3.4 / 2.4 / 2.2 / 2.2 / 2.5: s = 0.023 / 0.034 / 0.041 / 0.024 /
 #: 0.006. The 5 %-of-E fluctuation does NOT predict s (kappa = s / (phi_I^2 / 2) runs 6 -> 550 from 0.2 to 3 MeV): the
 #: shielding comes from structure inside the resolution, so s is taken from the pair, as an envelope: 0.04 below
@@ -1161,7 +1161,7 @@ CORE: dict[str, str] = {
     **{s: f"{spec_['name']} member: {note}" for spec_ in EVAL_SETS.values()
        for s, (_, note) in spec_["members"].items()},
 }
-#: the proposal list (unique coverage from build/s4/scripts_g/core_scan.py: the only used group of a corpus /
+#: the proposal list (unique coverage from a one-off scan: the only used group of a corpus /
 #: sector / target / energy-band cell at the head), kept as the record; adopted per subentry in _CORE_ADOPTED
 CORE_PROPOSED: dict[str, str] = {
     "14261": "Harvey (ORELA) 86Sr sigma_tot: the only 86Sr sigma_tot (5113 points, 0-10 MeV): unique coverage",
