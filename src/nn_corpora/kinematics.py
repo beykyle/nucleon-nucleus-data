@@ -235,8 +235,8 @@ def dOmega_lab_dOmega_cm(angles_cm_deg, ft: FrameTransform) -> np.ndarray:
 # (formerly nn_corpora.frames, folded in 12-12)
 
 #: paper / entry-text check of the inconsistent codings (12-10): one row per subentry, value_frame and angle_frame
-#: CM | LAB | unresolved, confidence, verbatim evidence and source (docs/labframe/frame_verdicts.tsv)
-VERDICTS = "docs/labframe/frame_verdicts.tsv"
+#: CM | LAB | unresolved, confidence, verbatim evidence and source (evidence/frame_verdicts.tsv)
+VERDICTS = "evidence/frame_verdicts.tsv"
 
 
 def _verdicts() -> dict[str, dict]:

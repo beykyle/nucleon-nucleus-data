@@ -1,0 +1,154 @@
+# Pipeline: how a corpus is built
+
+Every corpus is built from the local EXFOR database by one command, `scripts/build.py`, through the same stages. What
+each stage does to a record is written into the record's `chain` (docs/CHAIN.md); what a build leaves out is written
+to `data/<corpus>/excluded.json`; `docs/generated/<corpus>/` holds the views of both.
+
+## Setup
+
+```bash
+git clone --recurse-submodules <repo-url> && cd nucleon_nucleus_data
+uv sync --extra dev                       # the environment, with the pinned exfor_tools and x4i3
+source scripts/setup_exfor_db.sh 2025     # the EXFOR database (or 2024); exports X43I_DATAPATH
+uv run pytest tests/ -q
+```
+
+Reading corpora and snapshots (`nn_corpora.read`, `nn_corpora.snapshot`) needs only the core install (numpy,
+periodictable): `pip install "nn-corpora @ git+<repo-url>"`. Building needs the `curate` extra (exfor_tools, x4i3,
+pandas, matplotlib), which `--extra dev` includes. Every process that builds must see the same `X43I_DATAPATH`; the
+database version is recorded in each corpus's `manifest.json`.
+
+## Build
+
+```bash
+uv run python scripts/build.py --corpus kduq chuq test elm elm_test elm_light   # every corpus from EXFOR
+uv run python scripts/refresh_known_missing.py         # spec/known_missing.csv from excluded.json
+uv run python scripts/talys_compound.py run --corpus elm --sector proton_reaction    # TALYS, where not cached
+uv run python scripts/talys_compound.py apply --corpus elm --sector elastic_diff_xs   # the _direct sectors
+uv run python scripts/talys_compound.py apply --corpus elm --sector proton_reaction
+#   the same for --corpus elm_light; kduq_evaluated_direct:
+for s in neutron_elastic proton_elastic proton_reaction; do
+  uv run python scripts/talys_compound.py apply --corpus kduq_evaluated --sector $s --out-corpus kduq_evaluated_direct; done
+for s in neutron_total neutron_ay proton_ay; do
+  uv run python scripts/talys_compound.py copy --corpus kduq_evaluated --sector $s --out-corpus kduq_evaluated_direct; done
+uv run python scripts/curate_sm3.py                    # sm3, from elm and kduq records and EXFOR
+uv run python scripts/build_manifests.py               # data/<corpus>/manifest.json
+uv run python scripts/decision_views.py                # docs/generated/<corpus>/
+uv run python scripts/check_chain.py --replay --inverse
+uv run pytest tests/ -q
+```
+
+`--corpus` takes the corpora in the order given; `--sector` limits `elm` / `elm_test` to some sectors. TALYS
+(`scripts/talys_compound.py build`, about 9 GB) is only needed for systems not already in `compound_elastic/`; point
+`NN_TALYS_DIR` at an existing build to reuse it.
+
+## Corpora
+
+| corpus | built by | what |
+|---|---|---|
+| `kduq`, `chuq`, `test` | `build.py` → `scripts/curate_corpus.py` | tabulated: the rows of `spec/<corpus>_<sector>.csv` (KDUQ and CHUQ transcribed from the supplement of Pruitt et al., PRC 107, 014602 (2023)), curated by the supplement's rules; static |
+| `kduq_evaluated`, `chuq_evaluated`, `test_evaluated` | the same run | the evaluated copies: the same rows read and curated with the authors' uncertainties (`nn_corpora.author_errors`); only the static corpus's records |
+| `elm` | `build.py` (angular sectors: `nn_corpora.elm_curate`; `neutron_total`, `proton_reaction`: `nn_corpora.integral_curate`) | a query: elastic, analysing powers, (p,n) to the IAS, sigma_tot and sigma_R on the near-spherical targets (Z ≥ 20); decisions in `nn_corpora.elm` and `nn_corpora.decisions` |
+| `elm_light` | `build.py` → `scripts/curate_elm_light.py` (angular); its integral sectors come with `elm`'s | the ELM curation on the light even-even targets (Z ≤ 18), natural targets as their dominant isotope (≥ 90 %); decisions in `nn_corpora.elm_light` |
+| `elm_test` | `build.py` | out of the model's domain: deformed targets (the rotor rule) and inverse kinematics; the same curation |
+| `*_direct` sectors, `kduq_evaluated_direct` | `scripts/talys_compound.py apply/copy` | compound elastic subtracted with TALYS (`add_model`) |
+| `sm3` | `scripts/curate_sm3.py` | the data sets of Danielewicz, Singh & Lee, NPA 958 (2017) 147 (`nn_corpora.sm3`) |
+
+## Stages
+
+Each record is built in stage order; each stage's changes are steps of that stage (docs/CHAIN.md):
+
+1. **read**: the data set from EXFOR (`exfor_tools`, or `integral_curate.read_set` for the integral sectors), with
+   the uncertainty columns chosen by `nn_corpora.errors` (tabulated corpora) or by the ERR-ANALYS text
+   (`author_errors.read`, evaluated corpora). Rows and entries that cannot be read are left out at this stage.
+2. **convert**: units, frames, ratio to Rutherford, the default normalisation; sparse sets and
+   blank points (`nn_corpora.munge`).
+3. **curate**: the decisions about these data: repairs, author uncertainties (`author_errors.curate`), windows,
+   pointer averages, the drop tables (`decisions`, `elm`, `elm_light`).
+4. **evaluate**: for the ELM family, `serialize.evaluate` → `elm_evaluation.apply` (excluded records, points, added
+   uncertainties, the 2 % floor) and `annotate.apply` (the `curation` block).
+5. **model**: the TALYS compound-elastic subtraction of the `_direct` sectors.
+
+Then `serialize.write_sector` writes `data/<corpus>/<sector>/<Target>.json`, the sector's `.bib`, and the sector's
+section of `data/<corpus>/excluded.json` (`nn_corpora.exclusions`).
+
+## Checks and tools
+
+| tool | what |
+|---|---|
+| `scripts/trace.py` | one record's chain, step by step (`describe()` lines) |
+| `scripts/check_chain.py --replay --inverse` | replays every record's chain from EXFOR and compares with its data; undoes the invertible steps back to the read |
+| `scripts/diff_chain.py OLD NEW [--numeric]` | ordered diff of two data trees; `--numeric` compares only x, y, y_err and the normalisation |
+| `scripts/decision_views.py [--check]` | writes (or, in CI, checks) `docs/generated/<corpus>/{DECISIONS,COVERAGE}.md` |
+| `scripts/refresh_known_missing.py [--check]` | `spec/known_missing.csv` from the tabulated corpora's `excluded.json` |
+| `scripts/elm_integral_agreement.py` | the integral sectors against the tabulated corpora and earlier builds (`docs/elm_integral_agreement.md`) |
+| `scripts/build_manifests.py` | per-corpus manifests: versions, counts, coverage |
+| `tests/` | record schema and integrity, chains, exclusions, reason style, documentation coverage |
+
+Snapshots for calibrations: docs/SNAPSHOTS.md.
+
+## Coverage of the tabulated corpora
+
+Every row of a spec table either produces data or is an entry of `excluded.json` with a reason and a `category`:
+
+| category | meaning |
+|---|---|
+| `absent-from-exfor` | the table marks it as not in EXFOR (blank subentry) |
+| `x4i3-parse-failure` | the entry is not in x4i3's index or does not parse |
+| `subentry-withdrawn` | EXFOR has renumbered or removed the subentry |
+| `energy-not-found` | no measurement at that energy within tolerance |
+| `uncertainty-unresolved` | several error columns and the preference rule cannot choose |
+| `dropped-in-cleaning` | read, but no usable uncertainty, too few angles, or the wrong observable |
+
+`spec/known_missing.csv` is generated from those entries. The build of a tabulated corpus fails when a row is
+neither resolved nor listed, so a row that stops resolving (EXFOR revised, a code change) cannot pass unnoticed;
+`--allow-unresolved` writes anyway, for a first build. A subentry EXFOR has renumbered within the same entry is
+substituted when the energy match is unambiguous, and the substitution is noted in the record.
+
+## Adding a tabulated corpus
+
+A new corpus is a table of EXFOR subentries and energies, curated by the same pipeline as KDUQ, CHUQ and Test, with
+an optional evaluated copy.
+
+```bash
+uv run python scripts/new_corpus.py NAME --sectors proton_elastic proton_ay   # 1. empty tables spec/NAME_<sector>.csv
+#   register NAME in TABULATED in src/nn_corpora/spec.py (the script prints the entry)
+#   fill the tables                                                           # 2.
+uv run python scripts/build.py --corpus NAME --allow-unresolved               # 3. first build
+uv run python scripts/refresh_known_missing.py --corpus NAME                  # 4. after reviewing excluded.json
+uv run python scripts/build.py --corpus NAME                                  # 5. checked build (+ NAME_evaluated)
+uv run python scripts/build_manifests.py && uv run python scripts/decision_views.py
+uv run pytest tests/
+```
+
+1. **Register.** The name is lower-case letters and digits, not an existing corpus and not ending in `evaluated`.
+   `TabulatedCorpus(name, title, description, source, evaluated_copy=True)`: with `evaluated_copy` the build also
+   writes `NAME_evaluated`; `from_supplement` is only for the corpora transcribed from the Pruitt et al. supplement.
+   `tests/test_corpus_registry.py` fails on a table of no registered corpus, or a corpus with no table.
+2. **Tables.** One row per data set and energy; columns in order: `corpus`, `sector`, `projectile`, `target_A`,
+   `target_Z` (`target_A = 0` for a natural target), `target_label` (`208Pb`, `natNi`), `energy_mev` (lab, as the
+   source gives it; matched within a tolerance), `energy_hi_mev` (only in `neutron_total` and `proton_reaction`: the
+   range's upper end), `subentry` (8 characters; blank if the source lists a set EXFOR lacks), `pointer` (where one
+   subentry holds several data sets), `pdf_page` (optional). `spec.validate_sector` checks the header, consistency
+   with the file name, targets, energies, formats and duplicates.
+
+   | sector | stored as |
+   |---|---|
+   | `neutron_elastic` | dσ/dΩ in b/sr against CM angle |
+   | `neutron_ay`, `proton_ay` | analysing power against CM angle |
+   | `neutron_total` | σ_tot in b against lab energy, trimmed to the tabulated range, at most one point per MeV |
+   | `proton_elastic` | ratio to Rutherford against CM angle |
+   | `proton_reaction` | σ_R in b against lab energy, trimmed to the tabulated range |
+3. **Inspect.** The build prints the rows that did not resolve; `excluded.json` holds them with their reasons.
+   `nn_corpora.plotting.record_figures(plotting.load_records("data/NAME/SECTOR"))` plots the records.
+4. **Unresolved error columns.** Where `nn_corpora.errors` cannot choose (label preference `ERR-T`, `±DATA-ERR`,
+   `DATA-ERR`, `ERR-S`, `ERR-DIG`, `ERR-SYS`), add an `Override` for `(NAME, sector, entry or subentry)` in
+   `src/nn_corpora/overrides.py`, citing ERR-ANALYS or the publication (`parsing_kwargs`, `scale_by` or `drop`).
+5. **The evaluated copy.** `tests/test_reader_errors.py` audits it: no record may rest on EXFOR's reader
+   (digitisation) uncertainty alone. For each record it lists, add the authors' statement as a rule in
+   `src/nn_corpora/author_errors.py` (`PER_PAPER` for an uncertainty in the text, `COLUMNS` / `COMMON` for
+   mislabelled columns, `NORM` / `NORM_AY` for a normalisation), with its source in
+   `evidence/author_uncertainty_sources.md`, or put the subentry in `decisions.DROP_FLAGGED` if the source gives
+   nothing usable. The rules apply to every evaluated corpus holding the subentry: rebuild them and compare with
+   `scripts/diff_chain.py --numeric`.
+6. **Manifests and README.** Add the corpus to the README's table.

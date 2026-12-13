@@ -1,10 +1,10 @@
 # Author uncertainties: what the publications say
 
-The evidence behind every rule in [AUTHOR_UNCERTAINTIES.md](AUTHOR_UNCERTAINTIES.md). Each entry covers one
+The evidence behind every rule in [docs/METHODS.md](../docs/METHODS.md#uncertainty-columns). Each entry covers one
 publication behind corpus records whose EXFOR uncertainties are, at some or all points, only the compilers'
 data-point reader (digitisation) uncertainty. For each, it gives what the authors state about per-point and
 normalisation uncertainties, with page, table and figure references and verbatim quotes. It ends with the rule the
-corpora apply. Citations, DOIs and EXFOR links are in [../papers/INDEX.md](../papers/INDEX.md); the publications
+corpora apply. Citations, DOIs and EXFOR links are in [papers.md](papers.md); the publications
 themselves are not distributed with this repository.
 
 The rules apply to the evaluated corpora: `elm`, `sm3`, `kduq_evaluated`, `chuq_evaluated` and `test_evaluated`.
@@ -836,7 +836,7 @@ paper II." Paper II is Phys. Rev. C 21, 844 (1980), which was not consulted.
 The publications behind the `elm_light` records that rested on reader errors, supplied by Kyle on 2026-11-11 and read
 for their uncertainty statements (page numbers are PDF pages). Rules: `author_errors.PER_PAPER`, `COLUMNS`,
 `COLUMN_AUTHOR`, `COMMON`, `NORM`, `NORM_AY`; drops: `elm_light.READER_ONLY_DROPS`. Summary in
-[ELM_LIGHT_DATA.md](ELM_LIGHT_DATA.md), section 4.
+[papers.md](papers.md#elm-light-2026-11-11).
 
 ## O1242
 

@@ -1,9 +1,9 @@
 # Notes from EXFOR: the uncorrected corpus records against their EXFOR entries
 
-A summary of `exfor_crosscheck_generated.md`, which `scripts/exfor_crosscheck.py` (both deleted 12-12; in the git
-history) generated from the corpus records *as curated before the author-uncertainty corrections*
-([../docs/AUTHOR_UNCERTAINTIES.md](../docs/AUTHOR_UNCERTAINTIES.md)). It covers the 37 EXFOR entries of
-[INDEX.md](INDEX.md): every entry with at least one point resting only on a reader/digitisation uncertainty.
+A summary of `exfor_crosscheck_generated.md`, which a script, exfor_crosscheck.py (no longer in the
+repository) generated from the corpus records *as curated before the author-uncertainty corrections*
+([docs/METHODS.md](../docs/METHODS.md)). It covers the 37 EXFOR entries of
+[papers.md](papers.md): every entry with at least one point resting only on a reader/digitisation uncertainty.
 The corrections apply to the evaluated corpora only; the static KDUQ, CHUQ and Test keep the records described
 here.
 
@@ -13,7 +13,7 @@ entry's REFERENCE codes through Crossref instead.
 
 ## 1. Bibliography and DOIs
 
-- **All 31 entries whose REFERENCE code resolves to a DOI agree with [INDEX.md](INDEX.md).** Each DOI was accepted
+- **All 31 entries whose REFERENCE code resolves to a DOI agree with [papers.md](papers.md).** Each DOI was accepted
   only when the Crossref journal title, volume and first page matched the EXFOR code. APS DOIs were constructed and
   checked.
 - **No DOI from the REFERENCE code:**
