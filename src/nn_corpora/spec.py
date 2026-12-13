@@ -3,7 +3,7 @@
 A *tabulated* corpus is a list of EXFOR subentries and scattering energies, one CSV per sector
 (``spec/<corpus>_<sector>.csv``), registered in ``TABULATED``. KDUQ, CHUQ and Test are tabulated: their tables
 come from ``supplement_experimentalCorpora.pdf``, transcribed by ``scripts/extract_corpus_tables.py``. A new one
-is added as described in ``docs/ADDING_A_CORPUS.md``. The ELM corpus has no such table -- it is defined by a
+is added as described in ``docs/PIPELINE.md``. The ELM corpus has no such table -- it is defined by a
 query over a set of targets and an energy window -- so it is described here in code instead, mirroring the
 notebooks in ``~/elm/elm_data``.
 """
@@ -261,7 +261,7 @@ ELM_CORPORA = ("elm", "elm_light", "elm_test")
 
 
 # ---------------------------------------------------------------------------
-# ELM-light corpus (docs/ELM_LIGHT_DATA.md): even-even 12 <= A <= 40 except 40Ca (in ELM), deformed or not;
+# ELM-light corpus: even-even 12 <= A <= 40 except 40Ca (in ELM), deformed or not;
 # which of them a calibration uses is decided there, not here (Kyle, 2026-11-10). 36S and 36Ar are not curated: EXFOR
 # holds nothing usable for either (survey, 2026-11-10): none for 36S; for 36Ar only (p,p) excitation functions below
 # ~3.4 MeV (F0980, F1005) and sigma_tot below 6 keV (11570, 11573). 22Ne and 38Ar are not curated either (Kyle,

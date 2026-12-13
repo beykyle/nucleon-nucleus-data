@@ -8,7 +8,7 @@ compound elastic (``scripts/talys_compound.py``). Targets, natural-target mappin
 
 Origin: ``elm/elm_light/curate_light.py`` (2026-09-24), a curation for the old elm_light calibration that used this
 package as a library, 10-100 MeV, elastic and (p,n) only. Its manual drops and (p,n) exclusions are ported unchanged;
-the energy range, sectors and natural-target handling follow the ELM corpus. See docs/ELM_LIGHT_DATA.md.
+the energy range, sectors and natural-target handling follow the ELM corpus. Methods: docs/METHODS.md.
 
 Entry point: ``scripts/curate_elm_light.py``.
 """
@@ -189,12 +189,9 @@ MANUAL_RECORD_DROPS: dict[tuple[str, float], str] = {
 }
 
 #: (subentry, energy MeV) -> reason: records whose uncertainties rest, at some or all points, only on the EXFOR
-#: compilers' data-point reader (digitisation) error. ELM resolved such records paper by paper (docs/AUTHOR_UNCERTAINTIES.md);
-#: the light-target papers were not available, so these were dropped (Kyle, 2026-11-10). 2026-11-11: twelve papers
-#: (Kyle) restored O1242, O1367 and F0996 (author_errors.PER_PAPER) and confirmed the drops of O0486, F0471, O0480011/012
-#: and O0551 (no author error, or a duplicate; reasons below; Kyle: drop those without one). Restore a record by
-#: supplying its author uncertainty in author_errors.py and removing it here (docs/ELM_LIGHT_DATA.md section 4 lists the
-#: papers). Generated from author_errors.audit_record over the curated sectors, 2026-11-10.
+#: compilers' data-point reader (digitisation) error, with no author uncertainty found in the paper (or the paper
+#: unavailable), or a duplicate. Restore a record by supplying its author uncertainty in author_errors.py and removing
+#: it here. Generated from author_errors.audit_record over the curated sectors.
 #: Not here: D0498002 (Daehnick, 16O(p,p)), whose DATA-ERR is the authors' random uncertainty; the reader detector
 #: (x4text.READER) matched "angular readings" in its ERR-ANALYS text (data review, 2026-11-10).
 READER_ONLY_DROPS: dict[tuple[str, float], str] = {

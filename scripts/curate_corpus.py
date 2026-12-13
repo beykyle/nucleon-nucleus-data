@@ -18,7 +18,7 @@ Usage::
     source scripts/setup_exfor_db.sh 2025
     uv run python scripts/curate_corpus.py NAME [--sector SECTOR ...] [--allow-unresolved]
 
-See docs/ADDING_A_CORPUS.md.
+See docs/PIPELINE.md.
 """
 
 from __future__ import annotations

@@ -6,7 +6,7 @@
   (``decisions.drop_reason``), or is allowlisted here with a reason.
 - The static corpora (KDUQ, CHUQ, Test) reproduce the published corpora and carry no correction.
 
-See docs/AUTHOR_UNCERTAINTIES.md.
+See docs/METHODS.md.
 """
 
 from __future__ import annotations

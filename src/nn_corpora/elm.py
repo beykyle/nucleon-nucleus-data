@@ -157,8 +157,7 @@ POINT_FIXES: tuple[PointFix, ...] = (
     # O0393005: Greenlees et al., PRC 3, 1231 (1971), p + 64Ni at 9.69 MeV: EXFOR's 2.86E+02 mb/sr at 50.7 deg
     # (sigma/sigma_R 0.852 between 0.678 at 48.2 and 0.503 at 53.2 deg, ~15 sigma off the smooth trend) is read as a
     # transcription slip for 1.86E+02 (0.554, on the trend and on the 11.0/11.7/12.0 MeV sets at 0.55-0.56). Inferred,
-    # so its uncertainty is set to 10 % (UNCERTAINTY_PATCHES). PI decision 2026-12-01 (docs/ELM_CALIBRATION_DATA.md
-    # section 4). Index 14 is the raw row of 50.7 deg (no blank row precedes it).
+    # so its uncertainty is set to 10 % (UNCERTAINTY_PATCHES). Index 14 is the raw row of 50.7 deg (no blank row precedes it).
     PointFix("O0393", "dXS/dA", (64, 28), 0, 14, 186.0 / 286.0,
              "50.7 deg point corrected from 286 to 186 mb/sr (inferred transcription slip: sigma/sigma_R 0.852 between "
              "0.678 at 48.2 and 0.503 at 53.2 deg, ~15 sigma off the smooth trend; 186 gives 0.554, on the trend and "
@@ -198,7 +197,7 @@ class UncertaintyPatch:
 #: 0.14 mb/sr on 89.4 and 81.2 mb/sr (0.17 %), where the other 55 points carry 1.3-2.1 % (83 deg 1.9 %, 93 deg
 #: 1.8 %): a decimal slip for 1.5 and 1.4 mb/sr (1.7 %). Indices are rows of the raw subentry, which here still
 #: include the 85.5 deg row with no cross section (it is Ay's, removed later by elm_curate.drop_other_pointers_rows);
-#: values in b/sr, the units at this step. PI decision 2026-12-01 (docs/ELM_CALIBRATION_DATA.md section 4).
+#: values in b/sr, the units at this step.
 UNCERTAINTY_PATCHES: tuple[UncertaintyPatch, ...] = (
     UncertaintyPatch("10817007", "dXS/dA", 1, 7, 3.0e-4,
                      "single missing uncertainty supplied by interpolation from its "

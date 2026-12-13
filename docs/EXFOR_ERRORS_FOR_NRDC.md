@@ -1,16 +1,16 @@
 # EXFOR errors for the NRDC (collected from the stage-4 curation)
 
 This list goes to the NRDC through the coordinator. Each item is handled in nnd by a switch that has its reason.
-Nothing is patched silently. Older items are in `docs/ELM_INTEGRAL_CURATION_DESIGN.md` (rows N9, N11, X11).
+Nothing is patched silently.
 
 | subentry | error | source | nnd handling |
 |---|---|---|---|
 | T0108009 | **Energy.** EN is 134.7 MeV, but the Schwandt et al. paper (PRC 26, 55 (1982)) lists 120Sn(p,p) only at 104 MeV (abstract and figures; no 120Sn at 134.7 MeV). The 17 angles and values are identical to T0152006 (Kailas et al., PRC 29, 2075 (1984), EN 103.5 MeV, the paper's "104 MeV"). **Error typo:** the last point's DATA-ERR is 0.0073 mb/sr; T0152006 has 0.073. | Both papers (local collection), EXFOR T0108009 / T0152006 compared row by row (12-10); reviews F and G | Dropped (`decisions.EXFOR_ERRORS`). T0152006 is kept. |
-| O0287011–O0287017 | **Angle frame.** The angles are coded `ANG` (lab), but they are the CM images of the paper's 2.5° lab grid. The value frame is CM. | PRC 10, 307 ("2.5 deg steps between 15 and 167.5 deg (lab)"); `docs/labframe/frame_verdicts.tsv` | `kinematics.ANGLE_FRAME` / `VALUE_FRAME` (12-10; review F item 2 added 011, 013, 014, 015 and 017) |
-| O0325005 | The 19F values are for the teflon molecule. | design N9 | Excluded |
-| F1089011 | 18O `(P,NON),PAR` is inelastic scattering, not σ_R. | design N9 | Excluded |
-| 40617008 | The SAMPLE code is `(40-ZR-100,ENR=0.922)`, but the text gives Zr-94 at 92.2 %. | design N11 | `COMPOSITION_OVERRIDES` |
-| 13569018 | The SAMPLE abundances are 75.53 % / 54.4 %; the paper's Table II gives 72.53 % / 52.4 %. DATA-ERR is implausibly small. | design N11 | The composition comes from the thicknesses. |
+| O0287011–O0287017 | **Angle frame.** The angles are coded `ANG` (lab), but they are the CM images of the paper's 2.5° lab grid. The value frame is CM. | PRC 10, 307 ("2.5 deg steps between 15 and 167.5 deg (lab)"); `evidence/frame_verdicts.tsv` | `kinematics.ANGLE_FRAME` / `VALUE_FRAME` (12-10; review F item 2 added 011, 013, 014, 015 and 017) |
+| O0325005 | The 19F values are for the teflon molecule. | σ_R inventory check | Excluded |
+| F1089011 | 18O `(P,NON),PAR` is inelastic scattering, not σ_R. | σ_R inventory check | Excluded |
+| 40617008 | The SAMPLE code is `(40-ZR-100,ENR=0.922)`, but the text gives Zr-94 at 92.2 %. | EXFOR SAMPLE against the paper text | `COMPOSITION_OVERRIDES` |
+| 13569018 | The SAMPLE abundances are 75.53 % / 54.4 %; the paper's Table II gives 72.53 % / 52.4 %. DATA-ERR is implausibly small. | EXFOR SAMPLE against the paper text | The composition comes from the thicknesses. |
 
 ## Superseded subentries (STATUS SPSDD)
 

@@ -8,8 +8,8 @@ and the publication, and where the two disagree the publication wins.
 
 No data point may rest on EXFOR's data-point reader (digitisation) uncertainty alone: that is the compilers' estimate
 of how precisely they read a point off a published figure, not a measurement uncertainty. What each rule does, and the
-publication behind it, is documented in ``docs/AUTHOR_UNCERTAINTIES.md``; the quotes from the papers in
-``docs/AUTHOR_UNCERTAINTY_SOURCES.md``. Each part sits where it naturally fits (Kyle 12-12):
+publication behind it, is documented in ``docs/METHODS.md``; the quotes from the papers in
+``evidence/author_uncertainty_sources.md``. Each part sits where it naturally fits:
 
 1. Read (``read_rule``, ``read_errors``; applied by ``chain.stamp`` to the parsed data set, before any unit, frame
    or Rutherford conversion, and stored in the Read's ``errors`` argument so a replay repeats it). Which EXFOR error

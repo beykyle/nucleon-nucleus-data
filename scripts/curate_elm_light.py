@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Curate the ELM-light corpus (data/elm_light; docs/ELM_LIGHT_DATA.md).
+"""Curate the ELM-light corpus (data/elm_light; docs/PIPELINE.md).
 
 Sectors, as the ELM corpus (run by scripts/build.py --corpus elm_light):
 

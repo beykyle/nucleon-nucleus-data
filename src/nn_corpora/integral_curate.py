@@ -1,6 +1,6 @@
 """Curation of the ELM angle-integrated sectors from scratch: sigma_tot(n), sigma_R(p), sigma_R(p) in inverse kinematics.
 
-The ELM-notebook route (design ``docs/ELM_INTEGRAL_CURATION_DESIGN.md``): an EXFOR query over every ELM and ELM-light
+The ELM-notebook route (methods: ``docs/METHODS.md``): an EXFOR query over every ELM and ELM-light
 target and its natural element (and, for the inverse sector, every rare-isotope beam on hydrogen in
 ``decisions.INVERSE_ENTRIES``), then the judgements of :mod:`nn_corpora.decisions` applied in order, each one
 reported. The functions are re-exported by :mod:`nn_corpora.elm_curate`; ``scripts/build.py``

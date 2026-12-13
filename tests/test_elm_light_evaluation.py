@@ -27,7 +27,7 @@ def _records(direct=False):
 def test_target_spec():
     for A, Z in spec.ELM_LIGHT_TARGETS:
         assert 12 <= A <= 40 and A % 2 == 0 and Z % 2 == 0 and (A, Z) != (40, 20)
-    for gone in ((36, 16), (36, 18), (22, 10), (38, 18)):  # no usable data (docs/ELM_LIGHT_DATA.md)
+    for gone in ((36, 16), (36, 18), (22, 10), (38, 18)):  # no usable data
         assert gone not in spec.ELM_LIGHT_TARGETS
     for (A, Z), ex in spec.ELM_LIGHT_EX_IAS.items():
         assert (A, Z) in spec.ELM_LIGHT_TARGETS and A - Z > Z and 0.0 <= ex < 5.0
