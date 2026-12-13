@@ -79,10 +79,10 @@ def test_every_data_set_accounted_for(corpus, docs):
         section = doc["sectors"].get(sector_dir.name)
         assert section is not None, f"{corpus}/{sector_dir.name}: no section in excluded.json"
         assert section["written"] == on_disk, (corpus, sector_dir.name, section["written"], on_disk)
-        assert section["excluded_count"] == len(section["excluded"])
+        assert section["excluded_count"] == exclusions.n_excluded(section)
         assert exclusions.balance(section) == 0, (
             f"{corpus}/{sector_dir.name}: read {section['read']} != written {section['written']} + excluded "
-            f"{len(section['excluded'])} + combined {section.get('combined', 0)} + routed out "
+            f"{exclusions.n_excluded(section)} + combined {section.get('combined', 0)} + routed out "
             f"{section.get('routed_out', 0)} - routed in {section.get('routed_in', 0)}")
 
 
@@ -99,7 +99,8 @@ def test_entries_end_in_exclude(corpus, docs):
 
 @pytest.mark.parametrize("corpus", CORPORA)
 def test_no_data_set_left_out_twice(corpus, docs):
-    fields = ("subentry", "entry", "pointer", "target", "projectile", "quantity", "type", "energy", "ex_energy")
+    fields = ("subentry", "entry", "pointer", "target", "projectile", "quantity", "type", "energy", "energies",
+              "ex_energy")
     for sector, section in docs[corpus]["sectors"].items():
         ids = Counter(tuple(json.dumps(e.get(f)) for f in fields) for e in section["excluded"])
         twice = [k for k, n in ids.items() if n > 1]
@@ -132,7 +133,8 @@ def _seen(corpora) -> tuple[set, set]:
     for corpus in corpora:
         for e in exclusions.load(corpus, DATA)["sectors"].values():
             for x in e["excluded"]:
-                add(x.get("subentry"), x.get("entry"), x.get("energy"))
+                for energy in x.get("energies") or [x.get("energy")]:
+                    add(x.get("subentry"), x.get("entry"), energy)
         for f in (DATA / corpus).glob("*/*.json"):
             for r in json.loads(f.read_text()):
                 add(r.get("subentry"), r.get("entry"), r.get("energy"))

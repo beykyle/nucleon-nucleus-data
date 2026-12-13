@@ -1,7 +1,8 @@
 """Data sets a build reads but does not write: ``data/<corpus>/excluded.json``.
 
 Every data set left out of a corpus is one entry: its identity (subentry, target, projectile, quantity, energy, as
-far as they are known when it is left out) and a ``chain`` that ends in an ``exclude`` step (``chain.Exclude``: the
+far as they are known when it is left out; the data sets of one EXFOR subentry left out at many energies by one
+rule are one entry with ``energies`` and ``count``) and a ``chain`` that ends in an ``exclude`` step (``chain.Exclude``: the
 stage, the reason, and the decision table and key that hold the decision, if any). Where the data set was read, the
 chain starts with its ``read`` and carries the steps applied before it was left out, so ``scripts/trace.py`` and the
 generated DECISIONS views read an exclusion as they read a record.
@@ -145,6 +146,60 @@ def load(corpus: str, data_dir: Path) -> dict:
     return json.loads(f.read_text()) if f.exists() else {"corpus": corpus, "sectors": {}}
 
 
+def group(entries: list[dict]) -> list[dict]:
+    """Entries that differ only in the incident energy (the angular distributions of one EXFOR data set at many
+    energies, left out by one rule with one reason) as one entry: ``energies`` (sorted) and ``count`` in place of
+    ``energy``, and the read step without its ``E``. A single entry is kept as it is."""
+    groups: dict[str, list[dict]] = {}
+    for e in entries:
+        ch = e["chain"]
+        args = (ch[0].get("args") or {}) if ch and ch[0].get("op") == "read" else {}
+        if "energy" not in e or "E" not in args or e.get("count"):
+            groups[json.dumps(e, sort_keys=True)] = [e]
+            continue
+        head = {**ch[0], "args": {k: v for k, v in args.items() if k != "E"}}
+        ident = {k: v for k, v in e.items() if k not in ("chain", "energy")}
+        groups.setdefault(json.dumps([ident, head, ch[1:]], sort_keys=True), []).append(e)
+    out = []
+    for members in groups.values():
+        if len(members) == 1:
+            out.append(members[0])
+            continue
+        e = members[0]
+        ch = e["chain"]
+        head = {**ch[0], "args": {k: v for k, v in ch[0]["args"].items() if k != "E"}}
+        ident = {k: v for k, v in e.items() if k not in ("chain", "energy")}
+        out.append({**ident, "energies": sorted(m["energy"] for m in members), "count": len(members),
+                    "chain": [head, *ch[1:]]})
+    return out
+
+
+def n_excluded(section: dict) -> int:
+    """The data sets a section leaves out (a grouped entry counts its ``count``)."""
+    return sum(int(e.get("count", 1)) for e in section["excluded"])
+
+
+def _dumps(doc: dict) -> str:
+    """The file: one excluded entry a line, so a change to one data set is a one-line diff."""
+    lines = ["{", f' "corpus": {json.dumps(doc["corpus"])},', ' "sectors": {']
+    sectors = list(doc["sectors"].items())
+    for i, (name, sec) in enumerate(sectors):
+        head = {k: v for k, v in sec.items() if k != "excluded"}
+        lines.append(f"  {json.dumps(name)}: {{")
+        lines += [f"   {json.dumps(k)}: {json.dumps(v)}," for k, v in head.items()]
+        items = sec["excluded"]
+        if not items:
+            lines.append('   "excluded": []')
+        else:
+            lines.append('   "excluded": [')
+            lines += [f"    {json.dumps(e, ensure_ascii=False)}{',' if j < len(items) - 1 else ''}"
+                      for j, e in enumerate(items)]
+            lines.append("   ]")
+        lines.append("  }" + ("," if i < len(sectors) - 1 else ""))
+    lines += [" }", "}"]
+    return "\n".join(lines) + "\n"
+
+
 def flush(corpus: str, sector: str, written: int, data_dir: Path) -> Path:
     """Write the ledger of ``corpus``/``sector`` into ``data/<corpus>/excluded.json`` (the other sectors' sections are
     kept) and clear it. A sector its builder kept no ledger for is recorded as written = read (a copy)."""
@@ -153,20 +208,22 @@ def flush(corpus: str, sector: str, written: int, data_dir: Path) -> Path:
         s = {**{k: 0 for k in COUNTS}, "read": int(written), "excluded": []}
     doc = load(corpus, data_dir)
     order = ("subentry", "entry", "target", "projectile", "quantity", "type", "energy", "ex_energy")
-    entries = sorted(s["excluded"], key=lambda e: tuple(str(e.get(k, "")) for k in order) + (
+    entries = sorted(group(s["excluded"]), key=lambda e: tuple(str(e.get(k, "")) for k in order) + (
         str(e["chain"][-1].get("reason", "")),))
-    doc["sectors"][sector] = {"read": s["read"], "written": int(written), "excluded_count": len(entries),
-                              **{k: s[k] for k in COUNTS[1:] if s[k]}, "excluded": entries}
+    section = {"read": s["read"], "written": int(written), "excluded_count": 0,
+               **{k: s[k] for k in COUNTS[1:] if s[k]}, "excluded": entries}
+    section["excluded_count"] = n_excluded(section)
+    doc["sectors"][sector] = section
     doc["sectors"] = dict(sorted(doc["sectors"].items()))
     f = path(corpus, data_dir)
     f.parent.mkdir(parents=True, exist_ok=True)
-    f.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
+    f.write_text(_dumps(doc))
     return f
 
 
 def balance(section: dict) -> int:
     """read - (written + excluded + combined + routed_out - routed_in): 0 when every data set read is accounted for."""
-    return section["read"] - (section["written"] + len(section["excluded"]) + section.get("combined", 0)
+    return section["read"] - (section["written"] + n_excluded(section) + section.get("combined", 0)
                               + section.get("routed_out", 0) - section.get("routed_in", 0))
 
 
