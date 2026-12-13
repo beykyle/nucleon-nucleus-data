@@ -56,6 +56,12 @@ jobs:
       - name: Test
         run: uv run pytest tests/ -q -m "not slow"
 
+      # The generated views and the known-missing allowlist are read off data/: regenerate and fail on a difference
+      - name: Generated views are up to date
+        run: |
+          uv run python scripts/decision_views.py --check
+          uv run python scripts/refresh_known_missing.py --check
+
       - name: Check the corpus tables still parse from the supplement (local copy only)
         run: |
           if [ ! -f supplement_experimentalCorpora.pdf ]; then
