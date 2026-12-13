@@ -7,7 +7,7 @@
 #SBATCH --mem=12G
 #SBATCH -o logs/kd03_%A_%a.out
 # KD03 cache of the review figures, one task per array index (scripts/kd03_cache.py --list gives the count). Submit
-# from a directory with a logs/ subdirectory, with X43I_DATAPATH (and NN_REVIEW_CACHE, optionally) exported:
+# from a directory with a logs/ subdirectory, with NN_X4DB (and NN_REVIEW_CACHE, optionally) exported:
 #   env -u LD_LIBRARY_PATH sbatch --array=0-N%40 scripts/kd03_cache.slurm WORKTREE
 ulimit -c 0
 WT=${1:?worktree}

@@ -1,12 +1,12 @@
 #!/bin/bash
 # Run python in the review environment (scripts/review_env.sh) with the EXFOR database the build used.
-#   X43I_DATAPATH=... scripts/review_py.sh -m nn_corpora.review.trace O0393005
-# X43I_DATAPATH must be set (scripts/setup_exfor_db.sh): trace replays read EXFOR, and x4i3 must not fall back to
-# another database. Optional: REVIEW_ENV (the environment, default .venv-review), NN_REVIEW_CACHE (KD03 cache,
-# default build/review/kd03_cache), NN_TALYS_DIR.
+#   NN_X4DB=<the build's X43I_DATAPATH> scripts/review_py.sh -m nn_corpora.review.trace O0393005
+# NN_X4DB is required and becomes X43I_DATAPATH: trace replays read EXFOR, and an X43I_DATAPATH inherited from a
+# login profile (slurm jobs run login shells) can name another database, where some index rows have no data set.
+# Optional: REVIEW_ENV (the environment, default .venv-review), NN_REVIEW_CACHE (KD03 cache, default
+# build/review/kd03_cache), NN_TALYS_DIR.
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
-: "${X43I_DATAPATH:?export X43I_DATAPATH (the EXFOR database of the build) first}"
-export X43I_DATAPATH
+export X43I_DATAPATH="${NN_X4DB:?set NN_X4DB to the EXFOR database the data were built with}"
 export NN_REVIEW_CACHE=${NN_REVIEW_CACHE:-$ROOT/build/review/kd03_cache}
 export PYTHONPATH=$ROOT/src${PYTHONPATH:+:$PYTHONPATH}
 export MPLBACKEND=${MPLBACKEND:-Agg} PYTHONDONTWRITEBYTECODE=1

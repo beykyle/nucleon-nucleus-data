@@ -159,7 +159,7 @@ def test_review_tools_are_documented():
     review = ROOT / "src" / "nn_corpora" / "review"
     missing = [f"nn_corpora.review.{p.stem}" for p in sorted(review.glob("*.py"))
                if p.stem != "__init__" and f"nn_corpora.review.{p.stem}" not in text]
-    missing += [n for n in ("nn_corpora.averaging", "NN_DOSSIER_OUT", "NN_REVIEW_CACHE", "X43I_DATAPATH",
+    missing += [n for n in ("nn_corpora.averaging", "NN_DOSSIER_OUT", "NN_REVIEW_CACHE", "NN_X4DB",
                             "docs/curation/review_log.md", "notebooks/review/") if n not in text and
                 n.replace("docs/", "") not in text]
     assert not missing, f"review tooling not in docs/PIPELINE.md: {missing}"

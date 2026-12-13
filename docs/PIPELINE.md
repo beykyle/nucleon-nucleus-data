@@ -109,9 +109,10 @@ root, logs to `logs/`).
 
 The KD03 environment: `scripts/review_env.sh [ENV]` builds a venv (default `.venv-review`) with the `review` extra and
 jitr and rxmc at elm_predict's pinned revisions (rxmc is not on PyPI, so they are not in the extra; the core never
-imports them). `scripts/review_py.sh` runs that environment's python (`REVIEW_ENV`) and refuses to start without
-`X43I_DATAPATH`, so a trace replays from the build's EXFOR database and no other. Without jitr and rxmc everything but
-the KD03 curves works.
+imports them). `scripts/review_py.sh` runs that environment's python (`REVIEW_ENV`) with `X43I_DATAPATH` set from
+`NN_X4DB`, which it requires: a trace replays from the build's EXFOR database and no other (an `X43I_DATAPATH` from a
+login profile, which slurm jobs inherit, may name an older database whose index has rows without data sets). Without
+jitr and rxmc everything but the KD03 curves works.
 
 ## Coverage of the tabulated corpora
 
