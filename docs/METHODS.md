@@ -465,10 +465,12 @@ left out as a band (`drop`, kind `band`; `EXCLUDED_BANDS_MEV`). These light-targ
 file too.
 
 Records carry the limits in `regions` (`low_energy_limit_MeV`, `smooth_min_MeV`, `limit_reason`, `limit_details`).
-Neutron elastic angular records of the ELM family below their target's E_low (a natural target uses the natural
-element's) are kept with curation status "excluded" (`elm_evaluation.below_e_low`): there the averaging cannot reduce
-the resonance structure to 5 %, the region includes resolved resonances, and TALYS's energy-averaged compound elastic
-does not hold.
+Neutron elastic angular records of the ELM family below their target's E_low, or inside one of its σ_tot resonance
+bands (`EXCLUDED_BANDS_MEV`: 12C and natC at 2.08–4.5 MeV, lower end included), are kept with curation status
+"excluded" (`elm_evaluation.neutron_elastic_exclusion`; a natural target uses the natural element's limit and band):
+there the averaging cannot reduce the resonance structure to 5 %, the region includes resolved resonances, and
+TALYS's energy-averaged compound elastic does not hold. 12C's smooth potential scattering below 2.08 MeV stays in use,
+as its σ_tot does.
 
 ## Fluctuations
 

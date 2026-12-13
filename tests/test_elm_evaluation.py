@@ -214,18 +214,39 @@ def test_neutron_elastic_below_e_low_excluded():
     e, _ = ic.e_low((208, 82))
     p = {"EXFORAccessionNumber": "X0000002", "projectile": "neutron", "energy": e / 2,
          "data": {"x": [10.0, 20.0], "y": [1.0, 0.5], "y_err": [0.1, 0.05]}}
-    why = elm_evaluation.below_e_low(p, "elastic_diff_xs_direct", (208, 82))
+    why = elm_evaluation.neutron_elastic_exclusion(p, "elastic_diff_xs_direct", (208, 82))
     assert f"E_low = {e:g} MeV" in why and "I(E) = max(0.05E, 5D(E))" in why
-    assert elm_evaluation.below_e_low({**p, "energy": e}, "elastic_diff_xs", (208, 82)) is None
-    assert elm_evaluation.below_e_low({**p, "projectile": "proton"}, "elastic_diff_xs", (208, 82)) is None
+    assert elm_evaluation.neutron_elastic_exclusion({**p, "energy": e}, "elastic_diff_xs", (208, 82)) is None
+    assert elm_evaluation.neutron_elastic_exclusion({**p, "projectile": "proton"}, "elastic_diff_xs", (208, 82)) is None
     q = elm_evaluation.evaluate(copy.deepcopy(p), "elastic_diff_xs", (208, 82))
     assert q["selection"] == {"default_use": False, "reasons": [why], "flags": []}
 
 
+def test_neutron_elastic_in_resonance_band_excluded():
+    """Kyle 12-12: a neutron elastic record inside its target's sigma_tot resonance band (12C, natC: 2.08-4.5 MeV) is
+    excluded with the band's reason; below the band (smooth potential scattering) and at its top it is not."""
+    from nn_corpora import decisions
+
+    lo, hi, bwhy = decisions.EXCLUDED_BANDS_MEV[(12, 6)]
+    p = {"EXFORAccessionNumber": "X0000002", "projectile": "neutron", "energy": 3.0,
+         "data": {"x": [10.0, 20.0], "y": [1.0, 0.5], "y_err": [0.1, 0.05]}}
+    why = elm_evaluation.neutron_elastic_exclusion(p, "elastic_diff_xs", (12, 6))
+    assert f"band {lo:g}-{hi:g} MeV" in why and bwhy in why
+    assert elm_evaluation.neutron_elastic_exclusion({**p, "energy": lo}, "elastic_diff_xs_direct", (12, 6)) == why
+    nat = {**p, "natural_target": True}
+    assert elm_evaluation.neutron_elastic_exclusion(nat, "elastic_diff_xs", (12, 6)) == why
+    for e in (1.5, lo - 1e-3, hi):
+        assert elm_evaluation.neutron_elastic_exclusion({**p, "energy": e}, "elastic_diff_xs", (12, 6)) is None, e
+    assert elm_evaluation.neutron_elastic_exclusion({**p, "projectile": "proton"}, "elastic_diff_xs", (12, 6)) is None
+    from test_reason_hygiene import offending
+
+    assert offending(why) is None
+
+
 @pytest.mark.parametrize("corpus", ["elm", "elm_light"])
 def test_e_low_status_in_data(corpus):
-    """Every neutron elastic record (and its _direct copy) below E_low carries the exclusion; E_low is sigma_tot's
-    default-use limit wherever the target has sigma_tot records."""
+    """Every neutron elastic record (and its _direct copy) below E_low or inside a sigma_tot resonance band carries
+    the exclusion; E_low is sigma_tot's default-use limit wherever the target has sigma_tot records."""
     from nn_corpora import integral_curate as ic, serialize
 
     root = spec.DATA_DIR / corpus
@@ -246,7 +267,7 @@ def test_e_low_status_in_data(corpus):
                 e, _ = ic.e_low(t)
                 if t in used_from:
                     assert e == pytest.approx(used_from[t]), t
-                why = elm_evaluation.below_e_low(rec, sector, t)
+                why = elm_evaluation.neutron_elastic_exclusion(rec, sector, t)
                 if why:
                     n += 1
                     assert rec["curation"]["status"] == "excluded" and why in rec["curation"]["reasons"], path

@@ -11,9 +11,10 @@ calibration reading ``data/elm`` uses exactly this data:
    they cross zero, so a relative floor is meaningless there. The floor is an ErrorFloor step of the record's chain
    (``chain.pre_floor_errors`` gives the errors before it), so a derived corpus that must stay faithful to the
    published errors (sm3) can undo it (``revert``).
-3. Neutron elastic in the fluctuation region (Kyle 12-12, ``below_e_low``): an angular record of neutron elastic
-   scattering below its target's sigma_tot E_low (``integral_curate.e_low``, the one source) gets curation status
-   "excluded" with the reason; it stays in the corpus.
+3. Neutron elastic where the target's sigma_tot is not used (Kyle 12-12, ``neutron_elastic_exclusion``): an angular
+   record of neutron elastic scattering below its target's sigma_tot E_low (``integral_curate.e_low``, the one
+   source), or inside one of its sigma_tot resonance bands (``decisions.EXCLUDED_BANDS_MEV``: 12C and natC
+   2.08-4.5 MeV), gets curation status "excluded" with the reason; it stays in the corpus.
 4. Point-level choices for single records, applied before the floor: points removed (``EXCLUDED_POINTS``) and an
    added per-point error allowance, in quadrature, over an angle range (``ADDED_ERRORS``), for a systematic the
    published errors do not carry (``chain.errors_before_added_error`` gives the errors before it). ``revert`` does not undo these (they are calibration choices about the data, not the floor).
@@ -94,25 +95,37 @@ BELOW_E_LOW = ("excluded: neutron elastic below the target's sigma_tot E_low = {
                "the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; "
                "this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not "
                "hold there")
+#: Kyle 12-12: why a neutron elastic record inside a sigma_tot resonance band is excluded ({lo}-{hi}: the band, {why}:
+#: the band's own reason)
+IN_RESONANCE_BAND = ("excluded: neutron elastic inside the target's sigma_tot resonance band {lo:g}-{hi:g} MeV, where "
+                     "sigma_tot is left out as well ({why}); TALYS's energy-averaged compound elastic does not hold "
+                     "there")
 
 
-def below_e_low(payload: dict, sector: str, target: tuple[int, int]) -> str | None:
-    """Why a neutron elastic angular record (elastic_diff_xs and its _direct copy) is below its target's sigma_tot
-    E_low, or None. A natural target uses the natural element's E_low, as its sigma_tot does."""
+def neutron_elastic_exclusion(payload: dict, sector: str, target: tuple[int, int]) -> str | None:
+    """Why a neutron elastic angular record (elastic_diff_xs and its _direct copy) lies where its target's sigma_tot
+    is not used, or None: below the sigma_tot E_low (``integral_curate.e_low``), or inside a sigma_tot resonance band
+    (``decisions.EXCLUDED_BANDS_MEV``, lo <= E < hi as for the sigma_tot points). A natural target uses the natural
+    element's E_low and band, as its sigma_tot does."""
     if sector.removesuffix("_direct") != "elastic_diff_xs" or payload.get("projectile") != "neutron":
         return None
+    from . import decisions
     from .integral_curate import e_low
 
     t = (0, target[1]) if payload.get("natural_target") else tuple(target)
+    energy = float(payload["energy"])
     e, src = e_low(t)
-    if float(payload["energy"]) >= e:
-        return None
-    return BELOW_E_LOW.format(e=e, src=src)
+    if energy < e:
+        return BELOW_E_LOW.format(e=e, src=src)
+    band = decisions.EXCLUDED_BANDS_MEV.get(t)
+    if band is not None and band[0] <= energy < band[1]:
+        return IN_RESONANCE_BAND.format(lo=band[0], hi=band[1], why=band[2])
+    return None
 
 
-def _exclude_below_e_low(payload: dict, sector: str, target: tuple[int, int]) -> None:
+def _exclude_neutron_elastic(payload: dict, sector: str, target: tuple[int, int]) -> None:
     """Curation status "excluded" (selection.default_use False) with the reason, added to any the record has."""
-    why = below_e_low(payload, sector, target)
+    why = neutron_elastic_exclusion(payload, sector, target)
     if why is None:
         return
     sel = payload.get("selection") or {}
@@ -126,7 +139,7 @@ def evaluate(payload: dict, sector: str, target: tuple[int, int]) -> dict | None
     """The evaluated payload, or None if the record is excluded."""
     if excluded_record(payload):
         return None
-    _exclude_below_e_low(payload, sector, target)
+    _exclude_neutron_elastic(payload, sector, target)
     if MARK in (payload.get("evaluations") or []):  # evaluated already: never twice
         return payload
     _exclude_points(payload)

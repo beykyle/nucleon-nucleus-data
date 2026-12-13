@@ -1367,7 +1367,7 @@ def e_low(target: tuple[int, int]) -> tuple[float, str]:
     the smooth region where the table has no usable average), else the computed limit (the level-spacing criterion
     5 D0 / 0.05 from RIPL-3 D0, or the top of the ENDF/B-VIII.1 resolved range if lower; the manual and
     smooth-potential rules). A natural target (0, Z) uses its own row of the table, else its most abundant isotope.
-    The neutron elastic records below it are excluded (``elm_evaluation.below_e_low``, Kyle 12-12)."""
+    The neutron elastic records below it are excluded (``elm_evaluation.neutron_elastic_exclusion``, Kyle 12-12)."""
     cut, why, det = low_energy_limit(target, [])
     if "default_use_from_MeV" in det:
         e = det["default_use_from_MeV"]
