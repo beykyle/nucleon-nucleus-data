@@ -402,8 +402,14 @@ def spacing_of(Z, A, compute=True):
     return _SPACINGS[(Z, A)]
 
 
+#: the D(E) fallbacks taken since the last ``WARNINGS.clear()`` (the dossier prints them under its sigma_tot figures)
+WARNINGS: list[str] = []
+
+
 def width_for(ws, compute=True):
-    """(I(E), note): max(0.05E, 5 D_mix(E)); 0.05E (noted) where D cannot be computed."""
+    """(I(E), note): max(0.05E, 5 D_mix(E)). A missing TALYS structure tree raises (``averaging.talys_structure``);
+    where D cannot be computed for a nuclide (no KD03 transmission: no cache and ``compute`` off, or no jitr; no
+    structure data for it) the width falls back to 0.05E with a WARNING note, also appended to ``WARNINGS``."""
     from .. import averaging as AV
 
     try:
@@ -412,8 +418,13 @@ def width_for(ws, compute=True):
             raise LookupError("no KD03 transmission")
         D = sum(f * f * s.D for (a, z, f), s in zip(ws, sps))
         return AV.width(AV.F, AV.K, (kd03.E_T, D)), ""
+    except FileNotFoundError:
+        raise
     except Exception as exc:  # noqa: BLE001
-        return AV.width(AV.F, AV.K, None), f"D(E) unavailable ({type(exc).__name__}): I = 0.05E"
+        note = (f"WARNING: D(E) unavailable for {', '.join(f'Z={z} A={a}' for a, z, _ in ws)} "
+                f"({type(exc).__name__}: {str(exc)[:80]}): I = 0.05E")
+        WARNINGS.append(note)
+        return AV.width(AV.F, AV.K, None), note
 
 
 def _set_arrays(rec, emax=None):
@@ -524,8 +535,11 @@ def sigma_tot_figure(rec: dict, stem: str, colour, tf: TargetFluct | None = None
         note.append(av["I_note"])
     if tf is not None and tf.note:
         note.append("fluctuation: " + tf.note)
-    ax.set_title(f"{corpus}: σ_tot(n) on {stem_label(stem)}, {set_label(rec)} ({st}); averages I(E) = max(0.05E, 5D), "
-                 f"kernel truncated at 3I, edge-trimmed", fontsize=10)
+    title = (f"{corpus}: σ_tot(n) on {stem_label(stem)}, {set_label(rec)} ({st}); averages I(E) = max(0.05E, 5D), "
+             f"kernel truncated at 3I, edge-trimmed")
+    warn = [n for n in note if "WARNING" in n]
+    ax.set_title(title + ("\n" + textwrap.shorten("; ".join(warn), 200) if warn else ""), fontsize=10,
+                 color="C3" if warn else "k")
     if note:
         ax.text(0.01, 0.02, "; ".join(note), transform=ax.transAxes, fontsize=8, color="0.3")
     ax.legend(fontsize=7, loc="upper left", bbox_to_anchor=(1.005, 1.0), frameon=False)

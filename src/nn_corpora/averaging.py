@@ -264,7 +264,14 @@ MN_EXCESS = 8.0713181  # MeV
 
 
 def talys_structure() -> Path:
-    return Path(os.environ.get("NN_TALYS_DIR", REPO / "external" / "talys")) / "structure"
+    """TALYS's structure/ data (masses, levels, level densities) for D(E): ``$NN_TALYS_DIR/structure``, else
+    ``external/talys/structure``. Raises FileNotFoundError when neither is there, so a missing TALYS tree is never
+    mistaken for "no D(E)" (the averages would silently fall back to I = 0.05 E)."""
+    base = Path(os.environ.get("NN_TALYS_DIR", REPO / "external" / "talys")) / "structure"
+    if not (base / "masses").is_dir():
+        raise FileNotFoundError(f"TALYS structure data not found at {base}: set NN_TALYS_DIR to a TALYS tree "
+                                "(or check out the external/talys submodule); D(E) needs it")
+    return base
 
 
 def _sym(Z: int) -> str:

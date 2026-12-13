@@ -218,6 +218,7 @@ class System:
             "binned + 1 sd) of the target's pooled estimate (KD03 template).")
         if not recs:
             return
+        P.WARNINGS.clear()
         tf = P.target_fluct(recs, compute=self.compute_kd)
         if tf.law:
             _md(f"Fluctuation law of the target: fluct² = {tf.law['a']:.3g} E^-{tf.law['b']:.2f} + "
@@ -228,6 +229,9 @@ class System:
             fig = P.sigma_tot_figure(r, self.stem, self.palette.of(r), tf, self.corpus, compute=self.compute_kd)
             plt.show()
             plt.close(fig)
+        if P.WARNINGS:
+            _md("**WARNING: D(E) could not be computed; these averages use I = 0.05E** (" + str(len(P.WARNINGS))
+                + " times): " + "; ".join(sorted(set(P.WARNINGS))))
 
     # ----------------------------------------------------------------------------------------------------------------
     def traces(self, max_figures: int = MAX_TRACE_FIGURES):

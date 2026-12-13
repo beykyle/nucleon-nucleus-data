@@ -208,6 +208,37 @@ def test_tooling_does_not_write_data():
     json.loads((DATA / "elm" / "manifest.json").read_text())
 
 
+def test_missing_talys_structure_raises(tmp_path, monkeypatch):
+    """No silent I = 0.05E: without TALYS structure data D(E) raises, in averaging and in the review width."""
+    from nn_corpora import averaging as AV
+
+    monkeypatch.setenv("NN_TALYS_DIR", str(tmp_path))
+    with pytest.raises(FileNotFoundError, match="NN_TALYS_DIR"):
+        AV.talys_structure()
+
+    def no_talys(z, a, compute=True):
+        return AV.talys_structure()
+
+    monkeypatch.setattr(P, "spacing_of", no_talys)
+    with pytest.raises(FileNotFoundError):
+        P.width_for([(208, 82, 1.0)])
+
+
+def test_d_fallback_is_a_visible_warning(monkeypatch):
+    """Where D(E) cannot be computed for a nuclide (no KD03 transmission) the width is 0.05E, and the note says
+    WARNING: the dossier prints it and the sigma_tot figure puts it in its title."""
+    monkeypatch.setattr(P, "spacing_of", lambda z, a, compute=True: None)
+    P.WARNINGS.clear()
+    I, note = P.width_for([(208, 82, 1.0)])
+    assert note.startswith("WARNING: D(E) unavailable") and P.WARNINGS == [note]
+    assert np.isclose(I(np.array([10.0]))[0], 0.5)
+    rec = max(R.system_records("elm", "Pb_208", DATA)["neutron_total"], key=lambda r: len(r["data"]["x"]))
+    fig = P.sigma_tot_figure(rec, "Pb_208", "C0", None, "elm", compute=False)
+    assert "WARNING" in fig.axes[0].get_title()
+    plt.close(fig)
+    P.WARNINGS.clear()
+
+
 def test_dense_energies_cap_the_slot():
     recs = [_rec(1.0 + 0.01 * i, f"X{i:04d}002") for i in range(20)]
     slots = P.energy_slots(recs)
