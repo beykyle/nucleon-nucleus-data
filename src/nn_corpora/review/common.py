@@ -86,6 +86,43 @@ def system_records(corpus: str, stem: str, data: Path = DATA) -> dict[str, list[
     return {p.parent.name: load(p) for p in corpus_files(corpus, data).get(stem, [])}
 
 
+_COMPOUND = re.compile(r"^([A-Z][A-Za-z]?)-(OXI|CMP|ALY)$")
+
+
+def excluded_stem(target: str) -> str:
+    """The file stem an ``excluded.json`` target belongs to: "Ca-40" and "Ca_40" -> "Ca_40"; a compound, oxide or
+    alloy sample of an element ("ZR-OXI") -> the natural element's stem ("Zr_0")."""
+    m = _COMPOUND.match(str(target))
+    if m:
+        return f"{m.group(1).title()}_0"
+    return str(target).replace("-", "_")
+
+
+def excluded_entries(corpus: str, stem: str | None = None, data: Path = DATA) -> list[dict]:
+    """Rows of ``data/<corpus>/excluded.json`` (of one system, if ``stem``): sector, data set, energy, and the stage,
+    decision table (``register`` / ``key``) and reason of the entry's ``exclude`` step."""
+    path = Path(data) / corpus / "excluded.json"
+    if not path.exists():
+        return []
+    rows = []
+    for sec, section in json.loads(path.read_text()).get("sectors", {}).items():
+        for e in section.get("excluded", []):
+            if stem is not None and excluded_stem(e.get("target", "")) != stem:
+                continue
+            step = (e.get("chain") or [{}])[-1]
+            if "energies" in e:
+                en = e["energies"]
+                energy = f"{min(en):g}-{max(en):g} ({e.get('count', len(en))} energies)"
+            else:
+                energy = "" if e.get("energy") is None else f"{e['energy']:g}"
+            sub = str(e.get("subentry") or e.get("entry") or "") + (f"#{e['pointer']}" if e.get("pointer") else "")
+            rows.append(dict(sector=sec, subentry=sub, target=e.get("target", ""), E_MeV=energy,
+                             stage=step.get("stage", "curate"),
+                             table=" ".join(filter(None, (step.get("register", ""), str(step.get("key", ""))))),
+                             reason=step.get("reason", "")))
+    return rows
+
+
 # --------------------------------------------------------------------------------------------------------------------
 # naming
 # --------------------------------------------------------------------------------------------------------------------

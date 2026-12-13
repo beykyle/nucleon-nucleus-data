@@ -1,11 +1,11 @@
 """System dossiers: one notebook per corpus and system (file stem), for Kyle's review one system at a time.
 
 ``scripts/make_dossiers.py`` writes ``notebooks/review/<corpus>/<stem>.ipynb`` (unexecuted; the executed notebooks and
-their HTML go to scratch, never into git). Each notebook calls the functions here:
+their HTML go to ``build/dossiers`` or ``NN_DOSSIER_OUT``, never into git). Each notebook calls the functions here:
 
 1. ``inventory``: every data set of the system's corpus files with its status (use / excluded / out-of-domain) and
-   reasons, and the record-level exclusions the build logs record (``docs/elm_integral/*_log.json``) and, for the
-   angular sectors, the code tables of whole-entry / subentry exclusions that name one of the system's EXFOR entries;
+   reasons, and the data sets the build read but left out of the corpus for this system (``data/<corpus>/excluded.json``,
+   ``common.excluded_entries``), each with the reason and decision table of its ``exclude`` step;
 2. the curated plots (``plots``): differential per observable, integral per sector;
 3. evaluation tables: steps after conversion, removed points, uncertainty components beyond EXFOR, composition,
    normalisation and shape components, flags and core;
@@ -25,8 +25,6 @@ from . import common as R
 from . import plots as P
 from . import trace as T
 
-LOG_SECTORS = {"elm": ("neutron_total", "proton_reaction"), "elm_light": ("neutron_total", "proton_reaction"),
-               "elm_test": ("elm_test_neutron_total", "proton_reaction_inverse")}
 #: steps that the trace figures skip (every set has them; the tables list them)
 ROUTINE = ("error_floor", "add_model")
 MAX_TRACE_FIGURES = 40
@@ -100,56 +98,19 @@ class System:
                     reasons=("reasons", lambda s: " | ".join(sorted({x for x in s if x}))[:600])).reset_index()
         return out
 
-    def log_exclusions(self):
-        """Record-level exclusions in the build logs (integral sectors) naming this system."""
-        pd = _pd()
-        rows = []
-        subs = {R.set_key(r).split("#")[0] for v in self.records.values() for r in v}
-        for name in LOG_SECTORS.get(self.corpus, ()):
-            p = R.REPO / "docs" / "elm_integral" / f"{name}_log.json"
-            if not p.exists():
-                continue
-            log = json.loads(p.read_text())
-            for kind, items in log.items():
-                for it in items:
-                    if isinstance(it, list):
-                        if len(it) >= 2 and it[1] == self.stem:
-                            rows.append(dict(log=name, kind=kind, subentry=it[0], reason=" ".join(map(str, it[2:]))))
-                    else:
-                        s = str(it)
-                        if f"({self.stem})" in s or (kind == "repaired" and s.split(":")[0] in subs):
-                            rows.append(dict(log=name, kind=kind, subentry=s.split(" ")[0].rstrip(":"), reason=s))
-        return pd.DataFrame(rows)
-
-    def code_exclusions(self):
-        """Angular whole-entry / subentry / record exclusions in the code tables whose key names one of this system's
-        EXFOR entries (the angular build writes no log; an excluded entry with no record here is not found this way)."""
-        pd = _pd()
-        entries = {R.set_key(r)[:5] for v in self.records.values() for r in v}
-        rows = []
-        for mod, name, key, why in _code_tables(self.corpus):
-            k = key if isinstance(key, str) else str(key[0]) if isinstance(key, tuple) else str(key)
-            if isinstance(key, tuple) and key and isinstance(key[0], tuple):   # ((A, Z), entry)
-                if tuple(key[0]) != (self.A, self.Z):
-                    continue
-                k = str(key[1])
-            if k[:5] in entries:
-                rows.append(dict(table=f"{mod}.{name}", key=str(key), reason=str(why)[:400]))
-        return pd.DataFrame(rows)
+    def exclusions(self):
+        """The data sets left out of the corpus for this system (``data/<corpus>/excluded.json``)."""
+        return _pd().DataFrame(R.excluded_entries(self.corpus, self.stem))
 
     def inventory(self):
         _md("## 1. Inventory\n\nEvery data set in the system's corpus files (one row per set and status; per record "
             "below).")
         _show(self.inventory_summary())
-        le = self.log_exclusions()
-        _md(f"**Build-log entries for this system** ({len(le)}; screened / excluded / dropped sets are not written; "
-            "repaired and flagged ones are):")
-        if len(le):
-            _show(le)
-        ce = self.code_exclusions()
-        if len(ce):
-            _md(f"**Code-table exclusions naming this system's EXFOR entries** ({len(ce)}):")
-            _show(ce)
+        ex = self.exclusions()
+        _md(f"**Left out of the corpus** ({len(ex)} entries of `data/{self.corpus}/excluded.json`: data sets the build "
+            "read and did not write, with the stage, decision table and reason of their `exclude` step):")
+        if len(ex):
+            _show(ex)
         _md("Per record:")
         _show(self.inventory_table())
 
@@ -193,7 +154,7 @@ class System:
                         steps.append(dict(base, step=i, stage=s.stage, op=s.op, what=str(s), reason=s.reason[:300]))
                     if isinstance(s, (C.Drop, C.Window)) and s.removed:
                         drops.append(dict(base, step=i, stage=s.stage, op=s.op, removed=len(s.removed),
-                                          rule=getattr(s, "rule", "") or str(s), reason=s.reason[:300]))
+                                          what=str(s), reason=s.reason[:300]))
                     if isinstance(s, (C.ErrorAdd, C.ErrorSet, C.ErrorFloor, C.AddModel, C.Norm)) and \
                             s.stage in T.REVIEW_STAGES:
                         comps.append(dict(base, op=s.op, what=str(s), reason=s.reason[:200]))
@@ -300,32 +261,6 @@ class System:
             fig = T.figure(t)
             plt.show()
             plt.close(fig)
-
-
-@lru_cache(None)
-def _tables(corpus: str):
-    from .. import decisions, elm, elm_evaluation, elm_light
-
-    mods = [("elm", elm, ("EXCLUDED_NN", "EXCLUDED_PP_ABSOLUTE", "EXCLUDED_PP_RUTHERFORD", "EXCLUDED_PN",
-                          "SUBENTRY_DROPS")),
-            ("elm_evaluation", elm_evaluation, ("EXCLUDED_SUBENTRIES", "EXCLUDED_RECORDS")),
-            ("decisions", decisions, ("EXFOR_ERRORS",))]
-    if corpus == "elm_light":
-        mods.append(("elm_light", elm_light, ("EXCLUDED_AY", "EXCLUDED_PN_BY_TARGET", "MANUAL_DROPS",
-                                              "MANUAL_RECORD_DROPS", "READER_ONLY_DROPS", "LAB_FRAME_EXCLUDED")))
-    out = []
-    for mname, mod, names in mods:
-        for n in names:
-            t = getattr(mod, n, None)
-            if isinstance(t, dict):
-                out += [(mname, n, k, v) for k, v in t.items()]
-            elif isinstance(t, (set, frozenset, list, tuple)):
-                out += [(mname, n, k, "") for k in t]
-    return tuple(out)
-
-
-def _code_tables(corpus):
-    return _tables(corpus)
 
 
 # --------------------------------------------------------------------------------------------------------------------

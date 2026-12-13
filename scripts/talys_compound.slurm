@@ -6,9 +6,10 @@
 #SBATCH --time 4:00:00
 #SBATCH --mem 32G
 #SBATCH --job-name talys-ce
-#SBATCH --output /mnt/home/beyerkyl/talys_log/talys-%J.log
+#SBATCH --output logs/%x_%j.out
 
-# Compound-elastic TALYS runs (scripts/talys_compound.py run) on a compute node.
+# Compound-elastic TALYS runs (scripts/talys_compound.py run) on a compute node. Submit from the repository root
+# (the log goes to logs/, relative to it: mkdir -p logs first).
 #
 #   sbatch scripts/talys_compound.slurm                                   # kduq_evaluated, all CE sectors
 #   sbatch --export=ALL,SECTORS=neutron_elastic,TARGETS=Fe_0 scripts/talys_compound.slurm
@@ -17,7 +18,7 @@
 # sectors), TARGETS (optional file stems), NN_TALYS_DIR (optional: another TALYS build; default external/talys).
 # Afterwards, on the login node: talys_compound.py apply / copy, then scripts/build_manifests.py.
 
-repo=/mnt/ufs18/rs/reactiontheoryinitiative/nucleon_nucleus_data
+repo="${SLURM_SUBMIT_DIR:-$(pwd)}"
 cd "${repo}" || exit 1
 
 module purge

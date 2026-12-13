@@ -9,7 +9,7 @@ coefficients T_lj for the spacing D(E) of ``nn_corpora.averaging`` come from the
 (``observables.transmission_predictor``).
 
 jitr and rxmc are imported only when a curve is computed (the review extra, ``scripts/review_env.sh``). Curves are
-cached as .npz on scratch (``NN_REVIEW_CACHE``, default ``/mnt/gs21/scratch/beyerkyl/chain/review/kd03_cache``), keyed
+cached as .npz (``NN_REVIEW_CACHE``, default ``build/review/kd03_cache`` in the repository), keyed
 by observable, projectile, target, energy and grid; ``get_*(..., compute=False)`` reads the cache only and returns None
 when a curve is missing (the plots then draw no KD03).
 
@@ -25,7 +25,7 @@ from pathlib import Path
 
 import numpy as np
 
-CACHE = Path(os.environ.get("NN_REVIEW_CACHE", "/mnt/gs21/scratch/beyerkyl/chain/review/kd03_cache"))
+CACHE = Path(os.environ.get("NN_REVIEW_CACHE", Path(__file__).resolve().parents[3] / "build" / "review" / "kd03_cache"))
 #: elm_predict's pins (env/pyproject.toml); part of the cache key
 JITR_REV = "c9308f55f40779eac33e21cd516f2fc5b0102a3f"
 VERSION = 2

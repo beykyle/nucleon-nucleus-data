@@ -38,6 +38,10 @@ uv run python scripts/check_chain.py --replay --inverse
 uv run pytest tests/ -q
 ```
 
+Build on one CPU type: numpy's transcendental functions can differ in the last bit between CPU types, and a value at
+a rounding tie then differs between builds. Build a data commit on the CPU type of the build it is compared with (a
+fixed slurm `--constraint`), so `scripts/diff_chain.py --numeric` compares like with like.
+
 `--corpus` takes the corpora in the order given; `--sector` limits `elm` / `elm_test` to some sectors. TALYS
 (`scripts/talys_compound.py build`, about 9 GB) is only needed for systems not already in `compound_elastic/`; point
 `NN_TALYS_DIR` at an existing build to reuse it.
@@ -86,6 +90,28 @@ section of `data/<corpus>/excluded.json` (`nn_corpora.exclusions`).
 | `tests/` | record schema and integrity, chains, exclusions, reason style, documentation coverage |
 
 Snapshots for calibrations: docs/SNAPSHOTS.md.
+
+Other scripts: `scripts/make_notebooks.py` writes the view notebooks (`notebooks/<corpus>/<sector>.ipynb`, committed
+unexecuted); `scripts/snapshot_register.py` dumps the decision tables as text, to show that a cleanup of them changes
+no value; `scripts/talys_compound.slurm` runs `talys_compound.py run` on a slurm node (submit from the repository
+root, logs to `logs/`).
+
+## Review tools
+
+`nn_corpora.review` reads the written data (and, for a trace, EXFOR); it never builds data.
+
+| tool | what |
+|---|---|
+| `nn_corpora.review.trace` | `python -m nn_corpora.review.trace KEY [--corpus elm] [--from canonical\|raw] [--plot DIR]`: a record's chain step by step from the canonical (converted) or raw EXFOR points, with the code location of each step and of the names its reason cites, and a figure of each step's changes; records with a `drop`, `window` or `combine` are replayed from EXFOR |
+| `nn_corpora.review.plots`, `nn_corpora.review.common` | figures of the curated data: differential per observable and energy slot, integral per sector, sector overviews, the σ_tot averaging per set (`nn_corpora.averaging`); fixed colours per data set |
+| `nn_corpora.review.dossier`, `scripts/make_dossiers.py` | one notebook per system (`notebooks/review/<corpus>/<stem>.ipynb`, committed unexecuted; `write`, `list`, `run`): inventory with the system's entries of `excluded.json`, plots, the evaluation steps, σ_tot averaging, traces. `scripts/dossiers.slurm` executes them as a slurm array into HTML (`NN_DOSSIER_OUT`, default `build/dossiers`; never committed). Verdicts: [docs/curation/review_log.md](curation/review_log.md) |
+| `nn_corpora.review.kd03`, `scripts/kd03_cache.py` | KD03 curves drawn behind the data (never a curation input), computed as elm_predict computes them; cached in `NN_REVIEW_CACHE` (default `build/review/kd03_cache`); `scripts/kd03_cache.slurm` fills the cache as a slurm array |
+
+The KD03 environment: `scripts/review_env.sh [ENV]` builds a venv (default `.venv-review`) with the `review` extra and
+jitr and rxmc at elm_predict's pinned revisions (rxmc is not on PyPI, so they are not in the extra; the core never
+imports them). `scripts/review_py.sh` runs that environment's python (`REVIEW_ENV`) and refuses to start without
+`X43I_DATAPATH`, so a trace replays from the build's EXFOR database and no other. Without jitr and rxmc everything but
+the KD03 curves works.
 
 ## Coverage of the tabulated corpora
 

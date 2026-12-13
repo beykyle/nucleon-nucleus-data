@@ -2,6 +2,7 @@
 jitr and rxmc at elm_predict's pins, scripts/review_env.sh; skipped elsewhere)."""
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 
@@ -13,9 +14,9 @@ pytest.importorskip("jitr")
 
 from nn_corpora.review import kd03  # noqa: E402
 
-ELM_PREDICT = Path("/mnt/ufs18/rs/reactiontheoryinitiative/elm/calibrations/elm_predict")
-DIAG_KD = Path("/mnt/home/beyerkyl/reaction_theory_initiative/elm/calibrations/diagnostics_s4/averaging/out/"
-               "kd03_fine.npz")
+#: the elm repository's calibrations/elm_predict and calibrations/diagnostics_s4/averaging (skipped when unset)
+ELM_PREDICT = Path(os.environ.get("ELM_PREDICT_DIR", "/nonexistent"))
+DIAG_KD = Path(os.environ.get("NN_AVERAGING_DIAG", "/nonexistent")) / "out" / "kd03_fine.npz"
 
 
 @pytest.fixture(scope="module")

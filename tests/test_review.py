@@ -37,7 +37,7 @@ def _synthetic():
     error_set, evaluate floor; the record holds the final points and the chain."""
     p = C.Points([10.0, 20.0, 30.0, 40.0], [2.0, 1.0, 0.5, 0.25], [0.2, 0.01, 0.05, 0.002], 0.05)
     ch = C.Chain()
-    p = ch.record(C.Scale(factor=1000.0, stage="convert", what="b -> mb"), p)
+    p = ch.record(C.Scale(factor=1000.0, stage="convert", units="b → mb"), p)
     p = ch.record(C.Scale(factor=0.5, idx=[1], reason="point fix"), p)
     p = ch.record(C.ErrorSet(idx=[2], values=40.0, before=[float(p.y_err[2])], reason="repair"), p)
     floor = 0.02 * np.abs(p.y)
@@ -79,7 +79,7 @@ def test_trace_skips_unchanged_and_code_locations():
 
 def test_trace_drop_without_exfor_is_partial():
     rec = _synthetic()
-    d = C.Drop(removed=[0], rule="test")
+    d = C.Drop(removed=[0], kind="point", reason="test")
     p = C.payload_points(rec)
     rec["chain"] = rec["chain"][:2] + [d.to_dict()] + rec["chain"][2:3]
     rec["data"]["x"], rec["data"]["y"], rec["data"]["y_err"] = p.x[1:].tolist(), p.y[1:].tolist(), p.y_err[1:].tolist()
@@ -150,6 +150,18 @@ def test_palette_fixed_and_distinct():
     assert len({str(c) for c in cols}) == 3
     assert pal.of(recs["elastic_diff_xs_direct"][0]) == cols[0]       # a set and its direct copy share a colour
     assert R.Palette(recs).of(recs["elastic_diff_xs"][1]) == cols[1]  # deterministic
+
+
+def test_excluded_entries_of_a_system():
+    """The dossier inventory reads data/<corpus>/excluded.json: every entry of a system, with its exclude step."""
+    rows = R.excluded_entries("elm", "Ca_40", DATA)
+    assert rows and all(r["reason"] for r in rows)
+    assert {r["sector"] for r in rows} >= {"neutron_total"}
+    every = R.excluded_entries("elm", None, DATA)
+    sections = json.loads((DATA / "elm" / "excluded.json").read_text())["sectors"]
+    assert len(every) == sum(len(s["excluded"]) for s in sections.values())
+    assert R.excluded_stem("Ca-40") == R.excluded_stem("Ca_40") == "Ca_40"
+    assert R.excluded_stem("ZR-OXI") == "Zr_0"
 
 
 def test_labels():

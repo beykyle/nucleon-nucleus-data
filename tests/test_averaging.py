@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import importlib
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -13,7 +14,8 @@ import pytest
 from nn_corpora import averaging as AV
 from nn_corpora import chain
 
-DIAG = Path("/mnt/home/beyerkyl/reaction_theory_initiative/elm/calibrations/diagnostics_s4/averaging")
+#: the elm repository's calibrations/diagnostics_s4/averaging (tests against it skip when NN_AVERAGING_DIAG is unset)
+DIAG = Path(os.environ.get("NN_AVERAGING_DIAG", "/nonexistent"))
 DATA = Path(__file__).resolve().parents[1] / "data"
 RTOL = 1e-10
 

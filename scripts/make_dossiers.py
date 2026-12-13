@@ -6,7 +6,7 @@
     python scripts/make_dossiers.py list [--corpus ...]
         the execution tasks, one per line (index corpus stem)
     python scripts/make_dossiers.py run --task I [--out DIR]   or   run --system elm Ca_40 [--out DIR]
-        execute one notebook into DIR/<corpus>/<stem>.ipynb and .html (default /mnt/gs21/scratch/beyerkyl/chain/dossiers;
+        execute one notebook into DIR/<corpus>/<stem>.ipynb and .html (default $NN_DOSSIER_OUT, else build/dossiers;
         never committed)
 
 Run ``run`` in the review environment (scripts/review_py.sh) with the EXFOR database (trace replays);
@@ -15,6 +15,7 @@ Run ``run`` in the review environment (scripts/review_py.sh) with the EXFOR data
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 import time
 from pathlib import Path
@@ -26,7 +27,7 @@ from nn_corpora.review import common as R  # noqa: E402
 
 CORPORA = ("elm", "elm_light", "elm_test")
 NB_DIR = ROOT / "notebooks" / "review"
-OUT = Path("/mnt/gs21/scratch/beyerkyl/chain/dossiers")
+OUT = Path(os.environ.get("NN_DOSSIER_OUT", ROOT / "build" / "dossiers"))
 
 
 def systems(corpora) -> list[tuple[str, str]]:

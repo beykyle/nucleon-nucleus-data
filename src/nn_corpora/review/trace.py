@@ -136,8 +136,7 @@ class StepTrace:
 
     def reason_label(self) -> str:
         s = self.step
-        rule = getattr(s, "rule", "") or ""
-        why = rule or s.reason or str(s)
+        why = s.reason or str(s)
         return (why[:70] + "…") if len(why) > 71 else why
 
 

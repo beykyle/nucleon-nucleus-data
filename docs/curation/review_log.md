@@ -1,7 +1,7 @@
 # Review log: one row per system (Kyle's verdicts)
 
-Kyle reviews the curated corpora one system at a time from its dossier (`scripts/make_dossiers.py`; executed HTML on
-scratch under `/mnt/gs21/scratch/beyerkyl/chain/dossiers/<corpus>/<system>.html`, never committed). Record the verdict
+Kyle reviews the curated corpora one system at a time from its dossier (`scripts/make_dossiers.py`; the executed
+HTML, `<out>/<corpus>/<system>.html`, is never committed; docs/PIPELINE.md, Review tools). Record the verdict
 per system here: `ok`, `changes` or `hold`; list subentry-level actions (each change becomes a switch in
 `nn_corpora.decisions` with a test, rebuilt in batches) and the date. Leave cells empty until reviewed.
 

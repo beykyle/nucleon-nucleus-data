@@ -5,7 +5,8 @@
 * every top-level record field found in data/ (and every ``data`` field) is in docs/RECORD_SCHEMA.md;
 * every ``evidence/`` file and anchor a reason cites exists;
 * no tracked document links to a path that does not exist;
-* public safety: no local paths or user names in tracked documents.
+* every tracked script and every module of ``nn_corpora.review`` is named in the documentation (docs/PIPELINE.md);
+* public safety: no local paths or user names in tracked documents, scripts, code, tests or notebooks.
 """
 from __future__ import annotations
 
@@ -119,9 +120,46 @@ def test_no_link_to_a_missing_path():
 UNSAFE = re.compile(r"/mnt/|/home/|/Users/|/scratch/|\bufs18\b|\bgs21\b")
 
 
+#: text files outside the documents: scripts, code, tests and notebooks (this file names the patterns)
+CODE_SUFFIXES = (".py", ".sh", ".slurm", ".toml", ".yml", ".yaml", ".ipynb", ".cfg", ".ini")
+
+
 def test_public_safety():
     bad = []
     for doc in _tracked("*.md", "docs/**", "evidence/**", "papers/*.md", "data/*/README.md"):
         if doc.suffix in (".md", ".txt", ".tsv", ".csv") and UNSAFE.search(doc.read_text(errors="replace")):
             bad.append(str(doc.relative_to(ROOT)))
     assert not bad, f"local paths or user names in tracked documents: {bad}"
+
+
+def test_public_safety_of_code():
+    me = Path(__file__).resolve()
+    bad = []
+    for f in _tracked("scripts/**", "src/**", "tests/**", "notebooks/**", "pyproject.toml", ".github/**"):
+        if f.suffix in CODE_SUFFIXES and f.resolve() != me and f.name != "tests.yml" and \
+                UNSAFE.search(f.read_text(errors="replace")):
+            bad.append(str(f.relative_to(ROOT)))
+    assert not bad, f"local paths or user names in tracked scripts, code or notebooks: {bad}"
+
+
+def _documented_text() -> str:
+    return "\n".join(p.read_text() for p in _tracked("README.md", "docs/*.md") if "generated" not in p.parts)
+
+
+def test_every_script_is_documented():
+    text = _documented_text()
+    missing = [f.name for f in _tracked("scripts/*") if f.is_file() and f"scripts/{f.name}" not in text]
+    assert not missing, f"scripts named in no document (docs/PIPELINE.md): {missing}"
+
+
+def test_review_tools_are_documented():
+    """The review modules and their environment are described in docs/PIPELINE.md, Review tools."""
+    text = (DOCS / "PIPELINE.md").read_text()
+    assert "## Review tools" in text
+    review = ROOT / "src" / "nn_corpora" / "review"
+    missing = [f"nn_corpora.review.{p.stem}" for p in sorted(review.glob("*.py"))
+               if p.stem != "__init__" and f"nn_corpora.review.{p.stem}" not in text]
+    missing += [n for n in ("nn_corpora.averaging", "NN_DOSSIER_OUT", "NN_REVIEW_CACHE", "X43I_DATAPATH",
+                            "docs/curation/review_log.md", "notebooks/review/") if n not in text and
+                n.replace("docs/", "") not in text]
+    assert not missing, f"review tooling not in docs/PIPELINE.md: {missing}"
