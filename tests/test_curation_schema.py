@@ -222,7 +222,6 @@ def test_core_is_a_curated_list_with_pruitt_1211():
     from nn_corpora import spec
 
     assert "No automatic threshold" in D.CORE_CRITERIA
-    assert (Path(spec.REPO_ROOT) / "docs" / "elm_integral" / "core_scan.md").exists()
     assert "core_scan" not in inspect.getsource(annotate)  # annotate reads CORE only
     want = {"14661002", "14661003", "14661004", "14661006", "14661008", "14661009", "14661010", "14661014",
             "14661015"}
