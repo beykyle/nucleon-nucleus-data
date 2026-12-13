@@ -78,7 +78,7 @@
         "notes": [
             "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES)"
         ],
-        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR no statement; angles invert only partly to round lab (7/13). JPSJ 22,1311 not obtained. [EXFOR text; 10.1143/jpsj.22.1311]",
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (evidence/frame_verdicts.tsv): low confidence, EXFOR no statement; angles invert only partly to round lab (7/13). JPSJ 22,1311 not obtained. [EXFOR text; 10.1143/jpsj.22.1311]",
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [90, 40], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "ratio", "E": 14.71, "target": [90, 40], "projectile": [1, 1]},
@@ -1204,7 +1204,7 @@
         "projectile": "proton",
         "target": "Zr-90",
         "notes": [
-            "frame of the values checked (12-10): values in the CM frame per O0211.pdf (medium confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)"
+            "frame of the values checked (12-10): values in the CM frame per O0211.pdf (medium confidence; evidence/frame_verdicts.tsv) (EXFOR codes DATA)"
         ],
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [90, 40], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
@@ -1313,7 +1313,7 @@
         "projectile": "proton",
         "target": "Zr-90",
         "notes": [
-            "frame of the values checked (12-10): values in the CM frame per O0032_PRC26_944.pdf; EXFOR (medium confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)"
+            "frame of the values checked (12-10): values in the CM frame per O0032_PRC26_944.pdf; EXFOR (medium confidence; evidence/frame_verdicts.tsv) (EXFOR codes DATA)"
         ],
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [90, 40], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
@@ -1524,7 +1524,7 @@
         "projectile": "proton",
         "target": "Zr-90",
         "notes": [
-            "frame of the values checked (12-10): values in the CM frame per T0101_PRC23_1023.pdf (medium confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)"
+            "frame of the values checked (12-10): values in the CM frame per T0101_PRC23_1023.pdf (medium confidence; evidence/frame_verdicts.tsv) (EXFOR codes DATA)"
         ],
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [90, 40], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
@@ -1955,7 +1955,7 @@
         "projectile": "proton",
         "target": "Zr-90",
         "notes": [
-            "frame of the values checked (12-10): values in the CM frame per T0101_PRC23_1023.pdf (medium confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)"
+            "frame of the values checked (12-10): values in the CM frame per T0101_PRC23_1023.pdf (medium confidence; evidence/frame_verdicts.tsv) (EXFOR codes DATA)"
         ],
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [90, 40], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
@@ -2255,7 +2255,7 @@
         "projectile": "proton",
         "target": "Zr-90",
         "notes": [
-            "frame of the values checked (12-10): values in the CM frame per T0101_PRC23_1023.pdf (medium confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)"
+            "frame of the values checked (12-10): values in the CM frame per T0101_PRC23_1023.pdf (medium confidence; evidence/frame_verdicts.tsv) (EXFOR codes DATA)"
         ],
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [90, 40], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},

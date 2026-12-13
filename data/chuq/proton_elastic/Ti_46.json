@@ -109,7 +109,7 @@
         "projectile": "proton",
         "target": "Ti-46",
         "notes": [
-            "frame of the values checked (12-10): values in the CM frame per O0032_PRC26_944.pdf; EXFOR (medium confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)"
+            "frame of the values checked (12-10): values in the CM frame per O0032_PRC26_944.pdf; EXFOR (medium confidence; evidence/frame_verdicts.tsv) (EXFOR codes DATA)"
         ],
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [46, 22], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},

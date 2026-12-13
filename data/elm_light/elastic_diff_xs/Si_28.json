@@ -207233,7 +207233,7 @@
             "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES)",
             "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
         ],
-        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to round lab angles (56.70->55.02, 92.06->90.02, 126.66->124.98, 136.47->135.02; 20/24). [EXFOR text; NPA128,209 (10.1016/0375-9474(69)90986-5) not obtained]",
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (evidence/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to round lab angles (56.70->55.02, 92.06->90.02, 126.66->124.98, 136.47->135.02; 20/24). [EXFOR text; NPA128,209 (10.1016/0375-9474(69)90986-5) not obtained]",
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 14], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
@@ -207258,7 +207258,7 @@
                 "energy_band_majority": "0-10"
             },
             "flags": [
-                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to round lab angles (56.70->55.02, 92.06->90.02, 126.66->124.98, 136.47->135.02; 20/24). [EXFOR text; NPA128,209 (10.1016/0375-9474(69)90986-5) not obtained]"
+                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (evidence/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to round lab angles (56.70->55.02, 92.06->90.02, 126.66->124.98, 136.47->135.02; 20/24). [EXFOR text; NPA128,209 (10.1016/0375-9474(69)90986-5) not obtained]"
             ]
         }
     },
@@ -214501,7 +214501,7 @@
             "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES)",
             "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
         ],
-        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to round lab angles (56.70->55.02, 92.06->90.02, 126.66->124.98, 136.47->135.02; 20/24). [EXFOR text; NPA128,209 (10.1016/0375-9474(69)90986-5) not obtained]",
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (evidence/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to round lab angles (56.70->55.02, 92.06->90.02, 126.66->124.98, 136.47->135.02; 20/24). [EXFOR text; NPA128,209 (10.1016/0375-9474(69)90986-5) not obtained]",
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 14], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
@@ -214526,7 +214526,7 @@
                 "energy_band_majority": "0-10"
             },
             "flags": [
-                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to round lab angles (56.70->55.02, 92.06->90.02, 126.66->124.98, 136.47->135.02; 20/24). [EXFOR text; NPA128,209 (10.1016/0375-9474(69)90986-5) not obtained]"
+                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (evidence/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to round lab angles (56.70->55.02, 92.06->90.02, 126.66->124.98, 136.47->135.02; 20/24). [EXFOR text; NPA128,209 (10.1016/0375-9474(69)90986-5) not obtained]"
             ]
         }
     },
@@ -214665,7 +214665,7 @@
             "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES)",
             "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
         ],
-        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to round lab angles (56.70->55.02, 92.06->90.02, 126.66->124.98, 136.47->135.02; 20/24). [EXFOR text; NPA128,209 (10.1016/0375-9474(69)90986-5) not obtained]",
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (evidence/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to round lab angles (56.70->55.02, 92.06->90.02, 126.66->124.98, 136.47->135.02; 20/24). [EXFOR text; NPA128,209 (10.1016/0375-9474(69)90986-5) not obtained]",
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 14], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
@@ -214690,7 +214690,7 @@
                 "energy_band_majority": "0-10"
             },
             "flags": [
-                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to round lab angles (56.70->55.02, 92.06->90.02, 126.66->124.98, 136.47->135.02; 20/24). [EXFOR text; NPA128,209 (10.1016/0375-9474(69)90986-5) not obtained]"
+                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (evidence/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to round lab angles (56.70->55.02, 92.06->90.02, 126.66->124.98, 136.47->135.02; 20/24). [EXFOR text; NPA128,209 (10.1016/0375-9474(69)90986-5) not obtained]"
             ]
         }
     },
@@ -215089,7 +215089,7 @@
             "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES)",
             "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
         ],
-        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to round lab angles (56.70->55.02, 92.06->90.02, 126.66->124.98, 136.47->135.02; 20/24). [EXFOR text; NPA128,209 (10.1016/0375-9474(69)90986-5) not obtained]",
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (evidence/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to round lab angles (56.70->55.02, 92.06->90.02, 126.66->124.98, 136.47->135.02; 20/24). [EXFOR text; NPA128,209 (10.1016/0375-9474(69)90986-5) not obtained]",
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 14], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
@@ -215114,7 +215114,7 @@
                 "energy_band_majority": "0-10"
             },
             "flags": [
-                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to round lab angles (56.70->55.02, 92.06->90.02, 126.66->124.98, 136.47->135.02; 20/24). [EXFOR text; NPA128,209 (10.1016/0375-9474(69)90986-5) not obtained]"
+                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (evidence/frame_verdicts.tsv): low confidence, EXFOR (SCSRS) no frame statement; cosines invert to round lab angles (56.70->55.02, 92.06->90.02, 126.66->124.98, 136.47->135.02; 20/24). [EXFOR text; NPA128,209 (10.1016/0375-9474(69)90986-5) not obtained]"
             ]
         }
     },
@@ -215189,7 +215189,7 @@
         "projectile": "neutron",
         "target": "Si-28",
         "notes": [
-            "frame of the values checked (12-10): values in the CM frame per EXFOR text; paper NPA196,65 (10.1016/0375-9474(72)90949-9) not obtained (high confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA-CM)",
+            "frame of the values checked (12-10): values in the CM frame per EXFOR text; paper NPA196,65 (10.1016/0375-9474(72)90949-9) not obtained (high confidence; evidence/frame_verdicts.tsv) (EXFOR codes DATA-CM)",
             "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
         ],
         "chain": [
@@ -215485,7 +215485,7 @@
         "projectile": "neutron",
         "target": "Si-28",
         "notes": [
-            "frame of the values checked (12-10): values in the CM frame per 12927_PRC38_1552.pdf (medium confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)",
+            "frame of the values checked (12-10): values in the CM frame per 12927_PRC38_1552.pdf (medium confidence; evidence/frame_verdicts.tsv) (EXFOR codes DATA)",
             "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
         ],
         "chain": [
@@ -215576,7 +215576,7 @@
         "projectile": "neutron",
         "target": "Si-28",
         "notes": [
-            "frame of the values checked (12-10): values in the CM frame per EXFOR text; paper NPA196,65 (10.1016/0375-9474(72)90949-9) not obtained (high confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA-CM)",
+            "frame of the values checked (12-10): values in the CM frame per EXFOR text; paper NPA196,65 (10.1016/0375-9474(72)90949-9) not obtained (high confidence; evidence/frame_verdicts.tsv) (EXFOR codes DATA-CM)",
             "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
         ],
         "chain": [
@@ -216473,7 +216473,7 @@
         "projectile": "neutron",
         "target": "Si-28",
         "notes": [
-            "frame of the values checked (12-10): values in the CM frame per EXFOR text; paper NPA196,65 (10.1016/0375-9474(72)90949-9) not obtained (high confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA-CM)",
+            "frame of the values checked (12-10): values in the CM frame per EXFOR text; paper NPA196,65 (10.1016/0375-9474(72)90949-9) not obtained (high confidence; evidence/frame_verdicts.tsv) (EXFOR codes DATA-CM)",
             "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
         ],
         "chain": [
@@ -217143,7 +217143,7 @@
         "projectile": "neutron",
         "target": "Si-28",
         "notes": [
-            "frame of the values checked (12-10): values in the CM frame per 12927_PRC38_1552.pdf (medium confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)",
+            "frame of the values checked (12-10): values in the CM frame per 12927_PRC38_1552.pdf (medium confidence; evidence/frame_verdicts.tsv) (EXFOR codes DATA)",
             "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
         ],
         "chain": [
@@ -218285,7 +218285,7 @@
         "projectile": "neutron",
         "target": "Si-28",
         "notes": [
-            "frame of the values checked (12-10): values in the CM frame per 12927_PRC38_1552.pdf (medium confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)",
+            "frame of the values checked (12-10): values in the CM frame per 12927_PRC38_1552.pdf (medium confidence; evidence/frame_verdicts.tsv) (EXFOR codes DATA)",
             "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
         ],
         "chain": [
@@ -219150,7 +219150,7 @@
         "projectile": "neutron",
         "target": "Si-28",
         "notes": [
-            "frame of the values checked (12-10): values in the CM frame per 12927_PRC38_1552.pdf (medium confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)",
+            "frame of the values checked (12-10): values in the CM frame per 12927_PRC38_1552.pdf (medium confidence; evidence/frame_verdicts.tsv) (EXFOR codes DATA)",
             "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
         ],
         "chain": [
@@ -219232,7 +219232,7 @@
             "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES)",
             "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
         ],
-        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, No frame statement in EXFOR. Column holds cosines (0.83,0.78,...,-0.48), not degrees; 2-decimal cosines cannot discriminate lab vs CM. Sibling 11527005 (Al inel, same paper) is coded DATA-CM. [EXFOR text; paper NP68,97 (10.1016/0029-5582(65)90372-x) not obtained]",
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (evidence/frame_verdicts.tsv): low confidence, No frame statement in EXFOR. Column holds cosines (0.83,0.78,...,-0.48), not degrees; 2-decimal cosines cannot discriminate lab vs CM. Sibling 11527005 (Al inel, same paper) is coded DATA-CM. [EXFOR text; paper NP68,97 (10.1016/0029-5582(65)90372-x) not obtained]",
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 14], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
@@ -219257,7 +219257,7 @@
                 "energy_band_majority": "10-30"
             },
             "flags": [
-                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, No frame statement in EXFOR. Column holds cosines (0.83,0.78,...,-0.48), not degrees; 2-decimal cosines cannot discriminate lab vs CM. Sibling 11527005 (Al inel, same paper) is coded DATA-CM. [EXFOR text; paper NP68,97 (10.1016/0029-5582(65)90372-x) not obtained]"
+                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (evidence/frame_verdicts.tsv): low confidence, No frame statement in EXFOR. Column holds cosines (0.83,0.78,...,-0.48), not degrees; 2-decimal cosines cannot discriminate lab vs CM. Sibling 11527005 (Al inel, same paper) is coded DATA-CM. [EXFOR text; paper NP68,97 (10.1016/0029-5582(65)90372-x) not obtained]"
             ]
         }
     },
@@ -219733,7 +219733,7 @@
             "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES)",
             "measured on a natural Si target (EXFOR SAMPLE; coded as the isotope); treated as Si-28 (92.22% abundant)"
         ],
-        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (Lett. Nuovo Cim. 8,249 Table I) no statement; grid test inconclusive (1/8). [EXFOR text]",
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (evidence/frame_verdicts.tsv): low confidence, EXFOR (Lett. Nuovo Cim. 8,249 Table I) no statement; grid test inconclusive (1/8). [EXFOR text]",
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [28, 14], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
@@ -219758,7 +219758,7 @@
                 "energy_band_majority": "10-30"
             },
             "flags": [
-                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (Lett. Nuovo Cim. 8,249 Table I) no statement; grid test inconclusive (1/8). [EXFOR text]"
+                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (evidence/frame_verdicts.tsv): low confidence, EXFOR (Lett. Nuovo Cim. 8,249 Table I) no statement; grid test inconclusive (1/8). [EXFOR text]"
             ]
         }
     },
@@ -220512,7 +220512,7 @@
         "projectile": "neutron",
         "target": "Si-28",
         "notes": [
-            "frame of the values checked (12-10): values in the CM frame per 12927_PRC38_1552.pdf (medium confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)",
+            "frame of the values checked (12-10): values in the CM frame per 12927_PRC38_1552.pdf (medium confidence; evidence/frame_verdicts.tsv) (EXFOR codes DATA)",
             "measured on a natural Si target; treated as Si-28 (92.22% abundant)"
         ],
         "chain": [
@@ -222283,7 +222283,7 @@
         "projectile": "proton",
         "target": "Si-28",
         "notes": [
-            "frame of the values checked (12-10): values in the CM frame per O0124.pdf (medium confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)",
+            "frame of the values checked (12-10): values in the CM frame per O0124.pdf (medium confidence; evidence/frame_verdicts.tsv) (EXFOR codes DATA)",
             "measured on a natural Si target (EXFOR SAMPLE; coded as the isotope); treated as Si-28 (92.22% abundant)"
         ],
         "chain": [

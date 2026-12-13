@@ -949,7 +949,7 @@
         "notes": [
             "50.7 deg point corrected from 286 to 186 mb/sr (inferred transcription slip: sigma/sigma_R 0.852 between 0.678 at 48.2 and 0.503 at 53.2 deg, ~15 sigma off the smooth trend; 186 gives 0.554, on the trend and on the 11.0-12.0 MeV sets)",
             "uncertainty at 50.7 deg set to 10 % of the corrected 186 mb/sr: the value is an inferred correction of EXFOR's 286 mb/sr (the scale step before this one)",
-            "frame of the values checked (12-10): values in the CM frame per O0393_PRC3_1231.pdf (page image) (medium confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)"
+            "frame of the values checked (12-10): values in the CM frame per O0393_PRC3_1231.pdf (page image) (medium confidence; evidence/frame_verdicts.tsv) (EXFOR codes DATA)"
         ],
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [64, 28], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},

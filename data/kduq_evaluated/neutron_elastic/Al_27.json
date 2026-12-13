@@ -157,7 +157,7 @@
         "projectile": "neutron",
         "target": "Al-27",
         "notes": [
-            "frame of the values checked (12-10): values in the CM frame per EXFOR text; ORNL-4516 not read (medium confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)",
+            "frame of the values checked (12-10): values in the CM frame per EXFOR text; ORNL-4516 not read (medium confidence; evidence/frame_verdicts.tsv) (EXFOR codes DATA)",
             "derived from the kduq corpus"
         ],
         "chain": [
@@ -272,7 +272,7 @@
         "projectile": "neutron",
         "target": "Al-27",
         "notes": [
-            "frame of the values checked (12-10): values in the CM frame per EXFOR text; ORNL-4516 not read (medium confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)",
+            "frame of the values checked (12-10): values in the CM frame per EXFOR text; ORNL-4516 not read (medium confidence; evidence/frame_verdicts.tsv) (EXFOR codes DATA)",
             "derived from the kduq corpus"
         ],
         "chain": [
@@ -360,7 +360,7 @@
         "projectile": "neutron",
         "target": "Al-27",
         "notes": [
-            "frame of the values checked (12-10): values in the CM frame per EXFOR text; ORNL-4516 not read (medium confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)",
+            "frame of the values checked (12-10): values in the CM frame per EXFOR text; ORNL-4516 not read (medium confidence; evidence/frame_verdicts.tsv) (EXFOR codes DATA)",
             "derived from the kduq corpus"
         ],
         "chain": [
@@ -448,7 +448,7 @@
         "projectile": "neutron",
         "target": "Al-27",
         "notes": [
-            "frame of the values checked (12-10): values in the CM frame per EXFOR text; ORNL-4516 not read (medium confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)",
+            "frame of the values checked (12-10): values in the CM frame per EXFOR text; ORNL-4516 not read (medium confidence; evidence/frame_verdicts.tsv) (EXFOR codes DATA)",
             "derived from the kduq corpus"
         ],
         "chain": [
@@ -1578,7 +1578,7 @@
             "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES)",
             "derived from the kduq corpus"
         ],
-        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, EXFOR (Phil. Mag. 1,1003) no statement; cosines invert to round lab 15,12.5,10,8,7,6,5,4 (10/12). [EXFOR text]",
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (evidence/frame_verdicts.tsv): low confidence, EXFOR (Phil. Mag. 1,1003) no statement; cosines invert to round lab 15,12.5,10,8,7,6,5,4 (10/12). [EXFOR text]",
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [27, 13], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}

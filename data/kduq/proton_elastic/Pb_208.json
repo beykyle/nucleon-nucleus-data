@@ -318,7 +318,7 @@
         "projectile": "proton",
         "target": "Pb-208",
         "notes": [
-            "frame of the values checked (12-10): values in the CM frame per O0287_PRC10_307.pdf; EXFOR (Clark collection); build/s4/scripts_g/clark_grid.py (medium confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)"
+            "frame of the values checked (12-10): values in the CM frame per O0287_PRC10_307.pdf; EXFOR (Clark collection); build/s4/scripts_g/clark_grid.py (medium confidence; evidence/frame_verdicts.tsv) (EXFOR codes DATA)"
         ],
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [208, 82], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
@@ -527,7 +527,7 @@
         "projectile": "proton",
         "target": "Pb-208",
         "notes": [
-            "frame of the values checked (12-10): values in the CM frame per O0287_PRC10_307.pdf; EXFOR (Clark collection) (medium confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)"
+            "frame of the values checked (12-10): values in the CM frame per O0287_PRC10_307.pdf; EXFOR (Clark collection) (medium confidence; evidence/frame_verdicts.tsv) (EXFOR codes DATA)"
         ],
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [208, 82], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
@@ -739,7 +739,7 @@
         "projectile": "proton",
         "target": "Pb-208",
         "notes": [
-            "frame of the values checked (12-10): values in the CM frame per O0287_PRC10_307.pdf; EXFOR (Clark collection); build/s4/scripts_g/clark_grid.py (medium confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)"
+            "frame of the values checked (12-10): values in the CM frame per O0287_PRC10_307.pdf; EXFOR (Clark collection); build/s4/scripts_g/clark_grid.py (medium confidence; evidence/frame_verdicts.tsv) (EXFOR codes DATA)"
         ],
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [208, 82], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
@@ -1187,7 +1187,7 @@
         "projectile": "proton",
         "target": "Pb-208",
         "notes": [
-            "frame of the values checked (12-10): values in the CM frame per O0287_PRC10_307.pdf; EXFOR (Clark collection); build/s4/scripts_g/clark_grid.py (medium confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)"
+            "frame of the values checked (12-10): values in the CM frame per O0287_PRC10_307.pdf; EXFOR (Clark collection); build/s4/scripts_g/clark_grid.py (medium confidence; evidence/frame_verdicts.tsv) (EXFOR codes DATA)"
         ],
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [208, 82], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
@@ -1693,7 +1693,7 @@
         "projectile": "proton",
         "target": "Pb-208",
         "notes": [
-            "frame of the values checked (12-10): values in the CM frame per O0287_PRC10_307.pdf; EXFOR (medium confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)"
+            "frame of the values checked (12-10): values in the CM frame per O0287_PRC10_307.pdf; EXFOR (medium confidence; evidence/frame_verdicts.tsv) (EXFOR codes DATA)"
         ],
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [208, 82], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
@@ -1911,7 +1911,7 @@
         "projectile": "proton",
         "target": "Pb-208",
         "notes": [
-            "frame of the values checked (12-10): values in the CM frame per O0287_PRC10_307.pdf; EXFOR (Clark collection); build/s4/scripts_g/clark_grid.py (medium confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)"
+            "frame of the values checked (12-10): values in the CM frame per O0287_PRC10_307.pdf; EXFOR (Clark collection); build/s4/scripts_g/clark_grid.py (medium confidence; evidence/frame_verdicts.tsv) (EXFOR codes DATA)"
         ],
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [208, 82], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
@@ -2205,7 +2205,7 @@
         "projectile": "proton",
         "target": "Pb-208",
         "notes": [
-            "frame of the values checked (12-10): values in the CM frame per O0211.pdf (medium confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)"
+            "frame of the values checked (12-10): values in the CM frame per O0211.pdf (medium confidence; evidence/frame_verdicts.tsv) (EXFOR codes DATA)"
         ],
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [208, 82], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
@@ -2389,7 +2389,7 @@
         "projectile": "proton",
         "target": "Pb-208",
         "notes": [
-            "frame of the values checked (12-10): values in the CM frame per O0032_PRC26_944.pdf; EXFOR (medium confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)"
+            "frame of the values checked (12-10): values in the CM frame per O0032_PRC26_944.pdf; EXFOR (medium confidence; evidence/frame_verdicts.tsv) (EXFOR codes DATA)"
         ],
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [208, 82], "projectile": [1, 1], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},

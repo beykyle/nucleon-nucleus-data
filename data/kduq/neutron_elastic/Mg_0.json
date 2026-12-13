@@ -88,7 +88,7 @@
         "projectile": "neutron",
         "target": "Mg-0",
         "notes": [
-            "frame of the values checked (12-10): values in the CM frame per 10105_ORNL4550.pdf (OSTI 4148632) (high confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)"
+            "frame of the values checked (12-10): values in the CM frame per 10105_ORNL4550.pdf (OSTI 4148632) (high confidence; evidence/frame_verdicts.tsv) (EXFOR codes DATA)"
         ],
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 12], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["+DATA-ERR", "-DATA-ERR"], "statistical_err_treatment": "average", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
@@ -202,7 +202,7 @@
         "projectile": "neutron",
         "target": "Mg-0",
         "notes": [
-            "frame of the values checked (12-10): values in the CM frame per 10105_ORNL4550.pdf (OSTI 4148632) (high confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)"
+            "frame of the values checked (12-10): values in the CM frame per 10105_ORNL4550.pdf (OSTI 4148632) (high confidence; evidence/frame_verdicts.tsv) (EXFOR codes DATA)"
         ],
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 12], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["+DATA-ERR", "-DATA-ERR"], "statistical_err_treatment": "average", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
@@ -295,7 +295,7 @@
         "projectile": "neutron",
         "target": "Mg-0",
         "notes": [
-            "frame of the values checked (12-10): values in the CM frame per 10105_ORNL4550.pdf (OSTI 4148632) (high confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)"
+            "frame of the values checked (12-10): values in the CM frame per 10105_ORNL4550.pdf (OSTI 4148632) (high confidence; evidence/frame_verdicts.tsv) (EXFOR codes DATA)"
         ],
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 12], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["+DATA-ERR", "-DATA-ERR"], "statistical_err_treatment": "average", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
@@ -464,7 +464,7 @@
         "projectile": "neutron",
         "target": "Mg-0",
         "notes": [
-            "frame of the values checked (12-10): values in the CM frame per 10105_ORNL4550.pdf (OSTI 4148632) (high confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)"
+            "frame of the values checked (12-10): values in the CM frame per 10105_ORNL4550.pdf (OSTI 4148632) (high confidence; evidence/frame_verdicts.tsv) (EXFOR codes DATA)"
         ],
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 12], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["+DATA-ERR", "-DATA-ERR"], "statistical_err_treatment": "average", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},

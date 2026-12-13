@@ -107,7 +107,7 @@
         "projectile": "neutron",
         "target": "Sm-148",
         "notes": [
-            "frame of the values checked (12-10): values in the CM frame per EXFOR text; 10718_PRC16_2223.pdf (high confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA-CM)"
+            "frame of the values checked (12-10): values in the CM frame per EXFOR text; 10718_PRC16_2223.pdf (high confidence; evidence/frame_verdicts.tsv) (EXFOR codes DATA-CM)"
         ],
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [148, 62], "projectile": [1, 0], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},

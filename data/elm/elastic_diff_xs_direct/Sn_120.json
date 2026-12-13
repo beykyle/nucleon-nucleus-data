@@ -1619,7 +1619,7 @@
         "projectile": "proton",
         "target": "Sn-120",
         "notes": [
-            "frame of the values checked (12-10): values in the CM frame per O0393_PRC3_1231.pdf (medium confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)"
+            "frame of the values checked (12-10): values in the CM frame per O0393_PRC3_1231.pdf (medium confidence; evidence/frame_verdicts.tsv) (EXFOR codes DATA)"
         ],
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [120, 50], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
@@ -4269,7 +4269,7 @@
         "projectile": "proton",
         "target": "Sn-120",
         "notes": [
-            "frame of the values checked (12-10): values in the CM frame per O0124.pdf (medium confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)"
+            "frame of the values checked (12-10): values in the CM frame per O0124.pdf (medium confidence; evidence/frame_verdicts.tsv) (EXFOR codes DATA)"
         ],
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [120, 50], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR1"], "statistical_err_treatment": "independent", "systematic_err_labels": []}}, "rank": 0, "errors": {"rule": "per_paper", "reader": ["DATA-ERR1", "DATA-ERR2"], "author": [], "source": "EXFOR reader (+) the authors' column where filled"}}},
@@ -5454,7 +5454,7 @@
         "projectile": "proton",
         "target": "Sn-120",
         "notes": [
-            "frame of the values checked (12-10): values in the CM frame per T0152_PRC29_2075.pdf (medium confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)"
+            "frame of the values checked (12-10): values in the CM frame per T0152_PRC29_2075.pdf (medium confidence; evidence/frame_verdicts.tsv) (EXFOR codes DATA)"
         ],
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [120, 50], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},

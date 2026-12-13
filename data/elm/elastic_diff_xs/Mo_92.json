@@ -11075,7 +11075,7 @@
         "notes": [
             "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES)"
         ],
-        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, Paper figures labelled only \"Angle (degrees)\"; no frame statement; EXFOR (CURVE) digitized. [O0549.pdf]",
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (evidence/frame_verdicts.tsv): low confidence, Paper figures labelled only \"Angle (degrees)\"; no frame statement; EXFOR (CURVE) digitized. [O0549.pdf]",
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [92, 42], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0, "errors": {"rule": "per_paper", "reader": ["DATA-ERR"], "author": [], "source": "EXFOR reader (+) the authors' column where filled"}}},
             {"op": "ratio", "E": 19.85, "target": [92, 42], "projectile": [1, 1]},
@@ -11101,7 +11101,7 @@
                 "energy_band_majority": "10-30"
             },
             "flags": [
-                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, Paper figures labelled only \"Angle (degrees)\"; no frame statement; EXFOR (CURVE) digitized. [O0549.pdf]"
+                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (evidence/frame_verdicts.tsv): low confidence, Paper figures labelled only \"Angle (degrees)\"; no frame statement; EXFOR (CURVE) digitized. [O0549.pdf]"
             ]
         }
     },
@@ -11657,7 +11657,7 @@
         "notes": [
             "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES)"
         ],
-        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, Paper figures labelled only \"Angle (degrees)\"; no frame statement; EXFOR (CURVE) digitized. [O0549.pdf]",
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (evidence/frame_verdicts.tsv): low confidence, Paper figures labelled only \"Angle (degrees)\"; no frame statement; EXFOR (CURVE) digitized. [O0549.pdf]",
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [92, 42], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0, "errors": {"rule": "per_paper", "reader": ["DATA-ERR"], "author": [], "source": "EXFOR reader (+) the authors' column where filled"}}},
             {"op": "ratio", "E": 30.3, "target": [92, 42], "projectile": [1, 1]},
@@ -11683,7 +11683,7 @@
                 "energy_band_majority": "30-80"
             },
             "flags": [
-                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, Paper figures labelled only \"Angle (degrees)\"; no frame statement; EXFOR (CURVE) digitized. [O0549.pdf]"
+                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (evidence/frame_verdicts.tsv): low confidence, Paper figures labelled only \"Angle (degrees)\"; no frame statement; EXFOR (CURVE) digitized. [O0549.pdf]"
             ]
         }
     },
@@ -11918,7 +11918,7 @@
         "notes": [
             "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES)"
         ],
-        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, Paper figures labelled only \"Angle (degrees)\"; no frame statement; EXFOR (CURVE) digitized. [O0549.pdf]",
+        "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (evidence/frame_verdicts.tsv): low confidence, Paper figures labelled only \"Angle (degrees)\"; no frame statement; EXFOR (CURVE) digitized. [O0549.pdf]",
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [92, 42], "projectile": [1, 1], "process": "el"}, "settings": {"Einc_range": [0.0, 200.0], "elastic_only": true, "filter_kwargs": {"min_num_pts": 5, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0, "errors": {"rule": "per_paper", "reader": ["DATA-ERR"], "author": [], "source": "EXFOR reader (+) the authors' column where filled"}}},
             {"op": "ratio", "E": 49.45, "target": [92, 42], "projectile": [1, 1]},
@@ -11944,7 +11944,7 @@
                 "energy_band_majority": "30-80"
             },
             "flags": [
-                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (docs/labframe/frame_verdicts.tsv): low confidence, Paper figures labelled only \"Angle (degrees)\"; no frame statement; EXFOR (CURVE) digitized. [O0549.pdf]"
+                "value_frame_unresolved: value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (evidence/frame_verdicts.tsv): low confidence, Paper figures labelled only \"Angle (degrees)\"; no frame statement; EXFOR (CURVE) digitized. [O0549.pdf]"
             ]
         }
     }

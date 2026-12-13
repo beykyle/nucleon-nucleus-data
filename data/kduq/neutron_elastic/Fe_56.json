@@ -49,7 +49,7 @@
         "projectile": "neutron",
         "target": "Fe-56",
         "notes": [
-            "frame of the values checked (12-10): values in the CM frame per 11708_ORNL-TM-2052.pdf (OSTI 4564212) (high confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)"
+            "frame of the values checked (12-10): values in the CM frame per 11708_ORNL-TM-2052.pdf (OSTI 4564212) (high confidence; evidence/frame_verdicts.tsv) (EXFOR codes DATA)"
         ],
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [56, 26], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
@@ -124,7 +124,7 @@
         "projectile": "neutron",
         "target": "Fe-56",
         "notes": [
-            "frame of the values checked (12-10): values in the CM frame per 11708_ORNL-TM-2052.pdf (OSTI 4564212) (high confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)"
+            "frame of the values checked (12-10): values in the CM frame per 11708_ORNL-TM-2052.pdf (OSTI 4564212) (high confidence; evidence/frame_verdicts.tsv) (EXFOR codes DATA)"
         ],
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [56, 26], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
@@ -236,7 +236,7 @@
         "projectile": "neutron",
         "target": "Fe-56",
         "notes": [
-            "frame of the values checked (12-10): values in the CM frame per 11708_ORNL-TM-2052.pdf (OSTI 4564212) (high confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)"
+            "frame of the values checked (12-10): values in the CM frame per 11708_ORNL-TM-2052.pdf (OSTI 4564212) (high confidence; evidence/frame_verdicts.tsv) (EXFOR codes DATA)"
         ],
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [56, 26], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
@@ -311,7 +311,7 @@
         "projectile": "neutron",
         "target": "Fe-56",
         "notes": [
-            "frame of the values checked (12-10): values in the CM frame per 11708_ORNL-TM-2052.pdf (OSTI 4564212) (high confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)"
+            "frame of the values checked (12-10): values in the CM frame per 11708_ORNL-TM-2052.pdf (OSTI 4564212) (high confidence; evidence/frame_verdicts.tsv) (EXFOR codes DATA)"
         ],
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [56, 26], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
@@ -386,7 +386,7 @@
         "projectile": "neutron",
         "target": "Fe-56",
         "notes": [
-            "frame of the values checked (12-10): values in the CM frame per 11708_ORNL-TM-2052.pdf (OSTI 4564212) (high confidence; docs/labframe/frame_verdicts.tsv) (EXFOR codes DATA)"
+            "frame of the values checked (12-10): values in the CM frame per 11708_ORNL-TM-2052.pdf (OSTI 4564212) (high confidence; evidence/frame_verdicts.tsv) (EXFOR codes DATA)"
         ],
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [56, 26], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
