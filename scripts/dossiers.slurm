@@ -8,7 +8,7 @@
 #SBATCH -o logs/dossier_%A_%a.out
 # Execute the system dossiers (scripts/make_dossiers.py list gives the task indices) and export HTML to OUT
 # (default build/dossiers in the worktree). Submit from a directory with a logs/ subdirectory, with NN_X4DB
-# exported (scripts/review_py.sh):
+# exported (scripts/review_py.sh), and NN_TALYS_DIR if external/talys is not checked out (D(E) of the averages):
 #   env -u LD_LIBRARY_PATH sbatch --array=0-92%30 scripts/dossiers.slurm WORKTREE [OUT]
 # or one system:  sbatch scripts/dossiers.slurm WORKTREE OUT elm Ca_40
 ulimit -c 0
