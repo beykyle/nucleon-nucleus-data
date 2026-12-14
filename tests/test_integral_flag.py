@@ -46,6 +46,6 @@ def test_pointer_average_has_no_flag(monkeypatch):
     r = ic.IntegralResult("proton_reaction", sets=[a, b], ledger=False)
     ic.average_pointers(r)
     (s,) = r.sets
-    assert np.isnan(s.flag).all() and s.flag.size == 3 and s.flag_notes == {}
+    assert s.flag is None and s.flag_notes == {}     # every value null: no flag, no notes
     p = ic._record(s).payload
-    assert p["data"]["flag"] == [None] * 3 and "flag_notes" not in p
+    assert "flag" not in p["data"] and "flag_notes" not in p

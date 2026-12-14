@@ -972,7 +972,8 @@ def average_pointers(result: IntegralResult) -> None:
         base.select(keep)
         base.y, base.y_err = avg.y, avg.y_err
         base.y_err_stat, base.y_err_sys_point = avg.aligned["y_err_stat"], avg.aligned["y_err_sys_point"]
-        base.flag = avg.aligned.get("flag")  # an average has no EXFOR flag (NaN), if any pointer had one
+        flag = avg.aligned.get("flag")  # an average has no EXFOR flag: NaN where the pointers were averaged
+        base.flag = flag if flag is not None and np.isfinite(np.asarray(flag, float)).any() else None
         base.flag_notes = {}
         mean, half_spread, common = avg.y, avg.aligned["y_err_sys_point"], avg.x
         base.columns = []
