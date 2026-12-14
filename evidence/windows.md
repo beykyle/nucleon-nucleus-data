@@ -43,16 +43,30 @@ The other estimator is shown alongside. Bins: factor 2 (…, 1.28, 2.56, 5.12, 1
 
 **Walk.** Start at the top bin below 20 MeV and walk down. Every bin with at least 3 averages must fluctuate ≤ X = 5 %.
 The edge is the lower edge of the last bin that passes (the upper edge of the top bin if that fails). An edge is
-**borderline** when its failing bin is within one standard deviation of X, or the other estimator passes it. The
-wider edge then bounds the window, and the band down to the narrow edge (where the walk would stop if that bin
-passed) is the check band. Quarter-octave bins locate an edge inside a factor-2 bin.
+**borderline** when its failing bin is within one standard deviation of X (fluct − sd ≤ X), or, for targets with
+A ≥ 24, when estimator C's value in that bin is within one standard deviation of X (C passing included). For A < 24
+estimator A is not consulted, since KD03's misfit biases it upward there. The wider edge then bounds the window, and
+the band down to the narrow edge (where the walk would stop if that bin passed) is the check band.
 
-**Pools.** A natural element and its most abundant isotope share one pool in elm_light (they share their windows).
-Any other isotope uses its own sets. Where it has none it borrows the natural element's (a proxy): always in
-elm_light, in elm where it is at least 5 % of the natural element.
+**Quarter-octave edge.** The walk on quarter-octave bins, from the top down to the factor-2 walk's deciding bin,
+stopped only by a bin that fails by more than one standard deviation (for A ≥ 24 in estimator C as well); the
+factor-2 edge where none does. `--check` reports it beside the factor-2 edge. Where the two differ, the row is listed
+under "Departures from the walk".
+
+**Write cut.** Where a W_int has a check band, σ_tot averages are written from half the check band's lower edge (or
+the floor); otherwise from half the window's top.
+
+**Pools.** In elm_light a natural element and its most abundant isotope use one identical pool, the sets of both
+files (they share their windows); another light isotope without dense sets uses that pool too, for both windows. In
+elm an isotope uses its own sets. Where it has none and is at least 5 % of the natural element, the natural
+element's sets are its proxy for W_ang only; its W_int stays its own computed limit (n-computed), because another
+composition's σ_tot does not say where the isotope's own σ_tot averages are usable. This holds for 116Sn, 118Sn and
+94Zr alike.
 
 **TALYS compound-elastic fraction** (supporting evidence only): per angular record, Σ|CE| / Σ|measured| over its
-angles; the median per bin. A light-proton system without dense data gets the default floor-10.24.
+angles; the median per bin, over the records the row applies to (natural-sample records coded in an isotope's file
+count for the natural element's row, not the isotope's). A light-proton system without dense data gets the default
+floor-10.24.
 
 **Carried over.** The heavy W_int values of the averaging diagnostic are kept unless the evidence moves them. The
 written data begin one bin below those values, so the walk is only a consistency check there. Limits computed today
@@ -64,21 +78,25 @@ Values below are in %, "value±sd (n)" with n the number of averages.
 
 ### n-ca
 
-natCa and 40Ca. W_ang floor-5.12, W_int floor-2.56 (carried over).
+natCa and 40Ca (one row set). W_ang floor-5.12; W_int floor-2.56 with check 1.28-2.56.
 
 - I_ang, A: natCa 13.9±0.9 at 1.28–2.56, 6.3±0.2 (280) at 2.56–5.12, 1.9 at 5.12–10.24 (C 9.9, 5.8±0.2, 2.2). 40Ca
   16.6±1.5, 6.0±0.7 (35), 1.6 (C 11.7, 5.6±0.6). Not borderline.
-- I_int, A: natCa 8.1±1.9 at 1.28–2.56 (C 4.8±0.6 passes: borderline by the rule), 4.6±0.3 at 2.56–5.12. 40Ca: the
-  1.28–2.56 bin has 2 averages (the written data start at 1.28), 4.9±0.8 at 2.56–5.12.
+- I_int, A: natCa 8.1±1.9 at 1.28–2.56 (C 4.8±0.6 passes: borderline), 4.6±0.3 at 2.56–5.12. The 1.28–2.56 value
+  comes from two averages at 1.51 MeV whose reference has two points below them (−26 % and −24 %); without them A is
+  4.8±0.4. Borderline either way: check band 1.28–2.56, so σ_tot is written from 0.64 (half the check band's lower
+  edge). 40Ca shares natCa's rows: its own 1.28–2.56 bin has 2 averages, 4.9±0.8 at
+  2.56–5.12.
 - TALYS CE 0.41 at 2.56–5.12, 0.004 at 5.12–10.24.
 
 ### n-ni
 
-natNi. W_ang floor-2.56 with check 1.28-2.56, W_int floor-1.28 (carried over).
+natNi. W_ang floor-2.56 with check 1.28-2.56; W_int floor-1.28 with check 0.64-1.28.
 
 - I_ang, A: 12.1±0.7 at 0.64–1.28, 5.1±0.3 (241) at 1.28–2.56 (C 5.3±0.3), 2.8 at 2.56–5.12. Borderline: check band
   1.28–2.56.
-- I_int, A: 9.5±0.8 at 0.64–1.28 (C 4.4±0.4), 3.4 at 1.28–2.56.
+- I_int, A: 9.5±0.8 at 0.64–1.28 (C 4.4±0.4 passes: borderline), 3.4 at 1.28–2.56. Check band 0.64–1.28; σ_tot
+  is written from 0.32.
 
 ### n-pb
 
@@ -97,9 +115,11 @@ natPb, 206Pb, 208Pb.
 natSn, 116Sn, 118Sn, 120Sn, 122Sn (estimator A).
 
 - natSn: I_ang 9.3±0.9 at 0.01–0.02, 7.8±1.3 at 0.02–0.04, 4.5±0.9 at 0.04–0.08 (C 7.5±1.1 and 4.6±0.9): W_ang
-  floor-0.04. I_int 6.1±1.3 at 0.01–0.02 (C 4.8±1.2, borderline), 3.2 at 0.02–0.04: W_int floor-0.02 (carried over).
-- 116Sn, 118Sn: no dense set; natSn as proxy: W_ang floor-0.04. W_int stays the computed limit (116Sn 0.03, 118Sn
-  below the floor).
+  floor-0.04. I_int 6.1±1.3 at 0.01–0.02 (C 4.8±1.2; borderline), 3.2 at 0.02–0.04: W_int floor-0.02 with check
+  0.01-0.02 (the whole window above the floor). σ_tot is written from the floor.
+- 116Sn, 118Sn: no dense set; natSn is the proxy for W_ang only: floor-0.04. W_int is each isotope's own computed
+  limit (n-computed), since natSn's σ_tot does not say where an isotope's σ_tot averages are usable: 116Sn 0.03, 118Sn
+  below the floor, so no W_int.
 - 120Sn (Carlton 10639005, 0.020–0.120 MeV): I_ang 6.7±0.7, 7.0±0.8, 10.2±2.3 in its three bins: structure to the
   end of the set, W_ang floor-0.16 (`data end`). I_int 2.8 at 0.04–0.08, 3.4 at 0.08–0.16: W_int floor-0.04.
 - 122Sn (Carlton 13148002, 0.040–0.309 MeV): I_ang 15.1±2.7, 9.9±0.9, 7.5±0.9: W_ang floor-0.32 (`data end`). I_int
@@ -120,11 +140,13 @@ natSn, 116Sn, 118Sn, 120Sn, 122Sn (estimator A).
 natZr, 90Zr, 92Zr, 94Zr.
 
 - 90Zr: I_ang A 12.3±0.9 at 0.32–0.64, 7.0±0.5 at 0.64–1.28 (C 6.9±0.6), 3.1 at 1.28–2.56: W_ang floor-1.28. I_int
-  A 5.7±1.4 at 0.32–0.64 (borderline), 3.2 at 0.64–1.28: W_int floor-0.64 (carried over).
+  A 5.7±1.4 at 0.32–0.64 (within 1 sd: borderline; C 5.0), 3.2 at 0.64–1.28: W_int floor-0.64 with check 0.32-0.64;
+  σ_tot is written from 0.16.
 - natZr: the walk passes from the written data start 0.32 (I_ang 4.2 at 0.64–1.28). W_int floor-0.64 (carried over;
   the averaging diagnostic's 0.32–0.64 bin fluctuated 7.8±2.3 with the data written to the floor).
 - 92Zr (10225020, 10468005): the first edge-trimmed average is at 0.59 MeV, so nothing below 0.64 can be averaged:
-  W_int floor-0.64. I_ang A 5.3±1.0 at 0.32–0.64 (C 2.5±0.7), 3.7 at 0.64–1.28: W_ang floor-0.64.
+  W_int floor-0.64. I_ang A 5.3±1.0 at 0.32–0.64 (C 2.5±0.7; borderline), 3.7 at 0.64–1.28: W_ang floor-0.64 with
+  check 0.32-0.64 (no angular records there).
 - 94Zr: no dense set. W_ang floor-0.64 from natZr's window; W_int the computed limit 0.0894.
 
 ### n-data-start
@@ -135,8 +157,8 @@ natZr, 90Zr, 92Zr, 94Zr.
   floor-2.94, the first trimmed average.
 - 64Ni, 14661006 (2.50–29.7 MeV): I_ang 3.6±0.5 at 2.56–5.12. Window floor-3.25.
 - 112Sn, 14661004 (3.0–29.7 MeV): I_ang 1.1 at 2.56–5.12. Window floor-3.89.
-- 124Sn, 14661003 (3.0–29.7 MeV): I_ang 2.4 at 2.56–5.12. Window floor-2.56 (Carlton 13605002 at 0.16–0.32 MeV
-  fluctuates 9.2±1.5; no data at 0.32–2.56).
+- 124Sn, 14661003 (3.0–29.7 MeV): I_ang 2.4 at 2.56–5.12. Window floor-2.56, `data end`: Carlton 13605002 at 0.16–0.32 MeV
+  fluctuates 9.2±1.5 to its end, and there are no data at 0.32–2.56.
 
 ### n-guard
 
@@ -285,22 +307,49 @@ natC, 12C, natO, 16O: floor-20.48 with check band 10.24-20.48 (W_ang = W_int).
 
 ## Departures from the walk
 
-Where the table differs from what the factor-2 walk gives (`--check`), on purpose:
+`--check` judges every window against the factor-2 walk, its check band, and the quarter-octave edge. Each value it
+does not pass is listed here, by kind.
 
-- `elm/Ca_0/n` `W_int`, `elm/Ni_0/n` `W_int`, `elm/Sn_0/n` `W_int`, `elm/Zr_90/n` `W_int`: carried over from the
-  averaging diagnostic without a check band. The failing bin is borderline only by estimator C or within 1 sd; the
-  written data start one bin below, so the walk cannot settle it.
-- `elm/Pb_206/n` `W_ang`: the 5.12–10.24 bin fails on one set's scatter (n-pb); kept at 1.28.
-- `elm/Sn_118/n` `W_int`: the natSn proxy gives 0.02 (borderline); the computed limit (below the floor) is kept for
-  an isotope without data of its own.
+### Factor-2 walk
+
+The table's window or check band differs from the factor-2 walk's, on purpose:
+
+- `elm/Ca_40/n` `W_int`: 40Ca shares natCa's rows (n-ca); its own 1.28–2.56 bin has 2 averages, so its walk passes
+  to the data start.
+- `elm/Ca_44/n` `W_int`, `elm/Ni_64/n` `W_int`, `elm/Sn_112/n` `W_int`: the window ends at the set's first
+  edge-trimmed average (n-data-start); the walk's edge is the bin edge below it.
+- `elm/Zr_0/n` `W_int`, `elm/Zr_94/n` `W_ang`: natZr's W_int 0.64 is carried over (n-zr); the walk passes from the
+  written data start 0.32. 94Zr's W_ang is natZr's.
+- `elm/Pb_206/n` `W_int`: W_int equals W_ang (1.28); the walk at I_int passes down to 0.64.
+- `elm/Pb_206/n` `W_ang`: the 5.12–10.24 bin fails on one set's scatter (n-pb); kept at 1.28. The walk gives
+  floor-10.24 with check 1.28-10.24.
 - `elm/Sr_86/n` `W_int`: the check band runs down to today's limit 0.03 MeV; the walk's narrow edge is 0.04 (no
   populated bin below).
-- `elm/Zr_92/n` `W_ang`: the 0.32–0.64 bin is borderline (A 5.3±1.0, C 2.5); no check band, since W_int covers it.
 - `elm_light/O_0/n` `W_int`, `elm_light/O_16/n` `W_int`: the quarter-octave bins at 8.61–12.18 MeV are marginal;
   W_int is raised to W_ang (12.2), the marginal band a check band (n-o).
 - `elm_light/C_0/p` `W_ang`, `elm_light/C_0/p` `W_int`, `elm_light/C_12/p` `W_ang`, `elm_light/C_12/p` `W_int`:
   elastic excitation-function data, not the light-proton default (p-c-o).
 - `elm_light/O_0/p` `W_ang`, `elm_light/O_0/p` `W_int`, `elm_light/O_16/p` `W_ang`, `elm_light/O_16/p` `W_int`:
   the same (p-c-o).
+
+### Quarter-octave edges
+
+The quarter-octave edge differs from the table's edge. The table is on the quarter-octave edge for 12C and 16O W_ang
+(the 10.24–12.18 bin fails clearly, the bins above pass); everywhere else it keeps the factor-2 edge:
+
+- `elm_light/C_0/n` `W_ang`, `elm_light/C_12/n` `W_ang`: 12.2 on the quarter-octave edge; the factor-2 bin
+  10.24–20.48 is borderline (n-c).
+- `elm_light/O_0/n` `W_ang`, `elm_light/O_16/n` `W_ang`: 12.2 on the quarter-octave edge; the factor-2 bin
+  10.24–20.48 fails (n-o).
+- Quarter-octave edge above the table's: `elm_light/S_0/n` `W_ang`, `elm_light/S_32/n` `W_ang`,
+  `elm_light/S_34/n` `W_ang` (6.09), `elm/Pb_0/n` `W_ang` (1.81).
+- Quarter-octave edge below the table's, where the top quarter-octave bins of the failing factor-2 bin do not fail
+  clearly: `elm/Ca_0/n` `W_int` (1.81), `elm/Ca_0/n` `W_ang`, `elm/Ca_40/n` `W_ang` (4.31), `elm/Ni_0/n`
+  `W_ang`, `elm/Pb_208/n` `W_ang` (2.15), `elm/Sn_0/n` `W_ang`, `elm/Sn_116/n` `W_ang`, `elm/Sn_118/n` `W_ang`
+  (0.034), `elm/Sn_120/n` `W_ang` (0.11), `elm/Sn_122/n` `W_ang` (0.27), `elm/Sr_86/n` `W_ang` (0.76),
+  `elm/Zr_90/n` `W_ang` (0.91), `elm_light/Ar_0/n` `W_ang`, `elm_light/Ar_40/n` `W_ang` (3.62), `elm_light/Mg_0/n`
+  `W_ang`, `elm_light/Mg_24/n` `W_ang`, `elm_light/Mg_26/n` `W_ang`, `elm_light/O_18/n` `W_ang`,
+  `elm_light/Si_0/n` `W_ang`, `elm_light/Si_28/n` `W_ang` (7.24), `elm_light/S_0/n` `W_int`, `elm_light/S_32/n`
+  `W_int`, `elm_light/S_34/n` `W_int` (3.04).
 
 Quarter-octave edges are written rounded: 12.18 MeV as 12.2 (12C and 16O neutrons).
