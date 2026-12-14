@@ -779,7 +779,9 @@ for _s, _t in (("20302008", "reactor-grade graphite, 9.984 atoms/b"), ("20909002
     _ic("natural", _s, _GRAPHITE.format(_t))
 # natural: the silent C / O (first kept as the coded isotope by abundance >= 98 %)
 _ic("natural", SILENT_CO, "no composition in EXFOR or the paper (or the paper unavailable); carbon / oxygen sample "
-                          "with nothing said: natural (X_0 file, composition weights)")
+                          "with nothing said: natural (X_0 file, composition weights). The coded isotope is "
+                          f"{100 * ISOTOPE_CODED_KEEP_ABUNDANCE:g} % or more of the natural element (12C 98.94 %, 16O "
+                          "99.76 %), so isotope and natural sample differ by less than 0.2 % in sigma_tot")
 # paper silent or unavailable, abundance >= ISOTOPE_CODED_KEEP_ABUNDANCE
 _ic("abundance", "10047094", "Foster & Glasgow, PRC 3, 576 (1971), p. 586: elements > 99.0 % one isotope labelled by "
                              "that isotope: natural Th (232Th 99.98 %), mononuclidic")
@@ -921,7 +923,7 @@ FLAGGED: dict[str, str] = {
     "E2616005": ("sigma_R as the sum of measured isotope-production cross sections (ANALYSIS): effectively a "
                  "lower bound on sigma_R"),
     "13569018": ("208Pb by the difference of matched R206 and R208 + natural-Pb samples; "
-                 "DATA-ERR is 0.008-0.03 % of the value, implausibly small for a difference measurement "
+                 "DATA-ERR is 0.008-0.03 % of the value, implausibly small for a difference measurement; "
                  "the 0.5 % normalisation and the evaluation's statistical floor dominate"),
     "13735002": "assumed_enrichment: " + _ORELA_208,
     "13732002": ("assumed_enrichment: " + _ORELA_208 + "; low-energy detector / background systematic 10 % below "
@@ -1124,8 +1126,9 @@ for _e, (_subs, _why) in _CORE_ADOPTED.items():
         CORE.setdefault(_s, _why)
 #: Pruitt 14661 is core (every used subentry in elm / elm_light, never elm_test); a subentry already
 #: core (14661014, a 12C evaluation member) keeps that reason
-_PRUITT = ("Pruitt et al. 2020 (LANSCE, EXFOR 14661): modern, well documented (shared entry normalisation, run-"
-           "configuration drift modes, water term; decisions, the Pruitt and high-energy drift sections), 2.5-300 MeV")
+_PRUITT = ("Pruitt et al., PRC 102, 034601 (2020) (LANSCE, EXFOR 14661): modern, well documented (a shared entry "
+           "normalisation of about 1 %, run-configuration drift modes, a water term for the water samples), "
+           "2.5-300 MeV")
 PRUITT_CORE_SUBENTRIES: dict[str, str] = {
     "14661006": "the only isotopic 64Ni sigma_tot above ~20 MeV (to 290 MeV): unique coverage",
     "14661004": "the only isotopic 112Sn sigma_tot (3.9-300 MeV): unique coverage",
@@ -1173,7 +1176,7 @@ TEST_CORPUS = "elm_test"
 #: move back)
 OUT_OF_DOMAIN: dict[str, str] = {
     "deformed": (
-        f"deformed target, a rotor (R4/2 = E(4+)/E(2+) >= {ROTOR_R42_MIN:g} from RIPL-3, external/rotor_table.csv; "
+        f"deformed target, a rotor (R4/2 = E(4+)/E(2+) >= {ROTOR_R42_MIN:g} from the RIPL-3 discrete levels; "
         f"a natural element with >= {NATURAL_ROTOR_MIN_FRACTION:.0%} rotor atoms): 232Th, 238U, natural U, natural "
         "Sm (152Sm, 154Sm): a spherical optical model is not adequate; an extrapolation test"),
     "inverse-kinematics": "rare-isotope beam on hydrogen (inverse kinematics): outside the stable targets "

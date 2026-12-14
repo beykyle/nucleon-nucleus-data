@@ -1141,7 +1141,7 @@ def _composition(s: IntegralSet) -> dict:
             low, src = D.ENRICHMENT[key]
             return {"kind": "isotopic" if low >= D.ISOTOPIC_MIN else "enriched", "isotopes": [[A, Z, None]],
                     "fraction_err": None, "source": src, "other_elements": other, "lower_bound": low,
-                    "note": f"{A}{_symbol(Z)} at least {low:.0%} (decisions.ENRICHMENT)"}
+                    "note": f"{A}{_symbol(Z)} at least {low:.0%} (an enrichment stated in the entry's text)"}
     frac = None
     for m in _PCT_ISO.finditer(text):
         if int(m.group(2)) == A and m.group(3).lower() == _symbol(Z).lower():

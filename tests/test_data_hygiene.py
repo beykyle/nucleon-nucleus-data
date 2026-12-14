@@ -167,3 +167,18 @@ def test_frame_verdict_sources_are_citations():
     bad = [(r["subentry"], r["source"]) for r in rows
            if re.search(r"\.pdf|\.py\b|scripts|build/", r["source"], re.IGNORECASE)]
     assert rows and not bad, bad
+
+
+def test_decision_texts_stand_on_their_own():
+    """Out-of-domain reasons, the Pruitt core reason, the silent C / O composition and the Finlay 208Pb flag: no file,
+    code name or document section; the threshold stated; the clauses separated."""
+    from nn_corpora import decisions as D
+
+    texts = [*D.OUT_OF_DOMAIN.values(), D._PRUITT, D.ISOTOPE_CODED["10037011"]["source"], D.FLAGGED["13569018"]]
+    for t in texts:
+        assert not offences(t), (t, offences(t))
+        assert "decisions" not in t and "section" not in t, t
+    assert "98 %" in D.ISOTOPE_CODED["10037011"]["source"]
+    assert "difference measurement; the 0.5 % normalisation" in D.FLAGGED["13569018"]
+    src = (REPO / "src" / "nn_corpora" / "integral_curate.py").read_text()
+    assert not re.search(r'f"[^"\n]*\(decisions\.', src)    # no code name in a text written into records
