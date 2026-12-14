@@ -51,6 +51,10 @@ M_ELECTRON = 0.51099895  # MeV
 # ---------------------------------------------------------------------------
 
 
+#: the per-point arrays of an IntegralSet, which follow the points through cuts and sorts
+POINT_ATTRS = ("x", "x_err", "y", "energy_resolution", "bin_width", "y_err", "y_err_stat", "y_err_sys_point", "flag")
+
+
 @dataclass(eq=False)
 class IntegralSet:
     """One EXFOR data set (subentry, pointer) on its way to a record."""
@@ -74,6 +78,9 @@ class IntegralSet:
     energy_resolution_source: str | None = None
     bin_width: np.ndarray | None = None  # full width, MeV
     bin_width_source: str | None = None
+    #: EXFOR's FLAG column (float, NaN where a point has none; None without one) and what its values mean
+    flag: np.ndarray | None = None
+    flag_notes: dict = field(default_factory=dict)
     sample: str = ""
     status: str = ""
     history: str = ""
@@ -113,7 +120,7 @@ class IntegralSet:
         return 0 if self.x is None else int(self.x.size)
 
     def points(self) -> Points:
-        return Points(self.x, self.y, self.y_err, self.norm_err or 0.0)
+        return Points(self.x, self.y, self.y_err, self.norm_err or 0.0, {} if self.flag is None else {"flag": self.flag})
 
     def apply(self, step) -> None:
         """Apply a step that changes values, uncertainties or the normalisation, and append it to the chain."""
@@ -128,7 +135,7 @@ class IntegralSet:
 
     def select(self, keep: np.ndarray) -> None:
         keep = np.asarray(keep, bool)
-        for attr in ("x", "x_err", "y", "energy_resolution", "bin_width", "y_err", "y_err_stat", "y_err_sys_point"):
+        for attr in POINT_ATTRS:
             v = getattr(self, attr)
             if v is not None:
                 setattr(self, attr, np.asarray(v)[keep])
@@ -447,7 +454,7 @@ def _energy_columns(ds, x_mev: np.ndarray):
 def read_set(sector: str, entry: str, subentry: str, pointer: str, nucleus, reaction: str,
              result: IntegralResult, raw: bool = False) -> IntegralSet | None:
     """Read one data set from x4i3 with every data-error column, or record why not."""
-    from exfor_tools.parsing import parse_energy_dependent_xs, parse_inc_energy
+    from exfor_tools.parsing import parse_energy_dependent_xs, parse_flag, parse_inc_energy
 
     key = subentry + (f"#{pointer}" if pointer else "")
     kin = "inverse" if sector.endswith("inverse") else "forward"
@@ -506,7 +513,9 @@ def read_set(sector: str, entry: str, subentry: str, pointer: str, nucleus, reac
         columns.append((lab, np.abs(np.asarray(v, dtype=float)), blank))
     s = IntegralSet(sector=sector, entry=entry, subentry=subentry, pointer=pointer, nucleus=tuple(nucleus),
                     reaction=reaction, quantity=q, kinematics="inverse" if sector.endswith("inverse") else "forward",
-                    x=x, x_err=x_err, y=y, columns=columns)
+                    x=x, x_err=x_err, y=y, columns=columns, flag=parse_flag(ds))
+    if s.flag is not None:
+        s.flag_notes = _flag_notes(entry, subentry)
     if subentry in D.ROW_SELECT:  # rows chosen by a column value (review bug 5: O0213 absorber cuts)
         col, val, why = D.ROW_SELECT[subentry]
         i = labels.index(col)
@@ -537,6 +546,19 @@ def read_set(sector: str, entry: str, subentry: str, pointer: str, nucleus, reac
     s.read_args = {"sector": sector, "entry": entry, "subentry": subentry, "pointer": pointer,
                    "nucleus": list(nucleus), "reaction": reaction, "raw": raw}
     return s
+
+
+def _flag_notes(entry: str, subentry: str) -> dict:
+    """{flag value: text} of the BIB keyword FLAG (``exfor_tools.exfor_entry.extract_flag_notes``); empty when the
+    entry is not in the x4i3 index (a set read from the raw file)."""
+    from exfor_tools.db import __EXFOR_DB__
+    from exfor_tools.exfor_entry import extract_flag_notes
+
+    try:
+        entry_data = __EXFOR_DB__.retrieve(ENTRY=entry)[entry]
+    except KeyError:
+        return {}
+    return extract_flag_notes(entry_data, subentry)
 
 
 def read_integral(sector, entry, subentry, pointer, nucleus, reaction, raw) -> Points:
@@ -948,6 +970,8 @@ def average_pointers(result: IntegralResult) -> None:
         base.select(keep)
         base.y, base.y_err = avg.y, avg.y_err
         base.y_err_stat, base.y_err_sys_point = avg.aligned["y_err_stat"], avg.aligned["y_err_sys_point"]
+        base.flag = avg.aligned.get("flag")  # an average has no EXFOR flag (NaN), if any pointer had one
+        base.flag_notes = {}
         mean, half_spread, common = avg.y, avg.aligned["y_err_sys_point"], avg.x
         base.columns = []
         pointers = ", ".join(o.pointer for o in sets)
@@ -1449,7 +1473,7 @@ def _window(s: IntegralSet, result: IntegralResult) -> str | None:
     order = np.argsort(s.x, kind="stable")
     if np.any(np.diff(s.x) < 0):
         s.chain.append(Sort(order=order.tolist()))
-        for attr in ("x", "x_err", "y", "energy_resolution", "bin_width", "y_err", "y_err_stat", "y_err_sys_point"):
+        for attr in POINT_ATTRS:
             v = getattr(s, attr)
             if v is not None:
                 setattr(s, attr, np.asarray(v)[order])
@@ -1479,6 +1503,8 @@ def _record(s: IntegralSet, limits: dict | None = None) -> serialize.Record:
     if s.y_err_sys_point is not None:
         data["y_err_sys_point"] = _list(s.y_err_sys_point)
     data["systematic_normalization_error"] = float(s.norm_err)
+    if s.flag is not None:
+        data["flag"] = _list(s.flag)
     if s.energy_resolution is not None and np.any(np.isfinite(s.energy_resolution)):
         data["energy_resolution"] = _list(s.energy_resolution)
     if s.bin_width is not None and np.any(np.isfinite(s.bin_width)):
@@ -1497,6 +1523,8 @@ def _record(s: IntegralSet, limits: dict | None = None) -> serialize.Record:
     }
     if s.pointer:
         payload["pointer"] = s.pointer
+    if s.flag is not None and s.flag_notes:
+        payload["flag_notes"] = {f"{k:g}": v for k, v in s.flag_notes.items()}
     if s.error_model:
         payload["error_model"] = s.error_model
     payload["error_roles"] = dict(s.roles)
