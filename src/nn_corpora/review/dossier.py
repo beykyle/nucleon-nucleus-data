@@ -212,10 +212,10 @@ class System:
 
         recs = self.records.get("neutron_total", [])
         _md(f"## 4. σ_tot averaging, per set ({len(recs)} sets)\n\nGrey: the curated points. Shaded: the ranges kept out "
-            "of default use, with reasons. Colour: averages with I(E) = max(0.05E, 5D(E)) (nn_corpora.averaging; "
-            "Lorentzian weights truncated at 3I, energy-interval weighted, edge-trimmed) over the default-use range, "
-            "inner bar the experimental error (pre-floor y_err), outer bar with the fluctuation envelope max(law, "
-            "binned + 1 sd) of the target's pooled estimate (KD03 template).")
+            "of default use, with reasons. Colour: averages with I(E) = max(0.05E, 5D(E)) (nn_corpora.averaging) "
+            "over the default-use range, inner bar the experimental error (pre-floor y_err), outer bar with the "
+            "fluctuation envelope max(law, binned + 1 sd) of the target's pooled estimate (KD03 template). "
+            + P.AVERAGING_NOTE)
         if not recs:
             return
         P.WARNINGS.clear()

@@ -244,3 +244,12 @@ def test_dense_energies_cap_the_slot():
     slots = P.energy_slots(recs)
     assert [len(s.records) for s in slots] == [6, 6, 6, 2]
     assert all(s.hi - s.lo <= 1.0 for s in slots)
+
+
+def test_averaging_convention_is_stated():
+    """The averages use [E-3I, E+3I) and are correlated (overlapping windows): the figure and the dossier say so."""
+    assert "[E-3I, E+3I)" in P.AVERAGING_NOTE and "understated" in P.AVERAGING_NOTE
+    rec = max(R.system_records("elm", "Ca_40", DATA)["neutron_total"], key=lambda r: len(r["data"]["x"]))
+    fig = P.sigma_tot_figure(rec, "Ca_40", "C0", None, "elm", compute=False)
+    assert "[E-3I, E+3I)" in fig.axes[0].get_title()
+    plt.close(fig)

@@ -2,16 +2,16 @@
 
 # kduq_evaluated: coverage
 
-Per sector: the data sets read and what became of them (written as records, left out by stage, merged into another record, routed to another corpus), from `data/kduq_evaluated/excluded.json`; then the records, points, targets and incident energies written.
+Per sector: the data sets read and what became of them (written as records, left out by stage, merged into another record), from `data/kduq_evaluated/excluded.json`; then the records, points, targets and incident energies written.
 
-| sector | read | written | left out (read / convert / curate / evaluate) | merged | routed out / in | records | points | targets | energies (MeV) |
-|---|---:|---:|---|---:|---|---:|---:|---:|---|
-| neutron_ay | 31 | 30 | 1 / 0 / 0 / 0 | 0 | 0 / 0 | 30 | 637 | 10 | 1.8-17 |
-| neutron_elastic | 608 | 583 | 19 / 6 / 0 / 0 | 0 | 0 / 0 | 583 | 14913 | 75 | 0.98-136 |
-| neutron_total | 68 | 66 | 2 / 0 / 0 / 0 | 0 | 0 / 0 | 66 | 4536 | 25 | 3.5957e-05-297.8 |
-| proton_ay | 61 | 54 | 0 / 3 / 4 / 0 | 0 | 0 / 0 | 54 | 1606 | 12 | 14-201.4 |
-| proton_elastic | 132 | 100 | 9 / 7 / 16 / 0 | 0 | 0 / 0 | 100 | 4155 | 13 | 9.7-201.4 |
-| proton_reaction | 89 | 81 | 8 / 0 / 0 / 0 | 0 | 0 / 0 | 81 | 228 | 15 | 8.7-234 |
+| sector | read | written | left out (read / convert / curate / evaluate) | merged | records | points | targets | energies (MeV) |
+|---|---:|---:|---|---:|---:|---:|---:|---|
+| neutron_ay | 31 | 30 | 1 / 0 / 0 / 0 | 0 | 30 | 637 | 10 | 1.8-17 |
+| neutron_elastic | 608 | 583 | 19 / 6 / 0 / 0 | 0 | 583 | 14913 | 75 | 0.98-136 |
+| neutron_total | 68 | 66 | 2 / 0 / 0 / 0 | 0 | 66 | 4536 | 25 | 3.5957e-05-297.8 |
+| proton_ay | 61 | 54 | 0 / 3 / 4 / 0 | 0 | 54 | 1606 | 12 | 14-201.4 |
+| proton_elastic | 132 | 100 | 9 / 7 / 16 / 0 | 0 | 100 | 4155 | 13 | 9.7-201.4 |
+| proton_reaction | 89 | 81 | 8 / 0 / 0 / 0 | 0 | 81 | 228 | 15 | 8.7-234 |
 
 ## records per target
 

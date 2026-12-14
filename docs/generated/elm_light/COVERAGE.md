@@ -2,17 +2,17 @@
 
 # elm_light: coverage
 
-Per sector: the data sets read and what became of them (written as records, left out by stage, merged into another record, routed to another corpus), from `data/elm_light/excluded.json`; then the records, points, targets and incident energies written.
+Per sector: the data sets read and what became of them (written as records, left out by stage, merged into another record), from `data/elm_light/excluded.json`; then the records, points, targets and incident energies written.
 
-| sector | read | written | left out (read / convert / curate / evaluate) | merged | routed out / in | records | points | targets | energies (MeV) |
-|---|---:|---:|---|---:|---|---:|---:|---:|---|
-| charge_exchange | 32 | 14 | 5 / 6 / 6 / 0 | 1 | 0 / 0 | 14 | 185 | 5 | 7.2-35 |
-| elastic_ay | 2282 | 506 | 9 / 1589 / 178 / 0 | 0 | 0 / 0 | 506 | 8133 | 10 | 0.5-200 |
-| elastic_diff_xs | 70041 | 4673 | 89 / 64838 / 440 / 0 | 1 | 0 / 0 | 4673 | 49073 | 12 | 0.3-200 |
-| elastic_diff_xs_direct | 4673 | 4673 | 0 / 0 / 0 / 0 | 0 | 0 / 0 | 4673 | 49073 | 12 | 0.3-200 |
-| neutron_total | 664 | 276 | 170 / 96 / 121 / 0 | 1 | 0 / 0 | 276 | 128358 | 12 | 0.01001-300 |
-| proton_reaction | 78 | 35 | 35 / 2 / 6 / 0 | 0 | 0 / 0 | 35 | 289 | 8 | 9.15-231 |
-| proton_reaction_direct | 35 | 35 | 0 / 0 / 0 / 0 | 0 | 0 / 0 | 35 | 289 | 8 | 9.15-231 |
+| sector | read | written | left out (read / convert / curate / evaluate) | merged | records | points | targets | energies (MeV) |
+|---|---:|---:|---|---:|---:|---:|---:|---|
+| charge_exchange | 32 | 14 | 5 / 6 / 6 / 0 | 1 | 14 | 185 | 5 | 7.2-35 |
+| elastic_ay | 2282 | 506 | 9 / 1589 / 178 / 0 | 0 | 506 | 8133 | 10 | 0.5-200 |
+| elastic_diff_xs | 70041 | 4673 | 89 / 64838 / 440 / 0 | 1 | 4673 | 49073 | 12 | 0.3-200 |
+| elastic_diff_xs_direct | 4673 | 4673 | 0 / 0 / 0 / 0 | 0 | 4673 | 49073 | 12 | 0.3-200 |
+| neutron_total | 664 | 276 | 170 / 96 / 121 / 0 | 1 | 276 | 128358 | 12 | 0.01001-300 |
+| proton_reaction | 78 | 35 | 35 / 2 / 6 / 0 | 0 | 35 | 289 | 8 | 9.15-231 |
+| proton_reaction_direct | 35 | 35 | 0 / 0 / 0 / 0 | 0 | 35 | 289 | 8 | 9.15-231 |
 
 ## records per target
 

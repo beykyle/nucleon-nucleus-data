@@ -2,12 +2,12 @@
 
 # sm3: coverage
 
-Per sector: the data sets read and what became of them (written as records, left out by stage, merged into another record, routed to another corpus), from `data/sm3/excluded.json`; then the records, points, targets and incident energies written.
+Per sector: the data sets read and what became of them (written as records, left out by stage, merged into another record), from `data/sm3/excluded.json`; then the records, points, targets and incident energies written.
 
-| sector | read | written | left out (read / convert / curate / evaluate) | merged | routed out / in | records | points | targets | energies (MeV) |
-|---|---:|---:|---|---:|---|---:|---:|---:|---|
-| charge_exchange | 12 | 12 | 0 / 0 / 0 / 0 | 0 | 0 / 0 | 12 | 377 | 4 | 25-45 |
-| elastic_diff_xs | 35 | 34 | 1 / 0 / 0 / 0 | 0 | 0 / 0 | 34 | 1451 | 4 | 7.97-49.35 |
+| sector | read | written | left out (read / convert / curate / evaluate) | merged | records | points | targets | energies (MeV) |
+|---|---:|---:|---|---:|---:|---:|---:|---|
+| charge_exchange | 12 | 12 | 0 / 0 / 0 / 0 | 0 | 12 | 377 | 4 | 25-45 |
+| elastic_diff_xs | 35 | 34 | 1 / 0 / 0 / 0 | 0 | 34 | 1451 | 4 | 7.97-49.35 |
 
 ## records per target
 

@@ -7,7 +7,7 @@ Both are read off the data, so they cannot drift from it:
   every data set left out (``data/<corpus>/excluded.json``, all stages), one row each, grouped by reason. A reason
   shared by more than ``--max-rows`` rows (a rule applied to a whole sector, such as the error floor) is listed as one
   row per sector and target instead, with its counts.
-* ``COVERAGE.md``: per sector, the data sets read, written, left out (by stage), merged and routed; records, points,
+* ``COVERAGE.md``: per sector, the data sets read, written, left out (by stage) and merged; records, points,
   targets and energies; and the records per target.
 
 Usage::
@@ -154,10 +154,9 @@ def write_coverage(corpus: str) -> str:
     ex = excluded(corpus)["sectors"]
     lines = [HEADER.format(corpus=corpus), "", f"# {corpus}: coverage", "",
              "Per sector: the data sets read and what became of them (written as records, left out by stage, merged "
-             "into another record, routed to another corpus), from `data/" + corpus + "/excluded.json`; then the "
+             "into another record), from `data/" + corpus + "/excluded.json`; then the "
              "records, points, targets and incident energies written.", "",
-             "| sector | read | written | left out (read / convert / curate / evaluate) | merged | routed out / in | "
-             "records | points | targets | energies (MeV) |", "|---|---:|---:|---|---:|---|---:|---:|---:|---|"]
+             "| sector | read | written | left out (read / convert / curate / evaluate) | merged | records | points | targets | energies (MeV) |", "|---|---:|---:|---|---:|---:|---:|---:|---|"]
     for sector in sorted(set(recs) | set(ex)):
         rs = recs.get(sector, [])
         sec = ex.get(sector, {})
@@ -172,7 +171,7 @@ def write_coverage(corpus: str) -> str:
         erange = f"{min(es):g}-{max(es):g}" if es else ""
         lines.append(f"| {sector} | {sec.get('read', '')} | {sec.get('written', len(rs))} | "
                      + " / ".join(str(stages.get(s, 0)) for s in ("read", "convert", "curate", "evaluate"))
-                     + f" | {sec.get('combined', 0)} | {sec.get('routed_out', 0)} / {sec.get('routed_in', 0)} | "
+                     + f" | {sec.get('combined', 0)} | "
                      f"{len(rs)} | {pts} | {len({r['target'] for r in rs})} | {erange} |")
     sectors = sorted(recs)
     lines += ["", "## records per target", "", "| target | " + " | ".join(sectors) + " |",

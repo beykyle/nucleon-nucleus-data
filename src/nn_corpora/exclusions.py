@@ -11,11 +11,11 @@ The builders record each exclusion as they make it (``exclude``, ``exclude_measu
 count what they read and what they merged into another record (``count``); ``serialize.write_sector`` writes a
 sector's entries with its records (``flush``). Per corpus-sector the file states
 
-    read = written + excluded + combined + routed_out - routed_in
+    read = written + excluded + combined
 
-where ``combined`` counts data sets merged into another record (pointers of one measurement), and ``routed_out`` /
-``routed_in`` data sets one build reads for another corpus (the out-of-domain routing to elm_test);
-``tests/test_exclusions.py`` checks it against the records on disk.
+where ``combined`` counts data sets merged into another record (pointers of one measurement);
+``tests/test_exclusions.py`` checks it against the records on disk. A data set one build reads for another corpus
+(the out-of-domain routing to elm_test) is left to that corpus's build (``scoped``).
 
 Kept-but-excluded records (curation status "excluded") are records, not exclusions: they stay in the corpus with
 their reasons in the ``curation`` block.
@@ -29,9 +29,9 @@ from pathlib import Path
 
 from .chain import Chain, Exclude
 
-#: (corpus, sector) -> {"read", "combined", "routed_out", "routed_in", "excluded": [entry, ...]}
+#: (corpus, sector) -> {"read", "combined", "excluded": [entry, ...]}
 LEDGER: dict[tuple[str, str], dict] = {}
-COUNTS = ("read", "combined", "routed_out", "routed_in")
+COUNTS = ("read", "combined")
 FILENAME = "excluded.json"
 
 
@@ -40,7 +40,7 @@ def _sector(corpus: str, sector: str) -> dict:
 
 
 def count(corpus: str, sector: str, **n: int) -> None:
-    """Add to the counts of a corpus-sector (``read``, ``combined``, ``routed_out``, ``routed_in``)."""
+    """Add to the counts of a corpus-sector (``read``, ``combined``)."""
     s = _sector(corpus, sector)
     for k, v in n.items():
         if k not in COUNTS:
@@ -232,9 +232,8 @@ def flush(corpus: str, sector: str, written: int, data_dir: Path) -> Path:
 
 
 def balance(section: dict) -> int:
-    """read - (written + excluded + combined + routed_out - routed_in): 0 when every data set read is accounted for."""
-    return section["read"] - (section["written"] + n_excluded(section) + section.get("combined", 0)
-                              + section.get("routed_out", 0) - section.get("routed_in", 0))
+    """read - (written + excluded + combined): 0 when every data set read is accounted for."""
+    return section["read"] - (section["written"] + n_excluded(section) + section.get("combined", 0))
 
 
 def chain_of(entry: dict) -> Chain:

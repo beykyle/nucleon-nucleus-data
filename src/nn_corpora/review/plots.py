@@ -7,6 +7,7 @@
 - ``sector_overview``: every target of a sector, one small panel each.
 - ``sigma_tot_figure``: one sigma_tot set: its points in grey, the excluded ranges shaded with their reasons, and the
   I(E) = max(0.05E, 5D) averages (``nn_corpora.averaging``) with experimental and fluctuation-envelope errors.
+  The averaging convention is ``AVERAGING_NOTE``.
 
 Rules (Kyle): plain titles, axes with units and legends inside the figure; data drawn as reported (error bars are the
 record's y_err) in front of model curves; excluded / out-of-domain sets drawn with open markers and labelled so;
@@ -363,6 +364,14 @@ def excluded_ranges(rec: dict) -> list[tuple[float | None, float | None, str]]:
     return out
 
 
+#: what the averages are and what their error bars understate (printed with every sigma_tot figure and dossier section)
+AVERAGING_NOTE = (
+    "Each average uses the points in [E-3I, E+3I) (lower edge included, upper excluded), Lorentzian weights truncated "
+    "there, energy-interval weighted, on a grid spaced 2I and trimmed so that every window lies inside the data. "
+    "Neighbouring windows overlap, so the averages are correlated; the fluctuation bins treat them as independent, so "
+    "the binned sd, and with it the envelope max(law, binned + 1 sd), is understated.")
+
+
 def _short(text: str, n: int = 90) -> str:
     text = " ".join(str(text).split())
     return text if len(text) <= n else text[:n - 1] + "…"
@@ -535,8 +544,8 @@ def sigma_tot_figure(rec: dict, stem: str, colour, tf: TargetFluct | None = None
         note.append(av["I_note"])
     if tf is not None and tf.note:
         note.append("fluctuation: " + tf.note)
-    title = (f"{corpus}: σ_tot(n) on {stem_label(stem)}, {set_label(rec)} ({st}); averages I(E) = max(0.05E, 5D), "
-             f"kernel truncated at 3I, edge-trimmed")
+    title = (f"{corpus}: σ_tot(n) on {stem_label(stem)}, {set_label(rec)} ({st}); averages I(E) = max(0.05E, 5D) "
+             f"over [E-3I, E+3I), edge-trimmed; neighbouring averages correlated")
     warn = [n for n in note if "WARNING" in n]
     ax.set_title(title + ("\n" + textwrap.shorten("; ".join(warn), 200) if warn else ""), fontsize=10,
                  color="C3" if warn else "k")
