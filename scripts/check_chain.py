@@ -8,7 +8,8 @@ Always (no EXFOR needed):
   ``to_json`` and ``slim_reads``, as the writer does).
 
 ``--replay`` (needs the EXFOR database: export X43I_DATAPATH first): replaying the chain from its Read reproduces the
-record's x, y, y_err and normalisation exactly.
+record's x, y, y_err and normalisation exactly, and the per-point arrays the record and the replay both have (x_err,
+...); the record has EXFOR's ``flag`` if and only if the replay does.
 
 ``--inverse`` (needs EXFOR too): undoing the steps from the record's data back to the Read (the invertible steps by
 their inverse; Drop and Window by putting the removed points back as unknown; stopping at a Combine) gives the points
@@ -54,6 +55,15 @@ def undo_to_read(ch: C.Chain, p: C.Points) -> tuple[C.Points, int]:
     return p, len(ch) - 1
 
 
+def same_aligned(q: C.Points, final: C.Points) -> bool:
+    """Whether a replay's per-point arrays match the record's: equal where both have one, and the flag in both or
+    neither (a record leaves out what its writer omits, e.g. an all-zero x_err)."""
+    if ("flag" in q.aligned) != ("flag" in final.aligned):
+        return False
+    return all(np.array_equal(np.asarray(q.aligned[k], dtype=float), np.asarray(final.aligned[k], dtype=float),
+                              equal_nan=True) for k in set(q.aligned) & set(final.aligned))
+
+
 def check_file(path: str, replay: bool, inverse: bool) -> tuple[Counter, list[str]]:
     n, bad = Counter(), []
     for i, rec in enumerate(json.loads(Path(path).read_text())):
@@ -78,7 +88,7 @@ def check_file(path: str, replay: bool, inverse: bool) -> tuple[Counter, list[st
                 q = ch.run()
                 same = (np.array_equal(q.x, final.x, equal_nan=True) and np.array_equal(q.y, final.y, equal_nan=True)
                         and np.array_equal(q.y_err, final.y_err, equal_nan=True)
-                        and q.norm == float(d.get("systematic_normalization_error", 0.0)))
+                        and q.norm == float(d.get("systematic_normalization_error", 0.0)) and same_aligned(q, final))
                 n["replayed"] += 1
                 if not same:
                     bad.append(f"{where}: replay differs")

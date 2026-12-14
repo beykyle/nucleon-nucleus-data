@@ -26,6 +26,8 @@ import functools
 from dataclasses import dataclass
 
 from exfor_tools.db import __EXFOR_DB__
+from x4i3.exfor_column_parsing import (angDistUnits, baseDataKeys, crossSectionUnits, frameSuffix, noUnits,
+                                       percentUnits, variableSuffix)
 
 # exfor_tools treats every label containing "ERR" as a candidate uncertainty column
 # for the observable, except those qualifying the independent variables. Mirrored
@@ -83,12 +85,35 @@ class ErrorAssignment:
         }
 
 
-def candidate_labels(labels) -> list[str]:
-    """The uncertainty columns that describe the observable, in EXFOR order."""
+#: the labels of a data set's value column (DATA, DATA-CM, RATIO, ...), as exfor_tools matches it
+DATA_LABELS = {b + s for b in baseDataKeys for s in variableSuffix + frameSuffix}
+
+#: units an error column can be converted from, per family of the value column's units (exfor_tools reads an error
+#: column only in these: per cent of the value, or the value's own kind of unit)
+UNIT_FAMILIES = tuple(frozenset(u.upper() for u in family) for family in (angDistUnits, crossSectionUnits, noUnits))
+
+
+def convertible(unit, data_unit) -> bool:
+    """Whether an error column in ``unit`` can be converted to the units of values in ``data_unit``: per cent, the
+    same unit, or a unit of the same kind (an ASSUM1-ERR in MB beside values in MB/SR is the error of another
+    quantity)."""
+    unit, data_unit = str(unit).strip().upper(), str(data_unit).strip().upper()
+    return unit in percentUnits or unit == data_unit or any(unit in family and data_unit in family for family in UNIT_FAMILIES)
+
+
+def candidate_labels(labels, units=None) -> list[str]:
+    """The uncertainty columns that describe the observable, in EXFOR order. With ``units`` (aligned with ``labels``),
+    a column whose units cannot be converted to the value column's is not one (exfor_tools does not read it)."""
+    labels = list(labels)
+    data_unit = None
+    if units is not None:
+        units = [str(u) for u in units]
+        data_unit = next((u for lab, u in zip(labels, units) if lab in DATA_LABELS), None)
     return [
-        label for label in labels
+        label for i, label in enumerate(labels)
         if "ERR" in label
         and not any(frag in label for frag in INDEPENDENT_VARIABLE_FRAGMENTS)
+        and (data_unit is None or convertible(units[i], data_unit))
     ]
 
 
@@ -160,9 +185,10 @@ def subentry_target(entry: str, subentry: str, pointer: str = "") -> tuple[int, 
     return None
 
 
-def resolve(subentry: str, labels) -> ErrorAssignment:
-    """Choose the overall uncertainty column(s) for one subentry."""
-    candidates = candidate_labels(labels)
+def resolve(subentry: str, labels, units=None) -> ErrorAssignment:
+    """Choose the overall uncertainty column(s) for one subentry (``units``: the columns' units, aligned with
+    ``labels``; see ``candidate_labels``)."""
+    candidates = candidate_labels(labels, units)
 
     if not candidates:
         return ErrorAssignment(
@@ -215,15 +241,15 @@ def resolve_entry(entry: str) -> ErrorAssignment:
 
     counts: dict[tuple, int] = {}
     for data_set in blocks.values():
-        counts[tuple(data_set.labels)] = counts.get(tuple(data_set.labels), 0) + 1
+        layout = (tuple(data_set.labels), tuple(map(str, data_set.units)))
+        counts[layout] = counts.get(layout, 0) + 1
     if not counts:
         return ErrorAssignment(
             entry, [], [], "independent", rule="missing", resolved=False,
             reason=f"entry {entry} contains no data sets",
         )
-    labels = max(counts, key=counts.get)
-    assignment = resolve(entry, labels)
-    return assignment
+    labels, units = max(counts, key=counts.get)
+    return resolve(entry, labels, units)
 
 
 def resolve_subentry(entry: str, subentry: str, pointer: str = "") -> ErrorAssignment:
@@ -241,4 +267,5 @@ def resolve_subentry(entry: str, subentry: str, pointer: str = "") -> ErrorAssig
             resolved=False, reason=f"subentry {subentry} not present in the database",
         )
     # Blocks of one subentry share their column layout; take the first.
-    return resolve(subentry, next(iter(blocks.values())).labels)
+    first = next(iter(blocks.values()))
+    return resolve(subentry, first.labels, first.units)

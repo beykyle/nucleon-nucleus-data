@@ -1,7 +1,8 @@
 """Lab <-> CM frame transformation and the solid-angle Jacobian (lab-frame fix, 12-10). Independent of jitr except
-the cross-check, which skips when jitr (or its jax) is not importable or lacks the function."""
+the cross-check, which fails (does not skip) when jitr is not importable."""
 import numpy as np
 import pytest
+from jitr.utils import kinematics as jitr_kinematics
 
 from nn_corpora import kinematics as kin
 
@@ -84,12 +85,8 @@ JITR_CASES = [((40, 20), 0.5, {}), ((12, 6), 14.0, {}), ((12, 6), 65.0, {}),
 @pytest.mark.parametrize("target,E,kw", JITR_CASES)
 @pytest.mark.parametrize("relativistic", [False, True])
 def test_jacobian_matches_jitr(target, E, kw, relativistic):
-    """Cross-check with jitr's jacobian_lab_to_cm (beykyle/jitr lab-cm-jacobian, 8f45176) where installed."""
-    k = pytest.importorskip("jitr.utils.kinematics")
-    import inspect
-
-    if not hasattr(k, "jacobian_lab_to_cm") or "kinematics" not in inspect.signature(k.jacobian_lab_to_cm).parameters:
-        pytest.skip("installed jitr has no lab <-> CM Jacobian (taking a ChannelKinematics, 8f45176) yet")
+    """Cross-check with jitr's jacobian_lab_to_cm and lab_to_cm_frame: the same kinematics, agreeing to 2e-11."""
+    k = jitr_kinematics
     ma, mb = kin.nuclear_mass(1, 1), kin.nuclear_mass(*target)
     mc = kin.nuclear_mass(*kw["ejectile"]) if kw else ma
     md = kin.nuclear_mass(*kw["residual"]) + kw["Ex"] if kw else mb
@@ -101,8 +98,8 @@ def test_jacobian_matches_jitr(target, E, kw, relativistic):
     channel = k.semi_relativistic_kinematics(mb, ma, E)  # (target, projectile)
     theirs = np.asarray(k.jacobian_lab_to_cm(cm, ma, mb, mc, md, channel, ma + mb - mc - md,
                                              relativistic=relativistic))
-    np.testing.assert_allclose(kin.dOmega_lab_dOmega_cm(cm, ft), theirs, rtol=1e-6)
-    if hasattr(k, "lab_to_cm_frame") and not relativistic:
+    np.testing.assert_allclose(kin.dOmega_lab_dOmega_cm(cm, ft), theirs, rtol=2e-11, atol=0)
+    if not relativistic:
         lab = kin.cm_to_lab_angle(cm, ft)
         np.testing.assert_allclose(k.lab_to_cm_frame(lab, ma, mb, mc, md, mb / (ma + mb) * E, ma + mb - mc - md),
-                                   cm, atol=1e-6)
+                                   cm, rtol=2e-11, atol=0)

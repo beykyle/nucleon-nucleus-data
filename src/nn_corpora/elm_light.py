@@ -68,7 +68,7 @@ PN_NOT_IAS_RECORDS: dict[tuple, str] = {
 MANUAL_DROPS: dict[str, str] = {
     # natural sulphur (Kyle 2026-11-11, >= 90 % natural targets): 12927 (natS) and 14345 (coded 32S, natural sample)
     # are the same Ohio data, ratio 1.000 at every angle; 14345 kept
-    "12927004": "same data as 14345005 (natural S, n Ay 10 and 14 MeV)",
+    "12927004": "same data as 14345005 (natural S, n Ay 10, 14 and 17 MeV)",
     "12927008": "same data as 14345004 (natural S, (n,n) 8-17 MeV)",
     # (n,n) energy-resolution review against the low-lying inelastic states (papers checked 2026-11-11; Kyle: drop)
     "13510002": "Hjort et al., PRC 50, 275 (1994), 12C 65 MeV: resolution 2.7 MeV does not resolve the 4.44 MeV "
@@ -118,8 +118,6 @@ MANUAL_DROPS: dict[str, str] = {
                 "authors as E2076 (2007, CM angles); same angles, a flat ~10% normalisation difference",
     # ELM-light review of the 0-200 MeV near-duplicate report (2026-11-10): identical values (ratio 1.000 at every angle)
     "F0566003": "the Ieiri/Sakaguchi 12C Ay 21-84 MeV, re-reported by the authors as E2076 (as F0566002 for dsigma)",
-    "D0292002": "12C Ay 8.6 MeV, the same values as C1018004 (both Rosen et al., PR 124, 199 (1961) and NP 33, 458 "
-                "(1962))",
     "C0796002": "28Si(p,p) 180 MeV, the same data as C0152002 (Chen et al., PRC 41, 2514 (1990), compiled twice)",
     "C0796003": "28Si Ay 180 MeV, the same data as C0152004 (Chen et al., PRC 41, 2514 (1990), compiled twice)",
 }
@@ -148,6 +146,8 @@ MANUAL_RECORD_DROPS: dict[tuple[str, float], str] = {
                         (1.9, "030", 1.9))},
     ("14784007", 2.0): ("C_12 n elastic_diff_xs 2 MeV: near duplicate of 20007032 at 2 MeV (9 angles vs 14; agree once "
                         "both are in the CM frame, lab-frame fix 12-10), which is kept"),
+    ("D0292002", 8.6): "C_12 p elastic_ay 8.6 MeV: the same values as C1018004 at all 15 angles (both Rosen et al., "
+                       "PR 124, 199 (1961) and NP 33, 458 (1962)), which is kept",
     ("E0823002", 65.0): "Si_28 p elastic_diff_xs 65 MeV: near duplicate of E0166008 (31 angles vs 22; median |ratio - 1| "
                         "1.7 %), which is kept (E0823 newly readable with the x4i3 fix)",
     ("10027002", 5.04): "C_12 n elastic_diff_xs 5.04 MeV: within 3 % of 10174002 at 5.05 MeV, which is kept",
@@ -392,10 +392,9 @@ READER_ONLY_DROPS: dict[tuple[str, float], str] = {
 }
 
 #: (subentry, energy MeV) -> reason: records whose uncertainty is below an author uncertainty EXFOR itself carries
-#: (the parse chose another column). Recoverable from EXFOR alone (an ELM-style PARSE_RECIPE naming the author column);
-#: dropped for now with the reader-only records (2026-11-10).
+#: (the column the parse takes does not cover it). Recoverable from EXFOR alone (an ELM-style PARSE_RECIPE naming the
+#: author column); dropped for now with the reader-only records (2026-11-10).
 BELOW_AUTHOR_DROPS: dict[tuple, str] = {
-    ("22847002", 96.0): "C_12 n elastic_diff_xs: errors below the authors' own EXFOR error at 22 of 22 angles",
     ("O0274009", 96.0): "C_12 p elastic_diff_xs: errors below the authors' own EXFOR error at 6 of 46 angles",
     ("O0434004", 20.93): "O_16 p elastic_diff_xs: errors below the authors' own EXFOR error at 40 of 40 angles",
     ("O0434006", 21.13): "Ar_40 p elastic_diff_xs: errors below the authors' own EXFOR error at 39 of 39 angles",
