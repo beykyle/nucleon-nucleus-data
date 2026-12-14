@@ -38,7 +38,8 @@ STEPS: dict[str, type] = {}
 @dataclass
 class Points:
     """The points of one data set: x, y, y_err, the normalisation uncertainty, and any other per-point arrays (x_err,
-    energy_resolution, ...) that must follow the points through drops and sorts."""
+    energy_resolution, EXFOR's ``flag``, ...) that must follow the points through drops and sorts. ``flag`` is a float
+    array, NaN where a point has no flag; present only when the data set has a FLAG column."""
 
     x: np.ndarray
     y: np.ndarray
@@ -582,8 +583,8 @@ class Combine(Step):
     combined by ``how``: ``merge`` concatenates them and sorts by x (stable), e.g. the pointers of one subentry that
     are one measurement; ``average`` takes the weighted mean on their common x (``Combine.average``), e.g. pointers
     measured on two samples in one run; ``replace`` takes x, y and y_err from its one input (another tabulation of the same data,
-    e.g. the authors' thesis table), keeping the normalisation; the record's other per-point arrays (e.g. x_err) belong
-    to the replaced points and go with them (the input's own, if it has any, come instead)."""
+    e.g. the authors' thesis table), keeping the normalisation; the record's other per-point arrays (e.g. x_err, the
+    EXFOR flag) belong to the replaced points and go with them (the input's own, if it has any, come instead)."""
 
     op = "combine"
     invertible = False
@@ -604,7 +605,8 @@ class Combine(Step):
     def average(parts: list[Points]) -> tuple[Points, np.ndarray]:
         """(points, which points of the first part they are): the 1/y_err^2-weighted mean of the parts on the x they
         share, y_err = statistical (+) half the spread of the parts, also kept as the aligned y_err_stat and
-        y_err_sys_point; the normalisation and other per-point arrays of the first part."""
+        y_err_sys_point; the normalisation and other per-point arrays of the first part, except the EXFOR ``flag``: an
+        average has none (NaN), present if any part has one."""
         base = parts[0]
         common = base.x
         for o in parts[1:]:
@@ -621,15 +623,28 @@ class Combine(Step):
         half_spread = 0.5 * (ys.max(axis=0) - ys.min(axis=0))
         keep = np.isin(np.arange(base.n), np.searchsorted(base.x, common))
         q = base.take(keep)
-        return replace(q, y=mean, y_err=np.hypot(stat, half_spread),
-                       aligned={**q.aligned, "y_err_stat": stat, "y_err_sys_point": half_spread}), keep
+        aligned = {**q.aligned, "y_err_stat": stat, "y_err_sys_point": half_spread}
+        if any("flag" in o.aligned for o in parts):
+            aligned["flag"] = np.full(q.n, np.nan)
+        return replace(q, y=mean, y_err=np.hypot(stat, half_spread), aligned=aligned), keep
 
     @staticmethod
     def merge(parts: list[Points]) -> Points:
-        """Concatenate, then sort by x (stable, so equal angles keep the input order)."""
+        """Concatenate, then sort by x (stable, so equal angles keep the input order). Every per-point array any part
+        has is kept, NaN at the points of a part without it (e.g. the EXFOR flag of one pointer of a subentry); such an
+        array must be of floats."""
         x = np.concatenate([q.x for q in parts])
         order = np.argsort(x, kind="stable")
-        cat = {k: np.concatenate([np.asarray(q.aligned[k]) for q in parts])[order] for k in parts[0].aligned}
+        keys = list(dict.fromkeys(k for q in parts for k in q.aligned))
+
+        def column(q, k):
+            if k in q.aligned:
+                return np.asarray(q.aligned[k])
+            if any(not np.issubdtype(np.asarray(o.aligned[k]).dtype, np.floating) for o in parts if k in o.aligned):
+                raise ValueError(f"merge: {k!r} is missing from a part and is not a float array")
+            return np.full(q.n, np.nan)
+
+        cat = {k: np.concatenate([column(q, k) for q in parts])[order] for k in keys}
         return Points(x[order], np.concatenate([q.y for q in parts])[order],
                       np.concatenate([q.y_err for q in parts])[order], parts[0].norm, cat)
 
@@ -797,10 +812,13 @@ READERS["integral_set"] = read_integral_set
 
 def measurement_points(m) -> Points:
     """Points of an ``exfor_tools`` distribution (x, x_err, y, statistical_err, systematic_norm_err; the points
-    without an EXFOR author column, ``author_blank``, where the Read marked them)."""
+    without an EXFOR author column, ``author_blank``, where the Read marked them; EXFOR's ``flag``, NaN where a point
+    has none, if the data set has a FLAG column)."""
     aligned = {"x_err": np.asarray(m.x_err)}
     if getattr(m, "author_blank", None) is not None:
         aligned["author_blank"] = np.asarray(m.author_blank)
+    if getattr(m, "flag", None) is not None:
+        aligned["flag"] = np.asarray(m.flag, dtype=float)
     return Points(m.x, m.y, m.statistical_err, float(m.systematic_norm_err), aligned)
 
 
@@ -819,8 +837,9 @@ def apply_to_measurement(m, step: Step) -> Points:
         m.statistical_err = new.y_err
     if new.aligned.get("x_err") is not old.aligned["x_err"]:
         m.x_err = new.aligned.get("x_err", np.zeros(new.n))
-    if "author_blank" in old.aligned:
-        m.author_blank = new.aligned.get("author_blank")
+    for key in ("author_blank", "flag"):
+        if key in old.aligned:
+            setattr(m, key, new.aligned.get(key))
     if new.norm != old.norm:
         m.systematic_norm_err = new.norm
     m.rows = int(new.n)
@@ -829,16 +848,17 @@ def apply_to_measurement(m, step: Step) -> Points:
 
 
 def payload_points(payload: dict) -> Points:
+    """The points of a record's ``data`` (its ``flag``, null where a point has none, as floats with NaN)."""
     d = payload["data"]
     n = len(d["x"])
-    aligned = {k: np.asarray(v) for k, v in d.items()
+    aligned = {k: np.asarray(v, dtype=float) if k == "flag" else np.asarray(v) for k, v in d.items()
                if k not in ("x", "y", "y_err") and isinstance(v, list) and len(v) == n}
     return Points(d["x"], d["y"], d["y_err"], float(d.get("systematic_normalization_error", 0.0)), aligned)
 
 
 def apply_to_payload(payload: dict, step: Step) -> Points:
     """Apply ``step`` to a record's ``data`` in place (only the arrays it changes are rewritten) and append it to the
-    record's ``chain``. Returns the points before the step."""
+    record's ``chain``. Returns the points before the step. The record's ``flag_notes`` go with its ``flag``."""
     d = payload["data"]
     old = payload_points(payload)
     new = step.apply(old)
@@ -849,7 +869,10 @@ def apply_to_payload(payload: dict, step: Step) -> Points:
         if key not in new.aligned:
             del d[key]
         elif new.aligned[key] is not a:
-            d[key] = new.aligned[key].tolist()
+            d[key] = [None if v != v else v for v in new.aligned[key].tolist()] if key == "flag" else \
+                new.aligned[key].tolist()
+    if "flag" not in d:
+        payload.pop("flag_notes", None)
     if new.norm != old.norm:
         d["systematic_normalization_error"] = new.norm
     payload.setdefault("chain", []).append(step.to_dict())

@@ -289,3 +289,95 @@ def test_legacy_step_fields_load():
     assert e.reason == "the authors' total"
     r = C.Step.from_dict({"op": "read", "source": "exfor_entry", "args": {}})
     assert r.source == "exfor_entry"
+
+
+# --------------------------------------------------------------------------------------------------------------------
+# EXFOR's FLAG: the aligned array "flag" (NaN where a point has none) follows the points
+# --------------------------------------------------------------------------------------------------------------------
+
+class FlaggedDistribution:
+    """Enough of an exfor_tools distribution with a FLAG column (v1.4: ``flag``, ``flag_notes``)."""
+
+    def __init__(self, x, flag):
+        n = len(x)
+        self.subentry = "X0000002"
+        self.x, self.x_err = np.asarray(x, dtype=float), np.zeros(n)
+        self.y, self.statistical_err = np.linspace(1.0, 2.0, n), np.full(n, 0.1)
+        self.systematic_norm_err, self.rows = 0.05, n
+        self.flag, self.flag_notes = np.asarray(flag, dtype=float), {1.0: "first run", 2.0: "second run"}
+
+
+def test_flag_follows_the_points_of_a_distribution():
+    m = FlaggedDistribution([10.0, 20.0, 30.0, 40.0], [1.0, np.nan, 2.0, 1.0])
+    assert np.array_equal(C.measurement_points(m).aligned["flag"], m.flag, equal_nan=True)
+    C.apply_to_measurement(m, C.Drop(removed=[0], kind="point"))
+    C.apply_to_measurement(m, C.Sort(order=[2, 1, 0], key="x descending"))
+    np.testing.assert_array_equal(m.flag, [1.0, 2.0, np.nan])
+    assert m.rows == 3 and m.x.tolist() == [40.0, 30.0, 20.0]
+
+
+def test_distribution_without_flag_gets_none():
+    m = FlaggedDistribution([10.0, 20.0], [1.0, 1.0])
+    m.flag = None
+    assert "flag" not in C.measurement_points(m).aligned
+    C.apply_to_measurement(m, C.Drop(removed=[0], kind="point"))
+    assert m.flag is None
+
+
+def test_combine_merge_keeps_a_flag_one_part_has():
+    a = C.Points([10.0, 30.0], [1.0, 3.0], [0.1, 0.1], 0.05, {"x_err": np.zeros(2), "flag": np.array([1.0, 2.0])})
+    b = C.Points([20.0], [2.0], [0.1], 0.05, {"x_err": np.zeros(1)})
+    q = C.Combine.merge([a, b])
+    np.testing.assert_array_equal(q.aligned["flag"], [1.0, np.nan, 2.0])
+    np.testing.assert_array_equal(C.Combine.merge([b, a]).aligned["flag"], [1.0, np.nan, 2.0])
+    with pytest.raises(ValueError, match="author_blank"):
+        C.Combine.merge([C.Points([1.0], [1.0], [0.1], 0.0, {"author_blank": np.array([True])}), b])
+
+
+def test_combine_average_has_no_flag():
+    a = C.Points([1.0, 2.0], [10.0, 20.0], [1.0, 1.0], 0.05, {"flag": np.array([1.0, 1.0])})
+    b = C.Points([1.0, 2.0], [12.0, 22.0], [1.0, 1.0], 0.05)
+    for parts in ([a, b], [b, a]):
+        q, _ = C.Combine.average(parts)
+        assert q.aligned["flag"].shape == (2,) and np.all(np.isnan(q.aligned["flag"]))
+    assert "flag" not in C.Combine.average([b, b])[0].aligned
+
+
+def test_record_flag_written_as_null_and_dropped_with_its_notes(monkeypatch):
+    rec = {"data": {"x": [1.0, 2.0, 3.0], "y": [1.0, 2.0, 3.0], "y_err": [0.1] * 3, "flag": [1.0, None, 2.0],
+                    "systematic_normalization_error": 0.1}, "flag_notes": {"1": "first run", "2": "second run"}}
+    np.testing.assert_array_equal(C.payload_points(rec).aligned["flag"], [1.0, np.nan, 2.0])
+    C.apply_to_payload(rec, C.Drop(removed=[0], kind="point"))
+    assert rec["data"]["flag"] == [None, 2.0] and json.loads(json.dumps(rec))["data"]["flag"] == [None, 2.0]
+    assert rec["flag_notes"] == {"1": "first run", "2": "second run"}
+    monkeypatch.setitem(C.READERS, "test", lambda: C.Points([5.0, 6.0], [1.0, 2.0], [0.1, 0.2]))
+    C.apply_to_payload(rec, C.Combine(how="replace", inputs=[[C.Read(source="test").to_dict()]]))
+    assert "flag" not in rec["data"] and "flag_notes" not in rec
+
+
+def _flag_support():
+    from exfor_tools.distribution import Distribution
+
+    return hasattr(Distribution, "add_flag")
+
+
+@pytest.mark.skipif(not _flag_support(), reason="exfor_tools < 1.4 reads no FLAG")
+def test_flag_reaches_the_record():
+    """The contract: ``data.flag`` (null where a point has none) and ``flag_notes`` (the flag value as text -> its
+    meaning) on the records of a data set with a FLAG column, aligned with the points the curation kept."""
+    from exfor_tools.distribution import AngularDistribution
+
+    from nn_corpora import munge, serialize
+
+    m = AngularDistribution(30.0, 0.0, "MeV", 0.0, 0.0, "MeV", "X0000002", "dXS/dA", "CM-degrees", "b/sr",
+                            np.array([10.0, 20.0, 30.0, 40.0]), np.zeros(4), np.array([1.0, 0.8, 0.6, 0.4]),
+                            np.full(4, 0.05), 0.05, 0.0, flag=np.array([1.0, np.nan, 2.0, 1.0]))
+    m.flag_notes = {1.0: "first run", 2.0: "second run"}
+    m.y_frame, m.y_label = "CM", "DATA-CM"
+    C.apply_to_measurement(m, C.Drop(removed=[0], kind="point"))
+    assert munge.convert(m, (40, 20), (1, 0)) is None
+    p = serialize.to_record(m, corpus="kduq", sector="neutron_elastic", projectile="neutron", target=(40, 20)).payload
+    assert p["data"]["flag"] == [None, 2.0, 1.0] and p["flag_notes"] == {"1": "first run", "2": "second run"}
+    m.flag = None
+    p = serialize.to_record(m, corpus="kduq", sector="neutron_elastic", projectile="neutron", target=(40, 20)).payload
+    assert "flag" not in p["data"] and "flag_notes" not in p
