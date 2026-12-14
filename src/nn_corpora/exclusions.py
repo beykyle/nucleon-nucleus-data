@@ -101,10 +101,12 @@ def _target_label(target) -> str | None:
 
 
 def measurement_identity(m, target=None, projectile: str | None = None) -> dict:
-    """Identity of an ``exfor_tools`` measurement (data set)."""
+    """Identity of an ``exfor_tools`` measurement (data set), with its EXFOR pointer where the measurement carries one
+    (the data sets of a multi-pointer subentry are told apart by it)."""
     sub = str(getattr(m, "subentry", "") or "")
     energy = getattr(m, "Einc", None)
-    return {"subentry": sub, "entry": sub[:5] or None, "target": _target_label(target),
+    pointer = str(getattr(m, "pointer", "") or "").strip()
+    return {"subentry": sub, "entry": sub[:5] or None, "pointer": pointer or None, "target": _target_label(target),
             "projectile": projectile, "quantity": getattr(m, "quantity", None),
             "energy": None if energy is None else round(float(energy), 10),
             "ex_energy": getattr(m, "Ex", None) if getattr(m, "Ex", None) not in (0, 0.0) else None}
@@ -149,13 +151,17 @@ def load(corpus: str, data_dir: Path) -> dict:
 def group(entries: list[dict]) -> list[dict]:
     """Entries that differ only in the incident energy (the angular distributions of one EXFOR data set at many
     energies, left out by one rule with one reason) as one entry: ``energies`` (sorted) and ``count`` in place of
-    ``energy``, and the read step without its ``E``. A single entry is kept as it is."""
+    ``energy``, and the read step without its ``E``. A single entry is kept as it is. Two identical entries are one
+    data set left out twice: an error (``ValueError``), never silently one."""
     groups: dict[str, list[dict]] = {}
     for e in entries:
         ch = e["chain"]
         args = (ch[0].get("args") or {}) if ch and ch[0].get("op") == "read" else {}
         if "energy" not in e or "E" not in args or e.get("count"):
-            groups[json.dumps(e, sort_keys=True)] = [e]
+            key = json.dumps(e, sort_keys=True)
+            if key in groups:
+                raise ValueError(f"data set left out twice: {key[:300]}")
+            groups[key] = [e]
             continue
         head = {**ch[0], "args": {k: v for k, v in args.items() if k != "E"}}
         ident = {k: v for k, v in e.items() if k not in ("chain", "energy")}
@@ -165,11 +171,15 @@ def group(entries: list[dict]) -> list[dict]:
         if len(members) == 1:
             out.append(members[0])
             continue
+        energies = sorted(m["energy"] for m in members)
+        if len(set(energies)) < len(energies):
+            raise ValueError(f"data set left out twice: {members[0].get('subentry')} at "
+                             f"{[x for x in energies if energies.count(x) > 1][0]} MeV")
         e = members[0]
         ch = e["chain"]
         head = {**ch[0], "args": {k: v for k, v in ch[0]["args"].items() if k != "E"}}
         ident = {k: v for k, v in e.items() if k not in ("chain", "energy")}
-        out.append({**ident, "energies": sorted(m["energy"] for m in members), "count": len(members),
+        out.append({**ident, "energies": energies, "count": len(members),
                     "chain": [head, *ch[1:]]})
     return out
 
