@@ -374,8 +374,8 @@ WINDOW_STYLE = {
     "W_ang": dict(color="#ffe599", alpha=0.45, lw=0, zorder=0),
     "band": dict(facecolor="none", edgecolor="0.35", hatch="///", lw=0.0, zorder=0.5),
 }
-WINDOW_LABEL = {"W_int": "W_int: integral window (training)",
-                "W_ang": "rest of W_ang: angular window only",
+WINDOW_LABEL = {"W_int": "W_int: integral data not used (resonance window)",
+                "W_ang": "rest of W_ang: angular data not used",
                 "band": "window band (between the clear-structure and outer edges; status use)"}
 
 
@@ -585,8 +585,8 @@ def pieces(x, edges) -> list[np.ndarray]:
 def sigma_tot_averages(rec: dict, tf: TargetFluct | None, compute=True, row=None):
     """dict(E, A, stat, fluct, total, used, band, I_note, n, I) of one set's averages, taken per piece between the
     edges of its system's windows and window bands (``row``, a window-table row; without one, the edges of the
-    record's default-use range and band ranges). ``used``: the average lies in W_int outside its window bands (or in
-    the default-use range) and the set is used. ``band``: it lies in a window band (W_int's band, or the record's own
+    record's default-use range and band ranges). ``used``: the average lies above W_int (outside every W_int band; without
+    a row, in the default-use range) and the set is used. ``band``: it lies in a window band (W_int's band, or the record's own
     ``band.ranges``) and the set is used; the run decides whether those are training, check or hold-out."""
     from .. import averaging as AV
 
@@ -609,7 +609,7 @@ def sigma_tot_averages(rec: dict, tf: TargetFluct | None, compute=True, row=None
     bands = [*row.W_int_check] if row is not None else own
     band = in_bands(Ej, bands) & (status(rec) == "use")
     if row is not None:
-        used = in_bands(Ej, row.W_int) & ~band
+        used = ~in_bands(Ej, row.W_int) & ~band
     else:
         used = in_bands(Ej, [(rng[0], np.inf if rng[1] is None else rng[1])]) & ~band
     used &= status(rec) == "use"
@@ -626,7 +626,7 @@ def sigma_tot_figure(rec: dict, stem: str, colour, tf: TargetFluct | None = None
                      row=None):
     """One sigma_tot set: its points, the system's windows (``row``: W_int orange, the rest of W_ang yellow, window
     bands hatched), the ranges the record itself leaves out, and the averages per piece between the window edges
-    (filled: in W_int outside the bands, of a used set; half-filled: in a window band; open: the others)."""
+    (filled: outside W_int, of a used set; half-filled: in a window band; open: the others)."""
     import matplotlib.pyplot as plt
 
     x, y, e = arrays(rec)
@@ -649,9 +649,9 @@ def sigma_tot_figure(rec: dict, stem: str, colour, tf: TargetFluct | None = None
     if av is not None and av["E"].size:
         fill = {"training": dict(mfc=colour), "band": dict(mfc=colour, fillstyle="bottom", mfcalt="white"),
                 "other": dict(mfc="white")}
-        groups = (("training", av["used"], "in W_int, outside the bands"),
+        groups = (("training", av["used"], "outside W_int (used)"),
                   ("band", av["band"], "in a window band"),
-                  ("other", ~av["used"] & ~av["band"], "outside W_int or set not used"))
+                  ("other", ~av["used"] & ~av["band"], "in W_int below its band, or set not used"))
         for kind, m, lab in groups:
             if not m.any():
                 continue

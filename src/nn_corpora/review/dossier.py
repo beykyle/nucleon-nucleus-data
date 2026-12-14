@@ -164,8 +164,8 @@ class System:
         return _pd().DataFrame(rows)
 
     def windows_section(self):
-        _md("## 2. Windows and window bands\n\nThe system's rows of `spec/windows.csv`: W_ang (angular records), W_int "
-            "(integral records; for protons the same), the window bands (between a window's clear-structure edge and "
+        _md("## 2. Windows and window bands\n\nThe system's rows of `spec/windows.csv`: W_ang (energies where angular "
+            "records are not used), W_int (where integral points are not used; for protons the same), the window bands (between a window's clear-structure edge and "
             "its outer edge; the data there keep status use, and the run decides whether a band is training, check or "
             "hold-out), where writing starts, and the source and evidence of the values. In the figures W_int is "
             "shaded orange, the rest of W_ang yellow, the window bands hatched, and data in a band half-filled.")
@@ -283,7 +283,7 @@ class System:
         _md(f"## 5. σ_tot averaging, per set ({len(recs)} sets)\n\nGrey: the curated points. Shaded: W_int orange, the "
             "rest of W_ang yellow, window bands hatched, and the ranges a set itself leaves out, with reasons. Colour: "
             "averages with I(E) = max(0.05E, 5D(E)) (nn_corpora.averaging), taken per piece between the window and "
-            "band edges; filled: in W_int outside the bands, half-filled: in a window band, open: the others; inner "
+            "band edges; filled: outside W_int (used), half-filled: in a window band, open: the others; inner "
             "bar the "
             "experimental error (pre-floor y_err), outer bar with the fluctuation envelope max(law, binned + 1 sd) of "
             "the target's pooled estimate (KD03 template). " + P.AVERAGING_NOTE)

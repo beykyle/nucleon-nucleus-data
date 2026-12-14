@@ -365,8 +365,8 @@ def _sigtot(x, status="use"):
 
 
 def test_averages_per_piece_never_straddle_a_window_edge(talys_tree, windows_csv, monkeypatch):
-    """S1: no average takes points from both sides of a window or band edge; the averages in W_int outside its band
-    are told apart from those in the band."""
+    """S1: no average takes points from both sides of a window or band edge; W_int is where integral data are not
+    used: the averages above it are used, those in its band marked, those below the band neither."""
     from nn_corpora.review import changes as CH
 
     monkeypatch.setattr(P, "_weights", lambda rec: (_ for _ in ()).throw(KeyError("synthetic")))
@@ -377,7 +377,7 @@ def test_averages_per_piece_never_straddle_a_window_edge(talys_tree, windows_csv
     for E, w in zip(av["E"], I):
         k = np.searchsorted(edges, E, side="right") - 1
         assert edges[k] <= E - 3 * w and E + 3 * w <= edges[k + 1] + 1e-12, (E, w)
-    np.testing.assert_array_equal(av["used"], av["E"] < 1.28)
+    np.testing.assert_array_equal(av["used"], av["E"] >= 2.56)
     np.testing.assert_array_equal(av["band"], (av["E"] >= 1.28) & (av["E"] < 2.56))
     assert av["used"].any() and av["band"].any() and (~av["used"] & ~av["band"]).any()
 
@@ -390,7 +390,7 @@ def test_sigma_tot_figure_draws_the_windows(talys_tree, windows_csv, monkeypatch
     fig = P.sigma_tot_figure(_sigtot(np.linspace(0.2, 8.0, 400)), "Ar_40", "C0", None, "elm", compute=False, row=row)
     labels = [t.get_text() for t in fig.axes[0].get_legend().get_texts()]
     assert {P.WINDOW_LABEL[k] for k in ("W_int", "W_ang", "band")} <= set(labels)
-    assert any("outside the bands" in s for s in labels) and any("in a window band" in s for s in labels)
+    assert any("outside W_int (used)" in s for s in labels) and any("in a window band" in s for s in labels)
     assert "W_ang floor-5.12, W_int floor-2.56 MeV" in fig.axes[0].get_title()
     plt.close(fig)
 
