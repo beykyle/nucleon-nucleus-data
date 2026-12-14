@@ -13,11 +13,13 @@ import pytest
 
 from nn_corpora import kinematics as kin
 
-jitr = pytest.importorskip("jitr", reason="jitr not installed; cross-check skipped")
+# jitr is a test dependency: without it these tests fail, they do not skip
+from jitr.utils import constants as jitr_constants
+from jitr.utils import kinematics as jitr_kinematics
+from jitr.utils import mass as jitr_mass
 
-from jitr.utils import constants as jitr_constants  # noqa: E402
-from jitr.utils import kinematics as jitr_kinematics  # noqa: E402
-from jitr.utils import mass as jitr_mass  # noqa: E402
+#: agreement with jitr: the same formulas, so a few units in the last place
+RTOL = 4e-16
 
 TARGETS = [(40, 20), (48, 20), (90, 40), (120, 50), (208, 82)]
 ENERGIES = [10.0, 30.0, 65.0, 100.0, 200.0]
@@ -56,10 +58,8 @@ def test_kinematics_match_jitr(target, Elab):
     expected = jitr_kinematics.semi_relativistic_kinematics(m_t, m_p, Elab, Zz=Z)
     got = kin.semi_relativistic_kinematics(m_t, m_p, Elab, Zz=Z)
 
-    assert got.Ecm == pytest.approx(expected.Ecm, rel=1e-12)
-    assert got.mu == pytest.approx(expected.mu, rel=1e-12)
-    assert got.k == pytest.approx(expected.k, rel=1e-12)
-    assert got.eta == pytest.approx(expected.eta, rel=1e-12)
+    for field in ("Ecm", "mu", "k", "eta"):
+        np.testing.assert_allclose(getattr(got, field), getattr(expected, field), rtol=RTOL, atol=0, err_msg=field)
 
 
 @pytest.mark.parametrize("target", TARGETS)
@@ -73,7 +73,8 @@ def test_rutherford_matches_jitr(target, Elab):
     got = kin.rutherford_xs_mb_per_sr(ANGLES, kin.semi_relativistic_kinematics(
         m_t, m_p, Elab, Zz=Z))
 
-    np.testing.assert_allclose(got, expected, rtol=1e-12)
+    # the same formula evaluated in another order: up to 6.1e-16 relative
+    np.testing.assert_allclose(got, expected, rtol=1e-15, atol=0)
 
 
 def test_neutron_rutherford_vanishes():
