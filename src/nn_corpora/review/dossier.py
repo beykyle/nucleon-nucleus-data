@@ -230,7 +230,7 @@ class System:
             plt.show()
             plt.close(fig)
         if P.WARNINGS:
-            _md("**WARNING: D(E) could not be computed; these averages use I = 0.05E** (" + str(len(P.WARNINGS))
+            _md("**WARNING: these averages use I = 0.05E (no D(E), or the composition unknown)** (" + str(len(P.WARNINGS))
                 + " times): " + "; ".join(sorted(set(P.WARNINGS))))
 
     # ----------------------------------------------------------------------------------------------------------------

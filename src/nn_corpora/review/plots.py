@@ -416,11 +416,13 @@ WARNINGS: list[str] = []
 
 
 def width_for(ws, compute=True):
-    """(I(E), note): max(0.05E, 5 D_mix(E)). A missing TALYS structure tree raises (``averaging.talys_structure``);
-    where D cannot be computed for a nuclide (no KD03 transmission: no cache and ``compute`` off, or no jitr; no
-    structure data for it) the width falls back to 0.05E with a WARNING note, also appended to ``WARNINGS``."""
+    """(I(E), note): max(0.05E, 5 D_mix(E)). A missing TALYS structure tree raises first, whatever else is missing
+    (``averaging.talys_structure``); where D cannot be computed for a nuclide (no KD03 transmission: no cache and
+    ``compute`` off, or no jitr; no structure data for it) the width falls back to 0.05E with a WARNING note, also
+    appended to ``WARNINGS``."""
     from .. import averaging as AV
 
+    AV.talys_structure()
     try:
         sps = [spacing_of(z, a, compute) for a, z, _ in ws]
         if any(s is None for s in sps):
@@ -430,10 +432,14 @@ def width_for(ws, compute=True):
     except FileNotFoundError:
         raise
     except Exception as exc:  # noqa: BLE001
-        note = (f"WARNING: D(E) unavailable for {', '.join(f'Z={z} A={a}' for a, z, _ in ws)} "
-                f"({type(exc).__name__}: {str(exc)[:80]}): I = 0.05E")
-        WARNINGS.append(note)
-        return AV.width(AV.F, AV.K, None), note
+        return AV.width(AV.F, AV.K, None), _warn(
+            f"WARNING: D(E) unavailable for {', '.join(f'Z={z} A={a}' for a, z, _ in ws)} "
+            f"({type(exc).__name__}: {str(exc)[:80]}): I = 0.05E")
+
+
+def _warn(note: str) -> str:
+    WARNINGS.append(note)
+    return note
 
 
 def _set_arrays(rec, emax=None):
@@ -501,7 +507,8 @@ def sigma_tot_averages(rec: dict, tf: TargetFluct | None, compute=True):
         ws = _weights(rec)
     except Exception:  # noqa: BLE001
         ws = None
-    I, note = width_for(ws, compute) if ws else (AV.width(), "composition unknown: I = 0.05E")
+    I, note = width_for(ws, compute) if ws else (AV.width(), _warn(
+        f"WARNING: composition unknown for {set_label(rec)}: I = 0.05E"))
     av = AV.averages(x, y, e, I)
     ok = np.isfinite(av.A)
     Ej, A, sA = av.E[ok], av.A[ok], av.sA[ok]

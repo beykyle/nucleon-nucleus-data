@@ -176,7 +176,7 @@ def test_labels():
 # smoke: one figure of each kind from real data
 # --------------------------------------------------------------------------------------------------------------------
 
-def test_smoke_real_figures(tmp_path):
+def test_smoke_real_figures(tmp_path, talys_tree):
     recs = R.system_records("elm", "Ca_40", DATA)
     pal = R.Palette(recs)
     g = P.differential_groups(recs)
@@ -208,27 +208,40 @@ def test_tooling_does_not_write_data():
     json.loads((DATA / "elm" / "manifest.json").read_text())
 
 
+@pytest.fixture()
+def talys_tree(tmp_path, monkeypatch):
+    """A TALYS tree with an (empty) structure/: D(E) is then limited by the KD03 transmission, which these tests do
+    not compute (no cache, compute=False), so the widths take the WARNING fallback."""
+    (tmp_path / "structure" / "masses").mkdir(parents=True)
+    monkeypatch.setenv("NN_TALYS_DIR", str(tmp_path))
+    monkeypatch.setattr(P.kd03, "CACHE", tmp_path / "no_cache")
+    P._SPACINGS.clear()
+    P.WARNINGS.clear()
+    yield tmp_path
+    P._SPACINGS.clear()
+    P.WARNINGS.clear()
+
+
 def test_missing_talys_structure_raises(tmp_path, monkeypatch):
-    """No silent I = 0.05E: without TALYS structure data D(E) raises, in averaging and in the review width."""
+    """No silent I = 0.05E: without TALYS structure data D(E) raises, in averaging and in the review width, also
+    where the KD03 transmission is missing too (it used to be reported as the transmission's absence)."""
     from nn_corpora import averaging as AV
 
     monkeypatch.setenv("NN_TALYS_DIR", str(tmp_path))
+    monkeypatch.setattr(P.kd03, "CACHE", tmp_path / "no_cache")
+    P._SPACINGS.clear()
     with pytest.raises(FileNotFoundError, match="NN_TALYS_DIR"):
         AV.talys_structure()
-
-    def no_talys(z, a, compute=True):
-        return AV.talys_structure()
-
-    monkeypatch.setattr(P, "spacing_of", no_talys)
-    with pytest.raises(FileNotFoundError):
-        P.width_for([(208, 82, 1.0)])
+    for compute in (False, True):
+        with pytest.raises(FileNotFoundError, match="NN_TALYS_DIR"):
+            P.width_for([(208, 82, 1.0)], compute=compute)
+    P._SPACINGS.clear()
 
 
-def test_d_fallback_is_a_visible_warning(monkeypatch):
+def test_d_fallback_is_a_visible_warning(talys_tree, monkeypatch):
     """Where D(E) cannot be computed for a nuclide (no KD03 transmission) the width is 0.05E, and the note says
     WARNING: the dossier prints it and the sigma_tot figure puts it in its title."""
     monkeypatch.setattr(P, "spacing_of", lambda z, a, compute=True: None)
-    P.WARNINGS.clear()
     I, note = P.width_for([(208, 82, 1.0)])
     assert note.startswith("WARNING: D(E) unavailable") and P.WARNINGS == [note]
     assert np.isclose(I(np.array([10.0]))[0], 0.5)
@@ -236,7 +249,17 @@ def test_d_fallback_is_a_visible_warning(monkeypatch):
     fig = P.sigma_tot_figure(rec, "Pb_208", "C0", None, "elm", compute=False)
     assert "WARNING" in fig.axes[0].get_title()
     plt.close(fig)
-    P.WARNINGS.clear()
+
+
+def test_unknown_composition_is_a_visible_warning(talys_tree, monkeypatch):
+    """A set whose composition is unknown gets I = 0.05E with a WARNING, as a missing D(E) does."""
+    def unknown(rec):
+        raise KeyError("no composition")
+
+    monkeypatch.setattr(P, "_weights", unknown)
+    rec = max(R.system_records("elm", "Pb_208", DATA)["neutron_total"], key=lambda r: len(r["data"]["x"]))
+    av = P.sigma_tot_averages(rec, None, compute=False)
+    assert av["I_note"].startswith("WARNING: composition unknown") and P.WARNINGS == [av["I_note"]]
 
 
 def test_dense_energies_cap_the_slot():
@@ -246,7 +269,7 @@ def test_dense_energies_cap_the_slot():
     assert all(s.hi - s.lo <= 1.0 for s in slots)
 
 
-def test_averaging_convention_is_stated():
+def test_averaging_convention_is_stated(talys_tree):
     """The averages use [E-3I, E+3I) and are correlated (overlapping windows): the figure and the dossier say so."""
     assert "[E-3I, E+3I)" in P.AVERAGING_NOTE and "understated" in P.AVERAGING_NOTE
     rec = max(R.system_records("elm", "Ca_40", DATA)["neutron_total"], key=lambda r: len(r["data"]["x"]))
