@@ -131,7 +131,11 @@ def read_table(path: Path = TABLE) -> list[dict]:
         r = csv.DictReader(fh)
         if r.fieldnames != COLUMNS:
             raise ValueError(f"{path.name}: columns {r.fieldnames}, expected {COLUMNS}")
-        return list(r)
+        rows = list(r)
+    bad = [i + 2 for i, row in enumerate(rows) if None in row or None in row.values()]
+    if bad:
+        raise ValueError(f"{path.name}: wrong number of fields on line(s) {bad} (quote a comma in a reason)")
+    return rows
 
 
 def _anchors(md: Path) -> set[str]:
