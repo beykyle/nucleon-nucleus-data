@@ -355,13 +355,6 @@ def test_record_flag_written_as_null_and_dropped_with_its_notes(monkeypatch):
     assert "flag" not in rec["data"] and "flag_notes" not in rec
 
 
-def _flag_support():
-    from exfor_tools.distribution import Distribution
-
-    return hasattr(Distribution, "add_flag")
-
-
-@pytest.mark.skipif(not _flag_support(), reason="exfor_tools < 1.4 reads no FLAG")
 def test_flag_reaches_the_record():
     """The contract: ``data.flag`` (null where a point has none) and ``flag_notes`` (the flag value as text -> its
     meaning) on the records of a data set with a FLAG column, aligned with the points the curation kept."""

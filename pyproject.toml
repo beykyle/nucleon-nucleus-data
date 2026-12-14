@@ -21,7 +21,7 @@ nnd-snapshot = "nn_corpora.snapshot:main"
 
 [project.optional-dependencies]
 curate = [
-    "exfor-tools",
+    "exfor-tools>=1.4",
     "pandas>=2.0",
     "matplotlib>=3.7",
     "x4i3>=1.2.6",  # PyPI 1.2.6 carries the multi-line row fix ([0:66]); Kyle 12-11: the fork is dropped

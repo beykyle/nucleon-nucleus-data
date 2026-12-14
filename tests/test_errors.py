@@ -182,15 +182,7 @@ class TestConvertibleUnits:
         assert errors.resolve("X", ["DATA", "ERR-T", "ERR-S"], ["MB/SR", "MB", "PER-CENT"]).chosen == ["ERR-S"]
 
 
-def _reads_err_t_by_label():
-    """exfor_tools >= 1.4: an error column that cannot be converted is dropped with its label."""
-    from exfor_tools.distribution import Distribution
-
-    return hasattr(Distribution, "add_flag")
-
-
 @pytest.mark.slow
-@pytest.mark.skipif(not _reads_err_t_by_label(), reason="exfor_tools < 1.4 shifts the labels after ASSUM1-ERR")
 def test_22847002_point_error_is_the_authors_full_budget():
     """n + 12C at 96 MeV (Klug et al.): exfor_tools reads EXFOR's ERR-T (ASSUM1-ERR, in MB, is not an error of the
     values); the Read's column rule makes each point's error ERR-T (+) ERR-1 (angle uncertainty), which exceeds ERR-T
