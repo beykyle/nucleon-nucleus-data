@@ -43,6 +43,7 @@ from functools import lru_cache
 import csv
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -98,6 +99,27 @@ def build(args) -> None:
 def talys_commit() -> str:
     r = subprocess.run(["git", "-C", str(TALYS), "rev-parse", "HEAD"], capture_output=True, text=True)
     return r.stdout.strip()
+
+
+def talys_version() -> str:
+    """The release the TALYS source names (``TALYS-2.26``), or "" if the source does not name one."""
+    src = TALYS / "source" / "mainout.f90"
+    m = re.search(r"TALYS-[0-9][0-9.]*[0-9]", src.read_text(errors="replace")) if src.exists() else None
+    return m.group(0) if m else ""
+
+
+#: the input keywords that set up a run (the rest of talys.inp is its settings)
+_RUN_KEYWORDS = ("projectile", "element", "mass", "energy")
+
+
+def model_text(meta: dict) -> str:
+    """The model of a compound-elastic step: the TALYS release and commit, and the input settings of the run."""
+    commit = str(meta.get("talys_commit") or "")[:7]
+    version = meta.get("talys_version") or (talys_version() if commit and talys_commit().startswith(commit) else "")
+    name = " ".join(x for x in (version or "TALYS", f"(commit {commit})" if commit else "") if x)
+    settings = [ln for ln in meta.get("settings", []) if ln.split()[:1] and ln.split()[0] not in _RUN_KEYWORDS]
+    return (f"{name} compound elastic; input: default settings"
+            + (" plus " + ", ".join(f"'{x}'" for x in settings) if settings else ""))
 
 
 def smoke_test() -> None:
@@ -268,7 +290,7 @@ def run_system(task) -> tuple[str, str]:
                     w.writerow([f"{e:.3f}", f"{t['angle'][j]:.4g}", f"{t['xs'][j]:.6g}", f"{t['direct'][j]:.6g}",
                                 f"{t['compound'][j]:.6g}", f"{rr[j]:.6g}"])
     (out / "talys.inp").write_text(inp)
-    meta = dict(talys_commit=talys_commit(), projectile=projectile, target=stem, energies=energies,
+    meta = dict(talys_commit=talys_commit(), talys_version=talys_version(), projectile=projectile, target=stem, energies=energies,
                 settings=inp.strip().splitlines(), missing_angular=missing if angular else [])
     if natural:
         meta["natural"] = True
@@ -372,10 +394,14 @@ def apply(args) -> None:
                 sign = -1.0
                 note = "direct (shape) elastic = measured - TALYS compound elastic"
             meta = base / "meta.json"
-            commit = json.loads(meta.read_text())["talys_commit"][:7] if meta.exists() else "not run"
+            if meta.exists():
+                model_name = model_text(json.loads(meta.read_text()))
+            elif not ce.any():
+                model_name = f"none (no TALYS run: compound elastic 0 above {CE_ZERO_ABOVE_MEV:g} MeV)"
+            else:
+                raise SystemExit(f"{base}: no TALYS run (meta.json); run  talys_compound.py run  first")
             apply_to_payload(rec, AddModel(values=ce.tolist(), sign=sign, err_frac=CE_UNCERTAINTY, before=e.tolist(),
-                                           model=f"TALYS {commit} compound elastic (default settings + outangle/cpang; "
-                                                 "scripts/talys_compound.py)", reason=note))
+                                           model=model_name, reason=note))
             # the measured values and errors and the compound elastic are the AddModel step's (schema v2:
             # chain.measured, chain.compound_elastic)
             d["ce_fraction"] = (np.abs(ce) / np.abs(y)).tolist()
@@ -405,7 +431,7 @@ def copy(args) -> None:
     for stale in dst.glob("*.json"):
         stale.unlink()
     note = (f"copied unchanged from {args.corpus}: no compound-elastic correction (sigma_tot already contains "
-            "compound elastic; analysing powers as in ELM; scripts/talys_compound.py)")
+            "compound elastic; analysing powers as in ELM)")
     n_rec = 0
     for path in sorted(src.glob("*.json")):
         out = []
