@@ -77,9 +77,9 @@ elm_light,Ne_0,n,floor-10.24,floor-5.12,,,,data,evidence/windows.md#n-ne,sigma_t
 elm_light,Ne_0,p,floor-10.24,floor-10.24,,,,data,evidence/windows.md#p-light-data,elastic excitation functions show resonance structure below 10.24 MeV
 elm_light,Ne_20,n,floor-10.24,floor-5.12,,,,data,evidence/windows.md#n-ne,sigma_tot fluctuates above 5 % below 10.24 MeV at 1 % resolution and below 5.12 MeV at the averaging width
 elm_light,Ne_20,p,floor-10.24,floor-10.24,,,,data,evidence/windows.md#p-light-data,elastic excitation functions show resonance structure below 10.24 MeV
-elm_light,O_0,n,floor-12.2,floor-12.2,,10.24-12.2,,data,evidence/windows.md#n-o,sigma_tot fluctuates above 5 % below 12.2 MeV at 1 % resolution; its averages marginally so at 8.6 to 12.2 MeV
+elm_light,O_0,n,floor-12.2,floor-12.2,,10.24-12.2,,data,evidence/windows.md#n-o,sigma_tot fluctuates above 5 % below 12.2 MeV at 1 % resolution; its averages fluctuate 5.6 % at 8.6-10.24 MeV; the band 10.24-12.2 MeV marginally (5.1 %)
 elm_light,O_0,p,floor-20.48,floor-20.48,10.24-20.48,10.24-20.48,,data,evidence/windows.md#p-c-o,elastic excitation functions show resonance structure to 20 MeV; the band above 10.24 MeV is borderline
-elm_light,O_16,n,floor-12.2,floor-12.2,,10.24-12.2,,data,evidence/windows.md#n-o,sigma_tot fluctuates above 5 % below 12.2 MeV at 1 % resolution; its averages marginally so at 8.6 to 12.2 MeV
+elm_light,O_16,n,floor-12.2,floor-12.2,,10.24-12.2,,data,evidence/windows.md#n-o,sigma_tot fluctuates above 5 % below 12.2 MeV at 1 % resolution; its averages fluctuate 5.6 % at 8.6-10.24 MeV; the band 10.24-12.2 MeV marginally (5.1 %)
 elm_light,O_16,p,floor-20.48,floor-20.48,10.24-20.48,10.24-20.48,,data,evidence/windows.md#p-c-o,elastic excitation functions show resonance structure to 20 MeV; the band above 10.24 MeV is borderline
 elm_light,O_18,n,floor-10.24,floor-5.12,,,,data,evidence/windows.md#n-o18,sigma_tot fluctuates above 5 % below 10.24 MeV at 1 % resolution; no edge-trimmed average below 5.98 MeV
 elm_light,O_18,p,floor-10.24,floor-10.24,,,,default,evidence/windows.md#p-light-default,light target without fine-grid proton data: compound structure assumed below 10.24 MeV

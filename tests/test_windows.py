@@ -163,3 +163,14 @@ def test_review_window_edges_match_the_table():
     w = W.load(FIXTURE).lookup("elm_light", (16, 8), "n")
     assert common.window_edges({"regions": {"windows": w.to_json()}}) == w.edges() == [10.24, 12.2]
     assert common.window_edges({}) == []
+
+
+def test_o16_reason_states_the_evidence():
+    """natO / 16O(n): the reason states what the evidence gives (n-o): the averages fail at 8.6-10.24 MeV (5.6 %) and
+    are marginal only in the band 10.24-12.2 MeV."""
+    t = W.load()
+    for stem in ("O_0", "O_16"):
+        w = t.rows[("elm_light", stem, "n")]
+        assert w.int_check == ((10.24, 12.2),)
+        assert "5.6 % at 8.6-10.24 MeV" in w.reason and "the band 10.24-12.2 MeV marginally" in w.reason
+        assert "8.6 to 12.2" not in w.reason
