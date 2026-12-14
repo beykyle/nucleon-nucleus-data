@@ -36,17 +36,21 @@ S7 restore                 D0292002                                        recor
                                                                            exclusions
 window band                systems with a window band (the ``*_check``     band (``band.FIELDS``: the band mark of an
                            columns)                                        angular record, the band ranges of an
-                                                                           integral one)
+                                                                           integral one), inside the table's band
 window                     systems whose window row is new or changed      status into excluded, selection, points,
                            (``spec/windows.csv``); in the sectors the      chain, records and exclusions added /
-                           window rule newly covers (``RULE_SECTORS``:     removed / changed
-                           (p,n) to the IAS, proton_reaction(_direct)),
+                           window rule newly covers (``RULE_SECTORS``:     removed / changed; checked against the new
+                           (p,n) to the IAS, proton_reaction(_direct)),    build's table (``WindowCheck``)
                            every system with a row
 text-only                  any                                             text
 =========================  ==============================================  ===========================================
 
 Status is only ``use`` or ``excluded``: the aspect ``to_excluded`` is a status change into ``excluded``, ``status``
 any other. The window category allows only the first; a record that leaves ``excluded`` needs a named data set.
+The window categories also check the change against the new build's window table (``WindowCheck``): a status change
+into excluded, or an exclusion entry added or changed, only at an energy inside the new W_ang (angular, (p,n)) or
+W_int (integral) outside its band; integral points removed only inside the new W_int outside its band or below the
+write cut; band fields only inside the table's band. Anything else is uncategorised.
 
 The report lists the allowed data sets under which no change fell (an expected change that did not happen).
 
@@ -458,13 +462,14 @@ class Change:
         return {a for a, c in self.categories.items() if c == UNCATEGORISED}
 
 
-def categorise(aspects: set, keys: Keys, system, sub, pointer, energies=(), sector: str = "") -> dict[str, str]:
+def categorise(aspects: set, keys: Keys, system, sub, pointer, energies=(), sector: str = "",
+               ok=lambda category, aspect: True) -> dict[str, str]:
     """aspect -> the first category (in ``CATEGORIES`` order: named data sets, then systems) that allows it for this
     system / subentry."""
     out = {}
     for a in sorted(aspects):
         out[a] = next((c for c, allowed in CATEGORIES.items()
-                       if a in allowed and keys.allows(c, system, sub, pointer, energies, sector)), UNCATEGORISED)
+                       if a in allowed and keys.allows(c, system, sub, pointer, energies, sector) and ok(c, a)), UNCATEGORISED)
     return out
 
 
@@ -488,6 +493,106 @@ def _excl_system(ident: tuple, e: dict) -> tuple:
     return (ident[0], s, p)
 
 
+#: the angle-integrated sectors (``W_int``); every other sector is angular (``W_ang``; charge_exchange: the (p,n) to
+#: the IAS, with the target's proton row)
+INTEGRAL_SECTORS = frozenset({"neutron_total", "proton_reaction", "proton_reaction_direct", "proton_reaction_inverse"})
+
+
+def _inside(E, bands) -> bool:
+    """lo <= E < hi for some band (lo None: from the floor)."""
+    return E is not None and any((lo is None or E >= lo) and E < hi for lo, hi in bands)
+
+
+def _range_inside(rng, bands) -> bool:
+    lo, hi = rng
+    return any((blo is None or lo >= blo - 1e-9) and hi <= bhi + 1e-9 for blo, bhi in bands)
+
+
+@dataclass
+class WindowCheck:
+    """Whether a window or window-band change of one record / exclusion entry is what the new build's window table
+    (``row``, the system's row; None: no row) makes of it:
+
+    - status into excluded (and an exclusion entry added or changed): its energy inside the new W_ang (angular
+      sectors) or W_int (integral; an integral entry without an energy passes), outside the band;
+    - integral points removed: every removed energy inside the new W_int outside its band, or below the write cut;
+      angular records lose no points to a window;
+    - band fields: the angular mark's energy and range inside a W_ang band, the integral ranges inside W_int bands.
+    """
+    row: WindowRow | None
+    sector: str
+
+    @property
+    def integral(self) -> bool:
+        return self.sector in INTEGRAL_SECTORS
+
+    def _win(self):
+        return (self.row.W_int, self.row.W_int_check) if self.integral else (self.row.W_ang, self.row.W_ang_check)
+
+    def write_cut(self) -> float:
+        """The integral write cut: ``write_from_MeV`` on a guard row, else half the firm edge of a floor-anchored
+        W_int band (the lower edge of its band, else its top), else the floor (as ``windows.Windows.write_from``)."""
+        from .. import decisions as D
+
+        floor = D.E_FLOOR_MEV
+        first = self.row.W_int[0] if self.row.W_int else None
+        if first is None or (first[0] is not None and first[0] > floor):
+            return floor
+        if self.row.write_from_MeV is not None:
+            return max(float(self.row.write_from_MeV), floor)
+        firm = next((lo for lo, hi in self.row.W_int_check if lo is not None and (first[0] or 0) <= lo < first[1]),
+                    first[1])
+        return max(firm / 2, floor)
+
+    def excluded_at(self, E) -> bool:
+        win, band = self._win()
+        return _inside(E, win) and not _inside(E, band)
+
+    def removed_ok(self, E) -> bool:
+        return self.excluded_at(E) or (E is not None and E < self.write_cut())
+
+    def record(self, a: dict | None, b: dict | None):
+        def ok(category: str, aspect: str) -> bool:
+            if category not in ("window", "window band"):
+                return True
+            if self.row is None:
+                return False
+            rec = b if b is not None else a
+            E = rec.get("energy")
+            xs = [v for v in (rec.get("data") or {}).get("x") or [] if v is not None]
+            if aspect == "to_excluded":
+                if self.integral and E is None:
+                    return bool(xs) and all(self.removed_ok(v) for v in xs)
+                return self.excluded_at(E)
+            if aspect == "points":
+                if not self.integral or a is None or b is None:
+                    return False
+                gone = Counter(_r9(v) for v in a["data"]["x"]) - Counter(_r9(v) for v in b["data"]["x"])
+                return all(self.removed_ok(v) for v in gone.elements())
+            if aspect == "band":
+                mark, rngs = B.angular_band(b or {}), B.ranges(b or {})
+                if self.integral:
+                    return all(_range_inside(r, self.row.W_int_check) for r in rngs) and not mark
+                if not mark:
+                    return not _inside(E, self.row.W_ang_check)
+                return _inside(E, self.row.W_ang_check) and all(_range_inside(r, self.row.W_ang_check)
+                                                               for r in rngs)
+            return True
+        return ok
+
+    def exclusion(self, energies):
+        def ok(category: str, aspect: str) -> bool:
+            if category != "window" or aspect not in ("excl_added", "excl_changed"):
+                return True
+            if self.row is None:
+                return False
+            es = [e for e in energies if e is not None]
+            if not es:
+                return self.integral
+            return all(self.removed_ok(e) if self.integral else self.excluded_at(e) for e in es)
+        return ok
+
+
 def compare(base: Build, new: Build, keys: Keys) -> list[Change]:
     """Every record and exclusion entry that differs between the builds, with its aspects and categories."""
     out = []
@@ -503,8 +608,10 @@ def compare(base: Build, new: Build, keys: Keys) -> list[Change]:
         system = _rec_system(ident, rec)
         st = {(r.get("curation") or {}).get("status", "use") for r in (a, b) if r is not None}
         npts = max(len((r.get("data") or {}).get("x") or []) for r in (a, b) if r is not None)
+        ok = WindowCheck(new.windows.get(system), ident[1]).record(a, b)
         out.append(Change("record", ident[0], ident[1], system, ident[3], ident[4], ident[5], (ident[5],), asp,
-                          categorise(asp, keys, system, ident[3], ident[4], (ident[5],), ident[1]), npts, "use" in st))
+                          categorise(asp, keys, system, ident[3], ident[4], (ident[5],), ident[1], ok), npts,
+                          "use" in st))
     for ident in sorted(set(base.exclusions) | set(new.exclusions), key=repr):
         a, b = base.exclusions.get(ident), new.exclusions.get(ident)
         if a is not None and b is not None:
@@ -517,8 +624,10 @@ def compare(base: Build, new: Build, keys: Keys) -> list[Change]:
         system = _excl_system(ident, e)
         sub = ident[2] or ident[3]
         energies = ident[9] or (ident[8],)
+        ok = WindowCheck(new.windows.get(system), ident[1]).exclusion(energies)
         out.append(Change("exclusion", ident[0], ident[1], system, sub, ident[4], ident[8], energies, asp,
-                          categorise(asp, keys, system, sub, ident[4], energies, ident[1]), int(e.get("count", 1))))
+                          categorise(asp, keys, system, sub, ident[4], energies, ident[1], ok),
+                          int(e.get("count", 1))))
     return out
 
 

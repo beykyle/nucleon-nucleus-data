@@ -168,3 +168,41 @@ def test_window_bands_and_the_rule_sectors(tmp_path):
     for sub in ("30000002", "30000003"):                                       # (p,n) to the IAS, row unchanged
         assert got[sub].categories["to_excluded"] == "window" and not got[sub].uncategorised
     assert "10174002" not in got
+
+
+def test_window_changes_are_checked_against_the_new_table(tmp_path):
+    """A status change into excluded, an exclusion entry, an integral point removal or a band mark outside what the
+    new table's windows give comes out uncategorised; inside, it falls under window / window band."""
+    row = "elm,C_12,n,floor-12.2,floor-10.24,8-12.2,5-10.24,,data,c12-n,resonances"
+    base = [_rec("10174002", 3.0), _rec("10174005", 14.0), _rec("10174006", 9.0), _rec("10174007", 4.0)]
+    new = copy.deepcopy(base)
+    for r in new[:2]:
+        r["curation"]["status"] = "excluded"                                   # 3 MeV inside W_ang; 14 MeV outside
+    new[2]["curation"]["window_band"] = {"window": "ang", "range_MeV": [8.0, 12.2], "reason": "r", "evidence": "e"}
+    new[3]["curation"]["window_band"] = {"window": "ang", "range_MeV": [8.0, 12.2], "reason": "r", "evidence": "e"}
+    b = _write(tmp_path / "b", base, windows=[row])
+    n = _write(tmp_path / "n", new, [_excl("12345002", "window"), {**_excl("12345003", "window"), "energy": 13.0}],
+               windows=[row])
+    tot = {**_rec("40000002", None, x=(1.0, 4.0, 7.0, 15.0), y=(1, 1, 1, 1), err=(0.1,) * 4), "type": "SIG"}
+    cut = copy.deepcopy(tot)
+    for k in ("x", "y", "y_err"):
+        cut["data"][k] = cut["data"][k][2:]          # 1 and 4 MeV removed: inside W_int, below the band
+    bad = copy.deepcopy(tot)
+    bad["EXFORAccessionNumber"] = "40000003"
+    worse = copy.deepcopy(bad)
+    for k in ("x", "y", "y_err"):
+        worse["data"][k] = worse["data"][k][:3]      # 15 MeV removed: outside W_int
+    _sector(b, "neutron_total", "C_12", [tot, bad])
+    _sector(n, "neutron_total", "C_12", [cut, worse])
+    base_b, new_b = CH.load_build(b / "data"), CH.load_build(n / "data")
+    keys = CH.make_keys(base_b, new_b, {})
+    keys.systems["window"] = {("elm", "C_12", "n")}       # the row is the same in both: say it changed
+    got = {(c.kind, c.sub): c for c in CH.compare(base_b, new_b, keys)}
+    assert got[("record", "10174002")].categories["to_excluded"] == "window"
+    assert got[("record", "10174005")].uncategorised == {"to_excluded"}          # outside the window
+    assert got[("record", "10174006")].categories["band"] == "window band"
+    assert got[("record", "10174007")].uncategorised == {"band"}                 # 4 MeV: not in the band
+    assert got[("exclusion", "12345002")].categories["excl_added"] == "window"   # 5 MeV
+    assert got[("exclusion", "12345003")].uncategorised == {"excl_added"}        # 13 MeV: outside the window
+    assert got[("record", "40000002")].categories["points"] == "window"
+    assert got[("record", "40000003")].uncategorised == {"points"}
