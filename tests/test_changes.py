@@ -471,3 +471,40 @@ def test_a_drop_step_of_the_row_is_a_window_change(tmp_path):
     got, _ = _probe(tmp_path, [a, a2], [b, c])
     assert got[("record", "10338002")].categories == {"chain": "window", "text": "text-only"}
     assert got[("record", "10338003")].uncategorised == {"chain"}
+
+
+def test_newly_readable_entries(tmp_path):
+    """Entries the base could not read and exfor_tools 1.4 reads (allow file: entries): their new records are
+    excluded (in use needs a new-data key), their new exclusions give a reason not of the read stage, and the read
+    failure or a regrouped exclusion (same reason, same entry) goes. Not for an entry outside the list, nor for one
+    the base read."""
+    fail = lambda sub, why: {**_excl(sub, f"the entry does not parse (exfor_tools): {sub[:5]}: ({sub!r}, {why})",  # noqa: E731
+                                     stage="read"), "energy": None}
+    grouped = lambda sub, Es: {"subentry": sub, "entry": sub[:5], "target": "C_12", "projectile": "neutron",  # noqa: E731
+                               "energies": Es, "count": len(Es),
+                               "chain": [{"op": "exclude", "stage": "convert", "reason": "only 3 angles"}]}
+    register = {"entry": "E0120", "target": "C_12", "projectile": "neutron", "quantity": "dXS/dRuth",
+                "chain": [{"op": "exclude", "reason": "no uncertainties", "register": "elm_light.X", "key": "E0120"}]}
+    base_ex = [fail("14452009", "ValueError('could not broadcast')"), register, grouped("C0848002", [1.0, 2.0]),
+               fail("C0848003", "ValueError('could not broadcast')"), fail("77777002", "ValueError('Ambiguous')")]
+    new_ex = [_excl("14452004", "no uncertainty given in EXFOR"),
+              _excl("14452005", "the entry does not parse (exfor_tools): 14452", stage="read"),
+              {**register, "subentry": "E0120002", "energy": 51.93}, grouped("C0848002", [1.0])]
+    new = [_rec("14452002", 9.0, status="excluded"), _rec("14452003", 9.0), _rec("77777002", 9.0, status="excluded"),
+           _rec("66666002", 9.0, status="excluded"), _rec("C0848003", 1.5, status="excluded")]
+    b, n = _write(tmp_path / "b", [], base_ex), _write(tmp_path / "n", new, new_ex)
+    base, nw = CH.load_build(b / "data"), CH.load_build(n / "data")
+    allow = {CH.NEWLY_READABLE: ["14452", "E0120", "C0848", "66666"]}
+    got = {(c.kind, c.sub, c.energies): c for c in CH.compare(base, nw, CH.make_keys(base, nw, allow))}
+    cats = {(k, s): set(c.categories.values()) for (k, s, _), c in got.items()}
+    newly = {CH.NEWLY_READABLE}
+    assert cats[("record", "14452002")] == newly and cats[("record", "C0848003")] == newly
+    assert cats[("exclusion", "14452009")] == cats[("exclusion", "14452004")] == newly
+    assert cats[("exclusion", "E0120")] == cats[("exclusion", "E0120002")] == newly
+    assert got[("exclusion", "C0848002", (1.0, 2.0))].categories == {"excl_removed": CH.NEWLY_READABLE}
+    assert got[("exclusion", "C0848002", (1.0,))].categories == {"excl_added": CH.NEWLY_READABLE}
+    assert cats[("exclusion", "C0848003")] == newly
+    for k in [("record", "14452003"), ("exclusion", "14452005"), ("record", "77777002"), ("record", "66666002")]:
+        assert cats[k] == {CH.UNCATEGORISED}, k
+    with pytest.raises(ValueError):
+        CH.make_keys(base, nw, {CH.NEWLY_READABLE: ["14452002"]})

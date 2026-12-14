@@ -17,8 +17,9 @@ set; derived records (``*_direct`` sectors, evaluated corpora) carry the same sy
 their parent's category. What no category allows is *uncategorised*, and ``--check`` fails on it.
 
 Categories, in the order they are tried, and their keys (the plan's gate, section 3). The data sets of the first six
-come only from the allow file (``--allow``, JSON ``{category: [key, ...]}``: the gate's exact lists; nothing is
-derived from the data); the systems of window band and window from the two builds' window tables:
+and the entries of the seventh come only from the allow file (``--allow``, JSON ``{category: [key, ...]}``: the
+gate's exact lists; nothing is derived from the data); the systems of window band and window from the two builds'
+window tables:
 
 =========================  ==============================================  ===========================================
 category                   keys (the round's allow file)                   aspects
@@ -34,6 +35,10 @@ error column               22847002, 22847003                              error
                                                                            exclusions added / removed / changed
 S7 restore                 D0292002                                        records added / removed, status, chain,
                                                                            exclusions
+newly readable (v1.4)      entries the base could not read that            records added (status excluded); exclusions
+                           exfor_tools 1.4 reads (the re-read scan; EXFOR  added / changed with a reason not of the
+                           entries, ``12345``, not data sets)              read stage, removed as the read failure or
+                                                                           regrouped (``ReadCheck``)
 window band                systems with a window band (the ``*_check``     band (``band.FIELDS``: the band mark of an
                            columns)                                        angular record, the band ranges of an
                                                                            integral one), inside the table's band
@@ -357,6 +362,7 @@ CATEGORIES: dict[str, set[str]] = {
     "stable sort": {"order", "chain"},
     "error column": {"errors", "status", "to_excluded", "chain"} | _RECORDS,
     "S7 restore": {"added", "removed", "status", "to_excluded", "chain", "excl_added", "excl_removed", "excl_changed"},
+    "newly readable (v1.4)": {"added", "excl_added", "excl_removed", "excl_changed"},
     "window band": {"band"},
     "window": {"to_excluded", "selection", "points", "shape", "chain"} | _RECORDS,
     "text-only": {"text"},
@@ -364,6 +370,10 @@ CATEGORIES: dict[str, set[str]] = {
 UNCATEGORISED = "uncategorised"
 #: the categories keyed by data set (their keys come only from the allow file); the others are keyed by system
 SUBENTRY_CATEGORIES = ("FLAG", "finite-error exclusion", "new data", "stable sort", "error column", "S7 restore")
+#: the categories keyed by EXFOR entry (keys from the allow file only)
+ENTRY_CATEGORIES = ("newly readable (v1.4)",)
+NEWLY_READABLE = "newly readable (v1.4)"
+_ENTRY = re.compile(r"^[0-9A-Z]{5}$")
 _KEY = re.compile(r"^([0-9A-Z]{8})(?:#([^@]+))?(?:@([0-9.eE+-]+))?$")
 
 
@@ -392,15 +402,19 @@ class DataSetKey:
 
 @dataclass
 class Keys:
-    """The keys each category allows: systems (window, window band) or data sets (the others)."""
+    """The keys each category allows: systems (window, window band), EXFOR entries (newly readable) or data sets
+    (the others)."""
     systems: dict[str, set] = field(default_factory=dict)
     subentries: dict[str, list] = field(default_factory=dict)
+    entries: dict[str, set] = field(default_factory=dict)
 
     def allows(self, category: str, system: tuple, sub: str, pointer: str, energies=()) -> bool:
         if category == "text-only":
             return True
         if category in self.systems:
             return system in self.systems[category]
+        if category in self.entries:
+            return sub[:5] in self.entries[category]
         return any(k.matches(sub, pointer, energies) for k in self.subentries.get(category, ()))
 
 
@@ -411,12 +425,17 @@ def make_keys(base: Build, new: Build, allow: dict | None) -> Keys:
     derived from the data). The base build's table is not used: a base without one is no reason to pass a change."""
     banded = {s for s, row in new.windows.items() if row.ang_check or row.int_check}
     k = Keys(systems={"window": set(new.windows), "window band": banded},
-             subentries={c: [] for c in SUBENTRY_CATEGORIES})
+             subentries={c: [] for c in SUBENTRY_CATEGORIES}, entries={c: set() for c in ENTRY_CATEGORIES})
     for cat, keys in (allow or {}).items():
         if cat not in CATEGORIES or cat == "text-only":
             raise KeyError(f"no category {cat!r} takes keys")
         if cat in k.systems:
             k.systems[cat] |= {(c, R.excluded_stem(t), projectile(p)) for c, t, p in keys}
+        elif cat in k.entries:
+            bad = [x for x in keys if not _ENTRY.match(str(x))]
+            if bad:
+                raise ValueError(f"not EXFOR entries ({cat}): {bad}")
+            k.entries[cat] |= set(keys)
         else:
             k.subentries[cat] += [DataSetKey.parse(x) for x in keys]
     return k
@@ -665,10 +684,76 @@ def _reason(e: dict | None) -> str:
     return str(((e or {}).get("chain") or [{}])[-1].get("reason", ""))
 
 
+#: a read-stage reason that an entry did not parse
+READ_FAILURES = ("does not parse", "could not broadcast", "Ambiguous")
+
+
+def _corpus_of(corpus: str) -> str:
+    """The corpus a derived (evaluated) corpus reads its entries in."""
+    return corpus.removesuffix("_evaluated")
+
+
+def read_failure(corpus: str, e: dict) -> bool:
+    """An exclusion entry that says its EXFOR entry did not parse: a read-stage failure, or an entry left out as a
+    whole by an ELM register (``exclusions.entry_level``: written only for an entry that did not parse)."""
+    last = ((e or {}).get("chain") or [{}])[-1]
+    if last.get("stage") == "read":
+        return any(t in str(last.get("reason", "")) for t in READ_FAILURES)
+    return corpus in ("elm", "elm_light") and not e.get("subentry") and not last.get("stage")
+
+
+def _entry(e: dict) -> str:
+    return str(e.get("entry") or e.get("subentry") or "")[:5]
+
+
+@dataclass
+class ReadCheck:
+    """Whether a change of an entry the base could not read is what reading it does (``newly readable (v1.4)``):
+    the base build has a read failure (``read_failure``) for the entry in the corpus; a record is added with status
+    excluded (a record in use needs a ``new data`` key); an exclusion entry is added or changed with a reason not of
+    the read stage; one is removed if it is the read failure, or the new build states its reason for the same entry,
+    target and projectile in the sector (the same exclusion regrouped: an entry-level one by subentry, or by other
+    energies)."""
+    failed: frozenset = frozenset()   #: (corpus, entry) with a read failure in the base build
+    stated: frozenset = frozenset()   #: (corpus, sector, entry, target, projectile, reason) of the new build
+
+    @classmethod
+    def of(cls, base: Build, new: Build) -> "ReadCheck":
+        failed = frozenset((_corpus_of(i[0]), _entry(e)) for i, e in base.exclusions.items() if read_failure(i[0], e))
+        stated = frozenset((i[0], i[1], _entry(e), str(e.get("target") or ""), str(e.get("projectile") or ""),
+                            _reason(e)) for i, e in new.exclusions.items())
+        return cls(failed, stated)
+
+    def record(self, corpus: str, entry: str, b: dict | None):
+        def ok(aspect: str) -> bool:
+            return ((_corpus_of(corpus), entry) in self.failed and aspect == "added"
+                    and (b.get("curation") or {}).get("status") == "excluded")
+        return ok
+
+    def exclusion(self, corpus: str, sector: str, a: dict | None, b: dict | None):
+        def ok(aspect: str) -> bool:
+            e = b if b is not None else a
+            if (_corpus_of(corpus), _entry(e)) not in self.failed:
+                return False
+            if aspect in ("excl_added", "excl_changed"):
+                return _stage(b) != "read"
+            if aspect == "excl_removed":
+                return read_failure(corpus, a) or (corpus, sector, _entry(a), str(a.get("target") or ""),
+                                                   str(a.get("projectile") or ""), _reason(a)) in self.stated
+            return False
+        return ok
+
+
+def _both(window, read):
+    """One check for ``categorise``: the read check for newly readable, the window check for the others."""
+    return lambda category, aspect: read(aspect) if category == NEWLY_READABLE else window(category, aspect)
+
+
 def compare(base: Build, new: Build, keys: Keys) -> list[Change]:
     """Every record and exclusion entry that differs between the builds, with its aspects and categories."""
     out = []
     written = frozenset((i[0], i[1], i[3]) for i in new.records)
+    reads = ReadCheck.of(base, new)
     for ident in sorted(set(base.records) | set(new.records), key=repr):
         a, b = base.records.get(ident), new.records.get(ident)
         if a is not None and b is not None:
@@ -681,7 +766,8 @@ def compare(base: Build, new: Build, keys: Keys) -> list[Change]:
         system = _rec_system(ident, rec)
         st = {(r.get("curation") or {}).get("status", "use") for r in (a, b) if r is not None}
         npts = max(len((r.get("data") or {}).get("x") or []) for r in (a, b) if r is not None)
-        ok = WindowCheck(new.windows.get(_row_system(system, rec)), ident[1], written).record(a, b)
+        ok = _both(WindowCheck(new.windows.get(_row_system(system, rec)), ident[1], written).record(a, b),
+                   reads.record(ident[0], ident[3][:5], b))
         out.append(Change("record", ident[0], ident[1], system, ident[3], ident[4], ident[5], (ident[5],), asp,
                           categorise(asp, keys, system, ident[3], ident[4], (ident[5],), ok), npts, "use" in st))
     for ident in sorted(set(base.exclusions) | set(new.exclusions), key=repr):
@@ -696,7 +782,8 @@ def compare(base: Build, new: Build, keys: Keys) -> list[Change]:
         system = _excl_system(ident, e)
         sub = ident[2] or ident[3]
         energies = ident[9] or (ident[8],)
-        ok = WindowCheck(new.windows.get(system), ident[1], written).exclusion(a, b, ident[0], sub)
+        ok = _both(WindowCheck(new.windows.get(system), ident[1], written).exclusion(a, b, ident[0], sub),
+                   reads.exclusion(ident[0], ident[1], a, b))
         out.append(Change("exclusion", ident[0], ident[1], system, sub, ident[4], ident[8], energies, asp,
                           categorise(asp, keys, system, sub, ident[4], energies, ok), int(e.get("count", 1))))
     return out
@@ -726,6 +813,7 @@ def report(base: Build, new: Build, keys: Keys, changes: list[Change], base_labe
              f"{len(changes)} changed records / exclusion entries in {len(by_sys)} systems; "
              f"{sum(1 for c in changes if c.uncategorised)} with an uncategorised aspect.", "",
              "Keys: " + "; ".join(f"{c} {len(keys.subentries.get(c, ()))} data sets" for c in SUBENTRY_CATEGORIES) +
+             "; " + "; ".join(f"{c} {len(keys.entries.get(c, ()))} entries" for c in ENTRY_CATEGORIES) +
              "; " + "; ".join(f"{c} {len(keys.systems[c])} systems" for c in ("window", "window band")), "",
              "Allowed data sets with no change in their category (expected a change, found none): "
              + (", ".join(unused_keys(keys, changes)) or "none"), "",
