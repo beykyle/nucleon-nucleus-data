@@ -5,41 +5,45 @@ import json
 import numpy as np
 import pytest
 
-from nn_corpora import author_errors, decisions, elm_evaluation, spec
+from pathlib import Path
+
+from nn_corpora import author_errors, decisions, elm_evaluation, spec, windows
 from nn_corpora.chain import chain_of, errors_before_added_error, payload_points, pre_floor_errors
 
 ELM = spec.DATA_DIR / "elm"
+#: the window table of the unit tests (a fixture, not spec/windows.csv)
+TABLE = windows.load(Path(__file__).parent / "fixtures" / "windows.csv")
 
 
 def _payload(y, e, notes=None):
-    return {"EXFORAccessionNumber": "X0000002", "data": {"x": list(range(len(y))), "y": list(y), "y_err": list(e)},
-            "notes": list(notes or [])}
+    return {"EXFORAccessionNumber": "X0000002", "corpus": "elm", "projectile": "neutron", "energy": 50.0,
+            "data": {"x": list(range(len(y))), "y": list(y), "y_err": list(e)}, "notes": list(notes or [])}
 
 
 def test_floor_raises_only_small_errors_and_keeps_the_originals():
-    p = elm_evaluation.evaluate(_payload([1.0, 2.0, 4.0], [0.001, 0.1, 0.5]), "elastic_diff_xs", (208, 82))
+    p = elm_evaluation.evaluate(_payload([1.0, 2.0, 4.0], [0.001, 0.1, 0.5]), "elastic_diff_xs", (208, 82), table=TABLE)
     assert p["data"]["y_err"] == pytest.approx([0.02, 0.1, 0.5])
     assert pre_floor_errors(p) == pytest.approx([0.001, 0.1, 0.5])
     assert p["evaluations"] == [elm_evaluation.MARK] and p["notes"] == []  # schema v2: no floor note
 
 
 def test_no_floor_on_analysing_powers():
-    p = elm_evaluation.evaluate(_payload([0.1, -0.2], [0.0001, 0.0001]), "elastic_ay", (208, 82))
+    p = elm_evaluation.evaluate(_payload([0.1, -0.2], [0.0001, 0.0001]), "elastic_ay", (208, 82), table=TABLE)
     assert p["data"]["y_err"] == [0.0001, 0.0001] and "chain" not in p
 
 
 def test_steps_recorded_in_the_chain():
-    p = elm_evaluation.evaluate(_payload([1.0, 2.0], [0.001, 0.1]), "elastic_diff_xs", (40, 20))
+    p = elm_evaluation.evaluate(_payload([1.0, 2.0], [0.001, 0.1]), "elastic_diff_xs", (40, 20), table=TABLE)
     assert p["chain"] == [{"op": "error_floor", "reason": elm_evaluation.FLOOR_REASON, "frac": 0.02, "idx": "0",
                            "before": [0.001]}]
-    again = elm_evaluation.evaluate(copy.deepcopy(p), "elastic_diff_xs", (40, 20))
+    again = elm_evaluation.evaluate(copy.deepcopy(p), "elastic_diff_xs", (40, 20), table=TABLE)
     assert again == p  # never twice (MARK)
-    q = elm_evaluation.evaluate(_payload([0.1], [0.5]), "elastic_diff_xs", (40, 20))
+    q = elm_evaluation.evaluate(_payload([0.1], [0.5]), "elastic_diff_xs", (40, 20), table=TABLE)
     assert "chain" not in q and elm_evaluation.MARK in q["evaluations"]  # nothing changed: no step
 
 
 def test_revert_restores_the_published_errors():
-    p = elm_evaluation.evaluate(_payload([1.0, 2.0], [0.001, 0.1]), "elastic_diff_xs", (40, 20))
+    p = elm_evaluation.evaluate(_payload([1.0, 2.0], [0.001, 0.1]), "elastic_diff_xs", (40, 20), table=TABLE)
     r = elm_evaluation.revert(p)
     assert r["data"]["y_err"] == [0.001, 0.1] and "evaluations" not in r
     assert r["chain"] == []
@@ -206,69 +210,100 @@ def test_o0393005_transcription_slip_corrected():
     assert seen == {"elastic_diff_xs", "elastic_diff_xs_direct"}
 
 
-def test_neutron_elastic_below_e_low_excluded():
-    """Kyle 12-12: a neutron elastic record below its target's sigma_tot E_low is excluded, with the criterion and the
-    E_low in its reason; a proton record, or one at E_low or above, is not."""
-    from nn_corpora import integral_curate as ic
-
-    e, _ = ic.e_low((208, 82))
-    p = {"EXFORAccessionNumber": "X0000002", "projectile": "neutron", "energy": e / 2,
-         "data": {"x": [10.0, 20.0], "y": [1.0, 0.5], "y_err": [0.1, 0.05]}}
-    why = elm_evaluation.neutron_elastic_exclusion(p, "elastic_diff_xs_direct", (208, 82))
-    assert f"E_low = {e:g} MeV" in why and "I(E) = max(0.05E, 5D(E))" in why
-    assert elm_evaluation.neutron_elastic_exclusion({**p, "energy": e}, "elastic_diff_xs", (208, 82)) is None
-    assert elm_evaluation.neutron_elastic_exclusion({**p, "projectile": "proton"}, "elastic_diff_xs", (208, 82)) is None
-    q = elm_evaluation.evaluate(copy.deepcopy(p), "elastic_diff_xs", (208, 82))
-    assert q["selection"] == {"default_use": False, "reasons": [why], "flags": []}
+def _angular(energy, projectile="neutron", corpus="elm_light", **kw):
+    return {"EXFORAccessionNumber": "X0000002", "corpus": corpus, "projectile": projectile, "energy": energy,
+            "data": {"x": [10.0, 20.0], "y": [1.0, 0.5], "y_err": [0.1, 0.05]}, **kw}
 
 
-def test_neutron_elastic_in_resonance_band_excluded():
-    """Kyle 12-12: a neutron elastic record inside its target's sigma_tot resonance band (12C, natC: 2.08-4.5 MeV) is
-    excluded with the band's reason; below the band (smooth potential scattering) and at its top it is not."""
-    from nn_corpora import decisions
-
-    lo, hi, bwhy = decisions.EXCLUDED_BANDS_MEV[(12, 6)]
-    p = {"EXFORAccessionNumber": "X0000002", "projectile": "neutron", "energy": 3.0,
-         "data": {"x": [10.0, 20.0], "y": [1.0, 0.5], "y_err": [0.1, 0.05]}}
-    why = elm_evaluation.neutron_elastic_exclusion(p, "elastic_diff_xs", (12, 6))
-    assert f"band {lo:g}-{hi:g} MeV" in why and bwhy in why
-    assert elm_evaluation.neutron_elastic_exclusion({**p, "energy": lo}, "elastic_diff_xs_direct", (12, 6)) == why
-    nat = {**p, "natural_target": True}
-    assert elm_evaluation.neutron_elastic_exclusion(nat, "elastic_diff_xs", (12, 6)) == why
-    for e in (1.5, lo - 1e-3, hi):
-        assert elm_evaluation.neutron_elastic_exclusion({**p, "energy": e}, "elastic_diff_xs", (12, 6)) is None, e
-    assert elm_evaluation.neutron_elastic_exclusion({**p, "projectile": "proton"}, "elastic_diff_xs", (12, 6)) is None
+def test_angular_window_status_n_and_p():
+    """dsigma/dOmega, its _direct copy and A_y, neutrons and protons: lo <= E < hi of W_ang excluded, W_ang_check
+    check; the reason names the window and the row's evidence."""
+    st = elm_evaluation.window_status
+    for sector in windows.ANGULAR_SECTORS:
+        assert st(_angular(1.5), sector, (12, 6), table=TABLE) is None  # 12C(n): below the band 2.0-12.2
+        status, why = st(_angular(2.0), sector, (12, 6), table=TABLE)
+        assert status == "excluded" and "2-12.2 MeV of 12C(n)" in why and "evidence/windows.md#c12-n" in why
+        assert st(_angular(12.2), sector, (12, 6), table=TABLE) is None
+        assert st(_angular(9.0, "proton"), sector, (12, 6), table=TABLE)[0] == "excluded"
+        status, why = st(_angular(14.0, "proton"), sector, (12, 6), table=TABLE)
+        assert status == "check" and "check band 10.24-20.48 MeV" in why
+        assert st(_angular(20.48, "proton"), sector, (12, 6), table=TABLE) is None
+    assert st(_angular(3.0), "charge_exchange", (12, 6), table=TABLE) is None
+    nat = st(_angular(3.0, natural_target=True), "elastic_diff_xs", (12, 6), table=TABLE)
+    assert "natC(n)" in nat[1]  # a natural sample uses its element's row
+    with pytest.raises(windows.MissingRow):
+        st(_angular(3.0), "elastic_diff_xs", (14, 6), table=TABLE)
     from test_reason_hygiene import offending
 
-    assert offending(why) is None
+    assert offending(why) is None and offending(nat[1]) is None
+
+
+def test_window_status_on_the_selection_precedence():
+    """excluded > check > use: an excluded record stays excluded with its reasons; a check is added to a used one."""
+    q = elm_evaluation.evaluate(_angular(3.0), "elastic_diff_xs", (12, 6), table=TABLE)
+    (why,) = q["selection"]["reasons"]
+    assert q["selection"]["default_use"] is False and "angular window" in why
+    q = elm_evaluation.evaluate(_angular(14.0, "proton"), "elastic_ay", (12, 6), table=TABLE)
+    assert q["selection"]["check_reasons"] and "default_use" not in q["selection"]
+    excl = _angular(14.0, "proton", selection={"default_use": False, "reasons": ["other"], "flags": []})
+    q = elm_evaluation.evaluate(excl, "elastic_diff_xs", (12, 6), table=TABLE)
+    assert q["selection"] == {"default_use": False, "reasons": ["other"], "flags": []}
+    excl = _angular(3.0, selection={"default_use": False, "reasons": ["other"], "flags": []})
+    q = elm_evaluation.evaluate(excl, "elastic_diff_xs", (12, 6), table=TABLE)
+    assert q["selection"]["reasons"][0] == "other" and len(q["selection"]["reasons"]) == 2
+
+
+def _sector_records(root, sector):
+    for path in (root / sector).glob("*.json"):
+        for rec in json.loads(path.read_text()):
+            yield path, rec
+
+
+@pytest.mark.skipif(not windows.TABLE.exists(), reason="spec/windows.csv is not on this branch")
+@pytest.mark.parametrize("corpus", ["elm", "elm_light"])
+def test_window_status_in_data(corpus):
+    """Every angular record inside its window carries the status and the reason (excluded > check > use)."""
+    from nn_corpora import serialize
+
+    root = spec.DATA_DIR / corpus
+    n = 0
+    for sector in windows.ANGULAR_SECTORS:
+        for path, rec in _sector_records(root, sector):
+            ws = elm_evaluation.window_status(rec, sector, serialize.parse_target_symbol(rec["target"]))
+            cur = rec["curation"]
+            if ws is None:
+                continue
+            n += 1
+            status, why = ws
+            if status == "excluded":
+                assert cur["status"] == "excluded" and why in cur["reasons"], path
+            else:
+                assert cur["status"] != "use", path
+                assert cur["status"] == "excluded" or why in cur["reasons"], path
+    assert n > 0
 
 
 @pytest.mark.parametrize("corpus", ["elm", "elm_light"])
-def test_e_low_status_in_data(corpus):
-    """Every neutron elastic record (and its _direct copy) below E_low or inside a sigma_tot resonance band carries
-    the exclusion; E_low is sigma_tot's default-use limit wherever the target has sigma_tot records."""
-    from nn_corpora import integral_curate as ic, serialize
-
+def test_direct_copies_inherit_the_parent_curation(corpus):
+    """Each _direct record is its parent's copy: the same curation status and reasons, selection and point drops."""
     root = spec.DATA_DIR / corpus
-    used_from = {}
-    for path in (root / "neutron_total").glob("*.json"):
-        for rec in json.loads(path.read_text()):
-            det = (rec.get("regions") or {}).get("limit_details") or {}
-            t = serialize.parse_target_symbol(rec["target"])
-            used_from[t] = det.get("default_use_from_MeV", rec["regions"]["low_energy_limit_MeV"])
-    n = 0
-    for sector in ("elastic_diff_xs", "elastic_diff_xs_direct"):
-        for path in (root / sector).glob("*.json"):
-            for rec in json.loads(path.read_text()):
-                if rec["projectile"] != "neutron":
-                    continue
-                t = serialize.parse_target_symbol(rec["target"])
-                t = (0, t[1]) if rec.get("natural_target") else t
-                e, _ = ic.e_low(t)
-                if t in used_from:
-                    assert e == pytest.approx(used_from[t]), t
-                why = elm_evaluation.neutron_elastic_exclusion(rec, sector, t)
-                if why:
-                    n += 1
-                    assert rec["curation"]["status"] == "excluded" and why in rec["curation"]["reasons"], path
-    assert n > 0
+    for parent_sector in ("elastic_diff_xs", "proton_reaction"):
+        parents = {}
+        for path, rec in _sector_records(root, parent_sector):
+            key = (path.stem, rec["EXFORAccessionNumber"], rec.get("pointer"), rec.get("energy"), rec.get("ex_energy"),
+                   rec["projectile"])
+            parents.setdefault(key, []).append(rec)
+        n = 0
+        for path, rec in _sector_records(root, parent_sector + "_direct"):
+            key = (path.stem, rec["EXFORAccessionNumber"], rec.get("pointer"), rec.get("energy"), rec.get("ex_energy"),
+                   rec["projectile"])
+            matches = [p for p in parents.get(key, []) if p["data"]["x"] == rec["data"]["x"]]
+            assert matches, (path, key)
+            p = matches[0]
+            assert rec["curation"]["status"] == p["curation"]["status"], (path, key)
+            assert rec["curation"]["reasons"] == p["curation"]["reasons"], (path, key)
+            assert rec.get("selection") == p.get("selection"), (path, key)
+            assert rec.get("regions") == p.get("regions"), (path, key)
+            assert [s for s in rec["chain"] if s["op"] != "add_model"] == p["chain"], (path, key)
+            n += 1
+        assert n > 0, parent_sector

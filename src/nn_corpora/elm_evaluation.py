@@ -11,10 +11,10 @@ calibration reading ``data/elm`` uses exactly this data:
    they cross zero, so a relative floor is meaningless there. The floor is an ErrorFloor step of the record's chain
    (``chain.pre_floor_errors`` gives the errors before it), so a derived corpus that must stay faithful to the
    published errors (sm3) can undo it (``revert``).
-3. Neutron elastic where the target's sigma_tot is not used (Kyle 12-12, ``neutron_elastic_exclusion``): an angular
-   record of neutron elastic scattering below its target's sigma_tot E_low (``integral_curate.e_low``, the one
-   source), or inside one of its sigma_tot resonance bands (``decisions.EXCLUDED_BANDS_MEV``: 12C and natC
-   2.08-4.5 MeV), gets curation status "excluded" with the reason; it stays in the corpus.
+3. The angular window (``window_status``): an elastic dsigma/dOmega or A_y record (and its ``_direct`` copy),
+   neutron or proton, whose incident energy lies in its system's ``W_ang`` (``nn_corpora.windows``, the table
+   ``spec/windows.csv``) gets curation status "excluded" with the reason, inside ``W_ang_check`` status "check"
+   (precedence excluded > check > use); it stays in the corpus.
 4. Point-level choices for single records, applied before the floor: points removed (``EXCLUDED_POINTS``) and an
    added per-point error allowance, in quadrature, over an angle range (``ADDED_ERRORS``), for a systematic the
    published errors do not carry (``chain.errors_before_added_error`` gives the errors before it). ``revert`` does not undo these (they are calibration choices about the data, not the floor).
@@ -90,56 +90,64 @@ FLOOR_REASON = ("relative error floor for the ELM calibrations: unrecognised sys
 FLOOR_SECTORS = {"elastic_diff_xs", "charge_exchange", "neutron_total", "proton_reaction", "proton_reaction_inverse"}
 
 
-#: Kyle 12-12: why a neutron elastic record below its target's sigma_tot E_low is excluded ({e}: E_low, {src}: its source)
-BELOW_E_LOW = ("excluded: neutron elastic below the target's sigma_tot E_low = {e:g} MeV ({src}). There "
-               "the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; "
-               "this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not "
-               "hold there")
-#: Kyle 12-12: why a neutron elastic record inside a sigma_tot resonance band is excluded ({lo}-{hi}: the band, {why}:
-#: the band's own reason)
-IN_RESONANCE_BAND = ("excluded: neutron elastic inside the target's sigma_tot resonance band {lo:g}-{hi:g} MeV, where "
-                     "sigma_tot is left out as well ({why}); TALYS's energy-averaged compound elastic does not hold "
-                     "there")
+#: why an angular record inside its system's angular window is not used ({w}: the window, {label}: the system, {why}:
+#: the table row's reason and evidence)
+IN_WINDOW = ("inside the angular window {w} MeV of {label}: the energy average of the data cannot reduce the "
+             "resonance structure to the level an energy-averaged optical model and compound elastic describe: {why}")
+#: why an angular record inside its window's check band is a check group ({c}: the check band)
+IN_CHECK_BAND = ("inside the check band {c} MeV at the top of the angular window {w} MeV of {label}, where the "
+                 "evidence for the window's edge is marginal: a check group, not for training: {why}")
 
 
-def neutron_elastic_exclusion(payload: dict, sector: str, target: tuple[int, int]) -> str | None:
-    """Why a neutron elastic angular record (elastic_diff_xs and its _direct copy) lies where its target's sigma_tot
-    is not used, or None: below the sigma_tot E_low (``integral_curate.e_low``), or inside a sigma_tot resonance band
-    (``decisions.EXCLUDED_BANDS_MEV``, lo <= E < hi as for the sigma_tot points). A natural target uses the natural
-    element's E_low and band, as its sigma_tot does."""
-    if sector.removesuffix("_direct") != "elastic_diff_xs" or payload.get("projectile") != "neutron":
+def window_status(payload: dict, sector: str, target: tuple[int, int], corpus: str | None = None,
+                  table=None) -> tuple[str, str] | None:
+    """(``"excluded"`` or ``"check"``, reason) of an angular record whose incident energy lies in its system's angular
+    window (``nn_corpora.windows``: ``W_ang``, ``W_ang_check``; lo <= E < hi), else None. Sectors
+    ``windows.ANGULAR_SECTORS`` (elastic dsigma/dOmega, its ``_direct`` copy and A_y), neutrons and protons. A record
+    measured on a natural sample (``natural_target``) uses its element's row; ``corpus`` defaults to the record's;
+    ``table`` (a test fixture) to ``spec/windows.csv``. A system without a row raises."""
+    from . import windows
+
+    if sector not in windows.ANGULAR_SECTORS:
         return None
-    from . import decisions
-    from .integral_curate import e_low
-
-    t = (0, target[1]) if payload.get("natural_target") else tuple(target)
-    energy = float(payload["energy"])
-    e, src = e_low(t)
-    if energy < e:
-        return BELOW_E_LOW.format(e=e, src=src)
-    band = decisions.EXCLUDED_BANDS_MEV.get(t)
-    if band is not None and band[0] <= energy < band[1]:
-        return IN_RESONANCE_BAND.format(lo=band[0], hi=band[1], why=band[2])
-    return None
+    w = windows.lookup(corpus or payload["corpus"], target, payload["projectile"],
+                       natural=bool(payload.get("natural_target")), table=table)
+    status = w.angular_status(float(payload["energy"]))
+    if status is None:
+        return None
+    if status == "check":
+        return status, IN_CHECK_BAND.format(c=windows.fmt(w.ang_check), w=windows.fmt(w.ang), label=w.label,
+                                            why=w.why())
+    return status, IN_WINDOW.format(w=windows.fmt(w.ang), label=w.label, why=w.why())
 
 
-def _exclude_neutron_elastic(payload: dict, sector: str, target: tuple[int, int]) -> None:
-    """Curation status "excluded" (selection.default_use False) with the reason, added to any the record has."""
-    why = neutron_elastic_exclusion(payload, sector, target)
-    if why is None:
+def _apply_window(payload: dict, sector: str, target: tuple[int, int], corpus: str | None, table) -> None:
+    """The window status, with its reason, on the record's selection (precedence excluded > check > use): excluded
+    sets ``default_use`` False, check adds to ``check_reasons`` of a record still used."""
+    ws = window_status(payload, sector, target, corpus, table)
+    if ws is None:
         return
-    sel = payload.get("selection") or {}
-    reasons = list(sel.get("reasons") or []) if sel.get("default_use") is False else []
-    if why in reasons:
-        return
-    payload["selection"] = {**sel, "default_use": False, "reasons": reasons + [why], "flags": list(sel.get("flags") or [])}
+    status, why = ws
+    sel = dict(payload.get("selection") or {})
+    if status == "excluded":
+        reasons = list(sel.get("reasons") or []) if sel.get("default_use") is False else []
+        if why not in reasons:
+            reasons.append(why)
+        payload["selection"] = {**sel, "default_use": False, "reasons": reasons, "flags": list(sel.get("flags") or [])}
+    elif sel.get("default_use") is not False:
+        checks = list(sel.get("check_reasons") or [])
+        if why not in checks:
+            checks.append(why)
+        payload["selection"] = {**sel, "check_reasons": checks}
 
 
-def evaluate(payload: dict, sector: str, target: tuple[int, int]) -> dict | None:
-    """The evaluated payload, or None if the record is excluded."""
+def evaluate(payload: dict, sector: str, target: tuple[int, int], corpus: str | None = None,
+             table=None) -> dict | None:
+    """The evaluated payload, or None if the record is excluded. ``corpus`` (default the record's) and ``table``
+    (default ``spec/windows.csv``) choose the window row (``window_status``)."""
     if excluded_record(payload):
         return None
-    _exclude_neutron_elastic(payload, sector, target)
+    _apply_window(payload, sector, target, corpus, table)
     if MARK in (payload.get("evaluations") or []):  # evaluated already: never twice
         return payload
     _exclude_points(payload)
@@ -214,8 +222,9 @@ def excluded_record(payload: dict) -> str | None:
     return None if rule is None else rule[2]
 
 
-def apply(records, corpus: str, sector: str):
-    """Evaluate a sector's records (serialize.Record) of an ELM-family corpus; excluded records removed."""
+def apply(records, corpus: str, sector: str, table=None):
+    """Evaluate a sector's records (serialize.Record) of an ELM-family corpus; excluded records removed. ``table``: the
+    window table (a test fixture; default ``spec/windows.csv``)."""
     if corpus not in spec.ELM_CORPORA:
         return records
     from . import exclusions
@@ -223,7 +232,7 @@ def apply(records, corpus: str, sector: str):
     out = []
     for r in records:
         rule = excluded_rule(r.payload)
-        p = evaluate(r.payload, sector, r.target)
+        p = evaluate(r.payload, sector, r.target, corpus, table)
         if p is not None:
             r.payload = p
             out.append(r)

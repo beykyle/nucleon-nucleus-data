@@ -151,3 +151,10 @@ def test_table_covers_every_system_with_data(corpus):
     t = W.load()
     missing = sorted(k for k in _systems(corpus) if k not in t.rows)
     assert not missing, missing
+
+
+def test_review_status_knows_the_check_group():
+    from nn_corpora.review import common
+
+    rec = {"curation": {"status": "check", "reasons": ["inside the check band"]}}
+    assert common.status(rec) == "check" and common.is_open(rec) and common.status_reasons(rec) == rec["curation"]["reasons"]

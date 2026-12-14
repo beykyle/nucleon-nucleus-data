@@ -155,7 +155,7 @@ def set_label(rec: dict) -> str:
 
 
 def status(rec: dict) -> str:
-    """"use", "excluded" or "out-of-domain"."""
+    """The curation status ("use", "check" or "excluded"), or "out-of-domain" for a record of elm_test."""
     if rec.get("out_of_domain"):
         return "out-of-domain"
     return (rec.get("curation") or {}).get("status", "use")
@@ -170,7 +170,7 @@ def status_reasons(rec: dict) -> list[str]:
 
 
 def is_open(rec: dict) -> bool:
-    """Drawn with open markers: excluded or out of domain."""
+    """Drawn with open markers: excluded, check group or out of domain (any status but "use")."""
     return status(rec) != "use"
 
 

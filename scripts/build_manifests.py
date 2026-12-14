@@ -16,7 +16,7 @@ from __future__ import annotations
 import json
 from collections import defaultdict
 
-from nn_corpora import report, serialize, spec
+from nn_corpora import annotate, report, serialize, spec
 
 
 def sector_stats(corpus: str, sector: str) -> dict:
@@ -50,6 +50,9 @@ def sector_stats(corpus: str, sector: str) -> dict:
         for r in records:
             status[r["curation"]["status"]] += 1
         stats["curation_status"] = dict(sorted(status.items()))
+        check_points = sum(int(annotate.check_points(r).sum()) for r in records)
+        if check_points:  # the integral check bands (selection.check_e_range_MeV)
+            stats["check_band_points"] = check_points
         stats["core_records"] = sum(bool(r["curation"]["core"]) for r in records)
         stats["groups"] = len({r["curation"]["group"] for r in records})
         ood = defaultdict(int)

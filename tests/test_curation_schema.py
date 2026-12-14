@@ -37,6 +37,22 @@ def test_block_status_group_stratum_and_core():
         annotate.block(_rec(selection={"default_use": "holdout_only"}), "neutron_total", (90, 40))
 
 
+def test_check_status_and_precedence():
+    """Three statuses, precedence excluded > check > use; a written check record keeps its status when re-annotated."""
+    b = annotate.block(_rec(selection={"check_reasons": ["c"]}), "elastic_diff_xs", (12, 6))
+    assert b["status"] == "check" and b["reasons"] == ["c"]
+    b = annotate.block(_rec(selection={"default_use": False, "reasons": ["r"], "check_reasons": ["c"]}),
+                       "elastic_diff_xs", (12, 6))
+    assert b["status"] == "excluded" and b["reasons"] == ["r"]
+    p = _rec(selection={"default_use": True, "reasons": ["remark"], "check_reasons": ["c"],
+                        "check_e_range_MeV": [10.24, 20.48]})
+    p["curation"] = annotate.block(p, "proton_reaction", (12, 6))
+    annotate.slim_selection(p)
+    assert p["selection"] == {"check_e_range_MeV": [10.24, 20.48], "reasons": ["remark"]}
+    assert annotate.block(p, "proton_reaction", (12, 6))["status"] == "check"  # idempotent
+    assert not annotate.default_use(p) and annotate.excluded_reasons(p) == ["c"]
+
+
 def test_core_list_has_reasons_and_covers_the_anchors_and_evaluation_members():
     assert all(why for why in D.CORE.values()) and all(len(k) == 8 for k in D.CORE)  # review G: subentry keys
     for k in ("14269003", "13735002", "13569010", *D.EVAL_12C_MEMBERS):
@@ -92,10 +108,10 @@ def test_every_elm_family_record_has_the_curation_block():
         n += 1
         cur = r["curation"]
         sub = r["EXFORAccessionNumber"]
-        assert cur["status"] in ("use", "excluded"), (path, sub)
-        assert (cur["status"] == "excluded") == bool(cur["reasons"]), (path, sub)
+        assert cur["status"] in annotate.STATUSES, (path, sub)
+        assert (cur["status"] != "use") == bool(cur["reasons"]), (path, sub)
         # schema v2: the selection block keeps only what curation does not hold
-        assert not {"default_use", "flags"} & set(r.get("selection", {})), (path, sub)
+        assert not {"default_use", "flags", "check_reasons"} & set(r.get("selection", {})), (path, sub)
         assert not (cur["status"] == "excluded" and r.get("selection", {}).get("reasons")), (path, sub)
         want = None if c == D.TEST_CORPUS else D.core_reason(sub)
         assert cur["core"] is (want is not None) and cur["core_reason"] == want
