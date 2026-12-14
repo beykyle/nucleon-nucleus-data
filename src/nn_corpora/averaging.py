@@ -38,6 +38,9 @@ K = 5.0
 TRUNC = 3.0         #: kernel truncated at TRUNC * I
 STEP = 2.0          #: averages spaced STEP * I(E)
 EDGES = 0.01 * 2.0 ** np.arange(0, 15)   #: factor-2 bins of the fluctuation estimate (MeV)
+#: the leave-one-out reference needs points spanning at least MIN_REF_SPAN * I(E) (the average's own half-width: one
+#: independent average's worth of data) on each side of the average
+MIN_REF_SPAN = 1.0
 
 REPO = Path(__file__).resolve().parents[2]
 
@@ -173,7 +176,10 @@ def averages(x, y, e, I, model=None, grid=None, edges=None) -> Averages:
 def loo_reference(x, y, e, Kx, grid, I, M, rows, trunc: float = TRUNC):
     """(R, relative error of S, rho) per average: R_j = M_j S_j, S_j the interval-weighted Lorentz average of y / K
     with I_ref = max(0.5 E, 4 I) over the points outside A_j's own window; rho_j = sum w'^2 / sum w^2 (the reference's
-    share of white per-point fluctuation)."""
+    share of white per-point fluctuation). The reference must be two-sided: at least 2 points on each side whose
+    energies span at least ``MIN_REF_SPAN * I(E_j)`` on that side; otherwise (an average at a set's edge, where a few
+    points at the very end of the data would stand for one side) R is NaN and the average is left out of the
+    fluctuation estimate. The averages themselves do not depend on this."""
     x, y, e, Kx = (np.asarray(a, float) for a in (x, y, e, Kx))
     dx = half_spacing(x)
     q, qe = y / Kx, e / Kx
@@ -184,7 +190,9 @@ def loo_reference(x, y, e, Kx, grid, I, M, rows, trunc: float = TRUNC):
         lo, hi = np.searchsorted(x, [E - trunc * Ir, E + trunc * Ir])
         idx = np.arange(lo, hi)
         idx = idx[np.abs(x[idx] - E) > trunc * w0]
-        if idx.size < 5 or (x[idx] < E).sum() < 2 or (x[idx] > E).sum() < 2:
+        lo_x, hi_x = x[idx][x[idx] < E], x[idx][x[idx] > E]
+        if idx.size < 5 or lo_x.size < 2 or hi_x.size < 2 or np.ptp(lo_x) < MIN_REF_SPAN * w0 \
+                or np.ptp(hi_x) < MIN_REF_SPAN * w0:
             continue
         wt = dx[idx] / ((x[idx] - E) ** 2 + Ir * Ir)
         wt = wt / wt.sum()

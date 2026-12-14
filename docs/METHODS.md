@@ -481,12 +481,15 @@ Not a step: a library for the review figures and the B2 fold. Code:
 [src/nn_corpora/averaging.py](../src/nn_corpora/averaging.py).
 
 The width is I(E) = max(f E, k D(E)) with f = 0.05, k = 5 and D the mean spacing of the compound resonances (TALYS
-level densities normalised to RIPL-3 D0). The average at E_j takes the points of one data set (sets are never mixed:
+level densities normalised to RIPL-3 D0, `external/resonance_limits.csv`, written by `scripts/make_resonance_limits.py`
+with the top of the ENDF/B-VIII.1 resolved-resonance range of each isotope). The average at E_j takes the points of one data set (sets are never mixed:
 resolution and normalisation differ) in [E_j - 3I, E_j + 3I), weighted by the energy interval each point represents
 over a Lorentzian of half-width I, on a grid spaced 2I whose windows lie inside the set. A set is split at its
 system's window edges first (`averaging.averages(..., edges=)`, `windows.Windows.edges`), so no average crosses an
 edge. The fluctuation of the averages about a leave-one-out reference, per factor-2 energy bin, is the evidence for
-the window edges; neighbouring averages overlap, so an envelope taken from their scatter as if independent
+the window edges. The reference must be two-sided, with points spanning at least I(E) on each side of the average
+(`averaging.MIN_REF_SPAN`): the first and last average of a set, whose window starts or ends at the data's edge, are
+left out of the fluctuation estimate rather than referenced to a few edge points; neighbouring averages overlap, so an envelope taken from their scatter as if independent
 understates the spread somewhat.
 
 ## Pointer averages and merges

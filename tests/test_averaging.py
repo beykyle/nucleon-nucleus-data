@@ -98,20 +98,8 @@ def test_port_matches_diagnostic(diag, path, acc):
         assert grid.size >= 1
         for a, b in ((grid, av.E), (A, av.A), (sA, av.sA), (M, av.M), (n, av.n)):
             _close(a, b)
-        fd = diag.fluct_set(rec, I_diag)
-        fp = AV.fluct_set(rec["x"], rec["y"], rec["e"], I_port, lambda x: diag.kd_at(rec["ws"], x))
-        for k in ("E", "r", "s", "rho", "A", "M"):
-            _close(fd[k], fp[k])
-        bd = diag.bins_from(fd["E"], fd["r"], fd["s"], fd["rho"])
-        bp = AV.bins(fp["E"], fp["r"], fp["s"], fp["rho"])
-        for x, y in zip(bd, bp):
-            for k in ("n", "fluct", "sd", "stat"):
-                _close(x[k], y[k])
-        ld, lp = diag.smooth_law(bd), AV.smooth_law(bp)
-        assert (ld is None) == (lp is None)
-        if ld:
-            for k in ("a", "b", "c"):
-                _close(ld[k], lp[k])
+        # the fluctuation estimate is not compared: the port needs a two-sided reference (MIN_REF_SPAN), which the
+        # diagnostic did not, so the averages at a set's edge are left out of it here
 
 
 @pytest.mark.parametrize("Z,A", [(82, 208), (20, 40), (50, 120)])
@@ -149,3 +137,28 @@ def test_averages_do_not_cross_edges():
 def test_trimmed_grid_needs_a_positive_start():
     with pytest.raises(ValueError, match="must be > 0"):
         AV.trimmed_grid(0.0, 10.0, AV.width())
+
+
+def test_reference_is_two_sided_at_the_set_edge(monkeypatch):
+    """A smooth set with a dip in its last few points before the first average's window: the first average's
+    reference would rest on 2-3 edge points (one-sided); it is left out of the fluctuation estimate, the averages are
+    unchanged, and the averages away from the edges keep their reference."""
+    I = AV.width()
+    x = np.linspace(1.0, 4.0, 3000)
+    y = np.ones(x.size)
+    e = np.full(x.size, 1e-3)
+    av = AV.averages(x, y, e, I)
+    E0 = av.E[0]
+    w0 = I(np.array([E0]))[0]
+    lo_edge = np.flatnonzero(x < E0 - 3 * w0)
+    assert 1 <= lo_edge.size <= 3  # the grid starts where E - 3I reaches the set's start
+    y2 = y.copy()
+    y2[lo_edge] = 0.5  # the few edge points stand for the whole lower side of the first reference
+    f = AV.fluct_set(x, y2, e, I, np.ones(x.size))
+    assert E0 not in f["E"] and len(f["E"]) == av.E.size - 2  # the first and the last average: no two-sided reference
+    av2 = AV.averages(x, y2, e, I)
+    np.testing.assert_array_equal(av2.E, av.E)
+    np.testing.assert_array_equal(av2.A, av.A)  # the averages do not see the edge points
+    monkeypatch.setattr(AV, "MIN_REF_SPAN", 0.0)  # the one-sided reference: a spurious residual at E0 (y = 1 elsewhere)
+    old = AV.fluct_set(x, y2, e, I, np.ones(x.size))
+    assert old["E"][0] == E0 and abs(old["r"][0]) > 1e-3
