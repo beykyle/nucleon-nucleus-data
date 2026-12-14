@@ -14,14 +14,26 @@ Per system (corpus, target file, projectile) with data in elm, elm_light or elm_
   target's own pooled sigma_tot in ln E with one knot per factor 2 (A < 24, where KD03's shape does not fit).
   The other estimator is shown alongside.
 * walk: from the top bin below 20 MeV downward, every bin with >= 3 averages must fluctuate <= X = 5 %; the edge is
-  the lower edge of the last bin that passes (the upper edge of the top bin if it fails). A failing bin within one
-  standard deviation of X, or one the other estimator passes, makes the edge borderline: the wider edge is the
-  window's top and the band between the edges is its check band.
+  the lower edge of the last bin that passes (the upper edge of the top bin if it fails). The edge is borderline
+  when the failing bin is within one standard deviation of X (fluct - sd <= X) in the primary estimator, or, for
+  A >= 24 only, in estimator C (C passing is the special case). For A < 24 estimator A is not consulted: KD03's
+  misfit biases it upward there. A borderline edge: the wider edge is the window's top and the band down to the
+  narrow edge (where the walk stops if that bin passed) is its check band.
+* quarter-octave edge (``q4_edge``): the walk on quarter-octave bins, from the top down to the factor-2 walk's
+  deciding bin, stopped only by a bin that fails by more than one standard deviation (for A >= 24 in estimator C as
+  well); the factor-2 edge where none does. ``--check`` judges each window against both edges and its check band;
+  a window on neither edge, a check band other than the walk's, or a quarter-octave edge other than the table's is
+  reported and must be listed, by kind, under "Departures from the walk" in evidence/windows.md.
 * TALYS compound-elastic fraction (supporting evidence only): per angular record of the ``elastic_diff_xs_direct``
-  sector, sum |CE| / sum |measured| over its angles; the median per bin.
+  sector, sum |CE| / sum |measured| over its angles; the median per bin, over the records the system's windows apply
+  to (natural-sample records coded in an isotope's file count for the natural element, not the isotope).
 
-A natural element's file and its most abundant isotope's file share one sigma_tot pool in elm_light (their windows
-are the same); any other isotope uses its own sets, or the natural element's where it has none (a proxy).
+Pools: in elm_light a natural element and its most abundant isotope use one identical pool, the sets of both files
+(their windows are the same); any other light isotope without dense sets of its own uses that pool too (a proxy for
+both windows: the light windows are the element's). In elm an isotope uses its own sets; where it has none and is at
+least 5 % of the natural element, the natural element's sets are a proxy for W_ang only: its W_int stays the limit
+computed from its own evaluated resonance range, since another composition's sigma_tot does not say where the
+isotope's own sigma_tot averages are usable. ``--check`` does not judge such a W_int.
 
 Usage (from the repository root; KD03 from ``NN_REVIEW_CACHE``, D(E) from ``NN_TALYS_DIR``)::
 
@@ -232,20 +244,23 @@ def dense_sets(corpus: str, stem: str) -> list[tuple[dict, np.ndarray, np.ndarra
 
 
 def pool_of(corpus: str, stem: str) -> tuple[list[str], bool]:
-    """(the sigma_tot files whose dense sets are the system's pool, proxy?)."""
+    """(the sigma_tot files whose dense sets are the system's pool, proxy?); the rule is the module text's."""
     sym, A = _symbol_A(stem)
     nat = f"{sym}_0"
+    if corpus == "elm_light":
+        shared = [nat, f"{sym}_{mass_number(nat)}"]
+        if A == 0 or A == mass_number(nat):
+            return shared, False
+        return ([stem], False) if dense_sets(corpus, stem) else (shared, True)
     if A == 0:
         return [nat], False
-    if corpus == "elm_light" and mass_number(nat) == A:
-        return [nat, stem], False
     if dense_sets(corpus, stem):
         return [stem], False
     from nn_corpora.composition import natural_abundances
     from nn_corpora.review.common import stem_AZ
 
     share = {int(a): float(w) for a, _, w in natural_abundances(stem_AZ(stem)[1])}.get(A, 0.0)
-    return ([nat], True) if corpus == "elm_light" or share >= PROXY_MIN_SHARE else ([], True)
+    return ([nat], True) if share >= PROXY_MIN_SHARE else ([], True)
 
 
 def self_template(sets):
@@ -360,9 +375,18 @@ def walk(bins: list[dict], other: list[dict] | None = None) -> dict:
 def ce_fraction(corpus: str, stem: str, projectile: str) -> dict:
     """{grid: [dict(e_lo, e_hi, median, n)]}: the TALYS compound-elastic fraction of the system's angular records
     (sum |CE| / sum |measured| over each record's angles, the measured value being the record's before the
-    subtraction), median per bin."""
+    subtraction), median per bin. The system's records are those its windows apply to: an isotope's file without
+    its natural-sample records; for a natural element, its own file and the natural-sample records of its isotopes'
+    files."""
+    sector = DATA / corpus / "elastic_diff_xs_direct"
+    if stem.endswith("_0"):
+        recs = _load(sector / f"{stem}.json") + [
+            r for f in sorted(sector.glob(f"{stem.split('_')[0]}_*.json")) if f.stem != stem
+            for r in _load(f) if r.get("natural_target")]
+    else:
+        recs = [r for r in _load(sector / f"{stem}.json") if not r.get("natural_target")]
     frac = []
-    for rec in _load(DATA / corpus / "elastic_diff_xs_direct" / f"{stem}.json"):
+    for rec in recs:
         if _proj(rec) != projectile:
             continue
         ce = [s for s in rec.get("chain", []) if s.get("op") == "add_model"]
@@ -407,12 +431,7 @@ def evidence(keys) -> dict:
                 ev["walks"] = {f"{wn}_{gn}": walk(fl[p][wn][gn], fl[o][wn][gn] if p == "A" else None)
                                for wn in ("int", "ang") for gn in GRIDS}
                 ev["walks_other"] = {f"{wn}_{gn}": walk(fl[o][wn][gn]) for wn in ("int", "ang") for gn in GRIDS}
-        stem_ce = stem
-        if stem.endswith("_0") and not (DATA / corpus / "elastic_diff_xs_direct" / f"{stem}.json").exists():
-            sym = stem.split("_")[0]
-            iso = sorted((DATA / corpus / "elastic_diff_xs_direct").glob(f"{sym}_*.json"))
-            stem_ce = iso[0].stem if iso else stem
-        ev["ce"] = ce_fraction(corpus, stem_ce, proj)
+        ev["ce"] = ce_fraction(corpus, stem, proj)
         out["/".join((corpus, stem, proj))] = ev
     return out
 
@@ -426,34 +445,56 @@ def _same(a: float, b: float) -> bool:
     return abs(a - b) <= 0.01 * max(a, b) + 1e-12
 
 
-def _one_bin(a: float, b: float) -> bool:
-    return a > 0 and b > 0 and abs(np.log2(a / b)) <= 1.0 + 1e-9
+def q4_edge(w: dict, q4: list[dict], q4_other: list[dict] | None) -> float | None:
+    """The quarter-octave edge: the walk on quarter-octave bins (>= 3 averages) from the top, in which a bin fails
+    only by more than one standard deviation (fluct - sd > X), for A >= 24 in estimator C as well, stopped at the
+    factor-2 walk's deciding bin: the lower edge of the last populated bin above the first such failure (its upper
+    edge if no populated bin is above it); the factor-2 edge where no bin fails so. A marginal quarter-octave bin
+    does not move an edge."""
+    if w is None or w["edge"] is None:
+        return None
+    lo = w["bin"]["e_lo"] if w["bin"] is not None else w["edge"]
+
+    def populated(b):
+        return b is not None and b["n"] >= NMIN and np.isfinite(b["fluct"])
+
+    last = None
+    for b in sorted((b for b in q4 if b["e_lo"] >= lo - 1e-12 and b["e_lo"] < TOP and populated(b)),
+                    key=lambda b: -b["e_lo"]):
+        ob = next((o for o in q4_other or [] if o["e_lo"] == b["e_lo"]), None)
+        if b["fluct"] - b["sd"] > X and (q4_other is None or (populated(ob) and ob["fluct"] - ob["sd"] > X)):
+            return float(last if last is not None else b["e_hi"])
+        last = b["e_lo"]
+    return float(w["edge"])
 
 
-def _judge(top: float, check, w: dict | None, floor_: float = 0.0) -> str:
-    """Verdict on one window top (and its check band) against a walk on the factor-2 grid."""
+def _judge(top: float, check, w: dict | None, q: float | None, floor_: float = 0.0) -> str:
+    """Verdict on one window top and its check band against the factor-2 walk w and the quarter-octave edge q."""
     if w is None or w["edge"] is None:
         return "not decided by the evidence (no populated bin)"
-    e = max(w["edge"], floor_)
+    e, q = max(w["edge"], floor_), max(q, floor_)
     if w["bin"] is None:  # passes to the data start: nothing is seen below e
-        if top <= e + 1e-12:
+        if top <= e + 1e-12 and not check:
             return f"consistent (no structure down to the data, {e:g} MeV)"
-        return (f"within one bin (passes down to {e:g} MeV)" if _one_bin(top, e)
-                else f"differs (passes down to {e:g} MeV)")
+        return f"differs (passes down to {e:g} MeV)"
     exp_check = [(w["narrow"], e)] if w["borderline"] and w["narrow"] and w["narrow"] < e and w["edge"] >= floor_ \
         else []
     if _same(top, e):
-        if len(check) == len(exp_check) and all(_same(a[0], b[0]) for a, b in zip(check, exp_check)):
-            return "agrees"
-        return f"differs (check band: evidence {format_window(exp_check) or 'none'})"
-    return (f"within one bin (evidence {e:g})" if _one_bin(top, e) else f"differs (evidence {e:g})")
+        if not (len(check) == len(exp_check) and all(_same(a[0], b[0]) for a, b in zip(check, exp_check))):
+            return f"differs (check band: evidence {format_window(exp_check) or 'none'})"
+        return "agrees" if _same(q, e) else f"q4 (factor-2 edge {e:g} agrees; quarter-octave edge {q:g})"
+    if _same(top, q):
+        return f"q4 (on the quarter-octave edge {q:g}; factor-2 edge {e:g}, check {format_window(exp_check) or 'none'})"
+    return f"differs (evidence {e:g}, quarter-octave {q:g})"
 
 
 def compare(rows: list[dict], ev: dict) -> list[tuple[str, str, str]]:
-    """(system, column, verdict) of each window against what the evidence gives on the factor-2 grid: 'agrees',
-    'consistent' (the walk passes to the data start, at or above the window's top), 'within one bin', 'differs',
-    or 'not decided'. Neutrons: W_int against the walk at I_int, W_ang against the walk at I_ang raised to W_int's
-    top; light protons: the default floor-10.24; heavy protons and elm_test protons: no window."""
+    """(system, column, verdict) of each window against the evidence: 'agrees' (the factor-2 edge, its check band,
+    and the quarter-octave edge), 'consistent' (the walk passes to the data start, at or above the window's top, no
+    check band), 'q4' (the table is on the quarter-octave edge, or the quarter-octave edge differs from the table's
+    factor-2 edge), 'differs', 'not judged' or 'not decided'. Neutrons: W_int against the walks at I_int, W_ang against
+    the walks at I_ang raised to W_int's top; light protons: the default floor-10.24; heavy protons and elm_test
+    protons: no window. An elm isotope's W_int on a proxy pool is not judged (the module text)."""
     out = []
     for r in rows:
         key = "/".join((r["corpus"], r["target"], r["projectile"]))
@@ -463,14 +504,23 @@ def compare(rows: list[dict], ev: dict) -> list[tuple[str, str, str]]:
         if r["projectile"] == "p":
             exp = [(0.0, LIGHT_P_DEFAULT)] if r["corpus"] == "elm_light" else []
             for c in ("W_ang", "W_int"):
-                out.append((key, c, "agrees" if W[c] == exp else f"differs (default {format_window(exp) or 'none'})"))
+                out.append((key, c, "agrees" if W[c] == exp and not W[c + "_check"]
+                            else f"differs (default {format_window(exp) or 'none'}, no check band)"))
             continue
-        walks = ev[key].get("walks")
+        e = ev[key]
+        walks = e.get("walks")
         if not walks:
             out.append((key, "*", "not decided by the evidence (no dense sigma_tot: carried over, model or default)"))
             continue
-        out.append((key, "W_int", _judge(_top(W["W_int"]), W["W_int_check"], walks["int_f2"])))
-        out.append((key, "W_ang", _judge(_top(W["W_ang"]), W["W_ang_check"], walks["ang_f2"], _top(W["W_int"]))))
+        p, o = e["estimator"], "C" if e["estimator"] == "A" else "A"
+        q = {wn: q4_edge(walks[f"{wn}_f2"], e["fluct"][p][wn]["q4"], e["fluct"][o][wn]["q4"] if p == "A" else None)
+             for wn in ("int", "ang")}
+        if e.get("proxy") and r["corpus"] == "elm":
+            out.append((key, "W_int", "not judged (proxy pool: W_int is the isotope's computed limit)"))
+        else:
+            out.append((key, "W_int", _judge(_top(W["W_int"]), W["W_int_check"], walks["int_f2"], q["int"])))
+        out.append((key, "W_ang", _judge(_top(W["W_ang"]), W["W_ang_check"], walks["ang_f2"], q["ang"],
+                                         _top(W["W_int"]))))
     return out
 
 
@@ -516,27 +566,35 @@ def main(argv=None) -> int:
         print(f"wrote {a.json}")
     if a.check:
         res = compare(read_table(), ev)
-        bad = [x for x in res if x[2].startswith("differs")]
         for key, col, v in res:
             print(f"  {key:28s} {col:6s} {v}")
         documented = _documented_differences()
-        undocumented = [x for x in bad if (x[0], x[1]) not in documented]
-        n = {w: sum(v.startswith(w) for *_, v in res) for w in ("agrees", "consistent", "within", "not decided")}
-        print(f"{len(res)} values: {n['agrees']} agree, {n['consistent']} consistent, {n['within']} within one bin, "
-              f"{n['not decided']} not decided by the evidence, {len(bad)} differ "
-              f"({len(bad) - len(undocumented)} listed under Departures from the walk in evidence/windows.md)")
+        kinds = ("agrees", "consistent", "q4", "differs", "not judged", "not decided")
+        n = {k: [x for x in res if x[2].startswith(k)] for k in kinds}
+        undocumented = [x for k in ("differs", "q4") for x in n[k] if (x[0], x[1]) not in documented[k]]
+        print(f"{len(res)} values: {len(n['agrees'])} agree, {len(n['consistent'])} consistent, "
+              f"{len(n['q4'])} quarter-octave, {len(n['differs'])} differ, {len(n['not judged'])} not judged, "
+              f"{len(n['not decided'])} not decided by the evidence; "
+              f"{len(n['differs']) + len(n['q4']) - len(undocumented)} of the quarter-octave and differing values "
+              f"listed under Departures from the walk in evidence/windows.md")
         for x in undocumented:
             print("  UNDOCUMENTED", *x)
         rc = rc or (1 if undocumented else 0)
     return rc
 
 
-def _documented_differences() -> set[tuple[str, str]]:
-    """(system, column) pairs where the table departs from the evidence's mechanical proposal on purpose: each is
-    listed in evidence/windows.md under 'Departures from the walk' as `corpus/target/projectile` `column`."""
+def _documented_differences() -> dict[str, set[tuple[str, str]]]:
+    """{'differs' | 'q4': (system, column) pairs}: where the table departs from the factor-2 walk on purpose, or
+    where the quarter-octave edge is not the table's. Each is listed in evidence/windows.md under 'Departures from the
+    walk', in its subsection ('### Factor-2 walk' or '### Quarter-octave edges'), as `corpus/target/projectile`
+    `column`."""
     text = EVIDENCE_MD.read_text() if EVIDENCE_MD.exists() else ""
     sec = text.split("## Departures from the walk", 1)[-1].split("\n## ", 1)[0] if "## Departures" in text else ""
-    return set(re.findall(r"`([\w]+/[\w]+/[np])` `(W_\w+)`", sec))
+    out = {}
+    for kind, head in (("differs", "### Factor-2 walk"), ("q4", "### Quarter-octave edges")):
+        sub = sec.split(head, 1)[1].split("\n### ", 1)[0] if head in sec else ""
+        out[kind] = set(re.findall(r"`([\w]+/[\w]+/[np])`\s+`(W_\w+)`", sub))
+    return out
 
 
 if __name__ == "__main__":
