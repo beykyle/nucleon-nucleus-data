@@ -95,3 +95,25 @@ def test_refresh_switch_writes_everything(monkeypatch):
     assert rec.payload["selection"]["default_use_e_range_MeV"] == [1.28, None]
     (rec,) = _curate(_set((12, 6), [0.5, 3.0])).records
     assert rec.payload["data"]["x"] == [0.5, 3.0]
+
+
+def test_no_point_in_use_leaves_the_record_excluded():
+    """Every point between the write cut and the firm edge (natO 11093008 at 5.12-8.59 MeV): status excluded, with
+    the window's reason; a record with points on both sides is used, its reason names the cut."""
+    (rec,) = _curate(_set((16, 8), [5.2, 6.0, 8.59])).records
+    p = rec.payload
+    assert p["selection"]["default_use"] is False
+    assert p["selection"]["reasons"][-1].startswith("every point below 10.24 MeV: inside the integral window")
+    p["curation"] = annotate.block(p, "neutron_total", (16, 8), "elm_light")
+    assert p["curation"]["status"] == "excluded"
+    (rec,) = _curate(_set((16, 8), [6.0, 11.0])).records
+    assert rec.payload["selection"]["default_use"] is True
+    assert any(t.startswith("not used below 10.24 MeV") for t in rec.payload["selection"]["reasons"])
+
+
+def test_the_window_reason_only_where_points_lie_below_it():
+    """A record whose points all lie at or above the default-use start carries no "not used below" remark."""
+    (rec,) = _curate(_set((16, 8), [12.0, 20.0])).records
+    assert not any("not used below" in t for t in rec.payload["selection"]["reasons"])
+    (rec,) = _curate(_set((12, 6), [30.0, 60.0], sector="proton_reaction")).records
+    assert not any("not used below" in t for t in rec.payload["selection"]["reasons"])

@@ -1731,11 +1731,15 @@ def apply_selection(records) -> list[str]:
         if use_from is not None:  # the integral window starting at the floor: used from its firm edge
             old = sel.get("default_use_e_range_MeV") or [None, None]
             sel["default_use_e_range_MeV"] = [max(use_from, old[0]) if old[0] is not None else use_from, old[1]]
-            sel["reasons"].append(f"not used below {use_from:g} MeV: inside the integral window "
-                                  f"{windows.fmt(win['int'])} MeV, below its band ({win['reason']})"
-                                  if win.get("int_check") else
-                                  f"not used below {use_from:g} MeV: inside the integral window "
-                                  f"{windows.fmt(win['int'])} MeV ({win['reason']})")
+            x = np.asarray(p["data"]["x"], float)
+            where = (f"inside the integral window {windows.fmt(win['int'])} MeV"
+                     + (", below its band" if win.get("int_check") else "") + f" ({win['reason']})")
+            if not (x >= use_from).any():  # no point in the default-use range: the set is not used
+                sel["default_use"] = False
+                sel["reasons"].append(f"every point below {use_from:g} MeV: {where}")
+                log.append(f"window {key} ({p['target']}): every point below {use_from:g} MeV: not used")
+            elif (x < use_from).any():
+                sel["reasons"].append(f"not used below {use_from:g} MeV: {where}")
         for k in (key, sub):
             if k in D.FLAGGED:
                 sel["flags"].append(D.FLAGGED[k])
