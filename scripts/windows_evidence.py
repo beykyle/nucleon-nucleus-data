@@ -59,7 +59,8 @@ NMIN = 3            #: a bin enters the walk with at least this many averages
 MIN_POINTS = 100    #: a sigma_tot set enters the pool with this many points at <= EMAX
 EMAX = 30.0
 LIGHT_A = 24        #: estimator C below this mass number, A from it
-#: an isotope without dense sigma_tot of its own borrows the natural element's when it is at least this share of it
+#: a heavy isotope without dense sigma_tot of its own borrows the natural element's when it is at least this share
+#: of it (a light isotope always does: the light windows are shared by the element)
 PROXY_MIN_SHARE = 0.05
 LIGHT_P_DEFAULT = 10.24     #: the light-proton window top where no dense data decide it (MeV)
 F2 = 0.01 * 2.0 ** np.arange(0, 15)                  #: factor-2 bin edges (MeV), as averaging.EDGES
@@ -244,7 +245,7 @@ def pool_of(corpus: str, stem: str) -> tuple[list[str], bool]:
     from nn_corpora.review.common import stem_AZ
 
     share = {int(a): float(w) for a, _, w in natural_abundances(stem_AZ(stem)[1])}.get(A, 0.0)
-    return ([nat], True) if share >= PROXY_MIN_SHARE else ([], True)
+    return ([nat], True) if corpus == "elm_light" or share >= PROXY_MIN_SHARE else ([], True)
 
 
 def self_template(sets):

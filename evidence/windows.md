@@ -48,8 +48,8 @@ wider edge then bounds the window, and the band down to the narrow edge (where t
 passed) is the check band. Quarter-octave bins locate an edge inside a factor-2 bin.
 
 **Pools.** A natural element and its most abundant isotope share one pool in elm_light (they share their windows).
-Any other isotope uses its own sets. Where it has none and is at least 5 % of the natural element, it borrows the
-natural element's (a proxy).
+Any other isotope uses its own sets. Where it has none it borrows the natural element's (a proxy): always in
+elm_light, in elm where it is at least 5 % of the natural element.
 
 **TALYS compound-elastic fraction** (supporting evidence only): per angular record, Σ|CE| / Σ|measured| over its
 angles; the median per bin. A light-proton system without dense data gets the default floor-10.24.
