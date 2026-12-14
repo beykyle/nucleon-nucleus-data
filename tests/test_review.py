@@ -324,3 +324,103 @@ def test_averaging_convention_is_stated(talys_tree):
     fig = P.sigma_tot_figure(rec, "Ca_40", "C0", None, "elm", compute=False)
     assert "[E-3I, E+3I)" in fig.axes[0].get_title()
     plt.close(fig)
+
+
+# --------------------------------------------------------------------------------------------------------------------
+# windows in the dossier (a fixture table in the format of spec/windows.csv)
+# --------------------------------------------------------------------------------------------------------------------
+
+FIXTURE_WINDOWS = """corpus,target,projectile,W_ang,W_int,W_ang_check,W_int_check,write_from_MeV,source,evidence,reason
+elm,Ar_40,n,floor-5.12,floor-2.56,2.56-5.12,1.28-2.56,,data,ar-n,fluctuations above 2.56 MeV
+elm,C_12,n,2.0-12.2,2.0-10.24,,,,data,c12-n,resonances
+elm,Ca_40,n,floor-5.12,floor-2.56,,,,data,ca40-n,fluctuations
+elm,Ca_40,p,,,,,,default,heavy-p,no window for heavy protons
+"""
+
+
+@pytest.fixture()
+def windows_csv(tmp_path):
+    f = tmp_path / "windows.csv"
+    f.write_text(FIXTURE_WINDOWS)
+    return f
+
+
+def test_window_spans_shade_w_int_rest_of_w_ang_and_check(windows_csv):
+    from nn_corpora.review import changes as CH
+
+    ar = CH.read_windows(windows_csv)[("elm", "Ar_40", "n")]
+    assert P.window_spans(ar) == [(None, 2.56, "W_int"), (2.56, 5.12, "W_ang"), (1.28, 2.56, "check"),
+                                  (2.56, 5.12, "check")]
+    assert P.window_edges(ar) == [1.28, 2.56, 5.12]
+    assert P._minus([(None, 12.2)], [(2.0, 4.5)]) == [(None, 2.0), (4.5, 12.2)]
+    assert CH.read_windows(windows_csv)[("elm", "Ca_40", "p")].W_ang == ()
+
+
+def _sigtot(x, status="use"):
+    x = np.asarray(x, float)
+    return {"EXFORAccessionNumber": "Z9999003", "sector": "neutron_total", "type": "SIG", "projectile": "neutron",
+            "target": "C-12", "source": "A.Author, et al., Journal 1, 1 (1999)",
+            "data": {"x": x.tolist(), "y": (4.0 + np.sin(5 * x)).tolist(), "y_err": (0.02 * np.ones_like(x)).tolist()},
+            "curation": {"status": status, "reasons": []}, "chain": []}
+
+
+def test_averages_per_piece_never_straddle_a_window_edge(talys_tree, windows_csv, monkeypatch):
+    """S1: no average takes points from both sides of a window or check-band edge, and only the averages in W_int
+    outside the check bands count as training."""
+    from nn_corpora.review import changes as CH
+
+    monkeypatch.setattr(P, "_weights", lambda rec: (_ for _ in ()).throw(KeyError("synthetic")))
+    row = CH.read_windows(windows_csv)[("elm", "Ar_40", "n")]
+    av = P.sigma_tot_averages(_sigtot(np.linspace(0.2, 8.0, 800)), None, compute=False, row=row)
+    I = av["I"](av["E"])
+    edges = [0.0, *P.window_edges(row), np.inf]
+    for E, w in zip(av["E"], I):
+        k = np.searchsorted(edges, E, side="right") - 1
+        assert edges[k] <= E - 3 * w and E + 3 * w <= edges[k + 1] + 1e-12, (E, w)
+    np.testing.assert_array_equal(av["used"], av["E"] < 1.28)
+    assert av["used"].any() and (~av["used"]).any()
+
+
+def test_sigma_tot_figure_draws_the_windows(talys_tree, windows_csv, monkeypatch):
+    from nn_corpora.review import changes as CH
+
+    monkeypatch.setattr(P, "_weights", lambda rec: (_ for _ in ()).throw(KeyError("synthetic")))
+    row = CH.read_windows(windows_csv)[("elm", "Ar_40", "n")]
+    fig = P.sigma_tot_figure(_sigtot(np.linspace(0.2, 8.0, 400)), "Ar_40", "C0", None, "elm", compute=False, row=row)
+    labels = [t.get_text() for t in fig.axes[0].get_legend().get_texts()]
+    assert {P.WINDOW_LABEL[k] for k in ("W_int", "W_ang", "check")} <= set(labels)
+    assert any("training" in s for s in labels) and any("not training" in s for s in labels)
+    assert "W_ang floor-5.12, W_int floor-2.56 MeV" in fig.axes[0].get_title()
+    plt.close(fig)
+
+
+def test_dossier_windows_check_group_and_traces(windows_csv):
+    from nn_corpora.review import dossier as D
+
+    S = D.System("elm", "Ca_40", DATA, compute_kd=False, windows=windows_csv)
+    assert set(S.windows) == {"n", "p"}
+    wt = S.window_table()
+    assert list(wt.projectile) == ["n", "p"] and wt.loc[0, "W_int"] == "floor-2.56"
+    assert {"sector", "subentry", "what", "points"} <= set(S.check_group().columns) or S.check_group().empty
+    recs = S.trace_records()
+    assert recs and all(any(s.stage == "curate" for s in C.chain_of(r)) for _, r in recs)
+    assert not any(sec.endswith("_direct") for sec, _ in recs)
+    cells = "".join(c.source for c in D.notebook("elm", "Ca_40").cells)
+    assert "S.windows_section()" in cells and "changed" not in cells
+
+
+def test_dossier_lists_the_check_group(tmp_path, windows_csv):
+    from nn_corpora.review import dossier as D
+
+    chk = _sigtot(np.linspace(1.0, 8.0, 50), status="check")
+    used = _sigtot(np.linspace(1.0, 8.0, 50))
+    used["EXFORAccessionNumber"] = "Z9999004"
+    used["selection"] = {"check_e_range_MeV": [2.56, 5.12]}
+    d = tmp_path / "elm" / "neutron_total"
+    d.mkdir(parents=True)
+    (d / "Ar_40.json").write_text(json.dumps([chk, used]))
+    cg = D.System("elm", "Ar_40", tmp_path, compute_kd=False, windows=windows_csv).check_group()
+    assert list(cg.subentry) == ["Z9999003", "Z9999004"]
+    assert cg.loc[0, "what"] == "record, status check" and cg.loc[0, "points"] == 50
+    assert cg.loc[1, "what"] == "points in 2.56-5.12 MeV" and cg.loc[1, "points"] == int(
+        ((np.asarray(used["data"]["x"]) >= 2.56) & (np.asarray(used["data"]["x"]) < 5.12)).sum())

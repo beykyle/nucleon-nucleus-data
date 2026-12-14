@@ -1,32 +1,40 @@
 """System dossiers: one notebook per corpus and system (file stem), for Kyle's review one system at a time.
 
 ``scripts/make_dossiers.py`` writes ``notebooks/review/<corpus>/<stem>.ipynb`` (unexecuted; the executed notebooks and
-their HTML go to ``build/dossiers`` or ``NN_DOSSIER_OUT``, never into git). Each notebook calls the functions here:
+their HTML go to ``build/dossiers`` or ``NN_DOSSIER_OUT``, never into git). A dossier shows the final curation only
+(no history of how it came to be). Each notebook calls the functions here:
 
-1. ``inventory``: every data set of the system's corpus files with its status (use / excluded / out-of-domain) and
-   reasons, and the data sets the build read but left out of the corpus for this system (``data/<corpus>/excluded.json``,
-   ``common.excluded_entries``), each with the reason and decision table of its ``exclude`` step;
-2. the curated plots (``plots``): differential per observable, integral per sector;
-3. evaluation tables: steps after conversion, removed points, uncertainty components beyond EXFOR, composition,
+1. ``inventory``: every data set of the system's corpus files with its status (use / check / excluded /
+   out-of-domain) and reasons, and the data sets the build read but left out of the corpus for this system
+   (``data/<corpus>/excluded.json``, ``common.excluded_entries``), each with the reason and decision table of its
+   ``exclude`` step;
+2. ``windows``: the system's rows of ``spec/windows.csv`` (W_ang, W_int, check bands, source, evidence, reason) and
+   the check group: records of status check, and the points of used records inside a check range;
+3. the curated plots (``plots``): differential per observable, integral per sector with the windows drawn (W_int
+   orange, the rest of W_ang yellow, check bands hatched);
+4. evaluation tables: steps after conversion, removed points, uncertainty components beyond EXFOR, composition,
    normalisation and shape components, flags and core;
-4. the sigma_tot averaging plot of every sigma_tot set;
-5. the trace summary of the changed records (figures for those whose values or points changed beyond the ELM floor /
-   TALYS model step).
+5. the sigma_tot averaging plot of every sigma_tot set, the windows drawn and the averages taken per piece between
+   window edges;
+6. the trace of the records with a curation step (stage ``curate``).
 """
 from __future__ import annotations
 
 import json
-from functools import lru_cache
+from pathlib import Path
 
 import numpy as np
 
 from .. import chain as C
+from . import changes as CH
 from . import common as R
 from . import plots as P
 from . import trace as T
 
-#: steps that the trace figures skip (every set has them; the tables list them)
+#: steps that every set has (the tables list them; the evaluation table leaves them out)
 ROUTINE = ("error_floor", "add_model")
+#: the window table (``spec/windows.csv``)
+WINDOWS = R.REPO / "spec" / "windows.csv"
 MAX_TRACE_FIGURES = 40
 
 
@@ -58,20 +66,25 @@ def _md(text: str):
 
 
 class System:
-    def __init__(self, corpus: str, stem: str, data=R.DATA, compute_kd: bool = True):
-        self.corpus, self.stem, self.compute_kd = corpus, stem, compute_kd
+    def __init__(self, corpus: str, stem: str, data=R.DATA, compute_kd: bool = True, windows=WINDOWS):
+        self.corpus, self.stem, self.compute_kd, self.data = corpus, stem, compute_kd, Path(data)
         self.records = R.system_records(corpus, stem, data)
         self.palette = R.Palette(self.records)
         self.A, self.Z = R.stem_AZ(stem)
+        table = CH.read_windows(windows)
+        #: projectile ("n" / "p") -> the system's row of the window table
+        self.windows = {p: table[(corpus, stem, p)] for p in ("n", "p") if (corpus, stem, p) in table}
 
     # ----------------------------------------------------------------------------------------------------------------
     def header(self):
         n = sum(len(v) for v in self.records.values())
         secs = ", ".join(f"{s} ({len(v)})" for s, v in self.records.items())
-        _md(f"# {self.corpus}: {R.stem_plain(self.stem)} ({self.stem})\n\n{n} records: {secs}.\n\n"
-            "Status: *use*, *excluded* (curation.status) or *out-of-domain* (elm_test). Figures read only the curated "
-            "JSON; error bars are the record's y_err; open markers are excluded or out-of-domain sets; KD03 (grey) is "
-            "a visual cue, drawn behind the data. Verdicts go in `docs/curation/review_log.md`.")
+        wins = "; ".join(f"{p}: {P.window_title(r)}" for p, r in self.windows.items()) or "no window row"
+        _md(f"# {self.corpus}: {R.stem_plain(self.stem)} ({self.stem})\n\n{n} records: {secs}.\n\nWindows: {wins}.\n\n"
+            "Status: *use*, *check* (the check group: compared, not trained on), *excluded* (curation.status) or "
+            "*out-of-domain* (elm_test). Figures read only the curated JSON; error bars are the record's y_err; open "
+            "markers are sets not used; KD03 (grey) is a visual cue, drawn behind the data. Verdicts go in "
+            "`docs/curation/review_log.md`.")
 
     # ----------------------------------------------------------------------------------------------------------------
     def inventory_table(self):
@@ -115,13 +128,61 @@ class System:
         _show(self.inventory_table())
 
     # ----------------------------------------------------------------------------------------------------------------
+    def window_table(self):
+        """The system's rows of the window table, one per projectile."""
+        rows = []
+        for p, w in self.windows.items():
+            t = w.bands_text()
+            rows.append(dict(projectile=p, **{c: t[c] for c in CH.BAND_COLUMNS}, write_from_MeV=w.write_from_MeV,
+                             source=w.source, evidence=w.evidence, reason=w.reason))
+        return _pd().DataFrame(rows)
+
+    def check_group(self):
+        """The check group of the system: records of status check, and the points of the other records inside a
+        check range (``selection.check_e_range_MeV``)."""
+        rows = []
+        for sec, recs in self.records.items():
+            if sec.endswith("_direct"):
+                continue
+            for r in recs:
+                x = np.asarray(r["data"]["x"], float)
+                rngs = P.check_ranges(r)
+                if R.status(r) == "check":
+                    rows.append(dict(sector=sec, subentry=R.set_key(r), E=R.energy_of(r), what="record, status check",
+                                     points=x.size, reasons=" | ".join(R.status_reasons(r))))
+                elif rngs:
+                    inside = int(P.in_bands(x, rngs).sum())
+                    rows.append(dict(sector=sec, subentry=R.set_key(r), E=R.energy_of(r),
+                                     what="points in " + ", ".join(f"{lo:g}-{hi:g} MeV" for lo, hi in rngs),
+                                     points=inside, reasons=" | ".join(R.status_reasons(r))))
+        return _pd().DataFrame(rows)
+
+    def windows_section(self):
+        _md("## 2. Windows and check group\n\nThe system's rows of `spec/windows.csv`: W_ang (angular records), W_int "
+            "(integral records; for protons the same), the check bands (inside the windows, at their top: compared "
+            "with, not trained on), where writing starts, and the source and evidence of the values. In the figures "
+            "W_int is shaded orange, the rest of W_ang yellow, and the check bands hatched.")
+        wt = self.window_table()
+        if len(wt):
+            _show(wt)
+        else:
+            _md("No row for this system.")
+        cg = self.check_group()
+        _md(f"**Check group** ({len(cg)} entries):")
+        if len(cg):
+            _show(cg)
+
+    # ----------------------------------------------------------------------------------------------------------------
     def plots(self):
         import matplotlib.pyplot as plt
 
-        _md("## 2. Curated data")
+        _md("## 3. Curated data\n\nAngular records by energy slot (open markers: records not of status use; each "
+            "heading gives W_ang); the integral figures draw the windows.")
         groups = P.differential_groups(self.records)
         for (obs, proj), recs in sorted(groups.items()):
-            _md(f"### {proj} {P.OBS_TITLE[obs]} ({len(recs)} records)")
+            w = self.windows.get(CH.projectile(proj))
+            wa = f"; W_ang {w.bands_text()['W_ang'] or 'none'} MeV" if w is not None else ""
+            _md(f"### {proj} {P.OBS_TITLE[obs]} ({len(recs)} records){wa}")
             for fig, _ in P.differential_figures(self.stem, obs, proj, recs, self.palette, self.corpus,
                                                  compute_kd=self.compute_kd):
                 plt.show()
@@ -130,18 +191,19 @@ class System:
             if sec in self.records:
                 _md(f"### {sec} ({len(self.records[sec])} sets)")
                 fig = P.integral_figure(self.stem, sec, self.records[sec], self.palette, self.corpus,
-                                        compute_kd=self.compute_kd)
+                                        compute_kd=self.compute_kd,
+                                        row=self.windows.get("n" if sec == "neutron_total" else "p"))
                 plt.show()
                 plt.close(fig)
         others = [s for s in self.records if s.endswith("_direct")]
         if others:
             _md("The `*_direct` sectors (" + ", ".join(others) + ") hold the same sets with the TALYS compound elastic "
-                "subtracted (elastic) or added (reaction); their model step is listed in section 3.")
+                "subtracted (elastic) or added (reaction); their model step is listed in section 4.")
 
     # ----------------------------------------------------------------------------------------------------------------
     def evaluation(self):
         pd = _pd()
-        _md("## 3. Evaluation\n\n**Steps after conversion** (stages curate / evaluate / model; units, frame, ratio "
+        _md("## 4. Evaluation\n\n**Steps after conversion** (stages curate / evaluate / model; units, frame, ratio "
             "and the default normalisation are conversions and not listed):")
         steps, drops, comps, comp_rows, norm_rows = [], [], [], [], []
         for sec, recs in self.records.items():
@@ -211,11 +273,12 @@ class System:
         import matplotlib.pyplot as plt
 
         recs = self.records.get("neutron_total", [])
-        _md(f"## 4. σ_tot averaging, per set ({len(recs)} sets)\n\nGrey: the curated points. Shaded: the ranges kept out "
-            "of default use, with reasons. Colour: averages with I(E) = max(0.05E, 5D(E)) (nn_corpora.averaging) "
-            "over the default-use range, inner bar the experimental error (pre-floor y_err), outer bar with the "
-            "fluctuation envelope max(law, binned + 1 sd) of the target's pooled estimate (KD03 template). "
-            + P.AVERAGING_NOTE)
+        _md(f"## 5. σ_tot averaging, per set ({len(recs)} sets)\n\nGrey: the curated points. Shaded: W_int orange, the "
+            "rest of W_ang yellow, check bands hatched, and the ranges a set itself leaves out, with reasons. Colour: "
+            "averages with I(E) = max(0.05E, 5D(E)) (nn_corpora.averaging), taken per piece between the window and "
+            "check-band edges; filled: in W_int outside the check bands (training), open: the others; inner bar the "
+            "experimental error (pre-floor y_err), outer bar with the fluctuation envelope max(law, binned + 1 sd) of "
+            "the target's pooled estimate (KD03 template). " + P.AVERAGING_NOTE)
         if not recs:
             return
         P.WARNINGS.clear()
@@ -226,41 +289,37 @@ class System:
         else:
             _md(f"Fluctuation: {tf.note or 'no smooth law (fewer than 3 populated bins)'}.")
         for r in sorted(recs, key=lambda r: R.set_key(r)):
-            fig = P.sigma_tot_figure(r, self.stem, self.palette.of(r), tf, self.corpus, compute=self.compute_kd)
+            fig = P.sigma_tot_figure(r, self.stem, self.palette.of(r), tf, self.corpus, compute=self.compute_kd,
+                                     row=self.windows.get("n"))
             plt.show()
             plt.close(fig)
         if P.WARNINGS:
-            _md("**WARNING: these averages use I = 0.05E (no D(E), or the composition unknown)** (" + str(len(P.WARNINGS))
-                + " times): " + "; ".join(sorted(set(P.WARNINGS))))
+            _md(f"**WARNING: these averages use I = 0.05E (no D(E), or the composition unknown)** "
+                f"({len(P.WARNINGS)} times): " + "; ".join(sorted(set(P.WARNINGS))))
 
     # ----------------------------------------------------------------------------------------------------------------
+    def trace_records(self) -> list[tuple[str, dict]]:
+        """(sector, record) of the records with a curation step (stage ``curate``), the ``*_direct`` copies left out
+        (the same sets with the model step)."""
+        return [(sec, r) for sec, recs in self.records.items() if not sec.endswith("_direct") for r in recs
+                if any(s.stage == "curate" for s in C.chain_of(r))]
+
     def traces(self, max_figures: int = MAX_TRACE_FIGURES):
         import matplotlib.pyplot as plt
 
         pd = _pd()
-        _md("## 5. Trace summary\n\nRecords with a step after conversion, traced from the canonical points (units, "
-            "frame, ratio applied). Figures for the records whose points were removed or whose values / uncertainties "
-            "changed by a step other than the ELM floor and the TALYS model step (every set has those; see the table). "
-            f"Full traces: `python -m nn_corpora.review.trace <subentry> --corpus {self.corpus} --plot DIR`.")
-        rows, fig_recs = [], []
-        for sec, recs in self.records.items():
-            for r in recs:
-                ch = C.chain_of(r)
-                shown = T._shown(ch, "canonical")
-                if not shown:
-                    continue
-                ops = [ch[i].op for i in shown]
-                rows.append(dict(sector=sec, subentry=R.set_key(r), E=R.energy_of(r),
-                                 steps=" ; ".join(str(ch[i]) for i in shown)))
-                if not sec.endswith("_direct") and any(o not in ROUTINE for o in ops):
-                    fig_recs.append((sec, r))
-        _md(f"{len(rows)} changed records ({sum(len(v) for v in self.records.values()) - len(rows)} unchanged):")
-        if rows:
-            _show(pd.DataFrame(rows))
-        _md(f"{len(fig_recs)} records with non-routine steps" + (
-            f"; the first {max_figures} drawn" if len(fig_recs) > max_figures else "") + ":")
-        for sec, r in fig_recs[:max_figures]:
-            t = T.trace_record(r, "canonical", R.DATA / self.corpus / sec / f"{self.stem}.json")
+        recs = self.trace_records()
+        _md(f"## 6. Traces of the curated records\n\n{len(recs)} records with a curation step (stage curate), "
+            "traced from the canonical points (units, frame, ratio applied): the chain, then the canonical against "
+            "the final points with the per-step changes" + (f"; the first {max_figures} drawn" if len(recs) >
+                                                            max_figures else "") +
+            f". Full traces: `python -m nn_corpora.review.trace <subentry> --corpus {self.corpus} --plot DIR`.")
+        if recs:
+            _show(pd.DataFrame([dict(sector=sec, subentry=R.set_key(r), E=R.energy_of(r), status=R.status(r),
+                                     steps=" ; ".join(str(s) for s in C.chain_of(r) if s.stage == "curate"))
+                                for sec, r in recs]))
+        for sec, r in recs[:max_figures]:
+            t = T.trace_record(r, "canonical", self.data / self.corpus / sec / f"{self.stem}.json")
             print("\n".join(t.text()))
             fig = T.figure(t)
             plt.show()
@@ -284,6 +343,7 @@ def notebook(corpus: str, stem: str):
              "from nn_corpora.review.dossier import System\n"
              f"S = System({corpus!r}, {stem!r})\nS.header()"),
         code("S.inventory()"),
+        code("S.windows_section()"),
         code("S.plots()"),
         code("S.evaluation()"),
         code("S.sigma_tot()"),
