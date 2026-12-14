@@ -160,9 +160,21 @@ def _legend_label(rec, with_energy=True) -> str:
     return lab + ("" if st == "use" else f" ({st})")
 
 
+def w_ang_label(rows) -> str:
+    """"W_ang (angular data not used) floor-2.56 MeV (40Ca(n))", one entry per window row a group uses (a natural
+    sample's records use the element's row)."""
+    from .. import windows
+
+    if not rows:
+        return "no window row"
+    return "W_ang (angular data not used): " + "; ".join(f"{windows.fmt(w.ang) or 'none'} MeV ({w.label} row)"
+                                                         for w in rows)
+
+
 def differential_figures(stem: str, obs: str, projectile: str, records: list[dict], palette: Palette,
-                         corpus: str = "", kd: bool = True, compute_kd: bool = True):
-    """Yield (figure, slots) for one target, observable and projectile."""
+                         corpus: str = "", kd: bool = True, compute_kd: bool = True, rows=None):
+    """Yield (figure, slots) for one target, observable and projectile; ``rows``: the window rows the records use
+    (their W_ang is named in the title)."""
     import matplotlib.pyplot as plt
 
     A, Z = stem_AZ(stem)
@@ -210,7 +222,8 @@ def differential_figures(stem: str, obs: str, projectile: str, records: list[dic
         ax.set_xlim(0, 195)
         part = f", part {ip + 1} of {len(pgs)}" if len(pgs) > 1 else ""
         ax.set_title(f"{corpus}: {projectile} {OBS_TITLE[obs]} on {stem_label(stem)}, "
-                     f"{page[0].lo:g}–{page[-1].hi:g} MeV{part} (lowest energy on top)")
+                     f"{page[0].lo:g}–{page[-1].hi:g} MeV{part} (lowest energy on top)"
+                     + (f"\n{w_ang_label(rows)}" if rows is not None else ""))
         ncol = 1 if nleg <= 28 else 2
         ax.legend(fontsize=7, loc="upper left", bbox_to_anchor=(1.01, 1.0), ncol=ncol, frameon=False,
                   title="subentry author year, E (open: excluded / out of domain; half-filled: in a window band)",

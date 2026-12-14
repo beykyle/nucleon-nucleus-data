@@ -75,9 +75,19 @@ class System:
         self.records = R.system_records(corpus, stem, data)
         self.palette = R.Palette(self.records)
         self.A, self.Z = R.stem_AZ(stem)
-        table = W.load(windows).rows
+        self.table = W.load(windows).rows
         #: projectile ("n" / "p") -> the system's row of the window table
-        self.windows = {p: table[(corpus, stem, p)] for p in ("n", "p") if (corpus, stem, p) in table}
+        self.windows = {p: self.table[(corpus, stem, p)] for p in ("n", "p") if (corpus, stem, p) in self.table}
+
+    def rows_of(self, records, proj: str) -> list:
+        """The window rows a group of records uses: the system's, and its element's ``_0`` row where a record was
+        measured on a natural sample (``natural_target``)."""
+        out = [self.windows[proj]] if proj in self.windows else []
+        if any(r.get("natural_target") for r in records):
+            nat = self.table.get((self.corpus, self.stem.split("_")[0] + "_0", proj))
+            if nat is not None and nat not in out:
+                out.append(nat)
+        return out
 
     # ----------------------------------------------------------------------------------------------------------------
     def header(self):
@@ -189,11 +199,10 @@ class System:
             "half-filled: records in a window band; each heading gives W_ang); the integral figures draw the windows.")
         groups = P.differential_groups(self.records)
         for (obs, proj), recs in sorted(groups.items()):
-            w = self.windows.get(CH.projectile(proj))
-            wa = f"; W_ang {W.fmt(w.ang)} MeV" if w is not None else ""
-            _md(f"### {proj} {P.OBS_TITLE[obs]} ({len(recs)} records){wa}")
+            rows = self.rows_of(recs, CH.projectile(proj))
+            _md(f"### {proj} {P.OBS_TITLE[obs]} ({len(recs)} records); {P.w_ang_label(rows)}")
             for fig, _ in P.differential_figures(self.stem, obs, proj, recs, self.palette, self.corpus,
-                                                 compute_kd=self.compute_kd):
+                                                 compute_kd=self.compute_kd, rows=rows):
                 plt.show()
                 plt.close(fig)
         for sec in ("neutron_total", "proton_reaction", "proton_reaction_inverse"):

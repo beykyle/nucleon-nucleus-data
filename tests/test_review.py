@@ -462,3 +462,26 @@ def test_trace_cites_only_existing_modules():
 
     for m in T._MODULES:
         importlib.import_module(f"nn_corpora.{m}")
+
+
+def test_angular_figures_and_headings_name_the_rows_they_use(windows_csv):
+    """A differential figure names W_ang in its title; a group with natural-sample records names the element's
+    _0 row as well."""
+    from nn_corpora import windows as W
+    from nn_corpora.review import dossier as D
+
+    S = D.System("elm", "Ca_40", DATA, compute_kd=False, windows=windows_csv)
+    rec = {"natural_target": True}
+    rows = S.rows_of([rec], "n")
+    assert [w.label for w in rows] == ["40Ca(n)"]          # the fixture has no Ca_0 row
+    S.table[("elm", "Ca_0", "n")] = W.Windows(**{**S.windows["n"].__dict__, "target": "Ca_0"})
+    rows = S.rows_of([rec], "n")
+    assert [w.label for w in rows] == ["40Ca(n)", "natCa(n)"]
+    assert P.w_ang_label(rows) == "W_ang (angular data not used): floor-5.12 MeV (40Ca(n) row); floor-5.12 MeV (natCa(n) row)"
+    recs = R.system_records("elm", "Ca_40", DATA)
+    g = P.differential_groups(recs)
+    key = next(iter(g))
+    fig, _ = next(P.differential_figures("Ca_40", *key, g[key], R.Palette(recs), "elm", kd=False, rows=rows))
+    assert "W_ang (angular data not used): floor-5.12 MeV (40Ca(n) row)" in fig.axes[0].get_title()
+    plt.close(fig)
+
