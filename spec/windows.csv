@@ -1,0 +1,136 @@
+corpus,target,projectile,W_ang,W_int,W_ang_check,W_int_check,write_from_MeV,source,evidence,reason
+elm,Ba_0,n,floor-0.14,floor-0.14,,,,model,evidence/windows.md#n-computed,top of the evaluated resolved-resonance range; the sigma_tot data start at 2.2 MeV and fluctuate less than 5 % above it
+elm,Ba_138,p,,,,,,model,evidence/windows.md#p-heavy,heavy target: compound elastic below 10 % above 5 MeV and no resolved structure
+elm,Ca_0,n,floor-5.12,floor-2.56,,1.28-2.56,,data,evidence/windows.md#n-ca,sigma_tot fluctuates above 5 % below 5.12 MeV at 1 % resolution and below 1.28 MeV at the averaging width; marginally so at 1.28 to 2.56 MeV
+elm,Ca_0,p,,,,,,model,evidence/windows.md#p-heavy,heavy target: compound elastic below 10 % above 5 MeV and no resolved structure
+elm,Ca_40,n,floor-5.12,floor-2.56,,1.28-2.56,,data,evidence/windows.md#n-ca,sigma_tot fluctuates above 5 % below 5.12 MeV at 1 % resolution and below 1.28 MeV at the averaging width; marginally so at 1.28 to 2.56 MeV
+elm,Ca_40,p,,,,,,model,evidence/windows.md#p-heavy,heavy target: compound elastic below 10 % above 5 MeV and no resolved structure
+elm,Ca_42,p,,,,,,model,evidence/windows.md#p-heavy,heavy target: compound elastic below 10 % above 5 MeV and no resolved structure
+elm,Ca_44,n,floor-2.94,floor-2.94,,,,data,evidence/windows.md#n-data-start,the only sigma_tot set is smooth to its first edge-trimmed average at 2.94 MeV
+elm,Ca_44,p,,,,,,model,evidence/windows.md#p-heavy,heavy target: compound elastic below 10 % above 5 MeV and no resolved structure
+elm,Ca_48,n,floor-3,floor-3,,,1.84,default,evidence/windows.md#n-guard,no usable low-energy sigma_tot average: used from the smooth region at 3 MeV
+elm,Ca_48,p,,,,,,model,evidence/windows.md#p-heavy,heavy target: compound elastic below 10 % above 5 MeV and no resolved structure
+elm,Mo_0,n,floor-0.032,floor-0.032,,,,model,evidence/windows.md#n-computed,top of the evaluated resolved-resonance range; the sigma_tot above it fluctuates less than 5 %
+elm,Mo_0,p,,,,,,model,evidence/windows.md#p-heavy,heavy target: compound elastic below 10 % above 5 MeV and no resolved structure
+elm,Mo_92,n,floor-0.04,floor-0.04,,,,model,evidence/windows.md#n-computed,top of the evaluated resolved-resonance range; the natural-Mo sigma_tot above it fluctuates less than 5 %
+elm,Mo_92,p,,,,,,model,evidence/windows.md#p-heavy,heavy target: compound elastic below 10 % above 5 MeV and no resolved structure
+elm,Mo_94,n,floor-0.02,floor-0.02,,,,model,evidence/windows.md#n-computed,top of the evaluated resolved-resonance range; the natural-Mo sigma_tot above it fluctuates less than 5 %
+elm,Mo_94,p,,,,,,model,evidence/windows.md#p-heavy,heavy target: compound elastic below 10 % above 5 MeV and no resolved structure
+elm,Ni_0,n,floor-2.56,floor-1.28,1.28-2.56,0.64-1.28,,data,evidence/windows.md#n-ni,sigma_tot fluctuates above 5 % below 1.28 MeV at 1 % resolution and below 0.64 MeV at the averaging width; marginally so one factor of 2 above each
+elm,Ni_0,p,,,,,,model,evidence/windows.md#p-heavy,heavy target: compound elastic below 10 % above 5 MeV and no resolved structure
+elm,Ni_64,n,floor-3.25,floor-3.25,,,,data,evidence/windows.md#n-data-start,the averaged sigma_tot sets start at 3.25 MeV and are smooth above
+elm,Ni_64,p,,,,,,model,evidence/windows.md#p-heavy,heavy target: compound elastic below 10 % above 5 MeV and no resolved structure
+elm,Pb_0,n,floor-1.28,floor-0.64,,,,data,evidence/windows.md#n-pb,sigma_tot fluctuates above 5 % below 1.28 MeV at 1 % resolution and below 0.64 MeV at the averaging width
+elm,Pb_0,p,,,,,,model,evidence/windows.md#p-heavy,heavy target: compound elastic below 10 % above 5 MeV and no resolved structure
+elm,Pb_206,n,floor-1.28,floor-1.28,,,,data,evidence/windows.md#n-pb,sigma_tot fluctuates above 5 % below 1.28 MeV
+elm,Pb_206,p,,,,,,model,evidence/windows.md#p-heavy,heavy target: compound elastic below 10 % above 5 MeV and no resolved structure
+elm,Pb_208,n,floor-2.56,floor-1.28,,,,data,evidence/windows.md#n-pb,sigma_tot fluctuates above 5 % below 2.56 MeV at 1 % resolution and below 1.28 MeV at the averaging width
+elm,Pb_208,p,,,,,,model,evidence/windows.md#p-heavy,heavy target: compound elastic below 10 % above 5 MeV and no resolved structure
+elm,Sm_144,n,floor-3,floor-3,,,0.013,default,evidence/windows.md#n-guard,no usable low-energy sigma_tot average: used from the smooth region at 3 MeV
+elm,Sm_144,p,,,,,,model,evidence/windows.md#p-heavy,heavy target: compound elastic below 10 % above 5 MeV and no resolved structure
+elm,Sm_148,n,,,,,,model,evidence/windows.md#n-computed,resonance spacing far below the 10 keV floor: no window
+elm,Sm_148,p,,,,,,model,evidence/windows.md#p-heavy,heavy target: compound elastic below 10 % above 5 MeV and no resolved structure
+elm,Sn_0,n,floor-0.04,floor-0.02,,0.01-0.02,,data,evidence/windows.md#n-sn,sigma_tot fluctuates above 5 % below 0.04 MeV at 1 % resolution; its averages marginally so below 0.02 MeV
+elm,Sn_0,p,,,,,,model,evidence/windows.md#p-heavy,heavy target: compound elastic below 10 % above 5 MeV and no resolved structure
+elm,Sn_112,n,floor-3.89,floor-3.89,,,,data,evidence/windows.md#n-data-start,the only sigma_tot set is smooth from its start
+elm,Sn_112,p,,,,,,model,evidence/windows.md#p-heavy,heavy target: compound elastic below 10 % above 5 MeV and no resolved structure
+elm,Sn_116,n,floor-0.04,floor-0.03,,,,data,evidence/windows.md#n-sn,natural-Sn sigma_tot fluctuates above 5 % below 0.04 MeV at 1 % resolution; averages from the top of the evaluated resolved-resonance range
+elm,Sn_116,p,,,,,,model,evidence/windows.md#p-heavy,heavy target: compound elastic below 10 % above 5 MeV and no resolved structure
+elm,Sn_118,n,floor-0.04,,,,,data,evidence/windows.md#n-sn,natural-Sn sigma_tot fluctuates above 5 % below 0.04 MeV at 1 % resolution
+elm,Sn_118,p,,,,,,model,evidence/windows.md#p-heavy,heavy target: compound elastic below 10 % above 5 MeV and no resolved structure
+elm,Sn_120,n,floor-0.16,floor-0.04,,,,data end,evidence/windows.md#n-sn,sigma_tot fluctuates above 5 % at 1 % resolution to the end of its set and at the averaging width below 0.04 MeV
+elm,Sn_120,p,,,,,,model,evidence/windows.md#p-heavy,heavy target: compound elastic below 10 % above 5 MeV and no resolved structure
+elm,Sn_122,n,floor-0.32,floor-0.08,,,,data end,evidence/windows.md#n-sn,sigma_tot fluctuates above 5 % at 1 % resolution to the end of its set and at the averaging width below 0.08 MeV
+elm,Sn_122,p,,,,,,model,evidence/windows.md#p-heavy,heavy target: compound elastic below 10 % above 5 MeV and no resolved structure
+elm,Sn_124,n,floor-2.56,floor-2.56,,,,data end,evidence/windows.md#n-data-start,sigma_tot fluctuates to the end of the data below 0.32 MeV; there are none from 0.32 to 2.56 MeV, and the set from 2.56 MeV is smooth
+elm,Sn_124,p,,,,,,model,evidence/windows.md#p-heavy,heavy target: compound elastic below 10 % above 5 MeV and no resolved structure
+elm,Sr_0,n,floor-0.95,floor-0.95,,,,model,evidence/windows.md#n-computed,top of the evaluated resolved-resonance range; the sigma_tot data start at 2.3 MeV and fluctuate less than 5 % above it
+elm,Sr_86,n,floor-1.28,floor-0.08,,0.03-0.08,,data end,evidence/windows.md#n-sr86,sigma_tot fluctuates above 5 % at 1 % resolution to the end of its set; at the averaging width marginally so below 0.08 MeV
+elm,Sr_86,p,,,,,,model,evidence/windows.md#p-heavy,heavy target: compound elastic below 10 % above 5 MeV and no resolved structure
+elm,Sr_88,n,floor-3,floor-3,,,0.12,default,evidence/windows.md#n-guard,no usable low-energy sigma_tot average: used from the smooth region at 3 MeV
+elm,Sr_88,p,,,,,,model,evidence/windows.md#p-heavy,heavy target: compound elastic below 10 % above 5 MeV and no resolved structure
+elm,Zr_0,n,floor-0.64,floor-0.64,,,,data,evidence/windows.md#n-zr,sigma_tot fluctuates above 5 % below 0.64 MeV
+elm,Zr_0,p,,,,,,model,evidence/windows.md#p-heavy,heavy target: compound elastic below 10 % above 5 MeV and no resolved structure
+elm,Zr_90,n,floor-1.28,floor-0.64,,0.32-0.64,,data,evidence/windows.md#n-zr,sigma_tot fluctuates above 5 % below 1.28 MeV at 1 % resolution and below 0.32 MeV at the averaging width; its averages marginally so at 0.32 to 0.64 MeV
+elm,Zr_90,p,,,,,,model,evidence/windows.md#p-heavy,heavy target: compound elastic below 10 % above 5 MeV and no resolved structure
+elm,Zr_92,n,floor-0.64,floor-0.64,0.32-0.64,,,data,evidence/windows.md#n-zr,no edge-trimmed sigma_tot average below 0.64 MeV; at 1 % resolution sigma_tot fluctuates marginally above 5 % at 0.32 to 0.64 MeV
+elm,Zr_92,p,,,,,,model,evidence/windows.md#p-heavy,heavy target: compound elastic below 10 % above 5 MeV and no resolved structure
+elm,Zr_94,n,floor-0.64,floor-0.0894,,,,data,evidence/windows.md#n-zr,natural-Zr sigma_tot window for angular data; averages from the top of the evaluated resolved-resonance range
+elm,Zr_94,p,,,,,,model,evidence/windows.md#p-heavy,heavy target: compound elastic below 10 % above 5 MeV and no resolved structure
+elm,Zr_96,p,,,,,,model,evidence/windows.md#p-heavy,heavy target: compound elastic below 10 % above 5 MeV and no resolved structure
+elm_light,Ar_0,n,floor-5.12,floor-2.56,2.56-5.12,1.28-2.56,,data,evidence/windows.md#n-ar,sigma_tot fluctuates above 5 % below 2.56 MeV at 1 % resolution and below 1.28 MeV at the averaging width; marginally above those edges
+elm_light,Ar_0,p,floor-10.24,floor-10.24,,,,default,evidence/windows.md#p-light-default,light target without fine-grid proton data: compound structure assumed below 10.24 MeV
+elm_light,Ar_40,n,floor-5.12,floor-2.56,2.56-5.12,1.28-2.56,,data,evidence/windows.md#n-ar,sigma_tot fluctuates above 5 % below 2.56 MeV at 1 % resolution and below 1.28 MeV at the averaging width; marginally above those edges
+elm_light,Ar_40,p,floor-10.24,floor-10.24,,,,default,evidence/windows.md#p-light-default,light target without fine-grid proton data: compound structure assumed below 10.24 MeV
+elm_light,C_0,n,2-12.2,2-10.24,,,,data,evidence/windows.md#n-c,resonances from 2.0 MeV; sigma_tot at 1 % resolution fluctuates above 5 % to 12.2 MeV and its averages to 10.24 MeV; smooth potential scattering below 2.0 MeV
+elm_light,C_0,p,floor-20.48,floor-20.48,10.24-20.48,10.24-20.48,,data,evidence/windows.md#p-c-o,elastic excitation functions show resonance structure to 20 MeV; the band above 10.24 MeV is borderline
+elm_light,C_12,n,2-12.2,2-10.24,,,,data,evidence/windows.md#n-c,resonances from 2.0 MeV; sigma_tot at 1 % resolution fluctuates above 5 % to 12.2 MeV and its averages to 10.24 MeV; smooth potential scattering below 2.0 MeV
+elm_light,C_12,p,floor-20.48,floor-20.48,10.24-20.48,10.24-20.48,,data,evidence/windows.md#p-c-o,elastic excitation functions show resonance structure to 20 MeV; the band above 10.24 MeV is borderline
+elm_light,C_14,p,floor-10.24,floor-10.24,,,,default,evidence/windows.md#p-light-default,light target without fine-grid proton data: compound structure assumed below 10.24 MeV
+elm_light,Mg_0,n,floor-10.24,floor-5.12,,,,data,evidence/windows.md#n-mg,sigma_tot fluctuates above 5 % below 10.24 MeV at 1 % resolution and below 5.12 MeV at the averaging width
+elm_light,Mg_0,p,floor-10.24,floor-10.24,,,,data,evidence/windows.md#p-light-data,elastic excitation functions show resonance structure below 10.24 MeV
+elm_light,Mg_24,n,floor-10.24,floor-5.12,,,,data,evidence/windows.md#n-mg,sigma_tot fluctuates above 5 % below 10.24 MeV at 1 % resolution and below 5.12 MeV at the averaging width
+elm_light,Mg_24,p,floor-10.24,floor-10.24,,,,data,evidence/windows.md#p-light-data,elastic excitation functions show resonance structure below 10.24 MeV
+elm_light,Mg_26,n,floor-10.24,floor-5.12,,,,data,evidence/windows.md#n-mg,natural-Mg sigma_tot fluctuates above 5 % below 10.24 MeV at 1 % resolution and below 5.12 MeV at the averaging width
+elm_light,Mg_26,p,floor-10.24,floor-10.24,,,,data,evidence/windows.md#p-light-data,elastic excitation functions show resonance structure below 10.24 MeV
+elm_light,Ne_0,n,floor-10.24,floor-5.12,,,,data,evidence/windows.md#n-ne,sigma_tot fluctuates above 5 % below 10.24 MeV at 1 % resolution and below 5.12 MeV at the averaging width
+elm_light,Ne_0,p,floor-10.24,floor-10.24,,,,data,evidence/windows.md#p-light-data,elastic excitation functions show resonance structure below 10.24 MeV
+elm_light,Ne_20,n,floor-10.24,floor-5.12,,,,data,evidence/windows.md#n-ne,sigma_tot fluctuates above 5 % below 10.24 MeV at 1 % resolution and below 5.12 MeV at the averaging width
+elm_light,Ne_20,p,floor-10.24,floor-10.24,,,,data,evidence/windows.md#p-light-data,elastic excitation functions show resonance structure below 10.24 MeV
+elm_light,O_0,n,floor-12.2,floor-12.2,,10.24-12.2,,data,evidence/windows.md#n-o,sigma_tot fluctuates above 5 % below 12.2 MeV at 1 % resolution; its averages marginally so at 8.6 to 12.2 MeV
+elm_light,O_0,p,floor-20.48,floor-20.48,10.24-20.48,10.24-20.48,,data,evidence/windows.md#p-c-o,elastic excitation functions show resonance structure to 20 MeV; the band above 10.24 MeV is borderline
+elm_light,O_16,n,floor-12.2,floor-12.2,,10.24-12.2,,data,evidence/windows.md#n-o,sigma_tot fluctuates above 5 % below 12.2 MeV at 1 % resolution; its averages marginally so at 8.6 to 12.2 MeV
+elm_light,O_16,p,floor-20.48,floor-20.48,10.24-20.48,10.24-20.48,,data,evidence/windows.md#p-c-o,elastic excitation functions show resonance structure to 20 MeV; the band above 10.24 MeV is borderline
+elm_light,O_18,n,floor-10.24,floor-5.12,,,,data,evidence/windows.md#n-o18,sigma_tot fluctuates above 5 % below 10.24 MeV at 1 % resolution; no edge-trimmed average below 5.98 MeV
+elm_light,O_18,p,floor-10.24,floor-10.24,,,,default,evidence/windows.md#p-light-default,light target without fine-grid proton data: compound structure assumed below 10.24 MeV
+elm_light,S_0,n,floor-5.12,floor-5.12,,,,data,evidence/windows.md#n-s,sigma_tot fluctuates above 5 % below 5.12 MeV at 1 % resolution and at the averaging width
+elm_light,S_0,p,floor-10.24,floor-10.24,,,,default,evidence/windows.md#p-light-default,light target without fine-grid proton data: compound structure assumed below 10.24 MeV
+elm_light,S_32,n,floor-5.12,floor-5.12,,,,data,evidence/windows.md#n-s,sigma_tot fluctuates above 5 % below 5.12 MeV at 1 % resolution and at the averaging width
+elm_light,S_32,p,floor-10.24,floor-10.24,,,,default,evidence/windows.md#p-light-default,light target without fine-grid proton data: compound structure assumed below 10.24 MeV
+elm_light,S_34,n,floor-5.12,floor-5.12,,,,data,evidence/windows.md#n-s,natural-S sigma_tot fluctuates above 5 % below 5.12 MeV at 1 % resolution and at the averaging width
+elm_light,S_34,p,floor-10.24,floor-10.24,,,,default,evidence/windows.md#p-light-default,light target without fine-grid proton data: compound structure assumed below 10.24 MeV
+elm_light,Si_0,n,floor-10.24,floor-5.12,,,,data,evidence/windows.md#n-si,sigma_tot fluctuates above 5 % below 10.24 MeV at 1 % resolution and below 5.12 MeV at the averaging width
+elm_light,Si_0,p,floor-10.24,floor-10.24,,,,default,evidence/windows.md#p-light-default,light target: resonance structure in the proton elastic data below 5 MeV and the light-target default to 10.24 MeV
+elm_light,Si_28,n,floor-10.24,floor-5.12,,,,data,evidence/windows.md#n-si,sigma_tot fluctuates above 5 % below 10.24 MeV at 1 % resolution and below 5.12 MeV at the averaging width
+elm_light,Si_28,p,floor-10.24,floor-10.24,,,,default,evidence/windows.md#p-light-default,light target: resonance structure in the proton elastic data below 5 MeV and the light-target default to 10.24 MeV
+elm_light,Si_30,p,floor-10.24,floor-10.24,,,,default,evidence/windows.md#p-light-default,light target without fine-grid proton data: compound structure assumed below 10.24 MeV
+elm_test,B_13,p,,,,,,default,evidence/windows.md#elm-test,reaction cross sections in inverse kinematics at 30 MeV per nucleon and above: no window
+elm_test,B_14,p,,,,,,default,evidence/windows.md#elm-test,reaction cross sections in inverse kinematics at 30 MeV per nucleon and above: no window
+elm_test,B_15,p,,,,,,default,evidence/windows.md#elm-test,reaction cross sections in inverse kinematics at 30 MeV per nucleon and above: no window
+elm_test,B_17,p,,,,,,default,evidence/windows.md#elm-test,reaction cross sections in inverse kinematics at 30 MeV per nucleon and above: no window
+elm_test,Be_10,p,,,,,,default,evidence/windows.md#elm-test,reaction cross sections in inverse kinematics at 30 MeV per nucleon and above: no window
+elm_test,Be_11,p,,,,,,default,evidence/windows.md#elm-test,reaction cross sections in inverse kinematics at 30 MeV per nucleon and above: no window
+elm_test,Be_14,p,,,,,,default,evidence/windows.md#elm-test,reaction cross sections in inverse kinematics at 30 MeV per nucleon and above: no window
+elm_test,Be_9,p,,,,,,default,evidence/windows.md#elm-test,reaction cross sections in inverse kinematics at 30 MeV per nucleon and above: no window
+elm_test,C_15,p,,,,,,default,evidence/windows.md#elm-test,reaction cross sections in inverse kinematics at 30 MeV per nucleon and above: no window
+elm_test,C_16,p,,,,,,default,evidence/windows.md#elm-test,reaction cross sections in inverse kinematics at 30 MeV per nucleon and above: no window
+elm_test,C_19,p,,,,,,default,evidence/windows.md#elm-test,reaction cross sections in inverse kinematics at 30 MeV per nucleon and above: no window
+elm_test,C_20,p,,,,,,default,evidence/windows.md#elm-test,reaction cross sections in inverse kinematics at 30 MeV per nucleon and above: no window
+elm_test,C_22,p,,,,,,default,evidence/windows.md#elm-test,reaction cross sections in inverse kinematics at 30 MeV per nucleon and above: no window
+elm_test,F_17,p,,,,,,default,evidence/windows.md#elm-test,reaction cross sections in inverse kinematics at 30 MeV per nucleon and above: no window
+elm_test,F_21,p,,,,,,default,evidence/windows.md#elm-test,reaction cross sections in inverse kinematics at 30 MeV per nucleon and above: no window
+elm_test,F_22,p,,,,,,default,evidence/windows.md#elm-test,reaction cross sections in inverse kinematics at 30 MeV per nucleon and above: no window
+elm_test,F_23,p,,,,,,default,evidence/windows.md#elm-test,reaction cross sections in inverse kinematics at 30 MeV per nucleon and above: no window
+elm_test,F_24,p,,,,,,default,evidence/windows.md#elm-test,reaction cross sections in inverse kinematics at 30 MeV per nucleon and above: no window
+elm_test,Li_11,p,,,,,,default,evidence/windows.md#elm-test,reaction cross sections in inverse kinematics at 30 MeV per nucleon and above: no window
+elm_test,Li_9,p,,,,,,default,evidence/windows.md#elm-test,reaction cross sections in inverse kinematics at 30 MeV per nucleon and above: no window
+elm_test,Mg_29,p,,,,,,default,evidence/windows.md#elm-test,reaction cross sections in inverse kinematics at 30 MeV per nucleon and above: no window
+elm_test,Mg_30,p,,,,,,default,evidence/windows.md#elm-test,reaction cross sections in inverse kinematics at 30 MeV per nucleon and above: no window
+elm_test,Mg_31,p,,,,,,default,evidence/windows.md#elm-test,reaction cross sections in inverse kinematics at 30 MeV per nucleon and above: no window
+elm_test,Mg_32,p,,,,,,default,evidence/windows.md#elm-test,reaction cross sections in inverse kinematics at 30 MeV per nucleon and above: no window
+elm_test,Na_25,p,,,,,,default,evidence/windows.md#elm-test,reaction cross sections in inverse kinematics at 30 MeV per nucleon and above: no window
+elm_test,Na_26,p,,,,,,default,evidence/windows.md#elm-test,reaction cross sections in inverse kinematics at 30 MeV per nucleon and above: no window
+elm_test,Na_27,p,,,,,,default,evidence/windows.md#elm-test,reaction cross sections in inverse kinematics at 30 MeV per nucleon and above: no window
+elm_test,Na_28,p,,,,,,default,evidence/windows.md#elm-test,reaction cross sections in inverse kinematics at 30 MeV per nucleon and above: no window
+elm_test,Na_29,p,,,,,,default,evidence/windows.md#elm-test,reaction cross sections in inverse kinematics at 30 MeV per nucleon and above: no window
+elm_test,Ne_17,p,,,,,,default,evidence/windows.md#elm-test,reaction cross sections in inverse kinematics at 30 MeV per nucleon and above: no window
+elm_test,Ne_23,p,,,,,,default,evidence/windows.md#elm-test,reaction cross sections in inverse kinematics at 30 MeV per nucleon and above: no window
+elm_test,Ne_24,p,,,,,,default,evidence/windows.md#elm-test,reaction cross sections in inverse kinematics at 30 MeV per nucleon and above: no window
+elm_test,Ne_25,p,,,,,,default,evidence/windows.md#elm-test,reaction cross sections in inverse kinematics at 30 MeV per nucleon and above: no window
+elm_test,Ne_26,p,,,,,,default,evidence/windows.md#elm-test,reaction cross sections in inverse kinematics at 30 MeV per nucleon and above: no window
+elm_test,Sm_0,n,,,,,,model,evidence/windows.md#elm-test,resonance spacing far below the 10 keV floor: no window
+elm_test,Th_0,n,floor-10,floor-10,,,,default,evidence/windows.md#elm-test,deformed actinide: the spherical model is tested from 10 MeV
+elm_test,Th_232,n,floor-10,floor-10,,,,default,evidence/windows.md#elm-test,deformed actinide: the spherical model is tested from 10 MeV
+elm_test,U_0,n,floor-10,floor-10,,,,default,evidence/windows.md#elm-test,deformed actinide: the spherical model is tested from 10 MeV
+elm_test,U_238,n,floor-10,floor-10,,,,default,evidence/windows.md#elm-test,deformed actinide: the spherical model is tested from 10 MeV
+elm_test,Xe_136,p,,,,,,default,evidence/windows.md#elm-test,reaction cross sections in inverse kinematics at 30 MeV per nucleon and above: no window
