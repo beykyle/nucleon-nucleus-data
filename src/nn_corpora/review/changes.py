@@ -1,6 +1,6 @@
 """The change gate: every difference between two builds of ``data/`` falls into a named category, or the gate fails.
 
-    python scripts/system_changes.py --base c6a8748 [--new DIR] [--allow FILE] [--out LOG] [--check]
+    python scripts/system_changes.py --base c6a8748 --allow FILE [--new DIR] [--out LOG] [--check]
 
 A check, not a record: the data and the dossiers state the final curation only; the per-system change report this
 module writes is a log for the rebuild's review (``--out``, a path outside the repository's ``data/``), never data.
@@ -10,22 +10,24 @@ energy, type, occurrence) and exclusion entries (``data/<corpus>/excluded.json``
 differs in some *aspects* (``ASPECTS``): the points (x set), the values, the uncertainties, their order, the
 normalisation, the per-point FLAG arrays, the curation status, the selection / regions / curation block, the chain's
 numbers, other numbers, or text only; an unmatched record or entry is added or removed. A *category* (``CATEGORIES``)
-allows some aspects for some keys: a system (corpus, target, projectile) or a subentry (``12345002``, or
-``12345002#1`` for one pointer). A record is categorised when each of its aspects is allowed by some category that
-holds its system or subentry; derived records (``*_direct`` sectors, evaluated corpora) carry the same system and
-subentry, so they inherit their parent's category. What no category allows is *uncategorised*, and ``--check``
-fails on it.
+allows some aspects for some keys: a system (corpus, target, projectile) or a data set (``SUBENTRY[#POINTER][@MeV]``:
+``12345002``, ``10685003#1``, ``D0292002@14.2``; a record or entry whose pointer is not recorded matches any
+pointer). A record is categorised when each of its aspects is allowed by some category that holds its system or data
+set; derived records (``*_direct`` sectors, evaluated corpora) carry the same system and subentry, so they inherit
+their parent's category. What no category allows is *uncategorised*, and ``--check`` fails on it.
 
-Categories, in the order they are tried, and their keys (the plan's gate, section 3):
+Categories, in the order they are tried, and their keys (the plan's gate, section 3). The data sets of the first six
+come only from the allow file (``--allow``, JSON ``{category: [key, ...]}``: the gate's exact lists; nothing is
+derived from the data); the systems of check group and window from the two builds' window tables:
 
 =========================  ==============================================  ===========================================
-category                   keys                                            aspects
+category                   keys (the round's allow file)                   aspects
 =========================  ==============================================  ===========================================
-FLAG                       subentries carrying EXFOR's FLAG in the new     flag, chain
-                           build
-finite-error exclusion     subentries left out for no (finite) stated      records and exclusions added / removed /
-                           uncertainty in either build, less "new data"    changed, chain
-new data                   10685003#1; 13532002, 10342004, 10449003        records added, exclusions removed / changed
+FLAG                       subentries with a FLAG column                   flag, chain
+finite-error exclusion     the broadcast sets left out for no finite       records and exclusions added / removed /
+                           uncertainty                                     changed, chain
+new data                   10685003#1; 13532002, 10342004, 10449003;       records added, exclusions removed / changed
+                           D0292002 at its restored energies
 stable sort                20391003, 20502002, D0329002, 12972008,         order, chain
                            13735002, 13907002
 error column               22847002, 22847003                              errors, status, chain, records and
@@ -38,8 +40,7 @@ window                     systems whose window row is new or changed      statu
 text-only                  any                                             text
 =========================  ==============================================  ===========================================
 
-``--allow FILE`` (JSON ``{category: [key, ...]}``) adds keys to a category; the derived lists (FLAG, finite-error)
-are printed with their counts so they can be compared with the expected ones.
+The report lists the allowed data sets under which no change fell (an expected change that did not happen).
 
 The window table is read here with ``read_windows`` (the format of ``spec/windows.csv``: ``W_ang``, ``W_int``,
 ``W_ang_check``, ``W_int_check`` hold bands ``lo-hi`` separated by ``;``, ``lo`` a number or ``floor``).
@@ -334,33 +335,47 @@ CATEGORIES: dict[str, set[str]] = {
     "window": {"status", "selection", "points", "chain"} | _RECORDS,
     "text-only": {"text"},
 }
-#: the categories keyed by subentry, with their fixed keys (the plan's gate); FLAG and finite-error are derived
-FIXED_KEYS: dict[str, set[str]] = {
-    "new data": {"10685003#1", "13532002", "10342004", "10449003"},
-    "stable sort": {"20391003", "20502002", "D0329002", "12972008", "13735002", "13907002"},
-    "error column": {"22847002", "22847003"},
-    "S7 restore": {"D0292002"},
-}
 UNCATEGORISED = "uncategorised"
-_NO_UNCERTAINTY = re.compile(r"no (?:stated |finite )?uncertaint", re.IGNORECASE)
+#: the categories keyed by data set (their keys come only from the allow file); the others are keyed by system
+SUBENTRY_CATEGORIES = ("FLAG", "finite-error exclusion", "new data", "stable sort", "error column", "S7 restore")
+_KEY = re.compile(r"^([0-9A-Z]{8})(?:#([^@]+))?(?:@([0-9.eE+-]+))?$")
 
 
-def _sub_keys(sub: str, pointer: str) -> set[str]:
-    return {sub, f"{sub}#{pointer}"} if pointer else {sub}
+@dataclass(frozen=True)
+class DataSetKey:
+    """``SUBENTRY[#POINTER][@ENERGY]``: a data set, one of its pointers, at one incident energy (MeV). A record or
+    entry whose pointer is not recorded matches any pointer (exfor_tools does not yet carry the pointer onto a
+    measurement)."""
+    sub: str
+    pointer: str | None = None
+    energy: float | None = None
+
+    @classmethod
+    def parse(cls, text: str) -> "DataSetKey":
+        m = _KEY.match(str(text).strip())
+        if m is None:
+            raise ValueError(f"not a data-set key: {text!r} (SUBENTRY[#POINTER][@ENERGY])")
+        return cls(m[1], m[2], None if m[3] is None else float(m[3]))
+
+    def matches(self, sub: str, pointer: str, energies) -> bool:
+        if sub != self.sub or (self.pointer is not None and pointer and pointer != self.pointer):
+            return False
+        return self.energy is None or any(e is not None and abs(e - self.energy) <= 1e-6 * max(1.0, self.energy)
+                                          for e in energies)
 
 
 @dataclass
 class Keys:
-    """The keys each category allows: systems (window, check group) or subentries (the others)."""
+    """The keys each category allows: systems (window, check group) or data sets (the others)."""
     systems: dict[str, set] = field(default_factory=dict)
-    subentries: dict[str, set] = field(default_factory=dict)
+    subentries: dict[str, list] = field(default_factory=dict)
 
-    def allows(self, category: str, system: tuple, sub: str, pointer: str) -> bool:
+    def allows(self, category: str, system: tuple, sub: str, pointer: str, energies=()) -> bool:
         if category == "text-only":
             return True
         if category in self.systems:
             return system in self.systems[category]
-        return bool(_sub_keys(sub, pointer) & self.subentries.get(category, set()))
+        return any(k.matches(sub, pointer, energies) for k in self.subentries.get(category, ()))
 
 
 def _window_systems(base: Build, new: Build) -> tuple[set, set]:
@@ -370,26 +385,19 @@ def _window_systems(base: Build, new: Build) -> tuple[set, set]:
     return changed, checks
 
 
-def derive_keys(base: Build, new: Build, allow: dict | None = None) -> Keys:
-    """The keys of every category: fixed, derived from the two builds, plus ``allow``."""
+def make_keys(base: Build, new: Build, allow: dict | None) -> Keys:
+    """The keys of every category: the window and check-group systems from the two builds' window tables, the data
+    sets of the other categories from ``allow`` ({category: [key, ...]}, the gate's exact lists; nothing is derived
+    from the data)."""
     window, check = _window_systems(base, new)
-    flag = {str(r.get("EXFORAccessionNumber")) for r in new.records.values()
-            if any(k in (r.get("data") or {}) for k in ("flag", "flag_notes"))}
-    finite = set()
-    for b in (base, new):
-        for e in b.exclusions.values():
-            if _NO_UNCERTAINTY.search(str((e.get("chain") or [{}])[-1].get("reason", ""))) and e.get("subentry"):
-                finite |= _sub_keys(str(e["subentry"]), str(e.get("pointer") or ""))
-    finite -= FIXED_KEYS["new data"]
-    k = Keys(systems={"window": window, "check group": check},
-             subentries={"FLAG": flag, "finite-error exclusion": finite, **{c: set(v) for c, v in FIXED_KEYS.items()}})
+    k = Keys(systems={"window": window, "check group": check}, subentries={c: [] for c in SUBENTRY_CATEGORIES})
     for cat, keys in (allow or {}).items():
-        if cat not in CATEGORIES:
-            raise KeyError(f"no category {cat!r}")
+        if cat not in CATEGORIES or cat == "text-only":
+            raise KeyError(f"no category {cat!r} takes keys")
         if cat in k.systems:
-            k.systems[cat] |= {tuple(x) for x in keys}
+            k.systems[cat] |= {(c, stem(t), projectile(p)) for c, t, p in keys}
         else:
-            k.subentries.setdefault(cat, set()).update(map(str, keys))
+            k.subentries[cat] += [DataSetKey.parse(x) for x in keys]
     return k
 
 
@@ -406,6 +414,7 @@ class Change:
     sub: str
     pointer: str
     energy: float | None
+    energies: tuple           #: the incident energies it covers (a grouped exclusion entry: several)
     aspects: set
     categories: dict          #: aspect -> category ("uncategorised" if none)
     points: int = 0
@@ -416,13 +425,13 @@ class Change:
         return {a for a, c in self.categories.items() if c == UNCATEGORISED}
 
 
-def categorise(aspects: set, keys: Keys, system, sub, pointer) -> dict[str, str]:
+def categorise(aspects: set, keys: Keys, system, sub, pointer, energies=()) -> dict[str, str]:
     """aspect -> the first category (in ``CATEGORIES`` order: named data sets, then systems) that allows it for this
     system / subentry."""
     out = {}
     for a in sorted(aspects):
         out[a] = next((c for c, allowed in CATEGORIES.items()
-                       if a in allowed and keys.allows(c, system, sub, pointer)), UNCATEGORISED)
+                       if a in allowed and keys.allows(c, system, sub, pointer, energies)), UNCATEGORISED)
     return out
 
 
@@ -461,8 +470,8 @@ def compare(base: Build, new: Build, keys: Keys) -> list[Change]:
         system = _rec_system(ident, rec)
         st = {(r.get("curation") or {}).get("status", "use") for r in (a, b) if r is not None}
         npts = max(len((r.get("data") or {}).get("x") or []) for r in (a, b) if r is not None)
-        out.append(Change("record", ident[0], ident[1], system, ident[3], ident[4], ident[5], asp,
-                          categorise(asp, keys, system, ident[3], ident[4]), npts, "use" in st))
+        out.append(Change("record", ident[0], ident[1], system, ident[3], ident[4], ident[5], (ident[5],), asp,
+                          categorise(asp, keys, system, ident[3], ident[4], (ident[5],)), npts, "use" in st))
     for ident in sorted(set(base.exclusions) | set(new.exclusions), key=repr):
         a, b = base.exclusions.get(ident), new.exclusions.get(ident)
         if a is not None and b is not None:
@@ -474,8 +483,9 @@ def compare(base: Build, new: Build, keys: Keys) -> list[Change]:
         e = b if b is not None else a
         system = _excl_system(ident, e)
         sub = ident[2] or ident[3]
-        out.append(Change("exclusion", ident[0], ident[1], system, sub, ident[4], ident[8], asp,
-                          categorise(asp, keys, system, sub, ident[4]), int(e.get("count", 1))))
+        energies = ident[9] or (ident[8],)
+        out.append(Change("exclusion", ident[0], ident[1], system, sub, ident[4], ident[8], energies, asp,
+                          categorise(asp, keys, system, sub, ident[4], energies), int(e.get("count", 1))))
     return out
 
 
@@ -498,9 +508,10 @@ def report(base: Build, new: Build, keys: Keys, changes: list[Change], base_labe
     lines = [f"# Change report: {base_label} -> {new_label}", "",
              f"{len(changes)} changed records / exclusion entries in {len(by_sys)} systems; "
              f"{sum(1 for c in changes if c.uncategorised)} with an uncategorised aspect.", "",
-             "Derived keys: " + "; ".join(f"{c} {len(keys.subentries.get(c, ()))} subentries"
-                                         for c in ("FLAG", "finite-error exclusion")) +
+             "Keys: " + "; ".join(f"{c} {len(keys.subentries.get(c, ()))} data sets" for c in SUBENTRY_CATEGORIES) +
              "; " + "; ".join(f"{c} {len(keys.systems[c])} systems" for c in ("window", "check group")), "",
+             "Allowed data sets with no change in their category (expected a change, found none): "
+             + (", ".join(unused_keys(keys, changes)) or "none"), "",
              "## Summary (changed records and entries per category; a change with aspects in several categories "
              "counts in each)", "",
              "| system | " + " | ".join(cats) + " |", "|---|" + "---:|" * len(cats)]
@@ -543,3 +554,15 @@ def report(base: Build, new: Build, keys: Keys, changes: list[Change], base_labe
                          + (f" {c.energy:g} MeV" if c.energy is not None else "")
                          + f": {', '.join(sorted(c.uncategorised))}")
     return "\n".join(lines) + "\n"
+
+
+def unused_keys(keys: Keys, changes: list[Change]) -> list[str]:
+    """``category: key`` of every allowed data set that no change was put under that category."""
+    out = []
+    for cat, ks in keys.subentries.items():
+        hit = [c for c in changes if cat in c.categories.values()]
+        for k in ks:
+            if not any(k.matches(c.sub, c.pointer, c.energies) for c in hit):
+                out.append(f"{cat}: {k.sub}" + (f"#{k.pointer}" if k.pointer else "")
+                           + (f"@{k.energy:g}" if k.energy is not None else ""))
+    return out

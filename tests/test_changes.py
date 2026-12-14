@@ -67,12 +67,16 @@ def test_parse_bands_and_targets():
     assert CH.format_bands([(None, 10.24), (12.0, 20.0)]) == "floor-10.24;12-20"
 
 
+#: the allow file of the fixture builds (the round's is nnd_round/gate_allow.json)
+ALLOW = {"finite-error exclusion": ["12345002"], "new data": ["13532002", "D0292002@14.2"],
+         "stable sort": ["20391003"], "error column": ["22847002"], "S7 restore": []}
+
+
 def test_every_change_is_categorised_or_flagged(builds):
     b, n = builds
     base, new = CH.load_build(b / "data"), CH.load_build(n / "data")
-    keys = CH.derive_keys(base, new)
+    keys = CH.make_keys(base, new, ALLOW)
     assert keys.systems["window"] == {("elm", "C_12", "n")} and not keys.systems["check group"]
-    assert "12345002" in keys.subentries["finite-error exclusion"]
     got = {(c.kind, c.sub): (c.aspects, set(c.categories.values())) for c in CH.compare(base, new, keys)}
     assert got[("record", "10174002")] == ({"status", "text"}, {"window", "text-only"})
     assert got[("record", "22847002")] == ({"errors"}, {"error column"})
@@ -80,19 +84,32 @@ def test_every_change_is_categorised_or_flagged(builds):
     assert got[("record", "88888002")] == ({"text"}, {"text-only"})
     assert got[("record", "13532002")] == ({"added"}, {"new data"})
     assert got[("exclusion", "12345002")] == ({"excl_changed"}, {"finite-error exclusion"})
-    unc = {c.sub: c.uncategorised for c in CH.compare(base, new, keys) if c.uncategorised}
-    assert unc == {"99999002": {"values"}}
+    changes = CH.compare(base, new, keys)
+    assert {c.sub: c.uncategorised for c in changes if c.uncategorised} == {"99999002": {"values"}}
+    assert CH.unused_keys(keys, changes) == ["new data: D0292002@14.2"]
 
 
-def test_error_column_key_takes_the_errors(builds):
+def test_keys_come_only_from_the_allow_file(builds):
     b, n = builds
     base, new = CH.load_build(b / "data"), CH.load_build(n / "data")
-    keys = CH.derive_keys(base, new)
+    keys = CH.make_keys(base, new, {})
     keys.systems["window"] = set()
     got = {c.sub: c for c in CH.compare(base, new, keys)}
-    assert got["22847002"].categories == {"errors": "error column"}
-    assert got["13532002"].categories == {"added": "new data"}
-    assert got["10174002"].uncategorised == {"status"}
+    assert got["22847002"].uncategorised == {"errors"}
+    assert got["12345002"].uncategorised == {"excl_changed"}      # no derivation from the data's reasons
+    with pytest.raises(KeyError):
+        CH.make_keys(base, new, {"text-only": ["12345002"]})
+
+
+def test_data_set_keys():
+    k = CH.DataSetKey.parse("10685003#1")
+    assert k.matches("10685003", "1", (None,)) and k.matches("10685003", "", (None,))   # pointer not recorded
+    assert not k.matches("10685003", "2", (None,))
+    e = CH.DataSetKey.parse("D0292002@14.2")
+    assert e.matches("D0292002", "", (14.2,)) and e.matches("D0292002", "", (5.4, 14.2))
+    assert not e.matches("D0292002", "", (8.6,))
+    with pytest.raises(ValueError):
+        CH.DataSetKey.parse("1234")
 
 
 def _script():
@@ -105,12 +122,12 @@ def _script():
 def test_script_checks_and_writes_a_log_only(builds, tmp_path, capsys):
     b, n = builds
     sc = _script()
-    assert sc.main(["--base", str(b), "--new", str(n / "data"), "--check"]) == 1
-    assert "uncategorised: 1" in capsys.readouterr().out
     allow = tmp_path / "allow.json"
-    allow.write_text(json.dumps({"error column": ["99999002"]}))
+    allow.write_text(json.dumps(ALLOW))
+    assert sc.main(["--base", str(b), "--new", str(n / "data"), "--allow", str(allow), "--check"]) == 1
+    assert "uncategorised: 1" in capsys.readouterr().out
     log = tmp_path / "logs" / "changes.md"
     assert sc.main(["--base", str(b), "--new", str(n / "data"), "--allow", str(allow), "--out", str(log)]) == 0
     assert "| elm C_12 (n) |" in log.read_text()
     with pytest.raises(SystemExit, match="a log"):
-        sc.main(["--base", str(b), "--out", str(ROOT / "data" / "changes.md")])
+        sc.main(["--base", str(b), "--allow", str(allow), "--out", str(ROOT / "data" / "changes.md")])

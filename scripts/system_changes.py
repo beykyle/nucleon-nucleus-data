@@ -2,13 +2,14 @@
 """The rebuild's change gate: compare two builds of ``data/`` and put every difference into a named category
 (``nn_corpora.review.changes``); fail on anything uncategorised.
 
-    python scripts/system_changes.py --base c6a8748 [--new data] [--allow FILE] [--out LOG] [--check]
+    python scripts/system_changes.py --base c6a8748 --allow FILE [--new data] [--out LOG] [--check]
 
 ``--base``: a git revision (its ``data/`` and ``spec/windows.csv`` are read with ``git archive``) or a directory
 holding ``data/`` (and ``spec/``). ``--new``: the new ``data/`` tree (default: this checkout's). ``--allow``: JSON
-``{category: [key, ...]}`` added to the categories' keys. ``--out``: write the per-system report there (a log: outside
-the repository's data/, docs/ and notebooks/); without it the report goes to stdout. ``--check``: exit 1 if any
-change is uncategorised.
+``{category: [key, ...]}``, the exact data sets each category allows (``SUBENTRY[#POINTER][@MeV]``; required: the
+keys are never derived from the data). ``--out``: write the per-system report there (a log: outside the repository's
+data/, docs/ and notebooks/); without it the report goes to stdout. ``--check``: exit 1 if any change is
+uncategorised.
 """
 from __future__ import annotations
 
@@ -57,7 +58,8 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--base", required=True, help="git revision or directory holding data/")
     ap.add_argument("--new", type=Path, default=ROOT / "data", help="the new data/ tree (default: this checkout's)")
-    ap.add_argument("--allow", type=Path, help="JSON {category: [key, ...]} added to the categories' keys")
+    ap.add_argument("--allow", type=Path, required=True,
+                    help="JSON {category: [key, ...]}: the data sets each category allows (SUBENTRY[#POINTER][@MeV])")
     ap.add_argument("--out", type=Path, help="write the report here (a log outside data/, docs/, notebooks/)")
     ap.add_argument("--check", action="store_true", help="exit 1 if any change is uncategorised")
     a = ap.parse_args(argv)
@@ -67,7 +69,7 @@ def main(argv=None) -> int:
         bt = base_tree(a.base, Path(tmp))
         base = CH.load_build(bt / "data", bt / "spec" / "windows.csv")
     new = CH.load_build(a.new, a.new.parent / "spec" / "windows.csv")
-    keys = CH.derive_keys(base, new, json.loads(a.allow.read_text()) if a.allow else None)
+    keys = CH.make_keys(base, new, json.loads(a.allow.read_text()) if a.allow else None)
     changes = CH.compare(base, new, keys)
     text = CH.report(base, new, keys, changes, a.base, str(a.new))
     if a.out:
