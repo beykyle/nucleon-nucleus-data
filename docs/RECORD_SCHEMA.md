@@ -47,7 +47,7 @@ Units are homogenised: energies in MeV, angles in CM degrees, cross sections in 
 | `pointer` | the EXFOR pointer of a data set that is one of several in its subentry |
 | `evaluations` | the evaluations that have seen the record (`"elm-evaluation v1"`); an evaluation that changes nothing leaves no step |
 | `curation` | the quality block (below) |
-| `selection` | only what `curation` does not hold: `default_use_e_range_MeV`, `check_e_range_MeV` (integral points of the system's check band, lo <= x < hi: written, a check group, not for training; `annotate.check_points`), `evaluation_sets`, a used record's `reasons`; omitted when empty |
+| `selection` | only what `curation` does not hold: `default_use_e_range_MeV`, `band_e_range_MeV` (σ_tot and σ_R: the band of the system's integral window, lo <= x < hi, where the record has points; they are written and in the default-use range, and a calibration decides how it uses them; docs/METHODS.md, Energy windows), `evaluation_sets`, a used record's `reasons`; omitted when empty |
 | `natural_target` | measured on a natural sample (kept as the dominant isotope where it is ≥ 90 %, docs/METHODS.md) |
 | `run_configuration` | a run's setup where one subentry holds several (decisions.RUN_CONFIGURATION) |
 | `out_of_domain`, `out_of_domain_reason` | only in `elm_test`: `"deformed"`, `"inverse-kinematics"` or `"odd-A"` (decisions.OUT_OF_DOMAIN) |
@@ -56,8 +56,9 @@ Units are homogenised: energies in MeV, angles in CM degrees, cross sections in 
 
 | field | meaning |
 |---|---|
-| `status` | `"use"`, `"check"` or `"excluded"` (precedence excluded > check > use): `"excluded"` a record kept in the corpus but not for use (a quality problem, or inside its system's energy window); `"check"` a record for checking a calibration, not for training (inside the check band of its system's window; docs/METHODS.md, Energy windows) |
-| `reasons` | why it is excluded or in the check group (empty when used) |
+| `status` | `"use"` or `"excluded"`: `"excluded"` a record kept in the corpus but not for use (a quality problem, or inside the clear part of its system's energy window) |
+| `reasons` | why it is excluded (empty when used) |
+| `window_band` | only on an angular record (elastic dσ/dΩ, its `_direct` copy, A_y, the (p,n) to the IAS) inside the band of its system's angular window: `{"window": "ang", "range_MeV": [lo, hi], "reason": ..., "evidence": "evidence/windows.md#..."}`; the status is unchanged and a calibration decides how it uses the record (docs/METHODS.md, Energy windows) |
 | `core`, `core_reason` | a curated list of records a calibration should not miss (decisions.CORE, criteria decisions.CORE_CRITERIA): accurate, precise, or the only data in a region of energy, A and Z; never set in `elm_test` |
 | `group` | the EXFOR entry: the unit a calibration's train / hold-out split should keep whole |
 | `stratum` | `sector` (the source sector, shared by `_direct` copies), `a_tier`, `energy_bands` (points per band 0-10, 10-30, 30-80, > 80 MeV) and `energy_band_majority` |

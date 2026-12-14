@@ -44,10 +44,11 @@ def test_in_window_is_lo_inclusive_hi_exclusive():
     assert W.in_bands(1e-4, ((D.E_FLOOR_MEV, 1.0),))  # a band from the floor holds everything below its top
 
 
-def test_angular_status_check_inside_window():
+def test_angular_status_band_inside_window():
     w = W.load(FIXTURE).lookup("elm_light", (12, 6), "p")
+    win, band = (D.E_FLOOR_MEV, 20.48), (10.24, 20.48)
     assert [w.angular_status(e) for e in (1.0, 10.24, 19.0, 20.48, 30.0)] == \
-        ["excluded", "check", "check", None, None]
+        [("excluded", win), ("band", band), ("band", band), None, None]
 
 
 def test_integral_write_cut_and_use_start():
@@ -56,8 +57,8 @@ def test_integral_write_cut_and_use_start():
     assert pb.write_from == pytest.approx(0.64) and pb.use_from == 1.28 and pb.drop_bands == ()
     ca48 = t.lookup("elm", (48, 20), "n")  # guard row
     assert ca48.write_from == 1.84 and ca48.use_from == 3.0
-    o = t.lookup("elm_light", (16, 8), "n")  # firm edge = the check band's lower edge
-    assert o.write_from == pytest.approx(5.12) and o.use_from == 12.2
+    o = t.lookup("elm_light", (16, 8), "n")  # firm edge = the band's lower edge: the band is used and marked
+    assert o.write_from == pytest.approx(5.12) and o.use_from == 10.24
     c = t.lookup("elm_light", (12, 6), "n")  # a band above the floor is not written
     assert c.write_from == D.E_FLOOR_MEV and c.use_from is None and c.drop_bands == ((2.0, 10.24),)
     sn = t.lookup("elm", (0, 50), "n")
@@ -154,13 +155,6 @@ def test_table_covers_every_system_with_data(corpus):
     t = W.load()
     missing = sorted(k for k in _systems(corpus) if k not in t.rows)
     assert not missing, missing
-
-
-def test_review_status_knows_the_check_group():
-    from nn_corpora.review import common
-
-    rec = {"curation": {"status": "check", "reasons": ["inside the check band"]}}
-    assert common.status(rec) == "check" and common.is_open(rec) and common.status_reasons(rec) == rec["curation"]["reasons"]
 
 
 def test_review_window_edges_match_the_table():

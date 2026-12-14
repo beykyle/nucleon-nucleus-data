@@ -2,7 +2,8 @@
 
 Ported once from the stage-4 averaging diagnostic (elm ``calibrations/diagnostics_s4/averaging``, ``scripts/analysis.py``
 and ``scripts/levels.py``, revision 2; method in its ``REPORT.md``); the review plots use it and B2 reuses it, so it is
-the single source. ``tests/test_averaging.py`` checks that it reproduces the diagnostic to 1e-10 on the same inputs.
+the single source. ``tests/test_averaging.py`` checks that its averages reproduce the diagnostic to 1e-10 on the same
+inputs (the fluctuation estimate not: its reference must be two-sided, ``MIN_REF_SPAN``).
 
 Width ``I(E) = max(f E, k D(E))`` (f = 0.05, k = 5; ``D`` the mean compound-resonance spacing, ``Spacing``).
 

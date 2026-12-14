@@ -1363,7 +1363,7 @@ def _window(s: IntegralSet, result: IntegralResult) -> str | None:
 def _integral_window(s: IntegralSet, result: IntegralResult) -> str | None:
     """The system's integral window (``nn_corpora.windows``; a system without a row raises): nothing below the
     write cut is written (a ``window`` step), the firm part of a band above the floor is not written (``drop`` kind
-    ``band``). The default-use start and the check band are the selection's (``apply_selection``)."""
+    ``band``). The default-use start and the band's mark are the selection's (``apply_selection``)."""
     corpus, _ = record_corpus(s)
     w = s.windows = windows.lookup(corpus, s.file_target, "n" if s.sector != "proton_reaction" else "p",
                                    table=result.windows)
@@ -1731,10 +1731,13 @@ def apply_selection(records) -> list[str]:
             sel["flags"].append(f"renormalised_by_authors: {ren['source']}: '{ren['quote']}'")
         win = (p.get("regions") or {}).get("windows") or {}
         use_from = _window_use_from(win)
-        if use_from is not None:  # the integral window starting at the floor: used from its top
+        if use_from is not None:  # the integral window starting at the floor: used from its firm edge
             old = sel.get("default_use_e_range_MeV") or [None, None]
             sel["default_use_e_range_MeV"] = [max(use_from, old[0]) if old[0] is not None else use_from, old[1]]
             sel["reasons"].append(f"not used below {use_from:g} MeV: inside the integral window "
+                                  f"{windows.fmt(win['int'])} MeV, below its band ({win['reason']})"
+                                  if win.get("int_check") else
+                                  f"not used below {use_from:g} MeV: inside the integral window "
                                   f"{windows.fmt(win['int'])} MeV ({win['reason']})")
         for k in (key, sub):
             if k in D.FLAGGED:
@@ -1756,45 +1759,33 @@ def apply_selection(records) -> list[str]:
         p["selection"] = sel
     _apply_thin_preferred(records, log)  # Kyle 12-10 (F): prefer thin samples among USED siblings
     _apply_coverage_checked_trims(records, log)  # Kyle 12-10: drop only where others cover
-    _apply_check_bands(records, log)
+    _mark_bands(records, log)
     return log
 
 
 def _window_use_from(win: dict) -> float | None:
-    """The top of a ``regions.windows`` integral band that starts at the floor (``Windows.use_from``), or None."""
+    """The firm edge of a ``regions.windows`` integral band that starts at the floor (``Windows.use_from``: where
+    its band ``int_check`` starts, else its top), or None."""
     bands = win.get("int") or []
-    return float(bands[0][1]) if bands and bands[0][0] <= D.E_FLOOR_MEV else None
+    if not bands or bands[0][0] > D.E_FLOOR_MEV:
+        return None
+    return float(windows.Windows.firm_edge(tuple(bands[0]), [tuple(b) for b in win.get("int_check") or []]))
 
 
-def _apply_check_bands(records, log: list[str]) -> None:
-    """The integral check band (``W_int_check``): its points are written and marked (``check_e_range_MeV``, lo <= x <
-    hi); a used record with no default-use point outside the band is a check group (``check_reasons``: status "check",
-    ``annotate``)."""
+def _mark_bands(records, log: list[str]) -> None:
+    """The integral window's band (``W_int_check``, between the edge of clear structure and the outer edge of
+    possible structure): its points are written and used by default; a record with points in it carries the band
+    (``selection.band_e_range_MeV``, lo <= x < hi), from which a calibration decides how it uses them."""
     for r in records:
         p = r.payload
         win = (p.get("regions") or {}).get("windows") or {}
         x = np.asarray(p["data"]["x"], float)
-        sel = p["selection"]
         for lo, hi in win.get("int_check") or []:
-            inb = (x >= lo) & (x < hi)
-            if not inb.any():
-                continue
-            sel["check_e_range_MeV"] = [float(lo), float(hi)]
-            if sel["default_use"] is not True:
-                continue
-            a, b = sel.get("default_use_e_range_MeV") or [None, None]
-            used = np.ones(x.size, bool)
-            if a is not None:
-                used &= x >= a
-            if b is not None:
-                used &= x <= b
-            if not (used & ~inb).any():
-                sel["check_reasons"] = [f"every point not excluded inside the check band {lo:g}-{hi:g} MeV of the "
-                                        f"integral window {windows.fmt(win['int'])} MeV, where the evidence for the "
-                                        f"window's edge is marginal: a check group, not for training "
-                                        f"({win['reason']})"]
-            log.append(f"check band {p['EXFORAccessionNumber']} ({p['target']}): {int(inb.sum())} point(s) in "
-                       f"{lo:g}-{hi:g} MeV" + (", record status check" if sel.get("check_reasons") else ""))
+            n = int(((x >= lo) & (x < hi)).sum())
+            if n:
+                p["selection"]["band_e_range_MeV"] = [float(lo), float(hi)]
+                log.append(f"window band {p['EXFORAccessionNumber']} ({p['target']}): {n} point(s) in "
+                           f"{lo:g}-{hi:g} MeV")
 
 
 # ---------------------------------------------------------------------------

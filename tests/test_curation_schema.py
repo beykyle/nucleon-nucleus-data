@@ -37,20 +37,22 @@ def test_block_status_group_stratum_and_core():
         annotate.block(_rec(selection={"default_use": "holdout_only"}), "neutron_total", (90, 40))
 
 
-def test_check_status_and_precedence():
-    """Three statuses, precedence excluded > check > use; a written check record keeps its status when re-annotated."""
-    b = annotate.block(_rec(selection={"check_reasons": ["c"]}), "elastic_diff_xs", (12, 6))
-    assert b["status"] == "check" and b["reasons"] == ["c"]
-    b = annotate.block(_rec(selection={"default_use": False, "reasons": ["r"], "check_reasons": ["c"]}),
-                       "elastic_diff_xs", (12, 6))
-    assert b["status"] == "excluded" and b["reasons"] == ["r"]
-    p = _rec(selection={"default_use": True, "reasons": ["remark"], "check_reasons": ["c"],
-                        "check_e_range_MeV": [10.24, 20.48]})
+def test_window_band_marks_keep_the_status():
+    """Two statuses; the window band is a mark, not a status: an angular record's ``window_band`` moves from the
+    selection to ``curation.window_band``, an integral record's ``band_e_range_MeV`` stays in the selection; a written
+    mark survives re-annotation."""
+    band = {"window": "ang", "range_MeV": [10.24, 20.48], "reason": "r", "evidence": "evidence/windows.md#c"}
+    p = _rec(selection={"window_band": band})
+    p["curation"] = annotate.block(p, "elastic_diff_xs", (12, 6))
+    annotate.slim_selection(p)
+    assert p["curation"]["status"] == "use" and p["curation"]["window_band"] == band and "selection" not in p
+    assert annotate.block(p, "elastic_diff_xs", (12, 6))["window_band"] == band  # idempotent
+    assert "window_band" not in annotate.block(_rec(), "elastic_diff_xs", (12, 6))
+    p = _rec(selection={"default_use": True, "reasons": ["remark"], "band_e_range_MeV": [10.24, 20.48]})
     p["curation"] = annotate.block(p, "proton_reaction", (12, 6))
     annotate.slim_selection(p)
-    assert p["selection"] == {"check_e_range_MeV": [10.24, 20.48], "reasons": ["remark"]}
-    assert annotate.block(p, "proton_reaction", (12, 6))["status"] == "check"  # idempotent
-    assert not annotate.default_use(p) and annotate.excluded_reasons(p) == ["c"]
+    assert p["curation"]["status"] == "use" and annotate.default_use(p)
+    assert p["selection"] == {"band_e_range_MeV": [10.24, 20.48], "reasons": ["remark"]}
 
 
 def test_core_list_has_reasons_and_covers_the_anchors_and_evaluation_members():
@@ -108,10 +110,10 @@ def test_every_elm_family_record_has_the_curation_block():
         n += 1
         cur = r["curation"]
         sub = r["EXFORAccessionNumber"]
-        assert cur["status"] in annotate.STATUSES, (path, sub)
-        assert (cur["status"] != "use") == bool(cur["reasons"]), (path, sub)
+        assert cur["status"] in ("use", "excluded"), (path, sub)
+        assert (cur["status"] == "excluded") == bool(cur["reasons"]), (path, sub)
         # schema v2: the selection block keeps only what curation does not hold
-        assert not {"default_use", "flags", "check_reasons"} & set(r.get("selection", {})), (path, sub)
+        assert not {"default_use", "flags", "window_band"} & set(r.get("selection", {})), (path, sub)
         assert not (cur["status"] == "excluded" and r.get("selection", {}).get("reasons")), (path, sub)
         want = None if c == D.TEST_CORPUS else D.core_reason(sub)
         assert cur["core"] is (want is not None) and cur["core_reason"] == want

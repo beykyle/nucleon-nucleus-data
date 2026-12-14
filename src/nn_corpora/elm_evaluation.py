@@ -12,9 +12,10 @@ calibration reading ``data/elm`` uses exactly this data:
    (``chain.pre_floor_errors`` gives the errors before it), so a derived corpus that must stay faithful to the
    published errors (sm3) can undo it (``revert``).
 3. The angular window (``window_status``): an elastic dsigma/dOmega or A_y record (and its ``_direct`` copy),
-   neutron or proton, whose incident energy lies in its system's ``W_ang`` (``nn_corpora.windows``, the table
-   ``spec/windows.csv``) gets curation status "excluded" with the reason, inside ``W_ang_check`` status "check"
-   (precedence excluded > check > use); it stays in the corpus.
+   neutron or proton, or a (p,n) record to the isobaric analogue state (``charge_exchange``, the target's proton
+   row), whose incident energy lies in its system's ``W_ang`` (``nn_corpora.windows``, the table
+   ``spec/windows.csv``) gets curation status "excluded" with the reason; it stays in the corpus. Inside the
+   window's band ``W_ang_check`` it keeps its status and is marked (``curation.window_band``).
 4. Point-level choices for single records, applied before the floor: points removed (``EXCLUDED_POINTS``) and an
    added per-point error allowance, in quadrature, over an angle range (``ADDED_ERRORS``), for a systematic the
    published errors do not carry (``chain.errors_before_added_error`` gives the errors before it). ``revert`` does not undo these (they are calibration choices about the data, not the floor).
@@ -94,51 +95,53 @@ FLOOR_SECTORS = {"elastic_diff_xs", "charge_exchange", "neutron_total", "proton_
 #: the table row's reason and evidence)
 IN_WINDOW = ("inside the angular window {w} MeV of {label}: the energy average of the data cannot reduce the "
              "resonance structure to the level an energy-averaged optical model and compound elastic describe: {why}")
-#: why an angular record inside its window's check band is a check group ({c}: the check band)
-IN_CHECK_BAND = ("inside the check band {c} MeV at the top of the angular window {w} MeV of {label}, where the "
-                 "evidence for the window's edge is marginal: a check group, not for training: {why}")
+#: what an angular record inside its window's band is ({b}: the band, {w}: the window, {label}: the system, {reason}:
+#: the table row's reason)
+IN_BAND = ("inside the band {b} MeV at the top of the angular window {w} MeV of {label}, between the edge of clear "
+           "resonance structure and the outer edge of possible structure: {reason}")
 
 
 def window_status(payload: dict, sector: str, target: tuple[int, int], corpus: str | None = None,
-                  table=None) -> tuple[str, str] | None:
-    """(``"excluded"`` or ``"check"``, reason) of an angular record whose incident energy lies in its system's angular
-    window (``nn_corpora.windows``: ``W_ang``, ``W_ang_check``; lo <= E < hi), else None. Sectors
-    ``windows.ANGULAR_SECTORS`` (elastic dsigma/dOmega, its ``_direct`` copy and A_y), neutrons and protons. A record
-    measured on a natural sample (``natural_target``) uses its element's row; ``corpus`` defaults to the record's;
-    ``table`` (a test fixture) to ``spec/windows.csv``. A system without a row raises."""
+                  table=None) -> tuple[str, str | dict] | None:
+    """(``"excluded"``, reason) of an angular record whose incident energy lies in its system's angular window
+    (``nn_corpora.windows``: ``W_ang``; lo <= E < hi) outside the window's band, (``"band"``, the
+    ``curation.window_band`` mark) inside the band ``W_ang_check``, else None. Sectors ``windows.ANGULAR_SECTORS``
+    (elastic dsigma/dOmega, its ``_direct`` copy and A_y, neutrons and protons; ``charge_exchange`` with the proton
+    row). A record measured on a natural sample (``natural_target``) uses its element's row; ``corpus`` defaults to
+    the record's; ``table`` (a test fixture) to ``spec/windows.csv``. A system without a row raises."""
     from . import windows
 
     if sector not in windows.ANGULAR_SECTORS:
         return None
     w = windows.lookup(corpus or payload["corpus"], target, payload["projectile"],
                        natural=bool(payload.get("natural_target")), table=table)
-    status = w.angular_status(float(payload["energy"]))
-    if status is None:
+    hit = w.angular_status(float(payload["energy"]))
+    if hit is None:
         return None
-    if status == "check":
-        return status, IN_CHECK_BAND.format(c=windows.fmt(w.ang_check), w=windows.fmt(w.ang), label=w.label,
-                                            why=w.why())
-    return status, IN_WINDOW.format(w=windows.fmt(w.ang), label=w.label, why=w.why())
+    kind, (lo, hi) = hit
+    if kind == "band":
+        return kind, {"window": "ang", "range_MeV": [float(lo), float(hi)],
+                      "reason": IN_BAND.format(b=windows.fmt([(lo, hi)]), w=windows.fmt(w.ang), label=w.label,
+                                               reason=w.reason),
+                      "evidence": w.evidence}
+    return kind, IN_WINDOW.format(w=windows.fmt(w.ang), label=w.label, why=w.why())
 
 
 def _apply_window(payload: dict, sector: str, target: tuple[int, int], corpus: str | None, table) -> None:
-    """The window status, with its reason, on the record's selection (precedence excluded > check > use): excluded
-    sets ``default_use`` False, check adds to ``check_reasons`` of a record still used."""
+    """The window, on the record's selection: inside the window's clear part ``default_use`` False with the reason;
+    inside its band the mark ``window_band`` (``annotate`` moves it to ``curation.window_band``)."""
     ws = window_status(payload, sector, target, corpus, table)
     if ws is None:
         return
-    status, why = ws
+    kind, what = ws
     sel = dict(payload.get("selection") or {})
-    if status == "excluded":
+    if kind == "excluded":
         reasons = list(sel.get("reasons") or []) if sel.get("default_use") is False else []
-        if why not in reasons:
-            reasons.append(why)
+        if what not in reasons:
+            reasons.append(what)
         payload["selection"] = {**sel, "default_use": False, "reasons": reasons, "flags": list(sel.get("flags") or [])}
-    elif sel.get("default_use") is not False:
-        checks = list(sel.get("check_reasons") or [])
-        if why not in checks:
-            checks.append(why)
-        payload["selection"] = {**sel, "check_reasons": checks}
+    else:
+        payload["selection"] = {**sel, "window_band": what}
 
 
 def evaluate(payload: dict, sector: str, target: tuple[int, int], corpus: str | None = None,

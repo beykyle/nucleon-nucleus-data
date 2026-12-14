@@ -51,7 +51,7 @@ def test_revert_restores_the_published_errors():
 
 def _d0049008(x, y, e):
     p = _payload(y, e)
-    p.update(EXFORAccessionNumber="D0049008", energy=23.0, ex_energy=0.229)
+    p.update(EXFORAccessionNumber="D0049008", energy=23.0, ex_energy=0.229, corpus="elm_light", projectile="proton")
     p["data"]["x"] = list(x)
     return p
 
@@ -62,7 +62,7 @@ def test_d0049008_triplet_points_and_allowance():
     x = [10.45, 18.28, 26.1, 33.89, 57.13, 64.8]
     y = [1.0, 1.0, 1.0, 2.0, 1.0, 1.0]
     e = [0.18, 0.06, 0.2, 0.34, 0.07, 0.05]
-    p = elm_evaluation.evaluate(_d0049008(x, y, e), "charge_exchange", (26, 12))
+    p = elm_evaluation.evaluate(_d0049008(x, y, e), "charge_exchange", (26, 12), table=TABLE)
     d = p["data"]
     assert d["x"] == [10.45, 33.89, 57.13, 64.8]
     assert errors_before_added_error(p) == pytest.approx([0.18, 0.34, 0.07, 0.05])
@@ -72,9 +72,10 @@ def test_d0049008_triplet_points_and_allowance():
     # other final states / energies of the subentry untouched
     q = _d0049008(x, y, e)
     q["ex_energy"] = 0.418
-    assert elm_evaluation.evaluate(q, "charge_exchange", (26, 12))["data"]["x"] == x
+    assert elm_evaluation.evaluate(q, "charge_exchange", (26, 12), table=TABLE)["data"]["x"] == x
     with pytest.raises(ValueError):  # a listed point that is gone is an error, not a silent no-op
-        elm_evaluation.evaluate(_d0049008([10.45, 33.89, 41.67], [1.0] * 3, [0.1] * 3), "charge_exchange", (26, 12))
+        elm_evaluation.evaluate(_d0049008([10.45, 33.89, 41.67], [1.0] * 3, [0.1] * 3), "charge_exchange", (26, 12),
+                                table=TABLE)
 
 
 def test_new_drops_have_reasons():
@@ -216,8 +217,9 @@ def _angular(energy, projectile="neutron", corpus="elm_light", **kw):
 
 
 def test_angular_window_status_n_and_p():
-    """dsigma/dOmega, its _direct copy and A_y, neutrons and protons: lo <= E < hi of W_ang excluded, W_ang_check
-    check; the reason names the window and the row's evidence."""
+    """dsigma/dOmega, its _direct copy and A_y, neutrons and protons, and the (p,n) to the IAS with the proton row:
+    lo <= E < hi of W_ang outside its band excluded, the reason naming the window and the row's evidence; inside the
+    band W_ang_check a mark (window, range, reason, evidence)."""
     st = elm_evaluation.window_status
     for sector in windows.ANGULAR_SECTORS:
         assert st(_angular(1.5), sector, (12, 6), table=TABLE) is None  # 12C(n): below the band 2.0-12.2
@@ -225,29 +227,31 @@ def test_angular_window_status_n_and_p():
         assert status == "excluded" and "2-12.2 MeV of 12C(n)" in why and "evidence/windows.md#c12-n" in why
         assert st(_angular(12.2), sector, (12, 6), table=TABLE) is None
         assert st(_angular(9.0, "proton"), sector, (12, 6), table=TABLE)[0] == "excluded"
-        status, why = st(_angular(14.0, "proton"), sector, (12, 6), table=TABLE)
-        assert status == "check" and "check band 10.24-20.48 MeV" in why
+        kind, band = st(_angular(14.0, "proton"), sector, (12, 6), table=TABLE)
+        assert kind == "band" and band["window"] == "ang" and band["range_MeV"] == [10.24, 20.48]
+        assert "band 10.24-20.48 MeV" in band["reason"] and band["evidence"].startswith("evidence/windows.md#")
         assert st(_angular(20.48, "proton"), sector, (12, 6), table=TABLE) is None
-    assert st(_angular(3.0), "charge_exchange", (12, 6), table=TABLE) is None
+    assert st(_angular(3.0), "neutron_total", (12, 6), table=TABLE) is None
     nat = st(_angular(3.0, natural_target=True), "elastic_diff_xs", (12, 6), table=TABLE)
     assert "natC(n)" in nat[1]  # a natural sample uses its element's row
     with pytest.raises(windows.MissingRow):
         st(_angular(3.0), "elastic_diff_xs", (14, 6), table=TABLE)
     from test_reason_hygiene import offending
 
-    assert offending(why) is None and offending(nat[1]) is None
+    assert offending(why) is None and offending(nat[1]) is None and offending(band["reason"]) is None
 
 
-def test_window_status_on_the_selection_precedence():
-    """excluded > check > use: an excluded record stays excluded with its reasons; a check is added to a used one."""
+def test_window_status_on_the_selection():
+    """Inside the clear part: excluded with the reason; inside the band: the status untouched and the mark added."""
     q = elm_evaluation.evaluate(_angular(3.0), "elastic_diff_xs", (12, 6), table=TABLE)
     (why,) = q["selection"]["reasons"]
     assert q["selection"]["default_use"] is False and "angular window" in why
     q = elm_evaluation.evaluate(_angular(14.0, "proton"), "elastic_ay", (12, 6), table=TABLE)
-    assert q["selection"]["check_reasons"] and "default_use" not in q["selection"]
+    assert q["selection"]["window_band"]["range_MeV"] == [10.24, 20.48] and "default_use" not in q["selection"]
     excl = _angular(14.0, "proton", selection={"default_use": False, "reasons": ["other"], "flags": []})
     q = elm_evaluation.evaluate(excl, "elastic_diff_xs", (12, 6), table=TABLE)
-    assert q["selection"] == {"default_use": False, "reasons": ["other"], "flags": []}
+    assert q["selection"]["default_use"] is False and q["selection"]["reasons"] == ["other"]
+    assert q["selection"]["window_band"]["range_MeV"] == [10.24, 20.48]
     excl = _angular(3.0, selection={"default_use": False, "reasons": ["other"], "flags": []})
     q = elm_evaluation.evaluate(excl, "elastic_diff_xs", (12, 6), table=TABLE)
     assert q["selection"]["reasons"][0] == "other" and len(q["selection"]["reasons"]) == 2
@@ -262,7 +266,8 @@ def _sector_records(root, sector):
 @pytest.mark.skipif(not windows.TABLE.exists(), reason="spec/windows.csv is not on this branch")
 @pytest.mark.parametrize("corpus", ["elm", "elm_light"])
 def test_window_status_in_data(corpus):
-    """Every angular record inside its window carries the status and the reason (excluded > check > use)."""
+    """Every angular record inside its window's clear part is excluded with the reason; inside its band it carries the
+    mark."""
     from nn_corpora import serialize
 
     root = spec.DATA_DIR / corpus
@@ -274,12 +279,11 @@ def test_window_status_in_data(corpus):
             if ws is None:
                 continue
             n += 1
-            status, why = ws
-            if status == "excluded":
-                assert cur["status"] == "excluded" and why in cur["reasons"], path
+            kind, what = ws
+            if kind == "excluded":
+                assert cur["status"] == "excluded" and what in cur["reasons"], path
             else:
-                assert cur["status"] != "use", path
-                assert cur["status"] == "excluded" or why in cur["reasons"], path
+                assert cur.get("window_band") == what, path
     assert n > 0
 
 

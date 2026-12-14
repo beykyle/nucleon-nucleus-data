@@ -171,7 +171,8 @@ exclusions: their reasons are in the `curation` block (docs/RECORD_SCHEMA.md).
 Metadata that describe the data without changing a number: `composition` and `natural_target`, the target
 relabelling of natural samples, `normalization_components`, `regions`, `selection` and `default_use_e_range_MeV`,
 `core`, the `curation` block (status, flags, reasons), `out_of_domain`, `summed_excitation_max_MeV`,
-`value_frame_unresolved`, `notes`. The curation status set by an energy window (`excluded`, `check`) is one of them.
+`value_frame_unresolved`, `notes`. The curation status set by an energy window (`excluded`) and the band marks
+(`curation.window_band`, `selection.band_e_range_MeV`) are among them.
 They are documented in docs/RECORD_SCHEMA.md; their methods in docs/METHODS.md.
 
 ## Reason style

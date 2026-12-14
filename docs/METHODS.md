@@ -327,8 +327,8 @@ Sets are left out at these stages:
   sets in the isolated-resonance region of 208Pb that disagree with an energy-averaged model by factors of 1.5–2.7.
 
 Records kept but not used by default are records, not exclusions: they stay in the corpus with
-curation status "excluded" (or "check") and the reasons (e.g. angular data inside their system's window; unknown sample composition; sets
-set aside after comparison with other data).
+curation status "excluded" and the reasons (e.g. angular data inside their system's window; unknown sample
+composition; sets set aside after comparison with other data).
 
 ## The ELM relative error floor
 
@@ -437,16 +437,20 @@ incident lab energy, each a list of bands lo <= E < hi:
 
 - **W_ang**, the angular window: elastic dσ/dΩ (and its `_direct` copy) and elastic A_y records, neutrons and
   protons, whose incident energy lies in it are kept with curation status "excluded" and the reason (A_y follows
-  dσ/dΩ);
+  dσ/dΩ); the (p,n) to the isobaric analogue state (`charge_exchange`) follows the target's proton row (14C(p,n) at
+  7.2 and 8.8 MeV, for instance, lies in the window of 14C(p));
 - **W_int**, the integral window: σ_tot and σ_R points in it are not used. For a neutron row W_int lies inside W_ang
   (the angle-integrated cross section averages more structure than the angular data); for a proton row the two are
   the same.
 
-A window may end in a **check band**: the part between the window's firm edge and its top, where the evidence for the
-edge is marginal. Angular records inside W_ang's check band get curation status "check"; integral points inside
-W_int's check band are written and marked (`selection.check_e_range_MeV`), and a record with no default-use point
-outside the band gets status "check". The check group is for checking a calibration, not for training. Status
-precedence: excluded > check > use.
+A window may end in a **band** (the `W_ang_check`, `W_int_check` columns): the part between the edge of clear
+structure (the window's firm edge) and the outer edge of possible structure (its top), where the evidence for the
+edge is marginal. The records state what the data are and leave the use to the calibration: data inside the clear
+part of a window are excluded with the window's reason; data inside the band keep status "use" and are marked.
+An angular record in the band carries `curation.window_band` (the window `ang`, `range_MeV`, `reason`,
+`evidence`); an integral record with points in the band carries `selection.band_e_range_MeV`, and those points are
+written and in its default-use range. A calibration reads the marks and decides, per run, whether it trains on the
+band, checks with it or holds it out.
 
 Each row gives its `source` (`data`: the averaged data; `model`: the level spacing or the evaluated resolved range;
 `default`: the light-proton or no-window default; `data end`: the data stop there) and its evidence, an anchor in
@@ -454,19 +458,19 @@ Each row gives its `source` (`data`: the averaged data; `model`: the level spaci
 compound-elastic support). The reason of every exclusion is the row's reason with that anchor. A record measured on a
 natural sample and written as its dominant isotope uses the natural element's row. There is no computed fallback: a
 build stops at a system with data and no row (`windows.MissingRow`), and the table is checked when it is read
-(edges ascending and non-overlapping; neutron W_int inside W_ang; proton W_int equal to W_ang with the same check
-band; each check band inside a band of its window, ending at that band's top; a source, an evidence anchor and a
-reason on every row).
+(edges ascending and non-overlapping; neutron W_int inside W_ang; proton W_int equal to W_ang with the same band;
+each band inside a band of its window, ending at that band's top; a source, an evidence anchor and a reason on
+every row).
 
 What is written of the integral points:
 
 - nothing below 10 keV for any system (`E_FLOOR_MEV`): thermal and solid-state data (Bragg edges, chemical binding)
   are not optical-model observables;
-- a W_int band starting at the floor: written from the write cut, used by default from the band's top
-  (`selection.default_use_e_range_MeV`); the write cut is the row's `write_from_MeV` on the guard rows (systems
-  without a usable low-energy average: written from where the averaging interval is still an energy average, I <=
-  0.3 E), else max(floor, firm edge / 2), one factor-2 bin below the firm edge (the check band's lower edge, else the
-  window's top), so that a refresh of the table can move an edge down (a `window` step);
+- a W_int band starting at the floor: written from the write cut, used by default from its firm edge
+  (`selection.default_use_e_range_MeV`; the points in its band are used and marked); the write cut is the row's
+  `write_from_MeV` on the guard rows (systems without a usable low-energy average: written from where the averaging
+  interval is still an energy average, I <= 0.3 E), else max(floor, firm edge / 2), one factor-2 bin below the firm
+  edge (the band's lower edge, else the window's top), so that a refresh of the table can move an edge down (a `window` step);
 - a W_int band starting above the floor (12C: resonances from 2.0 MeV; smooth potential scattering below is used):
   its firm part is not written (`drop`, kind `band`).
 
@@ -480,17 +484,18 @@ system's windows with the one reason, `write_from_MeV`, and for σ_tot `smooth_m
 Not a step: a library for the review figures and the B2 fold. Code:
 [src/nn_corpora/averaging.py](../src/nn_corpora/averaging.py).
 
-The width is I(E) = max(f E, k D(E)) with f = 0.05, k = 5 and D the mean spacing of the compound resonances (TALYS
-level densities normalised to RIPL-3 D0, `external/resonance_limits.csv`, written by `scripts/make_resonance_limits.py`
-with the top of the ENDF/B-VIII.1 resolved-resonance range of each isotope). The average at E_j takes the points of one data set (sets are never mixed:
-resolution and normalisation differ) in [E_j - 3I, E_j + 3I), weighted by the energy interval each point represents
-over a Lorentzian of half-width I, on a grid spaced 2I whose windows lie inside the set. A set is split at its
-system's window edges first (`averaging.averages(..., edges=)`, `windows.Windows.edges`), so no average crosses an
-edge. The fluctuation of the averages about a leave-one-out reference, per factor-2 energy bin, is the evidence for
-the window edges. The reference must be two-sided, with points spanning at least I(E) on each side of the average
-(`averaging.MIN_REF_SPAN`): the first and last average of a set, whose window starts or ends at the data's edge, are
-left out of the fluctuation estimate rather than referenced to a few edge points; neighbouring averages overlap, so an envelope taken from their scatter as if independent
-understates the spread somewhat.
+The width is I(E) = max(f E, k D(E)) with f = 0.05, k = 5 and D the mean spacing of the compound resonances (TALYS level
+densities normalised to RIPL-3 D0, `external/resonance_limits.csv`, written by `scripts/make_resonance_limits.py` with
+the top of the ENDF/B-VIII.1 resolved-resonance range of each isotope). The average at E_j takes the points of one data
+set (sets are never mixed: resolution and normalisation differ) in [E_j - 3I, E_j + 3I), weighted by the energy interval
+each point represents over a Lorentzian of half-width I, on a grid spaced 2I whose windows lie inside the set. A set is
+split at its system's window and band edges first, both data edges (`averaging.averages(..., edges=)`,
+`windows.Windows.edges`), so no average crosses an edge. The fluctuation of the averages about a leave-one-out
+reference, per factor-2 energy bin, is the evidence for the window edges. The reference must be two-sided, with points
+spanning at least I(E) on each side of the average (`averaging.MIN_REF_SPAN`): the first and last average of a set,
+whose window starts or ends at the data's edge, are left out of the fluctuation estimate rather than referenced to a few
+edge points; neighbouring averages overlap, so an envelope taken from their scatter as if independent understates the
+spread somewhat.
 
 ## Pointer averages and merges
 

@@ -2,24 +2,29 @@
 
 Two windows per system, in incident lab energy (MeV), each a list of bands ``lo <= E < hi``:
 
-- ``W_ang``: angular records (``elastic_diff_xs``, its ``_direct`` copy and ``elastic_ay``; neutrons and protons)
-  whose energy lies in it are not used (curation status ``"excluded"``), those in ``W_ang_check`` are a check group
-  (status ``"check"``; ``elm_evaluation.window_status``);
-- ``W_int``: points of the angle-integrated sectors (``neutron_total``, ``proton_reaction``) in it are not used, those
-  in ``W_int_check`` are written and marked (``selection.check_e_range_MeV``; ``integral_curate._window``,
-  ``apply_selection``). Where the energy average of the data cannot reduce the resonance structure to the model's
-  level, the energy-averaged optical model and compound elastic do not describe the data.
+- ``W_ang``: angular records (``elastic_diff_xs``, its ``_direct`` copy and ``elastic_ay``, neutrons and protons;
+  ``charge_exchange``, the (p,n) to the isobaric analogue state, with the target's proton row) whose energy lies in
+  it are not used (curation status ``"excluded"``); those in its band ``W_ang_check`` keep status ``"use"`` and are
+  marked (``curation.window_band``; ``elm_evaluation.window_status``);
+- ``W_int``: points of the angle-integrated sectors (``neutron_total``, ``proton_reaction``) in it are not used; those
+  in its band ``W_int_check`` are written, used by default and marked (``selection.band_e_range_MeV``;
+  ``integral_curate._integral_window``, ``apply_selection``). Where the energy average of the data cannot reduce the
+  resonance structure to the model's level, the energy-averaged optical model and compound elastic do not describe
+  the data.
 
-A check band lies inside a band of its window and ends at that band's top edge; below it (the band's "firm" part) the
-data are not used. For a neutron row ``W_int`` lies inside ``W_ang``; for a proton row the two are the same (with the
-same check band). Evidence for every row: ``evidence/windows.md`` (the ``evidence`` column's anchor).
+The ``*_check`` columns hold the band between the edge of clear structure and the outer edge of possible structure:
+a band lies inside a band of its window and ends at that band's top edge. Below it (the band's "firm" part, the
+clear structure) the data are not used; in it the data are what they are, marked, and a calibration decides whether
+it trains on them, checks with them or holds them out. For a neutron row ``W_int`` lies inside ``W_ang``; for a
+proton row the two are the same (with the same band). Evidence for every row: ``evidence/windows.md`` (the
+``evidence`` column's anchor).
 
 What the integral curation writes (``Windows.write_from``, ``use_from``, ``drop_bands``):
 
 - a ``W_int`` band starting at the floor: written from ``write_from_MeV`` where the row gives it (the guard rows: no
   usable low-energy average, written from where the averaging interval is still an energy average), else from
   max(floor, firm edge / 2), one factor-2 bin below its firm edge, so a refresh of the table can move the edge down;
-  used by default from the band's top (``selection.default_use_e_range_MeV``);
+  used by default from its firm edge (``selection.default_use_e_range_MeV``), the band above it marked;
 - a band starting above the floor (12C): its firm part is not written (``Drop`` kind ``band``);
 - below the floor (``decisions.E_FLOOR_MEV``, 10 keV) nothing is written for any system.
 
@@ -57,8 +62,9 @@ COLUMNS = ("corpus", "target", "projectile", "W_ang", "W_int", "W_ang_check", "W
 SOURCES = ("data", "model", "default", "data end")
 EVIDENCE = "evidence/windows.md#"
 PROJECTILES = {"n": "neutron", "p": "proton"}
-#: angular sectors the angular window applies to (A_y follows dsigma/dOmega)
-ANGULAR_SECTORS = ("elastic_diff_xs", "elastic_diff_xs_direct", "elastic_ay")
+#: angular sectors the angular window applies to (A_y follows dsigma/dOmega; the (p,n) to the isobaric analogue state
+#: uses the target's proton row)
+ANGULAR_SECTORS = ("elastic_diff_xs", "elastic_diff_xs_direct", "elastic_ay", "charge_exchange")
 #: angle-integrated sectors the integral window applies to (proton_reaction_direct: a copy of proton_reaction)
 INTEGRAL_SECTORS = ("neutron_total", "proton_reaction")
 
@@ -118,17 +124,19 @@ class Windows:
         sym, A = self.target.split("_")
         return f"{'nat' if A == '0' else A}{sym}({self.projectile})"
 
-    def angular_status(self, energy: float) -> str | None:
-        """``"check"`` inside ``W_ang_check``, ``"excluded"`` inside the rest of ``W_ang``, else None."""
-        if in_bands(energy, self.ang_check):
-            return "check"
-        if in_bands(energy, self.ang):
-            return "excluded"
+    def angular_status(self, energy: float) -> tuple[str, Band] | None:
+        """(``"band"``, the band) inside ``W_ang_check``, (``"excluded"``, the window band) inside the rest of
+        ``W_ang``, else None."""
+        for kind, bands in (("band", self.ang_check), ("excluded", self.ang)):
+            hit = next((b for b in bands if in_bands(energy, (b,))), None)
+            if hit is not None:
+                return kind, hit
         return None
 
     @staticmethod
     def firm_edge(band: Band, checks) -> float:
-        """Where the band's check part starts (its top if it has none): below it the data are not used."""
+        """Where the window band's ``*_check`` band starts (its top if it has none): below it the data are not
+        used."""
         return next((lo for lo, hi in checks if band[0] <= lo < band[1]), band[1])
 
     @property
@@ -149,9 +157,10 @@ class Windows:
 
     @property
     def use_from(self) -> float | None:
-        """The default-use start of the integral points (the top of a floor-anchored ``W_int`` band), or None."""
+        """The default-use start of the integral points (the firm edge of a floor-anchored ``W_int`` band), or
+        None."""
         band = self._floor_band
-        return None if band is None else band[1]
+        return None if band is None else self.firm_edge(band, self.int_check)
 
     @property
     def drop_bands(self) -> tuple[Band, ...]:
@@ -163,7 +172,8 @@ class Windows:
                      if lo > D.E_FLOOR_MEV and self.firm_edge((lo, hi), self.int_check) > lo)
 
     def edges(self) -> list[float]:
-        """Sorted edges of ``W_int`` and ``W_int_check`` above the floor: no energy average crosses one
+        """Sorted edges of ``W_int`` and its band ``W_int_check`` above the floor (data edges): no energy average
+        crosses one
         (``averaging.averages``)."""
         return sorted({e for band in self.int_ + self.int_check for e in band if e > D.E_FLOOR_MEV})
 
@@ -237,7 +247,7 @@ def _check(w: Windows, where: str) -> None:
         raise TableError(f"{where}: W_int {fmt(w.int_)} not inside W_ang {fmt(w.ang)}")
     if w.projectile == "p" and (w.int_ != w.ang or w.int_check != w.ang_check):
         raise TableError(f"{where}: a proton row needs W_int == W_ang and W_int_check == W_ang_check")
-    for lo, hi in w.int_:  # a check band inside a band above the floor would leave a gap the record cannot carry
+    for lo, hi in w.int_:  # a W_int_check band inside a band above the floor: a gap the record cannot carry
         if lo > D.E_FLOOR_MEV and any(lo <= c < hi for c, _ in w.int_check):
             raise TableError(f"{where}: W_int_check inside a band above the floor ({lo:g}-{hi:g}) is not supported")
     if w.write_from_MeV is not None:

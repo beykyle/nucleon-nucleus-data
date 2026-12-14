@@ -1,5 +1,5 @@
 """The integral window (nn_corpora.integral_curate with nn_corpora.windows) on mock sets and a fixture table: the
-write cut, bands not written, the default-use start, the check band and the check status, the refresh switch."""
+write cut, bands not written, the default-use start, the band's mark, the refresh switch."""
 from pathlib import Path
 
 import numpy as np
@@ -61,27 +61,25 @@ def test_every_point_cut_leaves_the_set_out():
     assert not r.records and "every point inside 2-10.24 MeV" in r.dropped[0]
 
 
-def test_check_band_marked_and_check_status():
-    """16O(n): W_int floor-12.2 with check 10.24-12.2: written from 5.12, used from 12.2; a record with points only in
-    the check band (and below) is status check, one with used points above it stays in use."""
+def test_band_points_used_and_marked():
+    """16O(n): W_int floor-12.2 with band 10.24-12.2: written from 5.12, used from 10.24 (the band's points are used);
+    a record with points in the band carries it, the status stays use."""
     (rec,) = _curate(_set((16, 8), [4.0, 6.0, 10.5, 11.0])).records
     p = rec.payload
     assert p["data"]["x"] == [6.0, 10.5, 11.0] and p["regions"]["write_from_MeV"] == pytest.approx(5.12)
-    assert p["selection"]["check_e_range_MeV"] == [10.24, 12.2] and p["selection"]["check_reasons"]
+    assert p["selection"]["default_use_e_range_MeV"][0] == 10.24 and p["selection"]["default_use"] is True
+    assert p["selection"]["band_e_range_MeV"] == [10.24, 12.2]
     p["curation"] = annotate.block(p, "neutron_total", (16, 8), "elm_light")
-    assert p["curation"]["status"] == "check" and "check band 10.24-12.2 MeV" in p["curation"]["reasons"][0]
-    assert annotate.check_points(p).tolist() == [False, True, True]
-    (rec,) = _curate(_set((16, 8), [10.5, 13.0])).records
-    assert rec.payload["selection"]["check_e_range_MeV"] == [10.24, 12.2]
-    assert "check_reasons" not in rec.payload["selection"]
-    assert annotate.block(rec.payload, "neutron_total", (16, 8), "elm_light")["status"] == "use"
+    assert p["curation"]["status"] == "use"
+    (rec,) = _curate(_set((16, 8), [6.0, 13.0])).records
+    assert "band_e_range_MeV" not in rec.payload["selection"]
 
 
 def test_proton_reaction_window():
     (rec,) = _curate(_set((12, 6), [3.0, 6.0, 15.0, 30.0], sector="proton_reaction")).records
     p = rec.payload
-    assert p["data"]["x"] == [6.0, 15.0, 30.0] and p["selection"]["default_use_e_range_MeV"][0] == 20.48
-    assert p["selection"]["check_e_range_MeV"] == [10.24, 20.48] and "check_reasons" not in p["selection"]
+    assert p["data"]["x"] == [6.0, 15.0, 30.0] and p["selection"]["default_use_e_range_MeV"][0] == 10.24
+    assert p["selection"]["band_e_range_MeV"] == [10.24, 20.48]
     assert "smooth_min_MeV" not in p["regions"]
 
 

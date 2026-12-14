@@ -4,14 +4,16 @@ nnd does not assign a train / hold-out role. Each record of ``spec.ELM_CORPORA``
 what a calibration needs to make any split itself (docs/RECORD_SCHEMA.md):
 
 ``curation.status``
-    ``"use"``, ``"check"`` or ``"excluded"``, with precedence excluded > check > use; ``curation.reasons`` lists why
-    a record is excluded or in the check group (empty when used). It is set from the curation's selection
-    (``selection.default_use``, True / False: angle-integrated sectors, the elm_light lab-frame exclusions and the
-    window exclusions; ``selection.check_reasons``: the window check bands, ``elm_evaluation.window_status`` and
-    ``integral_curate.apply_selection``); records without one are used. Schema v2: the written ``selection`` block
-    keeps only what ``curation`` does not hold (``SELECTION_KEPT``): a used record's energy range
-    (``default_use_e_range_MeV``) and remarks (``reasons``), the integral check-band range (``check_e_range_MeV``),
-    and the evaluation-set memberships; a record whose curation is already set keeps it.
+    ``"use"`` or ``"excluded"``; ``curation.reasons`` lists why a record is excluded (empty when used). It is set
+    from the curation's selection (``selection.default_use``, True / False: angle-integrated sectors, the elm_light
+    lab-frame exclusions and the angular windows); records without one are used. Schema v2: the written
+    ``selection`` block keeps only what ``curation`` does not hold (``SELECTION_KEPT``): a used record's energy range
+    (``default_use_e_range_MeV``) and remarks (``reasons``), the points in its integral window's band
+    (``band_e_range_MeV``), and the evaluation-set memberships; a record whose curation is already set keeps it.
+``curation.window_band``
+    Only on an angular record inside the band of its angular window (``elm_evaluation.window_status``): the window
+    (``"ang"``), the band (``range_MeV``), ``reason`` and ``evidence``. The record keeps status ``"use"``; a
+    calibration decides whether it trains on it, checks with it or holds it out.
 ``curation.core``, ``curation.core_reason``
     ``decisions.CORE`` (criteria ``decisions.CORE_CRITERIA``): accurate, precise and/or uniquely covering.
 ``curation.group``
@@ -39,10 +41,8 @@ Z_TIERS = (("12C", 6, 6), ("light", 1, 19), ("Ca", 20, 20), ("Ni-Sr", 21, 39), (
 #: lab energy bands (MeV); for inverse kinematics the equal-velocity proton energy (the record's x)
 E_BANDS = ((0.0, 10.0), (10.0, 30.0), (30.0, 80.0), (80.0, 1e9))
 VERSION = 2  # review G: group = entry; never core in elm_test
-STATUSES = ("use", "check", "excluded")
-#: selection keys written (schema v2); default_use, flags, check_reasons and an excluded record's reasons are in
-#: ``curation``
-SELECTION_KEPT = ("default_use_e_range_MeV", "check_e_range_MeV", "evaluation_sets")
+#: selection keys written (schema v2); default_use, flags and an excluded record's reasons are in ``curation``
+SELECTION_KEPT = ("default_use_e_range_MeV", "band_e_range_MeV", "evaluation_sets")
 
 
 def a_tier(A: int, Z: int) -> str:
@@ -80,18 +80,17 @@ def block(p: dict, sector: str, target: tuple[int, int], corpus: str | None = No
 
     sel, prev = p.get("selection"), p.get("curation")
     extra = D.extra_flags(p["EXFORAccessionNumber"], target, corpus)  # Kyle 12-11: rotor_R42, Dicello
-    if sel and ("default_use" in sel or "check_reasons" in sel):  # fresh from the curation or the evaluation
-        use, reasons, sel_flags = sel.get("default_use", True), sel.get("reasons") or [], list(sel.get("flags") or [])
-        checks = list(sel.get("check_reasons") or [])
+    band = (sel or {}).get("window_band")  # fresh from the evaluation
+    if sel and "default_use" in sel:  # fresh from the curation
+        use, reasons, sel_flags = sel["default_use"], sel.get("reasons") or [], list(sel.get("flags") or [])
     elif prev:  # written already (schema v2 keeps the selection's status and flags only here)
-        use, reasons = prev["status"] != "excluded", prev["reasons"]
-        checks = list(prev["reasons"]) if prev["status"] == "check" else []
+        use, reasons = prev["status"] == "use", prev["reasons"]
         sel_flags = [f for f in prev["flags"] if not f.startswith("value_frame_unresolved: ") and f not in extra]
+        band = band or prev.get("window_band")
     else:
-        use, reasons, sel_flags, checks = True, [], [], []
+        use, reasons, sel_flags = True, [], []
     if use not in (True, False):
         raise ValueError(f"{p['EXFORAccessionNumber']}: selection.default_use {use!r} (only True / False exist)")
-    status = "excluded" if not use else "check" if checks else "use"
     counts: dict[str, int] = {}
     for e in energies(p):
         b = e_band(e)
@@ -103,16 +102,19 @@ def block(p: dict, sector: str, target: tuple[int, int], corpus: str | None = No
     if p.get("value_frame_unresolved"):
         flags.append(f"value_frame_unresolved: {p['value_frame_unresolved']}")
     flags += sel_flags + extra
-    return {
+    out = {
         "version": VERSION,
-        "status": status,
-        "reasons": {"use": [], "check": checks, "excluded": list(reasons or ["not stated"])}[status],
+        "status": "use" if use else "excluded",
+        "reasons": [] if use else list(reasons or ["not stated"]),
         "core": core is not None, "core_reason": core,
         "group": group_of(p),
         "stratum": {"sector": sector.removesuffix("_direct"), "a_tier": a_tier(*target),
                     "energy_bands": bands, "energy_band_majority": max(bands, key=bands.get) if bands else None},
         "flags": flags,
     }
+    if band:
+        out["window_band"] = band
+    return out
 
 
 def apply(records, corpus: str, sector: str) -> None:
@@ -144,29 +146,18 @@ def slim_selection(p: dict) -> None:
 
 
 def default_use(p: dict) -> bool:
-    """Whether a record is used by default: ``curation.status == "use"`` (schema v2; a check record is not), else
-    ``selection.default_use`` (v1 and records not yet annotated), else True."""
+    """Whether a record is used by default: ``curation.status`` (schema v2), else ``selection.default_use`` (v1 and
+    records not yet annotated), else True."""
     if "curation" in p:
         return p["curation"]["status"] == "use"
     return (p.get("selection") or {}).get("default_use", True) is True
 
 
 def excluded_reasons(p: dict) -> list[str]:
-    """Why a record is not used by default, excluded or in the check group (``curation.reasons``; v1 and unannotated:
-    ``selection.reasons``)."""
+    """Why a record is not used by default (``curation.reasons``; v1 and unannotated: ``selection.reasons``)."""
     if default_use(p):
         return []
     return list(p["curation"]["reasons"] if "curation" in p else (p.get("selection") or {}).get("reasons") or [])
-
-
-def check_points(p: dict) -> np.ndarray:
-    """Which points of an integral record lie in its check band (``selection.check_e_range_MeV``, lo <= x < hi):
-    written, not for training, a check group with the records of status "check"."""
-    x = np.asarray(p["data"]["x"], float)
-    rng = (p.get("selection") or {}).get("check_e_range_MeV")
-    if not rng:
-        return np.zeros(x.size, bool)
-    return (x >= rng[0]) & (x < rng[1])
 
 
 def selection(p: dict) -> dict:

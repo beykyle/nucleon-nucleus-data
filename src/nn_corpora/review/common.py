@@ -155,7 +155,7 @@ def set_label(rec: dict) -> str:
 
 
 def status(rec: dict) -> str:
-    """The curation status ("use", "check" or "excluded"), or "out-of-domain" for a record of elm_test."""
+    """"use", "excluded" or "out-of-domain"."""
     if rec.get("out_of_domain"):
         return "out-of-domain"
     return (rec.get("curation") or {}).get("status", "use")
@@ -170,13 +170,13 @@ def status_reasons(rec: dict) -> list[str]:
 
 
 def is_open(rec: dict) -> bool:
-    """Drawn with open markers: excluded, check group or out of domain (any status but "use")."""
+    """Drawn with open markers: excluded or out of domain."""
     return status(rec) != "use"
 
 
 def window_edges(rec: dict) -> list[float]:
     """The edges no energy average of an integral record may cross (``averaging.averages(..., edges=)``): its
-    system's integral window and check band (``regions.windows``), above the floor (``windows.Windows.edges``)."""
+    system's integral window and its band (``regions.windows``), above the floor (``windows.Windows.edges``)."""
     from .. import decisions as D
 
     win = (rec.get("regions") or {}).get("windows") or {}

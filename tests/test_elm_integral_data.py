@@ -263,7 +263,7 @@ def test_kyle_1210_late_decisions_in_the_written_data():
 
 def test_integral_records_carry_their_windows():
     """Every neutron_total and proton_reaction record of the ELM family carries its system's windows (final, one
-    reason, no history) and nothing below its write cut; points of an integral check band are marked."""
+    reason, no history) and nothing below its write cut; a record with points in its integral window's band carries it."""
     n = 0
     for p, r in records(("neutron_total", "proton_reaction")):
         reg = r["regions"]
@@ -274,8 +274,12 @@ def test_integral_records_carry_their_windows():
         for lo, hi in reg["windows"]["int"]:
             if lo > D.E_FLOOR_MEV and not reg["windows"]["int_check"]:
                 assert not ((x >= lo) & (x < hi)).any(), (p, r["EXFORAccessionNumber"])  # a band is not written
-        if annotate.check_points(r).any():
-            assert r["selection"]["check_e_range_MeV"] in reg["windows"]["int_check"]
+        inb = np.zeros(x.size, bool)
+        for lo, hi in reg["windows"]["int_check"]:
+            inb |= (x >= lo) & (x < hi)
+        band = (r.get("selection") or {}).get("band_e_range_MeV")
+        assert bool(inb.any()) == (band is not None), (p, r["EXFORAccessionNumber"])  # band points marked
+        assert band is None or band in reg["windows"]["int_check"]
         n += 1
     assert n > 100
 
