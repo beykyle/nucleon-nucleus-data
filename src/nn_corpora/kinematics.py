@@ -130,8 +130,8 @@ def rutherford_xs_b_per_sr(angles_cm_deg: np.ndarray, kin: ChannelKinematics) ->
 
 
 # ---------------------------------------------------------------------------
-# Lab <-> CM frame transformation of a two-body reaction a + b -> c + d, and the solid-angle Jacobian
-# (stage-4 lab-frame fix, 12-10). Relativistic two-body kinematics with the same nuclear masses as above: the CM
+# Lab <-> CM frame transformation of a two-body reaction a + b -> c + d, and the solid-angle Jacobian.
+# Relativistic two-body kinematics with the same nuclear masses as above: the CM
 # momentum of the incoming channel equals ``semi_relativistic_kinematics(...).k * HBARC`` (Ingemarsson's k is the
 # exact CM momentum), so the angles and the Jacobian are consistent with the CM energies and wavenumbers the models
 # use. In the nonrelativistic limit gamma -> 1 and rho -> sqrt(m_a m_c / (m_b m_d) E_cm / (E_cm + Q)) (m_a / m_b for
@@ -214,7 +214,7 @@ def dOmega_lab_dOmega_cm(angles_cm_deg, ft: FrameTransform) -> np.ndarray:
 
 
 # ---------------------------------------------------------------------------------------------------------------------
-# Frame of the values of a differential measurement (stage-4 lab-frame fix, Kyle 12-10).
+# Frame of the values of a differential measurement.
 #
 # EXFOR codes the frame of the values (``DATA`` lab, ``DATA-CM`` centre of mass) separately from the frame of the angles
 # (``ANG`` / ``ANG-CM``); exfor_tools records the value coding on each measurement (``y_frame``, ``y_label``: branch
@@ -232,9 +232,8 @@ def dOmega_lab_dOmega_cm(angles_cm_deg, ft: FrameTransform) -> np.ndarray:
 #   (``AMBIGUOUS_DATA_WITH_CM_ANGLES``), i.e. a compiler's omission of "-CM" is assumed, unless ``VALUE_FRAME`` says
 #   otherwise; such records carry a provenance note. ``DATA-CM`` with lab angles follows the coding (CM values, angles
 #   converted).
-# (formerly nn_corpora.frames, folded in 12-12)
 
-#: paper / entry-text check of the inconsistent codings (12-10): one row per subentry, value_frame and angle_frame
+#: paper / entry-text check of the inconsistent codings: one row per subentry, value_frame and angle_frame
 #: CM | LAB | unresolved, confidence, verbatim evidence and source (evidence/frame_verdicts.tsv)
 VERDICTS = "evidence/frame_verdicts.tsv"
 
@@ -250,7 +249,7 @@ def _verdicts() -> dict[str, dict]:
 
 #: subentry -> (frame of the values "LAB" | "CM", source): every resolved verdict of the check (none came out LAB)
 VALUE_FRAME: dict[str, tuple[str, str]] = {
-    sub: (r["value_frame"], f"{r['source']} ({r['confidence']} confidence; {VERDICTS})")
+    sub: (r["value_frame"], f"{r['source']} ({r['confidence']} confidence)")
     for sub, r in _verdicts().items() if r["value_frame"] in ("CM", "LAB")}
 
 #: subentry -> (frame of the angles, source) where the check found the angle coding wrong with high confidence:
@@ -279,7 +278,7 @@ def unresolved_reason(subentry: str, why: str) -> str:
     base = f"value frame unresolved, taken as {AMBIGUOUS_DATA_WITH_CM_ANGLES}: {why}"
     if v is None:
         return base + " (no paper / entry-text verdict)"
-    return base + f"; check ({VERDICTS}): {v['confidence']} confidence, {v['evidence']} [{v['source']}]"
+    return base + f"; paper / entry-text check: {v['confidence']} confidence, {v['evidence']} [{v['source']}]"
 
 
 def value_frame(measurement) -> tuple[str, str]:
@@ -306,5 +305,5 @@ def value_frame(measurement) -> tuple[str, str]:
     if measurement.x_units == "CM-degrees":
         return AMBIGUOUS_DATA_WITH_CM_ANGLES, (
             f"EXFOR codes the values {measurement.y_label} (lab) but the angles CM: taken as "
-            f"{AMBIGUOUS_DATA_WITH_CM_ANGLES} (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES)")
+            f"{AMBIGUOUS_DATA_WITH_CM_ANGLES} (inconsistent coding: a compiler's omission of '-CM' is assumed)")
     return "LAB", f"EXFOR {measurement.y_label} with lab angles"

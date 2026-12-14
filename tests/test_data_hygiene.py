@@ -106,3 +106,21 @@ def test_data_texts_stand_on_their_own():
             bad.setdefault((kind, hit), (f"{f} {where}", text))
     lines = [f"[{k}] {h}: {w}: {t[:160]}" for (k, h), (w, t) in sorted(bad.items())]
     assert not bad, f"{len(bad)} distinct offending strings in data/:\n" + "\n".join(lines[:80])
+
+
+class _LabCodedCM:
+    """A measurement coded DATA (lab values) with CM angles and no paper verdict: the ambiguous case."""
+    quantity, y_frame, y_label, x_units, subentry = "dXS/dA", "LAB", "DATA", "CM-degrees", "Z9999002"
+
+
+def test_frame_texts_written_at_source_are_clean():
+    """The frame texts kinematics writes into records (notes, value_frame_unresolved, flags) cite no code name, file
+    or date (the paper file names in the verdict table's source column are fixed in that table)."""
+    from nn_corpora import kinematics as kin
+
+    frame, why = kin.value_frame(_LabCodedCM())
+    texts = [why, kin.unresolved_reason("Z9999002", why), kin.unresolved_reason("10263004", why),
+             kin.VALUE_FRAME["10263004"][1]]
+    assert frame == "CM"
+    for t in texts:
+        assert not offences(t), (t, offences(t))
