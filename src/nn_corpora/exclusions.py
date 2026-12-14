@@ -11,11 +11,11 @@ The builders record each exclusion as they make it (``exclude``, ``exclude_measu
 count what they read and what they merged into another record (``count``); ``serialize.write_sector`` writes a
 sector's entries with its records (``flush``). Per corpus-sector the file states
 
-    read = written + excluded + combined + routed_out - routed_in
+    read = written + excluded + combined
 
-where ``combined`` counts data sets merged into another record (pointers of one measurement), and ``routed_out`` /
-``routed_in`` data sets one build reads for another corpus (the out-of-domain routing to elm_test);
-``tests/test_exclusions.py`` checks it against the records on disk.
+where ``combined`` counts data sets merged into another record (pointers of one measurement);
+``tests/test_exclusions.py`` checks it against the records on disk. A data set one build reads for another corpus
+(the out-of-domain routing to elm_test) is left to that corpus's build (``scoped``).
 
 Kept-but-excluded records (curation status "excluded") are records, not exclusions: they stay in the corpus with
 their reasons in the ``curation`` block.
@@ -29,9 +29,9 @@ from pathlib import Path
 
 from .chain import Chain, Exclude
 
-#: (corpus, sector) -> {"read", "combined", "routed_out", "routed_in", "excluded": [entry, ...]}
+#: (corpus, sector) -> {"read", "combined", "excluded": [entry, ...]}
 LEDGER: dict[tuple[str, str], dict] = {}
-COUNTS = ("read", "combined", "routed_out", "routed_in")
+COUNTS = ("read", "combined")
 FILENAME = "excluded.json"
 
 
@@ -40,7 +40,7 @@ def _sector(corpus: str, sector: str) -> dict:
 
 
 def count(corpus: str, sector: str, **n: int) -> None:
-    """Add to the counts of a corpus-sector (``read``, ``combined``, ``routed_out``, ``routed_in``)."""
+    """Add to the counts of a corpus-sector (``read``, ``combined``)."""
     s = _sector(corpus, sector)
     for k, v in n.items():
         if k not in COUNTS:
@@ -101,10 +101,12 @@ def _target_label(target) -> str | None:
 
 
 def measurement_identity(m, target=None, projectile: str | None = None) -> dict:
-    """Identity of an ``exfor_tools`` measurement (data set)."""
+    """Identity of an ``exfor_tools`` measurement (data set), with its EXFOR pointer where the measurement carries one
+    (the data sets of a multi-pointer subentry are told apart by it)."""
     sub = str(getattr(m, "subentry", "") or "")
     energy = getattr(m, "Einc", None)
-    return {"subentry": sub, "entry": sub[:5] or None, "target": _target_label(target),
+    pointer = str(getattr(m, "pointer", "") or "").strip()
+    return {"subentry": sub, "entry": sub[:5] or None, "pointer": pointer or None, "target": _target_label(target),
             "projectile": projectile, "quantity": getattr(m, "quantity", None),
             "energy": None if energy is None else round(float(energy), 10),
             "ex_energy": getattr(m, "Ex", None) if getattr(m, "Ex", None) not in (0, 0.0) else None}
@@ -149,13 +151,17 @@ def load(corpus: str, data_dir: Path) -> dict:
 def group(entries: list[dict]) -> list[dict]:
     """Entries that differ only in the incident energy (the angular distributions of one EXFOR data set at many
     energies, left out by one rule with one reason) as one entry: ``energies`` (sorted) and ``count`` in place of
-    ``energy``, and the read step without its ``E``. A single entry is kept as it is."""
+    ``energy``, and the read step without its ``E``. A single entry is kept as it is. Two identical entries are one
+    data set left out twice: an error (``ValueError``), never silently one."""
     groups: dict[str, list[dict]] = {}
     for e in entries:
         ch = e["chain"]
         args = (ch[0].get("args") or {}) if ch and ch[0].get("op") == "read" else {}
         if "energy" not in e or "E" not in args or e.get("count"):
-            groups[json.dumps(e, sort_keys=True)] = [e]
+            key = json.dumps(e, sort_keys=True)
+            if key in groups:
+                raise ValueError(f"data set left out twice: {key[:300]}")
+            groups[key] = [e]
             continue
         head = {**ch[0], "args": {k: v for k, v in args.items() if k != "E"}}
         ident = {k: v for k, v in e.items() if k not in ("chain", "energy")}
@@ -165,11 +171,15 @@ def group(entries: list[dict]) -> list[dict]:
         if len(members) == 1:
             out.append(members[0])
             continue
+        energies = sorted(m["energy"] for m in members)
+        if len(set(energies)) < len(energies):
+            raise ValueError(f"data set left out twice: {members[0].get('subentry')} at "
+                             f"{[x for x in energies if energies.count(x) > 1][0]} MeV")
         e = members[0]
         ch = e["chain"]
         head = {**ch[0], "args": {k: v for k, v in ch[0]["args"].items() if k != "E"}}
         ident = {k: v for k, v in e.items() if k not in ("chain", "energy")}
-        out.append({**ident, "energies": sorted(m["energy"] for m in members), "count": len(members),
+        out.append({**ident, "energies": energies, "count": len(members),
                     "chain": [head, *ch[1:]]})
     return out
 
@@ -222,9 +232,8 @@ def flush(corpus: str, sector: str, written: int, data_dir: Path) -> Path:
 
 
 def balance(section: dict) -> int:
-    """read - (written + excluded + combined + routed_out - routed_in): 0 when every data set read is accounted for."""
-    return section["read"] - (section["written"] + n_excluded(section) + section.get("combined", 0)
-                              + section.get("routed_out", 0) - section.get("routed_in", 0))
+    """read - (written + excluded + combined): 0 when every data set read is accounted for."""
+    return section["read"] - (section["written"] + n_excluded(section) + section.get("combined", 0))
 
 
 def chain_of(entry: dict) -> Chain:

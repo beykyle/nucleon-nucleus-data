@@ -161,3 +161,34 @@ def test_natural_rutherford_is_the_isotope_mean():
     tabs = [{"xs": x * ruth, "ratio_rutherford": x * np.ones(2) / s}
             for x, s in ((0.5, 1.0), (0.7, 1.002))]
     assert tc.natural_rutherford(tabs) == pytest.approx(ruth * (1.0 + 1.002) / 2)
+
+
+def test_the_model_text_names_talys_and_its_settings_not_the_script(tmp_path, monkeypatch):
+    """The AddModel step names the TALYS release / commit and the run's input settings; data text names no file."""
+    data = tmp_path / "data"
+    sec = data / "elm" / "elastic_diff_xs"
+    sec.mkdir(parents=True)
+    tal = tmp_path / "cache" / "elm" / "elastic_diff_xs" / "n_Sn_120"
+    tal.mkdir(parents=True)
+    (tal / "angular.csv").write_text("E_MeV,angle_cm_deg,xs_mb_sr,direct_mb_sr,compound_mb_sr,ratio_rutherford\n"
+                                     "10.000,0,4000,3990,10,nan\n10.000,90,20,10,10,nan\n10.000,180,30,18,12,nan\n")
+    settings = tc.talys_input("neutron", "Sn_120", True).strip().splitlines()
+    (tal / "meta.json").write_text(json.dumps({"talys_commit": "abcdef0123", "talys_version": "TALYS-2.26",
+                                               "settings": settings}))
+    rec = {"EXFORAccessionNumber": "X0000002", "projectile": "neutron", "energy": 10.0, "y_units": "b/sr",
+           "data": {"x": [90.0, 180.0], "y": [0.020, 0.030], "y_err": [0.001, 0.001]}, "notes": []}
+    (sec / "Sn_120.json").write_text(json.dumps([rec]))
+    ay = data / "elm" / "elastic_ay"
+    ay.mkdir()
+    (ay / "Sn_120.json").write_text(json.dumps([rec]))
+    monkeypatch.setattr(tc.spec, "DATA_DIR", data)
+    monkeypatch.setattr(tc, "CACHE", tmp_path / "cache")
+    tc.apply(type("A", (), {"corpus": "elm", "sector": "elastic_diff_xs"})())
+    tc.copy(type("A", (), {"corpus": "elm", "sector": "elastic_ay", "out_corpus": "elm_direct"})())
+    out = json.loads((data / "elm" / "elastic_diff_xs_direct" / "Sn_120.json").read_text())[0]
+    model = out["chain"][-1]["model"]
+    assert model == ("TALYS-2.26 (commit abcdef0) compound elastic; input: default settings plus 'filetotal y', "
+                     "'outangle y', 'fileelastic y'")
+    copied = json.loads((data / "elm_direct" / "elastic_ay" / "Sn_120.json").read_text())[0]
+    for text in [model, out["chain"][-1]["reason"], *copied["notes"]]:
+        assert ".py" not in text and "scripts/" not in text, text

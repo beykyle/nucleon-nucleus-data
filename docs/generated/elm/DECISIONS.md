@@ -2,7 +2,7 @@
 
 # elm: decisions
 
-Every data set left out of `elm` (9557) and every step after `convert` in its records' chains (1425), grouped by reason: 246 reasons. Exclusions first (by stage), then the steps by stage and op. What a step does is its `describe()` text (docs/CHAIN.md); the decision table and key of an exclusion are in brackets. Read off `data/` by `scripts/decision_views.py`; `scripts/trace.py` shows one record's chain.
+Every data set left out of `elm` (9557), every record kept with curation status excluded or lying in a window band (87), and every step after `convert` in its records' chains (1425), grouped by reason: 261 reasons. Exclusions first (by stage), then the kept records by status, then the steps by stage and op. What a step does is its `describe()` text (docs/CHAIN.md); the decision table and key of an exclusion are in brackets. Read off `data/` by `scripts/decision_views.py`; `scripts/trace.py` shows one record's chain.
 
 ## excluded (read): 22
 
@@ -1793,6 +1793,198 @@ Every data set left out of `elm` (9557) and every step after `convert` in its re
 | sector | target | data set | energy (MeV) | what |
 |---|---|---|---|---|
 | elastic_diff_xs | Ca-48 | 13508002 | 2.35 | exclude the data set (elm_evaluation.EXCLUDED_RECORDS ('13508002', 2.35)) [('13508002', 2.35)] |
+
+## kept, status excluded: 34 records
+
+> excluded: neutron elastic below the target's sigma_tot E_low = 2.56 MeV (the 5 %-of-E averaging limit, evidence/e_low.md). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| elastic_diff_xs | Ca-40 | 20512002 | 1.175 | 15 points |
+| elastic_diff_xs | Ca-40 | 20512002 | 1.276 | 15 points |
+| elastic_diff_xs | Ca-40 | 20512002 | 1.377 | 15 points |
+| elastic_diff_xs | Ca-40 | 20512002 | 1.579 | 15 points |
+| elastic_diff_xs | Ca-40 | 20512002 | 1.78 | 15 points |
+| elastic_diff_xs | Ca-40 | 20512002 | 1.88 | 15 points |
+| elastic_diff_xs | Ca-40 | 20512002 | 2.08 | 10 points |
+| elastic_diff_xs | Ca-40 | 20512002 | 2.18 | 15 points |
+| elastic_diff_xs | Ca-40 | 20512002 | 2.38 | 15 points |
+| elastic_diff_xs | Ca-40 | 20512002 | 2.45 | 19 points |
+| elastic_diff_xs | Sn-124 | 41005036 | 0.4 | 5 points |
+| elastic_diff_xs | Sn-124 | 41005041 | 0.6 | 5 points |
+| elastic_diff_xs | Sn-124 | 41005046 | 0.8 | 5 points |
+| elastic_diff_xs | Sn-124 | 41005051 | 0.93 | 7 points |
+| elastic_diff_xs | Sn-124 | 41005056 | 1.06 | 5 points |
+| elastic_diff_xs | Sn-124 | 41005061 | 1.45 | 6 points |
+| elastic_diff_xs | Sn-124 | 41005066 | 1.96 | 8 points |
+| elastic_diff_xs_direct | Ca-40 | 20512002 | 1.175 | 15 points |
+| elastic_diff_xs_direct | Ca-40 | 20512002 | 1.276 | 15 points |
+| elastic_diff_xs_direct | Ca-40 | 20512002 | 1.377 | 15 points |
+| elastic_diff_xs_direct | Ca-40 | 20512002 | 1.579 | 15 points |
+| elastic_diff_xs_direct | Ca-40 | 20512002 | 1.78 | 15 points |
+| elastic_diff_xs_direct | Ca-40 | 20512002 | 1.88 | 15 points |
+| elastic_diff_xs_direct | Ca-40 | 20512002 | 2.08 | 10 points |
+| elastic_diff_xs_direct | Ca-40 | 20512002 | 2.18 | 15 points |
+| elastic_diff_xs_direct | Ca-40 | 20512002 | 2.38 | 15 points |
+| elastic_diff_xs_direct | Ca-40 | 20512002 | 2.45 | 19 points |
+| elastic_diff_xs_direct | Sn-124 | 41005036 | 0.4 | 5 points |
+| elastic_diff_xs_direct | Sn-124 | 41005041 | 0.6 | 5 points |
+| elastic_diff_xs_direct | Sn-124 | 41005046 | 0.8 | 5 points |
+| elastic_diff_xs_direct | Sn-124 | 41005051 | 0.93 | 7 points |
+| elastic_diff_xs_direct | Sn-124 | 41005056 | 1.06 | 5 points |
+| elastic_diff_xs_direct | Sn-124 | 41005061 | 1.45 | 6 points |
+| elastic_diff_xs_direct | Sn-124 | 41005066 | 1.96 | 8 points |
+
+## kept, status excluded: 14 records
+
+> composition unknown: the sample's isotopic composition is not stated, so it cannot be modelled
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| neutron_total | Mo-92 | 10277002 | 0.10126-1.4959 | 594 points |
+| neutron_total | Mo-92 | 10524006 | 1.638-5.513 | 88 points |
+| neutron_total | Mo-94 | 10277006 | 0.1015-1.4945 | 558 points |
+| neutron_total | Sm-148 | 40302010 | 14.2-14.2 | 1 points |
+| neutron_total | Sn-116 | 14121002 | 0.030294-0.195313 | 28 points |
+| neutron_total | Sr-86 | 14261003 | 0.030004-3.4808 | 5523 points |
+| neutron_total | Zr-92 | 11452012 | 0.122-0.14 | 10 points |
+| neutron_total | Zr-94 | 11452013 | 0.091-0.14 | 24 points |
+| proton_reaction | Ca-40 | O0150002 | 28.5-28.5 | 1 points |
+| proton_reaction | Pb-208 | O0150008 | 28.5-28.5 | 1 points |
+| proton_reaction | Sn-120 | O0150007 | 28.5-28.5 | 1 points |
+| proton_reaction_direct | Ca-40 | O0150002 | 28.5-28.5 | 1 points |
+| proton_reaction_direct | Pb-208 | O0150008 | 28.5-28.5 | 1 points |
+| proton_reaction_direct | Sn-120 | O0150007 | 28.5-28.5 | 1 points |
+
+## kept, status excluded: 10 records
+
+> excluded: neutron elastic below the target's sigma_tot E_low = 1.28 MeV (the 5 %-of-E averaging limit, evidence/e_low.md). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| elastic_diff_xs | Pb-206 | 11637079 | 1 | 9 points |
+| elastic_diff_xs | Pb-206 | 12191007 | 0.5 | 34 points |
+| elastic_diff_xs | Pb-206 | 12191007 | 1 | 16 points |
+| elastic_diff_xs | Pb-208 | 12191011 | 0.5 | 17 points |
+| elastic_diff_xs | Pb-208 | 12191011 | 1 | 32 points |
+| elastic_diff_xs_direct | Pb-206 | 11637079 | 1 | 9 points |
+| elastic_diff_xs_direct | Pb-206 | 12191007 | 0.5 | 34 points |
+| elastic_diff_xs_direct | Pb-206 | 12191007 | 1 | 16 points |
+| elastic_diff_xs_direct | Pb-208 | 12191011 | 0.5 | 17 points |
+| elastic_diff_xs_direct | Pb-208 | 12191011 | 1 | 32 points |
+
+## kept, status excluded: 8 records
+
+> excluded: neutron elastic below the target's sigma_tot E_low = 3.25 MeV (the 5 %-of-E averaging limit, evidence/e_low.md). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| elastic_diff_xs | Ni-64 | 40531043 | 1.5 | 9 points |
+| elastic_diff_xs | Ni-64 | 40531043 | 2 | 9 points |
+| elastic_diff_xs | Ni-64 | 40531043 | 2.5 | 9 points |
+| elastic_diff_xs | Ni-64 | 40531043 | 3 | 9 points |
+| elastic_diff_xs_direct | Ni-64 | 40531043 | 1.5 | 9 points |
+| elastic_diff_xs_direct | Ni-64 | 40531043 | 2 | 9 points |
+| elastic_diff_xs_direct | Ni-64 | 40531043 | 2.5 | 9 points |
+| elastic_diff_xs_direct | Ni-64 | 40531043 | 3 | 9 points |
+
+## kept, status excluded: 4 records
+
+> Gooding (O0732), newly readable with the x4i3 fix: sigma_R(Sn) > sigma_R(Pb), unphysical
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| proton_reaction | Pb-0 | O0732006 | 34-34 | 1 points |
+| proton_reaction | Sn-0 | O0732005 | 34-34 | 1 points |
+| proton_reaction_direct | Pb-0 | O0732006 | 34-34 | 1 points |
+| proton_reaction_direct | Sn-0 | O0732005 | 34-34 | 1 points |
+
+## kept, status excluded: 4 records
+
+> Meyer (O0475), newly readable with the x4i3 fix: sigma_R ~30 % low for Sn, ~12 % for Pb, C 0.20 b vs 0.29-0.31 b of the other sets
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| proton_reaction | Pb-0 | O0475006 | 61-61 | 1 points |
+| proton_reaction | Sn-0 | O0475005 | 61-61 | 1 points |
+| proton_reaction_direct | Pb-0 | O0475006 | 61-61 | 1 points |
+| proton_reaction_direct | Sn-0 | O0475005 | 61-61 | 1 points |
+
+## kept, status excluded: 4 records
+
+> excluded: neutron elastic below the target's sigma_tot E_low = 3 MeV (no usable 5 %-of-E average: sigma_tot used from the smooth region 3 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| elastic_diff_xs | Ca-48 | 13508002 | 2.43 | 13 points |
+| elastic_diff_xs | Ca-48 | 13508002 | 2.71 | 13 points |
+| elastic_diff_xs_direct | Ca-48 | 13508002 | 2.43 | 13 points |
+| elastic_diff_xs_direct | Ca-48 | 13508002 | 2.71 | 13 points |
+
+## kept, status excluded: 2 records
+
+> composition unknown: the sample's isotopic composition is not stated, so it cannot be modelled; low-energy default limit 1.28 MeV (E_low = 1.28 MeV (f = 0.05, X = 5%; the 0.64-1.28 MeV bin fluctuates 7.3 +- 0.7 %): written from E_low / 2 = 0.64 MeV (one factor-2 bin below), used by default from E_low (evidence/e_low.md))
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| neutron_total | Pb-206 | 12191006 | 1-4.1 | 3 points |
+| neutron_total | Pb-206 | 12524053 | 14.12-14.12 | 1 points |
+
+## kept, status excluded: 1 records
+
+> 144Sm Macklin 1993 thick Sm2O3 run: 4.6-6.2 b above 13587007 at 20-190 keV (ratio 0.94 -> 0.57), the 16O resonances at 0.434, 1.0, 1.31 MeV present: oxygen not subtracted (inference); EXFOR 96.47 % vs the paper's compensated 99.61 %; low-energy default limit 3 MeV (no usable low-energy average at f = 0.05 (the top bin fluctuates 21 % (Macklin sets)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV)
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| neutron_total | Sm-144 | 13587008 | 0.013006-0.74878 | 7288 points |
+
+## kept, status excluded: 1 records
+
+> 144Sm Macklin 1993 thick Sm2O3 run: as 13587008, and 13 b at 10-23 MeV against 5.1 b at 14.2 MeV (40302009): unreliable above ~3 MeV; low-energy default limit 3 MeV (no usable low-energy average at f = 0.05 (the top bin fluctuates 21 % (Macklin sets)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV)
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| neutron_total | Sm-144 | 13587009 | 0.013011-23.003 | 8265 points |
+
+## kept, status excluded: 1 records
+
+> 144Sm Macklin 1993 thick reprocessed Sm2O3 sample: the oxygen (1.5 O / Sm) appears not subtracted (inference: 16O 434 keV resonance at full size in the companion runs; +4.6-6.2 b over the thin run 13587007 ~ 1.5 sigma(16O)); not usable without an oxygen subtraction; low-energy default limit 3 MeV (no usable low-energy average at f = 0.05 (the top bin fluctuates 21 % (Macklin sets)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV)
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| neutron_total | Sm-144 | 13587003 | 0.013048-0.032657 | 199 points |
+
+## kept, status excluded: 1 records
+
+> 144Sm Macklin 1993 thin capture disk (0.00161 atoms/b): per-point errors ~100 %, below 0.2 MeV only, in resolved resonances (no usable 5 %-of-E average); low-energy default limit 3 MeV (no usable low-energy average at f = 0.05 (the top bin fluctuates 21 % (Macklin sets)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV)
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| neutron_total | Sm-144 | 13587007 | 0.013011-0.19174 | 2784 points |
+
+## kept, status excluded: 1 records
+
+> 88Sr Koehler 2000 (ORELA): ends at 0.171 MeV, in resolved resonances (D0 = 23.7 keV: I = 0.05 E covers 5 D0 only above ~2.4 MeV); no usable 5 %-of-E average. 88Sr is served by the natural Sr sets (Sr_0, 82.6 % 88Sr) with composition weights; low-energy default limit 3 MeV (no usable low-energy average at f = 0.05 (Koehler 13742 ends at 0.17 MeV): written from the I <= 0.3 E guard 0.12 MeV, used by default from the smooth region 3 MeV)
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| neutron_total | Sr-88 | 13742002 | 0.12017-0.17097 | 203 points |
+
+## kept, status excluded: 1 records
+
+> composition unknown: the sample's isotopic composition is not stated, so it cannot be modelled; low-energy default limit 1.28 MeV (E_low = 1.28 MeV (f = 0.05, X = 5%): written from E_low / 2 = 0.64 MeV (one factor-2 bin below), used by default from E_low (evidence/e_low.md))
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| neutron_total | Pb-208 | 12191010 | 1-4.1 | 3 points |
+
+## kept, status excluded: 1 records
+
+> composition unknown: the sample's isotopic composition is not stated, so it cannot be modelled; low-energy default limit 3 MeV (no usable low-energy average at f = 0.05 (the top bin fluctuates 21 % (Macklin sets)): written from the I <= 0.3 E guard 0.013 MeV, used by default from the smooth region 3 MeV)
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| neutron_total | Sm-144 | 40302009 | 14.2-14.2 | 1 points |
 
 ## combine (curate): 12
 

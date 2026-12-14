@@ -111,6 +111,54 @@ def test_trace_figure_renders():
     plt.close(fig)
 
 
+def test_trace_replace_combine_keeps_ids_at_the_same_x():
+    """A combine how=replace (another tabulation) is a value change at the x it shares, not 'all points removed'."""
+    p = T._with_ids(C.Points([0.0, 10.0, 20.0, 30.0], [4.0, 3.0, 2.0, 1.0], [0.4, 0.3, 0.2, 0.1], 0.1))
+    q = C.Points([0.0, 10.0, 25.0], [4.4, 3.0, 1.5], [0.4, 0.3, 0.15], 0.1)
+    step = C.Combine(how="replace", inputs=[], reason="thesis table")
+    step.apply = lambda _p: q          # stands in for the replayed input
+    after = T._apply(step, p, [100])
+    np.testing.assert_array_equal(T.ids(after), [0, 1, 100 + 2])
+    st = T.StepTrace(1, step, p, after)
+    np.testing.assert_array_equal(st.removed(), [2, 3])
+    np.testing.assert_array_equal(st.added(), [102])
+    ids, x, dy, de = st.changes()
+    np.testing.assert_allclose(dy, [0.1, 0.0])
+    assert "replaced the 4 pt by 3 pt (2 at the same x" in st.summary()[0]
+
+
+def test_trace_shows_status_and_normalisation():
+    rec = _synthetic()
+    rec["chain"].append(C.Norm(to=0.1118, before=0.05, reason="authors' normalisation").to_dict())
+    rec["data"]["systematic_normalization_error"] = 0.1118
+    rec["curation"] = {"status": "excluded", "reasons": ["inside the resonance band"]}
+    t = T.trace_record(rec, "canonical", allow_replay=False)
+    text = "\n".join(t.text())
+    assert "status: excluded: inside the resonance band" in text
+    assert "normalisation 5 % -> 11.2 %" in text
+    fig = T.figure(t)
+    assert any("normalisation 5 % -> 11.2 %" in x.get_text() for x in fig.axes[2].get_legend().get_texts())
+    plt.close(fig)
+
+
+def test_trace_replay_compares_x_and_errors():
+    a = C.Points([1.0, 2.0], [1.0, 2.0], [0.1, 0.2])
+    assert T.reproduces(a, C.Points([1.0, 2.0], [1.0, 2.0], [0.1, 0.2]))
+    assert not T.reproduces(a, C.Points([1.0, 2.0], [1.0, 2.0], [0.1, 0.3]))
+    assert not T.reproduces(a, C.Points([1.0, 2.5], [1.0, 2.0], [0.1, 0.2]))
+
+
+def test_trace_lists_records_excluded_without_steps(tmp_path):
+    rec = _synthetic()
+    rec["chain"] = rec["chain"][:1]
+    rec["curation"] = {"status": "excluded", "reasons": ["inside the resonance band"]}
+    d = tmp_path / "elm" / "elastic_diff_xs"
+    d.mkdir(parents=True)
+    (d / "Ca_40.json").write_text(json.dumps([rec]))
+    ts = list(T.traces(["Z9999002"], "elm", data=tmp_path, allow_replay=False))
+    assert len(ts) == 1 and "status: excluded" in "\n".join(ts[0].text())
+
+
 # --------------------------------------------------------------------------------------------------------------------
 # grouping
 # --------------------------------------------------------------------------------------------------------------------
@@ -176,7 +224,7 @@ def test_labels():
 # smoke: one figure of each kind from real data
 # --------------------------------------------------------------------------------------------------------------------
 
-def test_smoke_real_figures(tmp_path):
+def test_smoke_real_figures(tmp_path, talys_tree):
     recs = R.system_records("elm", "Ca_40", DATA)
     pal = R.Palette(recs)
     g = P.differential_groups(recs)
@@ -208,27 +256,40 @@ def test_tooling_does_not_write_data():
     json.loads((DATA / "elm" / "manifest.json").read_text())
 
 
+@pytest.fixture()
+def talys_tree(tmp_path, monkeypatch):
+    """A TALYS tree with an (empty) structure/: D(E) is then limited by the KD03 transmission, which these tests do
+    not compute (no cache, compute=False), so the widths take the WARNING fallback."""
+    (tmp_path / "structure" / "masses").mkdir(parents=True)
+    monkeypatch.setenv("NN_TALYS_DIR", str(tmp_path))
+    monkeypatch.setattr(P.kd03, "CACHE", tmp_path / "no_cache")
+    P._SPACINGS.clear()
+    P.WARNINGS.clear()
+    yield tmp_path
+    P._SPACINGS.clear()
+    P.WARNINGS.clear()
+
+
 def test_missing_talys_structure_raises(tmp_path, monkeypatch):
-    """No silent I = 0.05E: without TALYS structure data D(E) raises, in averaging and in the review width."""
+    """No silent I = 0.05E: without TALYS structure data D(E) raises, in averaging and in the review width, also
+    where the KD03 transmission is missing too (it used to be reported as the transmission's absence)."""
     from nn_corpora import averaging as AV
 
     monkeypatch.setenv("NN_TALYS_DIR", str(tmp_path))
+    monkeypatch.setattr(P.kd03, "CACHE", tmp_path / "no_cache")
+    P._SPACINGS.clear()
     with pytest.raises(FileNotFoundError, match="NN_TALYS_DIR"):
         AV.talys_structure()
-
-    def no_talys(z, a, compute=True):
-        return AV.talys_structure()
-
-    monkeypatch.setattr(P, "spacing_of", no_talys)
-    with pytest.raises(FileNotFoundError):
-        P.width_for([(208, 82, 1.0)])
+    for compute in (False, True):
+        with pytest.raises(FileNotFoundError, match="NN_TALYS_DIR"):
+            P.width_for([(208, 82, 1.0)], compute=compute)
+    P._SPACINGS.clear()
 
 
-def test_d_fallback_is_a_visible_warning(monkeypatch):
+def test_d_fallback_is_a_visible_warning(talys_tree, monkeypatch):
     """Where D(E) cannot be computed for a nuclide (no KD03 transmission) the width is 0.05E, and the note says
     WARNING: the dossier prints it and the sigma_tot figure puts it in its title."""
     monkeypatch.setattr(P, "spacing_of", lambda z, a, compute=True: None)
-    P.WARNINGS.clear()
     I, note = P.width_for([(208, 82, 1.0)])
     assert note.startswith("WARNING: D(E) unavailable") and P.WARNINGS == [note]
     assert np.isclose(I(np.array([10.0]))[0], 0.5)
@@ -236,7 +297,17 @@ def test_d_fallback_is_a_visible_warning(monkeypatch):
     fig = P.sigma_tot_figure(rec, "Pb_208", "C0", None, "elm", compute=False)
     assert "WARNING" in fig.axes[0].get_title()
     plt.close(fig)
-    P.WARNINGS.clear()
+
+
+def test_unknown_composition_is_a_visible_warning(talys_tree, monkeypatch):
+    """A set whose composition is unknown gets I = 0.05E with a WARNING, as a missing D(E) does."""
+    def unknown(rec):
+        raise KeyError("no composition")
+
+    monkeypatch.setattr(P, "_weights", unknown)
+    rec = max(R.system_records("elm", "Pb_208", DATA)["neutron_total"], key=lambda r: len(r["data"]["x"]))
+    av = P.sigma_tot_averages(rec, None, compute=False)
+    assert av["I_note"].startswith("WARNING: composition unknown") and P.WARNINGS == [av["I_note"]]
 
 
 def test_dense_energies_cap_the_slot():
@@ -244,3 +315,131 @@ def test_dense_energies_cap_the_slot():
     slots = P.energy_slots(recs)
     assert [len(s.records) for s in slots] == [6, 6, 6, 2]
     assert all(s.hi - s.lo <= 1.0 for s in slots)
+
+
+def test_averaging_convention_is_stated(talys_tree):
+    """The averages use [E-3I, E+3I) and are correlated (overlapping windows): the figure and the dossier say so."""
+    assert "[E-3I, E+3I)" in P.AVERAGING_NOTE and "understated" in P.AVERAGING_NOTE
+    rec = max(R.system_records("elm", "Ca_40", DATA)["neutron_total"], key=lambda r: len(r["data"]["x"]))
+    fig = P.sigma_tot_figure(rec, "Ca_40", "C0", None, "elm", compute=False)
+    assert "[E-3I, E+3I)" in fig.axes[0].get_title()
+    plt.close(fig)
+
+
+# --------------------------------------------------------------------------------------------------------------------
+# windows in the dossier (a fixture table in the format of spec/windows.csv)
+# --------------------------------------------------------------------------------------------------------------------
+
+FIXTURE_WINDOWS = """corpus,target,projectile,W_ang,W_int,W_ang_check,W_int_check,write_from_MeV,source,evidence,reason
+elm,Ar_40,n,floor-5.12,floor-2.56,2.56-5.12,1.28-2.56,,data,ar-n,fluctuations above 2.56 MeV
+elm,C_12,n,2.0-12.2,2.0-10.24,,,,data,c12-n,resonances
+elm,Ca_40,n,floor-5.12,floor-2.56,,,,data,ca40-n,fluctuations
+elm,Ca_40,p,,,,,,default,heavy-p,no window for heavy protons
+"""
+
+
+@pytest.fixture()
+def windows_csv(tmp_path):
+    f = tmp_path / "windows.csv"
+    f.write_text(FIXTURE_WINDOWS)
+    return f
+
+
+def test_window_spans_shade_w_int_rest_of_w_ang_and_the_bands(windows_csv):
+    from nn_corpora.review import changes as CH
+
+    ar = CH.read_windows(windows_csv)[("elm", "Ar_40", "n")]
+    assert P.window_spans(ar) == [(None, 2.56, "W_int"), (2.56, 5.12, "W_ang"), (1.28, 2.56, "band"),
+                                  (2.56, 5.12, "band")]
+    assert P.window_edges(ar) == [1.28, 2.56, 5.12]
+    assert P._minus([(None, 12.2)], [(2.0, 4.5)]) == [(None, 2.0), (4.5, 12.2)]
+    assert CH.read_windows(windows_csv)[("elm", "Ca_40", "p")].W_ang == ()
+
+
+def _sigtot(x, status="use"):
+    x = np.asarray(x, float)
+    return {"EXFORAccessionNumber": "Z9999003", "sector": "neutron_total", "type": "SIG", "projectile": "neutron",
+            "target": "C-12", "source": "A.Author, et al., Journal 1, 1 (1999)",
+            "data": {"x": x.tolist(), "y": (4.0 + np.sin(5 * x)).tolist(), "y_err": (0.02 * np.ones_like(x)).tolist()},
+            "curation": {"status": status, "reasons": []}, "chain": []}
+
+
+def test_averages_per_piece_never_straddle_a_window_edge(talys_tree, windows_csv, monkeypatch):
+    """S1: no average takes points from both sides of a window or band edge; W_int is where integral data are not
+    used: the averages above it are used, those in its band marked, those below the band neither."""
+    from nn_corpora.review import changes as CH
+
+    monkeypatch.setattr(P, "_weights", lambda rec: (_ for _ in ()).throw(KeyError("synthetic")))
+    row = CH.read_windows(windows_csv)[("elm", "Ar_40", "n")]
+    av = P.sigma_tot_averages(_sigtot(np.linspace(0.2, 8.0, 800)), None, compute=False, row=row)
+    I = av["I"](av["E"])
+    edges = [0.0, *P.window_edges(row), np.inf]
+    for E, w in zip(av["E"], I):
+        k = np.searchsorted(edges, E, side="right") - 1
+        assert edges[k] <= E - 3 * w and E + 3 * w <= edges[k + 1] + 1e-12, (E, w)
+    np.testing.assert_array_equal(av["used"], av["E"] >= 2.56)
+    np.testing.assert_array_equal(av["band"], (av["E"] >= 1.28) & (av["E"] < 2.56))
+    assert av["used"].any() and av["band"].any() and (~av["used"] & ~av["band"]).any()
+
+
+def test_sigma_tot_figure_draws_the_windows(talys_tree, windows_csv, monkeypatch):
+    from nn_corpora.review import changes as CH
+
+    monkeypatch.setattr(P, "_weights", lambda rec: (_ for _ in ()).throw(KeyError("synthetic")))
+    row = CH.read_windows(windows_csv)[("elm", "Ar_40", "n")]
+    fig = P.sigma_tot_figure(_sigtot(np.linspace(0.2, 8.0, 400)), "Ar_40", "C0", None, "elm", compute=False, row=row)
+    labels = [t.get_text() for t in fig.axes[0].get_legend().get_texts()]
+    assert {P.WINDOW_LABEL[k] for k in ("W_int", "W_ang", "band")} <= set(labels)
+    assert any("outside W_int (used)" in s for s in labels) and any("in a window band" in s for s in labels)
+    assert "W_ang floor-5.12, W_int floor-2.56 MeV" in fig.axes[0].get_title()
+    plt.close(fig)
+
+
+def test_dossier_windows_bands_and_traces(windows_csv):
+    from nn_corpora.review import dossier as D
+
+    S = D.System("elm", "Ca_40", DATA, compute_kd=False, windows=windows_csv)
+    assert set(S.windows) == {"n", "p"}
+    wt = S.window_table()
+    assert list(wt.projectile) == ["n", "p"] and wt.loc[0, "W_int"] == "floor-2.56"
+    assert {"sector", "subentry", "what", "points"} <= set(S.window_band().columns) or S.window_band().empty
+    recs = S.trace_records()
+    assert recs and all(any(s.stage == "curate" for s in C.chain_of(r)) for _, r in recs)
+    assert not any(sec.endswith("_direct") for sec, _ in recs)
+    cells = "".join(c.source for c in D.notebook("elm", "Ca_40").cells)
+    assert "S.windows_section()" in cells and "changed" not in cells
+
+
+def test_dossier_lists_the_data_in_window_bands(tmp_path, windows_csv):
+    """No status 'check': angular records carry a band mark, integral records their band ranges (status use)."""
+    from nn_corpora.review import dossier as D
+
+    plain = _sigtot(np.linspace(1.0, 8.0, 50))
+    used = _sigtot(np.linspace(1.0, 8.0, 50))
+    used["EXFORAccessionNumber"] = "Z9999004"
+    used["selection"] = {"band_e_range_MeV": [2.56, 5.12]}
+    ang = {**_sigtot([30.0, 60.0]), "EXFORAccessionNumber": "Z9999005", "sector": "elastic_diff_xs", "energy": 4.0,
+           "type": "DA"}
+    ang["curation"]["window_band"] = {"window": "ang", "range_MeV": [2.56, 5.12], "reason": "between the edges",
+                                      "evidence": "structure fades"}
+    for sec, recs in (("neutron_total", [plain, used]), ("elastic_diff_xs", [ang])):
+        d = tmp_path / "elm" / sec
+        d.mkdir(parents=True)
+        (d / "Ar_40.json").write_text(json.dumps(recs))
+    wb = D.System("elm", "Ar_40", tmp_path, compute_kd=False, windows=windows_csv).window_band()
+    assert sorted(wb.subentry) == ["Z9999004", "Z9999005"] and set(wb.status) == {"use"}
+    wb = wb.set_index("subentry")
+    assert wb.loc["Z9999005", "what"] == "record (angular)" and wb.loc["Z9999005", "points"] == 2
+    assert wb.loc["Z9999005", "band"] == "between the edges"
+    assert wb.loc["Z9999004", "what"] == "points in 2.56-5.12 MeV" and wb.loc["Z9999004", "points"] == int(
+        ((np.asarray(used["data"]["x"]) >= 2.56) & (np.asarray(used["data"]["x"]) < 5.12)).sum())
+
+
+def test_band_data_have_their_own_marker():
+    """Angular records in a window band: half-filled; used: filled; excluded: open."""
+    rec = _sigtot([1.0, 2.0])
+    assert "fillstyle" not in P._marker_kw(rec, "C0", "o")
+    rec["curation"]["window_band"] = {"window": "ang", "range_MeV": [2.56, 5.12], "reason": "r", "evidence": "e"}
+    assert P._marker_kw(rec, "C0", "o")["fillstyle"] == "bottom"
+    rec["curation"]["status"] = "excluded"
+    assert P._marker_kw(rec, "C0", "o")["mfc"] == "white"

@@ -2,7 +2,7 @@
 
 # elm_light: decisions
 
-Every data set left out of `elm_light` (67590) and every step after `convert` in its records' chains (5829), grouped by reason: 379 reasons. Exclusions first (by stage), then the steps by stage and op. What a step does is its `describe()` text (docs/CHAIN.md); the decision table and key of an exclusion are in brackets. Read off `data/` by `scripts/decision_views.py`; `scripts/trace.py` shows one record's chain.
+Every data set left out of `elm_light` (67590), every record kept with curation status excluded or lying in a window band (3176), and every step after `convert` in its records' chains (5829), grouped by reason: 389 reasons. Exclusions first (by stage), then the kept records by status, then the steps by stage and op. What a step does is its `describe()` text (docs/CHAIN.md); the decision table and key of an exclusion are in brackets. Read off `data/` by `scripts/decision_views.py`; `scripts/trace.py` shows one record's chain.
 
 ## excluded (read): 43
 
@@ -3242,6 +3242,94 @@ Every data set left out of `elm_light` (67590) and every step after `convert` in
 | sector | target | data set | energy (MeV) | what |
 |---|---|---|---|---|
 | neutron_total | Si_0 | 14203003 |  | exclude the data set (decisions.EXCLUDED 14203003) [14203003] |
+
+## kept, status excluded: 2512 records
+
+> excluded: neutron elastic below the target's sigma_tot E_low = 1.75 MeV (top of the ENDF/B-VIII.1 resolved-resonance range (1.75 MeV)). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there
+
+| sector | target | data sets | subentries |
+|---|---|---:|---:|
+| elastic_diff_xs | Si-28 | 1256 | 5 |
+| elastic_diff_xs_direct | Si-28 | 1256 | 5 |
+
+## kept, status excluded: 542 records
+
+> excluded: neutron elastic inside the target's sigma_tot resonance band 2.08-4.5 MeV, where sigma_tot is left out as well (12C: resonances from the 2.08 MeV resonance to about 4.5 MeV (the 5 %-of-E average fluctuates 4-16 %); smooth potential scattering below 2.08 MeV is kept. Bookkeeping: the light calibration windows start at 10-14 MeV); TALYS's energy-averaged compound elastic does not hold there
+
+| sector | target | data sets | subentries |
+|---|---|---:|---:|
+| elastic_diff_xs | C-12 | 271 | 15 |
+| elastic_diff_xs_direct | C-12 | 271 | 15 |
+
+## kept, status excluded: 110 records
+
+> excluded: neutron elastic below the target's sigma_tot E_low = 4.5 MeV (manual: 16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at 0.4-4.4 MeV); ENDF/B-VIII.1 gives LRU = 0 over its whole range. Bookkeeping: the light calibration windows start at 10-14 MeV). There the averaging interval I(E) = max(0.05E, 5D(E)) cannot average the resonance structure to X = 5 %; this region includes the resolved resonances, and TALYS's energy-averaged compound elastic does not hold there
+
+| sector | target | data sets | subentries |
+|---|---|---:|---:|
+| elastic_diff_xs | O-16 | 55 | 11 |
+| elastic_diff_xs_direct | O-16 | 55 | 11 |
+
+## kept, status excluded: 3 records
+
+> composition unknown: the sample's isotopic composition is not stated, so it cannot be modelled
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| neutron_total | O-18 | 11370002 | 8.58-11.59 | 4 points |
+| neutron_total | O-18 | 11382002 | 3.213-19 | 15 points |
+| neutron_total | O-18 | 20907022 | 14.14-14.14 | 1 points |
+
+## kept, status excluded: 2 records
+
+> Gooding (O0732), newly readable with the x4i3 fix: sigma_R(Sn) > sigma_R(Pb), unphysical
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| proton_reaction | C-0 | O0732002 | 34-34 | 1 points |
+| proton_reaction_direct | C-0 | O0732002 | 34-34 | 1 points |
+
+## kept, status excluded: 2 records
+
+> Meyer (O0475), newly readable with the x4i3 fix: sigma_R ~30 % low for Sn, ~12 % for Pb, C 0.20 b vs 0.29-0.31 b of the other sets
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| proton_reaction | C-0 | O0475002 | 61-61 | 1 points |
+| proton_reaction_direct | C-0 | O0475002 | 61-61 | 1 points |
+
+## kept, status excluded: 2 records
+
+> excluded: 28Si n elastic 14.1 MeV (newly readable with the x4i3 fix): after the lab-frame fix it still scatters by ~50 % (log ratio sd 0.55) and sits 20-35 % below the other 14 MeV 28Si sets; set quality, not the frame (review 12-10)
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| elastic_diff_xs | Si-28 | 22075202 | 14.1 | 16 points |
+| elastic_diff_xs_direct | Si-28 | 22075202 | 14.1 | 16 points |
+
+## kept, status excluded: 1 records
+
+> 34S Carlton 1984 (ORELA) covers 0.48-1.54 MeV only, below the light calibration windows (out of default training unless the light windows reach below 1.5 MeV)
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| neutron_total | S-34 | 12886002 | 0.4801-1.5391 | 1799 points |
+
+## kept, status excluded: 1 records
+
+> Mishra et al. (natSi): digitised curve (STATUS CURVE) from a 1991 level-density paper; median 0.78 of its 15 overlapping sets above 5 MeV
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| neutron_total | Si-0 | 14170002 | 5.247-6.838 | 16 points |
+
+## kept, status excluded: 1 records
+
+> duplicate compilation of Weigmann et al. 1987 (PRC 36, 585; Geel, 0.07356 atoms/b): 99.3 % of its y values are identical to 22072010 (28Si evaluation member), which is used
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| neutron_total | Si-0 | 22027002 | 1.7513-6.0021 | 5522 points |
 
 ## combine (curate): 1
 

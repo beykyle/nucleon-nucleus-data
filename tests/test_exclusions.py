@@ -1,7 +1,7 @@
 """data/<corpus>/excluded.json: every data set a build reads is written or left out with a reason.
 
-* each corpus-sector on disk has its section, and read = written + excluded + combined + routed_out - routed_in, with
-  written equal to the records on disk;
+* each corpus-sector on disk has its section, and read = written + excluded + combined, with written equal to the
+  records on disk;
 * each entry ends in an ``exclude`` step with a reason, and loads as a chain;
 * a decision table's key names a key of that table, and every key of the drop tables names a data set the build
   read: a key that matches none (EXFOR renumbered or re-rounded) fails here rather than silently doing nothing;
@@ -82,8 +82,7 @@ def test_every_data_set_accounted_for(corpus, docs):
         assert section["excluded_count"] == exclusions.n_excluded(section)
         assert exclusions.balance(section) == 0, (
             f"{corpus}/{sector_dir.name}: read {section['read']} != written {section['written']} + excluded "
-            f"{exclusions.n_excluded(section)} + combined {section.get('combined', 0)} + routed out "
-            f"{section.get('routed_out', 0)} - routed in {section.get('routed_in', 0)}")
+            f"{exclusions.n_excluded(section)} + combined {section.get('combined', 0)}")
 
 
 @pytest.mark.parametrize("corpus", CORPORA)
@@ -178,3 +177,44 @@ def test_known_missing_is_generated():
     now = {r.key: r for r in rows_from_excluded(corpora)}
     on_disk = {k: r for k, r in report.load_known_missing().items() if k[0] in corpora}
     assert now == on_disk, sorted(set(now.items()) ^ set(on_disk.items()), key=str)[:10]
+
+
+# ------------------------------------------------------------------------------------------------------------------
+# units (no data)
+# ------------------------------------------------------------------------------------------------------------------
+
+class _Measurement:
+    subentry, quantity, Einc, Ex = "O0389002", "dXS/dRuth", 12.7, 0.0
+
+    def __init__(self, pointer=None):
+        if pointer is not None:
+            self.pointer = pointer
+
+
+def test_measurement_identity_carries_the_pointer():
+    assert exclusions.measurement_identity(_Measurement("2"), "Zr-90", "proton")["pointer"] == "2"
+    assert exclusions.measurement_identity(_Measurement(" "), "Zr-90", "proton")["pointer"] is None
+    assert exclusions.measurement_identity(_Measurement(), "Zr-90", "proton")["pointer"] is None
+
+
+def _entry(energy=None, sub="12345002"):
+    read = {"op": "read", "args": {"subentry": sub, **({"E": energy} if energy is not None else {})}}
+    return {"subentry": sub, **({"energy": energy} if energy is not None else {}),
+            "chain": [read, {"op": "exclude", "reason": "no uncertainty"}]}
+
+
+def test_group_raises_on_a_data_set_left_out_twice():
+    with pytest.raises(ValueError, match="left out twice"):
+        exclusions.group([_entry(), _entry()])
+    with pytest.raises(ValueError, match="left out twice"):
+        exclusions.group([_entry(10.0), _entry(10.0), _entry(12.0)])
+    g = exclusions.group([_entry(10.0), _entry(12.0), _entry(sub="12345003")])
+    assert sorted(e.get("count", 1) for e in g) == [1, 2]
+
+
+def test_counts_are_read_and_combined_only():
+    """No routing counters: a data set read for another corpus is left to that corpus's build (``scoped``)."""
+    assert exclusions.COUNTS == ("read", "combined")
+    with pytest.raises(KeyError):
+        exclusions.count("x", "y", routed_out=1)
+    exclusions.LEDGER.pop(("x", "y"), None)

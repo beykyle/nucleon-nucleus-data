@@ -2,7 +2,7 @@
 
 # sm3: decisions
 
-Every data set left out of `sm3` (1) and every step after `convert` in its records' chains (28), grouped by reason: 7 reasons. Exclusions first (by stage), then the steps by stage and op. What a step does is its `describe()` text (docs/CHAIN.md); the decision table and key of an exclusion are in brackets. Read off `data/` by `scripts/decision_views.py`; `scripts/trace.py` shows one record's chain.
+Every data set left out of `sm3` (1), every record kept with curation status excluded or lying in a window band (0), and every step after `convert` in its records' chains (28), grouped by reason: 7 reasons. Exclusions first (by stage), then the kept records by status, then the steps by stage and op. What a step does is its `describe()` text (docs/CHAIN.md); the decision table and key of an exclusion are in brackets. Read off `data/` by `scripts/decision_views.py`; `scripts/trace.py` shows one record's chain.
 
 ## excluded (read): 1
 

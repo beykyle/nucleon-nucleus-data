@@ -77,7 +77,7 @@ def reason(target: tuple[int, int]) -> str:
         m, w = weighted_r42(Z)
         return (f"natural Z = {Z}: rotor fraction {rotor_fraction(Z):.1%} (threshold "
                 f"{D.NATURAL_ROTOR_MIN_FRACTION:.0%}), abundance-weighted R4/2 {m:.2f} over {w:.1%} even-even atoms "
-                f"(external/rotor_table.csv)")
+                f"(RIPL-3 discrete levels; CIAAW abundances)")
     row = table().get((A, Z))
     if row is None or row["R42"] is None:
         return f"({A}, {Z}): odd-A / odd-odd, no R4/2"

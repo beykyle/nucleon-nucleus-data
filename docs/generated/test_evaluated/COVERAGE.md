@@ -2,16 +2,16 @@
 
 # test_evaluated: coverage
 
-Per sector: the data sets read and what became of them (written as records, left out by stage, merged into another record, routed to another corpus), from `data/test_evaluated/excluded.json`; then the records, points, targets and incident energies written.
+Per sector: the data sets read and what became of them (written as records, left out by stage, merged into another record), from `data/test_evaluated/excluded.json`; then the records written (by curation status: use, excluded), those in a window band (between a window's clear-structure edge and its outer edge, status use), points, targets and incident energies.
 
-| sector | read | written | left out (read / convert / curate / evaluate) | merged | routed out / in | records | points | targets | energies (MeV) |
+| sector | read | written | left out (read / convert / curate / evaluate) | merged | records (use / excluded) | in a window band | points | targets | energies (MeV) |
 |---|---:|---:|---|---:|---|---:|---:|---:|---|
-| neutron_ay | 8 | 8 | 0 / 0 / 0 / 0 | 0 | 0 / 0 | 8 | 145 | 4 | 9.9-18.6 |
-| neutron_elastic | 196 | 192 | 0 / 3 / 1 / 0 | 0 | 0 / 0 | 192 | 4330 | 22 | 0.323-225 |
-| neutron_total | 28 | 28 | 0 / 0 / 0 / 0 | 0 | 0 / 0 | 28 | 1393 | 23 | 0.2-299.34 |
-| proton_ay | 14 | 14 | 0 / 0 / 0 / 0 | 0 | 0 / 0 | 14 | 390 | 9 | 172-300 |
-| proton_elastic | 12 | 11 | 1 / 0 / 0 / 0 | 0 | 0 / 0 | 11 | 314 | 7 | 7.4-300 |
-| proton_reaction | 4 | 4 | 0 / 0 / 0 / 0 | 0 | 0 / 0 | 4 | 19 | 4 | 81-180 |
+| neutron_ay | 8 | 8 | 0 / 0 / 0 / 0 | 0 | 8 / 0 | 0 | 145 | 4 | 9.9-18.6 |
+| neutron_elastic | 196 | 192 | 0 / 3 / 1 / 0 | 0 | 192 / 0 | 0 | 4330 | 22 | 0.323-225 |
+| neutron_total | 28 | 28 | 0 / 0 / 0 / 0 | 0 | 28 / 0 | 0 | 1393 | 23 | 0.2-299.34 |
+| proton_ay | 14 | 14 | 0 / 0 / 0 / 0 | 0 | 14 / 0 | 0 | 390 | 9 | 172-300 |
+| proton_elastic | 12 | 11 | 1 / 0 / 0 / 0 | 0 | 11 / 0 | 0 | 314 | 7 | 7.4-300 |
+| proton_reaction | 4 | 4 | 0 / 0 / 0 / 0 | 0 | 4 / 0 | 0 | 19 | 4 | 81-180 |
 
 ## records per target
 
