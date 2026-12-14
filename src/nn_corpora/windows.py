@@ -67,6 +67,11 @@ PROJECTILES = {"n": "neutron", "p": "proton"}
 ANGULAR_SECTORS = ("elastic_diff_xs", "elastic_diff_xs_direct", "elastic_ay", "charge_exchange")
 #: angle-integrated sectors the integral window applies to (proton_reaction_direct: a copy of proton_reaction)
 INTEGRAL_SECTORS = ("neutron_total", "proton_reaction")
+#: the band mark of an angular record: ``curation.window_band`` = {window, range_MeV, reason, evidence} (the evaluation
+#: writes it to ``selection``, ``annotate`` moves it to ``curation``)
+ANGULAR_BAND = "window_band"
+#: the band of an integral record: ``selection.band_e_range_MeV`` = [lo, hi] (its points with lo <= x < hi)
+INTEGRAL_BAND = "band_e_range_MeV"
 
 Band = tuple[float, float]
 _KEY = re.compile(r"^([A-Z][a-z]?)_(\d+)$")

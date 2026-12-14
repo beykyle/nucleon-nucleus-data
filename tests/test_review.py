@@ -443,3 +443,12 @@ def test_band_data_have_their_own_marker():
     assert P._marker_kw(rec, "C0", "o")["fillstyle"] == "bottom"
     rec["curation"]["status"] = "excluded"
     assert P._marker_kw(rec, "C0", "o")["mfc"] == "white"
+
+
+def test_band_fields_are_the_curations():
+    """One definition of the band fields: nn_corpora.windows, which the curation writes with."""
+    from nn_corpora import windows
+    from nn_corpora.review import band as B
+
+    assert B.FIELDS == (("curation", windows.ANGULAR_BAND), ("selection", windows.INTEGRAL_BAND))
+    assert (windows.ANGULAR_BAND, windows.INTEGRAL_BAND) == ("window_band", "band_e_range_MeV")

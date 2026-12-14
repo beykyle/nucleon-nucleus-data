@@ -33,6 +33,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from .windows import ANGULAR_BAND, INTEGRAL_BAND
+
 #: (name, A_min, A_max); 12C its own tier; Ni-Sr ends where Zr-Sn begins by Z (Z >= 40 is Zr-Sn)
 A_TIERS = (("12C", 12, 12), ("light", 1, 39), ("Ca", 40, 50), ("Ni-Sr", 51, 99), ("Zr-Sn", 90, 130),
            ("heavy", 131, 260))
@@ -42,7 +44,7 @@ Z_TIERS = (("12C", 6, 6), ("light", 1, 19), ("Ca", 20, 20), ("Ni-Sr", 21, 39), (
 E_BANDS = ((0.0, 10.0), (10.0, 30.0), (30.0, 80.0), (80.0, 1e9))
 VERSION = 2  # review G: group = entry; never core in elm_test
 #: selection keys written (schema v2); default_use, flags and an excluded record's reasons are in ``curation``
-SELECTION_KEPT = ("default_use_e_range_MeV", "band_e_range_MeV", "evaluation_sets")
+SELECTION_KEPT = ("default_use_e_range_MeV", INTEGRAL_BAND, "evaluation_sets")
 
 
 def a_tier(A: int, Z: int) -> str:
@@ -80,13 +82,13 @@ def block(p: dict, sector: str, target: tuple[int, int], corpus: str | None = No
 
     sel, prev = p.get("selection"), p.get("curation")
     extra = D.extra_flags(p["EXFORAccessionNumber"], target, corpus)  # Kyle 12-11: rotor_R42, Dicello
-    band = (sel or {}).get("window_band")  # fresh from the evaluation
+    band = (sel or {}).get(ANGULAR_BAND)  # fresh from the evaluation
     if sel and "default_use" in sel:  # fresh from the curation
         use, reasons, sel_flags = sel["default_use"], sel.get("reasons") or [], list(sel.get("flags") or [])
     elif prev:  # written already (schema v2 keeps the selection's status and flags only here)
         use, reasons = prev["status"] == "use", prev["reasons"]
         sel_flags = [f for f in prev["flags"] if not f.startswith("value_frame_unresolved: ") and f not in extra]
-        band = band or prev.get("window_band")
+        band = band or prev.get(ANGULAR_BAND)
     else:
         use, reasons, sel_flags = True, [], []
     if use not in (True, False):
@@ -113,7 +115,7 @@ def block(p: dict, sector: str, target: tuple[int, int], corpus: str | None = No
         "flags": flags,
     }
     if band:
-        out["window_band"] = band
+        out[ANGULAR_BAND] = band
     return out
 
 

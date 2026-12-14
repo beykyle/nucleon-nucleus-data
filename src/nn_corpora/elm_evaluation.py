@@ -130,6 +130,8 @@ def window_status(payload: dict, sector: str, target: tuple[int, int], corpus: s
 def _apply_window(payload: dict, sector: str, target: tuple[int, int], corpus: str | None, table) -> None:
     """The window, on the record's selection: inside the window's clear part ``default_use`` False with the reason;
     inside its band the mark ``window_band`` (``annotate`` moves it to ``curation.window_band``)."""
+    from . import windows
+
     ws = window_status(payload, sector, target, corpus, table)
     if ws is None:
         return
@@ -141,7 +143,7 @@ def _apply_window(payload: dict, sector: str, target: tuple[int, int], corpus: s
             reasons.append(what)
         payload["selection"] = {**sel, "default_use": False, "reasons": reasons, "flags": list(sel.get("flags") or [])}
     else:
-        payload["selection"] = {**sel, "window_band": what}
+        payload["selection"] = {**sel, windows.ANGULAR_BAND: what}
 
 
 def evaluate(payload: dict, sector: str, target: tuple[int, int], corpus: str | None = None,

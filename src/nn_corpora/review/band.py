@@ -2,21 +2,19 @@
 edge (the ``*_check`` columns of ``spec/windows.csv``). A record in a band keeps status ``use``; the calibration run
 decides whether the band is training, check or hold-out. Status is only ``use`` or ``excluded``.
 
-The field names the curation writes are kept here only, so a rename is one edit:
+The field names are the curation's (``nn_corpora.windows``):
 
 - an angular record: ``curation.window_band`` = ``{"window": "ang", "range_MeV": [lo, hi], "reason", "evidence"}``;
-- an integral record: ``selection.band_e_range_MeV`` = ``[lo, hi]`` or a list of them (its points inside).
+- an integral record: ``selection.band_e_range_MeV`` = ``[lo, hi]`` (its points inside).
 """
 from __future__ import annotations
 
+from ..windows import ANGULAR_BAND, INTEGRAL_BAND
+
 #: curation status values (nothing else is a status)
 STATUSES = ("use", "excluded")
-#: the angular record's band mark (under ``curation``)
-ANGULAR_FIELD = "window_band"
-#: the integral record's band energy ranges (under ``selection``)
-INTEGRAL_FIELD = "band_e_range_MeV"
 #: the record keys that hold a band mark (``curation`` / ``selection``), for a comparison of two builds
-FIELDS = (("curation", ANGULAR_FIELD), ("selection", INTEGRAL_FIELD))
+FIELDS = (("curation", ANGULAR_BAND), ("selection", INTEGRAL_BAND))
 
 
 def status(rec: dict) -> str:
@@ -26,13 +24,13 @@ def status(rec: dict) -> str:
 
 def angular_band(rec: dict) -> dict | None:
     """The angular record's band mark, or None."""
-    return (rec.get("curation") or {}).get(ANGULAR_FIELD) or None
+    return (rec.get("curation") or {}).get(ANGULAR_BAND) or None
 
 
 def ranges(rec: dict) -> list[tuple[float, float]]:
     """The band energy ranges of a record: the angular mark's ``range_MeV`` or the integral record's ranges."""
     band = angular_band(rec)
-    rng = band.get("range_MeV") if band else (rec.get("selection") or {}).get(INTEGRAL_FIELD)
+    rng = band.get("range_MeV") if band else (rec.get("selection") or {}).get(INTEGRAL_BAND)
     if not rng:
         return []
     if not isinstance(rng[0], (list, tuple)):

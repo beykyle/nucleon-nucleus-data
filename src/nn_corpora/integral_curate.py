@@ -1783,7 +1783,7 @@ def _mark_bands(records, log: list[str]) -> None:
         for lo, hi in win.get("int_check") or []:
             n = int(((x >= lo) & (x < hi)).sum())
             if n:
-                p["selection"]["band_e_range_MeV"] = [float(lo), float(hi)]
+                p["selection"][windows.INTEGRAL_BAND] = [float(lo), float(hi)]
                 log.append(f"window band {p['EXFORAccessionNumber']} ({p['target']}): {n} point(s) in "
                            f"{lo:g}-{hi:g} MeV")
 
