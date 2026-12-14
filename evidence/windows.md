@@ -314,6 +314,9 @@ does not pass is listed here, by kind.
 
 The table's window or check band differs from the factor-2 walk's, on purpose:
 
+- `elm/Ca_0/n` `W_int`: with the two-sided leave-one-out reference the KD03-template estimator passes the 1.28–2.56 MeV
+  bin (4.7 ± 0.4 %); the self-template estimator gives 5.0 ± 0.6 %, within 1 sd of 5 %, so the bin is borderline and
+  stays a band (n-ca).
 - `elm/Ca_40/n` `W_int`: 40Ca shares natCa's rows (n-ca); its own 1.28–2.56 bin has 2 averages, so its walk passes
   to the data start.
 - `elm/Ca_44/n` `W_int`, `elm/Ni_64/n` `W_int`, `elm/Sn_112/n` `W_int`: the window ends at the set's first
