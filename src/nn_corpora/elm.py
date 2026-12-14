@@ -131,7 +131,7 @@ PARSE_RECIPES: dict[str, ParseRecipe] = {
 
 @dataclass(frozen=True)
 class PointFix:
-    """A single data point rescaled, with the note recorded in the notebook."""
+    """A single data point rescaled, with the evidence (the EXFOR value against its neighbours)."""
 
     entry: str
     quantity: str
@@ -144,16 +144,23 @@ class PointFix:
 
 
 POINT_FIXES: tuple[PointFix, ...] = (
+    # factor-10 slips: the EXFOR value is ten times off its neighbours on a smooth angular distribution
     PointFix("12701", "dXS/dA", (208, 82), 1, 1, 10.0,
-             "2nd point increased by a factor of 10", scale_uncertainty=False),
+             "18.1 deg point increased by a factor of 10 (transcription slip: EXFOR's 25.6 mb/sr lies far below "
+             "its neighbours, 469 at 15.1 and 284 at 21.1 deg; its uncertainty, 22.8 mb/sr, is already on their "
+             "scale and is kept)", scale_uncertainty=False),
     PointFix("O0142", "dXS/dA", (208, 82), 0, 3, 0.1,
-             "12th to last point decreased by a factor of 10"),
+             "26 deg point decreased by a factor of 10 (transcription slip: sigma/sigma_R 5.58 in EXFOR, ten times "
+             "its neighbours, 0.638 at 24 and 0.438 at 28 deg)"),
     PointFix("O0157", "dXS/dA", (208, 82), 0, 0, 0.1,
-             "1st point decreased by a factor of 10"),
+             "7.87 deg point decreased by a factor of 10 (transcription slip: sigma/sigma_R 9.77 in EXFOR at the most "
+             "forward angle, against 1.32 at 8.56 and 1.29 at 10.6 deg)"),
     PointFix("O0211", "dXS/dRuth", (208, 82), 0, -12, 0.1,
-             "12th from last point decreased by a factor of 10"),
+             "90.0 deg point decreased by a factor of 10 (transcription slip: sigma/sigma_R 0.300 in EXFOR, against "
+             "0.0658 at 87.9 and 0.0493 at 93.0 deg)"),
     PointFix("C2174", "dXS/dA", (120, 50), 0, 8, 10.0,
-             "8th point increased by a factor of 10", scale_uncertainty=False),
+             "55.4 deg point increased by a factor of 10 (transcription slip: sigma/sigma_R 0.0636 in EXFOR, a tenth "
+             "of its neighbours, 0.329 at 50.4 and 0.472 at 60.4 deg)", scale_uncertainty=False),
     # O0393005: Greenlees et al., PRC 3, 1231 (1971), p + 64Ni at 9.69 MeV: EXFOR's 2.86E+02 mb/sr at 50.7 deg
     # (sigma/sigma_R 0.852 between 0.678 at 48.2 and 0.503 at 53.2 deg, ~15 sigma off the smooth trend) is read as a
     # transcription slip for 1.86E+02 (0.554, on the trend and on the 11.0/11.7/12.0 MeV sets at 0.55-0.56). Inferred,

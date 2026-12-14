@@ -123,7 +123,8 @@ PER_PAPER = {
 COLUMN_AUTHOR = {"O0328": "ERR-1", "O0484": "ERR-S"}
 #: entry -> what the COLUMN_AUTHOR column is (the per-record note)
 COLUMN_AUTHOR_WHY = {
-    "O0328": "the authors' errors; relabelled from ERR-T in 2023, absolute in data units",
+    "O0328": "the authors' errors, Fricke et al., PR 156 (1967) 1207; relabelled from ERR-T in 2023, absolute in data "
+             "units",
     "O0484": "the authors' statistical bars, Prior et al., NPA 167 (1971) 143, p.145; DATA-ERR is the data-point "
              "reader uncertainty; ERR-S is blank where the bar is inside the symbol",
 }
@@ -192,20 +193,20 @@ TOTAL = {f"10817{k:03d}": (_ramp(0.05, 0.15), "Rapaport et al., NPA 341 (1980) 5
 
 # -- 4. normalisation -----------------------------------------------------------------------------------------------
 
+_FRICKE = "Fricke et al., PR 156, 1207 (1967): "
+_FULMER = "Fulmer et al., PR 181, 1565 (1969): thickness 5 % (+) charge collection 10 %"
 #: entry or subentry -> the authors' normalisation uncertainty (fraction) of the cross sections, applied where it
 #: differs from the record's; never to analysing powers
 NORM = {
-    "O0178": (float(np.hypot(0.10, 0.05)), "Doering: neutron-detection efficiency about 10 % (+) target thickness, "
-              "beam integration and neutron attenuation, less than 5 %"),
-    "O0328": (float(np.hypot(0.02, 0.05)), "Fricke: ERR-2 current integration 2 % (+) ERR-3 target thickness 5 %"),
-    "O0239": (0.10, "Lombardi: 10 % (Rutherford normalisation at 4 MeV)"),
-    "O0300": (0.08, "Kwiatkowski & Wall: absolute accuracy better than 8 %"),
-    "O0211012": (float(np.hypot(0.05, 0.10)), "Fulmer: thickness 5 % (+) charge collection 10 %"),
-    "O0211015": (float(np.hypot(0.05, 0.10)), "Fulmer: thickness 5 % (+) charge collection 10 %"),
-    "O0211016": (float(np.hypot(0.05, 0.10)), "Fulmer: thickness 5 % (+) charge collection 10 %"),
-    "O0211017": (float(np.hypot(0.05, 0.10)), "Fulmer: thickness 5 % (+) charge collection 10 %"),
-    "O1242": (0.07, "Guratzsch: absolute-value error 7 % (thickness, enrichment, geometry, current), Table 1"),
-    "F0996": (0.10, "Hulubei: accuracy of the absolute cross sections 10 %"),
+    "O0178": (float(np.hypot(0.10, 0.05)), "Doering et al., PRC 12, 378 (1975): neutron-detection efficiency about "
+              "10 % (+) target thickness, beam integration and neutron attenuation, less than 5 %"),
+    "O0328": (float(np.hypot(0.02, 0.05)), _FRICKE + "ERR-2 current integration 2 % (+) ERR-3 target thickness 5 %"),
+    "O0239": (0.10, "Lombardi et al., NPA 188, 103 (1972): 10 % (Rutherford normalisation at 4 MeV)"),
+    "O0300": (0.08, "Kwiatkowski & Wall, NPA 301, 349 (1978): absolute accuracy better than 8 %"),
+    **{s: (float(np.hypot(0.05, 0.10)), _FULMER) for s in ("O0211012", "O0211015", "O0211016", "O0211017")},
+    "O1242": (0.07, "Guratzsch et al., NPA 129, 405 (1969): absolute-value error 7 % (thickness, enrichment, "
+              "geometry, current), Table 1"),
+    "F0996": (0.10, "Hulubei et al., NP 39, 686 (1962): accuracy of the absolute cross sections 10 %"),
     "D0049": (0.11, "Carlson et al., NPA 249 (1975) 29, p.36: error bars are relative only; absolute cross sections "
               "+-11 %"),
     "C0826002": (0.10, "Alarcon et al., PRC 31, 697 (1985): normalised to an optical-model value calculated at "
@@ -236,9 +237,10 @@ SYS_COLUMN = {
 #: Analysing powers of other entries keep their curated normalisation: the cross-section figures above (target
 #: thickness, beam integration, efficiency) cancel in a ratio of counts.
 NORM_AY = {
-    "O0328": (0.018, "Fricke: beam polarisation (27.4 +- 0.5) %, including the uncertainty in P_C"),
-    "O1367": (0.029, "Wienhard: beam polarisation 69 % +- 2 %"),
-    "O0484": (0.09, "Prior: absolute beam-polarisation uncertainty < 0.05 at beam polarisations 0.4-0.7 (7-12 %)"),
+    "O0328": (0.018, _FRICKE + "beam polarisation (27.4 +- 0.5) %, including the uncertainty in P_C"),
+    "O1367": (0.029, "Wienhard et al., Z. Phys. 256, 457 (1972): beam polarisation 69 % +- 2 %"),
+    "O0484": (0.09, "Prior et al., NPA 167, 143 (1971): absolute beam-polarisation uncertainty < 0.05 at beam "
+              "polarisations 0.4-0.7 (7-12 %)"),
 }
 
 

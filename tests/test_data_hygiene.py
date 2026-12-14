@@ -17,7 +17,8 @@ from pathlib import Path
 
 import pytest
 
-DATA_DIR = Path(__file__).resolve().parents[1] / "data"
+REPO = Path(__file__).resolve().parents[1]
+DATA_DIR = REPO / "data"
 
 _MODULES = ("decisions", "elm_evaluation", "integral_curate", "elm_curate", "elm_light", "elm", "author_errors",
             "kinematics", "composition", "fluctuation", "munge", "overrides", "errors", "spec", "rotor", "serialize",
@@ -124,3 +125,45 @@ def test_frame_texts_written_at_source_are_clean():
     assert frame == "CM"
     for t in texts:
         assert not offences(t), (t, offences(t))
+
+
+#: a citation: a volume, a page and a year in parentheses ("PRC 12, 378 (1975)" or "NPA 249 (1975) 29")
+CITATION = re.compile(r"\b\d+(?:, \d+ \(\d{4}\)| \(\d{4}\) \d+)")
+
+
+def test_author_uncertainty_texts_cite_their_paper():
+    """Every reason the authors' uncertainties write names its paper (author, journal, volume, page, year)."""
+    from nn_corpora import author_errors as AE
+
+    tables = {"NORM": AE.NORM, "NORM_AY": AE.NORM_AY, "PER_PAPER": AE.PER_PAPER, "TOTAL": AE.TOTAL,
+              "SYS_COLUMN": AE.SYS_COLUMN, "PERCENT_ERR": AE.PERCENT_ERR, "COLUMN_AUTHOR_WHY": AE.COLUMN_AUTHOR_WHY}
+    bad = [(name, k, v if isinstance(v, str) else v[1]) for name, t in tables.items() for k, v in t.items()
+           if not CITATION.search(v if isinstance(v, str) else v[1])]
+    assert not bad, bad
+
+
+def test_point_fixes_state_their_evidence():
+    """A rescaled point says which point (its angle) and why (the EXFOR value against its neighbours)."""
+    from nn_corpora import elm
+
+    for fix in elm.POINT_FIXES:
+        assert re.match(r"\d+(\.\d+)? deg point ", fix.note), fix.note
+        assert "slip" in fix.note and len(re.findall(r"\d+(?:\.\d+)? deg", fix.note)) >= 2, fix.note
+
+
+def test_rotor_reasons_name_no_file():
+    from nn_corpora import rotor
+
+    for target in ((0, 62), (152, 62), (151, 62)):
+        assert not offences(rotor.reason(target)), rotor.reason(target)
+
+
+def test_frame_verdict_sources_are_citations():
+    """The verdict table's source column (written into records) cites papers, never a file name or path."""
+    import csv
+
+    with open(REPO / "evidence" / "frame_verdicts.tsv", newline="") as fh:
+        rows = list(csv.DictReader(fh, delimiter="\t"))
+    bad = [(r["subentry"], r["source"]) for r in rows
+           if re.search(r"\.pdf|\.py\b|scripts|build/", r["source"], re.IGNORECASE)]
+    assert rows and not bad, bad
