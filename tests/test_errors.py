@@ -172,7 +172,7 @@ class TestConvertibleUnits:
 
     @pytest.mark.parametrize("unit,data_unit,ok", [
         ("PER-CENT", "MB/SR", True), ("B/SR", "MB/SR", True), ("MB", "MB/SR", False), ("MB", "B", True),
-        ("NO-DIM", "NO-DIM", True), ("MB/SR", "NO-DIM", False), ("no-dim", "NO-DIM", True),
+        ("NO-DIM", "NO-DIM", True), ("MB/SR", "NO-DIM", False), ("no-dim", "NO-DIM", True), ("CM", "CM", True), ("MB", "CM", False),
     ])
     def test_convertible(self, unit, data_unit, ok):
         assert errors.convertible(unit, data_unit) is ok

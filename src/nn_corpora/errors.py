@@ -94,10 +94,11 @@ UNIT_FAMILIES = tuple(frozenset(u.upper() for u in family) for family in (angDis
 
 
 def convertible(unit, data_unit) -> bool:
-    """Whether an error column in ``unit`` can be converted to the units of values in ``data_unit``: per cent, or a
-    unit of the same kind (an ASSUM1-ERR in MB beside values in MB/SR is the error of another quantity)."""
+    """Whether an error column in ``unit`` can be converted to the units of values in ``data_unit``: per cent, the
+    same unit, or a unit of the same kind (an ASSUM1-ERR in MB beside values in MB/SR is the error of another
+    quantity)."""
     unit, data_unit = str(unit).strip().upper(), str(data_unit).strip().upper()
-    return unit in percentUnits or any(unit in family and data_unit in family for family in UNIT_FAMILIES)
+    return unit in percentUnits or unit == data_unit or any(unit in family and data_unit in family for family in UNIT_FAMILIES)
 
 
 def candidate_labels(labels, units=None) -> list[str]:
