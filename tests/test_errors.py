@@ -156,3 +156,63 @@ class TestAgainstDatabase:
     def test_missing_subentry_is_reported_not_raised(self):
         a = errors.resolve_subentry("13585", "13585002", "")
         assert not a.resolved and a.rule == "missing"
+
+
+class TestConvertibleUnits:
+    """An error column whose units cannot be converted to the values' is the error of another quantity; exfor_tools
+    (v1.4) does not read it, so it is not a candidate."""
+
+    LABELS = ["EN", "ERR-2", "ASSUM1", "ASSUM1-ERR", "ANG-CM", "DATA-CM", "ERR-T", "ERR-S", "ERR-1"]
+    UNITS = ["MEV", "PER-CENT", "MB", "MB", "ADEG", "MB/SR", "MB/SR", "PER-CENT", "MB/SR"]
+
+    def test_unconvertible_column_is_not_a_candidate(self):
+        """22847002: ASSUM1-ERR, the error of an assumed integrated cross section in MB, beside values in MB/SR."""
+        assert errors.candidate_labels(self.LABELS, self.UNITS) == ["ERR-2", "ERR-T", "ERR-S", "ERR-1"]
+        assert "ASSUM1-ERR" in errors.candidate_labels(self.LABELS)
+
+    @pytest.mark.parametrize("unit,data_unit,ok", [
+        ("PER-CENT", "MB/SR", True), ("B/SR", "MB/SR", True), ("MB", "MB/SR", False), ("MB", "B", True),
+        ("NO-DIM", "NO-DIM", True), ("MB/SR", "NO-DIM", False), ("no-dim", "NO-DIM", True),
+    ])
+    def test_convertible(self, unit, data_unit, ok):
+        assert errors.convertible(unit, data_unit) is ok
+
+    def test_resolve_uses_the_units(self):
+        """An ERR-T in units the values cannot take is not the preferred column."""
+        assert errors.resolve("X", ["DATA", "ERR-T", "ERR-S"], ["MB/SR", "MB", "PER-CENT"]).chosen == ["ERR-S"]
+
+
+def _reads_err_t_by_label():
+    """exfor_tools >= 1.4: an error column that cannot be converted is dropped with its label."""
+    from exfor_tools.distribution import Distribution
+
+    return hasattr(Distribution, "add_flag")
+
+
+@pytest.mark.slow
+@pytest.mark.skipif(not _reads_err_t_by_label(), reason="exfor_tools < 1.4 shifts the labels after ASSUM1-ERR")
+def test_22847002_total_error_and_the_elm_light_drop():
+    """n + 12C at 96 MeV (Klug et al.): ERR-T, the record's error, is the EXFOR ERR-T column, and it is below the
+    authors' angle-uncertainty error ERR-1 at 8 of 22 angles, the reason elm_light.BELOW_AUTHOR_DROPS gives."""
+    import numpy as np
+    from exfor_tools import ExforEntry
+    from exfor_tools.reaction import Reaction
+
+    from nn_corpora import elm_light
+
+    ds = next(iter(errors.data_sets_for("22847", "22847002").values()))
+    assert errors.candidate_labels(ds.labels, ds.units) == ["ERR-2", "ERR-3", "ERR-T", "ERR-S", "ERR-1"]
+    col = {lab: np.array([np.nan if r[i] is None else r[i] for r in ds.data], dtype=float) * 1e-3
+           for i, lab in enumerate(ds.labels) if lab in ("ANG-CM", "ERR-T", "ERR-1")}
+    order = np.argsort(col["ANG-CM"] * 1e3, kind="stable")
+    e = ExforEntry("22847", Reaction(target=(12, 6), projectile=(1, 0), process="el"), "dXS/dA",
+                   Einc_range=(0.0, 200.0), elastic_only=True,
+                   filter_kwargs={"min_num_pts": 5, "allow_cos": True, "filter_lab_angle": False},
+                   parsing_kwargs={"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent",
+                                   "systematic_err_labels": []})
+    m = next(m for m in e.measurements if m.subentry == "22847002")
+    np.testing.assert_allclose(m.statistical_err, col["ERR-T"][order])
+    below = m.statistical_err < np.nan_to_num(col["ERR-1"][order])
+    assert (below.sum(), m.rows) == (8, 22)
+    assert m.x[below].min() == pytest.approx(11.2) and m.x[below].max() == pytest.approx(35.9)
+    assert "at 8 of 22 angles" in elm_light.BELOW_AUTHOR_DROPS[("22847002", 96.0)]

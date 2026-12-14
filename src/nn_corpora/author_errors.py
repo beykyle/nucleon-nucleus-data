@@ -256,7 +256,7 @@ def classify(subentry: str, ds) -> tuple[list[str], list[str], list[str]]:
     labels = list(ds.labels)
     desc = x4text.err_analys(subentry)
     forced = COLUMN_AUTHOR.get(subentry[:5])
-    cands = candidate_labels(labels)
+    cands = candidate_labels(labels, ds.units)
     reader = [lab for lab in cands if x4text.is_reader(lab, desc)]
     systematic = [lab for lab in cands if lab not in reader and lab != forced and (
         is_common(lab, subentry)
