@@ -146,8 +146,8 @@ def _sector(root: Path, sector: str, stem_: str, recs):
 
 def test_window_bands_and_the_rule_sectors(tmp_path):
     """No status check: a band mark falls under window band (systems with a band); a status change into excluded
-    under window, also in the (p,n) / proton_reaction sectors of a system whose row did not change; a record leaving
-    excluded is not a window change."""
+    under window in every system with a row, the (p,n) / proton_reaction sectors included; a record leaving excluded
+    is not a window change."""
     row = "elm,C_12,n,floor-12.2,floor-10.24,8-12.2,8-10.24,,data,evidence/windows.md#c12-n,resonances"
     prow = "elm,C_14,p,floor-12,floor-12,,,,data,evidence/windows.md#c14-p,resonances"
     base = [_rec("10174002", 3.0), _rec("10174003", 9.0), _rec("10174004", 4.0, status="excluded")]
@@ -158,7 +158,7 @@ def test_window_bands_and_the_rule_sectors(tmp_path):
     b = _write(tmp_path / "b", base, windows=[row, prow])
     n = _write(tmp_path / "n", new, windows=[row, prow])
     pn = {**_rec("30000002", 7.2, proj="proton"), "target": "C-14"}
-    pr = {**_rec("30000003", 7.2, proj="proton"), "target": "C-14"}
+    pr = {**_rec("30000003", None, x=(7.0, 8.0, 9.0), proj="proton"), "target": "C-14"}
     for root, st in ((b, "use"), (n, "excluded")):
         for sector, r in (("charge_exchange", pn), ("proton_reaction_direct", pr)):
             r = copy.deepcopy(r)
@@ -166,7 +166,8 @@ def test_window_bands_and_the_rule_sectors(tmp_path):
             _sector(root, sector, "C_14", [r])
     base_b, new_b = CH.load_build(b / "data"), CH.load_build(n / "data")
     keys = CH.make_keys(base_b, new_b, {})
-    assert not keys.systems["window"] and keys.systems["window band"] == {("elm", "C_12", "n")}
+    assert keys.systems["window"] == {("elm", "C_12", "n"), ("elm", "C_14", "p")}
+    assert keys.systems["window band"] == {("elm", "C_12", "n")}
     got = {c.sub: c for c in CH.compare(base_b, new_b, keys)}
     assert got["10174003"].categories == {"band": "window band", "text": "text-only"}
     assert got["10174004"].uncategorised == {"status"}                       # out of excluded: not a window change
@@ -191,7 +192,7 @@ def test_window_changes_are_checked_against_the_new_table(tmp_path):
     tot = {**_rec("40000002", None, x=(1.0, 4.0, 7.0, 15.0), y=(1, 1, 1, 1), err=(0.1,) * 4), "type": "SIG"}
     cut = copy.deepcopy(tot)
     for k in ("x", "y", "y_err"):
-        cut["data"][k] = cut["data"][k][2:]          # 1 and 4 MeV removed: inside W_int, below the band
+        cut["data"][k] = cut["data"][k][1:]          # 1 MeV removed: below the write cut (2.5 MeV)
     bad = copy.deepcopy(tot)
     bad["EXFORAccessionNumber"] = "40000003"
     worse = copy.deepcopy(bad)
@@ -201,13 +202,192 @@ def test_window_changes_are_checked_against_the_new_table(tmp_path):
     _sector(n, "neutron_total", "C_12", [cut, worse])
     base_b, new_b = CH.load_build(b / "data"), CH.load_build(n / "data")
     keys = CH.make_keys(base_b, new_b, {})
-    keys.systems["window"] = {("elm", "C_12", "n")}       # the row is the same in both: say it changed
     got = {(c.kind, c.sub): c for c in CH.compare(base_b, new_b, keys)}
     assert got[("record", "10174002")].categories["to_excluded"] == "window"
     assert got[("record", "10174005")].uncategorised == {"to_excluded"}          # outside the window
     assert got[("record", "10174006")].categories["band"] == "window band"
     assert got[("record", "10174007")].uncategorised == {"band"}                 # 4 MeV: not in the band
-    assert got[("exclusion", "12345002")].categories["excl_added"] == "window"   # 5 MeV
-    assert got[("exclusion", "12345003")].uncategorised == {"excl_added"}        # 13 MeV: outside the window
+    assert got[("exclusion", "12345002")].uncategorised == {"excl_added"}        # angular: the window sets status
+    assert got[("exclusion", "12345003")].uncategorised == {"excl_added"}
     assert got[("record", "40000002")].categories["points"] == "window"
     assert got[("record", "40000003")].uncategorised == {"points"}
+
+
+# --------------------------------------------------------------------------------------------------------------------
+# the review's probes (H1, H2): per-point arrays, FLAG notes, a base without a table, data-bearing strings
+# --------------------------------------------------------------------------------------------------------------------
+
+C12_ROW = "elm,C_12,n,2.0-12.2,2.0-10.24,,,,data,evidence/windows.md#c12-n,resonances"
+O16_ROW = "elm,O_16,n,floor-12.2,floor-12.2,10.24-12.2,10.24-12.2,,data,evidence/windows.md#n-o,resonances"
+
+
+def _sigtot(sub, x, aux=True):
+    n = len(x)
+    r = {**_rec(sub, None, x=x, y=[1.0] * n, err=[0.1] * n), "type": "SIG", "target": "C-0"}
+    if aux:
+        r["data"].update(x_err=[0.01 * v for v in x], energy_resolution=[0.02 * v for v in x],
+                         y_err_stat=[0.05] * n)
+    return r
+
+
+def _keep(rec, keep):
+    out = copy.deepcopy(rec)
+    n = len(rec["data"]["x"])
+    for k, v in out["data"].items():
+        if isinstance(v, list) and len(v) == n:
+            out["data"][k] = [u for u, kk in zip(v, keep) if kk]
+    return out
+
+
+def _probe(tmp_path, base_recs, new_recs, sector="neutron_total", stem="C_12", rows=(C12_ROW,), base_table=False,
+           base_excl=(), new_excl=(), allow=None):
+    """Compare two builds holding ``base_recs`` / ``new_recs`` in one sector; the base without a window table
+    (as c6a8748) unless ``base_table``."""
+    b, n = tmp_path / "b", tmp_path / "n"
+    for root, recs, excl, table in ((b, base_recs, base_excl, rows if base_table else None),
+                                    (n, new_recs, new_excl, rows)):
+        _write(root, [], excl, list(table) if table is not None else None)
+        if excl:
+            doc = json.loads((root / "data" / "elm" / "excluded.json").read_text())
+            doc["sectors"] = {sector: {"excluded": list(excl)}}
+            (root / "data" / "elm" / "excluded.json").write_text(json.dumps(doc))
+        _sector(root, sector, stem, recs)
+    base_b, new_b = CH.load_build(b / "data"), CH.load_build(n / "data")
+    keys = CH.make_keys(base_b, new_b, allow or {})
+    return {(c.kind, c.sub): c for c in CH.compare(base_b, new_b, keys)}, keys
+
+
+def test_per_point_arrays_follow_the_points(tmp_path):
+    """A natC sigma_tot record losing its 2-10.24 MeV points (the 12C W_int firm part) takes its x_err,
+    energy_resolution and y_err_stat entries with them: one aspect, points, under window. A changed value at a
+    kept point is values / errors."""
+    x = [0.5, 1.0, 3.0, 6.0, 9.0, 11.0, 20.0]
+    a = _sigtot("40000002", x)
+    b = _keep(a, [v < 2.0 or v >= 10.24 for v in x])
+    c = copy.deepcopy(b)
+    c["EXFORAccessionNumber"] = "40000003"
+    c["data"]["energy_resolution"][-1] *= 2
+    c["data"]["y_err_stat"][0] = 0.07
+    a3 = copy.deepcopy(a)
+    a3["EXFORAccessionNumber"] = "40000003"
+    got, _ = _probe(tmp_path, [a, a3], [b, c])
+    assert got[("record", "40000002")].aspects == {"points"}
+    assert got[("record", "40000002")].categories == {"points": "window"}
+    assert got[("record", "40000003")].aspects == {"points", "values", "errors"}
+    assert got[("record", "40000003")].uncategorised == {"values", "errors"}
+
+
+def test_flag_is_data_flag_and_its_notes(tmp_path):
+    """A FLAG column and its notes added: aspect flag, under FLAG for an allowed subentry, else uncategorised. A
+    record with a FLAG array losing points to the window: points only."""
+    a = _sigtot("D0049023", [0.5, 3.0, 20.0], aux=False)
+    b = copy.deepcopy(a)
+    b["data"]["flag"] = [1.0, 1.0, 2.0]
+    b["flag_notes"] = {"1": "Measurement 1", "2": "Measurement 2"}
+    c = copy.deepcopy(a)
+    c["EXFORAccessionNumber"] = "D0049024"
+    c["data"]["flag"] = [1.0, 1.0, 2.0]
+    d = _keep(c, [True, False, True])
+    got, _ = _probe(tmp_path, [a, c], [b, d], allow={"FLAG": ["D0049023"]})
+    assert got[("record", "D0049023")].aspects == {"flag"}
+    assert got[("record", "D0049023")].categories == {"flag": "FLAG"}
+    assert got[("record", "D0049024")].categories == {"points": "window"}
+    got, _ = _probe(tmp_path / "2", [a], [b])
+    assert got[("record", "D0049023")].uncategorised == {"flag"}
+
+
+def test_a_base_without_a_table_passes_nothing_by_itself(tmp_path):
+    """c6a8748 has no spec/windows.csv: the window systems are the new rows, and each change is judged by the new
+    row's rule. Angular records are never added or removed by the window; chain, selection and data-bearing strings
+    of an unaffected record are uncategorised."""
+    a = _rec("10174002", 30.0)
+    got, keys = _probe(tmp_path, [a], [], sector="elastic_diff_xs")
+    assert keys.systems["window"] == {("elm", "C_12", "n")}
+    assert got[("record", "10174002")].uncategorised == {"removed"}
+    got, _ = _probe(tmp_path / "2", [], [a], sector="elastic_diff_xs")
+    assert got[("record", "10174002")].uncategorised == {"added"}
+    b = copy.deepcopy(a)
+    b["chain"][0]["args"]["floor"] = 0.05
+    b["y_units"] = "mb/sr"
+    b["curation"]["flags"] = ["rotor_R42: 2.996"]
+    c = copy.deepcopy(b)
+    c["EXFORAccessionNumber"] = "10174003"
+    a2 = {**copy.deepcopy(a), "EXFORAccessionNumber": "10174003", "curation": {**a["curation"], "flags": ["x: y"]}}
+    got, _ = _probe(tmp_path / "3", [a, a2], [b, c], sector="elastic_diff_xs")
+    assert got[("record", "10174002")].uncategorised == {"chain", "other", "selection"}
+    assert got[("record", "10174003")].uncategorised == {"chain", "other", "selection"}
+    d = copy.deepcopy(a)
+    d["curation"] = {"status": "excluded", "reasons": ["x"]}
+    got, _ = _probe(tmp_path / "4", [a], [d], sector="elastic_diff_xs")
+    assert got[("record", "10174002")].uncategorised == {"to_excluded"}       # 30 MeV: outside W_ang
+
+
+def test_text_is_free_text_only(tmp_path):
+    a = _rec("10174002", 30.0)
+    b = copy.deepcopy(a)
+    b["notes"] = ["another note"]
+    b["chain"][0]["reason"] = "a reason"
+    got, _ = _probe(tmp_path, [a], [b], sector="elastic_diff_xs")
+    assert got[("record", "10174002")].categories == {"text": "text-only", "chain": "uncategorised"}
+    for key, val in (("y_units", "mb/sr"), ("x_units", "deg"), ("projectile", "proton"), ("target", "C-13"),
+                     ("value_frame", "lab")):
+        c = {**copy.deepcopy(a), key: val}
+        got, _ = _probe(tmp_path / key, [a], [c], sector="elastic_diff_xs")
+        (ch,) = got.values()
+        assert "text" not in ch.aspects and ch.uncategorised, (key, ch.aspects)
+    c = copy.deepcopy(a)
+    c["curation"]["flags"] = ["isotope_coded_no_stated_composition: natural (a source)"]
+    a2 = copy.deepcopy(a)
+    a2["curation"]["flags"] = ["isotope_coded_no_stated_composition: natural (another source)"]
+    got, _ = _probe(tmp_path / "flags", [a2], [c], sector="elastic_diff_xs")
+    assert got[("record", "10174002")].categories == {"text": "text-only"}   # same flag, its text edited
+
+
+def test_integral_window_changes_follow_the_new_row(tmp_path):
+    """Integral records: added only inside W_int and at or above the write cut; removed, excluded or left out only
+    as the row makes it; selection only as the row's fields; an entry removed only if the set is written."""
+    from nn_corpora import windows as W
+
+    rows = (O16_ROW,)
+    table = tmp_path / "windows.csv"
+    table.write_text(WINDOWS_HEAD + "\n" + O16_ROW + "\n")
+    w = W.parse(table).rows[("elm", "O_16", "n")]
+    assert (w.write_from, w.use_from) == (5.12, 10.24)
+    low = {**_sigtot("50000002", [5.2, 6.0, 8.6], aux=False), "target": "O-16"}           # all below use_from 10.24
+    excl = copy.deepcopy(low)
+    excl["curation"] = {"status": "excluded", "reasons": ["not used below 10.24 MeV"]}
+    high = {**_sigtot("50000003", [20.0, 30.0], aux=False), "target": "O-16"}
+    mixed = {**_sigtot("50000004", [6.0, 11.0, 20.0], aux=False), "target": "O-16"}
+    mixed_x = copy.deepcopy(mixed)
+    mixed_x["curation"] = {"status": "excluded", "reasons": ["x"]}
+    got, _ = _probe(tmp_path, [low, mixed], [excl, mixed_x, high], stem="O_16", rows=rows)
+    assert got[("record", "50000002")].categories["to_excluded"] == "window"
+    assert got[("record", "50000004")].uncategorised == {"to_excluded"}           # 11, 20 MeV in use
+    assert got[("record", "50000003")].uncategorised == {"added"}                 # nothing inside W_int
+    gone = {**_sigtot("50000005", [1.0, 2.0], aux=False), "target": "O-16"}       # below the cut, 5.12 MeV
+    kept = {**_sigtot("50000006", [3.0, 7.0], aux=False), "target": "O-16"}       # 7 MeV: written
+    e_ok = {"subentry": "50000005", "target": "O-16", "projectile": "neutron",
+            "chain": [{"op": "exclude", "stage": "curate", "reason": "every point below 5.12 MeV (written from ...)"}]}
+    e_bad = {**e_ok, "subentry": "50000007", "chain": [{"op": "exclude", "stage": "curate", "reason": "other"}]}
+    e_back = {**e_ok, "subentry": "50000008"}
+    back = {**_sigtot("50000008", [6.5, 11.0], aux=False), "target": "O-16"}
+    got, _ = _probe(tmp_path / "2", [gone, kept], [back], stem="O_16", rows=rows, base_excl=[e_back],
+                    new_excl=[e_ok, e_bad])
+    assert got[("record", "50000005")].categories == {"removed": "window"}
+    assert got[("record", "50000006")].uncategorised == {"removed"}
+    assert got[("exclusion", "50000005")].categories == {"excl_added": "window"}
+    assert got[("exclusion", "50000007")].uncategorised == {"excl_added"}
+    assert got[("exclusion", "50000008")].categories == {"excl_removed": "window"}
+    assert got[("record", "50000008")].categories == {"added": "window"}
+    a = {**_sigtot("50000009", [11.0, 20.0], aux=False), "target": "O-16",
+         "regions": {"low_energy_limit_MeV": 4.5}, "selection": {"default_use_e_range_MeV": [4.5, None]}}
+    b = copy.deepcopy(a)
+    b["regions"] = {"windows": w.to_json(), "write_from_MeV": w.write_from}
+    b["selection"] = {"default_use_e_range_MeV": [10.24, None]}
+    c = copy.deepcopy(b)
+    c["EXFORAccessionNumber"] = "50000010"
+    c["selection"] = {"default_use_e_range_MeV": [50.0, None]}
+    a2 = {**copy.deepcopy(a), "EXFORAccessionNumber": "50000010"}
+    got, _ = _probe(tmp_path / "3", [a, a2], [b, c], stem="O_16", rows=rows)
+    assert got[("record", "50000009")].categories.get("selection") == "window"
+    assert got[("record", "50000010")].uncategorised == {"selection"}

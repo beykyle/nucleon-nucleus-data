@@ -37,20 +37,22 @@ S7 restore                 D0292002                                        recor
 window band                systems with a window band (the ``*_check``     band (``band.FIELDS``: the band mark of an
                            columns)                                        angular record, the band ranges of an
                                                                            integral one), inside the table's band
-window                     systems whose window row is new or changed      status into excluded, selection, points,
-                           (``spec/windows.csv``); in the sectors the      chain, records and exclusions added /
-                           window rule newly covers (``RULE_SECTORS``:     removed / changed; checked against the new
-                           (p,n) to the IAS, proton_reaction(_direct)),    build's table (``WindowCheck``)
-                           every system with a row
+window                     systems with a row in the new build's window    status into excluded, selection, points,
+                           table (``spec/windows.csv``)                    chain, records and exclusions added /
+                                                                           removed / changed: each only as the new
+                                                                           row's rule makes it (``WindowCheck``)
 text-only                  any                                             text
 =========================  ==============================================  ===========================================
 
 Status is only ``use`` or ``excluded``: the aspect ``to_excluded`` is a status change into ``excluded``, ``status``
 any other. The window category allows only the first; a record that leaves ``excluded`` needs a named data set.
-The window categories also check the change against the new build's window table (``WindowCheck``): a status change
-into excluded, or an exclusion entry added or changed, only at an energy inside the new W_ang (angular, (p,n)) or
-W_int (integral) outside its band; integral points removed only inside the new W_int outside its band or below the
-write cut; band fields only inside the table's band. Anything else is uncategorised.
+The window categories check each change against the new build's window row (``WindowCheck``), never against the
+base's table: angular sectors change only status (into excluded inside W_ang outside its band) and the band mark;
+integral sectors lose points only below the write cut or in a firm part, and their selection, regions and chain
+change only as the row makes them. The per-point arrays (``data.flag``, ``x_err``, ``energy_resolution``, ...)
+follow the points; ``flag`` is ``data.flag`` and ``flag_notes`` only. Text is the free-text fields only
+(``TEXT_KEYS``); units, quantity, projectile, target, frame and flag labels are data. Anything else is
+uncategorised.
 
 The report lists the allowed data sets under which no change fell (an expected change that did not happen).
 
@@ -151,18 +153,50 @@ ASPECTS = ("added", "removed", "points", "values", "errors", "order", "norm", "f
            "selection", "chain", "other", "text", "excl_added", "excl_removed", "excl_changed")
 _POINT_KEYS = ("x", "y", "y_err")
 _NORM = "systematic_normalization_error"
+_FLAG = "flag"                 #: ``data.flag``: the FLAG column's per-point values
+_FLAG_NOTES = "flag_notes"     #: the record's FLAG notes (top level)
 _SELECTION_KEYS = ("selection", "regions")
+#: the free-text fields: a string under one of these keys (or in a list under one) is text; every other string
+#: (units, quantity, type, projectile, target, frame, out-of-domain label, curation flag labels, chain fields) is
+#: data-bearing and compared as it is
+TEXT_KEYS = frozenset({
+    "reason", "reasons", "note", "notes", "source", "quote", "reference", "evidence", "sign", "model",
+    "core_reason", "limit_reason", "excluded_band_reason", "default_use_reason", "set_aside_reason", "alternative_note",
+    "out_of_domain_reason", "error_model", "value_frame_unresolved", "energy_resolution_source", "bin_width_source",
+    "energy_per_nucleon_source", "self_shielding_corrected_by_authors", "author", "institute", "facility"})
+#: lists of flags ``label: text``: the label is data-bearing, the text after it free text
+FLAG_LIST_KEYS = frozenset({"flags"})
+_LABEL = re.compile(r"^([a-z][a-z0-9_]*):")
 
 
-def skeleton(obj):
-    """The object with every string blanked: what is left are its numbers, booleans and structure."""
+def _flag_label(text) -> str:
+    m = _LABEL.match(text) if isinstance(text, str) else None
+    return m[1] if m else ""
+
+
+def skeleton(obj, key: str | None = None):
+    """The object with its free text blanked (``TEXT_KEYS``; a flag list keeps its labels): what is left are its
+    numbers, booleans, data-bearing strings and structure."""
     if isinstance(obj, str):
-        return ""
+        return "" if key in TEXT_KEYS else obj
     if isinstance(obj, dict):
-        return {k: skeleton(v) for k, v in obj.items()}
+        return {k: skeleton(v, k) for k, v in obj.items()}
     if isinstance(obj, list):
-        return [skeleton(v) for v in obj]
+        if key in FLAG_LIST_KEYS:
+            return [_flag_label(v) if isinstance(v, str) else skeleton(v) for v in obj]
+        return [skeleton(v, key) for v in obj]
     return obj
+
+
+def _strings(obj, key: str | None = None) -> list[str]:
+    """The free text of an object (what ``skeleton`` blanks), in order."""
+    if isinstance(obj, str):
+        return [obj] if key in TEXT_KEYS or key in FLAG_LIST_KEYS else []
+    if isinstance(obj, dict):
+        return [s for k in sorted(obj) for s in _strings(obj[k], k)]
+    if isinstance(obj, list):
+        return [s for v in obj for s in _strings(v, key)]
+    return []
 
 
 def _same(a, b) -> bool:
@@ -181,6 +215,26 @@ def _close(u, v, rtol=1e-9) -> bool:
     return math.isclose(u, v, rel_tol=rtol, abs_tol=0.0)
 
 
+def _same_value(u, v) -> bool:
+    num = (int, float)
+    if isinstance(u, num) and isinstance(v, num) and not isinstance(u, bool) and not isinstance(v, bool):
+        return _close(float(u), float(v))
+    return _same(u, v)
+
+
+def align(xa, xb) -> list[tuple[int, int]]:
+    """(i, j): the points of ``xa`` and ``xb`` at the same energy (in order of occurrence): the kept points."""
+    by_x: dict = defaultdict(list)
+    for j, v in enumerate(xb):
+        by_x[_r9(v)].append(j)
+    out = []
+    for i, v in enumerate(xa):
+        cand = by_x.get(_r9(v))
+        if cand:
+            out.append((i, cand.pop(0)))
+    return out
+
+
 def point_aspects(a: dict, b: dict) -> set[str]:
     """Aspects of the change of the points: ``order`` (same rows, other order), ``points`` (x set changed),
     ``values`` / ``errors`` (y / y_err changed at an x both have)."""
@@ -190,31 +244,42 @@ def point_aspects(a: dict, b: dict) -> set[str]:
     if sorted(ra, key=repr) == sorted(rb, key=repr):
         return {"order"}
     out = set()
-    by_x: dict = defaultdict(list)
-    for r in rb:
-        by_x[_r9(r[0])].append(r)
     if Counter(_r9(r[0]) for r in ra) != Counter(_r9(r[0]) for r in rb):
         out.add("points")
-    for r in ra:
-        cand = by_x.get(_r9(r[0]))
-        if not cand:
-            continue
-        q = cand.pop(0)
-        if not _close(r[1], q[1]):
+    for i, j in align([r[0] for r in ra], [r[0] for r in rb]):
+        if not _close(ra[i][1], rb[j][1]):
             out.add("values")
-        if not _close(r[2], q[2]):
+        if not _close(ra[i][2], rb[j][2]):
             out.add("errors")
+    return out
+
+
+def data_aspects(da: dict, db: dict) -> set[str]:
+    """Aspects of a change of the ``data`` block. The per-point arrays besides x / y / y_err (``flag``, ``x_err``,
+    ``energy_resolution``, ``bin_width``, ``y_err_stat``, ...) follow the points: a point removed or added takes its
+    entries with it (the ``points`` aspect); a change at a kept point is ``flag`` (``data.flag``), ``errors`` (an
+    error array) or ``values``. An array that appears, disappears or is not per-point in both builds: ``flag`` for
+    ``data.flag``, else ``other``."""
+    out = point_aspects(da, db)
+    if not _close(da.get(_NORM), db.get(_NORM)):
+        out.add("norm")
+    xa, xb = da.get("x") or [], db.get("x") or []
+    kept = align(xa, xb)
+    for k in sorted((set(da) | set(db)) - {*_POINT_KEYS, _NORM}):
+        u, v = da.get(k), db.get(k)
+        name = "flag" if k == _FLAG else "errors" if "err" in k else "values"
+        if isinstance(u, list) and isinstance(v, list) and len(u) == len(xa) and len(v) == len(xb):
+            if any(not _same_value(u[i], v[j]) for i, j in kept):
+                out.add(name)
+        elif not _same(skeleton(u, k), skeleton(v, k)):
+            out.add("flag" if k == _FLAG else "other")
     return out
 
 
 def record_aspects(a: dict, b: dict) -> set[str]:
     """Aspects in which record ``a`` (base) and ``b`` (new) differ."""
-    da, db = a.get("data", {}), b.get("data", {})
-    out = point_aspects(da, db)
-    if not _close(da.get(_NORM), db.get(_NORM)):
-        out.add("norm")
-    rest = lambda d: {k: v for k, v in d.items() if k not in _POINT_KEYS and k != _NORM}  # noqa: E731
-    if not _same(skeleton(rest(da)), skeleton(rest(db))):
+    out = data_aspects(a.get("data", {}), b.get("data", {}))
+    if not _same(a.get(_FLAG_NOTES), b.get(_FLAG_NOTES)):
         out.add("flag")
     ca, cb = a.get("curation") or {}, b.get("curation") or {}
     sa, sb = ca.get("status", "use"), cb.get("status", "use")
@@ -222,20 +287,25 @@ def record_aspects(a: dict, b: dict) -> set[str]:
         out.add("to_excluded" if sb == "excluded" else "status")
     if not _same(_band(a), _band(b)):
         out.add("band")
-    sel = lambda r, c: skeleton({**{k: _unbanded(r.get(k), "selection") for k in _SELECTION_KEYS},  # noqa: E731
-                                 "curation": {k: v for k, v in c.items()
-                                              if k not in ("status", "reasons") and ("curation", k) not in B.FIELDS}})
-    if not _same(sel(a, ca), sel(b, cb)):
+    if not _same(_selection(a), _selection(b)):
         out.add("selection")
     if not _same(skeleton(a.get("chain")), skeleton(b.get("chain"))):
         out.add("chain")
     other = lambda r: skeleton({k: v for k, v in r.items()  # noqa: E731
-                                if k not in ("data", "curation", "chain", *_SELECTION_KEYS)})
+                                if k not in ("data", "curation", "chain", _FLAG_NOTES, *_SELECTION_KEYS)})
     if not _same(other(a), other(b)):
         out.add("other")
     if not _same(_strings(a), _strings(b)):
         out.add("text")
     return out
+
+
+def _selection(r: dict) -> dict:
+    """The record's selection / regions / curation block without status, reasons and band fields (skeleton)."""
+    c = r.get("curation") or {}
+    return skeleton({**{k: _unbanded(r.get(k), "selection") for k in _SELECTION_KEYS},
+                     "curation": {k: v for k, v in c.items()
+                                  if k not in ("status", "reasons") and ("curation", k) not in B.FIELDS}})
 
 
 def _band(rec: dict) -> dict:
@@ -248,16 +318,6 @@ def _unbanded(block, name: str):
     if not isinstance(block, dict):
         return block
     return {k: v for k, v in block.items() if (name, k) not in B.FIELDS}
-
-
-def _strings(obj) -> list[str]:
-    if isinstance(obj, str):
-        return [obj]
-    if isinstance(obj, dict):
-        return [s for k in sorted(obj) for s in [k, *_strings(obj[k])]]
-    if isinstance(obj, list):
-        return [s for v in obj for s in _strings(v)]
-    return []
 
 
 def exclusion_aspects(a: dict, b: dict) -> set[str]:
@@ -289,8 +349,6 @@ CATEGORIES: dict[str, set[str]] = {
     "text-only": {"text"},
 }
 UNCATEGORISED = "uncategorised"
-#: sectors the window rule newly covers: every system with a window row may change there, its row changed or not
-RULE_SECTORS = frozenset({"charge_exchange", "proton_reaction", "proton_reaction_direct"})
 #: the categories keyed by data set (their keys come only from the allow file); the others are keyed by system
 SUBENTRY_CATEGORIES = ("FLAG", "finite-error exclusion", "new data", "stable sort", "error column", "S7 restore")
 _KEY = re.compile(r"^([0-9A-Z]{8})(?:#([^@]+))?(?:@([0-9.eE+-]+))?$")
@@ -321,36 +379,26 @@ class DataSetKey:
 
 @dataclass
 class Keys:
-    """The keys each category allows: systems (window, window band) or data sets (the others). ``rows``: every system
-    with a window row (the window category's systems in ``RULE_SECTORS``)."""
+    """The keys each category allows: systems (window, window band) or data sets (the others)."""
     systems: dict[str, set] = field(default_factory=dict)
     subentries: dict[str, list] = field(default_factory=dict)
-    rows: set = field(default_factory=set)
 
-    def allows(self, category: str, system: tuple, sub: str, pointer: str, energies=(), sector: str = "") -> bool:
+    def allows(self, category: str, system: tuple, sub: str, pointer: str, energies=()) -> bool:
         if category == "text-only":
-            return True
-        if category == "window" and sector in RULE_SECTORS and system in self.rows:
             return True
         if category in self.systems:
             return system in self.systems[category]
         return any(k.matches(sub, pointer, energies) for k in self.subentries.get(category, ()))
 
 
-def _window_systems(base: Build, new: Build) -> tuple[set, set]:
-    changed = {s for s, row in new.windows.items() if base.windows.get(s) != row}
-    changed |= {s for s in base.windows if s not in new.windows}
-    banded = {s for s, row in new.windows.items() if row.ang_check or row.int_check}
-    return changed, banded
-
-
 def make_keys(base: Build, new: Build, allow: dict | None) -> Keys:
-    """The keys of every category: the window and window-band systems from the two builds' window tables, the data
-    sets of the other categories from ``allow`` ({category: [key, ...]}, the gate's exact lists; nothing is derived
-    from the data)."""
-    window, banded = _window_systems(base, new)
-    k = Keys(systems={"window": window, "window band": banded}, subentries={c: [] for c in SUBENTRY_CATEGORIES},
-             rows=set(new.windows) | set(base.windows))
+    """The keys of every category: the window systems are those with a row in the new build's window table (what a
+    change may be is then the row's rule: ``WindowCheck``), the window-band systems those whose row has a band; the
+    data sets of the other categories come from ``allow`` ({category: [key, ...]}, the gate's exact lists; nothing is
+    derived from the data). The base build's table is not used: a base without one is no reason to pass a change."""
+    banded = {s for s, row in new.windows.items() if row.ang_check or row.int_check}
+    k = Keys(systems={"window": set(new.windows), "window band": banded},
+             subentries={c: [] for c in SUBENTRY_CATEGORIES})
     for cat, keys in (allow or {}).items():
         if cat not in CATEGORIES or cat == "text-only":
             raise KeyError(f"no category {cat!r} takes keys")
@@ -385,14 +433,15 @@ class Change:
         return {a for a, c in self.categories.items() if c == UNCATEGORISED}
 
 
-def categorise(aspects: set, keys: Keys, system, sub, pointer, energies=(), sector: str = "",
+def categorise(aspects: set, keys: Keys, system, sub, pointer, energies=(),
                ok=lambda category, aspect: True) -> dict[str, str]:
     """aspect -> the first category (in ``CATEGORIES`` order: named data sets, then systems) that allows it for this
-    system / subentry."""
+    system / subentry and whose check (``ok``) passes."""
     out = {}
     for a in sorted(aspects):
         out[a] = next((c for c, allowed in CATEGORIES.items()
-                       if a in allowed and keys.allows(c, system, sub, pointer, energies, sector) and ok(c, a)), UNCATEGORISED)
+                       if a in allowed and keys.allows(c, system, sub, pointer, energies) and ok(c, a)),
+                      UNCATEGORISED)
     return out
 
 
@@ -445,17 +494,31 @@ def _range_inside(rng, bands) -> bool:
 
 @dataclass
 class WindowCheck:
-    """Whether a window or window-band change of one record / exclusion entry is what the new build's window table
-    (``row``, the system's row; None: no row) makes of it:
+    """Whether a window or window-band change of one record / exclusion entry is what the new build's window row
+    (``row``, the system's; None: no row, nothing passes) makes of it. ``written``: (corpus, sector, subentry) of every
+    record of the new build.
 
-    - status into excluded (and an exclusion entry added or changed): its energy inside the new W_ang (angular
-      sectors) or W_int (integral; an integral entry without an energy passes), outside the band;
-    - integral points removed: every removed energy inside the new W_int outside its band, or below the write cut;
-      angular records lose no points to a window;
-    - band fields: the angular mark's energy and range inside a W_ang band, the integral ranges inside W_int bands.
+    Angular sectors (W_ang; the window sets status only): status into excluded at an energy inside W_ang outside its
+    band; the band mark inside its band. No record, exclusion entry, point, selection or chain change.
+
+    Integral sectors (W_int):
+
+    - points removed only below the write cut or inside a firm part above the floor (``Windows.drop_bands``); points
+      added only at or above the write cut;
+    - a record removed only if every point of it is so; added only if all its points are at or above the write cut
+      and one lies inside W_int (a set the window now writes);
+    - status into excluded only if every point lies inside W_int outside its band (nothing in the default-use range);
+    - an exclusion entry added or changed only with the window's own reason (every point below the write cut, or
+      inside a firm part), removed only if the new build writes the set;
+    - selection only in the window's fields, each what the row makes: ``regions`` = {windows: ``Windows.to_json``,
+      write_from_MeV: ``Windows.write_from``[, smooth_min_MeV]}, ``default_use_e_range_MeV`` from ``use_from`` (or
+      as before), no other field;
+    - chain only for a record with a point inside W_int or below the write cut (base or new);
+    - band ranges inside the band.
     """
     row: object  #: ``windows.Windows`` or None
     sector: str
+    written: frozenset = frozenset()
 
     @property
     def integral(self) -> bool:
@@ -464,16 +527,36 @@ class WindowCheck:
     def _win(self):
         return (self.row.int_, self.row.int_check) if self.integral else (self.row.ang, self.row.ang_check)
 
-    def write_cut(self) -> float:
-        """The integral write cut (``windows.Windows.write_from``)."""
-        return self.row.write_from
-
     def excluded_at(self, E) -> bool:
+        """Inside the window's clear part: in W_ang / W_int, outside its band."""
         win, band = self._win()
         return _inside(E, win) and not _inside(E, band)
 
     def removed_ok(self, E) -> bool:
-        return self.excluded_at(E) or (E is not None and E < self.write_cut())
+        """An integral point the window does not write: below the write cut or inside a firm part above the floor."""
+        return E is not None and (E < self.row.write_from or _inside(E, self.row.drop_bands))
+
+    def _affected(self, *recs) -> bool:
+        xs = [v for r in recs if r is not None for v in (r.get("data") or {}).get("x") or [] if v is not None]
+        return any(_inside(v, self.row.int_) or _inside(v, self.row.int_check) or v < self.row.write_from for v in xs)
+
+    def _selection_ok(self, a: dict, b: dict) -> bool:
+        sa, sb = _selection(a), _selection(b)
+        ra, rb = sa.pop("regions") or {}, sb.pop("regions") or {}
+        sel_a, sel_b = dict(sa.pop("selection") or {}), dict(sb.pop("selection") or {})
+        if not _same(sa, sb):           # the curation block (flags, core, group, stratum): not the window's
+            return False
+        rng = "default_use_e_range_MeV"
+        lo_a, lo_b = (sel_a.pop(rng, None) or [None, None]), (sel_b.pop(rng, None) or [None, None])
+        if not _same(sel_a, sel_b):
+            return False
+        if not _same(lo_a, lo_b) and (lo_b[1] != lo_a[1] or lo_b[0] not in (self.row.use_from, lo_a[0])):
+            return False
+        if _same(ra, rb):
+            return True
+        want = {"windows": skeleton(self.row.to_json()), "write_from_MeV": self.row.write_from}
+        return {k: v for k, v in rb.items() if k != "smooth_min_MeV"} == want and (
+            "smooth_min_MeV" not in rb or rb["smooth_min_MeV"] == ra.get("smooth_min_MeV", rb["smooth_min_MeV"]))
 
     def record(self, a: dict | None, b: dict | None):
         def ok(category: str, aspect: str) -> bool:
@@ -483,43 +566,64 @@ class WindowCheck:
                 return False
             rec = b if b is not None else a
             E = rec.get("energy")
-            xs = [v for v in (rec.get("data") or {}).get("x") or [] if v is not None]
-            if aspect == "to_excluded":
-                if self.integral and E is None:
-                    return bool(xs) and all(self.removed_ok(v) for v in xs)
-                return self.excluded_at(E)
-            if aspect == "points":
-                if not self.integral or a is None or b is None:
-                    return False
-                gone = Counter(_r9(v) for v in a["data"]["x"]) - Counter(_r9(v) for v in b["data"]["x"])
-                return all(self.removed_ok(v) for v in gone.elements())
+            xs = lambda r: [v for v in (r.get("data") or {}).get("x") or [] if v is not None]  # noqa: E731
             if aspect == "band":
                 mark, rngs = B.angular_band(b or {}), B.ranges(b or {})
                 if self.integral:
                     return all(_range_inside(r, self.row.int_check) for r in rngs) and not mark
                 if not mark:
                     return not _inside(E, self.row.ang_check)
-                return _inside(E, self.row.ang_check) and all(_range_inside(r, self.row.ang_check)
-                                                               for r in rngs)
-            return True
+                return _inside(E, self.row.ang_check) and all(_range_inside(r, self.row.ang_check) for r in rngs)
+            if not self.integral:
+                return aspect == "to_excluded" and self.excluded_at(E)
+            if aspect == "to_excluded":
+                return bool(xs(rec)) and all(self.excluded_at(v) for v in xs(rec))
+            if aspect == "removed":
+                return bool(xs(a)) and all(self.removed_ok(v) for v in xs(a))
+            if aspect == "added":
+                return bool(xs(b)) and all(v >= self.row.write_from for v in xs(b)) and any(
+                    _inside(v, self.row.int_) for v in xs(b))
+            if aspect == "points":
+                if a is None or b is None:
+                    return False
+                ca, cb = Counter(_r9(v) for v in xs(a)), Counter(_r9(v) for v in xs(b))
+                return (all(self.removed_ok(v) for v in (ca - cb).elements())
+                        and all(v >= self.row.write_from for v in (cb - ca).elements()))
+            if aspect == "selection":
+                return a is not None and b is not None and self._selection_ok(a, b)
+            if aspect == "chain":
+                return self._affected(a, b)
+            return False
         return ok
 
-    def exclusion(self, energies):
+    def exclusion(self, a: dict | None, b: dict | None, corpus: str, sub: str):
         def ok(category: str, aspect: str) -> bool:
-            if category != "window" or aspect not in ("excl_added", "excl_changed"):
+            if category != "window":
                 return True
-            if self.row is None:
+            if self.row is None or not self.integral:
                 return False
-            es = [e for e in energies if e is not None]
-            if not es:
-                return self.integral
-            return all(self.removed_ok(e) if self.integral else self.excluded_at(e) for e in es)
+            if aspect == "excl_removed":
+                return (corpus, self.sector, sub) in self.written
+            if aspect in ("excl_added", "excl_changed"):
+                return self.window_reason(_reason(b))
+            return False
         return ok
+
+    def window_reason(self, reason: str) -> bool:
+        """The integral window's own reason for leaving a whole set out (``integral_curate._integral_window``)."""
+        heads = [f"every point below {self.row.write_from:.4g} MeV ("]
+        heads += [f"every point inside {lo:g}-{hi:g} MeV (" for lo, hi in self.row.drop_bands]
+        return any(reason.startswith(h) for h in heads)
+
+
+def _reason(e: dict | None) -> str:
+    return str(((e or {}).get("chain") or [{}])[-1].get("reason", ""))
 
 
 def compare(base: Build, new: Build, keys: Keys) -> list[Change]:
     """Every record and exclusion entry that differs between the builds, with its aspects and categories."""
     out = []
+    written = frozenset((i[0], i[1], i[3]) for i in new.records)
     for ident in sorted(set(base.records) | set(new.records), key=repr):
         a, b = base.records.get(ident), new.records.get(ident)
         if a is not None and b is not None:
@@ -532,10 +636,9 @@ def compare(base: Build, new: Build, keys: Keys) -> list[Change]:
         system = _rec_system(ident, rec)
         st = {(r.get("curation") or {}).get("status", "use") for r in (a, b) if r is not None}
         npts = max(len((r.get("data") or {}).get("x") or []) for r in (a, b) if r is not None)
-        ok = WindowCheck(new.windows.get(_row_system(system, rec)), ident[1]).record(a, b)
+        ok = WindowCheck(new.windows.get(_row_system(system, rec)), ident[1], written).record(a, b)
         out.append(Change("record", ident[0], ident[1], system, ident[3], ident[4], ident[5], (ident[5],), asp,
-                          categorise(asp, keys, system, ident[3], ident[4], (ident[5],), ident[1], ok), npts,
-                          "use" in st))
+                          categorise(asp, keys, system, ident[3], ident[4], (ident[5],), ok), npts, "use" in st))
     for ident in sorted(set(base.exclusions) | set(new.exclusions), key=repr):
         a, b = base.exclusions.get(ident), new.exclusions.get(ident)
         if a is not None and b is not None:
@@ -548,10 +651,9 @@ def compare(base: Build, new: Build, keys: Keys) -> list[Change]:
         system = _excl_system(ident, e)
         sub = ident[2] or ident[3]
         energies = ident[9] or (ident[8],)
-        ok = WindowCheck(new.windows.get(system), ident[1]).exclusion(energies)
+        ok = WindowCheck(new.windows.get(system), ident[1], written).exclusion(a, b, ident[0], sub)
         out.append(Change("exclusion", ident[0], ident[1], system, sub, ident[4], ident[8], energies, asp,
-                          categorise(asp, keys, system, sub, ident[4], energies, ident[1], ok),
-                          int(e.get("count", 1))))
+                          categorise(asp, keys, system, sub, ident[4], energies, ok), int(e.get("count", 1))))
     return out
 
 
