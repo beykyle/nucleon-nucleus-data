@@ -381,3 +381,22 @@ def test_flag_reaches_the_record():
     m.flag = None
     p = serialize.to_record(m, corpus="kduq", sector="neutron_elastic", projectile="neutron", target=(40, 20)).payload
     assert "flag" not in p["data"] and "flag_notes" not in p
+
+
+def test_check_chain_replay_compares_the_per_point_arrays():
+    import importlib.util
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parents[1] / "scripts" / "check_chain.py"
+    spec = importlib.util.spec_from_file_location("check_chain", path)
+    cc = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(cc)
+    rec = C.payload_points({"data": {"x": [1.0, 2.0], "y": [1.0, 2.0], "y_err": [0.1, 0.1], "flag": [1.0, None]}})
+    replay = C.Points([1.0, 2.0], [1.0, 2.0], [0.1, 0.1], 0.0, {"x_err": np.zeros(2), "flag": np.array([1.0, np.nan])})
+    assert cc.same_aligned(replay, rec)
+    assert not cc.same_aligned(replace_flag(replay, [2.0, np.nan]), rec)
+    assert not cc.same_aligned(C.Points([1.0, 2.0], [1.0, 2.0], [0.1, 0.1]), rec)
+
+
+def replace_flag(p, flag):
+    return C.Points(p.x, p.y, p.y_err, p.norm, {**p.aligned, "flag": np.asarray(flag, dtype=float)})
