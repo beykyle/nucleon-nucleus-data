@@ -108,8 +108,7 @@ Loaders written for v1 need a v1 snapshot (docs/SNAPSHOTS.md).
 
 ## excluded.json
 
-`{"corpus", "sectors": {sector: {"read", "written", "excluded_count", "combined"?, "routed_out"?, "routed_in"?,
-"excluded": [entry]}}}`. An entry holds what is known of the data set when it is left out (`subentry`, `entry`,
+`{"corpus", "sectors": {sector: {"read", "written", "excluded_count", "combined"?, "excluded": [entry]}}}`. An entry holds what is known of the data set when it is left out (`subentry`, `entry`,
 `pointer`, `target`, `projectile`, `quantity`, `type`, `energy`, `ex_energy`, `kinematics`), for the tabulated corpora
 `category` and `spec_row`, and `chain`, ending in an `exclude` step (docs/CHAIN.md). The data sets of one subentry
 left out at many incident energies by one rule are one entry with `energies` (sorted) and `count` in place of `energy`;

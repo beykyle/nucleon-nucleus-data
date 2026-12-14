@@ -70,7 +70,7 @@ def reader_location(source: str) -> str:
 
 
 _MODULES = ("decisions", "elm_evaluation", "integral_curate", "elm_curate", "elm_light", "elm", "author_errors",
-            "kinematics", "composition", "fluctuation", "munge", "overrides", "errors", "spec", "rotor", "serialize",
+            "kinematics", "composition", "windows", "averaging", "munge", "overrides", "errors", "spec", "rotor", "serialize",
             "annotate", "corpus", "read", "x4text")
 _CITED = re.compile(r"\b(" + "|".join(_MODULES) + r")\.([A-Za-z_][A-Za-z0-9_]*)")
 

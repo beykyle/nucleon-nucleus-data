@@ -218,3 +218,10 @@ def test_counts_are_read_and_combined_only():
     with pytest.raises(KeyError):
         exclusions.count("x", "y", routed_out=1)
     exclusions.LEDGER.pop(("x", "y"), None)
+
+
+def test_no_routing_counters_anywhere():
+    """read = written + excluded + combined: no routed_* counter in the curation or the documents."""
+    root = Path(__file__).resolve().parents[1]
+    for f in ("src/nn_corpora/integral_curate.py", "docs/CHAIN.md", "docs/METHODS.md", "docs/RECORD_SCHEMA.md"):
+        assert "routed_" not in (root / f).read_text(), f

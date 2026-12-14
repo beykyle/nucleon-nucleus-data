@@ -455,3 +455,10 @@ def test_band_fields_are_the_curations():
 
     assert B.FIELDS == (("curation", windows.ANGULAR_BAND), ("selection", windows.INTEGRAL_BAND))
     assert (windows.ANGULAR_BAND, windows.INTEGRAL_BAND) == ("window_band", "band_e_range_MeV")
+
+
+def test_trace_cites_only_existing_modules():
+    import importlib
+
+    for m in T._MODULES:
+        importlib.import_module(f"nn_corpora.{m}")

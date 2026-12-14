@@ -305,10 +305,10 @@ out) and a chain that ends in an `exclude` step: its stage, its reason, and, whe
 the table (`register`) and `key`. Where the set was read, the chain starts with its `read` and carries the steps applied
 before it was left out. Each sector section states its counts, and
 
-  read = written + excluded + combined + routed_out - routed_in,
+  read = written + excluded + combined,
 
-where `combined` counts data sets merged into another record and `routed_out` / `routed_in` count sets one build reads
-for another corpus (the out-of-domain routing to `elm_test`). `tests/test_exclusions.py` checks the balance.
+where `combined` counts data sets merged into another record; a set is counted in the corpus that writes it.
+`tests/test_exclusions.py` checks the balance.
 
 Sets are left out at these stages:
 

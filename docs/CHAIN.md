@@ -153,9 +153,8 @@ One file per corpus, a section per sector:
                            "reason": "dominated by Gamow-Teller strength, not the isobaric analog state"}]}]}}}
 ```
 
-Per sector, `read = written + excluded + combined + routed_out - routed_in`: `combined` counts the data sets merged
-into another record (`combine`), `routed_out` / `routed_in` the data sets one sector reads for another corpus (the
-deformed targets and inverse kinematics routed to elm_test). `tests/test_exclusions.py` checks this against the
+Per sector, `read = written + excluded + combined`: `combined` counts the data sets merged into another record
+(`combine`); a set is counted in the corpus that writes it. `tests/test_exclusions.py` checks this against the
 records on disk, that every key of the hand-curated drop tables names a data set the build read, and that no data set
 is left out twice. The data sets of one subentry left out at many incident energies by one rule (a light-target
 excitation function read as one-angle distributions) are one entry with `energies` and `count`; `excluded` in the

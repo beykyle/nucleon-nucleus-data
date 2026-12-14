@@ -60,7 +60,7 @@ The full sequence (TALYS, sm3, manifests, the generated views, the chain checks)
 | [docs/RECORD_SCHEMA.md](docs/RECORD_SCHEMA.md) | every field of a record |
 | [docs/METHODS.md](docs/METHODS.md) | the methods the steps implement |
 | `docs/generated/<corpus>/` | per corpus, generated from the data: `DECISIONS.md` and `COVERAGE.md` |
-| [evidence/](evidence/) | the evidence behind decisions too long for a reason: author uncertainty sources, σ_tot low-energy limits, sample compositions, frame verdicts |
+| [evidence/](evidence/) | the evidence behind decisions too long for a reason: author uncertainty sources, the energy windows (windows.md), sample compositions, frame verdicts |
 | [docs/EXFOR_ERRORS_FOR_NRDC.md](docs/EXFOR_ERRORS_FOR_NRDC.md) | errors found in EXFOR, for the compilers |
 
 ## Sources

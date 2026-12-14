@@ -1317,9 +1317,6 @@ def to_records(result: IntegralResult) -> None:
             continue
         rec = _record(s)
         result.records.append(rec)
-        if result.ledger and s.ledger and rec.payload["corpus"] != s.ledger:  # routed by its file target
-            exclusions.count(s.ledger, result.ledger_sector, routed_out=1)
-            exclusions.count(rec.payload["corpus"], result.ledger_sector, routed_in=1)
         if s.entry not in result.bibtex:
             result.bibtex[s.entry] = bibtex(s.entry)
 

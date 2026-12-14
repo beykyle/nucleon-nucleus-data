@@ -6,8 +6,9 @@ with its type (ENDF/B-VIII.1 MF2 MT151, as shipped with TALYS, structure/resfile
 
     NN_RIPL3_DIR=~/nook/data/ripl3/resonances NN_TALYS_DIR=/path/to/talys uv run python scripts/make_resonance_limits.py
 
-Numbers only (no evaluated files are copied); the Nook and TALYS commits and the RIPL-3 file md5 are in the header. Used by
-integral_curate.low_energy_limit (decisions: E_FLOOR_MEV, LEVEL_SPACINGS, AVERAGING_FRACTION, SMOOTH_POTENTIAL).
+Numbers only (no evaluated files are copied); the Nook and TALYS commits and the RIPL-3 file md5 are in the header. Read
+by nn_corpora.averaging (D0 normalises the level spacing D(E) of the averaging width I(E) = max(0.05E, 5D);
+decisions.RESONANCE_TABLE). The energy windows themselves are spec/windows.csv (nn_corpora.windows).
 """
 from __future__ import annotations
 
