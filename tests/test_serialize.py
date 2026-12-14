@@ -28,6 +28,10 @@ class FakeDistribution:
         self.Einc, self.Einc_err, self.Einc_units = 65.0, 0.0, "MeV"
         self.Ex, self.Ex_err, self.Ex_units = 0.0, 0.0, "MeV"
         self.notes = ["divided by the Rutherford cross section"]
+        self.flag = None  # no FLAG column
+
+    def add_flag(self, data):
+        """exfor_tools >= 1.4: writes the points' EXFOR FLAG; this data set has none."""
 
     def to_dataframe(self, citation=""):
         from exfor_tools.distribution import AngularDistribution
