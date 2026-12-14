@@ -22,6 +22,7 @@ Records extend what `exfor_tools` writes (`Distribution.to_dataframe`), so files
 | `energy`, `energy_err`, `energy_units` | incident lab energy of an angular record (MeV) |
 | `x_units`, `y_units` | `CM-degrees` / `MeV`; `b/sr`, `no-dim`, `b` |
 | `data` | the points (below) |
+| `flag_notes` | with `data.flag`: what each flag value means (the BIB keyword FLAG), keyed by the value as text (`"1"`) |
 | `notes` | provenance remarks no step carries: natural targets, EXFOR reassignments and substitutions, frame verdicts, "derived from" / "copied from" lines |
 | `chain` | how the record was made: the steps from the EXFOR read to the record (docs/CHAIN.md) |
 | `summed_excitation_max_MeV` | only on quasi-elastic records (EXFOR `SCT`, summed below an upper bound on the residual's excitation): that bound. The published corpora count them as elastic; a consumer may filter on it |
@@ -34,6 +35,7 @@ Records extend what `exfor_tools` writes (`Distribution.to_dataframe`), so files
 | `x`, `x_err` | CM angle (deg) or lab energy (MeV) |
 | `y`, `y_err` | the values and their per-point uncertainty (the total the curation uses) |
 | `systematic_normalization_error` | the fractional, fully correlated normalisation uncertainty (5 % where none is reported: a `norm` step with `default`) |
+| `flag` | only where the EXFOR data set has a FLAG column: EXFOR's flag of each point (null where a point has none; all null after a pointer average) |
 
 Units are homogenised: energies in MeV, angles in CM degrees, cross sections in b or b/sr.
 
@@ -45,7 +47,7 @@ Units are homogenised: energies in MeV, angles in CM degrees, cross sections in 
 | `pointer` | the EXFOR pointer of a data set that is one of several in its subentry |
 | `evaluations` | the evaluations that have seen the record (`"elm-evaluation v1"`); an evaluation that changes nothing leaves no step |
 | `curation` | the quality block (below) |
-| `selection` | only what `curation` does not hold: `default_use_e_range_MeV`, `evaluation_sets`, a used record's `reasons`; omitted when empty |
+| `selection` | only what `curation` does not hold: `default_use_e_range_MeV`, `check_e_range_MeV` (integral points of the system's check band, lo <= x < hi: written, a check group, not for training; `annotate.check_points`), `evaluation_sets`, a used record's `reasons`; omitted when empty |
 | `natural_target` | measured on a natural sample (kept as the dominant isotope where it is ≥ 90 %, docs/METHODS.md) |
 | `run_configuration` | a run's setup where one subentry holds several (decisions.RUN_CONFIGURATION) |
 | `out_of_domain`, `out_of_domain_reason` | only in `elm_test`: `"deformed"`, `"inverse-kinematics"` or `"odd-A"` (decisions.OUT_OF_DOMAIN) |
@@ -54,8 +56,8 @@ Units are homogenised: energies in MeV, angles in CM degrees, cross sections in 
 
 | field | meaning |
 |---|---|
-| `status` | `"use"` or `"excluded"`: a record kept in the corpus but not for use (a quality problem) |
-| `reasons` | why it is excluded (empty when used) |
+| `status` | `"use"`, `"check"` or `"excluded"` (precedence excluded > check > use): `"excluded"` a record kept in the corpus but not for use (a quality problem, or inside its system's energy window); `"check"` a record for checking a calibration, not for training (inside the check band of its system's window; docs/METHODS.md, Energy windows) |
+| `reasons` | why it is excluded or in the check group (empty when used) |
 | `core`, `core_reason` | a curated list of records a calibration should not miss (decisions.CORE, criteria decisions.CORE_CRITERIA): accurate, precise, or the only data in a region of energy, A and Z; never set in `elm_test` |
 | `group` | the EXFOR entry: the unit a calibration's train / hold-out split should keep whole |
 | `stratum` | `sector` (the source sector, shared by `_direct` copies), `a_tier`, `energy_bands` (points per band 0-10, 10-30, 30-80, > 80 MeV) and `energy_band_majority` |
@@ -78,7 +80,7 @@ Integral sectors (`neutron_total`, `proton_reaction`, `proton_reaction_inverse`;
 | `normalization_components` | `[{group, fraction, reason, kind}]`: normalisation (and shape) contributions; a group shared by records is correlated across them |
 | `composition` | the sample: kind (isotopic, natural, mixture), isotopes and fractions, source |
 | `exfor` | the EXFOR reaction, quantity, first author, year, institute, facility and target as coded |
-| `regions` | σ_tot only: `low_energy_limit_MeV` (nothing below is written), `smooth_min_MeV` (between the two, resonances or fluctuations to be energy-averaged), `limit_reason`, `limit_details`, excluded bands |
+| `regions` | σ_tot and σ_R: `windows`, the system's energy windows (`spec/windows.csv`): `ang`, `int`, `ang_check`, `int_check` as lists of `[lo, hi]` MeV bands (lo <= E < hi; a band from the floor starts at 0.01 MeV) and one `reason` with its evidence anchor; `write_from_MeV` (nothing below is written); σ_tot also `smooth_min_MeV` (the energy above which the self-shielding estimate takes σ_tot as smooth) |
 | `sample_thickness`, `self_shielding_corrected_by_authors` | σ_tot: the sample thickness read from EXFOR and whether the authors corrected for self-shielding |
 | `inverse_kinematics`, `nucleus`, `measured_quantity`, `energy_per_nucleon_source`, `data.energy_per_nucleon` | `proton_reaction_inverse` only: the beam nucleus on hydrogen, what was measured, and the beam energy per nucleon; `x` is the equal-velocity proton energy |
 

@@ -45,16 +45,17 @@ Example: `read O0032002 (exfor_entry)`.
 
 Stage `curate` (or `convert` for blank and sparse points, `evaluate` for points the ELM evaluation removes); not
 invertible. Fields: `removed` (indices into the points as they were), `kind` (`blank`: no value; `bound`: \|A_y\|
-above `limit`; `angle`: x below `limit`; `downsample`: at most `limit` points per MeV; `band`: x inside `band`;
+above `limit`; `angle`: x below `limit`; `downsample`: at most `limit` points per MeV; `band`: x inside `band`, the
+part of a system's integral energy window above the floor (lo <= x < hi);
 `point`: points named one by one) and the reason.
 Example: `drop 3 pt (single points): ...`, `drop 41 pt (at most 1 per MeV): ...`.
 
 ### window
 
 Stage `curate`; not invertible. Keeps the points with `lo <= x <= hi` (either bound may be absent); `removed`
-records which went; `units` (MeV, MeV/u, deg). Used for energy ranges, the sigma_tot low-energy limit and the
-hold-out energy start.
-Example: `window ≥ 3.2 MeV: the 5 %-of-E averaging limit, evidence/e_low.md`.
+records which went; `units` (MeV, MeV/u, deg). Used for energy ranges, the write cut of a system's integral energy
+window (docs/METHODS.md, Energy windows) and the hold-out energy start.
+Example: `window ≥ 0.64 MeV: written from 0.64 MeV, one factor-2 bin below the integral window's edge 1.28 MeV, ...`.
 
 ### sort
 
@@ -170,7 +171,8 @@ exclusions: their reasons are in the `curation` block (docs/RECORD_SCHEMA.md).
 Metadata that describe the data without changing a number: `composition` and `natural_target`, the target
 relabelling of natural samples, `normalization_components`, `regions`, `selection` and `default_use_e_range_MeV`,
 `core`, the `curation` block (status, flags, reasons), `out_of_domain`, `summed_excitation_max_MeV`,
-`value_frame_unresolved`, `notes`. They are documented in docs/RECORD_SCHEMA.md; their methods in docs/METHODS.md.
+`value_frame_unresolved`, `notes`. The curation status set by an energy window (`excluded`, `check`) is one of them.
+They are documented in docs/RECORD_SCHEMA.md; their methods in docs/METHODS.md.
 
 ## Reason style
 

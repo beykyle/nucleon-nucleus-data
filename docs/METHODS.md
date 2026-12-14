@@ -280,7 +280,7 @@ A `drop` step removes points and records their indices; it has no inverse.
   are not thinned.
 - **Single points** (kind `point`, stage evaluate): points named one by one with the reason (an EXFOR-flagged angle off
   the paper's grid; levels of an unresolved multiplet not fitted at some angles; `elm_evaluation.EXCLUDED_POINTS`).
-- **Bands** (kind `band`): see [sigma_tot low-energy limit](#sigma_tot-low-energy-limit-e_low).
+- **Bands** (kind `band`): the part of an integral window above the floor ([Energy windows](#energy-windows)).
 
 **Sparse sets** are left out whole (`exclude`, stage convert), not thinned: an angular distribution with fewer than 3
 angles (static corpora) or 5 (ELM family, `spec.ELM_MIN_NUM_PTS`) cannot constrain a potential. The count is made
@@ -322,12 +322,12 @@ Sets are left out at these stages:
   `DROP_DUPLICATES`, `DROP_INCONSISTENT`, `DROP_MISCOMPILED`, `EXFOR_ERRORS`; the compilation errors are reported in
   [EXFOR_ERRORS_FOR_NRDC.md](EXFOR_ERRORS_FOR_NRDC.md)); data superseded per EXFOR STATUS `SPSDD` (ELM family only);
   per-corpus tables (`decisions.EXCLUDED`, `elm_light.MANUAL_DROPS`, ...); sets with every point outside the curated
-  energy window or below the low-energy limit.
+  energy window or below the integral window's write cut.
 - **evaluate:** the ELM evaluation (`elm_evaluation.EXCLUDED_SUBENTRIES`, `EXCLUDED_RECORDS`), e.g. neutron elastic
   sets in the isolated-resonance region of 208Pb that disagree with an energy-averaged model by factors of 1.5–2.7.
 
 Records kept but not used by default are records, not exclusions: they stay in the corpus with
-`selection.default_use = false` and the reasons (e.g. neutron elastic below E_low; unknown sample composition; sets
+curation status "excluded" (or "check") and the reasons (e.g. angular data inside their system's window; unknown sample composition; sets
 set aside after comparison with other data).
 
 ## The ELM relative error floor
@@ -423,77 +423,71 @@ remainder to be filled with the element's other isotopes in natural proportions 
 a threshold can be left out with the amount recorded (the calibration setting is 0.1 %,
 `decisions.CALIBRATION_MIN_FRACTION`). A record without a composition block is its target isotope.
 
-## sigma_tot low-energy limit E_low
+## Energy windows
 
-Op: `window` (curate); `drop` (kind `band`). Code: `integral_curate.low_energy_limit`, `e_low`; `decisions.E_LOW_TABLE`,
-`E_FLOOR_MEV`, `AVERAGING_FRACTION`, `LEVEL_SPACINGS`, `FLUCTUATION_THRESHOLD`, `RESOLVED_MAX_MEV`, `SMOOTH_POTENTIAL`,
-`EXCLUDED_BANDS_MEV`.
+Op: `window` (curate), `drop` (kind `band`) for the integral points; curation status for the angular records. Code:
+`nn_corpora.windows` (the table `spec/windows.csv`), `integral_curate._integral_window` and `apply_selection`,
+`elm_evaluation.window_status`; `decisions.E_FLOOR_MEV`, `WINDOW_WRITE_CUT`.
 
-An optical model gives the energy-averaged cross section. At low energy sigma_tot shows isolated or overlapping
-resonances that an average over an interval I(E) smooths only if I covers several level spacings. E_low is the energy
-from which a target's sigma_tot is used by default. It is set per target from the data:
+An optical model gives the energy-averaged cross section, and TALYS's compound elastic is energy-averaged too. At low
+energy the data show isolated or overlapping resonances; an energy average of the data over an interval I(E) reduces
+them only where I covers several level spacings. Where it cannot reduce them to the level the model describes, the
+data are not used. Each system (corpus, target, projectile) has one row of `spec/windows.csv` with two windows of
+incident lab energy, each a list of bands lo <= E < hi:
 
-- the averaging interval is a Lorentzian of half-width I(E) = max(f E, k D(E)) with f = 0.05 (`AVERAGING_FRACTION`)
-  and k = 5 (`LEVEL_SPACINGS`), D the s-wave level spacing;
-- the residual fluctuation of the averaged data about a smooth local reference, beyond statistics
-  ([Fluctuations](#fluctuations)), is computed in factor-2 energy bins for each dense set;
-- walking down from the top populated bin, E_low is the lower edge of the last bin in which every bin with at least 3
-  averages has a fluctuation <= X = 5 % (`FLUCTUATION_THRESHOLD`);
-- the guard is the energy from which I <= 0.3 E; below it the interval is too wide to be an energy average;
-- each value is uncertain by one factor-2 bin.
+- **W_ang**, the angular window: elastic dσ/dΩ (and its `_direct` copy) and elastic A_y records, neutrons and
+  protons, whose incident energy lies in it are kept with curation status "excluded" and the reason (A_y follows
+  dσ/dΩ);
+- **W_int**, the integral window: σ_tot and σ_R points in it are not used. For a neutron row W_int lies inside W_ang
+  (the angle-integrated cross section averages more structure than the angular data); for a proton row the two are
+  the same.
 
-The per-target values, with the limiting bin and the method's settings, are in
-[evidence/e_low.md](../evidence/e_low.md) (`decisions.E_LOW_TABLE`). What the curation does with them:
+A window may end in a **check band**: the part between the window's firm edge and its top, where the evidence for the
+edge is marginal. Angular records inside W_ang's check band get curation status "check"; integral points inside
+W_int's check band are written and marked (`selection.check_e_range_MeV`), and a record with no default-use point
+outside the band gets status "check". The check group is for checking a calibration, not for training. Status
+precedence: excluded > check > use.
 
-- no point below 10 keV is written for any target (`E_FLOOR_MEV`): thermal and solid-state data (Bragg edges, chemical
-  binding) are not optical-model observables;
-- a target with an E_low is written from E_low / 2 (a `window` step: one bin below, so a later refresh can move the
-  limit down) and used by default from E_low (`regions.limit_details.default_use_from_MeV`);
-- a target with no usable average is written from the guard and used by default from the smooth region (3 MeV for
-  `elm`, 10 MeV for `elm_light`; `decisions.SMOOTH_MIN_DEFAULT`).
+Each row gives its `source` (`data`: the averaged data; `model`: the level spacing or the evaluated resolved range;
+`default`: the light-proton or no-window default; `data end`: the data stop there) and its evidence, an anchor in
+[evidence/windows.md](../evidence/windows.md), which has the per-system tables (estimators, fluctuation per bin,
+compound-elastic support). The reason of every exclusion is the row's reason with that anchor. A record measured on a
+natural sample and written as its dominant isotope uses the natural element's row. There is no computed fallback: a
+build stops at a system with data and no row (`windows.MissingRow`), and the table is checked when it is read
+(edges ascending and non-overlapping; neutron W_int inside W_ang; proton W_int equal to W_ang with the same check
+band; each check band inside a band of its window, ending at that band's top; a source, an evidence anchor and a
+reason on every row).
 
-Targets not in the table get a computed limit: the lower of (a) the energy where the 5 %-of-E average covers 5 s-wave
-spacings, E = 5 D0 / 0.05 (D0 from RIPL-3), and (b) the top of the ENDF/B-VIII.1 resolved-resonance range (LRU = 1);
-for a light target an LRU = 0 range below 20 MeV (tabulated structure, no parameters) also counts. Both inputs are in
-`external/resonance_limits.csv` (`scripts/make_resonance_limits.py`). Spacings shrink fast with excitation, which is
-why the thermal D0 alone would set far too high a limit and the lower of the two is taken. A natural target uses its
-most abundant isotope. Above that limit `fluctuation.boundary` is run on the dense sets: for heavy targets (threshold
-X = 5 %) its result sets the default-use limit; for light targets (threshold 25 %) it raises the written limit.
-Manual limits (`RESOLVED_MAX_MEV`: 16O resonances to about 4.5 MeV) override the computation. 12C is smooth potential
-scattering below its first resonance at 2.08 MeV and is kept down to the floor, with the resonances at 2.08–4.5 MeV
-left out as a band (`drop`, kind `band`; `EXCLUDED_BANDS_MEV`). These light-target rules apply to the natural element's
-file too.
+What is written of the integral points:
 
-Records carry the limits in `regions` (`low_energy_limit_MeV`, `smooth_min_MeV`, `limit_reason`, `limit_details`).
-Neutron elastic angular records of the ELM family below their target's E_low, or inside one of its σ_tot resonance
-bands (`EXCLUDED_BANDS_MEV`: 12C and natC at 2.08–4.5 MeV, lower end included), are kept with curation status
-"excluded" (`elm_evaluation.neutron_elastic_exclusion`; a natural target uses the natural element's limit and band):
-there the averaging cannot reduce the resonance structure to 5 %, the region includes resolved resonances, and
-TALYS's energy-averaged compound elastic does not hold. 12C's smooth potential scattering below 2.08 MeV stays in use,
-as its σ_tot does.
+- nothing below 10 keV for any system (`E_FLOOR_MEV`): thermal and solid-state data (Bragg edges, chemical binding)
+  are not optical-model observables;
+- a W_int band starting at the floor: written from the write cut, used by default from the band's top
+  (`selection.default_use_e_range_MeV`); the write cut is the row's `write_from_MeV` on the guard rows (systems
+  without a usable low-energy average: written from where the averaging interval is still an energy average, I <=
+  0.3 E), else max(floor, firm edge / 2), one factor-2 bin below the firm edge (the check band's lower edge, else the
+  window's top), so that a refresh of the table can move an edge down (a `window` step);
+- a W_int band starting above the floor (12C: resonances from 2.0 MeV; smooth potential scattering below is used):
+  its firm part is not written (`drop`, kind `band`).
 
-## Fluctuations
+`decisions.WINDOW_WRITE_CUT` off (`scripts/build.py --no-window-write-cut`) writes every point from the floor, with
+the same default-use ranges: only for the scratch build that refreshes the table (`scripts/windows_evidence.py`),
+never for committed data. Records carry the result in `regions` (docs: [RECORD_SCHEMA.md](RECORD_SCHEMA.md)): the
+system's windows with the one reason, `write_from_MeV`, and for σ_tot `smooth_min_MeV`.
 
-Not a step: a library. Code: [src/nn_corpora/fluctuation.py](../src/nn_corpora/fluctuation.py).
+## Energy averages of sigma_tot
 
-Averaging the data over I leaves a residual fluctuation that depends on I, on the level density and on the
-experiment's resolution. That residual is an energy-dependent uncertainty a likelihood can use. Since I is the
-calibration's choice, nothing is stored; the module estimates the fluctuation for a given I(E) from the curated
-records. Per data set (sets are never mixed: resolution and normalisation differ):
+Not a step: a library for the review figures and the B2 fold. Code:
+[src/nn_corpora/averaging.py](../src/nn_corpora/averaging.py).
 
-1. averages A_j at independent energies spaced by 2 I(E_j): a Lorentzian of half-width I(E_j), truncated at 3 I
-   (full Lorentz tails bias the result), each point weighted by the energy interval it represents so dense stretches do
-   not dominate;
-2. a smooth reference R(E_j): a leave-one-out local quadratic fit in ln E of the neighbouring averages within
-   +-m I (default m = 10). A wide average as reference would carry the curvature of sigma(E) as a spurious
-   fluctuation; leaving E_j out keeps its own fluctuation from being fitted away;
-3. in logarithmic energy bins, fluct = sqrt(max(0, <r^2> - <s^2>)) with r = A/R - 1 and s the propagated statistical
-   error of the averages, with the number of averages.
-
-`relative_width(c)` gives I(E) = c E (a fixed width means nothing at keV energies); `pooled` combines per-set estimates
-per target, weighted by the number of averages; `point_scatter` gives the unaveraged scatter; `boundary` proposes the
-energy below which even a 5 %-of-E average fluctuates more than a threshold (isolated resonances). The functions are
-deterministic and are tested on a synthetic resonance ladder.
+The width is I(E) = max(f E, k D(E)) with f = 0.05, k = 5 and D the mean spacing of the compound resonances (TALYS
+level densities normalised to RIPL-3 D0). The average at E_j takes the points of one data set (sets are never mixed:
+resolution and normalisation differ) in [E_j - 3I, E_j + 3I), weighted by the energy interval each point represents
+over a Lorentzian of half-width I, on a grid spaced 2I whose windows lie inside the set. A set is split at its
+system's window edges first (`averaging.averages(..., edges=)`, `windows.Windows.edges`), so no average crosses an
+edge. The fluctuation of the averages about a leave-one-out reference, per factor-2 energy bin, is the evidence for
+the window edges; neighbouring averages overlap, so an envelope taken from their scatter as if independent
+understates the spread somewhat.
 
 ## Pointer averages and merges
 
