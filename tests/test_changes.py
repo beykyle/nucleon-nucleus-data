@@ -455,3 +455,19 @@ def test_what_follows_the_points_follows_them(tmp_path):
     g = got[("record", "60000002")]
     assert g.aspects >= {"points", "shape", "selection"} and not g.uncategorised, g.categories
     assert got[("record", "60000003")].uncategorised == {"shape"}
+
+
+def test_a_drop_step_of_the_row_is_a_window_change(tmp_path):
+    """12C(n) 10338002: every kept point below 2 MeV, its band-drop step now the row's firm part 2-10.24 MeV (it
+    removed raw points only): window. A drop step of another band is not."""
+    a = _sigtot("10338002", [0.5, 1.0, 1.9], aux=False)
+    a["chain"].append({"op": "drop", "kind": "band", "band": [2.08, 4.5], "removed": [3], "reason": "old band"})
+    b = copy.deepcopy(a)
+    b["chain"][-1].update(band=[2.0, 10.24], reason="inside the integral window")
+    c = copy.deepcopy(a)
+    c["EXFORAccessionNumber"] = "10338003"
+    c["chain"][-1].update(band=[3.0, 5.0])
+    a2 = {**copy.deepcopy(a), "EXFORAccessionNumber": "10338003"}
+    got, _ = _probe(tmp_path, [a, a2], [b, c])
+    assert got[("record", "10338002")].categories == {"chain": "window", "text": "text-only"}
+    assert got[("record", "10338003")].uncategorised == {"chain"}

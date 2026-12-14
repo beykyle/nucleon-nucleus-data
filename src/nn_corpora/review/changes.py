@@ -553,6 +553,21 @@ class WindowCheck:
         xs = [v for r in recs if r is not None for v in (r.get("data") or {}).get("x") or [] if v is not None]
         return any(_inside(v, self.row.int_) or _inside(v, self.row.int_check) or v < self.row.write_from for v in xs)
 
+    def _row_steps(self, a: dict, b: dict) -> bool:
+        """Every chain step that differs is a window / band-drop step of this row (the cut or a firm part): the
+        row's steps, even where they removed only points the record never kept."""
+        ca, cb = a.get("chain") or [], b.get("chain") or []
+        if len(ca) != len(cb):
+            return False
+        cut, drops = self.row.write_from, [list(d) for d in self.row.drop_bands]
+        for u, v in zip(ca, cb):
+            if _same(skeleton(u), skeleton(v)):
+                continue
+            if not ((v.get("op") == "drop" and v.get("kind") == "band" and v.get("band") in drops)
+                    or (v.get("op") == "window" and v.get("lo") == cut)) or u.get("op") != v.get("op"):
+                return False
+        return True
+
     def _points_changed(self, a: dict, b: dict) -> bool:
         xs = lambda r: Counter(_r9(v) for v in (r.get("data") or {}).get("x") or [])  # noqa: E731
         return xs(a) != xs(b)
@@ -620,7 +635,7 @@ class WindowCheck:
             if aspect == "selection":
                 return a is not None and b is not None and self._selection_ok(a, b)
             if aspect == "chain":
-                return self._affected(a, b)
+                return self._affected(a, b) or (a is not None and b is not None and self._row_steps(a, b))
             if aspect == "shape":   # the shape mode's energies follow the points the window removed
                 return a is not None and b is not None and self._points_changed(a, b) and ok("window", "points")
             return False
