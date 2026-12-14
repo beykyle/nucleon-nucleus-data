@@ -295,6 +295,25 @@ class TestUncertainties:
     def test_all_positive_uncertainties_are_usable(self):
         assert munge.has_usable_uncertainties(FakeMeasurement([30, 60], [1.0, 0.5]))
 
+    def test_unknown_uncertainty_is_unusable(self):
+        """A data set with no error column parses with NaN errors, which pass a ``<= 0`` test."""
+        m = FakeMeasurement([30, 60], [1.0, 0.5], err=[0.01, np.nan])
+        assert not munge.has_usable_uncertainties(m)
+
+    def test_set_without_any_uncertainty_is_dropped_as_such(self):
+        m = FakeMeasurement([30, 60, 90], [1.0, 0.5, 0.2], err=[np.nan] * 3)
+        assert munge.convert(m, (40, 20), (1, 0)) == munge.NO_UNCERTAINTY_IN_EXFOR
+
+    def test_set_with_some_unknown_uncertainties_is_dropped(self):
+        m = FakeMeasurement([30, 60, 90], [1.0, 0.5, 0.2], err=[0.01, np.nan, 0.01])
+        assert munge.convert(m, (40, 20), (1, 0)) == "one or more data points carry no uncertainty"
+
+    def test_floor_rejects_unknown_uncertainties(self, monkeypatch):
+        """The floor alone (the finite check bypassed): a NaN uncertainty is not above it."""
+        monkeypatch.setattr(munge, "has_usable_uncertainties", lambda m: True)
+        m = FakeMeasurement([30, 60, 90], [1.0, 0.5, 0.2], err=[0.01, np.nan, 0.01])
+        assert "floor" in munge.convert(m, (40, 20), (1, 0), min_err={"dXS/dA": 0.001})
+
 
 class TestSparsity:
     def test_sparse_distribution_is_flagged(self):

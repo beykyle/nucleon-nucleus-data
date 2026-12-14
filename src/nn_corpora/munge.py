@@ -364,8 +364,9 @@ def convert(measurement, target: tuple[int, int], projectile: tuple[int, int], *
     default normalisation assigned where none is reported.
 
     One uncertainty check for every corpus, after the unphysical analysing-power points are removed (only the points
-    that stay are checked): a set with any uncertainty <= 0 is dropped (the supplement's rule: the cross section error
-    is a necessary feature), and one with any uncertainty below its quantity's floor ``min_err`` (the ELM family:
+    that stay are checked): a set with any uncertainty that is not a finite positive number is dropped (the
+    supplement's rule: the cross section error is a necessary feature; a set with no error column at all parses with
+    NaN uncertainties), and one with any uncertainty below its quantity's floor ``min_err`` (the ELM family:
     ``elm.MIN_STAT_ERR``; the tabulated corpora: none).
     """
     if angular:
@@ -389,19 +390,26 @@ def convert(measurement, target: tuple[int, int], projectile: tuple[int, int], *
             return why
     if not has_usable_uncertainties(measurement):
         # The supplement removes any data set missing a "necessary feature", listing the cross section error
+        if not np.any(np.isfinite(measurement.statistical_err)):
+            return NO_UNCERTAINTY_IN_EXFOR
         return "one or more data points carry no uncertainty"
     floor = (min_err or {}).get(measurement.quantity, 0.0)
-    if np.any(measurement.statistical_err < floor):
+    if not np.all(measurement.statistical_err >= floor):
         return f"one or more uncertainties below the {measurement.quantity} floor {floor:g}"
     apply_default_norm_err(measurement, default_norm_err)
     return None
 
 
+#: why a data set is dropped when EXFOR gives no uncertainty for any of its points (no error column: NaN errors)
+NO_UNCERTAINTY_IN_EXFOR = "no uncertainty given in EXFOR"
+
+
 def has_usable_uncertainties(measurement) -> bool:
-    """Whether every datum carries a non-zero uncertainty.
+    """Whether every datum carries a finite, positive uncertainty (an unknown one is NaN).
 
     The supplement removes data sets missing a "necessary feature", listing "scattering
     energy, scattering angle, cross section, and cross section error" as necessary for
     differential cross sections.
     """
-    return measurement.rows > 0 and not np.any(measurement.statistical_err <= 0)
+    err = np.asarray(measurement.statistical_err, dtype=float)
+    return measurement.rows > 0 and bool(np.all(np.isfinite(err) & (err > 0)))
