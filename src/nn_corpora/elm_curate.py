@@ -503,6 +503,9 @@ def merge_pointer_sets(entry, result: ElmSectorResult) -> None:
         first.x, first.x_err, first.y, first.statistical_err = merged.x, merged.aligned["x_err"], merged.y, merged.y_err
         if "author_blank" in merged.aligned:
             first.author_blank = merged.aligned["author_blank"]
+        if "flag" in merged.aligned:  # EXFOR's FLAG of each point, and what the flag values mean
+            first.flag = merged.aligned["flag"]
+            first.flag_notes = {k: v for m in ms for k, v in (getattr(m, "flag_notes", None) or {}).items()}
         first.rows = int(merged.n)
         first.chain = Chain([Combine(how="merge", inputs=[m.chain.to_json() for m in ms],
                                      reason="pointers of one subentry that are one measurement")])
