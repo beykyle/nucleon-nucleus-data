@@ -76,9 +76,9 @@ def test_every_change_is_categorised_or_flagged(builds):
     b, n = builds
     base, new = CH.load_build(b / "data"), CH.load_build(n / "data")
     keys = CH.make_keys(base, new, ALLOW)
-    assert keys.systems["window"] == {("elm", "C_12", "n")} and not keys.systems["check group"]
+    assert keys.systems["window"] == {("elm", "C_12", "n")} and not keys.systems["window band"]
     got = {(c.kind, c.sub): (c.aspects, set(c.categories.values())) for c in CH.compare(base, new, keys)}
-    assert got[("record", "10174002")] == ({"status", "text"}, {"window", "text-only"})
+    assert got[("record", "10174002")] == ({"to_excluded", "text"}, {"window", "text-only"})
     assert got[("record", "22847002")] == ({"errors"}, {"error column"})
     assert got[("record", "20391003")] == ({"order"}, {"stable sort"})
     assert got[("record", "88888002")] == ({"text"}, {"text-only"})
@@ -131,3 +131,40 @@ def test_script_checks_and_writes_a_log_only(builds, tmp_path, capsys):
     assert "| elm C_12 (n) |" in log.read_text()
     with pytest.raises(SystemExit, match="a log"):
         sc.main(["--base", str(b), "--allow", str(allow), "--out", str(ROOT / "data" / "changes.md")])
+
+
+def _sector(root: Path, sector: str, stem_: str, recs):
+    d = root / "data" / "elm" / sector
+    d.mkdir(parents=True, exist_ok=True)
+    (d / f"{stem_}.json").write_text(json.dumps(recs))
+
+
+def test_window_bands_and_the_rule_sectors(tmp_path):
+    """No status check: a band mark falls under window band (systems with a band); a status change into excluded
+    under window, also in the (p,n) / proton_reaction sectors of a system whose row did not change; a record leaving
+    excluded is not a window change."""
+    row = "elm,C_12,n,floor-12.2,floor-10.24,8-12.2,8-10.24,,data,c12-n,resonances"
+    prow = "elm,C_14,p,floor-12,floor-12,,,,data,c14-p,resonances"
+    base = [_rec("10174002", 3.0), _rec("10174003", 9.0), _rec("10174004", 4.0, status="excluded")]
+    new = copy.deepcopy(base)
+    new[1]["curation"]["window_band"] = {"window": "ang", "range_MeV": [8.0, 12.2], "reason": "between the edges",
+                                         "evidence": "structure fades"}
+    new[2]["curation"] = {"status": "use", "reasons": []}
+    b = _write(tmp_path / "b", base, windows=[row, prow])
+    n = _write(tmp_path / "n", new, windows=[row, prow])
+    pn = {**_rec("30000002", 7.2, proj="proton"), "target": "C-14"}
+    pr = {**_rec("30000003", 7.2, proj="proton"), "target": "C-14"}
+    for root, st in ((b, "use"), (n, "excluded")):
+        for sector, r in (("charge_exchange", pn), ("proton_reaction_direct", pr)):
+            r = copy.deepcopy(r)
+            r["curation"]["status"] = st
+            _sector(root, sector, "C_14", [r])
+    base_b, new_b = CH.load_build(b / "data"), CH.load_build(n / "data")
+    keys = CH.make_keys(base_b, new_b, {})
+    assert not keys.systems["window"] and keys.systems["window band"] == {("elm", "C_12", "n")}
+    got = {c.sub: c for c in CH.compare(base_b, new_b, keys)}
+    assert got["10174003"].categories == {"band": "window band", "text": "text-only"}
+    assert got["10174004"].uncategorised == {"status"}                       # out of excluded: not a window change
+    for sub in ("30000002", "30000003"):                                       # (p,n) to the IAS, row unchanged
+        assert got[sub].categories["to_excluded"] == "window" and not got[sub].uncategorised
+    assert "10174002" not in got

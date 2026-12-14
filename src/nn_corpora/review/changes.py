@@ -18,7 +18,7 @@ their parent's category. What no category allows is *uncategorised*, and ``--che
 
 Categories, in the order they are tried, and their keys (the plan's gate, section 3). The data sets of the first six
 come only from the allow file (``--allow``, JSON ``{category: [key, ...]}``: the gate's exact lists; nothing is
-derived from the data); the systems of check group and window from the two builds' window tables:
+derived from the data); the systems of window band and window from the two builds' window tables:
 
 =========================  ==============================================  ===========================================
 category                   keys (the round's allow file)                   aspects
@@ -34,11 +34,19 @@ error column               22847002, 22847003                              error
                                                                            exclusions added / removed / changed
 S7 restore                 D0292002                                        records added / removed, status, chain,
                                                                            exclusions
-check group                systems with a check band                       status, selection, chain
-window                     systems whose window row is new or changed      status, selection, points, chain, records
-                           (``spec/windows.csv``)                          and exclusions added / removed / changed
+window band                systems with a window band (the ``*_check``     band (``band.FIELDS``: the band mark of an
+                           columns)                                        angular record, the band ranges of an
+                                                                           integral one)
+window                     systems whose window row is new or changed      status into excluded, selection, points,
+                           (``spec/windows.csv``); in the sectors the      chain, records and exclusions added /
+                           window rule newly covers (``RULE_SECTORS``:     removed / changed
+                           (p,n) to the IAS, proton_reaction(_direct)),
+                           every system with a row
 text-only                  any                                             text
 =========================  ==============================================  ===========================================
+
+Status is only ``use`` or ``excluded``: the aspect ``to_excluded`` is a status change into ``excluded``, ``status``
+any other. The window category allows only the first; a record that leaves ``excluded`` needs a named data set.
 
 The report lists the allowed data sets under which no change fell (an expected change that did not happen).
 
@@ -54,6 +62,8 @@ import re
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
+
+from . import band as B
 
 # --------------------------------------------------------------------------------------------------------------------
 # the window table
@@ -127,7 +137,7 @@ class WindowRow:
         return (self.corpus, self.target, self.projectile)
 
     @property
-    def has_check(self) -> bool:
+    def has_band(self) -> bool:
         return bool(self.W_ang_check or self.W_int_check)
 
     def bands_text(self) -> dict[str, str]:
@@ -210,8 +220,8 @@ def load_build(root: Path, windows: Path | None = None) -> Build:
 # aspects of a difference
 # --------------------------------------------------------------------------------------------------------------------
 
-ASPECTS = ("added", "removed", "points", "values", "errors", "order", "norm", "flag", "status", "selection", "chain",
-           "other", "text", "excl_added", "excl_removed", "excl_changed")
+ASPECTS = ("added", "removed", "points", "values", "errors", "order", "norm", "flag", "status", "to_excluded", "band",
+           "selection", "chain", "other", "text", "excl_added", "excl_removed", "excl_changed")
 _POINT_KEYS = ("x", "y", "y_err")
 _NORM = "systematic_normalization_error"
 _SELECTION_KEYS = ("selection", "regions")
@@ -280,10 +290,14 @@ def record_aspects(a: dict, b: dict) -> set[str]:
     if not _same(skeleton(rest(da)), skeleton(rest(db))):
         out.add("flag")
     ca, cb = a.get("curation") or {}, b.get("curation") or {}
-    if ca.get("status", "use") != cb.get("status", "use"):
-        out.add("status")
-    sel = lambda r, c: skeleton({**{k: r.get(k) for k in _SELECTION_KEYS},  # noqa: E731
-                                 "curation": {k: v for k, v in c.items() if k not in ("status", "reasons")}})
+    sa, sb = ca.get("status", "use"), cb.get("status", "use")
+    if sa != sb:
+        out.add("to_excluded" if sb == "excluded" else "status")
+    if not _same(_band(a), _band(b)):
+        out.add("band")
+    sel = lambda r, c: skeleton({**{k: _unbanded(r.get(k), "selection") for k in _SELECTION_KEYS},  # noqa: E731
+                                 "curation": {k: v for k, v in c.items()
+                                              if k not in ("status", "reasons") and ("curation", k) not in B.FIELDS}})
     if not _same(sel(a, ca), sel(b, cb)):
         out.add("selection")
     if not _same(skeleton(a.get("chain")), skeleton(b.get("chain"))):
@@ -295,6 +309,18 @@ def record_aspects(a: dict, b: dict) -> set[str]:
     if not _same(_strings(a), _strings(b)):
         out.add("text")
     return out
+
+
+def _band(rec: dict) -> dict:
+    """The record's band fields (``band.FIELDS``)."""
+    return {f"{blk}.{k}": (rec.get(blk) or {}).get(k) for blk, k in B.FIELDS}
+
+
+def _unbanded(block, name: str):
+    """A record block without its band fields."""
+    if not isinstance(block, dict):
+        return block
+    return {k: v for k, v in block.items() if (name, k) not in B.FIELDS}
 
 
 def _strings(obj) -> list[str]:
@@ -329,13 +355,15 @@ CATEGORIES: dict[str, set[str]] = {
     "finite-error exclusion": {"chain"} | _RECORDS,
     "new data": {"added", "excl_removed", "excl_changed", "chain"},
     "stable sort": {"order", "chain"},
-    "error column": {"errors", "status", "chain"} | _RECORDS,
-    "S7 restore": {"added", "removed", "status", "chain", "excl_added", "excl_removed", "excl_changed"},
-    "check group": {"status", "selection", "chain"},
-    "window": {"status", "selection", "points", "chain"} | _RECORDS,
+    "error column": {"errors", "status", "to_excluded", "chain"} | _RECORDS,
+    "S7 restore": {"added", "removed", "status", "to_excluded", "chain", "excl_added", "excl_removed", "excl_changed"},
+    "window band": {"band"},
+    "window": {"to_excluded", "selection", "points", "chain"} | _RECORDS,
     "text-only": {"text"},
 }
 UNCATEGORISED = "uncategorised"
+#: sectors the window rule newly covers: every system with a window row may change there, its row changed or not
+RULE_SECTORS = frozenset({"charge_exchange", "proton_reaction", "proton_reaction_direct"})
 #: the categories keyed by data set (their keys come only from the allow file); the others are keyed by system
 SUBENTRY_CATEGORIES = ("FLAG", "finite-error exclusion", "new data", "stable sort", "error column", "S7 restore")
 _KEY = re.compile(r"^([0-9A-Z]{8})(?:#([^@]+))?(?:@([0-9.eE+-]+))?$")
@@ -366,12 +394,16 @@ class DataSetKey:
 
 @dataclass
 class Keys:
-    """The keys each category allows: systems (window, check group) or data sets (the others)."""
+    """The keys each category allows: systems (window, window band) or data sets (the others). ``rows``: every system
+    with a window row (the window category's systems in ``RULE_SECTORS``)."""
     systems: dict[str, set] = field(default_factory=dict)
     subentries: dict[str, list] = field(default_factory=dict)
+    rows: set = field(default_factory=set)
 
-    def allows(self, category: str, system: tuple, sub: str, pointer: str, energies=()) -> bool:
+    def allows(self, category: str, system: tuple, sub: str, pointer: str, energies=(), sector: str = "") -> bool:
         if category == "text-only":
+            return True
+        if category == "window" and sector in RULE_SECTORS and system in self.rows:
             return True
         if category in self.systems:
             return system in self.systems[category]
@@ -381,16 +413,17 @@ class Keys:
 def _window_systems(base: Build, new: Build) -> tuple[set, set]:
     changed = {s for s, row in new.windows.items() if base.windows.get(s) != row}
     changed |= {s for s in base.windows if s not in new.windows}
-    checks = {s for s, row in new.windows.items() if row.has_check}
-    return changed, checks
+    banded = {s for s, row in new.windows.items() if row.has_band}
+    return changed, banded
 
 
 def make_keys(base: Build, new: Build, allow: dict | None) -> Keys:
-    """The keys of every category: the window and check-group systems from the two builds' window tables, the data
+    """The keys of every category: the window and window-band systems from the two builds' window tables, the data
     sets of the other categories from ``allow`` ({category: [key, ...]}, the gate's exact lists; nothing is derived
     from the data)."""
-    window, check = _window_systems(base, new)
-    k = Keys(systems={"window": window, "check group": check}, subentries={c: [] for c in SUBENTRY_CATEGORIES})
+    window, banded = _window_systems(base, new)
+    k = Keys(systems={"window": window, "window band": banded}, subentries={c: [] for c in SUBENTRY_CATEGORIES},
+             rows=set(new.windows) | set(base.windows))
     for cat, keys in (allow or {}).items():
         if cat not in CATEGORIES or cat == "text-only":
             raise KeyError(f"no category {cat!r} takes keys")
@@ -425,13 +458,13 @@ class Change:
         return {a for a, c in self.categories.items() if c == UNCATEGORISED}
 
 
-def categorise(aspects: set, keys: Keys, system, sub, pointer, energies=()) -> dict[str, str]:
+def categorise(aspects: set, keys: Keys, system, sub, pointer, energies=(), sector: str = "") -> dict[str, str]:
     """aspect -> the first category (in ``CATEGORIES`` order: named data sets, then systems) that allows it for this
     system / subentry."""
     out = {}
     for a in sorted(aspects):
         out[a] = next((c for c, allowed in CATEGORIES.items()
-                       if a in allowed and keys.allows(c, system, sub, pointer, energies)), UNCATEGORISED)
+                       if a in allowed and keys.allows(c, system, sub, pointer, energies, sector)), UNCATEGORISED)
     return out
 
 
@@ -471,7 +504,7 @@ def compare(base: Build, new: Build, keys: Keys) -> list[Change]:
         st = {(r.get("curation") or {}).get("status", "use") for r in (a, b) if r is not None}
         npts = max(len((r.get("data") or {}).get("x") or []) for r in (a, b) if r is not None)
         out.append(Change("record", ident[0], ident[1], system, ident[3], ident[4], ident[5], (ident[5],), asp,
-                          categorise(asp, keys, system, ident[3], ident[4], (ident[5],)), npts, "use" in st))
+                          categorise(asp, keys, system, ident[3], ident[4], (ident[5],), ident[1]), npts, "use" in st))
     for ident in sorted(set(base.exclusions) | set(new.exclusions), key=repr):
         a, b = base.exclusions.get(ident), new.exclusions.get(ident)
         if a is not None and b is not None:
@@ -485,7 +518,7 @@ def compare(base: Build, new: Build, keys: Keys) -> list[Change]:
         sub = ident[2] or ident[3]
         energies = ident[9] or (ident[8],)
         out.append(Change("exclusion", ident[0], ident[1], system, sub, ident[4], ident[8], energies, asp,
-                          categorise(asp, keys, system, sub, ident[4], energies), int(e.get("count", 1))))
+                          categorise(asp, keys, system, sub, ident[4], energies, ident[1]), int(e.get("count", 1))))
     return out
 
 
@@ -509,7 +542,7 @@ def report(base: Build, new: Build, keys: Keys, changes: list[Change], base_labe
              f"{len(changes)} changed records / exclusion entries in {len(by_sys)} systems; "
              f"{sum(1 for c in changes if c.uncategorised)} with an uncategorised aspect.", "",
              "Keys: " + "; ".join(f"{c} {len(keys.subentries.get(c, ()))} data sets" for c in SUBENTRY_CATEGORIES) +
-             "; " + "; ".join(f"{c} {len(keys.systems[c])} systems" for c in ("window", "check group")), "",
+             "; " + "; ".join(f"{c} {len(keys.systems[c])} systems" for c in ("window", "window band")), "",
              "Allowed data sets with no change in their category (expected a change, found none): "
              + (", ".join(unused_keys(keys, changes)) or "none"), "",
              "## Summary (changed records and entries per category; a change with aspects in several categories "
