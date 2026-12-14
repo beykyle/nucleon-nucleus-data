@@ -228,8 +228,11 @@ def resolve_entry(entry: str) -> ErrorAssignment:
     """Resolve the overall uncertainty from an entry's most common column layout.
 
     Used when the subentry the supplement tabulates is no longer in EXFOR but the entry
-    is, so that retrieval can still run and substitute a renumbered subentry. Subentries
-    of one entry come from one measurement campaign and normally share a layout.
+    is, so that retrieval can still run and substitute a renumbered subentry, and to
+    re-read an entry that does not parse as a whole. Subentries of one entry come from
+    one measurement campaign and normally share a layout. A layout without an
+    uncertainty column does not prevail over one with: the chosen column applies where
+    it is present, and a data set with no uncertainty column reads with none.
     """
     try:
         blocks = entry_data_sets(entry)
@@ -248,7 +251,8 @@ def resolve_entry(entry: str) -> ErrorAssignment:
             entry, [], [], "independent", rule="missing", resolved=False,
             reason=f"entry {entry} contains no data sets",
         )
-    labels, units = max(counts, key=counts.get)
+    with_errors = {layout: n for layout, n in counts.items() if candidate_labels(*layout)}
+    labels, units = max(with_errors or counts, key=(with_errors or counts).get)
     return resolve(entry, labels, units)
 
 

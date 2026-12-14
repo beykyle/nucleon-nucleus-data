@@ -128,6 +128,25 @@ def test_parsing_kwargs_shape():
     }
 
 
+
+class _DataSet:
+    def __init__(self, labels, units):
+        self.labels, self.units = labels, units
+
+
+def test_a_layout_without_errors_does_not_prevail(monkeypatch):
+    """14452: one subentry gives ERR-1, ERR-2 (per cent) and ERR-T, seven give no uncertainty; the entry reads with
+    ERR-T, which applies where it is present."""
+    with_errors = _DataSet(["EN", "ERR-1", "ERR-2", "ANG", "DATA", "ERR-T"], ["MEV", "PER-CENT", "PER-CENT", "ADEG",
+                                                                              "MB/SR", "MB/SR"])
+    bare = _DataSet(["EN", "ANG", "DATA"], ["MEV", "ADEG", "MB/SR"])
+    blocks = {("E", f"E00{i}", " "): ds for i, ds in enumerate([with_errors] + [bare] * 7)}
+    monkeypatch.setattr(errors, "entry_data_sets", lambda entry: blocks)
+    a = errors.resolve_entry("E")
+    assert a.resolved and a.chosen == ["ERR-T"]
+    monkeypatch.setattr(errors, "entry_data_sets", lambda entry: {k: bare for k in blocks})
+    assert errors.resolve_entry("E").rule == "no-uncertainty"
+
 @pytest.mark.slow
 class TestAgainstDatabase:
     @pytest.mark.parametrize(
@@ -152,6 +171,22 @@ class TestAgainstDatabase:
         """O0208006 carried pointers 1 and 2 in the supplement, but none in 2025."""
         blocks = errors.data_sets_for("O0208", "O0208006", "1")
         assert blocks and {k[2].strip() for k in blocks} == {""}
+
+    def test_14452_reads_where_err_t_is_given(self):
+        """n + 12C (entry 14452): 14452002 gives ERR-T beside the partial ERR-1 and ERR-2; 14452003-009 give no
+        uncertainty. The entry reads as a whole: 14452002 with ERR-T, the others with none."""
+        import numpy as np
+        from exfor_tools import ExforEntry
+        from exfor_tools.reaction import Reaction
+
+        a = errors.resolve_entry("14452")
+        assert a.chosen == ["ERR-T"]
+        e = ExforEntry("14452", Reaction(target=(12, 6), projectile=(1, 0), process="EL"), "dXS/dA",
+                       Einc_range=(0, 200), elastic_only=True, parsing_kwargs=a.parsing_kwargs,
+                       filter_kwargs={"min_num_pts": 1, "allow_cos": True, "filter_lab_angle": False})
+        assert not e.failed_parses
+        finite = {m.subentry: bool(np.all(np.isfinite(m.statistical_err))) for m in e.measurements}
+        assert finite.pop("14452002") and finite and not any(finite.values())
 
     def test_missing_subentry_is_reported_not_raised(self):
         a = errors.resolve_subentry("13585", "13585002", "")
