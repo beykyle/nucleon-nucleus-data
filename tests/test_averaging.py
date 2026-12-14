@@ -122,3 +122,30 @@ def test_spacing_matches_diagnostic(diag, Z, A):
     sp = AV.Spacing(Z, A, diag.EK, diag.kd[f"T_{Z}_{A}"], talys=str(levels.TALYS), d0=levels.d0_table())
     _close(sd.D, sp.D)
     assert sd.Sn == pytest.approx(sp.Sn, rel=RTOL)
+
+
+def test_averages_do_not_cross_edges():
+    """With edges, the set is split (lo <= x < edge) and no kernel row or average window crosses an edge."""
+    I = AV.width()
+    x = np.linspace(0.5, 20.0, 4000)
+    y = 1.0 + 0.1 * np.sin(x)
+    e = np.full(x.size, 0.01)
+    edges = [2.56, 5.12, 10.24]
+    av = AV.averages(x, y, e, I, edges=edges)
+    assert av.E.size > 10 and av.E.size == av.A.size == len(av.rows)
+    lo_edges = [x[0], *edges]
+    hi_edges = [*edges, np.inf]
+    for E, (idx, w) in zip(av.E, av.rows):
+        k = np.searchsorted(edges, E, side="right")
+        assert (x[idx] >= lo_edges[k]).all() and (x[idx] < hi_edges[k]).all(), E
+        assert lo_edges[k] <= E - 3 * I(np.array([E]))[0] and E + 3 * I(np.array([E]))[0] <= min(hi_edges[k], x[-1])
+    whole = AV.averages(x, y, e, I)
+    assert any(any(x[idx].min() < v <= x[idx].max() for v in edges) for idx, _ in whole.rows)  # without: crosses
+    np.testing.assert_allclose(AV.averages(x, y, e, I, edges=[]).A, whole.A)
+    with pytest.raises(ValueError):
+        AV.averages(x, y, e, I, grid=whole.E, edges=edges)
+
+
+def test_trimmed_grid_needs_a_positive_start():
+    with pytest.raises(ValueError, match="must be > 0"):
+        AV.trimmed_grid(0.0, 10.0, AV.width())

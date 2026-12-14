@@ -158,3 +158,11 @@ def test_review_status_knows_the_check_group():
 
     rec = {"curation": {"status": "check", "reasons": ["inside the check band"]}}
     assert common.status(rec) == "check" and common.is_open(rec) and common.status_reasons(rec) == rec["curation"]["reasons"]
+
+
+def test_review_window_edges_match_the_table():
+    from nn_corpora.review import common
+
+    w = W.load(FIXTURE).lookup("elm_light", (16, 8), "n")
+    assert common.window_edges({"regions": {"windows": w.to_json()}}) == w.edges() == [10.24, 12.2]
+    assert common.window_edges({}) == []

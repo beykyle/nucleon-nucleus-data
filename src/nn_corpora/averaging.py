@@ -10,7 +10,11 @@ Kernel ("B2 fold kernel"): the average at ``E_j`` takes the points with ``|x_i -
 ``w_ji ∝ dx_i / ((x_i - E_j)^2 + I_j^2)`` (``dx_i`` half the distance to the neighbouring points of the same set),
 normalised to sum 1 (``kernel_rows``). Data average ``A_j = sum_i w_ji y_i``, its error ``sqrt(sum_i w_ji^2 e_i^2)``;
 the model average ``M_j`` is the same row applied to the model at the same ``x_i`` (``averages``). Averages lie on an
-edge-trimmed grid spaced ``2 I(E)`` (``trimmed_grid``): every average's +-3I window inside the set.
+edge-trimmed grid spaced ``2 I(E)`` (``trimmed_grid``): every average's window inside the set. A row holds the points
+in ``[E - 3I, E + 3I)`` (a point exactly at E + 3I is not in it). With ``edges`` (the system's window edges, ``windows.Windows.edges``) the
+set is split there first (a piece holds lo <= x < edge) and each piece is averaged on its own, so no average and no
+kernel row crosses an edge. Neighbouring averages overlap (spacing 2I, rows +-3I): their errors are correlated, so a
+fluctuation envelope from independent-average scatter understates the spread somewhat.
 
 Fluctuation (``fluct_set``, ``bins``, ``smooth_law``, ``envelope``): residuals ``r_j = A_j / R_j - 1`` against a
 leave-one-out reference ``R_j = M_j S_j`` (``S_j`` an interval-weighted Lorentz average of y / model with
@@ -104,7 +108,10 @@ def row_covariance(rows, e, n: int | None = None) -> np.ndarray:
 
 
 def trimmed_grid(lo: float, hi: float, I, step: float = STEP, trunc: float = TRUNC) -> np.ndarray:
-    """Energies spaced ``step * I(E)`` whose +-trunc*I window lies inside [lo, hi] (no one-sided averages)."""
+    """Energies spaced ``step * I(E)`` whose +-trunc*I window lies inside [lo, hi] (no one-sided averages). ``lo``
+    must be > 0 (the grid grows multiplicatively from it)."""
+    if not lo > 0:
+        raise ValueError(f"trimmed_grid: lo = {lo!r} must be > 0")
     E = lo
     for _ in range(100000):
         if E - trunc * float(I(np.array([E]))[0]) >= lo:
@@ -127,10 +134,24 @@ class Averages:
     rows: list          #: (indices, weights) per average
 
 
-def averages(x, y, e, I, model=None, grid=None) -> Averages:
+def averages(x, y, e, I, model=None, grid=None, edges=None) -> Averages:
     """Averages of one data set (x sorted ascending). ``model``: values at x (array) or a callable of x; ``grid``:
-    the average energies (default ``trimmed_grid`` over the set)."""
+    the average energies (default ``trimmed_grid`` over the set); ``edges``: energies no average crosses (the set is
+    split there, a piece holding lo <= x < edge, and each piece of at least 2 points averaged on its own grid; not
+    with ``grid``)."""
     x, y, e = (np.asarray(a, float) for a in (x, y, e))
+    if edges is not None:
+        if grid is not None:
+            raise ValueError("averages: edges and grid exclude each other")
+        Kx = None if model is None else (model(x) if callable(model) else np.asarray(model, float))
+        cuts = np.searchsorted(x, sorted(v for v in edges if x[0] < v <= x[-1]), side="left")
+        bounds = [(a, b) for a, b in zip([0, *cuts], [*cuts, x.size]) if b - a >= 2]
+        parts = [(a, averages(x[a:b], y[a:b], e[a:b], I, None if Kx is None else Kx[a:b])) for a, b in bounds]
+        if not parts:
+            z = np.array([])
+            return Averages(z, z, z, z, np.array([], int), [])
+        return Averages(*(np.concatenate([getattr(p, f) for _, p in parts]) for f in ("E", "A", "sA", "M", "n")),
+                        [(idx + a, w) for a, p in parts for idx, w in p.rows])
     dx = half_spacing(x)
     if grid is None:
         grid = trimmed_grid(x[0], x[-1], I)
@@ -173,11 +194,12 @@ def loo_reference(x, y, e, Kx, grid, I, M, rows, trunc: float = TRUNC):
     return M * S, sS, rho
 
 
-def fluct_set(x, y, e, I, model) -> dict:
-    """Residuals of one set's averages about the leave-one-out reference: dict(E, r, s, rho, A, M) (finite only)."""
+def fluct_set(x, y, e, I, model, edges=None) -> dict:
+    """Residuals of one set's averages about the leave-one-out reference: dict(E, r, s, rho, A, M) (finite only);
+    ``edges``: as for ``averages``."""
     x, y, e = (np.asarray(a, float) for a in (x, y, e))
     Kx = model(x) if callable(model) else np.asarray(model, float)
-    av = averages(x, y, e, I, Kx)
+    av = averages(x, y, e, I, Kx, edges=edges)
     if av.E.size == 0:
         return dict(E=[], r=[], s=[], rho=[])
     R, sS, rho = loo_reference(x, y, e, Kx, av.E, I, av.M, av.rows)

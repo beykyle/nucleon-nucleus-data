@@ -174,6 +174,16 @@ def is_open(rec: dict) -> bool:
     return status(rec) != "use"
 
 
+def window_edges(rec: dict) -> list[float]:
+    """The edges no energy average of an integral record may cross (``averaging.averages(..., edges=)``): its
+    system's integral window and check band (``regions.windows``), above the floor (``windows.Windows.edges``)."""
+    from .. import decisions as D
+
+    win = (rec.get("regions") or {}).get("windows") or {}
+    return sorted({float(v) for band in (win.get("int") or []) + (win.get("int_check") or []) for v in band
+                   if v > D.E_FLOOR_MEV})
+
+
 def energy_of(rec: dict) -> float | None:
     e = rec.get("energy")
     return None if e is None else float(e)
