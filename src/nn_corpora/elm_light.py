@@ -395,9 +395,6 @@ READER_ONLY_DROPS: dict[tuple[str, float], str] = {
 #: (the column the parse takes does not cover it). Recoverable from EXFOR alone (an ELM-style PARSE_RECIPE naming the
 #: author column); dropped for now with the reader-only records (2026-11-10).
 BELOW_AUTHOR_DROPS: dict[tuple, str] = {
-    ("22847002", 96.0): "C_12 n elastic_diff_xs: errors below the authors' own EXFOR error at 8 of 22 angles: the "
-                        "total error ERR-T (statistics and multiple-scattering corrections) is below the authors' "
-                        "angle-uncertainty error ERR-1 from 11.2 to 35.9 deg (up to 9 times, at 11.2 deg)",
     ("O0274009", 96.0): "C_12 p elastic_diff_xs: errors below the authors' own EXFOR error at 6 of 46 angles",
     ("O0434004", 20.93): "O_16 p elastic_diff_xs: errors below the authors' own EXFOR error at 40 of 40 angles",
     ("O0434006", 21.13): "Ar_40 p elastic_diff_xs: errors below the authors' own EXFOR error at 39 of 39 angles",

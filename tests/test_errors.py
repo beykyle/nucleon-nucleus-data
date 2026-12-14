@@ -191,28 +191,32 @@ def _reads_err_t_by_label():
 
 @pytest.mark.slow
 @pytest.mark.skipif(not _reads_err_t_by_label(), reason="exfor_tools < 1.4 shifts the labels after ASSUM1-ERR")
-def test_22847002_total_error_and_the_elm_light_drop():
-    """n + 12C at 96 MeV (Klug et al.): ERR-T, the record's error, is the EXFOR ERR-T column, and it is below the
-    authors' angle-uncertainty error ERR-1 at 8 of 22 angles, the reason elm_light.BELOW_AUTHOR_DROPS gives."""
+def test_22847002_point_error_is_the_authors_full_budget():
+    """n + 12C at 96 MeV (Klug et al.): exfor_tools reads EXFOR's ERR-T (ASSUM1-ERR, in MB, is not an error of the
+    values); the Read's column rule makes each point's error ERR-T (+) ERR-1 (angle uncertainty), which exceeds ERR-T
+    at 8 of 22 angles, and the normalisation ERR-2 (+) ERR-3; the record is kept."""
     import numpy as np
     from exfor_tools import ExforEntry
     from exfor_tools.reaction import Reaction
 
-    from nn_corpora import elm_light
+    from nn_corpora import author_errors, elm_light
 
     ds = next(iter(errors.data_sets_for("22847", "22847002").values()))
     assert errors.candidate_labels(ds.labels, ds.units) == ["ERR-2", "ERR-3", "ERR-T", "ERR-S", "ERR-1"]
     col = {lab: np.array([np.nan if r[i] is None else r[i] for r in ds.data], dtype=float) * 1e-3
            for i, lab in enumerate(ds.labels) if lab in ("ANG-CM", "ERR-T", "ERR-1")}
-    order = np.argsort(col["ANG-CM"] * 1e3, kind="stable")
+    order = np.argsort(col["ANG-CM"], kind="stable")
+    err_t, err_1 = col["ERR-T"][order], np.nan_to_num(col["ERR-1"][order])
     e = ExforEntry("22847", Reaction(target=(12, 6), projectile=(1, 0), process="el"), "dXS/dA",
                    Einc_range=(0.0, 200.0), elastic_only=True,
                    filter_kwargs={"min_num_pts": 5, "allow_cos": True, "filter_lab_angle": False},
                    parsing_kwargs={"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent",
                                    "systematic_err_labels": []})
     m = next(m for m in e.measurements if m.subentry == "22847002")
-    np.testing.assert_allclose(m.statistical_err, col["ERR-T"][order])
-    below = m.statistical_err < np.nan_to_num(col["ERR-1"][order])
-    assert (below.sum(), m.rows) == (8, 22)
-    assert m.x[below].min() == pytest.approx(11.2) and m.x[below].max() == pytest.approx(35.9)
-    assert "at 8 of 22 angles" in elm_light.BELOW_AUTHOR_DROPS[("22847002", 96.0)]
+    np.testing.assert_allclose(m.statistical_err, err_t)
+    assert int(np.sum(err_t < err_1)) == 8 and m.rows == 22
+    rule = author_errors.read(m)
+    assert rule is not None and rule["rule"] == "columns" and rule["reader"] == []
+    np.testing.assert_allclose(m.statistical_err, np.hypot(err_t, err_1))
+    assert m.systematic_norm_err == pytest.approx(np.hypot(0.03, 0.01))
+    assert ("22847002", 96.0) not in elm_light.BELOW_AUTHOR_DROPS

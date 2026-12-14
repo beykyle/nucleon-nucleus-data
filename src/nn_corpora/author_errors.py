@@ -145,6 +145,8 @@ COLUMNS = {
     "12701": (["DATA-ERR1"], ["DATA-ERR2"], "DATA-ERR1 relative uncertainties; DATA-ERR2 normalization error"),
     "22987": (["ERR-T"], [], "ERR-T total (statistical, background subtraction, multiple scattering); ERR-S its "
                              "statistical part"),
+    "22847002": (["ERR-T", "ERR-1"], ["ERR-2", "ERR-3"], "ERR-T (statistics and multiple-scattering corrections) (+) "
+                 "ERR-1 (angle uncertainty) per point; ERR-2 and ERR-3 normalisation (3 % and 1 %)"),
     "E0243005": (["ERR-T"], [], "ERR-T is the total Delta P (relative (+) the normalisation at 47.5 deg), DATA-ERR its "
                                 "relative part (Kato et al., NIM 169 (1980) 589, Table 2)"),
 }
