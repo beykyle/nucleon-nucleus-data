@@ -6,12 +6,14 @@ KEY is an EXFOR subentry (``O0287011``), entry (``O0287``) or target file stem (
 
 ``--from canonical`` (default) starts after the unit, frame and Rutherford-ratio conversion (stages ``read`` and
 ``convert``; the default 5 % normalisation is a conversion), so every point is compared in the record's units and
-frame, and records with no later step are skipped. ``--from raw`` starts at the points as read from EXFOR and shows
+frame, and used records with no later step are skipped. ``--from raw`` starts at the points as read from EXFOR and shows
 every step (it needs the EXFOR database: run it under ``X43I_DATAPATH``).
 
-For each record it prints the chain (one compact line a step with its reason, the code location of the step's class,
-and of the names the reason cites, e.g. ``decisions.E_LOW_TABLE``) and, with ``--plot``, draws the canonical against
-the final points (removed points marked by the step that removed them) above the per-step changes Δy/y and Δσ/σ.
+For each record it prints its curation status and reasons, the chain (one compact line a step with its reason, the
+code location of the step's class, and of the names the reason cites, e.g. ``decisions.E_LOW_TABLE``) and, with
+``--plot``, draws the canonical against the final points (removed points marked by the step that removed them) above
+the per-step changes Δy/y and Δσ/σ (a normalisation change is listed in the Δσ/σ panel). A ``combine how=replace``
+(another tabulation of the data set) keeps the ids of the points at the same x, so its value changes show as changes.
 
 How the intermediate points are found. Each record's chain is a list of steps; the view before step i is the data set
 with every step before i applied and, after it, only the conversions (read / convert stages: pointwise in x, so they
@@ -33,7 +35,7 @@ from pathlib import Path
 import numpy as np
 
 from .. import chain as C
-from .common import DATA, REPO, load, observable, set_label, stem_label
+from .common import DATA, REPO, load, observable, set_label, status, status_reasons, stem_label
 
 REVIEW_STAGES = ("curate", "evaluate", "model")
 CONVERT_STAGES = ("read", "convert")
@@ -120,8 +122,39 @@ class StepTrace:
         return class_location(self.step.op)
 
     def removed(self) -> np.ndarray:
-        """Ids of the points this step removed."""
+        """Ids of the points this step removed (for a replace-combine: the points it replaced at another x)."""
         return np.setdiff1d(ids(self.before), ids(self.after))
+
+    def added(self) -> np.ndarray:
+        """Ids of the points this step brought in (a replace-combine's points at an x the data set did not have)."""
+        return np.setdiff1d(ids(self.after), ids(self.before))
+
+    @property
+    def replaces(self) -> bool:
+        return isinstance(self.step, C.Combine) and self.step.how == "replace"
+
+    def norm_change(self) -> tuple[float, float] | None:
+        """(before, after) normalisation uncertainty (fraction) where the step changed it."""
+        b, a = float(self.before.norm), float(self.after.norm)
+        return None if np.isclose(a, b, rtol=1e-12, atol=0) else (b, a)
+
+    def summary(self) -> list[str]:
+        """What the step did to the points: removed, replaced, added, normalisation."""
+        rem, add = self.removed(), self.added()
+        out = []
+        if self.replaces:
+            kept = self.after.n - add.size
+            out.append(f"step {self.index} replaced the {self.before.n} pt by {self.after.n} pt ({kept} at the same x; "
+                       f"{rem.size} at an x the replacement does not have, {add.size} at a new x)")
+        else:
+            if rem.size:
+                out.append(f"step {self.index} removed {rem.size} pt")
+            if add.size:
+                out.append(f"step {self.index} added {add.size} pt")
+        nc = self.norm_change()
+        if nc:
+            out.append(f"step {self.index} normalisation {100 * nc[0]:.3g} % -> {100 * nc[1]:.3g} %")
+        return out
 
     def changes(self):
         """(ids, x, dy/y, dsigma/sigma) at the points the step kept: relative changes of value and uncertainty."""
@@ -160,6 +193,13 @@ class Trace:
         return (f"{r.get('corpus', '')} {sec} {stem_label(tgt)}: {set_label(r)}"
                 + (f", {e:g} MeV" if e is not None else ""))
 
+    @property
+    def status_line(self) -> str:
+        """The record's curation status and its reasons (out of domain: elm_test)."""
+        st = status(self.record)
+        why = status_reasons(self.record)
+        return st + (": " + "; ".join(why) if why else "")
+
     def text(self) -> list[str]:
         r = self.record
         chain = C.chain_of(r)
@@ -168,6 +208,7 @@ class Trace:
         e = r.get("energy")
         out = [f"{sec}/{tgt} {set_label(r)}" + (f" {e:g} MeV" if e is not None else "")
                + f" ({len(r['data']['x'])} pt; trace from {self.mode}, {self.method})"]
+        out.append(f"    status: {self.status_line}")
         if chain and isinstance(chain[0], C.Read):
             rd = chain[0]
             out.append(f"    [read] {rd.describe()}    {reader_location(rd.source)}")
@@ -182,9 +223,7 @@ class Trace:
             for c in cited(s.reason):
                 out.append(f"       cites {c}")
         for t in self.steps:
-            rem = t.removed()
-            if rem.size:
-                out.append(f"       step {t.index} removed {rem.size} pt")
+            out += [f"       {line}" for line in t.summary()]
         if self.note:
             out.append(f"    note: {self.note}")
         return out
@@ -199,12 +238,23 @@ def _with_ids(p: C.Points, start: int = 0) -> C.Points:
 
 
 def _apply(step: C.Step, p: C.Points | None, next_id: list[int]) -> C.Points:
-    """Apply a step keeping the point ids (a step that makes new points, Read or Combine, numbers them afresh)."""
+    """Apply a step keeping the point ids. A step that makes new points (Read, Combine) numbers them afresh, except a
+    ``combine how=replace`` (another tabulation of the same data set): its points at the x of a point it replaces
+    (one to one, to 1e-6 relative) keep that point's id, so the value change shows as a change, not a removal."""
     q = step.apply(p)
-    if _ID not in q.aligned or q.aligned[_ID].shape[0] != q.n:
-        q = _with_ids(q, next_id[0])
-        next_id[0] += q.n
-    return q
+    if _ID in q.aligned and q.aligned[_ID].shape[0] == q.n:
+        return q
+    new = np.arange(next_id[0], next_id[0] + q.n)
+    next_id[0] += q.n
+    if isinstance(step, C.Combine) and step.how == "replace" and p is not None and _ID in p.aligned:
+        old = ids(p)
+        free = np.ones(p.n, bool)
+        for k, x in enumerate(q.x):
+            j = np.flatnonzero(free & np.isclose(p.x, x, rtol=1e-6, atol=1e-9))
+            if j.size:
+                new[k] = old[j[0]]
+                free[j[0]] = False
+    return replace(q, aligned={**q.aligned, _ID: new})
 
 
 def _shown(chain: C.Chain, mode: str) -> list[int]:
@@ -265,6 +315,13 @@ def _canonical_drops(chain, views, first):
     return views
 
 
+def reproduces(replayed: C.Points, final: C.Points, rtol: float = 1e-9) -> bool:
+    """Whether a replay gives the record's points: x, y and y_err (to ``rtol`` relative)."""
+    return replayed.n == final.n and all(
+        np.allclose(getattr(replayed, k), getattr(final, k), rtol=rtol, atol=0, equal_nan=True)
+        for k in ("x", "y", "y_err"))
+
+
 def trace_record(record: dict, mode: str = "canonical", path: Path | None = None, allow_replay: bool = True) -> Trace:
     """The trace of one record (``mode`` "canonical" or "raw")."""
     chain = C.chain_of(record)
@@ -285,8 +342,8 @@ def trace_record(record: dict, mode: str = "canonical", path: Path | None = None
             method = "replay"
             # ids of the replay's final state are the ones to report against: the record's own points must agree
             fin = states[len(chain)]
-            if fin.n != final.n or not np.allclose(fin.y, final.y, rtol=1e-9, atol=0, equal_nan=True):
-                note = "replay does not reproduce the record's values (check_chain); shown as replayed"
+            if not reproduces(fin, final):
+                note = "replay does not reproduce the record's x, y and y_err (check_chain); shown as replayed"
         except Exception as exc:  # noqa: BLE001 - no EXFOR, or a reader failure: fall back
             note = f"replay failed ({type(exc).__name__}: {str(exc)[:120]})"
             states = None
@@ -331,9 +388,10 @@ def has_review_steps(record: dict) -> bool:
 
 
 def traces(keys, corpus="elm", mode="canonical", data: Path = DATA, sectors=None, allow_replay=True):
-    """Traces of the matching records that have reviewed steps (all matching records with ``mode="raw"``)."""
+    """Traces of the matching records that have reviewed steps or a status other than use (all matching records
+    with ``mode="raw"``)."""
     for path, rec in find(keys, corpus, data, sectors):
-        if mode == "canonical" and not has_review_steps(rec):
+        if mode == "canonical" and not has_review_steps(rec) and status(rec) == "use":
             continue
         yield trace_record(rec, mode, path, allow_replay)
 
@@ -347,7 +405,8 @@ _MARKERS = ("x", "+", "1", "4", "*", "D")
 
 def figure(t: Trace):
     """Canonical vs final points (removed points marked by the step that removed them), and below, per step, the
-    relative change of the values (Δy/y) and of the uncertainties (Δσ/σ) at the points it kept."""
+    relative change of the values (Δy/y) and of the uncertainties (Δσ/σ) at the points it kept (ids: a replaced point
+    at the same x is kept), with any change of the normalisation uncertainty in the Δσ/σ legend."""
     import matplotlib.pyplot as plt
     from matplotlib import colormaps
 
@@ -367,7 +426,8 @@ def figure(t: Trace):
         if rem.size:
             m = np.isin(ids(st.before), rem)
             ax.plot(st.before.x[m], st.before.y[m], _MARKERS[k % len(_MARKERS)], color="C3", ms=9, mew=1.6, zorder=4,
-                    label=f"removed by step {st.index}: {st.reason_label()} ({rem.size} pt)")
+                    label=f"{'replaced' if st.replaces else 'removed'} by step {st.index}: {st.reason_label()} "
+                          f"({rem.size} pt)")
     xlab = {"integral": "lab energy (MeV)"}.get(obs, r"$\theta_{\rm cm}$ (deg)")
     ylab = {"dsdo": r"d$\sigma$/d$\Omega$ (b/sr)", "pn": r"d$\sigma$/d$\Omega$ (b/sr)",
             "ratio": r"$\sigma/\sigma_{\rm R}$", "ay": r"$A_y$", "integral": r"$\sigma$ (b)"}[obs]
@@ -391,6 +451,10 @@ def figure(t: Trace):
             ay.plot(x[my], dy[my], "o", color=c, ms=4, label=f"{lab} ({my.sum()} pt changed)")
         if me.any():
             ae.plot(x[me], de[me], "s", color=c, ms=4, label=f"{lab} ({me.sum()} pt changed)")
+        nc = st.norm_change()
+        if nc:
+            ae.plot([], [], "s", color=c, ms=4,
+                    label=f"{lab}: normalisation {100 * nc[0]:.3g} % -> {100 * nc[1]:.3g} %")
     for a, lab in ((ay, r"$\Delta y / y$ per step"), (ae, r"$\Delta\sigma / \sigma$ per step")):
         a.axhline(0, color="0.6", lw=0.8)
         a.set_ylabel(lab)
@@ -439,7 +503,7 @@ def main(argv=None) -> int:
                 f"_{e:g}MeV" if e is not None else "") + ".png"
             fig.savefig(a.plot / name, dpi=110)
             plt.close(fig)
-    print(f"{shown} record(s) traced" + (" (records without a step after read / convert skipped)"
+    print(f"{shown} record(s) traced" + (" (used records without a step after read / convert skipped)"
                                          if a.mode == "canonical" else ""))
     return 0
 

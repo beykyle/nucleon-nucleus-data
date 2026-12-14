@@ -111,6 +111,54 @@ def test_trace_figure_renders():
     plt.close(fig)
 
 
+def test_trace_replace_combine_keeps_ids_at_the_same_x():
+    """A combine how=replace (another tabulation) is a value change at the x it shares, not 'all points removed'."""
+    p = T._with_ids(C.Points([0.0, 10.0, 20.0, 30.0], [4.0, 3.0, 2.0, 1.0], [0.4, 0.3, 0.2, 0.1], 0.1))
+    q = C.Points([0.0, 10.0, 25.0], [4.4, 3.0, 1.5], [0.4, 0.3, 0.15], 0.1)
+    step = C.Combine(how="replace", inputs=[], reason="thesis table")
+    step.apply = lambda _p: q          # stands in for the replayed input
+    after = T._apply(step, p, [100])
+    np.testing.assert_array_equal(T.ids(after), [0, 1, 100 + 2])
+    st = T.StepTrace(1, step, p, after)
+    np.testing.assert_array_equal(st.removed(), [2, 3])
+    np.testing.assert_array_equal(st.added(), [102])
+    ids, x, dy, de = st.changes()
+    np.testing.assert_allclose(dy, [0.1, 0.0])
+    assert "replaced the 4 pt by 3 pt (2 at the same x" in st.summary()[0]
+
+
+def test_trace_shows_status_and_normalisation():
+    rec = _synthetic()
+    rec["chain"].append(C.Norm(to=0.1118, before=0.05, reason="authors' normalisation").to_dict())
+    rec["data"]["systematic_normalization_error"] = 0.1118
+    rec["curation"] = {"status": "excluded", "reasons": ["inside the resonance band"]}
+    t = T.trace_record(rec, "canonical", allow_replay=False)
+    text = "\n".join(t.text())
+    assert "status: excluded: inside the resonance band" in text
+    assert "normalisation 5 % -> 11.2 %" in text
+    fig = T.figure(t)
+    assert any("normalisation 5 % -> 11.2 %" in x.get_text() for x in fig.axes[2].get_legend().get_texts())
+    plt.close(fig)
+
+
+def test_trace_replay_compares_x_and_errors():
+    a = C.Points([1.0, 2.0], [1.0, 2.0], [0.1, 0.2])
+    assert T.reproduces(a, C.Points([1.0, 2.0], [1.0, 2.0], [0.1, 0.2]))
+    assert not T.reproduces(a, C.Points([1.0, 2.0], [1.0, 2.0], [0.1, 0.3]))
+    assert not T.reproduces(a, C.Points([1.0, 2.5], [1.0, 2.0], [0.1, 0.2]))
+
+
+def test_trace_lists_records_excluded_without_steps(tmp_path):
+    rec = _synthetic()
+    rec["chain"] = rec["chain"][:1]
+    rec["curation"] = {"status": "excluded", "reasons": ["inside the resonance band"]}
+    d = tmp_path / "elm" / "elastic_diff_xs"
+    d.mkdir(parents=True)
+    (d / "Ca_40.json").write_text(json.dumps([rec]))
+    ts = list(T.traces(["Z9999002"], "elm", data=tmp_path, allow_replay=False))
+    assert len(ts) == 1 and "status: excluded" in "\n".join(ts[0].text())
+
+
 # --------------------------------------------------------------------------------------------------------------------
 # grouping
 # --------------------------------------------------------------------------------------------------------------------
