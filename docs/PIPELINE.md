@@ -87,6 +87,7 @@ section of `data/<corpus>/excluded.json` (`nn_corpora.exclusions`).
 | `scripts/refresh_known_missing.py [--check]` | `spec/known_missing.csv` from the tabulated corpora's `excluded.json` |
 | `scripts/elm_integral_agreement.py` | the integral sectors against the tabulated corpora and earlier builds (`docs/elm_integral_agreement.md`) |
 | `scripts/build_manifests.py` | per-corpus manifests: versions, counts, coverage |
+| `scripts/windows_evidence.py [--validate] [--check] [--json OUT]` | the evidence behind `spec/windows.csv` (σ_tot fluctuation at both averaging widths on factor-2 and quarter-octave bins, the walk edges, the TALYS compound-elastic fraction; [evidence/windows.md](../evidence/windows.md)); `--validate` runs the table's import checks, `--check` also compares the table with the evidence. Outside the build: nothing in `src/` imports it. KD03 from `NN_REVIEW_CACHE`, D(E) from `NN_TALYS_DIR` |
 | `tests/` | record schema and integrity, chains, exclusions, reason style, documentation coverage |
 
 Snapshots for calibrations: docs/SNAPSHOTS.md.
