@@ -94,8 +94,8 @@ EXCLUDED: dict[str, str] = {
                         "renormalization of data'" for k in (6, 7, 15, 16)},
     "40585": ("Dyumin et al. (14.2 MeV, ten isotopes): EXFOR states the error source is not specified, so the "
               "uncertainties cannot be classified; dropped"),
-    "10377008": ("Perey et al. (1972), EXFOR 14-SI-OXI(N,TOT): a SiO2 sample filed as natural Si (used as 28Si in the "
-                 "stage-1 light corpus); sigma/[sigma(Si) + 2 sigma(O)] = 1.009 over 6-28 MeV: the oxide's cross section, "
+    "10377008": ("Perey et al. (1972), EXFOR 14-SI-OXI(N,TOT): a SiO2 sample filed as natural Si; "
+                 "sigma/[sigma(Si) + 2 sigma(O)] = 1.009 over 6-28 MeV: the oxide's cross section, "
                  "not silicon's; dropped"),
     "O0325005": ("19F sigma_R: EXFOR tabulates the teflon molecule (CF2), not fluorine; to be reported to "
                  "the NRDC"),
@@ -941,7 +941,7 @@ FLAGGED: dict[str, str] = {
     # have no neighbour within 10 %; errors 6-14 % (Pb 68 %): kept, flagged. Turner 1964 (O0150, 28.5 MeV) agrees with
     # its neighbours (40Ca +4 %, 120Sn -1 %, 208Pb +3 %) but states no composition: stays excluded (unknown) until the
     # paper gives the enrichment
-    **{s: ("newly readable with the x4i3 fix (Wilkins & Igo 1963, 10 MeV): Ni agrees with "
+    **{s: ("Wilkins & Igo 1963, 10 MeV: Ni agrees with "
            "D0314006 within 2-7 %, others without a neighbour; errors 6-14 % (Pb 68 %)")
        for s in ("O0741008", "O0741015", "O0741016", "O0741017", "O0741019")},
     # Pruitt C / Pb (14661014 / 015) carry their own 9 % drift mode (group 14661/config_not_stated): the paper does
@@ -972,11 +972,10 @@ SET_ASIDE: dict[str, str] = {
     "13587007": ("144Sm Macklin 1993 thin capture disk (0.00161 atoms/b): per-point errors ~100 %, below 0.2 MeV only, in "
                  "resolved resonances (no usable 5 %-of-E average)"),
     # sets newly readable with the x4i3 fix: reviewed before training
-    **{s: ("Meyer (O0475), newly readable with the x4i3 fix: sigma_R ~30 % low for Sn, ~12 % for Pb, C "
+    **{s: ("Meyer (O0475): sigma_R ~30 % low for Sn, ~12 % for Pb, C "
            "0.20 b vs 0.29-0.31 b of the other sets")
        for s in ("O0475002", "O0475005", "O0475006")},
-    **{s: ("Gooding (O0732), newly readable with the x4i3 fix: sigma_R(Sn) > sigma_R(Pb), unphysical "
-           "")
+    **{s: "Gooding (O0732): sigma_R(Sn) > sigma_R(Pb), unphysical"
        for s in ("O0732002", "O0732005", "O0732006")},
     # Weigmann 1987 (Geel) natSi is compiled twice (22027002 and 22072010: same paper PRC 36, 585, same 0.07356
     # atoms/b sample); the "2-5 % low at 3-6 MeV" is the accepted 28Si member 22072010's -1.4 % to -3 % offset

@@ -28,9 +28,15 @@ BANNED = {
     "path": re.compile(r"(?:^|[\s(\[,;'\"])(?:/|~/)[\w.-]+/|\b(?:build|docs|scripts|src|notebooks|external)/[\w./-]*"
                        r"|\b[\w-]+\.(?:py|tsv|csv|ipynb|sh|slurm)\b"),
     "pdf": re.compile(r"\b[\w.-]+\.pdf\b", re.IGNORECASE),
-    "date": re.compile(r"\b20\d\d-[01]\d-[0-3]\d\b|\((?:1[0-2]|0?[1-9])-[0-3]\d\)"
-                       r"|\b(?:Kyle|refreshed|reviewed|decided|accepted|checked|fixed|since|on) "
+    #: a date of the curation's own history: ISO, a month-day closing a parenthesis ("(12-10)", "(design, 12-10)"),
+    #: or a month-day after a word of the history ("fix 12-10", "review 12-10"). A bare "10-30" is not banned: energy
+    #: bands, Z-A pairs and page ranges look the same
+    "date": re.compile(r"\b20\d\d-[01]\d-[0-3]\d\b|\([^()]*\b(?:1[0-2]|0?[1-9])-[0-3]\d\)"
+                       r"|\b(?:Kyle|refreshed|reviewed|review|decided|accepted|checked|fix|fixed|since|on) "
                        r"(?:1[0-2]|0?[1-9])-[0-3]\d\b(?![.\d])(?! ?(?:MeV|keV|eV|deg|%))"),
+    #: the curation's history and internal labels: what was fixed or read when, review rounds, lanes
+    "history": re.compile(r"\bnewly readable\b|\bx4i3 fix\b|\blab-frame fix\b|\bstage[- ]1\b"
+                          r"|\([^()]*\breview\b[^()]*\)"),
     #: the owner's login and first name, and the cluster's file systems (spelled in pieces: tests/test_docs.py scans
     #: this file for them)
     "user": re.compile(r"\b(?:" + "|".join(("beyer" + "kyl", "Kyle", "ufs" + "18", "gs" + "21",
@@ -87,18 +93,22 @@ def test_pattern():
                       ("date", "frame of the values checked (12-10): CM"), ("date", "2026-12-01"),
                       ("user", "contact beyer" + "kyl"), ("user", "Kyle decided"),
                       ("identifier", "(inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES)"),
-                      ("identifier", "see EXCLUDED_POINTS")):
+                      ("identifier", "see EXCLUDED_POINTS"), ("date", "agree in the CM frame, lab-frame fix 12-10"),
+                      ("date", "set quality (review 12-10)"), ("history", "(review B item 9)"),
+                      ("history", "newly readable with the x4i3 fix"), ("history", "after the lab-frame fix"),
+                      ("history", "used as 28Si in the stage-1 light corpus"), ("date", "(design, 12-10)")):
         assert kind in [k for k, _ in offences(bad)], (kind, bad)
     for good in ("10-14 MeV", "(10-14 MeV)", "angles 15-30 deg", "Finlay et al., PRC 47, 237 (1993), p. 241",
                  "EXFOR ERR-ANALYS: 'NORMALIZATION UNCERTAINTY IS <0.5%'", "evidence/composition.md#o16-water",
                  "member (12C-sigtot-evaluation-2026-12-09): Finlay", "C_12 n elastic_diff_xs 1.3 MeV",
-                 "dXS/dA", "b/sr", "MeV/A", "ERR-T (+) ERR-1", "quoted 'see O0287.pdf'"):
+                 "dXS/dA", "b/sr", "MeV/A", "ERR-T (+) ERR-1", "quoted 'see O0287.pdf'",
+                 "M.P.Fricke, Physical Review 156, 1207 (1967)", "Nucl. Instrum. Methods 212, (1-3), 173 (1983)",
+                 "1-3 / 4-5 / 6-9 % in 100-150 / 150-200 MeV", "10-30"):
         assert not offences(good), (good, offences(good))
 
 
-@pytest.mark.xfail(reason="the data at c6a8748 predate the text fixes at source (kinematics, munge, author_errors, "
-                          "decisions, frame verdicts); passes after the single rebuild of the round", strict=False)
 def test_data_texts_stand_on_their_own():
+    """Every string in data/ (fails on data built before the text fixes at source: the rebuild's gate)."""
     if not any(DATA_DIR.glob("*/*/*.json")):
         pytest.skip("no data")
     bad: dict[tuple[str, str], tuple[str, str]] = {}
@@ -182,3 +192,26 @@ def test_decision_texts_stand_on_their_own():
     assert "difference measurement; the 0.5 % normalisation" in D.FLAGGED["13569018"]
     src = (REPO / "src" / "nn_corpora" / "integral_curate.py").read_text()
     assert not re.search(r'f"[^"\n]*\(decisions\.', src)    # no code name in a text written into records
+
+
+def _source_literals():
+    """(file:line, text) of every string literal of the curation's source (``src/nn_corpora``, not the review tools,
+    whose texts are logs), docstrings excepted: the texts records and exclusion entries are written from."""
+    import ast
+
+    for f in sorted((REPO / "src" / "nn_corpora").rglob("*.py")):
+        if "review" in f.relative_to(REPO / "src" / "nn_corpora").parts[:-1]:
+            continue
+        tree = ast.parse(f.read_text())
+        docs = {id(n.body[0].value) for n in ast.walk(tree)
+                if isinstance(n, (ast.Module, ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) and n.body
+                and isinstance(n.body[0], ast.Expr) and isinstance(n.body[0].value, ast.Constant)}
+        for n in ast.walk(tree):
+            if isinstance(n, ast.Constant) and isinstance(n.value, str) and id(n) not in docs:
+                yield f"{f.relative_to(REPO)}:{n.lineno}", n.value
+
+
+def test_source_texts_carry_no_history():
+    """No string the curation writes states when or in which review round something was fixed or read."""
+    bad = [(w, k, h) for w, t in _source_literals() for k, h in offences(t) if k in ("date", "history")]
+    assert not bad, "\n".join(f"{w}: [{k}] {h}" for w, k, h in bad)

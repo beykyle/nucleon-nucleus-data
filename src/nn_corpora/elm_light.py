@@ -136,20 +136,20 @@ for _sup, _in in _D.SPSDD_KNOWN.values():
 #: fewer angles, on a tie the one with the larger median relative error (before the 2 % floor).
 MANUAL_RECORD_DROPS: dict[tuple[str, float], str] = {
     # newly readable with the x4i3 fix (12-10): the same rule (fewer angles dropped)
-    ("14784003", 1.3): "C_12 n elastic_diff_xs 1.3 MeV: near duplicate of 20007017 at 1.25 MeV (newly readable with the "
-                       "x4i3 fix, 14 angles vs 11), which is kept",
+    ("14784003", 1.3): "C_12 n elastic_diff_xs 1.3 MeV: near duplicate of 20007017 at 1.25 MeV (14 angles vs 11), "
+                       "which is kept",
     # after the lab-frame fix (12-10) 20007 (Kyle's "if sane" return to default use) and 14784003 / 007 agree to a
     # median 2-3 %: the same rule (fewer angles, or on 14 vs 14 at 1.75 MeV the larger median error, 10.4 % vs 3.2 %)
     **{("14784003", e): (f"C_12 n elastic_diff_xs {e:g} MeV: near duplicate of 20007{k} at {e2:g} MeV (agree once both "
-                         "are in the CM frame, lab-frame fix 12-10), which is kept")
+                         "are in the CM frame), which is kept")
        for e, k, e2 in ((0.8, "008", 0.8), (1.5, "023", 1.55), (1.75, "027", 1.75), (1.8, "030", 1.9),
                         (1.9, "030", 1.9))},
     ("14784007", 2.0): ("C_12 n elastic_diff_xs 2 MeV: near duplicate of 20007032 at 2 MeV (9 angles vs 14; agree once "
-                        "both are in the CM frame, lab-frame fix 12-10), which is kept"),
+                        "both are in the CM frame), which is kept"),
     ("D0292002", 8.6): "C_12 p elastic_ay 8.6 MeV: the same values as C1018004 at all 15 angles (both Rosen et al., "
                        "PR 124, 199 (1961) and NP 33, 458 (1962)), which is kept",
     ("E0823002", 65.0): "Si_28 p elastic_diff_xs 65 MeV: near duplicate of E0166008 (31 angles vs 22; median |ratio - 1| "
-                        "1.7 %), which is kept (E0823 newly readable with the x4i3 fix)",
+                        "1.7 %), which is kept",
     ("10027002", 5.04): "C_12 n elastic_diff_xs 5.04 MeV: within 3 % of 10174002 at 5.05 MeV, which is kept",
     ("10037030", 5.59): "C_12 n elastic_diff_xs 5.59 MeV: within 3 % of 10174002 at 5.57 MeV, which is kept",
     ("10859002", 10.207): "O_16 n elastic_diff_xs 10.207 MeV: within 3 % of 22113003 at 10.159 MeV, which is kept",
@@ -654,11 +654,11 @@ def near_duplicates(records) -> list[tuple[str, str]]:
 #: are returned. Still excluded (Kyle 12-10 design: a quality status, never "hold-out"; not frame related, or not
 #: checkable):
 LAB_FRAME_EXCLUDED: dict[str, str] = {
-    "22075202": ("28Si n elastic 14.1 MeV (newly readable with the x4i3 fix): after the lab-frame fix it still "
+    "22075202": ("28Si n elastic 14.1 MeV: in the CM frame it still "
                  "scatters by ~50 % (log ratio sd 0.55) and sits 20-35 % below the other 14 MeV 28Si sets; set quality, "
                  "not the frame"),
-    **{f"E0823{k:03d}": ("28Si p elastic 45-60 MeV, lab frame (newly readable with the x4i3 fix): frame now handled, "
-                         "but no other 28Si(p,p) set within 3 % in energy to check it against")
+    **{f"E0823{k:03d}": ("28Si p elastic 45-60 MeV, measured in the lab frame and converted to the CM frame; no "
+                         "other 28Si(p,p) set within 3 % in energy to check it against")
        for k in range(3, 7)},
 }
 
@@ -667,8 +667,8 @@ LAB_FRAME_EXCLUDED: dict[str, str] = {
 LAB_FRAME_USE_FLAGGED: dict[str, str] = {}
 for _k in [k for k in LAB_FRAME_EXCLUDED if k.startswith("E0823")]:
     LAB_FRAME_EXCLUDED.pop(_k)
-    LAB_FRAME_USE_FLAGGED[_k] = ("no same-energy comparison: 28Si(p,p) 45-60 MeV, lab frame (newly readable with the "
-                                 "x4i3 fix), frame handled; no other 28Si(p,p) set within 3 % in energy")
+    LAB_FRAME_USE_FLAGGED[_k] = ("no same-energy comparison: 28Si(p,p) 45-60 MeV, measured in the lab frame and "
+                                 "converted to the CM frame; no other 28Si(p,p) set within 3 % in energy")
 
 
 def mark_lab_frame_excluded(records) -> None:
@@ -678,7 +678,7 @@ def mark_lab_frame_excluded(records) -> None:
         why = LAB_FRAME_EXCLUDED.get(p.get("EXFORAccessionNumber"))
         if why:
             p["selection"] = {"default_use": False, "reasons": [
-                f"excluded: {why} (review 12-10)"], "flags": []}
+                f"excluded: {why}"], "flags": []}
         flag = LAB_FRAME_USE_FLAGGED.get(p.get("EXFORAccessionNumber"))
         if flag:
             p["selection"] = {"default_use": True, "reasons": [], "flags": [flag]}
