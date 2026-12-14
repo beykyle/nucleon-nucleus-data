@@ -162,3 +162,11 @@ def test_interleaved_pointers_restored():
     assert len(x) == 24 and x[0] == 0.0 and len(set(x)) == 24 and np.all(np.diff(x) > 0)
     assert np.all(np.isfinite(y)) and np.all(y > 0) and np.all(e > 0)
     assert any("merged 2 data sets" in n for n in recs[0]["notes"])
+
+
+def test_d0292002_dropped_only_at_the_energy_c1018004_repeats():
+    """D0292002 (12C p Ay, 5.4-19.7 MeV) repeats C1018004 only at 8.6 MeV, the one energy C1018004 has; its other
+    energies are its own data."""
+    assert "D0292002" not in elm_light.MANUAL_DROPS
+    assert [k for k in elm_light.MANUAL_RECORD_DROPS if k[0] == "D0292002"] == [("D0292002", 8.6)]
+    assert "10, 14 and 17 MeV" in elm_light.MANUAL_DROPS["12927004"]
