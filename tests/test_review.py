@@ -485,3 +485,15 @@ def test_angular_figures_and_headings_name_the_rows_they_use(windows_csv):
     assert "W_ang (angular data not used): floor-5.12 MeV (40Ca(n) row)" in fig.axes[0].get_title()
     plt.close(fig)
 
+
+def test_review_texts_name_what_exists():
+    """The trace's docstring cites existing decision names; the review wrapper states that a missing TALYS tree
+    raises."""
+    import re as _re
+
+    from nn_corpora import decisions as Dn
+
+    for name in _re.findall(r"``decisions\.([A-Za-z_]+)``", T.__doc__ or ""):
+        assert hasattr(Dn, name), name
+    head = (Path(__file__).resolve().parents[1] / "scripts" / "review_py.sh").read_text()
+    assert "fall back to I = 0.05" not in head and "raises" in head

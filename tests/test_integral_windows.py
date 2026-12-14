@@ -117,3 +117,10 @@ def test_the_window_reason_only_where_points_lie_below_it():
     assert not any("not used below" in t for t in rec.payload["selection"]["reasons"])
     (rec,) = _curate(_set((12, 6), [30.0, 60.0], sector="proton_reaction")).records
     assert not any("not used below" in t for t in rec.payload["selection"]["reasons"])
+
+
+def test_the_write_cut_reason_names_where_the_data_are_used_from():
+    """natO-like rows: written from 5.12, one factor-2 bin below the firm edge 10.24 (not the window's top 12.2)."""
+    (rec,) = _curate(_set((16, 8), [4.0, 6.0, 11.0])).records
+    (w,) = [s for s in rec.payload["chain"] if s["op"] == "window"]
+    assert w["reason"].startswith("written from 5.12 MeV, one factor-2 bin below 10.24 MeV, where the data are used")

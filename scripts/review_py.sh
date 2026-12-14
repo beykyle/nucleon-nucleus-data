@@ -5,7 +5,7 @@
 # login profile (slurm jobs run login shells) can name another database, where some index rows have no data set.
 # Optional: REVIEW_ENV (the environment, default .venv-review), NN_REVIEW_CACHE (KD03 cache, default
 # build/review/kd03_cache), NN_TALYS_DIR (a TALYS tree whose structure/ data give the level spacing D(E) of the
-# sigma_tot averages; without it, when external/talys is not checked out, the averages fall back to I = 0.05 E).
+# sigma_tot averages; required when external/talys is not checked out: a missing TALYS tree raises).
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 export X43I_DATAPATH="${NN_X4DB:?set NN_X4DB to the EXFOR database the data were built with}"
 export NN_REVIEW_CACHE=${NN_REVIEW_CACHE:-$ROOT/build/review/kd03_cache}

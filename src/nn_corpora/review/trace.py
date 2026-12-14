@@ -10,7 +10,7 @@ frame, and used records with no later step are skipped. ``--from raw`` starts at
 every step (it needs the EXFOR database: run it under ``X43I_DATAPATH``).
 
 For each record it prints its curation status and reasons, the chain (one compact line a step with its reason, the
-code location of the step's class, and of the names the reason cites, e.g. ``decisions.E_LOW_TABLE``) and, with
+code location of the step's class, and of the names the reason cites, e.g. ``decisions.POINTER_AVERAGE``) and, with
 ``--plot``, draws the canonical against the final points (removed points marked by the step that removed them) above
 the per-step changes Δy/y and Δσ/σ (a normalisation change is listed in the Δσ/σ panel). A ``combine how=replace``
 (another tabulation of the data set) keeps the ids of the points at the same x, so its value changes show as changes.

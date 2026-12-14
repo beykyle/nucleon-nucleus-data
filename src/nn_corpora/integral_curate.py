@@ -1373,8 +1373,9 @@ def _integral_window(s: IntegralSet, result: IntegralResult) -> str | None:
         cut_why = (f"written from {lo:g} MeV, where the averaging interval is still an energy average; not used below "
                    f"{w.use_from:g} MeV: {w.why()}")
     else:
-        cut_why = (f"written from {lo:.4g} MeV, one factor-2 bin below the integral window's edge {2 * lo:.4g} MeV, so "
-                   f"a refresh of the window can move the edge down; not used below {w.use_from:g} MeV: {w.why()}")
+        cut_why = (f"written from {lo:.4g} MeV, one factor-2 bin below {w.use_from:.4g} MeV, where the data are used "
+                   f"from, so a refresh of the window can move that edge down; not used below {w.use_from:g} MeV: "
+                   f"{w.why()}")
     low = s.x < lo
     if low.all():
         return f"every point below {lo:.4g} MeV ({cut_why})"
