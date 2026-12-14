@@ -1,0 +1,34 @@
+corpus,target,projectile,W_ang,W_int,W_ang_check,W_int_check,write_from_MeV,source,evidence,reason
+elm_light,C_12,n,2.0-12.2,2.0-10.24,,,,data,evidence/windows.md#c12-n,sigma_tot resonances from 2 MeV
+elm_light,C_0,n,2.0-12.2,2.0-10.24,,,,data,evidence/windows.md#c12-n,sigma_tot resonances from 2 MeV
+elm_light,C_12,p,floor-20.48,floor-20.48,10.24-20.48,10.24-20.48,,data,evidence/windows.md#c12-p,proton resonances
+elm_light,C_0,p,floor-20.48,floor-20.48,10.24-20.48,10.24-20.48,,data,evidence/windows.md#c12-p,proton resonances
+elm_light,O_16,n,floor-12.2,floor-12.2,,10.24-12.2,,data,evidence/windows.md#o16-n,sigma_tot structure to 12.2 MeV
+elm_light,O_0,n,floor-12.2,floor-12.2,,10.24-12.2,,data,evidence/windows.md#o16-n,sigma_tot structure to 12.2 MeV
+elm_light,O_16,p,floor-20.48,floor-20.48,10.24-20.48,10.24-20.48,,data,evidence/windows.md#o16-p,proton resonances
+elm_light,O_0,p,floor-20.48,floor-20.48,10.24-20.48,10.24-20.48,,data,evidence/windows.md#o16-p,proton resonances
+elm_light,Si_28,n,floor-10.24,floor-5.12,,,,data,evidence/windows.md#si-n,sigma_tot fluctuation above 5 %
+elm_light,Si_0,n,floor-10.24,floor-5.12,,,,data,evidence/windows.md#si-n,sigma_tot fluctuation above 5 %
+elm_light,Si_28,p,floor-10.24,floor-10.24,,,,default,evidence/windows.md#light-p,light proton default
+elm_light,Si_0,p,floor-10.24,floor-10.24,,,,default,evidence/windows.md#light-p,light proton default
+elm_light,Ar_40,n,floor-5.12,floor-2.56,2.56-5.12,1.28-2.56,,data,evidence/windows.md#ar-n,fluctuation near the threshold
+elm_light,Ar_0,n,floor-5.12,floor-2.56,2.56-5.12,1.28-2.56,,data,evidence/windows.md#ar-n,fluctuation near the threshold
+elm,Ca_40,n,floor-5.12,floor-2.56,,,,data,evidence/windows.md#ca40-n,sigma_tot fluctuation above 5 %
+elm,Ca_0,n,floor-5.12,floor-2.56,,,,data,evidence/windows.md#ca40-n,sigma_tot fluctuation above 5 %
+elm,Ca_48,n,floor-3,floor-3,,,1.84,default,evidence/windows.md#ca48-n,no usable low-energy average
+elm,Ca_40,p,,,,,,default,evidence/windows.md#heavy-p,no proton window for heavy targets
+elm,Ca_0,p,,,,,,default,evidence/windows.md#heavy-p,no proton window for heavy targets
+elm,Ca_48,p,,,,,,default,evidence/windows.md#heavy-p,no proton window for heavy targets
+elm,Pb_208,n,floor-2.56,floor-1.28,,,,data,evidence/windows.md#pb208-n,sigma_tot fluctuation above 5 %
+elm,Pb_206,n,floor-1.28,floor-1.28,,,,data,evidence/windows.md#pb206-n,sigma_tot fluctuation above 5 %
+elm,Pb_0,n,floor-1.28,floor-0.64,,,,data,evidence/windows.md#pb-n,sigma_tot fluctuation above 5 %
+elm,Pb_208,p,,,,,,default,evidence/windows.md#heavy-p,no proton window for heavy targets
+elm,Pb_0,p,,,,,,default,evidence/windows.md#heavy-p,no proton window for heavy targets
+elm,Sn_120,n,floor-0.16,floor-0.04,,,,data,evidence/windows.md#sn120-n,sigma_tot fluctuation above 5 %
+elm,Sn_0,n,floor-0.04,floor-0.02,,,,data,evidence/windows.md#sn-n,sigma_tot fluctuation above 5 %
+elm,Sn_0,p,,,,,,default,evidence/windows.md#heavy-p,no proton window for heavy targets
+elm,Zr_90,n,floor-1.28,floor-0.64,,,,data,evidence/windows.md#zr90-n,sigma_tot fluctuation above 5 %
+elm,Zr_94,n,floor-0.64,floor-0.0894,,,,model,evidence/windows.md#zr94-n,resolved-resonance range top
+elm,Zr_0,n,floor-0.64,floor-0.64,,,,data,evidence/windows.md#zr-n,sigma_tot fluctuation above 5 %
+elm,Sr_86,n,floor-1.28,floor-0.08,,0.03-0.08,,data end,evidence/windows.md#sr86-n,data end of the angular sets
+elm_test,Sm_0,n,,,,,,default,evidence/windows.md#test,out of domain

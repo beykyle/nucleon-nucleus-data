@@ -586,6 +586,12 @@ E_LOW_TABLE_SOURCE = ("5 %-of-E averages of the dense sigma_tot sets, from a bui
 #: cannot walk below what is written): scripts/build.py --no-e-low-write-cut. Never commit data
 #: built with it off
 E_LOW_WRITE_CUT = True
+#: True: the integral points of a window starting at the floor are written from its write cut (nn_corpora.windows:
+#: write_from_MeV, else one factor-2 bin below the firm edge) and a window's band above the floor is not written. False:
+#: every point written from the floor, default-use limits unchanged; only for the scratch build that refreshes the
+#: window table (a refresh cannot look below what is written): scripts/build.py --no-window-write-cut. Never commit
+#: data built with it off
+WINDOW_WRITE_CUT = True
 
 #: Cierjacks 1980 (KfK) C / O (newly readable): within +-0.7 % (C) and
 #: +1.5-2.3 % (O) of Finlay / Abfalterer / Pruitt to 18 MeV, then a progressive departure (C +2 % at 20-24, +3.5 % at
