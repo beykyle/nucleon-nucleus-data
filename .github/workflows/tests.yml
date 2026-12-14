@@ -22,11 +22,12 @@ jobs:
           pdfs=$(git ls-files -- '*.pdf' '*.PDF')
           if [ -n "$pdfs" ]; then echo "tracked PDF files:"; echo "$pdfs"; exit 1; fi
 
-      # Public: no local file-system paths or user names in tracked documents (tests/test_docs.py checks the same)
-      - name: No local paths in documents
+      # Public: no local file-system paths or user names in tracked documents or data (tests/test_docs.py and
+      # tests/test_data_hygiene.py check these and more)
+      - name: No local paths or user names in documents and data
         run: |
-          hits=$(git ls-files -- '*.md' 'docs/**' 'evidence/**' | xargs grep -lE '/mnt/|/home/|/Users/|/scratch/' || true)
-          if [ -n "$hits" ]; then echo "local paths in:"; echo "$hits"; exit 1; fi
+          hits=$(git ls-files -- '*.md' 'docs/**' 'evidence/**' 'data/**' | xargs grep -lE '/mnt/|/home/|/Users/|/scratch/|beyerkyl|ufs18|gs21' || true)
+          if [ -n "$hits" ]; then echo "local paths or user names in:"; echo "$hits"; exit 1; fi
 
       - uses: astral-sh/setup-uv@v5
         with:
