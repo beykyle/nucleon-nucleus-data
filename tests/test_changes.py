@@ -391,3 +391,35 @@ def test_integral_window_changes_follow_the_new_row(tmp_path):
     got, _ = _probe(tmp_path / "3", [a, a2], [b, c], stem="O_16", rows=rows)
     assert got[("record", "50000009")].categories.get("selection") == "window"
     assert got[("record", "50000010")].uncategorised == {"selection"}
+
+
+def test_the_write_cut_a_record_states_is_the_rows_or_its_own_chains(tmp_path):
+    """regions.write_from_MeV: the row's write cut, or a higher cut the record's own chain makes (the hold-out starts
+    at 10 MeV with a window step of its own); any other value is uncategorised."""
+    row = "elm_test,Th_232,n,floor-10,floor-10,,,,default,evidence/windows.md#elm-test,deformed actinide"
+    table = tmp_path / "windows.csv"
+    table.write_text(WINDOWS_HEAD + "\n" + row + "\n")
+    from nn_corpora import windows as W
+
+    w = W.parse(table).rows[("elm_test", "Th_232", "n")]
+    a = {**_sigtot("10047094", [10.1, 20.0], aux=False), "target": "Th-232",
+         "regions": {"low_energy_limit_MeV": 10.0, "smooth_min_MeV": 10.0}}
+    a["chain"].append({"op": "window", "lo": 10.0, "hi": 300.0, "removed": [0], "reason": "the hold-out start"})
+    b = copy.deepcopy(a)
+    b["regions"] = {"windows": w.to_json(), "write_from_MeV": 10.0, "smooth_min_MeV": 10.0}
+    c = copy.deepcopy(b)
+    c["EXFORAccessionNumber"] = "10047095"
+    c["regions"]["write_from_MeV"] = 7.0
+    a2 = {**copy.deepcopy(a), "EXFORAccessionNumber": "10047095"}
+    b_root, n_root = tmp_path / "b", tmp_path / "n"
+    for root, recs, tab in ((b_root, [a, a2], None), (n_root, [b, c], [row])):
+        d = root / "data" / "elm_test" / "neutron_total"
+        d.mkdir(parents=True)
+        (d / "Th_232.json").write_text(json.dumps(recs))
+        if tab:
+            (root / "spec").mkdir()
+            (root / "spec" / "windows.csv").write_text(WINDOWS_HEAD + "\n" + "\n".join(tab) + "\n")
+    base_b, new_b = CH.load_build(b_root / "data"), CH.load_build(n_root / "data")
+    got = {c.sub: c for c in CH.compare(base_b, new_b, CH.make_keys(base_b, new_b, {}))}
+    assert got["10047094"].categories.get("selection") == "window"
+    assert got["10047095"].uncategorised == {"selection"}

@@ -554,9 +554,13 @@ class WindowCheck:
             return False
         if _same(ra, rb):
             return True
-        want = {"windows": skeleton(self.row.to_json()), "write_from_MeV": self.row.write_from}
-        return {k: v for k, v in rb.items() if k != "smooth_min_MeV"} == want and (
-            "smooth_min_MeV" not in rb or rb["smooth_min_MeV"] == ra.get("smooth_min_MeV", rb["smooth_min_MeV"]))
+        # the write cut: the row's, or a higher one the record's own chain makes (the hold-out's start)
+        cuts = {self.row.write_from} | {float(st["lo"]) for st in b.get("chain") or []
+                                         if st.get("op") == "window" and st.get("lo") is not None}
+        rest = {k: v for k, v in rb.items() if k not in ("smooth_min_MeV", "write_from_MeV")}
+        return (rest == {"windows": skeleton(self.row.to_json())} and rb.get("write_from_MeV") in cuts
+                and ("smooth_min_MeV" not in rb or rb["smooth_min_MeV"] in (ra.get("smooth_min_MeV"),
+                                                                            rb.get("write_from_MeV"))))
 
     def record(self, a: dict | None, b: dict | None):
         def ok(category: str, aspect: str) -> bool:
