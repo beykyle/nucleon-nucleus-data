@@ -423,3 +423,35 @@ def test_the_write_cut_a_record_states_is_the_rows_or_its_own_chains(tmp_path):
     got = {c.sub: c for c in CH.compare(base_b, new_b, CH.make_keys(base_b, new_b, {}))}
     assert got["10047094"].categories.get("selection") == "window"
     assert got["10047095"].uncategorised == {"selection"}
+
+
+def test_what_follows_the_points_follows_them(tmp_path):
+    """The dry run's natCa / natC sigma_tot records: the window removes points; the record's strata, the energies of
+    its self-shielding shape mode, its default-use remark and the corpus's smooth_min_MeV change with them: window.
+    The same shape change with the points unchanged is uncategorised."""
+    from nn_corpora import windows as W
+
+    table = tmp_path / "windows.csv"
+    table.write_text(WINDOWS_HEAD + "\n" + O16_ROW + "\n")
+    w = W.parse(table).rows[("elm", "O_16", "n")]
+    shape = {"group": "g/self_shielding", "kind": "shape", "reason": "r", "E_MeV": [1.0, 6.0, 11.0],
+             "fraction_profile": [0.05, 0.03, 0.02], "fraction": 0.05}
+    a = {**_sigtot("60000002", [1.0, 6.0, 11.0], aux=False), "target": "O-16",
+         "normalization_components": [shape],
+         "regions": {"low_energy_limit_MeV": 4.5, "limit_details": {"floor_MeV": 0.01}},
+         "selection": {"default_use_e_range_MeV": [4.5, None], "reasons": ["old"]}}
+    a["curation"]["stratum"] = {"energy_bands": {"0-10": 2, "10-30": 1}}
+    b = _keep(a, [False, True, True])
+    b["normalization_components"] = [{**shape, "E_MeV": [6.0, 11.0], "fraction_profile": [0.03, 0.02],
+                                      "fraction": 0.03}]
+    b["regions"] = {"windows": w.to_json(), "write_from_MeV": w.write_from, "smooth_min_MeV": 3.0}
+    b["selection"] = {"default_use_e_range_MeV": [10.24, None]}
+    b["curation"]["stratum"] = {"energy_bands": {"0-10": 1, "10-30": 1}}
+    c = copy.deepcopy(a)
+    c["EXFORAccessionNumber"] = "60000003"
+    c["normalization_components"] = [{**shape, "fraction": 0.09}]
+    a2 = {**copy.deepcopy(a), "EXFORAccessionNumber": "60000003"}
+    got, _ = _probe(tmp_path / "p", [a, a2], [b, c], stem="O_16", rows=(O16_ROW,))
+    g = got[("record", "60000002")]
+    assert g.aspects >= {"points", "shape", "selection"} and not g.uncategorised, g.categories
+    assert got[("record", "60000003")].uncategorised == {"shape"}

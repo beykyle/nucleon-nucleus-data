@@ -149,13 +149,16 @@ def load_build(root: Path, windows: Path | None = None) -> Build:
 # aspects of a difference
 # --------------------------------------------------------------------------------------------------------------------
 
-ASPECTS = ("added", "removed", "points", "values", "errors", "order", "norm", "flag", "status", "to_excluded", "band",
-           "selection", "chain", "other", "text", "excl_added", "excl_removed", "excl_changed")
+ASPECTS = ("added", "removed", "points", "values", "errors", "order", "norm", "shape", "flag", "status", "to_excluded",
+           "band", "selection", "chain", "other", "text", "excl_added", "excl_removed", "excl_changed")
 _POINT_KEYS = ("x", "y", "y_err")
 _NORM = "systematic_normalization_error"
 _FLAG = "flag"                 #: ``data.flag``: the FLAG column's per-point values
 _FLAG_NOTES = "flag_notes"     #: the record's FLAG notes (top level)
 _SELECTION_KEYS = ("selection", "regions")
+#: the normalisation components derived from the set's energies (a tabulated shape mode: its energies and profile):
+#: they follow the points (aspect ``shape``)
+_SHAPE_FIELDS = ("E_MeV", "fraction_profile", "fraction")
 #: the free-text fields: a string under one of these keys (or in a list under one) is text; every other string
 #: (units, quantity, type, projectile, target, frame, out-of-domain label, curation flag labels, chain fields) is
 #: data-bearing and compared as it is
@@ -294,10 +297,20 @@ def record_aspects(a: dict, b: dict) -> set[str]:
     other = lambda r: skeleton({k: v for k, v in r.items()  # noqa: E731
                                 if k not in ("data", "curation", "chain", _FLAG_NOTES, *_SELECTION_KEYS)})
     if not _same(other(a), other(b)):
-        out.add("other")
+        out.add("shape" if _same(other(_unshaped(a)), other(_unshaped(b))) else "other")
     if not _same(_strings(a), _strings(b)):
         out.add("text")
     return out
+
+
+def _unshaped(r: dict) -> dict:
+    """The record with the energy-derived fields of its shape components blanked (``_SHAPE_FIELDS``)."""
+    comps = r.get("normalization_components")
+    if not isinstance(comps, list):
+        return r
+    return {**r, "normalization_components": [
+        {k: v for k, v in c.items() if not (c.get("kind") == "shape" and k in _SHAPE_FIELDS)} if isinstance(c, dict)
+        else c for c in comps]}
 
 
 def _selection(r: dict) -> dict:
@@ -345,7 +358,7 @@ CATEGORIES: dict[str, set[str]] = {
     "error column": {"errors", "status", "to_excluded", "chain"} | _RECORDS,
     "S7 restore": {"added", "removed", "status", "to_excluded", "chain", "excl_added", "excl_removed", "excl_changed"},
     "window band": {"band"},
-    "window": {"to_excluded", "selection", "points", "chain"} | _RECORDS,
+    "window": {"to_excluded", "selection", "points", "shape", "chain"} | _RECORDS,
     "text-only": {"text"},
 }
 UNCATEGORISED = "uncategorised"
@@ -540,10 +553,21 @@ class WindowCheck:
         xs = [v for r in recs if r is not None for v in (r.get("data") or {}).get("x") or [] if v is not None]
         return any(_inside(v, self.row.int_) or _inside(v, self.row.int_check) or v < self.row.write_from for v in xs)
 
+    def _points_changed(self, a: dict, b: dict) -> bool:
+        xs = lambda r: Counter(_r9(v) for v in (r.get("data") or {}).get("x") or [])  # noqa: E731
+        return xs(a) != xs(b)
+
     def _selection_ok(self, a: dict, b: dict) -> bool:
+        from .. import decisions as D
+
         sa, sb = _selection(a), _selection(b)
         ra, rb = sa.pop("regions") or {}, sb.pop("regions") or {}
         sel_a, sel_b = dict(sa.pop("selection") or {}), dict(sb.pop("selection") or {})
+        for sel in (sel_a, sel_b):      # remarks (text): the window's remark comes and goes with the row
+            sel.pop("reasons", None)
+        if self._points_changed(a, b):  # the record's strata count its points
+            for c in (sa["curation"], sb["curation"]):
+                c.pop("stratum", None)
         if not _same(sa, sb):           # the curation block (flags, core, group, stratum): not the window's
             return False
         rng = "default_use_e_range_MeV"
@@ -559,8 +583,8 @@ class WindowCheck:
                                          if st.get("op") == "window" and st.get("lo") is not None}
         rest = {k: v for k, v in rb.items() if k not in ("smooth_min_MeV", "write_from_MeV")}
         return (rest == {"windows": skeleton(self.row.to_json())} and rb.get("write_from_MeV") in cuts
-                and ("smooth_min_MeV" not in rb or rb["smooth_min_MeV"] in (ra.get("smooth_min_MeV"),
-                                                                            rb.get("write_from_MeV"))))
+                and ("smooth_min_MeV" not in rb or rb["smooth_min_MeV"] in (
+                    ra.get("smooth_min_MeV"), rb.get("write_from_MeV"), D.SMOOTH_MIN_DEFAULT.get(self.row.corpus))))
 
     def record(self, a: dict | None, b: dict | None):
         def ok(category: str, aspect: str) -> bool:
@@ -597,6 +621,8 @@ class WindowCheck:
                 return a is not None and b is not None and self._selection_ok(a, b)
             if aspect == "chain":
                 return self._affected(a, b)
+            if aspect == "shape":   # the shape mode's energies follow the points the window removed
+                return a is not None and b is not None and self._points_changed(a, b) and ok("window", "points")
             return False
         return ok
 
