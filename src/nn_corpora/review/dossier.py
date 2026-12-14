@@ -4,14 +4,16 @@
 their HTML go to ``build/dossiers`` or ``NN_DOSSIER_OUT``, never into git). A dossier shows the final curation only
 (no history of how it came to be). Each notebook calls the functions here:
 
-1. ``inventory``: every data set of the system's corpus files with its status (use / check / excluded /
-   out-of-domain) and reasons, and the data sets the build read but left out of the corpus for this system
+1. ``inventory``: every data set of the system's corpus files with its status (use / excluded / out-of-domain),
+   whether it lies in a window band, and reasons, and the data sets the build read but left out of the corpus for
+   this system
    (``data/<corpus>/excluded.json``, ``common.excluded_entries``), each with the reason and decision table of its
    ``exclude`` step;
-2. ``windows``: the system's rows of ``spec/windows.csv`` (W_ang, W_int, check bands, source, evidence, reason) and
-   the check group: records of status check, and the points of used records inside a check range;
+2. ``windows``: the system's rows of ``spec/windows.csv`` (W_ang, W_int, window bands, source, evidence, reason) and
+   the data in a window band (``band``): angular records marked in a band, and the points of integral records inside
+   their band ranges (status use; the run decides whether a band is training, check or hold-out);
 3. the curated plots (``plots``): differential per observable, integral per sector with the windows drawn (W_int
-   orange, the rest of W_ang yellow, check bands hatched);
+   orange, the rest of W_ang yellow, window bands hatched; data in a band half-filled);
 4. evaluation tables: steps after conversion, removed points, uncertainty components beyond EXFOR, composition,
    normalisation and shape components, flags and core;
 5. the sigma_tot averaging plot of every sigma_tot set, the windows drawn and the averages taken per piece between
@@ -26,6 +28,7 @@ from pathlib import Path
 import numpy as np
 
 from .. import chain as C
+from . import band as B
 from . import changes as CH
 from . import common as R
 from . import plots as P
@@ -81,9 +84,10 @@ class System:
         secs = ", ".join(f"{s} ({len(v)})" for s, v in self.records.items())
         wins = "; ".join(f"{p}: {P.window_title(r)}" for p, r in self.windows.items()) or "no window row"
         _md(f"# {self.corpus}: {R.stem_plain(self.stem)} ({self.stem})\n\n{n} records: {secs}.\n\nWindows: {wins}.\n\n"
-            "Status: *use*, *check* (the check group: compared, not trained on), *excluded* (curation.status) or "
-            "*out-of-domain* (elm_test). Figures read only the curated JSON; error bars are the record's y_err; open "
-            "markers are sets not used; KD03 (grey) is a visual cue, drawn behind the data. Verdicts go in "
+            "Status: *use*, *excluded* (curation.status) or *out-of-domain* (elm_test); data of status use may lie in "
+            "a *window band* (between a window's clear-structure edge and its outer edge). Figures read only the "
+            "curated JSON; error bars are the record's y_err; open markers are sets not used, half-filled markers "
+            "data in a window band; KD03 (grey) is a visual cue, drawn behind the data. Verdicts go in "
             "`docs/curation/review_log.md`.")
 
     # ----------------------------------------------------------------------------------------------------------------
@@ -98,7 +102,8 @@ class System:
                 rows.append(dict(sector=sec, subentry=R.set_key(r), author=a, year=y,
                                  E_MeV=R.energy_of(r) if R.energy_of(r) is not None else
                                  (f"{x.min():.3g}-{x.max():.3g}" if x.size else ""),
-                                 points=x.size, status=R.status(r), reasons=" | ".join(R.status_reasons(r)),
+                                 points=x.size, status=R.status(r), window_band=B.in_band(r),
+                                 reasons=" | ".join(R.status_reasons(r)),
                                  core=bool(c.get("core")), flags=" | ".join(c.get("flags") or [])))
         return pd.DataFrame(rows)
 
@@ -106,7 +111,7 @@ class System:
         df = self.inventory_table()
         if df.empty:
             return df
-        g = df.groupby(["sector", "subentry", "author", "year", "status"], sort=False)
+        g = df.groupby(["sector", "subentry", "author", "year", "status", "window_band"], sort=False)
         out = g.agg(records=("points", "size"), points=("points", "sum"),
                     reasons=("reasons", lambda s: " | ".join(sorted({x for x in s if x}))[:600])).reset_index()
         return out
@@ -137,47 +142,49 @@ class System:
                              source=w.source, evidence=w.evidence, reason=w.reason))
         return _pd().DataFrame(rows)
 
-    def check_group(self):
-        """The check group of the system: records of status check, and the points of the other records inside a
-        check range (``selection.check_e_range_MeV``)."""
+    def window_band(self):
+        """The system's data in a window band: angular records marked in a band (the whole record), and the points of
+        integral records inside their band ranges."""
         rows = []
         for sec, recs in self.records.items():
             if sec.endswith("_direct"):
                 continue
             for r in recs:
+                if not B.in_band(r):
+                    continue
                 x = np.asarray(r["data"]["x"], float)
-                rngs = P.check_ranges(r)
-                if R.status(r) == "check":
-                    rows.append(dict(sector=sec, subentry=R.set_key(r), E=R.energy_of(r), what="record, status check",
-                                     points=x.size, reasons=" | ".join(R.status_reasons(r))))
-                elif rngs:
-                    inside = int(P.in_bands(x, rngs).sum())
-                    rows.append(dict(sector=sec, subentry=R.set_key(r), E=R.energy_of(r),
-                                     what="points in " + ", ".join(f"{lo:g}-{hi:g} MeV" for lo, hi in rngs),
-                                     points=inside, reasons=" | ".join(R.status_reasons(r))))
+                mark = B.angular_band(r)
+                if mark:
+                    what, pts = "record (angular)", x.size
+                else:
+                    what = "points in " + ", ".join(f"{lo:g}-{hi:g} MeV" for lo, hi in B.ranges(r))
+                    pts = int(P.in_bands(x, B.ranges(r)).sum())
+                rows.append(dict(sector=sec, subentry=R.set_key(r), E=R.energy_of(r), status=R.status(r), what=what,
+                                 points=pts, band=B.reason(r), evidence=(mark or {}).get("evidence", "")))
         return _pd().DataFrame(rows)
 
     def windows_section(self):
-        _md("## 2. Windows and check group\n\nThe system's rows of `spec/windows.csv`: W_ang (angular records), W_int "
-            "(integral records; for protons the same), the check bands (inside the windows, at their top: compared "
-            "with, not trained on), where writing starts, and the source and evidence of the values. In the figures "
-            "W_int is shaded orange, the rest of W_ang yellow, and the check bands hatched.")
+        _md("## 2. Windows and window bands\n\nThe system's rows of `spec/windows.csv`: W_ang (angular records), W_int "
+            "(integral records; for protons the same), the window bands (between a window's clear-structure edge and "
+            "its outer edge; the data there keep status use, and the run decides whether a band is training, check or "
+            "hold-out), where writing starts, and the source and evidence of the values. In the figures W_int is "
+            "shaded orange, the rest of W_ang yellow, the window bands hatched, and data in a band half-filled.")
         wt = self.window_table()
         if len(wt):
             _show(wt)
         else:
             _md("No row for this system.")
-        cg = self.check_group()
-        _md(f"**Check group** ({len(cg)} entries):")
-        if len(cg):
-            _show(cg)
+        wb = self.window_band()
+        _md(f"**Data in a window band** ({len(wb)} entries):")
+        if len(wb):
+            _show(wb)
 
     # ----------------------------------------------------------------------------------------------------------------
     def plots(self):
         import matplotlib.pyplot as plt
 
-        _md("## 3. Curated data\n\nAngular records by energy slot (open markers: records not of status use; each "
-            "heading gives W_ang); the integral figures draw the windows.")
+        _md("## 3. Curated data\n\nAngular records by energy slot (open markers: records not of status use; "
+            "half-filled: records in a window band; each heading gives W_ang); the integral figures draw the windows.")
         groups = P.differential_groups(self.records)
         for (obs, proj), recs in sorted(groups.items()):
             w = self.windows.get(CH.projectile(proj))
@@ -274,9 +281,10 @@ class System:
 
         recs = self.records.get("neutron_total", [])
         _md(f"## 5. σ_tot averaging, per set ({len(recs)} sets)\n\nGrey: the curated points. Shaded: W_int orange, the "
-            "rest of W_ang yellow, check bands hatched, and the ranges a set itself leaves out, with reasons. Colour: "
+            "rest of W_ang yellow, window bands hatched, and the ranges a set itself leaves out, with reasons. Colour: "
             "averages with I(E) = max(0.05E, 5D(E)) (nn_corpora.averaging), taken per piece between the window and "
-            "check-band edges; filled: in W_int outside the check bands (training), open: the others; inner bar the "
+            "band edges; filled: in W_int outside the bands, half-filled: in a window band, open: the others; inner "
+            "bar the "
             "experimental error (pre-floor y_err), outer bar with the fluctuation envelope max(law, binned + 1 sd) of "
             "the target's pooled estimate (KD03 template). " + P.AVERAGING_NOTE)
         if not recs:

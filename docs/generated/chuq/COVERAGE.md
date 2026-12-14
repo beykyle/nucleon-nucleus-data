@@ -2,14 +2,14 @@
 
 # chuq: coverage
 
-Per sector: the data sets read and what became of them (written as records, left out by stage, merged into another record), from `data/chuq/excluded.json`; then the records written (by curation status: use, check, excluded), points, targets and incident energies.
+Per sector: the data sets read and what became of them (written as records, left out by stage, merged into another record), from `data/chuq/excluded.json`; then the records written (by curation status: use, excluded), those in a window band (between a window's clear-structure edge and its outer edge, status use), points, targets and incident energies.
 
-| sector | read | written | left out (read / convert / curate / evaluate) | merged | records (use / check / excluded) | points | targets | energies (MeV) |
-|---|---:|---:|---|---:|---|---:|---:|---|
-| neutron_ay | 11 | 11 | 0 / 0 / 0 / 0 | 0 | 11 / 0 / 0 | 232 | 5 | 9.906-16.923 |
-| neutron_elastic | 66 | 57 | 0 / 9 / 0 / 0 | 0 | 57 / 0 / 0 | 1540 | 24 | 9.94-26 |
-| proton_ay | 82 | 64 | 3 / 15 / 0 / 0 | 0 | 64 / 0 / 0 | 1950 | 43 | 16-65 |
-| proton_elastic | 85 | 79 | 6 / 0 / 0 / 0 | 0 | 79 / 0 / 0 | 2497 | 48 | 16-65 |
+| sector | read | written | left out (read / convert / curate / evaluate) | merged | records (use / excluded) | in a window band | points | targets | energies (MeV) |
+|---|---:|---:|---|---:|---|---:|---:|---:|---|
+| neutron_ay | 11 | 11 | 0 / 0 / 0 / 0 | 0 | 11 / 0 | 0 | 232 | 5 | 9.906-16.923 |
+| neutron_elastic | 66 | 57 | 0 / 9 / 0 / 0 | 0 | 57 / 0 | 0 | 1540 | 24 | 9.94-26 |
+| proton_ay | 82 | 64 | 3 / 15 / 0 / 0 | 0 | 64 / 0 | 0 | 1950 | 43 | 16-65 |
+| proton_elastic | 85 | 79 | 6 / 0 / 0 / 0 | 0 | 79 / 0 | 0 | 2497 | 48 | 16-65 |
 
 ## records per target
 

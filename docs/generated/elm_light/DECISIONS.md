@@ -2,7 +2,7 @@
 
 # elm_light: decisions
 
-Every data set left out of `elm_light` (67590), every record kept with curation status excluded or check (3176), and every step after `convert` in its records' chains (5829), grouped by reason: 389 reasons. Exclusions first (by stage), then the kept records by status, then the steps by stage and op. What a step does is its `describe()` text (docs/CHAIN.md); the decision table and key of an exclusion are in brackets. Read off `data/` by `scripts/decision_views.py`; `scripts/trace.py` shows one record's chain.
+Every data set left out of `elm_light` (67590), every record kept with curation status excluded or lying in a window band (3176), and every step after `convert` in its records' chains (5829), grouped by reason: 389 reasons. Exclusions first (by stage), then the kept records by status, then the steps by stage and op. What a step does is its `describe()` text (docs/CHAIN.md); the decision table and key of an exclusion are in brackets. Read off `data/` by `scripts/decision_views.py`; `scripts/trace.py` shows one record's chain.
 
 ## excluded (read): 43
 
