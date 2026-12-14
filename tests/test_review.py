@@ -13,6 +13,7 @@ import numpy as np  # noqa: E402
 import pytest  # noqa: E402
 
 from nn_corpora import chain as C  # noqa: E402
+from nn_corpora import decisions as D  # noqa: E402
 from nn_corpora.review import common as R  # noqa: E402
 from nn_corpora.review import plots as P  # noqa: E402
 from nn_corpora.review import trace as T  # noqa: E402
@@ -331,10 +332,10 @@ def test_averaging_convention_is_stated(talys_tree):
 # --------------------------------------------------------------------------------------------------------------------
 
 FIXTURE_WINDOWS = """corpus,target,projectile,W_ang,W_int,W_ang_check,W_int_check,write_from_MeV,source,evidence,reason
-elm,Ar_40,n,floor-5.12,floor-2.56,2.56-5.12,1.28-2.56,,data,ar-n,fluctuations above 2.56 MeV
-elm,C_12,n,2.0-12.2,2.0-10.24,,,,data,c12-n,resonances
-elm,Ca_40,n,floor-5.12,floor-2.56,,,,data,ca40-n,fluctuations
-elm,Ca_40,p,,,,,,default,heavy-p,no window for heavy protons
+elm,Ar_40,n,floor-5.12,floor-2.56,2.56-5.12,1.28-2.56,,data,evidence/windows.md#ar-n,fluctuations above 2.56 MeV
+elm,C_12,n,2.0-12.2,2.0-10.24,,,,data,evidence/windows.md#c12-n,resonances
+elm,Ca_40,n,floor-5.12,floor-2.56,,,,data,evidence/windows.md#ca40-n,fluctuations
+elm,Ca_40,p,,,,,,default,evidence/windows.md#heavy-p,no window for heavy protons
 """
 
 
@@ -349,11 +350,13 @@ def test_window_spans_shade_w_int_rest_of_w_ang_and_the_bands(windows_csv):
     from nn_corpora.review import changes as CH
 
     ar = CH.read_windows(windows_csv)[("elm", "Ar_40", "n")]
-    assert P.window_spans(ar) == [(None, 2.56, "W_int"), (2.56, 5.12, "W_ang"), (1.28, 2.56, "band"),
+    floor = D.E_FLOOR_MEV
+    assert P.window_spans(ar) == [(floor, 2.56, "W_int"), (2.56, 5.12, "W_ang"), (1.28, 2.56, "band"),
                                   (2.56, 5.12, "band")]
-    assert P.window_edges(ar) == [1.28, 2.56, 5.12]
-    assert P._minus([(None, 12.2)], [(2.0, 4.5)]) == [(None, 2.0), (4.5, 12.2)]
-    assert CH.read_windows(windows_csv)[("elm", "Ca_40", "p")].W_ang == ()
+    assert ar.edges() == [1.28, 2.56]
+    assert P._minus([(floor, 12.2)], [(2.0, 4.5)]) == [(floor, 2.0), (4.5, 12.2)]
+    assert CH.read_windows(windows_csv)[("elm", "Ca_40", "p")].ang == ()
+    assert list(P.in_bands([0.001, 1.0, 3.0], ar.int_)) == [True, True, False]   # the floor band holds all below
 
 
 def _sigtot(x, status="use"):
@@ -373,7 +376,7 @@ def test_averages_per_piece_never_straddle_a_window_edge(talys_tree, windows_csv
     row = CH.read_windows(windows_csv)[("elm", "Ar_40", "n")]
     av = P.sigma_tot_averages(_sigtot(np.linspace(0.2, 8.0, 800)), None, compute=False, row=row)
     I = av["I"](av["E"])
-    edges = [0.0, *P.window_edges(row), np.inf]
+    edges = [0.0, *row.edges(), np.inf]
     for E, w in zip(av["E"], I):
         k = np.searchsorted(edges, E, side="right") - 1
         assert edges[k] <= E - 3 * w and E + 3 * w <= edges[k + 1] + 1e-12, (E, w)

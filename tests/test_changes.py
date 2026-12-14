@@ -8,10 +8,11 @@ from pathlib import Path
 
 import pytest
 
+from nn_corpora import windows
 from nn_corpora.review import changes as CH
 
 ROOT = Path(__file__).resolve().parents[1]
-WINDOWS_HEAD = ",".join(CH.WINDOW_COLUMNS)
+WINDOWS_HEAD = ",".join(windows.COLUMNS)
 
 
 def _rec(sub, E, x=(10.0, 20.0, 30.0), y=(3.0, 2.0, 1.0), err=(0.3, 0.2, 0.1), status="use", proj="neutron"):
@@ -54,17 +55,21 @@ def builds(tmp_path):
     new.append(_rec("13532002", 20.0))                                                                # new data
     b = _write(tmp_path / "b", base, [_excl("12345002", "no uncertainty")])
     n = _write(tmp_path / "n", new, [_excl("12345002", "no uncertainty given in EXFOR", stage="read")],
-               ["elm,C_12,n,2.0-12.2,2.0-10.24,,,,data,c12-n,resonances below 2 MeV"])
+               ["elm,C_12,n,2.0-12.2,2.0-10.24,,,,data,evidence/windows.md#c12-n,resonances below 2 MeV"])
     return b, n
 
 
-def test_parse_bands_and_targets():
-    assert CH.parse_bands("floor-10.24;12-20") == [(None, 10.24), (12.0, 20.0)]
-    assert CH.parse_bands("") == []
-    with pytest.raises(ValueError):
-        CH.parse_bands("5-2")
-    assert [CH.stem(t) for t in ("C_12", "12C", "natC", "C-12", "Pb208")] == ["C_12", "C_12", "C_0", "C_12", "Pb_208"]
-    assert CH.format_bands([(None, 10.24), (12.0, 20.0)]) == "floor-10.24;12-20"
+def test_the_gate_reads_windows_with_the_one_loader(tmp_path):
+    """The gate reads a build's table with nn_corpora.windows (checked); no table: no rows."""
+    good = tmp_path / "good.csv"
+    good.write_text(WINDOWS_HEAD + "\nelm,C_12,n,2.0-12.2,2.0-10.24,,,,data,evidence/windows.md#c12-n,resonances\n")
+    row = CH.read_windows(good)[("elm", "C_12", "n")]
+    assert isinstance(row, windows.Windows) and row.int_ == ((2.0, 10.24),)
+    bad = tmp_path / "bad.csv"
+    bad.write_text(WINDOWS_HEAD + "\nelm,C_12,n,5-2,,,,,data,evidence/windows.md#c12-n,resonances\n")
+    with pytest.raises(windows.TableError):
+        CH.read_windows(bad)
+    assert CH.read_windows(tmp_path / "none.csv") == {}
 
 
 #: the allow file of the fixture builds (the round's is nnd_round/gate_allow.json)
@@ -143,8 +148,8 @@ def test_window_bands_and_the_rule_sectors(tmp_path):
     """No status check: a band mark falls under window band (systems with a band); a status change into excluded
     under window, also in the (p,n) / proton_reaction sectors of a system whose row did not change; a record leaving
     excluded is not a window change."""
-    row = "elm,C_12,n,floor-12.2,floor-10.24,8-12.2,8-10.24,,data,c12-n,resonances"
-    prow = "elm,C_14,p,floor-12,floor-12,,,,data,c14-p,resonances"
+    row = "elm,C_12,n,floor-12.2,floor-10.24,8-12.2,8-10.24,,data,evidence/windows.md#c12-n,resonances"
+    prow = "elm,C_14,p,floor-12,floor-12,,,,data,evidence/windows.md#c14-p,resonances"
     base = [_rec("10174002", 3.0), _rec("10174003", 9.0), _rec("10174004", 4.0, status="excluded")]
     new = copy.deepcopy(base)
     new[1]["curation"]["window_band"] = {"window": "ang", "range_MeV": [8.0, 12.2], "reason": "between the edges",
@@ -173,7 +178,7 @@ def test_window_bands_and_the_rule_sectors(tmp_path):
 def test_window_changes_are_checked_against_the_new_table(tmp_path):
     """A status change into excluded, an exclusion entry, an integral point removal or a band mark outside what the
     new table's windows give comes out uncategorised; inside, it falls under window / window band."""
-    row = "elm,C_12,n,floor-12.2,floor-10.24,8-12.2,5-10.24,,data,c12-n,resonances"
+    row = "elm,C_12,n,floor-12.2,floor-10.24,8-12.2,5-10.24,,data,evidence/windows.md#c12-n,resonances"
     base = [_rec("10174002", 3.0), _rec("10174005", 14.0), _rec("10174006", 9.0), _rec("10174007", 4.0)]
     new = copy.deepcopy(base)
     for r in new[:2]:

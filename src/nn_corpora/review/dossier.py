@@ -28,6 +28,7 @@ from pathlib import Path
 import numpy as np
 
 from .. import chain as C
+from .. import windows as W
 from . import band as B
 from . import changes as CH
 from . import common as R
@@ -37,7 +38,7 @@ from . import trace as T
 #: steps that every set has (the tables list them; the evaluation table leaves them out)
 ROUTINE = ("error_floor", "add_model")
 #: the window table (``spec/windows.csv``)
-WINDOWS = R.REPO / "spec" / "windows.csv"
+WINDOWS = W.TABLE
 MAX_TRACE_FIGURES = 40
 
 
@@ -74,7 +75,7 @@ class System:
         self.records = R.system_records(corpus, stem, data)
         self.palette = R.Palette(self.records)
         self.A, self.Z = R.stem_AZ(stem)
-        table = CH.read_windows(windows)
+        table = W.load(windows).rows
         #: projectile ("n" / "p") -> the system's row of the window table
         self.windows = {p: table[(corpus, stem, p)] for p in ("n", "p") if (corpus, stem, p) in table}
 
@@ -137,9 +138,9 @@ class System:
         """The system's rows of the window table, one per projectile."""
         rows = []
         for p, w in self.windows.items():
-            t = w.bands_text()
-            rows.append(dict(projectile=p, **{c: t[c] for c in CH.BAND_COLUMNS}, write_from_MeV=w.write_from_MeV,
-                             source=w.source, evidence=w.evidence, reason=w.reason))
+            rows.append(dict(projectile=p, W_ang=W.fmt(w.ang), W_int=W.fmt(w.int_), W_ang_check=W.fmt(w.ang_check),
+                             W_int_check=W.fmt(w.int_check), write_from_MeV=w.write_from_MeV,
+                             write_cut_MeV=w.write_from, source=w.source, evidence=w.evidence, reason=w.reason))
         return _pd().DataFrame(rows)
 
     def window_band(self):
@@ -165,7 +166,8 @@ class System:
 
     def windows_section(self):
         _md("## 2. Windows and window bands\n\nThe system's rows of `spec/windows.csv`: W_ang (energies where angular "
-            "records are not used), W_int (where integral points are not used; for protons the same), the window bands (between a window's clear-structure edge and "
+            "records are not used), W_int (where integral points are not used; for protons the same), the window "
+            "bands (between a window's clear-structure edge and "
             "its outer edge; the data there keep status use, and the run decides whether a band is training, check or "
             "hold-out), where writing starts, and the source and evidence of the values. In the figures W_int is "
             "shaded orange, the rest of W_ang yellow, the window bands hatched, and data in a band half-filled.")
@@ -188,7 +190,7 @@ class System:
         groups = P.differential_groups(self.records)
         for (obs, proj), recs in sorted(groups.items()):
             w = self.windows.get(CH.projectile(proj))
-            wa = f"; W_ang {w.bands_text()['W_ang'] or 'none'} MeV" if w is not None else ""
+            wa = f"; W_ang {W.fmt(w.ang)} MeV" if w is not None else ""
             _md(f"### {proj} {P.OBS_TITLE[obs]} ({len(recs)} records){wa}")
             for fig, _ in P.differential_figures(self.stem, obs, proj, recs, self.palette, self.corpus,
                                                  compute_kd=self.compute_kd):

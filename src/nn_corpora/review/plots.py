@@ -25,7 +25,7 @@ import numpy as np
 from . import band as B
 from . import kd03
 from .common import (Palette, arrays, energy_of, is_open, observable, set_key, set_label, status, stem_AZ,
-                     stem_label)
+                     stem_label, window_edges)
 
 SLOT_MEV = 1.0
 #: at most this many sets share a slot: where energies are dense (light nuclei below a few MeV: a set every few keV)
@@ -380,12 +380,11 @@ WINDOW_LABEL = {"W_int": "W_int: integral data not used (resonance window)",
 
 
 def _minus(bands, cuts):
-    """The parts of ``bands`` outside every band of ``cuts`` (bands (lo, hi), lo None: the floor)."""
+    """The parts of ``bands`` outside every band of ``cuts`` (bands (lo, hi))."""
     out = []
     for lo, hi in bands:
-        pieces = [(-np.inf if lo is None else lo, hi)]
+        pieces = [(lo, hi)]
         for clo, chi in cuts:
-            clo = -np.inf if clo is None else clo
             nxt = []
             for a, b in pieces:
                 if chi <= a or clo >= b:
@@ -396,45 +395,42 @@ def _minus(bands, cuts):
                 if chi < b:
                     nxt.append((chi, b))
             pieces = nxt
-        out += [(None if a == -np.inf else a, b) for a, b in pieces if b > a]
+        out += [(a, b) for a, b in pieces if b > a]
     return out
 
 
-def window_spans(row) -> list[tuple[float | None, float, str]]:
-    """(lo, hi, kind) of a window row: kind "W_int", "W_ang" (the part of W_ang outside W_int) or "band" (the window
-    bands of either window: the ``*_check`` columns)."""
+def window_spans(row) -> list[tuple[float, float, str]]:
+    """(lo, hi, kind) of a window row (``windows.Windows``): kind "W_int", "W_ang" (the part of W_ang outside W_int)
+    or "band" (the window bands of either window: the ``*_check`` columns). A band from the floor starts at
+    ``decisions.E_FLOOR_MEV``; ``draw_windows`` draws it from the axis edge."""
     if row is None:
         return []
-    out = [(lo, hi, "W_int") for lo, hi in row.W_int]
-    out += [(lo, hi, "W_ang") for lo, hi in _minus(row.W_ang, row.W_int)]
-    out += [(lo, hi, "band") for lo, hi in sorted(set(row.W_int_check) | set(row.W_ang_check),
-                                                   key=lambda b: (-np.inf if b[0] is None else b[0], b[1]))]
+    out = [(lo, hi, "W_int") for lo, hi in row.int_]
+    out += [(lo, hi, "W_ang") for lo, hi in _minus(row.ang, row.int_)]
+    out += [(lo, hi, "band") for lo, hi in sorted(set(row.int_check) | set(row.ang_check))]
     return out
-
-
-def window_edges(row) -> list[float]:
-    """Every finite edge of a row's windows and window bands, ascending: no average is taken across one."""
-    if row is None:
-        return []
-    bands = [*row.W_ang, *row.W_int, *row.W_ang_check, *row.W_int_check]
-    return sorted({e for lo, hi in bands for e in (lo, hi) if e is not None})
 
 
 def in_bands(E, bands) -> np.ndarray:
-    """lo <= E < hi for some band (lo None: no lower edge)."""
+    """``windows.in_bands`` on an array: lo <= E < hi for some band; a band from the floor holds every energy below
+    its top."""
+    from .. import decisions as D
+
     E = np.asarray(E, float)
     m = np.zeros(E.shape, bool)
     for lo, hi in bands:
-        m |= ((E >= lo) if lo is not None else True) & (E < hi)
+        m |= ((E >= lo) if lo > D.E_FLOOR_MEV else True) & (E < hi)
     return m
 
 
 def draw_windows(ax, row, xlo: float, xhi: float, label: bool = True) -> None:
     """Shade a window row's W_int (orange) and the rest of its W_ang (yellow), hatch its window bands; each kind
     labelled once (the legend says what the shades are)."""
+    from .. import decisions as D
+
     seen = set()
     for lo, hi, kind in window_spans(row):
-        a, b = (xlo if lo is None else max(lo, xlo)), min(hi, xhi)
+        a, b = (xlo if lo <= D.E_FLOOR_MEV else max(lo, xlo)), min(hi, xhi)
         if b <= a:
             continue
         lab = WINDOW_LABEL[kind] if label and kind not in seen else None
@@ -446,9 +442,10 @@ def window_title(row) -> str:
     """One line with the row's windows, for figure titles and the dossier."""
     if row is None:
         return "no window row"
-    t = row.bands_text()
-    s = f"W_ang {t['W_ang'] or 'none'}, W_int {t['W_int'] or 'none'} MeV"
-    chk = [f"{c[:5]} band {t[c]}" for c in ("W_ang_check", "W_int_check") if t[c]]
+    from .. import windows
+
+    s = f"W_ang {windows.fmt(row.ang)}, W_int {windows.fmt(row.int_)} MeV"
+    chk = [f"{n} band {windows.fmt(b)}" for n, b in (("W_ang", row.ang_check), ("W_int", row.int_check)) if b]
     return s + ("; " + ", ".join(chk) if chk else "")
 
 
@@ -575,17 +572,11 @@ def target_fluct(records: list[dict], compute=True, min_points: int = 100, emax:
     return TargetFluct(b, AV.smooth_law(b), f"pooled over {used} set(s)")
 
 
-def pieces(x, edges) -> list[np.ndarray]:
-    """Boolean masks of x (ascending) split at ``edges``: no average is taken across a window or band edge."""
-    x = np.asarray(x, float)
-    cuts = [-np.inf, *sorted(edges), np.inf]
-    return [m for lo, hi in zip(cuts[:-1], cuts[1:]) if (m := (x >= lo) & (x < hi)).any()]
-
-
 def sigma_tot_averages(rec: dict, tf: TargetFluct | None, compute=True, row=None):
-    """dict(E, A, stat, fluct, total, used, band, I_note, n, I) of one set's averages, taken per piece between the
-    edges of its system's windows and window bands (``row``, a window-table row; without one, the edges of the
-    record's default-use range and band ranges). ``used``: the average lies above W_int (outside every W_int band; without
+    """dict(E, A, stat, fluct, total, used, band, I_note, n, I) of one set's averages (``averaging.averages`` with
+    ``edges``: no average crosses an edge of the integral window or its band: the record's ``regions.windows``
+    (``common.window_edges``) and the row's (``windows.Windows.edges``; without a row, the record's default-use
+    range and band ranges). ``used``: the average lies above W_int (outside every W_int band; without
     a row, in the default-use range) and the set is used. ``band``: it lies in a window band (W_int's band, or the record's own
     ``band.ranges``) and the set is used; the run decides whether those are training, check or hold-out."""
     from .. import averaging as AV
@@ -593,23 +584,26 @@ def sigma_tot_averages(rec: dict, tf: TargetFluct | None, compute=True, row=None
     x, y, e = _set_arrays(rec)
     rng = (rec.get("selection") or {}).get("default_use_e_range_MeV") or [None, None]
     own = B.ranges(rec)
-    edges = window_edges(row) if row is not None else [v for v in [*rng, *(e for b in own for e in b)] if v is not None]
+    edges = set(window_edges(rec))
+    if row is not None:
+        edges |= set(row.edges())
+    else:
+        edges |= {v for v in [*rng, *(e for b in own for e in b)] if v is not None}
     try:
         ws = _weights(rec)
     except Exception:  # noqa: BLE001
         ws = None
     I, note = width_for(ws, compute) if ws else (AV.width(), _warn(
         f"WARNING: composition unknown for {set_label(rec)}: I = 0.05E"))
-    parts = [AV.averages(x[m], y[m], e[m], I) for m in pieces(x, edges) if m.sum() >= 3]
-    if not parts:
+    av = AV.averages(x, y, e, I, edges=sorted(edges))
+    if av.E.size == 0:
         return None
-    cat = {k: np.concatenate([getattr(p, k) for p in parts]) for k in ("E", "A", "sA", "n")}
-    ok = np.isfinite(cat["A"])
-    Ej, A, sA = cat["E"][ok], cat["A"][ok], cat["sA"][ok]
-    bands = [*row.W_int_check] if row is not None else own
+    ok = np.isfinite(av.A)
+    Ej, A, sA = av.E[ok], av.A[ok], av.sA[ok]
+    bands = [*row.int_check] if row is not None else own
     band = in_bands(Ej, bands) & (status(rec) == "use")
     if row is not None:
-        used = ~in_bands(Ej, row.W_int) & ~band
+        used = ~in_bands(Ej, row.int_) & ~band
     else:
         used = in_bands(Ej, [(rng[0], np.inf if rng[1] is None else rng[1])]) & ~band
     used &= status(rec) == "use"
@@ -619,7 +613,7 @@ def sigma_tot_averages(rec: dict, tf: TargetFluct | None, compute=True, row=None
         fl = np.full(Ej.shape, np.nan)
     fabs = np.nan_to_num(fl) * A
     return dict(E=Ej, A=A, stat=sA, fluct=fl, total=np.hypot(sA, fabs), used=used, band=band, I_note=note,
-                n=cat["n"][ok], I=I)
+                n=av.n[ok], I=I)
 
 
 def sigma_tot_figure(rec: dict, stem: str, colour, tf: TargetFluct | None = None, corpus: str = "", compute=True,

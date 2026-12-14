@@ -54,12 +54,11 @@ write cut; band fields only inside the table's band. Anything else is uncategori
 
 The report lists the allowed data sets under which no change fell (an expected change that did not happen).
 
-The window table is read here with ``read_windows`` (the format of ``spec/windows.csv``: ``W_ang``, ``W_int``,
-``W_ang_check``, ``W_int_check`` hold bands ``lo-hi`` separated by ``;``, ``lo`` a number or ``floor``).
+The window tables are read with ``nn_corpora.windows`` (``read_windows``: ``windows.parse``); the write cut is
+``windows.Windows.write_from``.
 """
 from __future__ import annotations
 
-import csv
 import json
 import math
 import re
@@ -67,50 +66,13 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from .. import windows
 from . import band as B
+from . import common as R
 
 # --------------------------------------------------------------------------------------------------------------------
 # the window table
 # --------------------------------------------------------------------------------------------------------------------
-
-WINDOW_COLUMNS = ("corpus", "target", "projectile", "W_ang", "W_int", "W_ang_check", "W_int_check", "write_from_MeV",
-                  "source", "evidence", "reason")
-BAND_COLUMNS = ("W_ang", "W_int", "W_ang_check", "W_int_check")
-_BAND = re.compile(r"^\s*(floor|\d+(?:\.\d*)?|\.\d+)\s*-\s*(\d+(?:\.\d*)?|\.\d+)\s*$")
-_ELEMENT = re.compile(r"^(?:(\d+)|nat)?([A-Z][a-z]?)(?:-?(\d+))?$")
-
-
-def parse_bands(text: str) -> list[tuple[float | None, float]]:
-    """``"floor-10.24;12-20"`` -> [(None, 10.24), (12.0, 20.0)] (``floor``: None); empty -> []."""
-    out = []
-    for part in filter(None, (p.strip() for p in (text or "").split(";"))):
-        m = _BAND.match(part)
-        if m is None:
-            raise ValueError(f"not a window band: {part!r}")
-        lo = None if m[1] == "floor" else float(m[1])
-        hi = float(m[2])
-        if lo is not None and lo >= hi:
-            raise ValueError(f"window band with lo >= hi: {part!r}")
-        out.append((lo, hi))
-    return out
-
-
-def format_bands(bands) -> str:
-    return ";".join(f"{'floor' if lo is None else f'{lo:g}'}-{hi:g}" for lo, hi in bands)
-
-
-def stem(target: str) -> str:
-    """A target as the file stem of the data (``C_12``; natural ``C_0``): from ``C_12``, ``12C``, ``natC``,
-    ``C-12`` or ``C12``."""
-    t = str(target).strip()
-    if re.fullmatch(r"[A-Z][a-z]?_\d+", t):
-        return t
-    m = _ELEMENT.match(t.replace("_", "-"))
-    if m is None:
-        raise ValueError(f"not a target: {target!r}")
-    a = m[1] or m[3] or "0"
-    return f"{m[2]}_{int(a)}"
-
 
 def projectile(p: str) -> str:
     """``n`` or ``p`` from ``neutron`` / ``n`` / ``proton`` / ``p``."""
@@ -122,52 +84,13 @@ def projectile(p: str) -> str:
     raise ValueError(f"not a projectile: {p!r}")
 
 
-@dataclass(frozen=True)
-class WindowRow:
-    corpus: str
-    target: str            #: file stem
-    projectile: str        #: n or p
-    W_ang: tuple
-    W_int: tuple
-    W_ang_check: tuple
-    W_int_check: tuple
-    write_from_MeV: float | None
-    source: str
-    evidence: str
-    reason: str
+def read_windows(path: Path) -> dict:
+    """{(corpus, stem, n|p): ``windows.Windows``} of a window table (``nn_corpora.windows.parse``: the one reader,
+    checked); {} when the file does not exist (a build before the table)."""
+    from .. import windows
 
-    @property
-    def system(self) -> tuple[str, str, str]:
-        return (self.corpus, self.target, self.projectile)
-
-    @property
-    def has_band(self) -> bool:
-        return bool(self.W_ang_check or self.W_int_check)
-
-    def bands_text(self) -> dict[str, str]:
-        return {c: format_bands(getattr(self, c)) for c in BAND_COLUMNS}
-
-
-def read_windows(path: Path) -> dict[tuple[str, str, str], WindowRow]:
-    """{(corpus, stem, n|p): row} of a window table; {} when the file does not exist (a build before the table)."""
     path = Path(path)
-    if not path.exists():
-        return {}
-    out = {}
-    with open(path, newline="") as f:
-        rd = csv.DictReader(f)
-        missing = [c for c in WINDOW_COLUMNS if c not in (rd.fieldnames or [])]
-        if missing:
-            raise ValueError(f"{path}: missing columns {missing}")
-        for r in rd:
-            row = WindowRow(r["corpus"].strip(), stem(r["target"]), projectile(r["projectile"]),
-                            *(tuple(parse_bands(r[c])) for c in BAND_COLUMNS),
-                            float(r["write_from_MeV"]) if (r["write_from_MeV"] or "").strip() else None,
-                            r["source"].strip(), r["evidence"].strip(), r["reason"].strip())
-            if row.system in out:
-                raise ValueError(f"{path}: two rows for {row.system}")
-            out[row.system] = row
-    return out
+    return dict(windows.parse(path).rows) if path.exists() else {}
 
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -417,7 +340,7 @@ class Keys:
 def _window_systems(base: Build, new: Build) -> tuple[set, set]:
     changed = {s for s, row in new.windows.items() if base.windows.get(s) != row}
     changed |= {s for s in base.windows if s not in new.windows}
-    banded = {s for s, row in new.windows.items() if row.has_band}
+    banded = {s for s, row in new.windows.items() if row.ang_check or row.int_check}
     return changed, banded
 
 
@@ -432,7 +355,7 @@ def make_keys(base: Build, new: Build, allow: dict | None) -> Keys:
         if cat not in CATEGORIES or cat == "text-only":
             raise KeyError(f"no category {cat!r} takes keys")
         if cat in k.systems:
-            k.systems[cat] |= {(c, stem(t), projectile(p)) for c, t, p in keys}
+            k.systems[cat] |= {(c, R.excluded_stem(t), projectile(p)) for c, t, p in keys}
         else:
             k.subentries[cat] += [DataSetKey.parse(x) for x in keys]
     return k
@@ -481,10 +404,18 @@ def _rec_system(ident: tuple, rec: dict) -> tuple:
     return (ident[0], ident[2], p)
 
 
+def _row_system(system: tuple, rec: dict) -> tuple:
+    """The window row a record uses: its system's, or its element's ``_0`` row when it was measured on a natural
+    sample and written as its dominant isotope (``natural_target``)."""
+    if rec.get("natural_target") and system[1]:
+        return (system[0], system[1].split("_")[0] + "_0", system[2])
+    return system
+
+
 def _excl_system(ident: tuple, e: dict) -> tuple:
     try:
-        s = stem(str(e.get("target") or "").replace("-", "_")) if e.get("target") else ""
-    except ValueError:
+        s = R.excluded_stem(e["target"]) if e.get("target") else ""
+    except (ValueError, KeyError):
         s = ""
     try:
         p = projectile(e.get("projectile", ""))
@@ -495,17 +426,21 @@ def _excl_system(ident: tuple, e: dict) -> tuple:
 
 #: the angle-integrated sectors (``W_int``); every other sector is angular (``W_ang``; charge_exchange: the (p,n) to
 #: the IAS, with the target's proton row)
-INTEGRAL_SECTORS = frozenset({"neutron_total", "proton_reaction", "proton_reaction_direct", "proton_reaction_inverse"})
+INTEGRAL_SECTORS = frozenset({*windows.INTEGRAL_SECTORS, "proton_reaction_direct", "proton_reaction_inverse"})
 
 
 def _inside(E, bands) -> bool:
-    """lo <= E < hi for some band (lo None: from the floor)."""
-    return E is not None and any((lo is None or E >= lo) and E < hi for lo, hi in bands)
+    """``windows.in_bands`` (lo <= E < hi; a band from the floor holds every energy below its top); False for None."""
+    from .. import windows
+
+    return E is not None and windows.in_bands(float(E), bands)
 
 
 def _range_inside(rng, bands) -> bool:
+    from .. import decisions as D
+
     lo, hi = rng
-    return any((blo is None or lo >= blo - 1e-9) and hi <= bhi + 1e-9 for blo, bhi in bands)
+    return any((blo <= D.E_FLOOR_MEV or lo >= blo - 1e-9) and hi <= bhi + 1e-9 for blo, bhi in bands)
 
 
 @dataclass
@@ -519,7 +454,7 @@ class WindowCheck:
       angular records lose no points to a window;
     - band fields: the angular mark's energy and range inside a W_ang band, the integral ranges inside W_int bands.
     """
-    row: WindowRow | None
+    row: object  #: ``windows.Windows`` or None
     sector: str
 
     @property
@@ -527,22 +462,11 @@ class WindowCheck:
         return self.sector in INTEGRAL_SECTORS
 
     def _win(self):
-        return (self.row.W_int, self.row.W_int_check) if self.integral else (self.row.W_ang, self.row.W_ang_check)
+        return (self.row.int_, self.row.int_check) if self.integral else (self.row.ang, self.row.ang_check)
 
     def write_cut(self) -> float:
-        """The integral write cut: ``write_from_MeV`` on a guard row, else half the firm edge of a floor-anchored
-        W_int band (the lower edge of its band, else its top), else the floor (as ``windows.Windows.write_from``)."""
-        from .. import decisions as D
-
-        floor = D.E_FLOOR_MEV
-        first = self.row.W_int[0] if self.row.W_int else None
-        if first is None or (first[0] is not None and first[0] > floor):
-            return floor
-        if self.row.write_from_MeV is not None:
-            return max(float(self.row.write_from_MeV), floor)
-        firm = next((lo for lo, hi in self.row.W_int_check if lo is not None and (first[0] or 0) <= lo < first[1]),
-                    first[1])
-        return max(firm / 2, floor)
+        """The integral write cut (``windows.Windows.write_from``)."""
+        return self.row.write_from
 
     def excluded_at(self, E) -> bool:
         win, band = self._win()
@@ -572,10 +496,10 @@ class WindowCheck:
             if aspect == "band":
                 mark, rngs = B.angular_band(b or {}), B.ranges(b or {})
                 if self.integral:
-                    return all(_range_inside(r, self.row.W_int_check) for r in rngs) and not mark
+                    return all(_range_inside(r, self.row.int_check) for r in rngs) and not mark
                 if not mark:
-                    return not _inside(E, self.row.W_ang_check)
-                return _inside(E, self.row.W_ang_check) and all(_range_inside(r, self.row.W_ang_check)
+                    return not _inside(E, self.row.ang_check)
+                return _inside(E, self.row.ang_check) and all(_range_inside(r, self.row.ang_check)
                                                                for r in rngs)
             return True
         return ok
@@ -608,7 +532,7 @@ def compare(base: Build, new: Build, keys: Keys) -> list[Change]:
         system = _rec_system(ident, rec)
         st = {(r.get("curation") or {}).get("status", "use") for r in (a, b) if r is not None}
         npts = max(len((r.get("data") or {}).get("x") or []) for r in (a, b) if r is not None)
-        ok = WindowCheck(new.windows.get(system), ident[1]).record(a, b)
+        ok = WindowCheck(new.windows.get(_row_system(system, rec)), ident[1]).record(a, b)
         out.append(Change("record", ident[0], ident[1], system, ident[3], ident[4], ident[5], (ident[5],), asp,
                           categorise(asp, keys, system, ident[3], ident[4], (ident[5],), ident[1], ok), npts,
                           "use" in st))
@@ -639,6 +563,10 @@ def _fmt_system(s: tuple) -> str:
     return f"{s[0]} {s[1] or '?'} ({s[2] or '?'})"
 
 
+#: the window fields of ``windows.Windows`` the report prints
+BAND_FIELDS = ("ang", "int_", "ang_check", "int_check")
+
+
 def report(base: Build, new: Build, keys: Keys, changes: list[Change], base_label: str = "base",
            new_label: str = "new") -> str:
     """The per-system change report: derived key counts, a summary table (one row per changed system, a column per
@@ -666,9 +594,9 @@ def report(base: Build, new: Build, keys: Keys, changes: list[Change], base_labe
         lines += ["", f"## {_fmt_system(s)}", ""]
         old, nw = base.windows.get(s), new.windows.get(s)
         if old or nw:
-            bt = lambda r, c: (r.bands_text()[c] or "none") if r else "no row"  # noqa: E731
-            lines.append("windows: " + "; ".join(f"{c} {bt(old, c)} -> {bt(nw, c)}" for c in BAND_COLUMNS
-                                                  if bt(old, c) != bt(nw, c) or c in ("W_ang", "W_int")))
+            bt = lambda r, c: windows.fmt(getattr(r, c)) if r else "no row"  # noqa: E731
+            lines.append("windows: " + "; ".join(f"W_{c.rstrip('_')} {bt(old, c)} -> {bt(nw, c)}" for c in BAND_FIELDS
+                                                  if bt(old, c) != bt(nw, c) or c in ("ang", "int_")))
             if nw:
                 lines.append(f"  source {nw.source or '-'}; evidence {nw.evidence or '-'}; write from "
                              f"{nw.write_from_MeV if nw.write_from_MeV is not None else '-'} MeV")
