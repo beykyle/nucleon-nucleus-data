@@ -132,15 +132,18 @@ def test_header_columns_and_duplicates(tmp_path):
 
 
 def _systems(corpus: str) -> set[tuple[str, str, str]]:
-    """(corpus, target key, projectile) of every record of the windowed sectors in data/."""
+    """(corpus, target key, projectile) of every system with data: each data/ file's records by projectile, and the
+    natural element's row (A = 0) where a natural-sample record is written as an isotope (its windows are the
+    element's)."""
     out = set()
-    root = spec.DATA_DIR / corpus
-    for sector in W.ANGULAR_SECTORS + W.INTEGRAL_SECTORS:
-        for path in (root / sector).glob("*.json"):
-            for rec in json.loads(path.read_text()):
-                key = path.stem.split("_")[0] + "_0" if rec.get("natural_target") and sector in W.ANGULAR_SECTORS \
-                    else path.stem
-                out.add((corpus, key, rec["projectile"][0]))
+    for path in sorted((spec.DATA_DIR / corpus).glob("*/*.json")):
+        if path.name in ("excluded.json", "manifest.json"):
+            continue
+        for rec in json.loads(path.read_text()):
+            proj = rec["projectile"][0]
+            out.add((corpus, path.stem, proj))
+            if rec.get("natural_target"):
+                out.add((corpus, path.stem.split("_")[0] + "_0", proj))
     return out
 
 
