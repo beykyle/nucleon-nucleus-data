@@ -490,107 +490,24 @@ AUTHOR_SELF_SHIELDING_CORRECTED: dict[str, str] = {
              "SELF-SHIELDING' (Poenitz & Whalen)"}
 
 # ---------------------------------------------------------------------------
-# Energies: low-energy limits and default-use ranges 
+# Energies: the floor, the window write cut (windows: spec/windows.csv) and default-use ranges
 # ---------------------------------------------------------------------------
 
 #: no point below this energy (MeV) for any target: thermal / cold / solid-state data (Bragg edges, chemical binding)
 #: are not optical-model observables. 10 keV
 E_FLOOR_MEV = 1.0e-2
-#: the averaging width (I = AVERAGING_FRACTION * E) must cover at least this many s-wave spacings D0: below
-#: E = LEVEL_SPACINGS * D0 / AVERAGING_FRACTION the energy average does not smooth the resonances (lower end of the
-#: review's 5-10)
-LEVEL_SPACINGS = 5.0
-AVERAGING_FRACTION = 0.05
-#: D0 (RIPL-3 via TALYS structure/resonances) and the top of the evaluated resolved-resonance range (ENDF/B-VIII.1 MF2,
-#: via TALYS structure/resfiles/endfb8.1), by target: external/resonance_limits.csv (scripts/make_resonance_limits.py)
+#: D0 (RIPL-3) and the top of the evaluated resolved-resonance range (ENDF/B-VIII.1 MF2), by target:
+#: external/resonance_limits.csv (scripts/make_resonance_limits.py); D0 normalises the level spacing D(E) of the
+#: sigma_tot averages (averaging.d0_table). The per-system windows are in spec/windows.csv (nn_corpora.windows)
 RESONANCE_TABLE = "external/resonance_limits.csv"
-#: (A, Z) or element (0, Z) -> (limit MeV, reason): manual overrides of the computed low-energy limit
-#: (integral_curate.low_energy_limit). Review B item 6: 16O
-RESOLVED_MAX_MEV: dict[tuple[int, int], tuple[float, str]] = {
-    (16, 8): (4.5, "16O: resonances to about 4.5 MeV (the 5 %-of-E average fluctuates 11-21 % at "
-                   "0.4-4.4 MeV); ENDF/B-VIII.1 gives LRU = 0 over its whole range. "
-                   "Bookkeeping: the light calibration windows start at 10-14 MeV"),
-}
-#: above this energy (MeV) a point is "smooth"; between the resolved limit and this, "unresolved", per corpus
-#: (light: structure persists to ~10 MeV, light audit; heavy: ~3 MeV
-#: fluctuation table).
+#: above this energy (MeV) sigma_tot is "smooth" for the self-shielding estimate (regions.smooth_min_MeV), per corpus
+#: (light: structure persists to ~10 MeV; heavy: ~3 MeV)
 SMOOTH_MIN_DEFAULT = {"elm": 3.0, "elm_light": 10.0}
-#: targets whose low-energy sigma_tot is smooth potential scattering, kept down to E_FLOOR_MEV by this rule instead
-#: (12C: no resonance below the 2.08 MeV level; the evaluated 'resolved range' is a formal R-matrix range)
-SMOOTH_POTENTIAL: dict[tuple[int, int], str] = {
-    (12, 6): ("12C: smooth potential scattering below the first resonance (2.08 MeV); keV data kept "
-              "and used, the 2.08-4.5 MeV resonances excluded as a band"),
-}
-#: light resonance limits (bookkeeping: the light calibration windows start at 10-14 MeV, so none of
-#: these changes a calibration). ENDF/B-VIII.1 light evaluations often give the low-energy range as LRU = 0 (no
-#: resonance parameters, the cross section tabulated): read as "structure present" up to its top for a light target
-#: when the top is below LRU0_MAX_MEV (18O: 3.15 MeV); a larger top is the whole evaluation (16O: 150 MeV), not a limit.
-LRU0_MAX_MEV = 20.0
-#: (A, Z) -> (E_lo, E_hi, reason): a band of points not written inside a range the low-energy limit keeps
-EXCLUDED_BANDS_MEV: dict[tuple[int, int], tuple[float, float, str]] = {
-    (12, 6): (2.08, 4.5, "12C: resonances from the 2.08 MeV resonance to about 4.5 MeV (the 5 %-of-E average "
-                         "fluctuates 4-16 %); smooth potential scattering below 2.08 MeV is kept. "
-                         "Bookkeeping: the light calibration windows start at 10-14 MeV"),
-}
-#: per-target settings keyed by an isotope that also hold for the natural element's file (light structure bands)
-for _iso in ((12, 6), (16, 8)):
-    _nat = (0, _iso[1])
-    for _m in (SMOOTH_POTENTIAL, EXCLUDED_BANDS_MEV, RESOLVED_MAX_MEV):
-        if _iso in _m and _nat not in _m:
-            _m[_nat] = _m[_iso]
-
-
-#: fluctuation threshold X (averaging REPORT): 5 %; 40Ca allowed to about 2.5 MeV
-FLUCTUATION_THRESHOLD = 0.05
-#: per-target lowest usable energy (MeV) at f = 0.05, k = 5, X = 5 % (diagnostics_s4/averaging/REPORT.md
-#: rev 2 method): the default-use limit. Each value is uncertain by one factor-2 bin: points are WRITTEN down to
-#: E_low / 2 and used by default from E_low (selection.default_use_e_range_MeV). None: no usable low-energy average
-#: (written from the I <= 0.3 E guard, used from the smooth region). Evidence: evidence/e_low.md. Built once with E_LOW_WRITE_CUT off (every point to the 10 keV floor;
-#: scratch, not committed) and re-run with the averaging diagnostic's own scripts (edge-trimmed grids, leave-one-out
-#: estimator, natCa its own group; the conservative envelope max(binned + 1 sd, law) as a cross-check). Same as the
-#: rev-2 table except: 206Pb and natZr return to 1.28 / 0.64 (the values 0.754 / 0.471 were the written-data
-#: start: the walk could not go below E_low / 2), natCa its own group, and the 40Ca walk itself now stops at 2.56
-#: (2.56-5.12 MeV bin 4.9 +- 0.8 %, natural Ca no longer pooled with it; ~2.5 MeV). Read every value +-1 bin
-E_LOW_TABLE: dict[tuple[int, int], tuple[float | None, float, str]] = {
-    # target: (E_low, guard (I <= 0.3 E from), note)
-    (208, 82): (1.28, 0.322, ""),
-    (206, 82): (1.28, 0.183, "the 0.64-1.28 MeV bin fluctuates 7.3 +- 0.7 %"),
-    (0, 82): (0.64, 0.173, ""),
-    (40, 20): (2.56, 0.356, "the 2.56-5.12 MeV bin fluctuates 4.9 +- 0.8 %, the 1.28-2.56 MeV bin 9.5 +- 2.6 %"),
-    # natural Ca at the 40Ca value (the ~2.5 MeV allowance carried over); natural Ca as its own group
-    # gives 5.12 (2.56-5.12 MeV bin 5.4 +- 0.4 %)
-    (0, 20): (2.56, 0.342, "natural Ca (96.9 % 40Ca) at the 40Ca value; its own average gives 5.12 MeV "
-                            "(2.56-5.12 MeV bin 5.4 +- 0.4 %)"),
-    (48, 20): (None, 1.84, "no populated bin (Harvey 12955, 0.2-0.58 MeV, below the guard)"),
-    (90, 40): (0.64, 0.0376, ""),
-    (0, 40): (0.64, 0.0168, "the 0.32-0.64 MeV bin fluctuates 7.8 +- 2.3 %"),
-    (0, 28): (1.28, 0.101, "natural Ni, 58Ni D0"),
-    (58, 28): (1.28, 0.101, "natural Ni value"),
-    (64, 28): (3.25, 0.224, "the data start of the averaged sets"),
-    (88, 38): (None, 0.12, "Koehler 13742 ends at 0.17 MeV"),
-    (112, 50): (3.89, 0.01, "the data start"),
-    (120, 50): (0.04, 0.0149, ""),
-    (122, 50): (0.08, 0.0267, "0.16 MeV with the envelope, within +-1 bin"),
-    (124, 50): (2.56, 0.0284, "Carlton 13605002's 0.16-0.32 MeV bin fluctuates 9.2 +- 1.5 %; no data at "
-                              "0.32-2.56 MeV"),
-    (0, 50): (0.02, 0.010, ""),
-    (144, 62): (None, 0.013, "the top bin fluctuates 21 % (Macklin sets)"),
-    (44, 20): (2.94, 0.243, "Foster 10047103 (2.27-14.9 MeV), the only 44Ca set; "
-                            "2.56-5.12 MeV bin 3.3 +- 1.0 % (envelope 4.3 %), 5.12-10.2 1.0 %: the walk reaches the "
-                            "data start, raised to the first edge-trimmed average 2.94 MeV"),
-}
-E_LOW_TABLE_SOURCE = ("5 %-of-E averages of the dense sigma_tot sets, from a build with every point written to the "
-                      "10 keV floor (f = 0.05, k = 5, X = 5 %); read +-1 factor-2 bin; per target: evidence/e_low.md")
-#: True: a target of E_LOW_TABLE is written from E_low / 2 (the guard when E_low is None). False: written from the
-#: floor (E_FLOOR_MEV), default-use limits unchanged; only for the scratch build that refreshes E_LOW_TABLE (a refresh
-#: cannot walk below what is written): scripts/build.py --no-e-low-write-cut. Never commit data
-#: built with it off
-E_LOW_WRITE_CUT = True
 #: True: the integral points of a window starting at the floor are written from its write cut (nn_corpora.windows:
-#: write_from_MeV, else one factor-2 bin below the firm edge) and a window's band above the floor is not written. False:
-#: every point written from the floor, default-use limits unchanged; only for the scratch build that refreshes the
-#: window table (a refresh cannot look below what is written): scripts/build.py --no-window-write-cut. Never commit
-#: data built with it off
+#: write_from_MeV, else one factor-2 bin below the window's edge) and a window's band above the floor is not written.
+#: False: every point written from the floor, default-use limits unchanged; only for the scratch build that refreshes
+#: the window table (a refresh cannot look below what is written): scripts/build.py --no-window-write-cut. Never
+#: commit data built with it off
 WINDOW_WRITE_CUT = True
 
 #: Cierjacks 1980 (KfK) C / O (newly readable): within +-0.7 % (C) and
@@ -1287,7 +1204,7 @@ HOLDOUT_NATURAL_OWN_FILE: dict[tuple[int, int], tuple[int, int]] = {(0, 92): (23
 HOLDOUT_E_MIN = 10.0
 HOLDOUT_E_MIN_REASON = (
     "start at 10 MeV, the low end of a 10-20 MeV start set by model scope (deformation / coupled channels, "
-    "fission), not by fluctuations: the fluctuation analysis (fluctuation.estimate_set, 1-300 MeV) gives a residual "
+    "fission), not by fluctuations: the fluctuation analysis (1-300 MeV) gives a residual "
     "fluctuation of the 5 %-of-E Lorentz average <= 0.4 % in every dense 232Th/238U set from about 2 MeV up, so "
     "fluctuations do not force a later start; the lowest start keeps the most data")
 HOLDOUT_REFERENCE = {(232, 90): "14825002", (238, 92): "14825005"}

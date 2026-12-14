@@ -139,7 +139,7 @@ def table_comparison(new: list[dict], sector: str, data_root: Path, logs: dict[s
                     n_match += ia.size
                     rel.extend((_arr(np_, "y")[ib] / _arr(tp, "y")[ia] - 1).tolist())
                     err_ratio.extend((_err_before_floor(np_)[ib] / _arr(tp, "y_err")[ia]).tolist())
-            # table points with no match: below the new record's first energy (low-energy limit), above its last
+            # table points with no match: below the new record's first energy (the window's write cut), above its last
             # (300 MeV), or within its range (value or energy differs)
             lo = min(min(p["data"]["x"]) for p in nps)
             hi = max(max(p["data"]["x"]) for p in nps)
@@ -148,9 +148,9 @@ def table_comparison(new: list[dict], sector: str, data_root: Path, logs: dict[s
             below, above = int((xt < lo * (1 - MATCH_RTOL)).sum()), int((xt > hi * (1 + MATCH_RTOL)).sum())
             row["unmatched"] = n_unmatched
             if n_unmatched:
-                lim = (nps[0].get("regions") or {}).get("low_energy_limit_MeV")
+                lim = (nps[0].get("regions") or {}).get("write_from_MeV")
                 row["unmatched_why"] = (f"{below} below the new first energy {lo:.4g} MeV"
-                                        + (f" (low-energy limit {lim:.4g} MeV)" if lim else "")
+                                        + (f" (written from {lim:.4g} MeV)" if lim else "")
                                         + f", {above} above {hi:.4g} MeV, {n_unmatched - below - above} inside")
             tn = tps[0]["data"].get("systematic_normalization_error")
             nn = nps[0]["data"].get("systematic_normalization_error")

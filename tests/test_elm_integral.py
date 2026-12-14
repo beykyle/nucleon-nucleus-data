@@ -4,14 +4,17 @@ Every expected number is read from the EXFOR database in the test (x4i3 tables, 
 EXFOR value is copied into this file. Marked slow: they query the database.
 """
 import re
+from pathlib import Path
 
 import numpy as np
 import pytest
 
 from nn_corpora import decisions as D
-from nn_corpora import chain, errors, integral_curate as ic, x4text
+from nn_corpora import chain, errors, integral_curate as ic, windows, x4text
 
 pytestmark = pytest.mark.slow
+#: the window table of these tests (a fixture, not spec/windows.csv)
+TABLE = windows.load(Path(__file__).parent / "fixtures" / "windows.csv")
 
 
 def _raw(entry, subentry, pointer=""):
@@ -32,22 +35,22 @@ _UNIT = {"B": 1.0, "MB": 1e-3}
 @pytest.fixture(scope="module")
 def sigtot():
     return ic.curate_sector("neutron_total", targets=[(40, 20), (48, 20), (0, 20), (12, 6), (0, 6), (0, 14),
-                                                      (28, 14), (120, 50), (94, 40), (90, 40)])
+                                                      (28, 14), (120, 50), (94, 40), (90, 40)], table=TABLE)
 
 
 @pytest.fixture(scope="module")
 def sigr():
-    return ic.curate_sector("proton_reaction", targets=[(48, 20), (40, 20), (208, 82), (0, 50), (0, 82)])
+    return ic.curate_sector("proton_reaction", targets=[(48, 20), (40, 20), (208, 82), (0, 50), (0, 82)], table=TABLE)
 
 
 @pytest.fixture(scope="module")
 def lead():
-    return ic.curate_sector("neutron_total", targets=[(208, 82), (206, 82), (0, 82)])
+    return ic.curate_sector("neutron_total", targets=[(208, 82), (206, 82), (0, 82)], table=TABLE)
 
 
 @pytest.fixture(scope="module")
 def inverse():
-    return ic.curate_sector("proton_reaction_inverse")
+    return ic.curate_sector("proton_reaction_inverse", table=TABLE)
 
 
 def _rec(result, sub, pointer=None):
@@ -210,8 +213,7 @@ def test_nonpositive_values_are_kept():
     s = ic.IntegralSet("neutron_total", "X0000", "X0000002", "", (90, 40), "N,TOT", ("SIG",),
                        x=np.array([1.0, 2.0, 3.0]), x_err=np.zeros(3), y=np.array([1.0, -0.1, 0.0]))
     s.y_err, s.file_target = np.full(3, 0.1), (90, 40)
-    r = ic.IntegralResult("neutron_total")
-    r.limits[(90, 40)] = (0.5, "mock", {})
+    r = ic.IntegralResult("neutron_total", windows=TABLE)
     assert ic._window(s, r) is None and s.n == 3 and any("<= 0 kept" in n for n in s.notes)
 
 
@@ -292,16 +294,26 @@ def test_pointer_average_names_both_pointers(sigtot):
     assert [i[0]["args"]["pointer"] for i in avg["inputs"]] == ["1", "2"] and "error_model" not in p
 
 
-def test_low_energy_limits(sigtot, lead):
-    """review default b: 1 eV floor everywhere; 12C by the smooth-potential rule; 208Pb by D0 / ENDF."""
+def test_integral_windows_written(sigtot, lead):
+    """The window table: nothing below the floor or a system's write cut; 12C's band 2.0-10.24 MeV not written; 208Pb
+    written from 0.64 MeV and used from 1.28 MeV; the 48Ca guard row written from 1.84 MeV, used from 3 MeV."""
     for res in (sigtot, lead):
         for r in res.records:
-            assert min(r.payload["data"]["x"]) >= D.E_FLOOR_MEV
-    (c,) = [r.payload for r in sigtot.records if r.payload["EXFORAccessionNumber"] == "13569003"]
-    assert "smooth potential" in c["regions"]["limit_reason"]
+            x = np.asarray(r.payload["data"]["x"])
+            reg = r.payload["regions"]
+            assert x.min() >= reg["write_from_MeV"] >= D.E_FLOOR_MEV
+    c12 = [r.payload for r in sigtot.records if r.payload["target"] in ("C-12", "C-0")]
+    assert c12
+    for p in c12:
+        x = np.asarray(p["data"]["x"])
+        assert not ((x >= 2.0) & (x < 10.24)).any() and p["regions"]["windows"]["int"] == [[2.0, 10.24]]
+    assert any(s["op"] == "drop" and s.get("kind") == "band" for p in c12 for s in p["chain"])
     pb = [r.payload for r in lead.records if r.payload["target"] == "Pb-208"]
-    det = pb[0]["regions"]["limit_details"]
-    assert det["E_low_MeV"] == D.E_LOW_TABLE[(208, 82)][0]
+    assert {p["regions"]["write_from_MeV"] for p in pb} == {0.64}
+    assert all(p["selection"]["default_use_e_range_MeV"][0] >= 1.28 for p in pb)
+    ca48 = [r.payload for r in sigtot.records if r.payload["target"] == "Ca-48"]
+    assert ca48 and all(p["regions"]["write_from_MeV"] == 1.84 for p in ca48)
+    assert all(p["selection"]["default_use_e_range_MeV"][0] == 3.0 for p in ca48)
 
 
 def test_composition_overrides_from_exfor_text(sigtot, lead):
@@ -343,33 +355,6 @@ def test_rapp_point_range(sigtot):
     (p,) = _rec(sigtot, "14349007")
     assert p["selection"]["default_use_e_range_MeV"] == [0.8, None]
     assert min(p["data"]["x"]) < 0.8  # the points are kept
-
-
-def test_12c_resonance_band_and_light_limits(sigtot):
-    """review B item 6: 12C 2.08-4.5 MeV not written; 16O manual 4.5 MeV; 18O from the ENDF LRU = 0 top."""
-    lo, hi, _ = D.EXCLUDED_BANDS_MEV[(12, 6)]
-    for r in sigtot.records:
-        if r.payload["target"] in ("C-12", "C-0"):
-            x = np.asarray(r.payload["data"]["x"])
-            assert not ((x >= lo) & (x < hi)).any()
-            assert r.payload["regions"]["excluded_band_MeV"] == [lo, hi]
-    assert ic.low_energy_limit((16, 8), [])[0] == 4.5
-    v, why, det = ic.low_energy_limit((18, 8), [])
-    row = ic.resonance_table()[(18, 8)]
-    assert row["range1_LRU"] == "0" and v == pytest.approx(float(row["range1_EH_eV"]) * 1e-6) and "LRU = 0" in why
-
-
-def test_heavy_limits_from_the_averaging_e_low_table():
-    """Kyle 12-10 (I): per-target E_low (f = 0.05, X = 5 %) is the default-use limit; points written one factor-2 bin
-    below; 40Ca to ~2.5 MeV; E_low none: written from the guard, used from the smooth region."""
-    assert D.FLUCTUATION_THRESHOLD == 0.05 and D.CALIBRATION_MIN_FRACTION == 0.001
-    for t, want in (((208, 82), 1.28), ((40, 20), 2.56), ((0, 82), 0.64), ((120, 50), 0.04), ((0, 20), 2.56),
-                    ((206, 82), 1.28), ((0, 40), 0.64), ((124, 50), 2.56)):  # 12-11 refresh (natCa own group)
-        v, why, det = ic.low_energy_limit(t, [])
-        assert det["default_use_from_MeV"] == want and v == pytest.approx(max(want / 2, D.E_FLOOR_MEV))
-    assert D.E_LOW_TABLE[(0, 20)][0] == 2.56 and D.E_LOW_WRITE_CUT and "evidence/e_low.md" in D.E_LOW_TABLE_SOURCE
-    v, why, det = ic.low_energy_limit((88, 38), [])
-    assert det["E_low_MeV"] is None and v == 0.12 and det["default_use_from_MeV"] == 3.0
 
 
 def test_hansen_errors_from_the_paper():
@@ -539,12 +524,3 @@ def test_review_1210_rebuild_switches():
     assert "config_not_stated" in D.FLAGGED["14661014"] and not hasattr(D, "DROP_144SM_SIGMA_TOT")
 
 
-def test_e_low_write_cut_switch(monkeypatch):
-    """12-11: with E_LOW_WRITE_CUT off (the scratch E_low refresh build) every point is written to the floor; the
-    default-use limits do not change."""
-    monkeypatch.setattr(D, "E_LOW_WRITE_CUT", False)
-    for t in ((124, 50), (206, 82), (48, 20)):
-        v, why, det = ic.low_energy_limit(t, [])
-        assert v == D.E_FLOOR_MEV and "E_LOW_WRITE_CUT off" in why
-        e_low = D.E_LOW_TABLE[t][0]
-        assert det["default_use_from_MeV"] == (e_low if e_low is not None else det["default_use_from_MeV"])

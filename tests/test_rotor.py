@@ -72,7 +72,6 @@ def test_rotor_flag_in_elm_light_and_dicello_flags():
         assert any(x.startswith("low_E_sharp_surface") for x in fl)
     assert any("ERR-3" in x for x in D.extra_flags("O0253017", (40, 20), "elm"))
     assert not [f for f in D.extra_flags("O0341002", (0, 6), "elm_light") if not f.startswith("rotor_R42")]  # 12C: no Dicello flag
-    assert D.E_LOW_TABLE[(0, 20)][0] == 2.56
 
 
 def test_written_data_hold_no_rotor_in_elm():
@@ -99,7 +98,6 @@ def test_new_targets_curation_1211():
     assert set(elm.SUBENTRY_DROPS) == {"E1667015", "E1667016", "E1667017"} and not hasattr(elm, "MEASUREMENT_DROPS")
     assert any(r[1] == "C0132008" and r[3] == "add_candidate" and r[4] == 0.0 for r in D.PN_HIGH_ENERGY)
     assert D.ISOTOPE_CODED["40302010"]["action"] == "exclude"
-    assert D.E_LOW_TABLE[(44, 20)][0] == 2.94
     assert {"O0440002", "O0440004"} <= D.DROP_FLAGGED
 
 

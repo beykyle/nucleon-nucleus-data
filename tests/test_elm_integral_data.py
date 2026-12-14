@@ -85,8 +85,9 @@ def test_actinide_sigtot_in_elm_test():
         assert x.min() >= D.HOLDOUT_E_MIN and x.max() <= D.E_MAX
         assert annotate.selection(r)["default_use"] in (True, False) and r["out_of_domain"] == "deformed"
         assert r["corpus"] == D.TEST_CORPUS and r["sector"] == "neutron_total"
-        # review B item 12: the neutron_total region keys
-        assert {"low_energy_limit_MeV", "smooth_min_MeV", "limit_reason", "limit_details"} <= set(r["regions"])
+        # the neutron_total region keys: the system's windows, written from the hold-out start
+        assert set(r["regions"]) == {"windows", "write_from_MeV", "smooth_min_MeV"}
+        assert r["regions"]["write_from_MeV"] == D.HOLDOUT_E_MIN
     assert not set(D.HOLDOUT_EXCLUDED) & subs
     # never in elm / elm_light
     for _, r in records(("neutron_total",), ("elm", "elm_light")):
@@ -189,13 +190,13 @@ def test_pruitt_energy_systematic_and_run_configuration():
 
 
 def test_review_c_interim_switches():
-    """Review C: 208Pb low energies not used by default (now the E_low table, 1.28 MeV); Pruitt water samples in
+    """Review C: 208Pb low energies not used by default (below the top of its integral window); Pruitt water samples in
     training (Kyle 12-10, D); Harvey 13766 groups per subentry; Finlay 13569012 used (Kyle 12-10: the only isotopic
     90Zr sigma_tot above 10 MeV) with 3 % (+) 4 % normalisation, not core; 13569010 caveat flagged."""
-    lo = D.E_LOW_TABLE[(208, 82)][0]
     for p, r in records(("neutron_total",), ("elm",)):
         sub = r["EXFORAccessionNumber"]
         if p.stem == "Pb_208":
+            lo = r["regions"]["windows"]["int"][0][1]
             assert annotate.selection(r)["default_use_e_range_MeV"][0] >= lo
         if sub.startswith("13766"):
             assert r["norm_group"] == sub
@@ -258,6 +259,25 @@ def test_kyle_1210_late_decisions_in_the_written_data():
     assert groups.get("lanl_analog/high_energy_drift") == {"13569", "13753"}
     assert {g for g in groups if g.startswith("14661/")} >= {"14661/sn_o/high_energy_drift",
                                                              "14661/ni_rh/high_energy_drift"}
+
+
+def test_integral_records_carry_their_windows():
+    """Every neutron_total and proton_reaction record of the ELM family carries its system's windows (final, one
+    reason, no history) and nothing below its write cut; points of an integral check band are marked."""
+    n = 0
+    for p, r in records(("neutron_total", "proton_reaction")):
+        reg = r["regions"]
+        assert set(reg["windows"]) == {"ang", "int", "ang_check", "int_check", "reason"}, p
+        assert not {"low_energy_limit_MeV", "limit_reason", "limit_details", "excluded_band_MeV"} & set(reg), p
+        assert min(r["data"]["x"]) >= reg["write_from_MeV"] - 1e-12, (p, r["EXFORAccessionNumber"])
+        x = np.asarray(r["data"]["x"])
+        for lo, hi in reg["windows"]["int"]:
+            if lo > D.E_FLOOR_MEV and not reg["windows"]["int_check"]:
+                assert not ((x >= lo) & (x < hi)).any(), (p, r["EXFORAccessionNumber"])  # a band is not written
+        if annotate.check_points(r).any():
+            assert r["selection"]["check_e_range_MeV"] in reg["windows"]["int_check"]
+        n += 1
+    assert n > 100
 
 
 def test_resonance_table_from_ripl3_nook():
@@ -374,4 +394,4 @@ def test_natural_sm_sigtot_in_elm_test():
     assert not (spec.DATA_DIR / "elm" / "neutron_total" / "Sm_0.json").exists()
     recs = [r for p, r in records(("neutron_total",), (D.TEST_CORPUS,)) if r["target"] == "Sm-0"]
     assert len(recs) >= 5 and all(r["out_of_domain"] == "deformed" and r["sector"] == "neutron_total" for r in recs)
-    assert all("regions" in r and r["regions"]["low_energy_limit_MeV"] < D.HOLDOUT_E_MIN for r in recs)  # main curation
+    assert all("regions" in r and r["regions"]["write_from_MeV"] < D.HOLDOUT_E_MIN for r in recs)  # main curation

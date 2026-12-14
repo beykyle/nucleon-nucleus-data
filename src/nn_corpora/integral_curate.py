@@ -21,7 +21,8 @@ Order (one ``IntegralResult`` collects what each step did):
 5. ``assign_composition``: the ``composition`` block (design 7.1) from EXFOR SAMPLE / ENR= codes, or natural
    abundances (periodictable: CIAAW abundances, AME2020 masses).
 6. ``to_records``: units b and lab MeV (inverse: the equal-velocity proton energy, with the energy per nucleon kept),
-   sorted, energy window, point cuts, regions (sigma_tot), normalisation group, serialised.
+   sorted, energy window, the system's integral window (``nn_corpora.windows``), point cuts, regions,
+   normalisation group, serialised.
 
 No value is rescaled. Nothing is dropped without a reason in the result.
 """
@@ -36,11 +37,10 @@ from pathlib import Path
 import numpy as np
 
 from . import decisions as D
-from . import errors, exclusions, serialize, spec, x4text
+from . import errors, exclusions, serialize, spec, windows, x4text
 from . import composition as C
 from .composition import natural_abundances, natural_source
 from .chain import Chain, Combine, Drop, ErrorAdd, ErrorSet, Frame, Norm, Points, Read, Sort, Window
-from .fluctuation import log_bins
 
 M_PROTON = 938.27208816  # MeV (CODATA 2018)
 U_MEV = 931.49410242  # MeV per u
@@ -110,6 +110,8 @@ class IntegralSet:
     chain: Chain = field(default_factory=Chain)
     #: the corpus the set was counted as read into (nn_corpora.exclusions; set_corpus at the read)
     ledger: str = ""
+    #: the system's row of the window table (nn_corpora.windows.Windows), set by _window
+    windows: object = None
 
     @property
     def key(self) -> str:
@@ -154,8 +156,8 @@ class IntegralResult:
     flagged: list[str] = field(default_factory=list)
     records: list[serialize.Record] = field(default_factory=list)
     bibtex: dict = field(default_factory=dict)
-    #: sigma_tot: file target -> (low-energy limit MeV, reason, details) (low_energy_limit)
-    limits: dict = field(default_factory=dict)
+    #: the window table (nn_corpora.windows.Table): None for spec/windows.csv; a fixture in tests
+    windows: object = None
     #: record every data set read and left out in nn_corpora.exclusions (off for a replay's read)
     ledger: bool = True
 
@@ -1290,142 +1292,30 @@ def norm_group(s: IntegralSet) -> str:
     return s.entry
 
 
-@lru_cache(maxsize=1)
-def resonance_table() -> dict[tuple[int, int], dict]:
-    """{(A, Z): row} of external/resonance_limits.csv (D0 and the first ENDF/B-VIII.1 resonance range)."""
-    import csv
-
-    path = Path(spec.REPO_ROOT) / D.RESONANCE_TABLE
-    rows = [line for line in path.read_text().splitlines() if not line.startswith("#")]
-    out = {}
-    for r in csv.DictReader(rows):
-        out[(int(r["A"]), int(r["Z"]))] = r
-    return out
+def log_bins(lo: float, hi: float, factor: float = 2.0) -> np.ndarray:
+    """Edges lo * factor^k (k = 0, 1, ...) up to the first at or above hi."""
+    n = max(1, int(np.ceil(np.log(hi / lo) / np.log(factor))))
+    return lo * factor ** np.arange(n + 1)
 
 
-def low_energy_limit(target: tuple[int, int], sets) -> tuple[float, str, dict]:
-    """(limit MeV, reason, details) below which a target's sigma_tot points are not written (review default b):
-    the floor (decisions.E_FLOOR_MEV, 10 keV); then, unless the target is a smooth-potential case (12C), the lower
-    of (a) the energy where the averaging width AVERAGING_FRACTION * E covers LEVEL_SPACINGS s-wave spacings D0
-    (RIPL-3) and (b) the top of the evaluated resolved-resonance range (ENDF/B-VIII.1, LRU = 1), whichever exist; then fluctuation.boundary on the data
-    above that, if it is higher. A natural target uses its most abundant isotope. Manual overrides:
-    decisions.RESOLVED_MAX_MEV."""
-    from . import fluctuation
-
-    t = tuple(target)
-    det: dict = {"floor_MeV": D.E_FLOOR_MEV}
-    if t in D.RESOLVED_MAX_MEV:
-        v, why = D.RESOLVED_MAX_MEV[t]
-        return max(v, D.E_FLOOR_MEV), f"manual: {why}", {**det, "manual_MeV": v}
-    if t in D.E_LOW_TABLE:  # Kyle 12-10 (I): the averaging diagnostic's per-target limits, +-1 factor-2 bin
-        e_low, guard, note = D.E_LOW_TABLE[t]
-        smooth = D.SMOOTH_MIN_DEFAULT[D.corpus_of(t if t[0] else (1, t[1]))]
-        if not D.E_LOW_WRITE_CUT:  # diagnostic build (E_low refresh): every point to the floor, limits unchanged
-            cut = D.E_FLOOR_MEV
-            use = smooth if e_low is None else e_low
-            why = (f"E_low refresh build (decisions.E_LOW_WRITE_CUT off): written from the floor "
-                   f"{D.E_FLOOR_MEV:g} MeV, used by default from {use:g} MeV")
-        elif e_low is None:
-            cut, use = max(guard, D.E_FLOOR_MEV), smooth
-            why = (f"no usable low-energy average at f = {D.AVERAGING_FRACTION:g} ({note}): written from the "
-                   f"I <= 0.3 E guard {guard:g} MeV, used by default from the smooth region {smooth:g} MeV")
-        else:
-            cut, use = max(e_low / 2, D.E_FLOOR_MEV), e_low
-            why = (f"E_low = {e_low:g} MeV (f = {D.AVERAGING_FRACTION:g}, X = {D.FLUCTUATION_THRESHOLD:.0%}"
-                   + (f"; {note}" if note else "") + f"): written from E_low / 2 = {cut:.4g} MeV (one factor-2 bin "
-                   "below), used by default from E_low (evidence/e_low.md)")
-        det.update(E_low_MeV=e_low, guard_MeV=guard, default_use_from_MeV=use, default_use_reason=why,
-                   source=D.E_LOW_TABLE_SOURCE)
-        return cut, why, det
-    if t in D.SMOOTH_POTENTIAL:
-        base, why = D.E_FLOOR_MEV, D.SMOOTH_POTENTIAL[t]
-    else:
-        A, Z = t
-        if A == 0:
-            A = max(natural_abundances(Z), key=lambda r: r[2])[0]
-            det["isotope_used"] = f"{A}{_symbol(Z)} (most abundant)"
-        row = resonance_table().get((A, Z), {})
-        cands = []
-        if row.get("D0_eV"):
-            e_d0 = D.LEVEL_SPACINGS * float(row["D0_eV"]) * 1e-6 / D.AVERAGING_FRACTION
-            det.update(D0_eV=float(row["D0_eV"]), level_spacing_MeV=e_d0)
-            cands.append((e_d0, f"{D.AVERAGING_FRACTION:.0%}-of-E averaging covers {D.LEVEL_SPACINGS:g} D0 "
-                                f"(D0 = {float(row['D0_eV']):.4g} eV, RIPL-3)"))
-        if row.get("range1_LRU") == "1" and row.get("range1_EH_eV"):
-            e_rr = float(row["range1_EH_eV"]) * 1e-6
-            det["endf_resolved_top_MeV"] = e_rr
-            cands.append((e_rr, f"top of the ENDF/B-VIII.1 resolved-resonance range ({e_rr:.4g} MeV)"))
-        elif (row.get("range1_LRU") == "0" and row.get("range1_EH_eV")
-              and D.corpus_of(t if t[0] else (A, Z)) == "elm_light"):
-            # review B item 6: a light evaluation's LRU = 0 range (no parameters, tabulated structure)
-            e0 = float(row["range1_EH_eV"]) * 1e-6
-            det["endf_lru0_top_MeV"] = e0
-            if e0 <= D.LRU0_MAX_MEV:
-                cands.append((e0, f"top of the ENDF/B-VIII.1 LRU = 0 range ({e0:.4g} MeV): structure present, "
-                                  "light target"))
-        if cands:
-            base, why = min(cands)
-        else:
-            base, why = D.E_FLOOR_MEV, f"no D0 and no evaluated resolved range: the {D.E_FLOOR_MEV * 1e6:g} eV floor"
-        base = max(base, D.E_FLOOR_MEV)
-    above = []
-    for s in sets:
-        m = s.x >= base
-        if m.sum() >= 30:
-            above.append((s.key, s.x[m], s.y[m], s.y_err[m]))
-    thr = D.FLUCTUATION_THRESHOLD if D.corpus_of(t if t[0] else (1, t[1])) == "elm" else 0.25
-    b, bwhy = fluctuation.boundary(above, threshold=thr) if above else (None, "no dense set above the limit")
-    det.update(base_MeV=base, boundary_MeV=b, fluctuation_threshold=thr)
-    if b is not None and b > base and thr == D.FLUCTUATION_THRESHOLD:  # heavy, not in E_LOW_TABLE (Kyle 12-10, I)
-        use = f"fluctuation above X = {thr:.0%} up to {b:.4g} MeV: {bwhy}"
-        det.update(default_use_from_MeV=b, default_use_reason=use)
-        return base, f"{why}; used by default from {b:.4g} MeV ({use})", det
-    if b is not None and b > base:
-        return b, f"fluctuation.boundary above {base:.4g} MeV ({why}): {bwhy}", det
-    return base, why, det
-
-
-def e_low(target: tuple[int, int]) -> tuple[float, str]:
-    """(MeV, source): the target's sigma_tot E_low, the energy from which its sigma_tot is used by default, from
-    ``low_energy_limit`` (the one source; no data, so no fluctuation boundary): ``decisions.E_LOW_TABLE`` (E_low, or
-    the smooth region where the table has no usable average), else the computed limit (the level-spacing criterion
-    5 D0 / 0.05 from RIPL-3 D0, or the top of the ENDF/B-VIII.1 resolved range if lower; the manual and
-    smooth-potential rules). A natural target (0, Z) uses its own row of the table, else its most abundant isotope.
-    The neutron elastic records below it are excluded (``elm_evaluation.neutron_elastic_exclusion``, Kyle 12-12)."""
-    cut, why, det = low_energy_limit(target, [])
-    if "default_use_from_MeV" in det:
-        e = det["default_use_from_MeV"]
-        src = ("the 5 %-of-E averaging limit, evidence/e_low.md" if det.get("E_low_MeV") is not None else
-               f"no usable 5 %-of-E average: sigma_tot used from the smooth region {e:g} MeV")
-        return e, src
-    return cut, why
-
-
-def compute_low_energy_limits(result: IntegralResult) -> list[str]:
-    """result.limits for every sigma_tot file target; lines for the log."""
-    by: dict = {}
-    for s in result.sets:
-        by.setdefault(tuple(s.file_target), []).append(s)
-    lines = []
-    for t, ss in sorted(by.items(), key=lambda kv: (kv[0][1], kv[0][0])):
-        result.limits[t] = low_energy_limit(t, ss)
-        v, why, _ = result.limits[t]
-        lines.append(f"{_label(t):8s} {v:.4g} MeV: {why}")
-    return lines
+def record_corpus(s: IntegralSet) -> tuple[str, str | None]:
+    """(corpus, out_of_domain) of the record a set becomes (``decisions.route`` of its file target)."""
+    out_of_domain = "inverse-kinematics" if s.kinematics == "inverse" else (
+        "deformed" if s.sector == D.HOLDOUT_SECTOR or tuple(s.file_target) in D.DEFORMED_TARGETS else None)
+    return D.route(out_of_domain, D.corpus_of(s.file_target))[0], out_of_domain
 
 
 def to_records(result: IntegralResult) -> None:
-    """Energy window, point cuts, regions, and the JSON records (not yet evaluated or written)."""
+    """Energy window, the system's integral window, point cuts, regions, and the JSON records (not yet evaluated or
+    written)."""
     result.records = []
-    if result.sector == "neutron_total" and not result.limits:
-        result.repaired += [f"low-energy limit {line}" for line in compute_low_energy_limits(result)]
     for s in result.sets:
         why = _window(s, result)
         if why is not None:
             result.dropped.append(f"{s.key} ({_label(s.nucleus)}): {why}")
             result.exclude(s, why, stage="curate")
             continue
-        rec = _record(s, result.limits)
+        rec = _record(s)
         result.records.append(rec)
         if result.ledger and s.ledger and rec.payload["corpus"] != s.ledger:  # routed by its file target
             exclusions.count(s.ledger, result.ledger_sector, routed_out=1)
@@ -1455,21 +1345,10 @@ def _window(s: IntegralSet, result: IntegralResult) -> str | None:
         # kept (review bug 2): dropping them biases energy averages upward; the likelihood is Gaussian in sigma
         s.notes.append(f"{int(nonpos.sum())} of {s.n} point(s) <= 0 kept (transmission data at resonance minima; "
                        "removing them would bias an energy average upward)")
-    if s.sector == "neutron_total":  # (the hold-out sector starts at HOLDOUT_E_MIN)
-        limit, why, _ = result.limits.get(tuple(s.file_target), (D.E_FLOOR_MEV, "floor", {}))
-        low = s.x < limit
-        if low.all():
-            return f"every point below the low-energy limit {limit:.4g} MeV ({why})"
-        if low.any():
-            s.cut(~low, Window(lo=limit, removed=np.flatnonzero(low).tolist(), reason=why))
-        band = D.EXCLUDED_BANDS_MEV.get(tuple(s.file_target))
-        if band is not None:  # review B item 6: resonances between smooth regions (12C 2.08-4.5 MeV)
-            lo, hi, bwhy = band
-            inb = (s.x >= lo) & (s.x < hi)
-            if inb.all():
-                return f"every point in the excluded band {lo:g}-{hi:g} MeV ({bwhy})"
-            if inb.any():
-                s.cut(~inb, Drop(removed=np.flatnonzero(inb).tolist(), kind="band", band=[lo, hi], reason=bwhy))
+    if s.sector in windows.INTEGRAL_SECTORS or s.sector == D.HOLDOUT_SECTOR:
+        why = _integral_window(s, result)
+        if why is not None:
+            return why
     order = np.argsort(s.x, kind="stable")
     if np.any(np.diff(s.x) < 0):
         s.chain.append(Sort(order=order.tolist()))
@@ -1481,11 +1360,43 @@ def _window(s: IntegralSet, result: IntegralResult) -> str | None:
     return None
 
 
+def _integral_window(s: IntegralSet, result: IntegralResult) -> str | None:
+    """The system's integral window (``nn_corpora.windows``; a system without a row raises): nothing below the
+    write cut is written (a ``window`` step), the firm part of a band above the floor is not written (``drop`` kind
+    ``band``). The default-use start and the check band are the selection's (``apply_selection``)."""
+    corpus, _ = record_corpus(s)
+    w = s.windows = windows.lookup(corpus, s.file_target, "n" if s.sector != "proton_reaction" else "p",
+                                   table=result.windows)
+    lo = w.write_from
+    if lo <= D.E_FLOOR_MEV:
+        cut_why = (f"below the {D.E_FLOOR_MEV * 1e3:g} keV floor: thermal and solid-state data (Bragg edges, chemical "
+                   "binding) are not optical-model observables")
+    elif w.write_from_MeV is not None:
+        cut_why = (f"written from {lo:g} MeV, where the averaging interval is still an energy average; not used below "
+                   f"{w.use_from:g} MeV: {w.why()}")
+    else:
+        cut_why = (f"written from {lo:.4g} MeV, one factor-2 bin below the integral window's edge {2 * lo:.4g} MeV, so "
+                   f"a refresh of the window can move the edge down; not used below {w.use_from:g} MeV: {w.why()}")
+    low = s.x < lo
+    if low.all():
+        return f"every point below {lo:.4g} MeV ({cut_why})"
+    if low.any():
+        s.cut(~low, Window(lo=lo, removed=np.flatnonzero(low).tolist(), reason=cut_why))
+    for blo, bhi in w.drop_bands:
+        inb = (s.x >= blo) & (s.x < bhi)
+        why = f"inside the integral window {windows.fmt(w.int_)} MeV of {w.label}: {w.why()}"
+        if inb.all():
+            return f"every point inside {blo:g}-{bhi:g} MeV ({why})"
+        if inb.any():
+            s.cut(~inb, Drop(removed=np.flatnonzero(inb).tolist(), kind="band", band=[blo, bhi], reason=why))
+    return None
+
+
 def _list(v):
     return None if v is None else [None if not np.isfinite(a) else float(a) for a in np.asarray(v, dtype=float)]
 
 
-def _record(s: IntegralSet, limits: dict | None = None) -> serialize.Record:
+def _record(s: IntegralSet) -> serialize.Record:
     sector = s.sector
     projectile = "neutron" if sector.startswith("neutron") else "proton"
     data: dict = {"x": _list(s.x), "y": _list(s.y), "y_err": _list(s.y_err)}
@@ -1513,8 +1424,7 @@ def _record(s: IntegralSet, limits: dict | None = None) -> serialize.Record:
         kind, val, _ = D.AUTHOR_BIN_WIDTH[s.entry]
         data["bin_width"] = _list(val * s.x if kind == "relative" else np.full(s.n, val))
     corpus = D.corpus_of(s.file_target)
-    out_of_domain = "inverse-kinematics" if s.kinematics == "inverse" else (
-        "deformed" if sector == D.HOLDOUT_SECTOR or tuple(s.file_target) in D.DEFORMED_TARGETS else None)
+    _, out_of_domain = record_corpus(s)
     payload = {
         "type": "CS", "EXFORAccessionNumber": s.subentry, "source": s.citation, "x_units": "MeV", "y_units": "b",
         "data": data, "corpus": corpus, "sector": sector, "projectile": projectile,
@@ -1543,15 +1453,10 @@ def _record(s: IntegralSet, limits: dict | None = None) -> serialize.Record:
         payload["energy_resolution_source"] = s.energy_resolution_source
     if s.bin_width_source or s.entry in D.AUTHOR_BIN_WIDTH:
         payload["bin_width_source"] = s.bin_width_source or D.AUTHOR_BIN_WIDTH[s.entry][2]
-    if sector == "neutron_total":
-        t = tuple(s.file_target)
-        lim, why, det = (limits or {}).get(t, (D.E_FLOOR_MEV, "floor", {}))
-        smooth = D.SMOOTH_MIN_DEFAULT[corpus]
-        payload["regions"] = {"low_energy_limit_MeV": lim, "smooth_min_MeV": smooth, "limit_reason": why,
-                              "limit_details": det,
-                              **({"excluded_band_MeV": list(D.EXCLUDED_BANDS_MEV[t][:2]),
-                                  "excluded_band_reason": D.EXCLUDED_BANDS_MEV[t][2]}
-                                 if t in D.EXCLUDED_BANDS_MEV else {})}
+    if s.windows is not None:  # the system's windows (final, no history) and where its points are written from
+        payload["regions"] = {"windows": s.windows.to_json(), "write_from_MeV": s.windows.write_from}
+        if sector == "neutron_total":
+            payload["regions"]["smooth_min_MeV"] = D.SMOOTH_MIN_DEFAULT[corpus]
     if sector in ("neutron_total", D.HOLDOUT_SECTOR):  # Kyle 12-10 (F): thickness metadata and self-shielding
         th = dict(D.THICKNESS_OVERRIDE[s.subentry]) if s.subentry in D.THICKNESS_OVERRIDE else sample_thickness(s.sample)
         payload["sample_thickness"] = th
@@ -1824,12 +1729,13 @@ def apply_selection(records) -> list[str]:
         ren = p["composition"].get("renormalised_by_authors")
         if ren:
             sel["flags"].append(f"renormalised_by_authors: {ren['source']}: '{ren['quote']}'")
-        det = (p.get("regions") or {}).get("limit_details") or {}
-        if det.get("default_use_from_MeV") is not None and p["sector"] == "neutron_total":  # Kyle 12-10 (I)
-            lo = det["default_use_from_MeV"]
+        win = (p.get("regions") or {}).get("windows") or {}
+        use_from = _window_use_from(win)
+        if use_from is not None:  # the integral window starting at the floor: used from its top
             old = sel.get("default_use_e_range_MeV") or [None, None]
-            sel["default_use_e_range_MeV"] = [max(lo, old[0]) if old[0] is not None else lo, old[1]]
-            sel["reasons"].append(f"low-energy default limit {lo:g} MeV ({det.get('default_use_reason', '')})")
+            sel["default_use_e_range_MeV"] = [max(use_from, old[0]) if old[0] is not None else use_from, old[1]]
+            sel["reasons"].append(f"not used below {use_from:g} MeV: inside the integral window "
+                                  f"{windows.fmt(win['int'])} MeV ({win['reason']})")
         for k in (key, sub):
             if k in D.FLAGGED:
                 sel["flags"].append(D.FLAGGED[k])
@@ -1850,7 +1756,45 @@ def apply_selection(records) -> list[str]:
         p["selection"] = sel
     _apply_thin_preferred(records, log)  # Kyle 12-10 (F): prefer thin samples among USED siblings
     _apply_coverage_checked_trims(records, log)  # Kyle 12-10: drop only where others cover
+    _apply_check_bands(records, log)
     return log
+
+
+def _window_use_from(win: dict) -> float | None:
+    """The top of a ``regions.windows`` integral band that starts at the floor (``Windows.use_from``), or None."""
+    bands = win.get("int") or []
+    return float(bands[0][1]) if bands and bands[0][0] <= D.E_FLOOR_MEV else None
+
+
+def _apply_check_bands(records, log: list[str]) -> None:
+    """The integral check band (``W_int_check``): its points are written and marked (``check_e_range_MeV``, lo <= x <
+    hi); a used record with no default-use point outside the band is a check group (``check_reasons``: status "check",
+    ``annotate``)."""
+    for r in records:
+        p = r.payload
+        win = (p.get("regions") or {}).get("windows") or {}
+        x = np.asarray(p["data"]["x"], float)
+        sel = p["selection"]
+        for lo, hi in win.get("int_check") or []:
+            inb = (x >= lo) & (x < hi)
+            if not inb.any():
+                continue
+            sel["check_e_range_MeV"] = [float(lo), float(hi)]
+            if sel["default_use"] is not True:
+                continue
+            a, b = sel.get("default_use_e_range_MeV") or [None, None]
+            used = np.ones(x.size, bool)
+            if a is not None:
+                used &= x >= a
+            if b is not None:
+                used &= x <= b
+            if not (used & ~inb).any():
+                sel["check_reasons"] = [f"every point not excluded inside the check band {lo:g}-{hi:g} MeV of the "
+                                        f"integral window {windows.fmt(win['int'])} MeV, where the evidence for the "
+                                        f"window's edge is marginal: a check group, not for training "
+                                        f"({win['reason']})"]
+            log.append(f"check band {p['EXFORAccessionNumber']} ({p['target']}): {int(inb.sum())} point(s) in "
+                       f"{lo:g}-{hi:g} MeV" + (", record status check" if sel.get("check_reasons") else ""))
 
 
 # ---------------------------------------------------------------------------
@@ -1858,12 +1802,12 @@ def apply_selection(records) -> list[str]:
 # ---------------------------------------------------------------------------
 
 
-def curate_holdout() -> IntegralResult:
+def curate_holdout(table=None) -> IntegralResult:
     """232Th and 238U sigma_tot (and their natural elements, >= 99 % one isotope), 10-300 MeV, the reference set and
     the dense sets that agree with it over their common energies; sector decisions.HOLDOUT_SECTOR."""
     from . import integral_report as R
 
-    result = IntegralResult(D.HOLDOUT_SECTOR)
+    result = IntegralResult(D.HOLDOUT_SECTOR, windows=table)
     targets = list(D.HOLDOUT_TARGETS) + list(D.HOLDOUT_NATURAL_AS_ISOTOPE) + list(D.HOLDOUT_NATURAL_OWN_FILE)
     query_integral("neutron_total", targets, result)
     apply_exclusions(result)
@@ -1930,21 +1874,20 @@ def curate_holdout() -> IntegralResult:
         keep.append(s)
     result.sets = keep
     to_records(result)
-    for r in result.records:  # the neutron_total keys (review B item 12)
-        r.payload["regions"] = {"low_energy_limit_MeV": D.HOLDOUT_E_MIN, "smooth_min_MeV": D.HOLDOUT_E_MIN,
-                                "limit_reason": D.HOLDOUT_E_MIN_REASON,
-                                "limit_details": {"holdout_e_min_MeV": D.HOLDOUT_E_MIN, "floor_MeV": D.E_FLOOR_MEV}}
+    for r in result.records:  # written from the hold-out start
+        r.payload["regions"].update(write_from_MeV=D.HOLDOUT_E_MIN, smooth_min_MeV=D.HOLDOUT_E_MIN)
     result.flagged += apply_selection(result.records)
     for r in result.records:  # elm_test keeps elm's sector structure: the actinide sigma_tot is sector neutron_total
         r.payload["sector"] = "neutron_total"
     return result
 
 
-def deformed_from_main(sector: str = "neutron_total") -> tuple[list[serialize.Record], dict[str, str], list[str]]:
+def deformed_from_main(sector: str = "neutron_total", table=None) -> tuple[list[serialize.Record], dict[str, str],
+                                                                          list[str]]:
     """(records, bibtex, log) of the deformed targets of the main query (decisions.DEFORMED_TARGETS: natural Sm),
     curated exactly as the main sector (curate_sector), routed by D.route: the elm_test build writes those that go to
     elm_test; the elm build skips them."""
-    res = curate_sector(sector, list(D.DEFORMED_TARGETS))
+    res = curate_sector(sector, list(D.DEFORMED_TARGETS), table)
     recs = [r for r in res.records if r.payload["corpus"] == D.TEST_CORPUS]
     return recs, dict(res.bibtex), list(res.flagged)
 
@@ -2001,9 +1944,14 @@ def reader_point_errors(subentry: str) -> dict:
 # ---------------------------------------------------------------------------
 
 
-def curate_sector(sector: str, targets=None) -> IntegralResult:
-    """Every step in order (scripts/build.py runs them one by one)."""
-    result = query_inverse() if sector == "proton_reaction_inverse" else query_integral(sector, targets)
+def curate_sector(sector: str, targets=None, table=None) -> IntegralResult:
+    """Every step in order (scripts/build.py runs them one by one); ``table``: the window table (a test fixture;
+    default spec/windows.csv)."""
+    result = IntegralResult(sector, windows=table)
+    if sector == "proton_reaction_inverse":
+        query_inverse(result)
+    else:
+        query_integral(sector, targets, result)
     apply_exclusions(result)
     classify_errors(result)
     average_pointers(result)

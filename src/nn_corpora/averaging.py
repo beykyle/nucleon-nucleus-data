@@ -17,9 +17,6 @@ leave-one-out reference ``R_j = M_j S_j`` (``S_j`` an interval-weighted Lorentz 
 ``I_ref = max(0.5 E, 4 I)`` over the points outside A_j's own window); per factor-2 energy bin
 ``fluct^2 = (<r^2> - <s^2>) / <1 + rho>``; a smooth law ``fluct^2 = a E^-b + c^2`` per target; the review uses the
 conservative envelope ``max(law, binned + 1 sd)`` (the re-check of revision 2: the law alone under-fits).
-
-Not here: ``fluctuation.lorentz_average`` (the build's E_low / hold-out estimate) computes the data side only, without
-the rows a model fold needs; it is left as it is, since the build's numbers depend on it.
 """
 from __future__ import annotations
 

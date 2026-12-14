@@ -18,8 +18,9 @@ Corpora, in the order given:
 scripts/talys_compound.py run/apply, scripts/curate_sm3.py,
 scripts/build_manifests.py, scripts/check_chain.py (README, "Reproducing").
 
-``--no-e-low-write-cut``: the scratch build that refreshes ``decisions.E_LOW_TABLE`` (every sigma_tot point written
-down to the floor; ``decisions.E_LOW_WRITE_CUT = False``). Never commit data built with it.
+The windows of every system come from ``spec/windows.csv`` (nn_corpora.windows); a system with data and no row stops
+the build. ``--no-window-write-cut``: the scratch build that refreshes that table (every integral point written down
+to the floor; ``decisions.WINDOW_WRITE_CUT = False``). Never commit data built with it.
 
 The notebooks (notebooks/elm*/) only read and plot what this writes.
 """
@@ -122,7 +123,7 @@ def elm_charge_exchange() -> None:
 
 def integral(sector: str) -> None:
     """neutron_total / proton_reaction of elm and elm_light, or proton_reaction_inverse (elm_test): query, exclusions,
-    error roles, pointer averages, composition, (sigma_tot) low-energy limits, records, selection, write. The data
+    error roles, pointer averages, composition, records (with the system's windows), selection, write. The data
     sets of the corpora this build does not write (the deformed targets elm_test writes) are accounted for by the
     elm_test build (exclusions.scoped)."""
     keep = {D.TEST_CORPUS} if sector == "proton_reaction_inverse" else {"elm", "elm_light"}
@@ -140,8 +141,6 @@ def _integral(sector: str) -> None:
     ic.classify_errors(result)
     ic.average_pointers(result)
     ic.assign_composition(result)
-    if sector == "neutron_total":
-        ic.compute_low_energy_limits(result)
     ic.to_records(result)
     print(result.summary())
     result.flagged += ic.apply_selection(result.records)
@@ -211,11 +210,11 @@ def main() -> None:
     ap.add_argument("--corpus", nargs="+", required=True, choices=(*TABULATED, "elm", "elm_test", "elm_light"))
     ap.add_argument("--sector", nargs="*", help="elm / elm_test: only these sectors")
     ap.add_argument("--allow-unresolved", action="store_true", help="tabulated corpora: write unresolved rows")
-    ap.add_argument("--no-e-low-write-cut", action="store_true",
-                    help="scratch E_low refresh build: every sigma_tot point to the floor (never commit)")
+    ap.add_argument("--no-window-write-cut", action="store_true",
+                    help="scratch window refresh build: every integral point to the floor (never commit)")
     args = ap.parse_args()
-    if args.no_e_low_write_cut:
-        D.E_LOW_WRITE_CUT = False
+    if args.no_window_write_cut:
+        D.WINDOW_WRITE_CUT = False
     failed = []
     for corpus in args.corpus:
         for name, run in steps(corpus, args):
