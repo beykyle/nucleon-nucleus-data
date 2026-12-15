@@ -130,12 +130,12 @@ stem), one of its subentries (`subentry`) or one data set (`record`: `common.set
 of it); system items go to the decisions list or the system's notes. Items live in `review_items.json` next to the
 dossiers, never in `data/`.
 
-Producers (`nn_corpora.review.producers`): `windows` (the rows of `spec/windows.csv`), `window_impact` (σ_tot / σ_R use
-against the previous corpus; a log), `odd_a`, `norm_groups` (shared angular groups), `flags` (`spec/flags.csv` and the
-records' FLAG notes), `flag_census` (census categories the flag table does not settle), `preliminary` (EXFOR STATUS
-(PRELM) and BIB mentions; reads the EXFOR database), `gate` (the change gate's categories per data set from
-`scripts/system_changes.py --json`; a log) and `notes` (hand-written notes, YAML). The inputs outside the build are
-named in the `--inputs` YAML: `notes`, `census`, `gate`, `window_impact`, `window_figures`.
+Producers (`nn_corpora.review.producers`): `windows` (the rows of `spec/windows.csv`), `odd_a`, `norm_groups` (shared
+angular groups), `flags` (`spec/flags.csv` and the records' FLAG notes), `flag_census` (census categories the flag
+table does not settle), `preliminary` (EXFOR STATUS (PRELM) and BIB mentions; reads the EXFOR database) and `notes`
+(hand-written notes, YAML). Every item states the build as it is: no producer compares with an earlier build (the
+change gate, `scripts/system_changes.py`, is a separate tool with its own log). The inputs outside the build are
+named in the `--inputs` YAML: `notes`, `census`, `window_figures`.
 
 **Adding a producer.** Write one function in `nn_corpora/review/producers.py` (or any module imported before
 `items.collect`) and register it; nothing else changes (the CLI, the file, the dossier and the index pick it up):

@@ -12,7 +12,7 @@ same). ``--out``: where the review goes (default ``build/review``; never ``data/
 of every system of the build), ``review_items.md`` (the items as a markdown index, one section per producer),
 ``index.html``, and per system ``<corpus>/<stem>.html`` with its figures and traces under ``<corpus>/<stem>/`` and
 ``<corpus>/<stem>_verdicts.csv``. ``--inputs``: a YAML mapping of the producers' inputs outside the build (``notes``,
-``census``, ``gate``, ``window_impact``, ``window_figures``; relative paths from the file's directory).
+``census``, ``window_figures``; relative paths from the file's directory).
 ``--levels``: the item levels a dossier shows (default all). ``--all``: the items and the index (with
 ``--dossiers`` every system's dossier as well). ``--merge-verdicts``: merge filled verdict CSVs into the review log.
 
@@ -31,7 +31,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from nn_corpora.review import items as I  # noqa: E402
 from nn_corpora.review import page as PG  # noqa: E402
 
-INPUTS = ("notes", "census", "gate", "window_impact", "window_figures")
+INPUTS = ("notes", "census", "window_figures")
 
 
 def read_inputs(path: Path | None) -> dict:

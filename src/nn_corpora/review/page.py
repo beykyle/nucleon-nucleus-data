@@ -15,7 +15,7 @@ the review items (``items``), and shows, in this order:
    its trace, its items with their levels, and an empty verdict cell;
 5. the σ_tot averaging per set, each with its row's items.
 
-The page states the final curation; items from logs (``window impact``, ``change``) say so in their kind. Verdicts:
+The page states the final curation only (no comparison with an earlier build). Verdicts:
 the system's ``<stem>_verdicts.csv`` (one row per data set) is filled in and merged into
 ``docs/curation/review_log.md`` (``merge_verdicts``).
 """
@@ -344,14 +344,13 @@ class Dossier:
 
     # ------------------------------------------------------------------------------------------------------------
     def make_figures(self) -> None:
-        from . import changes as CH
         from . import plots as P
 
         figs = []
         groups = P.differential_groups(self.records)
         for (obs, proj), recs in sorted(groups.items()):
             sector = recs[0]["sector"]
-            rows = self._window_rows(recs, CH.projectile(proj))
+            rows = self._window_rows(recs, {'neutron': 'n', 'proton': 'p'}.get(proj, proj))
             for k, (fig, _) in enumerate(P.differential_figures(
                     self.stem, obs, proj, recs, self.palette, self.corpus, compute_kd=self.compute_kd, rows=rows,
                     badges=self.badges(sector))):
@@ -561,7 +560,7 @@ class Dossier:
             f"<p>{nrec} records ("
             + ", ".join(f"{esc(s)} {len(v)}" for s, v in self.records.items() if not s.endswith("_direct"))
             + f") in {len(self.rows) - nleft} data sets, and {nleft} data sets the build read and left out; items: {c['decide']} decide, {c['look']} look, {c['info']} info. The page states the final "
-            "curation of this build; kinds marked (log) compare with an earlier corpus.</p>",
+            "curation of this build.</p>",
             "<h2>1. Decisions for this system</h2>", self.decisions_html(),
             '<h2 id="rules">2. The system\'s rules</h2>', "<h3>Windows</h3>", self.windows_html(),
             "<h3>Composition of the natural and composite samples</h3>", self.composition_html(),

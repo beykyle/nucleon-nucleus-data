@@ -6,16 +6,12 @@ producer            what                                                        
 ==================  =====================================================================  ==========================
 windows             each system's rows of ``spec/windows.csv`` (look where a window band   the build; figures from
                     makes an edge borderline), with the evidence anchor and figure         ``window_figures`` (a dir)
-window_impact       per system, what the window table changes in σ_tot / σ_R use against   ``window_impact`` (JSON)
-                    the previous corpus (a log)
 odd_a               the odd-A fraction of natural and composite samples (``odd_a``):       the build
                     per system and sector, and per record in an isotope's file
 norm_groups         angular subentries sharing a normalisation group                       the build
 flags               the EXFOR FLAG rows of ``spec/flags.csv`` and the records' FLAG notes  the build
 flag_census         census categories (unclear, drop) the flag table does not settle       ``census`` (JSON)
 preliminary         EXFOR STATUS (PRELM) and BIB mentions of preliminary data              the EXFOR database
-gate                the change gate's categories per data set (a log, never data)          ``gate`` (JSON,
-                                                                                           ``changes.to_json``)
 notes               hand-written notes (YAML)                                              ``notes``
 ==================  =====================================================================  ==========================
 """
@@ -76,40 +72,6 @@ def windows(ctx: Context):
                    + (f" The edge is borderline: {', '.join(band)} (status use, marked; the run decides)." if band
                       else ""),
                    projectile=proj, evidence="; ".join(filter(None, (w.evidence, str(fig) if fig else ""))))
-
-
-@producer("window_impact")
-def window_impact(ctx: Context):
-    path = ctx.inputs.get("window_impact")
-    if path is None:
-        return
-    for o in json.loads(path.read_text()):
-        corpus, stem, proj = o["key"].split("/")
-        if not ctx.covers(corpus, stem):
-            continue
-        changed = (o["old_used"] != o["new_used"] or o["old_written"] != o["new_written"] or o["new_band"]
-                   or o["newly_excluded"] or o["old_from"] != o["new_from"])
-        if not changed:
-            continue
-        what = "σ_tot" if proj == "n" else "σ_R"
-        fmt = lambda v: "–" if v is None else f"{v:g}"  # noqa: E731
-        text = (f"Previous corpus: written {o['old_written']} / used {o['old_used']} points, used from "
-                f"{fmt(o['old_from'])} MeV. With the window table: written {o['new_written']}"
-                f"{'+' if o.get('lower_cut') else ''} / used {o['new_used']}, written from {fmt(o['write_from'])}, "
-                f"used from {fmt(o['new_from'])} MeV")
-        if o.get("drops"):
-            text += "; not written: " + ", ".join(f"{lo:g}–{hi:g} MeV" for lo, hi in o["drops"])
-        if o["new_band"]:
-            text += f"; {o['new_band']} points in the band " + ", ".join(f"{lo:g}–{hi:g}" for lo, hi in o["band"])
-        if o["newly_excluded"]:
-            text += "; records excluded (no point from the use start): " + ", ".join(o["newly_excluded"])
-        yield Item(corpus, stem, "window impact (log)", "info",
-                   f"{_plain(stem, proj)} {what} use against the previous corpus: used {o['old_used']} → "
-                   f"{o['new_used']} points", text + ".", projectile=proj, evidence=str(path))
-        for sub in o["newly_excluded"]:
-            yield Item(corpus, stem, "window impact (log)", "info", "excluded by the window table (it was in use)",
-                       f"No point at or above the use start {fmt(o['use_from'])} MeV.", subentry=sub[:8],
-                       projectile=proj, evidence=str(path))
 
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -308,40 +270,6 @@ def preliminary(ctx: Context):
             elif said:
                 yield Item(corpus, stem, "preliminary", "info", "the EXFOR BIB mentions preliminary data",
                            " | ".join(said), subentry=sub)
-
-
-# --------------------------------------------------------------------------------------------------------------------
-# the change gate (a log)
-# --------------------------------------------------------------------------------------------------------------------
-
-@producer("gate")
-def gate(ctx: Context):
-    path = ctx.inputs.get("gate")
-    if path is None:
-        return
-    doc = json.loads(path.read_text())
-    by: dict = defaultdict(lambda: [Counter(), Counter(), set(), ""])
-    for c in doc["changes"]:
-        corpus, stem, proj = c["system"]
-        if not stem or not ctx.covers(corpus, stem):
-            continue
-        sub = str(c["sub"])[:8]
-        b = by[(corpus, stem, sub)]
-        for cat in set(c["categories"].values()):
-            b[0][cat] += 1
-        for asp in c["aspects"]:
-            b[1][asp] += 1
-        b[2].add(c["sector"])
-        b[3] = proj or b[3]
-    for (corpus, stem, sub), (cats, aspects, secs, proj) in sorted(by.items()):
-        if set(cats) <= {"text-only"}:
-            continue
-        yield Item(corpus, stem, "change (log)", "info",
-                   "changed against the base build: " + ", ".join(sorted(c for c in cats if c != "text-only")),
-                   f"{doc.get('base', 'base')} → {doc.get('new', 'new')}; changed records / entries per category: "
-                   + ", ".join(f"{k} {v}" for k, v in sorted(cats.items())) + "; aspects: "
-                   + ", ".join(f"{k} {v}" for k, v in sorted(aspects.items())) + f"; sectors {', '.join(sorted(secs))}.",
-                   subentry=sub, projectile=proj or "", evidence=str(path))
 
 
 # --------------------------------------------------------------------------------------------------------------------

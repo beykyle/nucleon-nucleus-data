@@ -138,17 +138,13 @@ def test_windows_producer(build, tmp_path):
     assert got["Pb_208"].level == "info" and got["Pb_208"].projectile == "n"
 
 
-def test_window_impact_producer(build, tmp_path):
-    f = tmp_path / "impact.json"
-    f.write_text(json.dumps([
-        dict(key="elm/Pb_0/n", old_written=10, old_used=8, new_written=10, new_used=10, new_band=2,
-             old_from=0.64, new_from=0.32, newly_excluded=["41518002"], lower_cut=True, write_from=0.16, use_from=0.32,
-             drops=[], band=[[0.32, 0.64]]),
-        dict(key="elm/Pb_208/n", old_written=5, old_used=5, new_written=5, new_used=5, new_band=0, old_from=1.0,
-             new_from=1.0, newly_excluded=[], lower_cut=False, write_from=0.64, use_from=1.28, drops=[], band=[])]))
-    got = I.collect(I.Context(build, inputs={"window_impact": f}), ["window_impact"])
-    assert {(it.system, it.subentry) for it in got} == {("Pb_0", ""), ("Pb_0", "41518002")}
-    assert all("(log)" in it.kind and it.level == "info" for it in got)
+def test_no_producer_compares_with_an_earlier_build():
+    """The dossier states the final curation: no change-log producer (the change gate is its own tool)."""
+    import nn_corpora.review.producers  # noqa: F401
+    from nn_corpora.review import changes as CH
+
+    assert set(I.PRODUCERS) == {"windows", "odd_a", "norm_groups", "flags", "flag_census", "preliminary", "notes"}
+    assert not hasattr(CH, "to_json")
 
 
 def test_odd_a_producer(build):
@@ -197,19 +193,6 @@ def test_preliminary_producer(build, monkeypatch):
     assert "(not in use)" in got[("G0003002", "info")].title             # excluded anyway: context only
     assert got[("41518002", "info")].text.startswith("TITLE: Preliminary results")
     assert ("H0004002", "look") in got                                   # not in the database: not checked
-
-
-def test_gate_producer(build, tmp_path):
-    f = tmp_path / "changes.json"
-    ch = lambda sub, cats: dict(kind="record", corpus="elm", sector="elastic_diff_xs",  # noqa: E731
-                                system=["elm", "Pb_208", "n"], sub=sub, pointer="", energy=10.0,
-                                aspects=sorted(cats), categories=cats, points=3, training=True)
-    f.write_text(json.dumps({"base": "B", "new": "N", "changes": [
-        ch("E0001002", {"norm_groups": "normalisation groups", "text": "text-only"}),
-        ch("E0001003", {"text": "text-only"})]}))
-    got = I.collect(I.Context(build, inputs={"gate": f}), ["gate"])
-    assert [(it.subentry, it.kind) for it in got] == [("E0001002", "change (log)")]
-    assert "normalisation groups" in got[0].title and "text-only" not in got[0].title
 
 
 def test_notes_producer(build, tmp_path):
