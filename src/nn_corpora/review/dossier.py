@@ -28,6 +28,7 @@ from pathlib import Path
 import numpy as np
 
 from .. import chain as C
+from .. import decisions as D
 from .. import windows as W
 from . import band as B
 from . import changes as CH
@@ -344,6 +345,18 @@ class System:
             plt.show()
             plt.close(fig)
 
+    # ----------------------------------------------------------------------------------------------------------------
+    def odd_a(self):
+        from . import odd_a as O
+
+        rs = O.system_rows(self.corpus, self.stem, self.data)
+        _md("## 7. Odd-A composition\n\nThe odd-A isotopes (target spin > 0) of the natural and composite samples, "
+            f"from the calibration's weights (isotopes below {D.CALIBRATION_MIN_FRACTION:.0%} left out); rows of "
+            f"{O.LOOK_AT:.0%} or more are marked 'look at'. The full list: `scripts/odd_a_review.py`.\n\n"
+            + ("\n".join(O.table(rs)) + "\n\n" + "\n".join(f"- **{s}**: {O.SENSITIVITY.get(s, 'not assessed')}"
+                                                         for s in sorted({r.sector for r in rs}))
+               if rs else "No record of this system was measured on a natural or composite sample."))
+
 
 # --------------------------------------------------------------------------------------------------------------------
 # notebooks
@@ -367,6 +380,7 @@ def notebook(corpus: str, stem: str):
         code("S.evaluation()"),
         code("S.sigma_tot()"),
         code("S.traces()"),
+        code("S.odd_a()"),
     ]
     nb.metadata["kernelspec"] = {"name": "python3", "display_name": "Python 3", "language": "python"}
     return nb
