@@ -47,8 +47,17 @@ Stage `curate` (or `convert` for blank and sparse points, `evaluate` for points 
 invertible. Fields: `removed` (indices into the points as they were), `kind` (`blank`: no value; `bound`: \|A_y\|
 above `limit`; `angle`: x below `limit`; `downsample`: at most `limit` points per MeV; `band`: x inside `band`, the
 part of a system's integral energy window above the floor (lo <= x < hi);
-`point`: points named one by one) and the reason.
+`point`: points named one by one; `flag`: points whose EXFOR flag `spec/flags.csv` marks as not data; `duplicate`:
+rows repeated in every column, removed from a run after its `split`) and the reason.
 Example: `drop 3 pt (single points): ...`, `drop 41 pt (at most 1 per MeV): ...`.
+
+### split
+
+Stage `curate`; not invertible. One run of a data set whose EXFOR flags mark separate runs (`nn_corpora.flags`,
+`spec/flags.csv`): keeps the points of run `run` (a flag value, or `main` for the points with no run flag);
+`removed` records the points of the other runs. It follows the parent's read (and any read-stage drop), so each run's
+chain replays from the parent's read; the record carries the same `run`.
+Example: `run 2 of the data set (8 pt of other runs left out): separate measurement: Measurement 2`.
 
 ### window
 

@@ -41,9 +41,11 @@ QUERY_TARGETS = list(spec.ELM_LIGHT_TARGETS) + list(spec.ELM_LIGHT_NATURAL)
 
 def finalize_with_natural(data, sector, projectile, result):
     iso, nat = elm_light.split_natural(data)
-    elm_curate.finalize(iso, sector, projectile, result, corpus=CORPUS)
+    elm_curate.finalize(iso, sector, projectile, result, corpus=CORPUS,
+                        min_distinct_angles=elm_light.MIN_DISTINCT_ANGLES)
     n0 = len(result.records)
-    elm_curate.finalize(nat, sector, projectile, result, corpus=CORPUS)
+    elm_curate.finalize(nat, sector, projectile, result, corpus=CORPUS,
+                        min_distinct_angles=elm_light.MIN_DISTINCT_ANGLES)
     elm_light.mark_natural(result.records[n0:])
 
 
@@ -81,7 +83,8 @@ def curate_pn():
     elm_curate.exclude_entries(pn, "dXS/dA", elm_light.EXCLUDED_PN, result, "elm_light.EXCLUDED_PN", "proton")
     elm_light.exclude_pn_by_target(pn, result)
     elm_light.record_failed_parses(pn, result, "proton")
-    elm_curate.finalize(pn, "charge_exchange", "proton", result, corpus=CORPUS)
+    elm_curate.finalize(pn, "charge_exchange", "proton", result, corpus=CORPUS,
+                        min_distinct_angles=elm_light.MIN_DISTINCT_ANGLES)
     result.data = dict(pn)
     result.records = elm_light.drop_pn_not_ias(result.records, result)
     result.records = elm_light.apply_manual_drops(result.records, result)

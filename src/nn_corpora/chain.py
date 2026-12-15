@@ -238,7 +238,8 @@ class Read(Step):
 class Drop(Step):
     """Remove the points at ``removed`` (indices into the points as they were). ``kind`` names the rule (``blank``:
     no value; ``bound``: |y| above ``limit``; ``angle``: x below ``limit``; ``downsample``: at most ``limit`` points
-    per MeV; ``band``: x inside ``band``; ``point``: points named one by one); the reason says why."""
+    per MeV; ``band``: x inside ``band``; ``point``: points named one by one; ``flag``: points whose EXFOR flag is
+    not data, ``nn_corpora.flags``; ``duplicate``: whole rows repeated); the reason says why."""
 
     op = "drop"
     invertible = False
@@ -257,8 +258,27 @@ class Drop(Step):
                 "angle": f"x < {self.limit:g} deg" if self.limit is not None else "angle",
                 "downsample": f"downsample to {self.limit:g} per MeV" if self.limit is not None else "downsample",
                 "band": f"band {self.band[0]:g}-{self.band[1]:g} MeV" if self.band else "band",
-                "point": "single points"}.get(self.kind, self.kind)
+                "point": "single points", "flag": "EXFOR flag", "duplicate": "repeated rows"}.get(self.kind, self.kind)
         return f"drop {len(self.removed)} pt" + (f" ({what})" if what else "")
+
+
+@dataclass(kw_only=True)
+class Split(Step):
+    """One run of a data set whose EXFOR FLAG marks separate runs (``nn_corpora.flags``): keep the points of run
+    ``run``; ``removed``: the points of the other runs (indices into the points as they were)."""
+
+    op = "split"
+    invertible = False
+    run: str = ""
+    removed: list = field(default_factory=list)
+
+    def apply(self, p):
+        keep = np.ones(p.n, dtype=bool)
+        keep[np.asarray(self.removed, dtype=int)] = False
+        return p.take(keep)
+
+    def __str__(self):
+        return f"run {self.run} of the data set ({len(self.removed)} pt of other runs left out)"
 
 
 @dataclass(kw_only=True)

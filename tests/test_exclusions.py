@@ -212,16 +212,17 @@ def test_group_raises_on_a_data_set_left_out_twice():
     assert sorted(e.get("count", 1) for e in g) == [1, 2]
 
 
-def test_counts_are_read_and_combined_only():
-    """No routing counters: a data set read for another corpus is left to that corpus's build (``scoped``)."""
-    assert exclusions.COUNTS == ("read", "combined")
+def test_counts_are_read_combined_and_split_only():
+    """No routing counters: a data set read for another corpus is left to that corpus's build (``scoped``); ``split``
+    counts the records a data set's runs add (``nn_corpora.flags``)."""
+    assert exclusions.COUNTS == ("read", "combined", "split")
     with pytest.raises(KeyError):
         exclusions.count("x", "y", routed_out=1)
     exclusions.LEDGER.pop(("x", "y"), None)
 
 
 def test_no_routing_counters_anywhere():
-    """read = written + excluded + combined: no routed_* counter in the curation or the documents."""
+    """read + split = written + excluded + combined: no routed_* counter in the curation or the documents."""
     root = Path(__file__).resolve().parents[1]
     for f in ("src/nn_corpora/integral_curate.py", "docs/CHAIN.md", "docs/METHODS.md", "docs/RECORD_SCHEMA.md"):
         assert "routed_" not in (root / f).read_text(), f

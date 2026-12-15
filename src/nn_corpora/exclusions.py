@@ -11,9 +11,10 @@ The builders record each exclusion as they make it (``exclude``, ``exclude_measu
 count what they read and what they merged into another record (``count``); ``serialize.write_sector`` writes a
 sector's entries with its records (``flush``). Per corpus-sector the file states
 
-    read = written + excluded + combined
+    read + split = written + excluded + combined
 
-where ``combined`` counts data sets merged into another record (pointers of one measurement);
+where ``combined`` counts data sets merged into another record (pointers of one measurement) and ``split`` the
+records a data set's runs add beyond the one it was read as (``nn_corpora.flags``);
 ``tests/test_exclusions.py`` checks it against the records on disk. A data set one build reads for another corpus
 (the out-of-domain routing to elm_test) is left to that corpus's build (``scoped``).
 
@@ -31,7 +32,7 @@ from .chain import Chain, Exclude
 
 #: (corpus, sector) -> {"read", "combined", "excluded": [entry, ...]}
 LEDGER: dict[tuple[str, str], dict] = {}
-COUNTS = ("read", "combined")
+COUNTS = ("read", "combined", "split")
 FILENAME = "excluded.json"
 
 
@@ -40,7 +41,7 @@ def _sector(corpus: str, sector: str) -> dict:
 
 
 def count(corpus: str, sector: str, **n: int) -> None:
-    """Add to the counts of a corpus-sector (``read``, ``combined``)."""
+    """Add to the counts of a corpus-sector (``read``, ``combined``, ``split``)."""
     s = _sector(corpus, sector)
     for k, v in n.items():
         if k not in COUNTS:
@@ -106,7 +107,8 @@ def measurement_identity(m, target=None, projectile: str | None = None) -> dict:
     sub = str(getattr(m, "subentry", "") or "")
     energy = getattr(m, "Einc", None)
     pointer = str(getattr(m, "pointer", "") or "").strip()
-    return {"subentry": sub, "entry": sub[:5] or None, "pointer": pointer or None, "target": _target_label(target),
+    return {"subentry": sub, "entry": sub[:5] or None, "pointer": pointer or None, "run": getattr(m, "run", None),
+            "target": _target_label(target),
             "projectile": projectile, "quantity": getattr(m, "quantity", None),
             "energy": None if energy is None else round(float(energy), 10),
             "ex_energy": getattr(m, "Ex", None) if getattr(m, "Ex", None) not in (0, 0.0) else None}
@@ -122,7 +124,8 @@ def exclude_measurement(corpus: str, sector: str, m, reason: str, *, target=None
 
 def payload_identity(p: dict) -> dict:
     sub = str(p.get("EXFORAccessionNumber", ""))
-    return {"subentry": sub, "entry": sub[:5], "target": p.get("target"), "projectile": p.get("projectile"),
+    return {"subentry": sub, "entry": sub[:5], "run": p.get("run"), "target": p.get("target"),
+            "projectile": p.get("projectile"),
             "type": p.get("type"), "energy": p.get("energy"), "ex_energy": p.get("ex_energy")}
 
 
@@ -217,7 +220,7 @@ def flush(corpus: str, sector: str, written: int, data_dir: Path) -> Path:
     if s is None:
         s = {**{k: 0 for k in COUNTS}, "read": int(written), "excluded": []}
     doc = load(corpus, data_dir)
-    order = ("subentry", "entry", "target", "projectile", "quantity", "type", "energy", "ex_energy")
+    order = ("subentry", "entry", "target", "projectile", "quantity", "type", "energy", "ex_energy", "run")
     entries = sorted(group(s["excluded"]), key=lambda e: tuple(str(e.get(k, "")) for k in order) + (
         str(e["chain"][-1].get("reason", "")),))
     section = {"read": s["read"], "written": int(written), "excluded_count": 0,
@@ -232,8 +235,9 @@ def flush(corpus: str, sector: str, written: int, data_dir: Path) -> Path:
 
 
 def balance(section: dict) -> int:
-    """read - (written + excluded + combined): 0 when every data set read is accounted for."""
-    return section["read"] - (section["written"] + n_excluded(section) + section.get("combined", 0))
+    """read + split - (written + excluded + combined): 0 when every data set read is accounted for."""
+    return section["read"] + section.get("split", 0) - (section["written"] + n_excluded(section)
+                                                         + section.get("combined", 0))
 
 
 def chain_of(entry: dict) -> Chain:

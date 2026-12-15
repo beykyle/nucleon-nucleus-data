@@ -46,6 +46,7 @@ Units are homogenised: energies in MeV, angles in CM degrees, cross sections in 
 |---|---|
 | `ex_energy`, `ex_energy_err`, `ex_energy_units` | the final-state excitation energy of a (p,n) record (the IAS) |
 | `pointer` | the EXFOR pointer of a data set that is one of several in its subentry |
+| `run` | ELM family: the run of a data set whose EXFOR flags mark separate runs (`spec/flags.csv`, `nn_corpora.flags`): the flag value as text (`"1"`), or `main` for the points with no run flag. A record is identified by subentry, pointer and run; the runs of a subentry share its normalisation group |
 | `evaluations` | the evaluations that have seen the record (`"elm-evaluation v1"`); an evaluation that changes nothing leaves no step |
 | `curation` | the quality block (below) |
 | `selection` | only what `curation` does not hold: `default_use_e_range_MeV`, `band_e_range_MeV` (σ_tot and σ_R: the band of the system's integral window, lo <= x < hi, where the record has points; they are written and in the default-use range, and a calibration decides how it uses them; docs/METHODS.md, Energy windows), `evaluation_sets`, a used record's `reasons`; omitted when empty |
@@ -109,8 +110,9 @@ Loaders written for v1 need a v1 snapshot (docs/SNAPSHOTS.md).
 
 ## excluded.json
 
-`{"corpus", "sectors": {sector: {"read", "written", "excluded_count", "combined"?, "excluded": [entry]}}}`. An entry holds what is known of the data set when it is left out (`subentry`, `entry`,
-`pointer`, `target`, `projectile`, `quantity`, `type`, `energy`, `ex_energy`, `kinematics`), for the tabulated corpora
+`{"corpus", "sectors": {sector: {"read", "written", "excluded_count", "combined"?, "split"?, "excluded": [entry]}}}`
+(read + split = written + excluded + combined). An entry holds what is known of the data set when it is left out
+(`subentry`, `entry`, `pointer`, `run`, `target`, `projectile`, `quantity`, `type`, `energy`, `ex_energy`, `kinematics`), for the tabulated corpora
 `category` and `spec_row`, and `chain`, ending in an `exclude` step (docs/CHAIN.md). The data sets of one subentry
 left out at many incident energies by one rule are one entry with `energies` (sorted) and `count` in place of `energy`;
 `excluded_count` counts data sets. The file has one entry a line.

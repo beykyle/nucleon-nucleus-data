@@ -1,0 +1,131 @@
+subentry,flag,kind,reason
+10017003,1,run,separate measurement (filter): measurements without filter
+10017003,2,run,separate measurement (filter): In used as a filter
+10017003,3,run,separate measurement (filter): Te used as a filter
+10017003,4,run,separate measurement (filter): Tb used as a filter
+10017003,5,run,separate measurement (filter): Ho used as a filter
+10017003,6,run,separate measurement (filter): Ta used as a filter
+10017003,7,run,separate measurement (filter): Au used as a filter
+10017003,8,run,separate measurement (filter): Ag used as a filter
+10017004,1,run,separate measurement (filter): measurements without filter
+10017004,2,run,separate measurement (filter): In used as a filter
+10017004,3,run,separate measurement (filter): Te used as a filter
+10017004,4,run,separate measurement (filter): Tb used as a filter
+10017004,5,run,separate measurement (filter): Ho used as a filter
+10017004,6,run,separate measurement (filter): Ta used as a filter
+10017004,7,run,separate measurement (filter): Au used as a filter
+10017004,8,run,separate measurement (filter): Ag used as a filter
+10017004,9,run,separate measurement (filter): 239Pu used as a filter
+10277005,1,run,separate measurement: Measurement 1
+10277005,2,run,separate measurement: Measurement 2
+10277005,3,run,separate measurement: Measurement 3
+10277009,1,run,separate measurement: Measurement 1
+10277009,2,run,separate measurement: Measurement 2
+10277009,3,run,separate measurement: Measurement 3
+10415008,1,run,separate sample: Sample ID 6381
+10415008,2,run,separate sample: Sample ID 6121
+10415008,3,run,separate sample: Sample ID 6251
+10415008,4,run,separate sample: Sample ID 6251
+10415009,1,run,separate sample: sample thickness 0.00874 atoms of 16O/b
+10415009,2,run,separate sample: sample thickness 0.01980 atoms of 16O/b
+10415009,3,run,separate sample: sample thickness 0.04152 atoms of 16O/b
+10415011,1,run,separate sample: sample thickness 0.03482 atoms/b
+10415011,2,run,separate sample: sample thickness 0.03482 atoms/b
+10415011,3,run,separate sample: sample thickness 0.03482 atoms/b
+10415011,4,run,separate sample: sample thickness 0.01602 atoms/b
+11256011,1,keep,3 point average of data: averaged off resonance; not a separate measurement
+11256011,2,keep,2 point average of data: averaged off resonance; not a separate measurement
+11256012,1,keep,3 point average: averaged off resonance; not a separate measurement
+12227007,1,run,separate detector: 115 degrees measurement
+12227007,2,run,separate detector: forward direction measurement
+12227010,1,run,separate detector: 115 degrees measurement
+12227010,2,run,separate detector: forward direction measurement
+12278002,1,run,separate sample: thickness 17.4 b/atom
+12278002,2,run,separate sample: thickness 58.1 b/atom
+12278002,3,run,separate sample: thickness 174 b/atom
+12278005,1,run,separate sample: thickness 11.8 b/atom
+12278005,2,run,separate sample: thickness 41.2 b/atom
+12903002,1,keep,"second measurement at this energy: the flag covers the whole distribution at its energy, so there is nothing to split"
+12928069,1,run,separate sample: porous graphite sample
+12944002,1,run,separate measurement: first measurement at this energy
+12944002,2,run,separate measurement: second measurement at this energy
+13194002,1,run,separate measurement: first measurement at this energy
+13194002,2,run,separate measurement: second measurement at this energy
+13582006,1,run,separate measurement: multiple measurements at the same energy
+14689010,1,run,separate measurement: next day measurement
+20220002,1,run,separate setup: from the measurements for the detection efficiency of the neutron detector (120 cm flight path; the main measurement 35 cm)
+20710002,1,keep,"relative yields normalised to forward-angle data of Deconninck et al.: the normalisation source; one flag per energy, so already separate records"
+20710002,2,keep,"relative yields normalised to forward-angle data of Borelli et al.: the normalisation source; one flag per energy, so already separate records"
+20978004,1,keep,cross sections are mean values of several measurements: a single combined value; not split
+22113003,1,run,separate sample: H2O sample
+22113003,2,run,separate sample: BeO sample
+22113003,3,run,separate sample: Al2O3 sample
+22113003,4,run,separate sample: SiO2 sample
+22113015,1,run,separate sample: Si sample
+22113015,2,run,separate sample: SiO2 sample
+22284003,1,run,separate detector: 2 inch by 2 inch detector
+22284003,2,run,separate detector: 10 cm by 30 cm detector
+23434002,1,run,separate setup: T(Ti) neutron source target
+23434002,2,run,separate setup: T(Ti)-Ti neutron source target
+23434003,1,run,separate setup: T(Ti) neutron source target
+23434003,2,run,separate setup: T(Ti)-Ti neutron source target
+41752002,1,keep,"strip number 1: strips of one position-sensitive detector in one exposure, one run; not split"
+41752002,2,keep,"strip number 2: strips of one position-sensitive detector in one exposure, one run; not split"
+41752002,3,keep,"strip number 3: strips of one position-sensitive detector in one exposure, one run; not split"
+41752002,4,keep,"strip number 4: strips of one position-sensitive detector in one exposure, one run; not split"
+41752002,5,keep,"strip number 5: strips of one position-sensitive detector in one exposure, one run; not split"
+41752002,6,keep,"strip number 6: strips of one position-sensitive detector in one exposure, one run; not split"
+41752002,7,keep,"strip number 7: strips of one position-sensitive detector in one exposure, one run; not split"
+41752002,8,keep,"strip number 8: strips of one position-sensitive detector in one exposure, one run; not split"
+41754002,1,run,"separate measurement: figure left panel, sample thickness 0.0878 nucl/b"
+41754002,2,run,"separate measurement: figure middle-left panel full circles, sample thickness 0.0511 nucl/b"
+41754002,3,run,"separate measurement: figure middle-left panel triangles, sample thickness 0.0878 nucl/b"
+41754002,4,run,"separate measurement: figure middle-right panel, sample thickness 0.0878 nucl/b"
+41754002,5,run,"separate measurement: figure right panel full circles, sample thickness 0.0878 nucl/b"
+41754002,6,run,"separate measurement: figure right panel triangles, sample thickness 0.0511 nucl/b"
+C0057002,1,run,separate measurement: a later measurement at IUCF
+C0733002,1,run,separate measurement: second measurement at this energy
+C3001002,1,run,"separate measurement: spectrograph data, energy resolution 38 keV FWHM"
+C3001002,2,run,separate measurement: energy resolution 75 keV FWHM
+C3001003,1,run,"separate measurement: spectrograph data, energy resolution 38 keV FWHM"
+C3001003,2,run,separate measurement: energy resolution 75 keV FWHM
+D0049008,1,keep,"data averaged from two runs: a single combined value, no separate normalisation stated; not split"
+D0049023,2,keep,"data averaged from three runs: a single combined value, no separate normalisation stated; not split"
+D0049024,1,keep,"data averaged from two runs: a single combined value, no separate normalisation stated; not split"
+E0795004,1,keep,data error is smaller than the data point: information only
+E0795005,1,keep,data error is smaller than the data point: information only
+F0202002,1,run,separate detector: surface barrier detector
+F0202002,2,run,separate detector: annular plastic scintillator
+F1013003,1,run,separate detector or series: counter 1
+F1013003,2,run,separate detector or series: counter 2
+F1013003,3,run,separate detector or series: from excitation curves: fixed-angle excitation-function measurements
+F1100002,1,run,separate measurement: first series of the experiment (open dots)
+F1100002,2,run,separate measurement: second series of the experiment (solid dots)
+F1449002,1,run,separate measurement: first series of measurement
+F1449002,2,run,separate measurement: second series of measurement
+O0124002,1,keep,"data from Fig. 1: the source figure; no separate setup or normalisation stated, and the two angle ranges only touch; not split"
+O0124002,2,keep,"data from Fig. 2: the source figure; no separate setup or normalisation stated, and the two angle ranges only touch; not split"
+O0124004,1,keep,"data from Fig. 1: the source figure; no separate setup or normalisation stated, and the two angle ranges only touch; not split"
+O0124004,2,keep,"data from Fig. 2: the source figure; no separate setup or normalisation stated, and the two angle ranges only touch; not split"
+O0210002,1,keep,mean result over an angular range of 8.7 degrees: the angular acceptance of the point; not a separate measurement
+O0210002,2,keep,mean result over an angular range of 5.8 degrees: the angular acceptance of the point; not a separate measurement
+O0210002,3,keep,mean result over an angular range of 11.6 degrees: the angular acceptance of the point; not a separate measurement
+O0287011,1,keep,"the compiler believes this angle must be 69.32 degrees (2.5 degree step), but the author's group states there is no misprint: kept as published"
+O0330002,1,run,separate target: gas target
+O0330002,2,run,separate target: quartz target
+O0492003,1,keep,"oxygen analyser used: one point per energy, part of the same polarisation measurement; not split"
+O0492003,2,keep,"helium analyser used: one point per energy, part of the same polarisation measurement; not split"
+O0492007,1,run,separate setup: oxygen analyser at 115 degrees as the first scatterer
+O0492007,2,run,separate setup: helium analyser at 45 degrees as the first scatterer
+O0492007,3,run,separate setup: helium analyser at 90 degrees
+O0492007,4,run,separate setup: oxygen analyser at 46 degrees
+O0492007,5,run,separate setup: oxygen as the second target after scattering from helium at 45.4 degrees
+O0561006,1,run,separate target: data measured with a CH2 target
+O0741003,1,run,"separate beam setup (scattering foil, and so energy): lead scattering foil enriched to 94 % 208Pb"
+O0741003,2,run,"separate beam setup (scattering foil, and so energy): thorium scattering foil"
+O0741008,1,run,"separate beam setup (scattering foil, and so energy): lead scattering foil enriched to 94 % 208Pb"
+O0741008,2,run,"separate beam setup (scattering foil, and so energy): thorium scattering foil"
+O0741015,1,run,"separate beam setup (scattering foil, and so energy): lead scattering foil enriched to 94 % 208Pb"
+O0741015,2,run,"separate beam setup (scattering foil, and so energy): thorium scattering foil"
+O0741016,1,run,"separate beam setup (scattering foil, and so energy): lead scattering foil enriched to 94 % 208Pb"
+O0741016,2,run,"separate beam setup (scattering foil, and so energy): thorium scattering foil"

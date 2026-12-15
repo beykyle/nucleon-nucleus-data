@@ -13,6 +13,7 @@ Rutherford cross section rather than kept in b/sr.
 
 from __future__ import annotations
 
+import copy
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -20,7 +21,7 @@ import numpy as np
 from exfor_tools import curate as exfor_curate
 from exfor_tools.reaction import Reaction
 
-from . import author_errors, decisions, elm, errors, exclusions, munge, retrieve, serialize, spec, x4text
+from . import author_errors, decisions, elm, errors, exclusions, flags, munge, retrieve, serialize, spec, x4text
 from .chain import Chain, Combine, ErrorSet, Scale, apply_to_measurement, measurement_points, stamp
 
 
@@ -326,8 +327,10 @@ def apply_repairs(data: dict, result: ElmSectorResult) -> None:
 
 def finalize(data: dict, sector: str, projectile: str, result: ElmSectorResult,
              default_norm_err: float = munge.DEFAULT_SYSTEMATIC_NORM_ERR,
-             min_points: int = spec.ELM_MIN_NUM_PTS, corpus: str = "elm") -> None:
-    """Munge and serialize every measurement of one sector of an ELM-family corpus (spec.ELM_CORPORA)."""
+             min_points: int = spec.ELM_MIN_NUM_PTS, corpus: str = "elm", min_distinct_angles: int = 0) -> None:
+    """Munge and serialize every measurement of one sector of an ELM-family corpus (spec.ELM_CORPORA). A measurement
+    whose EXFOR flags mark separate runs (``flags``) becomes one record per run (``split_runs``), once it has passed
+    the minimum-angle rules (``min_points`` points, ``min_distinct_angles`` distinct angles) as a whole."""
     if corpus not in spec.ELM_CORPORA:
         raise ValueError(f"{corpus!r} is not an ELM-family corpus")
     for target, multi in data.items():
@@ -341,11 +344,15 @@ def finalize(data: dict, sector: str, projectile: str, result: ElmSectorResult,
             for entry_id, entry in entries.entries.items():
                 citation = entry.meta.citation() if entry.meta is not None else ""
                 merge_pointer_sets(entry, result)
+                for parent in list(entry.measurements):
+                    entry.measurements.remove(parent)
+                    entry.measurements += split_runs(parent, result, min_points, min_distinct_angles)
                 for measurement in list(entry.measurements):
                     proj = spec.PROJECTILES[projectile]
+                    run = getattr(measurement, "run", None)
                     # ELM stores charged-projectile elastic data as a ratio to Rutherford, as the other corpora here
                     why = (decisions.drop_reason(str(measurement.subentry), corpus)
-                           or munge.convert(measurement, target, proj, min_points=min_points,
+                           or munge.convert(measurement, target, proj, min_points=0 if run else min_points,
                                             channel=channel_kwargs(sector, target, measurement),
                                             ratio=sector == "elastic_diff_xs" and proj[1] > 0,
                                             min_err=elm.MIN_STAT_ERR, default_norm_err=default_norm_err))
@@ -371,6 +378,34 @@ def finalize(data: dict, sector: str, projectile: str, result: ElmSectorResult,
                         result.bibtex[entry_id] = entry.bibtex()
                     except Exception:  # noqa: BLE001 - a missing citation is not fatal
                         result.bibtex[entry_id] = None
+
+
+def split_runs(m, result: ElmSectorResult, min_points: int = spec.ELM_MIN_NUM_PTS,
+               min_distinct_angles: int = 0) -> list:
+    """The measurement's runs (``flags.runs``): a copy per run, its chain the parent's and the run's steps, its
+    ``run`` the run's label, whole repeated rows removed (``flags.duplicates``); [m] when its subentry is not split,
+    it has no FLAG column, or it fails the minimum-angle rules as a whole (``min_points`` points,
+    ``min_distinct_angles`` distinct angles; it is then left out as one data set)."""
+    parts = flags.runs(str(m.subentry), getattr(m, "flag", None))
+    if parts is None or decisions.drop_reason(str(m.subentry), result.corpus) or munge.is_too_sparse(m, min_points) \
+            or len(set(np.round(np.asarray(m.x, dtype=float), 2))) < min_distinct_angles:
+        return [m]
+    out = []
+    for run, steps in parts:
+        part = copy.copy(m)
+        part.chain = Chain(list(m.chain or []))
+        part.notes = list(getattr(m, "notes", None) or [])
+        for step in steps:
+            apply_to_measurement(part, step)
+        dup = flags.duplicates(measurement_points(part))
+        if dup is not None:
+            apply_to_measurement(part, dup)
+        part.run = run
+        out.append(part)
+    exclusions.count(result.corpus, result.sector, split=len(out) - 1)
+    result.repaired.append(f"{m.subentry} at {float(m.Einc):g} MeV: {len(out)} runs ("
+                           + ", ".join(f"{p.run} {p.rows} pt" for p in out) + ")")
+    return out
 
 
 def _failed_subentry(why) -> str | None:

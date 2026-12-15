@@ -17,7 +17,8 @@ Order (one ``IntegralResult`` collects what each step did):
    per-point systematic and normalisation follow. The per-point error is the Read step's reason, the normalisation a
    Norm step; ``error_model`` keeps only the remarks no step or field carries (e.g. a constant component removed into
    the normalisation), and is left out where there are none.
-4. ``average_pointers``: ``decisions.POINTER_AVERAGE``.
+4. ``split_runs``: a set whose EXFOR flags mark separate runs (``nn_corpora.flags``) becomes one set per run;
+   ``average_pointers``: ``decisions.POINTER_AVERAGE``.
 5. ``assign_composition``: the ``composition`` block (design 7.1) from EXFOR SAMPLE / ENR= codes, or natural
    abundances (periodictable: CIAAW abundances, AME2020 masses).
 6. ``to_records``: units b and lab MeV (inverse: the equal-velocity proton energy, with the energy per nucleon kept),
@@ -28,6 +29,7 @@ No value is rescaled. Nothing is dropped without a reason in the result.
 """
 from __future__ import annotations
 
+import copy
 import re
 import sqlite3
 from dataclasses import dataclass, field
@@ -37,7 +39,7 @@ from pathlib import Path
 import numpy as np
 
 from . import decisions as D
-from . import errors, exclusions, serialize, spec, windows, x4text
+from . import errors, exclusions, flags, serialize, spec, windows, x4text
 from . import composition as C
 from .composition import natural_abundances, natural_source
 from .chain import Chain, Combine, Drop, ErrorAdd, ErrorSet, Frame, Norm, Points, Read, Sort, Window
@@ -112,6 +114,8 @@ class IntegralSet:
     ledger: str = ""
     #: the system's row of the window table (nn_corpora.windows.Windows), set by _window
     windows: object = None
+    #: the run of a set whose EXFOR flags mark separate runs (nn_corpora.flags; split_runs), else ""
+    run: str = ""
 
     @property
     def key(self) -> str:
@@ -199,7 +203,8 @@ def target_corpus(result: IntegralResult, nucleus, kinematics: str = "forward") 
 
 def set_identity(s: "IntegralSet") -> dict:
     t = s.file_target or s.nucleus
-    return {"subentry": s.subentry, "entry": s.entry, "pointer": s.pointer or None, "target": _label(t),
+    return {"subentry": s.subentry, "entry": s.entry, "pointer": s.pointer or None, "run": s.run or None,
+            "target": _label(t),
             "projectile": "neutron" if s.sector.startswith("neutron") else "proton", "quantity": ",".join(s.quantity),
             "kinematics": s.kinematics if s.kinematics != "forward" else None}
 
@@ -955,6 +960,33 @@ def _evaluate_errors(s: IntegralSet, parts: list[str]) -> None:
 # ---------------------------------------------------------------------------
 
 
+def split_runs(result: IntegralResult) -> None:
+    """A set whose EXFOR flags mark separate runs (``flags.runs``) becomes one set per run: a copy each, its chain the
+    parent's Read and the run's steps, whole repeated rows removed (``flags.duplicates``). After the Read and its
+    per-point uncertainty (``classify_errors``), before the window (``to_records``: per run)."""
+    out = []
+    for s in result.sets:
+        parts = flags.runs(s.subentry, s.flag)
+        if parts is None:
+            out.append(s)
+            continue
+        for run, steps in parts:
+            part = copy.copy(s)
+            part.chain, part.notes, part.columns = Chain(list(s.chain)), list(s.notes), list(s.columns)
+            for step in steps:
+                part.cut(~np.isin(np.arange(part.n), step.removed), step)
+            dup = flags.duplicates(part.points())
+            if dup is not None:
+                part.cut(~np.isin(np.arange(part.n), dup.removed), dup)
+            part.run = run
+            out.append(part)
+        if result.ledger:
+            exclusions.count(s.ledger, result.ledger_sector, split=len(parts) - 1)
+        result.repaired.append(f"{s.key} ({_label(s.nucleus)}): {len(parts)} runs ("
+                               + ", ".join(f"{p.run} {p.n} pt" for p in out[-len(parts):]) + ")")
+    result.sets = out
+
+
 def average_pointers(result: IntegralResult) -> None:
     groups: dict[str, list[IntegralSet]] = {}
     for s in result.sets:
@@ -1432,6 +1464,8 @@ def _record(s: IntegralSet) -> serialize.Record:
     }
     if s.pointer:
         payload["pointer"] = s.pointer
+    if s.run:
+        payload["run"] = s.run
     if s.flag is not None and s.flag_notes:
         payload["flag_notes"] = {f"{k:g}": v for k, v in s.flag_notes.items()}
     if s.error_model:
@@ -1806,6 +1840,7 @@ def curate_holdout(table=None) -> IntegralResult:
     query_integral("neutron_total", targets, result)
     apply_exclusions(result)
     classify_errors(result)
+    split_runs(result)
     for s in result.sets:
         s.sector = D.HOLDOUT_SECTOR
     assign_composition(result)
@@ -1948,6 +1983,7 @@ def curate_sector(sector: str, targets=None, table=None) -> IntegralResult:
         query_integral(sector, targets, result)
     apply_exclusions(result)
     classify_errors(result)
+    split_runs(result)
     average_pointers(result)
     assign_composition(result)
     to_records(result)

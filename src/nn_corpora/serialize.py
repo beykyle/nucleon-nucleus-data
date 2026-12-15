@@ -130,6 +130,9 @@ def to_record(
     payload["sector"] = sector
     payload["projectile"] = projectile
     payload["target"] = get_exfor_particle_symbol(*target)
+    run = getattr(measurement, "run", None)
+    if run:  # one run of a data set whose EXFOR flags mark separate runs (nn_corpora.flags)
+        payload["run"] = run
     notes = getattr(measurement, "notes", None) or []
     payload["notes"] = list(notes) if isinstance(notes, list) else [notes]
     unresolved = getattr(measurement, "value_frame_unresolved", None)

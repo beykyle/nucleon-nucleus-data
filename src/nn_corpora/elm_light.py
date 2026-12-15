@@ -408,7 +408,8 @@ VALUE_KEYED_DROPS: dict[tuple[str, float, float], str] = {
 }
 
 #: angular records need this many distinct angles (spec.ELM_MIN_NUM_PTS counts points, which repeats can inflate:
-#: C1177003, a 14.02 MeV 12C Ay resonance scan grouped into 21 'angular distributions' of 4-6 angles each)
+#: C1177003, a 14.02 MeV 12C Ay resonance scan grouped into 21 'angular distributions' of 4-6 angles each); a data set
+#: split into runs (nn_corpora.flags) is checked as a whole, before the split (elm_curate.split_runs)
 MIN_DISTINCT_ANGLES = spec.ELM_MIN_NUM_PTS
 
 #: energy (MeV) of each target's first excited state, to judge summed-scattering records whose excitation bound is
@@ -586,7 +587,8 @@ def apply_manual_drops(records, result) -> list:
             why, reg, key = MANUAL_RECORD_DROPS[rec_key], "MANUAL_RECORD_DROPS", str(rec_key)
         elif vkey in VALUE_KEYED_DROPS:
             why, reg, key = VALUE_KEYED_DROPS[vkey], "VALUE_KEYED_DROPS", str(vkey)
-        elif "energy" in r.payload and len(set(np.round(r.payload["data"]["x"], 2))) < MIN_DISTINCT_ANGLES:
+        elif "energy" in r.payload and "run" not in r.payload \
+                and len(set(np.round(r.payload["data"]["x"], 2))) < MIN_DISTINCT_ANGLES:
             why, reg, key = (f"only {len(set(np.round(r.payload['data']['x'], 2)))} distinct angles (fewer than "
                              f"{MIN_DISTINCT_ANGLES})"), "", ""
         elif _reader_key(r) is not None:

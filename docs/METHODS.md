@@ -329,9 +329,10 @@ out) and a chain that ends in an `exclude` step: its stage, its reason, and, whe
 the table (`register`) and `key`. Where the set was read, the chain starts with its `read` and carries the steps applied
 before it was left out. Each sector section states its counts, and
 
-  read = written + excluded + combined,
+  read + split = written + excluded + combined,
 
-where `combined` counts data sets merged into another record; a set is counted in the corpus that writes it.
+where `combined` counts data sets merged into another record and `split` the records a data set's runs add beyond the
+one it was read as (Runs of a data set); a set is counted in the corpus that writes it.
 `tests/test_exclusions.py` checks the balance.
 
 Sets are left out at these stages:
@@ -539,6 +540,30 @@ them and combining by `how`:
   EXFOR's digitisation of a figure), keeping the normalisation.
 
 Merged inputs count as `combined` in `excluded.json`. `combine` has no inverse.
+
+## Runs of a data set
+
+Op: `split` (curate). Code: `nn_corpora.flags`, `spec/flags.csv`; `elm_curate.split_runs`,
+`integral_curate.split_runs`. ELM family only.
+
+EXFOR's FLAG column marks points with a note (the BIB keyword FLAG). `spec/flags.csv` holds one row per (subentry,
+flag value) the curation acts on: kind `run` (the flagged points are a separate run: another series, sample, detector,
+target or beam setup), `drop` (not data; removed before the split) or `keep` (information only: an average, the source
+figure, an angular acceptance), with a reason from the flag note. Separate detectors are separate runs; strips or
+channels of one detector are one run. Only the subentries in the table are touched.
+
+A data set of a subentry with a `run` row becomes one record per run present, each with a `split` step right after
+the parent's read, so each run's chain replays from that read; the points with no run flag form the main run
+(`run` = `main`). A record is identified by subentry, pointer and run. The minimum-angle rules (`ELM_MIN_NUM_PTS`;
+elm_light's distinct angles) apply to the parent before the split: a parent too sparse is left out whole, and a run
+of a parent that passes is kept however few its points. The uncertainty, |A_y| and window rules apply to each run.
+Within a run only whole rows repeated in every column are removed (a `drop` of kind `duplicate`); a repeated angle
+with another value is a repeated measurement and stays. Integral records split the same way: a flag that tracks the
+energy (one per beam setup) gives one excitation function per run.
+
+The runs of one subentry share the subentry's normalisation group (Normalisation groups of angular records; the
+integral sectors' `norm_group`); each run's own normalisation mode is the calibration's. Dossiers draw the runs of one
+subentry as one group (one marker), each run in its own colour.
 
 ## The rotor domain rule
 

@@ -142,6 +142,7 @@ def _integral(sector: str) -> None:
         ic.query_integral(sector, D.query_targets(), result)
     ic.apply_exclusions(result)
     ic.classify_errors(result)
+    ic.split_runs(result)
     ic.average_pointers(result)
     ic.assign_composition(result)
     ic.to_records(result)
