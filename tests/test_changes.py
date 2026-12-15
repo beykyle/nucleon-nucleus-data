@@ -591,3 +591,17 @@ def test_flag_split_keeps_the_points(tmp_path):
     assert not any(k[1] == "10277005" and k[3] for k in got)
     with pytest.raises(KeyError):
         CH.make_keys(base, nw, {CH.FLAG_SPLIT: ["10277005"]})
+
+
+def test_preliminary_data_leave_by_their_key(tmp_path):
+    """Kyle 12-15: a preliminary set (allow file: its subentry) leaves the records and gains an exclusion entry;
+    nothing else about it, and no other set, passes under the category."""
+    base = [_rec("41752002", 14.1), _rec("41752003", 14.1)]
+    new_ex = [{**_excl("41752002", "preliminary data; the final data are not in EXFOR"), "energy": 14.1}]
+    bb, nb = _write(tmp_path / "b", base), _write(tmp_path / "n", base[1:], new_ex)
+    base_b, new_b = CH.load_build(bb / "data"), CH.load_build(nb / "data")
+    got = {(c.kind, c.sub): c for c in CH.compare(base_b, new_b, CH.make_keys(base_b, new_b,
+                                                                            {"preliminary data": ["41752002"]}))}
+    assert got[("record", "41752002")].categories == {"removed": "preliminary data"}
+    assert got[("exclusion", "41752002")].categories == {"excl_added": "preliminary data"}
+    assert ("record", "41752003") not in got

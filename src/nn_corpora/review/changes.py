@@ -17,7 +17,7 @@ set; derived records (``*_direct`` sectors, evaluated corpora) carry the same sy
 their parent's category. What no category allows is *uncategorised*, and ``--check`` fails on it.
 
 Categories, in the order they are tried, and their keys (the plan's gate, section 3). The subentries of flag split
-come from the new build's flag table; the data sets of the next six and the entries of the one after come only
+come from the new build's flag table; the data sets of the next seven and the entries of the one after come only
 from the allow file (``--allow``, JSON ``{category: [key, ...]}``: the
 gate's exact lists; nothing is derived from the data); the systems of window band and window from the two builds'
 window tables:
@@ -30,6 +30,8 @@ flag split                 the subentries the new build's flag table       recor
                                                                            the same points, written as runs
                                                                            (``SplitCheck``)
 FLAG                       subentries with a FLAG column                   flag, chain
+preliminary data           the preliminary sets left out                   records removed, exclusions added
+                           (``decisions.PRELIMINARY``)
 finite-error exclusion     the broadcast sets left out for no finite       records and exclusions added / removed /
                            uncertainty                                     changed, chain
 new data                   10685003#1; 13532002, 10342004, 10449003;       records added, exclusions removed / changed
@@ -393,6 +395,7 @@ _RECORDS = {"added", "removed", "excl_added", "excl_removed", "excl_changed"}
 CATEGORIES: dict[str, set[str]] = {
     "flag split": {"added", "removed", "excl_added", "excl_removed"},
     "FLAG": {"flag", "chain"},
+    "preliminary data": {"removed", "excl_added"},
     "finite-error exclusion": {"chain"} | _RECORDS,
     "new data": {"added", "excl_removed", "excl_changed", "chain"},
     "stable sort": {"order", "chain"},
@@ -407,7 +410,7 @@ CATEGORIES: dict[str, set[str]] = {
 UNCATEGORISED = "uncategorised"
 FLAG_SPLIT = "flag split"
 #: the categories keyed by data set (their keys come only from the allow file); the others are keyed by system
-SUBENTRY_CATEGORIES = ("FLAG", "finite-error exclusion", "new data", "stable sort", "error column", "S7 restore")
+SUBENTRY_CATEGORIES = ("FLAG", "preliminary data", "finite-error exclusion", "new data", "stable sort", "error column", "S7 restore")
 #: the categories keyed by EXFOR entry (keys from the allow file only)
 ENTRY_CATEGORIES = ("newly readable (v1.4)",)
 NEWLY_READABLE = "newly readable (v1.4)"
