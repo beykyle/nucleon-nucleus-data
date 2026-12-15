@@ -311,6 +311,7 @@ def differential_figures(stem: str, obs: str, projectile: str, records: list[dic
             marks = slot_markers(s.records)
             several = _energies_of_a_subentry(s.records)
             elabels = energy_labels(s.records)
+            nlab = 0                                  # range labels of the slot so far: stacked upwards
             nb = 0
             band_y = []
             for k, r in enumerate(s.records):
@@ -325,7 +326,8 @@ def differential_figures(stem: str, obs: str, projectile: str, records: list[dic
                 if id(r) in elabels and x.size:       # one subentry at several energies: named (or its range)
                     rng = elabels[id(r)].endswith("energies)")     # a range: above the first point, clear of
                     i = int(np.argmin(x) if rng else np.argmax(x))  # the slot label at the right end
-                    xyt = (-4, 9) if rng else (3, 3 + 6 * (several.get(id(r), 0) % 2))
+                    xyt = (-4, 9 + 8 * nlab) if rng else (3, 3 + 6 * (several.get(id(r), 0) % 2))
+                    nlab += bool(rng)
                     ax.annotate(elabels[id(r)], (x[i], yy[i]), xytext=xyt,
                                 textcoords="offset points", fontsize=6, color=col, zorder=40)
                 if B.angular_band(r) and not is_open(r) and x.size:
