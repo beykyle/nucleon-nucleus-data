@@ -4,7 +4,7 @@ import json
 import pytest
 
 from nn_corpora import composition as C
-from nn_corpora.review import dossier, odd_a
+from nn_corpora.review import odd_a
 
 
 def _rec(target, E, status="use", natural=False, comp=None, proj="proton", x=(10.0, 20.0)):
@@ -43,9 +43,4 @@ def test_odd_a_rows_after_the_one_percent_cut(tmp_path):
     assert rs[("elm", "Al_27", "proton_reaction")].odd == {27: 1.0}
     order = [r.stem for r in odd_a.rows(tmp_path)]
     assert order[0] == "Al_27"
-    md = odd_a.markdown(odd_a.rows(tmp_path), "mock")
-    assert md.count("| look at |") == 1 and "elastic_diff_xs**" in md
-
-
-def test_the_dossier_has_the_odd_a_section():
-    assert any("S.odd_a()" in c.source for c in dossier.notebook("elm", "Ca_0").cells)
+    assert [r.total >= odd_a.LOOK_AT for r in odd_a.rows(tmp_path)].count(True) == 1

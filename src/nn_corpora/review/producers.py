@@ -8,7 +8,7 @@ windows             each system's rows of ``spec/windows.csv`` (look where a win
                     makes an edge borderline), with the evidence anchor and figure         ``window_figures`` (a dir)
 odd_a               the odd-A fraction of natural and composite samples (``odd_a``):       the build
                     per system and sector, and per record in an isotope's file
-norm_groups         angular subentries sharing a normalisation group                       the build
+norm_groups         an entry's angular subentries in separate groups by reference          the build, EXFOR BIB
 flags               the EXFOR FLAG rows of ``spec/flags.csv`` and the records' FLAG notes  the build
 flag_census         census categories (unclear, drop) the flag table does not settle       ``census`` (JSON)
 preliminary         EXFOR STATUS (PRELM) and BIB mentions of preliminary data              the EXFOR database
@@ -118,35 +118,38 @@ def odd_a(ctx: Context):
 
 @producer("norm_groups")
 def norm_groups(ctx: Context):
+    """An EXFOR entry whose angular subentries in use (one observable kind) fall into more than one normalisation
+    group because their references differ: look (the same experiment cited twice would share a normalisation;
+    ``decisions.ANGULAR_NORM_GROUP`` overrides). A shared group is the rule applied: the dossier's table shows it."""
+    from .. import norm_groups as NG
+
     for corpus, stem in ctx.covered():
-        recs = ctx.records(corpus, stem)
-        members: dict = defaultdict(set)
-        comps: dict = {}
+        by: dict = defaultdict(lambda: defaultdict(set))            # (entry, kind) -> group -> subentries
+        proj: dict = {}
         for sec in ANGULAR:
-            for r in recs.get(sec, []):
-                g = r.get("norm_group")
-                if not g:
+            for r in ctx.records(corpus, stem).get(sec, []):
+                if R.status(r) != "use" or not r.get("norm_group"):
                     continue
-                members[g].add(str(r["EXFORAccessionNumber"]))
-                comps.setdefault((g, str(r["EXFORAccessionNumber"])), (r.get("normalization_components") or [],
-                                                                       _proj(r)))
-        for g, subs in members.items():
-            if len(subs) < 2:
+                sub = str(r["EXFORAccessionNumber"])[:8]
+                by[(sub[:5], NG.kind(sec))][r["norm_group"]].add(sub)
+                proj.setdefault((sub[:5], NG.kind(sec)), _proj(r))
+        for (entry, kind), groups in sorted(by.items()):
+            if len(groups) < 2:
                 continue
-            cs0, proj0 = comps[(g, min(subs))]
+            subs = sorted(s for g in groups.values() for s in g)
+            try:
+                refs = {s: NG.reference(entry, s) for s in subs}
+            except FileNotFoundError:
+                continue
+            if len(set(refs.values())) < 2:
+                continue
+            what = "cross sections" if kind == "xs" else "analysing powers"
             yield Item(corpus, stem, "normalisation group", "look",
-                       f"normalisation group {g} shared by {len(subs)} subentries",
-                       f"Members: {', '.join(sorted(subs))}. " + (cs0[0].get("reason", "") if cs0 else ""),
-                       projectile=proj0)
-            for sub in sorted(subs):
-                cs, proj = comps[(g, sub)]
-                amp = " ⊕ ".join(f"{c.get('group')} {100 * float(c.get('fraction') or 0):.3g} %" for c in cs)
-                others = sorted(subs - {sub})
-                yield Item(corpus, stem, "normalisation group", "info",
-                           f"shares normalisation group {g} with {len(others)} other subentr"
-                           f"{'y' if len(others) == 1 else 'ies'}",
-                           f"Members: {', '.join(sorted(subs))}. This subentry's components: {amp}. "
-                           + (cs[0].get("reason", "") if cs else ""), subentry=sub[:8], projectile=proj)
+                       f"entry {entry} ({what}): {len(subs)} subentries in {len(groups)} normalisation groups, "
+                       "references differ",
+                       " | ".join(f"{s}: {refs[s] or 'no REFERENCE'}" for s in subs)
+                       + ". One group per reference (docs/METHODS.md); the same experiment cited twice would share one.",
+                       projectile=proj[(entry, kind)], evidence="EXFOR BIB REFERENCE")
 
 
 # --------------------------------------------------------------------------------------------------------------------

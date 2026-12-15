@@ -155,10 +155,22 @@ def test_odd_a_producer(build):
     assert nat and not nat[0].subentry and nat[0].level == "look"          # natPb: 207Pb 22.1 %
 
 
-def test_norm_groups_producer(build):
+def test_norm_groups_producer(build, monkeypatch):
+    """An entry split into groups by its references is a look; a shared group (the rule applied) is no item."""
+    from nn_corpora import x4text
+
+    path = build / "data/elm/elastic_diff_xs/Pb_208.json"
+    recs = json.loads(path.read_text())
+    recs.append(_rec("E0001004", E=14.0, norm_group="E0001004"))
+    path.write_text(json.dumps(recs))
+    bib = {"E0001": {"E0001001": ("BIB", "REFERENCE  (J,PR,1,1,1970)", "ENDBIB"), "E0001002": (), "E0001003": (),
+                     "E0001004": ("BIB", "REFERENCE  (J,NP,2,2,1971)", "ENDBIB")}}
+    monkeypatch.setattr(x4text, "subentries", lambda e: bib.get(e) or (_ for _ in ()).throw(FileNotFoundError(e)))
     got = I.collect(I.Context(build), ["norm_groups"])
-    assert sorted((it.subentry, it.level) for it in got) == [("", "look"), ("E0001002", "info"), ("E0001003", "info")]
-    assert all("E0001/xs/Pb-208" in it.title for it in got)
+    assert [(it.system, it.level) for it in got] == [("Pb_208", "look")]
+    assert "E0001004: (J,NP,2,2,1971)" in got[0].text and "E0001002: (J,PR,1,1,1970)" in got[0].text
+    bib["E0001"]["E0001004"] = ()
+    assert I.collect(I.Context(build), ["norm_groups"]) == []
 
 
 def test_flags_producers(build, tmp_path):
@@ -323,3 +335,25 @@ def test_a_crowded_target_colours_each_figure_with_distinct_colours():
     assert fig.of(page[-1]) == fig.of(recs[25])                       # one normalisation group, one colour
     small = R.Palette({"elastic_diff_xs": recs[:5]})
     assert not small.crowded(recs[:5]) and small.for_figure(recs[2:4]) is small
+
+
+def test_dossier_names_the_window_rows_of_natural_samples(build):
+    """A figure with natural-sample records names the element's _0 row as well (the dossier's W_ang line)."""
+    ctx = I.Context(build, [("elm", "Pb_208")])
+    D = PG.Dossier(ctx, "elm", "Pb_208", [], build / "review", compute_kd=False)
+    assert [w.label for w in D._window_rows([{}], "n")] == ["208Pb(n)"]
+    assert [w.label for w in D._window_rows([{"natural_target": True}], "n")] == ["208Pb(n)", "natPb(n)"]
+    assert P.w_ang_label(D._window_rows([{"natural_target": True}], "n")).endswith("(natPb(n) row)")
+
+
+def test_row_facts_list_the_data_in_window_bands():
+    """No status 'check': an angular record carries a band mark, an integral record its band ranges (status use)."""
+    ang = _rec("Z9999005", E=4.0)
+    ang["curation"]["window_band"] = {"window": "ang", "range_MeV": [2.56, 5.12], "reason": "between the edges",
+                                      "evidence": "structure fades"}
+    assert "in a window band: between the edges" in PG.record_facts(ang)
+    tot = _rec("Z9999004", "neutron_total", None)
+    tot["data"]["x"] = [1.0, 3.0, 4.0, 6.0]
+    tot["data"]["y"] = tot["data"]["y_err"] = [1.0] * 4
+    tot["selection"] = {"band_e_range_MeV": [[2.56, 5.12]]}
+    assert "2 points in the window band 2.56–5.12 MeV" in PG.record_facts(tot)

@@ -5,8 +5,7 @@ For every record measured on such a sample this module computes the odd-A atom f
 (``composition.weights`` with ``decisions.CALIBRATION_MIN_FRACTION`` and the remainder filled in natural proportions),
 and tabulates it per (corpus, system, projectile, sector): the odd-A isotopes, the records and points in use, the
 energy range, and how sensitive the sector's observable is to the target spin.
-
-    python scripts/odd_a_review.py [--data DIR] OUT.md
+The ``odd_a`` review-item producer (``nn_corpora.review.producers``) reads ``rows``.
 """
 from __future__ import annotations
 
@@ -126,39 +125,3 @@ def rows(data: Path = R.DATA, corpora=CORPORA) -> list[Row]:
 def _fmt_odd(r: Row) -> str:
     return ", ".join(f"{a}{r.stem.split('_')[0]} {f:.2%}"
                      for a, f in sorted(r.odd.items(), key=lambda t: -t[1])) or "none"
-
-
-def table(rs: list[Row]) -> list[str]:
-    lines = ["| mark | corpus | system | proj | sector | odd-A isotopes (weight) | odd-A total | records in use / all | "
-             "points in use | E range in use (MeV) |", "|---|---|---|---|---|---|---:|---:|---:|---|"]
-    for r in rs:
-        tot = f"{r.total:.2%}" + (f" (records: {min(r.totals):.2%}-{max(r.totals):.2%})" if len(r.totals) > 1 else "")
-        rng = f"{r.emin:.3g}-{r.emax:.3g}" if r.emin is not None else "-"
-        lines.append(f"| {'look at' if r.total >= LOOK_AT else ''} | {r.corpus} | {R.stem_plain(r.stem)} | "
-                     f"{r.projectile} | {r.sector} | {_fmt_odd(r)} | {tot} | {r.in_use} / {r.records} | {r.points} | "
-                     f"{rng} |")
-    return lines
-
-
-def markdown(rs: list[Row], data_label: str) -> str:
-    look = [r for r in rs if r.total >= LOOK_AT]
-    secs = sorted({r.sector for r in rs})
-    return "\n".join([
-        "# Odd-A composition of the natural and composite targets (review list)", "",
-        f"Data: {data_label}. For Kyle's per-system review; nothing here is written into the records.", "",
-        "ELM models each target as a spin-zero nucleus. A natural or composite sample also holds odd-A isotopes "
-        "(target spin > 0). For every record measured on such a sample, the odd-A atom fraction is computed from the "
-        f"calibration's weights: isotopes below {D.CALIBRATION_MIN_FRACTION:.0%} atom fraction left out, the rest "
-        "scaled to 1, a partial listing filled in natural proportions. Records measured on one isotope are not "
-        "listed; an odd-A element that is one isotope in nature (27Al, 59Co, ...) is listed with weight 1.", "",
-        f"One row per (corpus, system, projectile, sector), sorted by odd-A fraction; rows at {LOOK_AT:.0%} or more "
-        f"are marked 'look at' ({len(look)} of {len(rs)}). Corpora: {', '.join(CORPORA)}; the `*_direct` and "
-        "evaluated copies carry their parent's composition and are not listed. Isotope weights are the largest "
-        "among the row's records; where records differ (enriched samples), the odd-A total gives the range.", "",
-        "## Sensitivity to target spin, by sector", "",
-        *[f"- **{s}**: {SENSITIVITY.get(s, 'not assessed')}" for s in secs], "",
-        "## Rows", "", *table(rs), ""])
-
-
-def system_rows(corpus: str, stem: str, data: Path = R.DATA) -> list[Row]:
-    return [r for r in rows(data, (corpus,)) if r.stem == stem]

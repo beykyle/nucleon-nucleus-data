@@ -249,16 +249,12 @@ def test_smoke_real_figures(tmp_path, talys_tree):
     fig = P.integral_figure("Ca_40", "neutron_total", recs["neutron_total"], pal, "elm", kd=False)
     fig.savefig(tmp_path / "int.png", dpi=40)
     plt.close(fig)
-    by = {s: R.system_records("elm", s, DATA).get("proton_reaction", []) for s in ("Ca_40", "Pb_208")}
-    fig = P.sector_overview("elm", "proton_reaction", by, kd=False)
-    fig.savefig(tmp_path / "ov.png", dpi=40)
-    plt.close(fig)
     r = max(recs["neutron_total"], key=lambda r: len(r["data"]["x"]))
     assert P.excluded_ranges(r)
     fig = P.sigma_tot_figure(r, "Ca_40", pal.of(r), None, "elm", compute=False)
     fig.savefig(tmp_path / "avg.png", dpi=40)
     plt.close(fig)
-    assert len(list(tmp_path.glob("*.png"))) == 6
+    assert len(list(tmp_path.glob("*.png"))) == 5
 
 
 def test_tooling_does_not_write_data():
@@ -410,46 +406,6 @@ def test_sigma_tot_figure_draws_the_windows(talys_tree, windows_csv, monkeypatch
     plt.close(fig)
 
 
-def test_dossier_windows_bands_and_traces(windows_csv):
-    from nn_corpora.review import dossier as D
-
-    S = D.System("elm", "Ca_40", DATA, compute_kd=False, windows=windows_csv)
-    assert set(S.windows) == {"n", "p"}
-    wt = S.window_table()
-    assert list(wt.projectile) == ["n", "p"] and wt.loc[0, "W_int"] == "floor-2.56"
-    assert {"sector", "subentry", "what", "points"} <= set(S.window_band().columns) or S.window_band().empty
-    recs = S.trace_records()
-    assert recs and all(any(s.stage == "curate" for s in C.chain_of(r)) for _, r in recs)
-    assert not any(sec.endswith("_direct") for sec, _ in recs)
-    cells = "".join(c.source for c in D.notebook("elm", "Ca_40").cells)
-    assert "S.windows_section()" in cells and "changed" not in cells
-
-
-def test_dossier_lists_the_data_in_window_bands(tmp_path, windows_csv):
-    """No status 'check': angular records carry a band mark, integral records their band ranges (status use)."""
-    from nn_corpora.review import dossier as D
-
-    plain = _sigtot(np.linspace(1.0, 8.0, 50))
-    used = _sigtot(np.linspace(1.0, 8.0, 50))
-    used["EXFORAccessionNumber"] = "Z9999004"
-    used["selection"] = {"band_e_range_MeV": [2.56, 5.12]}
-    ang = {**_sigtot([30.0, 60.0]), "EXFORAccessionNumber": "Z9999005", "sector": "elastic_diff_xs", "energy": 4.0,
-           "type": "DA"}
-    ang["curation"]["window_band"] = {"window": "ang", "range_MeV": [2.56, 5.12], "reason": "between the edges",
-                                      "evidence": "structure fades"}
-    for sec, recs in (("neutron_total", [plain, used]), ("elastic_diff_xs", [ang])):
-        d = tmp_path / "elm" / sec
-        d.mkdir(parents=True)
-        (d / "Ar_40.json").write_text(json.dumps(recs))
-    wb = D.System("elm", "Ar_40", tmp_path, compute_kd=False, windows=windows_csv).window_band()
-    assert sorted(wb.subentry) == ["Z9999004", "Z9999005"] and set(wb.status) == {"use"}
-    wb = wb.set_index("subentry")
-    assert wb.loc["Z9999005", "what"] == "record (angular)" and wb.loc["Z9999005", "points"] == 2
-    assert wb.loc["Z9999005", "band"] == "between the edges"
-    assert wb.loc["Z9999004", "what"] == "points in 2.56-5.12 MeV" and wb.loc["Z9999004", "points"] == int(
-        ((np.asarray(used["data"]["x"]) >= 2.56) & (np.asarray(used["data"]["x"]) < 5.12)).sum())
-
-
 def test_band_data_have_their_own_marker():
     """Angular records in a window band: half-filled; used: filled; excluded: open."""
     rec = _sigtot([1.0, 2.0])
@@ -474,28 +430,6 @@ def test_trace_cites_only_existing_modules():
 
     for m in T._MODULES:
         importlib.import_module(f"nn_corpora.{m}")
-
-
-def test_angular_figures_and_headings_name_the_rows_they_use(windows_csv):
-    """A differential figure names W_ang in its title; a group with natural-sample records names the element's
-    _0 row as well."""
-    from nn_corpora import windows as W
-    from nn_corpora.review import dossier as D
-
-    S = D.System("elm", "Ca_40", DATA, compute_kd=False, windows=windows_csv)
-    rec = {"natural_target": True}
-    rows = S.rows_of([rec], "n")
-    assert [w.label for w in rows] == ["40Ca(n)"]          # the fixture has no Ca_0 row
-    S.table[("elm", "Ca_0", "n")] = W.Windows(**{**S.windows["n"].__dict__, "target": "Ca_0"})
-    rows = S.rows_of([rec], "n")
-    assert [w.label for w in rows] == ["40Ca(n)", "natCa(n)"]
-    assert P.w_ang_label(rows) == "W_ang (angular data not used): floor-5.12 MeV (40Ca(n) row); floor-5.12 MeV (natCa(n) row)"
-    recs = R.system_records("elm", "Ca_40", DATA)
-    g = P.differential_groups(recs)
-    key = next(iter(g))
-    fig, _ = next(P.differential_figures("Ca_40", *key, g[key], R.Palette(recs), "elm", kd=False, rows=rows))
-    assert "W_ang (angular data not used): floor-5.12 MeV (40Ca(n) row)" in fig.axes[0].get_title()
-    plt.close(fig)
 
 
 def test_review_texts_name_what_exists():

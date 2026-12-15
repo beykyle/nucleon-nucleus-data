@@ -4,7 +4,6 @@
   (sets within ``SLOT_MEV`` of the slot's lowest energy share one), at most ``SLOTS_PER_FIGURE`` a figure, the lowest
   energy on top, offset by decades (cross sections) or additively (ratio, A_y); KD03 behind each slot at its energy.
 - ``integral_figure``: sigma_tot(n) or sigma_R(p) of one target, every set on one wide log-energy axis, KD03 behind.
-- ``sector_overview``: every target of a sector, one small panel each.
 - ``sigma_tot_figure``: one sigma_tot set: its points in grey, the excluded ranges shaded with their reasons, and the
   I(E) = max(0.05E, 5D) averages (``nn_corpora.averaging``) with experimental and fluctuation-envelope errors.
   The averaging convention is ``AVERAGING_NOTE``.
@@ -373,59 +372,6 @@ def integral_figure(stem: str, sector: str, records: list[dict], palette: Palett
     fig.tight_layout()
     return fig
 
-
-def sector_overview(corpus: str, sector: str, by_stem: dict[str, list[dict]], kd: bool = True,
-                    compute_kd: bool = False):
-    """Every target of a sector, one panel each (sets coloured by each target's own palette)."""
-    import matplotlib.pyplot as plt
-
-    from .common import stem_order
-
-    stems = sorted(by_stem, key=stem_order)
-    n = len(stems)
-    nc = min(6, n)
-    nr = -(-n // nc)
-    fig, axs = plt.subplots(nr, nc, figsize=(4.2 * nc, 3.3 * nr), squeeze=False)
-    proj = "neutron" if sector == "neutron_total" else "proton"
-    for ax, stem in zip(axs.ravel(), stems):
-        recs = by_stem[stem]
-        pal = Palette({sector: recs})
-        lo, hi = np.inf, 0
-        for r in recs:
-            x, y, e = arrays(r)
-            if x.size == 0:
-                continue
-            lo, hi = min(lo, x.min()), max(hi, x.max())
-            ax.errorbar(x, y, e, ls="none", ms=1.5 if x.size > 50 else 4, lw=0.3 if x.size > 50 else 0.8, zorder=3,
-                        **_marker_kw(r, pal.of(r), "o"))
-        if kd and np.isfinite(lo):
-            k = kd_integral(stem, proj, compute_kd)
-            if k is not None:
-                E, s = k
-                m = (E >= max(lo, 1e-3) / 1.5) & (E <= hi * 1.5)
-                ax.plot(E[m], s[m], **KD_STYLE)
-        if np.isfinite(lo) and lo > 0 and hi / lo > 3:
-            ax.set_xscale("log")
-        ax.set_title(f"{stem_label(stem)} ({len(recs)} set{'s' if len(recs) != 1 else ''})", fontsize=9)
-        ax.tick_params(labelsize=7)
-        ax.grid(alpha=0.2, which="both")
-    for ax in axs.ravel()[n:]:
-        ax.set_visible(False)
-    for ax in axs[-1]:
-        ax.set_xlabel("lab energy (MeV)", fontsize=8)
-    for ax in axs[:, 0]:
-        ax.set_ylabel(r"$\sigma$ (b)", fontsize=8)
-    q = "σ_tot(n)" if proj == "neutron" else "σ_R(p)"
-    fig.suptitle(f"{corpus} {sector}: {q}, every target (grey: KD03; open: excluded / out of domain; half-filled: "
-                 "in a window band)",
-                 fontsize=12)
-    fig.tight_layout(rect=(0, 0, 1, 1 - 0.35 / fig.get_size_inches()[1]))
-    return fig
-
-
-# --------------------------------------------------------------------------------------------------------------------
-# sigma_tot per subentry: excluded ranges and the energy averages
-# --------------------------------------------------------------------------------------------------------------------
 
 def excluded_ranges(rec: dict) -> list[tuple[float | None, float | None, str]]:
     """(lo, hi, reason) of the energy ranges the record itself leaves out (None: open end): its chain's window trims,
