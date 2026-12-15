@@ -57,6 +57,7 @@ elm,Zr_92,n,floor-0.64,floor-0.64,0.32-0.64,,,data,evidence/windows.md#n-zr,no e
 elm,Zr_92,p,,,,,,model,evidence/windows.md#p-heavy,heavy target: compound elastic below 10 % above 5 MeV and no resolved structure
 elm,Zr_94,n,floor-0.64,floor-0.0894,,,,data,evidence/windows.md#n-zr,natural-Zr sigma_tot window for angular data; averages from the top of the evaluated resolved-resonance range
 elm,Zr_94,p,,,,,,model,evidence/windows.md#p-heavy,heavy target: compound elastic below 10 % above 5 MeV and no resolved structure
+elm,Zr_96,n,floor-0.64,floor-0.64,,,,data,evidence/windows.md#n-zr,provisional (as 92Zr and natZr): sigma_tot data newly readable since the window table; to be checked by the window method
 elm,Zr_96,p,,,,,,model,evidence/windows.md#p-heavy,heavy target: compound elastic below 10 % above 5 MeV and no resolved structure
 elm_light,Ar_0,n,floor-5.12,floor-2.56,2.56-5.12,1.28-2.56,,data,evidence/windows.md#n-ar,sigma_tot fluctuates above 5 % below 2.56 MeV at 1 % resolution and below 1.28 MeV at the averaging width; marginally above those edges
 elm_light,Ar_0,p,floor-10.24,floor-10.24,,,,default,evidence/windows.md#p-light-default,light target without fine-grid proton data: compound structure assumed below 10.24 MeV
