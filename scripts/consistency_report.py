@@ -32,6 +32,7 @@ def main(argv=None) -> int:
     ap.add_argument("--all", action="store_true", help="every corpus and integral sector")
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--no-compute", action="store_true", help="KD03 and D(E) from the cache only")
+    ap.add_argument("--no-keep", action="store_true", help="skip the keep-list analysis")
     a = ap.parse_args(argv)
     if not a.all and not (a.corpus and a.sector):
         ap.error("give --corpus and --sector, or --all")
@@ -43,7 +44,7 @@ def main(argv=None) -> int:
             print(f"{corpus}/{sector}: no data, skipped")
             continue
         t = time.time()
-        A = CS.analyse(a.build / "data", corpus, sector, compute=not a.no_compute)
+        A = CS.analyse(a.build / "data", corpus, sector, compute=not a.no_compute, keep=not a.no_keep)
         page = SR.write(A, a.out)
         print(f"{corpus}/{sector}: {len(A.sets)} sets, {A.fit.nobs} averages in the fit, σ_ν = {A.fit.sig_nu:.4f}; "
               f"{time.time() - t:.0f} s -> {page}", flush=True)
