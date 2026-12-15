@@ -105,6 +105,19 @@ def test_spsdd_rule_drops_each_known_case(sub):
         assert not x4text.superseded(by)[0]
 
 
+@pytest.mark.skipif(not os.environ.get("X43I_DATAPATH"), reason="needs the EXFOR database (X43I_DATAPATH)")
+def test_every_in_use_set_with_status_prelm_is_registered():
+    """A set EXFOR codes STATUS (PRELM) is in decisions.PRELIMINARY (excluded, or registered with its final data) once
+    it is in use: new preliminary sets are not missed."""
+    assert x4text.prelm_in(["(PRELM) Preliminary data"]) and not x4text.prelm_in(["(TABLE) Table 2"])
+    assert x4text.preliminary("10342002")                  # STATUS (PRELM) in the entry's 001
+    in_use = sorted({str(r["EXFORAccessionNumber"])[:8] for _, _, r in records()
+                     if (r.get("curation") or {}).get("status", "use") == "use"})
+    assert in_use
+    missing = [s for s in in_use if x4text.preliminary(s) and s not in D.PRELIMINARY]
+    assert not missing, f"STATUS (PRELM) in use but not in decisions.PRELIMINARY: {missing}"
+
+
 # -- written data --------------------------------------------------------------------------------------------------------
 
 def records(corpora=spec.ELM_CORPORA):

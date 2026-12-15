@@ -125,3 +125,23 @@ def superseded(subentry: str) -> tuple[bool, str | None]:
         if hit[0]:
             return hit
     return False, None
+
+
+#: EXFOR STATUS code for preliminary data: ``(PRELM)`` (LEXFOR, STATUS)
+_PRELM = re.compile(r"\(PRELM\b")
+
+
+def prelm_in(status_lines) -> bool:
+    """Whether the lines of a STATUS keyword carry the code ``(PRELM)``."""
+    return bool(_PRELM.search(" ".join(status_lines)))
+
+
+def preliminary(subentry: str) -> bool:
+    """Whether EXFOR codes ``subentry`` as preliminary data: STATUS (PRELM) in its own BIB or the entry's common
+    subentry 001. An entry missing from the database reads as not preliminary."""
+    entry = subentry[:5]
+    try:
+        subs = subentries(entry)
+    except FileNotFoundError:
+        return False
+    return any(prelm_in(bib_lines(subs.get(sub, ())).get("STATUS", [])) for sub in (subentry[:8], f"{entry}001"))
