@@ -1,5 +1,6 @@
-"""The KD03 overlay (nn_corpora.review.kd03) equals elm_predict's KD03 at shared points (review environment only:
-jitr and rxmc at elm_predict's pins, scripts/review_env.sh; skipped elsewhere)."""
+"""The KD03 overlay (nn_corpora.review.kd03, jitr alone) equals elm_predict's KD03 (rxmc on jitr) at shared points
+(review environment: jitr at elm_predict's pin, scripts/review_env.sh; the comparison with elm_predict needs its
+environment and ELM_PREDICT_DIR, skipped elsewhere)."""
 from __future__ import annotations
 
 import os
@@ -9,20 +10,43 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-pytest.importorskip("rxmc")
-pytest.importorskip("jitr")
-
 from nn_corpora.review import kd03  # noqa: E402
+
+
+def test_kd03_needs_jitr_only():
+    src = Path(kd03.__file__).read_text()
+    assert "import rxmc" not in src and "from rxmc" not in src
+    assert not any("rxmc" in line for line in (Path(__file__).resolve().parents[1] / "pyproject.toml").read_text()
+                   .splitlines() if not line.lstrip().startswith("#"))
+
+
+jitr = pytest.importorskip("jitr")
 
 #: the elm repository's calibrations/elm_predict and calibrations/diagnostics_s4/averaging (skipped when unset)
 ELM_PREDICT = Path(os.environ.get("ELM_PREDICT_DIR", "/nonexistent"))
 DIAG_KD = Path(os.environ.get("NN_AVERAGING_DIAG", "/nonexistent")) / "out" / "kd03_fine.npz"
 
 
+def test_sigma_r_does_not_depend_on_what_was_computed_before():
+    """sigma_R in one process equals sigma_R computed first, after angular curves and sigma_tot (relative 1e-10 where
+    sigma_R is above 1e-6 b; below that, deep under the Coulomb barrier, sigma_R is round-off of 1 - |S|^2)."""
+    E = np.array([1.6, 5.0, 12.0, 30.0, 62.6, 150.0])
+    first = kd03.compute_integral("reaction", "p", 208, 82, E)
+    kd03.compute_angular("ratio", "p", 208, 82, 21.0, kd03.THETA)
+    kd03.compute_angular("dsdo", "n", 12, 6, 14.1, kd03.THETA)
+    kd03.compute_integral("total", "n", 208, 82, np.array([0.85, 7.0, 60.0]))
+    after = kd03.compute_integral("reaction", "p", 208, 82, E)
+    big = first > 1e-6
+    assert big.sum() >= 4
+    np.testing.assert_allclose(after[big], first[big], rtol=1e-10)
+    np.testing.assert_allclose(after, first, rtol=0, atol=1e-12)
+
+
 @pytest.fixture(scope="module")
 def ep():
     if not (ELM_PREDICT / "elm_predict" / "observables.py").exists():
         pytest.skip("elm_predict not available")
+    pytest.importorskip("rxmc")
     sys.path.insert(0, str(ELM_PREDICT))
     from elm_predict import observables as O  # noqa: E402
 

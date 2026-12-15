@@ -111,14 +111,14 @@ root, logs to `logs/`).
 | `nn_corpora.norm_groups` | the angular normalisation groups: `build.py` writes them after a corpus's angular sectors (docs/METHODS.md); the `norm_groups` review-item producer marks an entry whose subentries fall into separate groups by reference |
 | `nn_corpora.review.odd_a` | the odd-A composition of natural and composite samples: the odd-A isotopes and their weight after the calibration's composition cut per (corpus, system, projectile, sector), and how sensitive the sector is to target spin; read by the `odd_a` review-item producer (5 % or more: look) |
 | `nn_corpora.review.changes`, `scripts/system_changes.py` | the rebuild's change gate: `python scripts/system_changes.py --base REV --allow FILE [--new DIR] [--out LOG] [--check]` compares two builds of `data/` and puts every difference into a named category (FLAG, finite-error exclusion, new data, stable sort, error column, S7 restore, newly readable (v1.4), normalisation groups, window band, window, text-only) from the exact lists of the allow file and the new build's window table; `--check` fails on anything uncategorised. Its report is a log (never written under `data/`, `docs/`, `notebooks/`, `spec/` or `evidence/`) |
-| `nn_corpora.review.kd03`, `scripts/kd03_cache.py` | KD03 curves drawn behind the data (never a curation input), computed as elm_predict computes them; cached in `NN_REVIEW_CACHE` (default `build/review/kd03_cache`); `scripts/kd03_cache.slurm` fills the cache as a slurm array |
+| `nn_corpora.review.kd03`, `scripts/kd03_cache.py` | KD03 curves drawn behind the data (never a curation input), computed with jitr as elm_predict computes them; cached in `NN_REVIEW_CACHE` (default `build/review/kd03_cache`); `scripts/kd03_cache.slurm` fills the cache as a slurm array |
 
-The KD03 environment: `scripts/review_env.sh [ENV]` builds a venv (default `.venv-review`) with the `review` extra and
-jitr and rxmc at elm_predict's pinned revisions (rxmc is not on PyPI, so they are not in the extra; the core never
-imports them). `scripts/review_py.sh` runs that environment's python (`REVIEW_ENV`) with `X43I_DATAPATH` set from
-`NN_X4DB`, which it requires: a trace replays from the build's EXFOR database and no other (an `X43I_DATAPATH` from a
-login profile, which slurm jobs inherit, may name an older database whose index has rows without data sets). Without
-jitr and rxmc everything but the KD03 curves works.
+The KD03 environment: `scripts/review_env.sh [ENV]` builds a venv (default `.venv-review`) with the `review` extra,
+which names jitr at elm_predict's pinned revision (KD03 is computed with jitr alone; the core never imports it).
+`scripts/review_py.sh` runs that environment's python (`REVIEW_ENV`) with `X43I_DATAPATH` set from `NN_X4DB`, which it
+requires: a trace replays from the build's EXFOR database and no other (an `X43I_DATAPATH` from a login profile, which
+slurm jobs inherit, may name an older database whose index has rows without data sets). Without jitr everything but
+the KD03 curves works.
 
 ### Review items
 

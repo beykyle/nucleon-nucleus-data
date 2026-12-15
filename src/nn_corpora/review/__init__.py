@@ -6,5 +6,5 @@
 - ``items``, ``producers``, ``page``: the review items of a build and the per-system HTML dossiers and index
   (``scripts/review.py``).
 
-Only ``kd03`` needs the review extra (jitr, rxmc: ``scripts/review_env.sh``); everything else reads the JSON.
+Only ``kd03`` needs the review extra (jitr: ``scripts/review_env.sh``); everything else reads the JSON.
 """

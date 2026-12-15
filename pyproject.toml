@@ -26,14 +26,12 @@ curate = [
     "matplotlib>=3.7",
     "x4i3>=1.2.6",  # PyPI 1.2.6 carries the multi-line row fix ([0:66]); Kyle 12-11: the fork is dropped
 ]
-# Review tooling (nn_corpora.review: trace, plots, dossiers; KD03 overlays). jitr and rxmc are installed at
-# elm_predict's pinned revisions by scripts/review_env.sh (rxmc is not on PyPI); the core never imports them.
+# Review tooling (nn_corpora.review: items, HTML dossiers, trace, plots; KD03 overlays). KD03 is computed with jitr
+# alone, at elm_predict's pinned revision (jitr v4, JAX core; not on PyPI); the core never imports it.
 review = [
     "nn-corpora[curate]",
-    "jitr",
-    "nbformat>=5.9",
-    "nbconvert>=7.0",
-    "ipykernel>=6.29",
+    "jitr @ git+https://github.com/beykyle/jitr.git@c9308f55f40779eac33e21cd516f2fc5b0102a3f ; python_version >= '3.12'",
+    "pyyaml>=6.0",
 ]
 dev = [
     "nn-corpora[curate]",
@@ -51,6 +49,9 @@ exfor-tools = { path = "external/exfor_tools", editable = true }
 # x4i3: PyPI >= 1.2.6 (Kyle 12-11), which contains the multi-line row fix of Kyle's former fork c54a129
 # (exfor_section.py [0:66]; design section 10 X11). The EXFOR database is never the bundled one: X43I_DATAPATH points at
 # a scratch copy of the 2025-12-31 release with its own index.
+
+[tool.hatch.metadata]
+allow-direct-references = true  # jitr at elm_predict's pin (the review extra)
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/nn_corpora"]

@@ -1,14 +1,15 @@
 """KD03 curves for the review figures: a visual cue drawn behind the data, never a curation input.
 
-KD03 is computed as ``elm_predict`` computes its reference models (``calibrations/elm_predict/elm_predict/
-observables.py`` ``make`` / ``bind``, ``kinematics.reaction``, ``ref_models.omp``): rxmc ``ElasticXS.from_omp`` (dXS/dA,
-dXS/dRuth, Ay) and ``IntegratedXS.from_omp`` (total, reaction) on jitr's KDUQ form ``kduq.KDUQ(projectile)`` at the
-Koning-Delaroche 2003 parameters ``kduq.get_kd03(projectile)`` (as ``elm_predict.pn_isovector``), with elm_predict's
-solver settings per observable (``configs/extrapolation_v1.toml``: pel, sigr_p, tot_n, T_curve). Transmission
-coefficients T_lj for the spacing D(E) of ``nn_corpora.averaging`` come from the same workspace
-(``observables.transmission_predictor``).
+KD03 is computed with jitr alone, the way ``elm_predict`` computes its reference models (``calibrations/elm_predict/
+elm_predict/observables.py``; there through rxmc's ``ElasticXS`` / ``IntegratedXS``, which wrap the same jitr calls):
+jitr's elastic R-matrix workspace (``jitr.xs.elastic.Workspace``) with the mesh rxmc sizes (``_mesh``: channel radius
+past the interaction range by a number of wavelengths at the highest energy of a call, basis from the zeros per node,
+``jitr.utils.suggest_lmax``) and the potentials of jitr's KDUQ form ``kduq.KDUQ(projectile)`` at the Koning-Delaroche
+2003 parameters ``kduq.get_kd03(projectile)`` (as ``elm_predict.pn_isovector``), with elm_predict's solver settings
+per observable (``configs/extrapolation_v1.toml``: pel, sigr_p, tot_n, T_curve). Transmission coefficients T_lj for
+the spacing D(E) of ``nn_corpora.averaging`` come from the same workspace (``observables.transmission_predictor``).
 
-jitr and rxmc are imported only when a curve is computed (the review extra, ``scripts/review_env.sh``). Curves are
+jitr is imported only when a curve is computed (the review extra, ``scripts/review_env.sh``). Curves are
 cached as .npz (``NN_REVIEW_CACHE``, default ``build/review/kd03_cache`` in the repository), keyed
 by observable, projectile, target, energy and grid; ``get_*(..., compute=False)`` reads the cache only and returns None
 when a curve is missing (the plots then draw no KD03).
@@ -92,7 +93,6 @@ def _cached(kind, proj, A, Z, compute, fn, **kw):
 def available() -> bool:
     try:
         import jitr  # noqa: F401
-        import rxmc  # noqa: F401
     except Exception:  # noqa: BLE001
         return False
     return True
@@ -129,27 +129,60 @@ def _params(nucleon: str):
     return tuple(kduq.get_kd03(_proj(nucleon)))
 
 
+MB_PER_B = 1000.0
+
+
 @lru_cache(None)
-def _model(kind: str, nucleon: str, quantity: str | None = None):
-    """observables.make(family="kduq", ...) of elm_predict, at KD03."""
-    import rxmc as rx
+def _omp(nucleon: str):
     from jitr.optical_potentials import kduq
 
-    omp = kduq.KDUQ(_proj(nucleon))
-    if kind == "elastic":
-        return rx.reactions.ElasticXS.from_omp(quantity, omp, **SETTINGS["elastic"])
-    q = "total" if kind == "total" else "reaction"
-    return rx.reactions.integrated.IntegratedXS.from_omp(q, omp, **SETTINGS[kind])
+    return kduq.KDUQ(_proj(nucleon))
+
+
+def _mesh(reaction, kinematics, kind: str):
+    """Channel radius (fm), basis size and lmax for the energies of one call (rxmc ``reactions.elastic.mesh``): the
+    radius reaches ``wavelengths_beyond_range`` wavelengths past the interaction range at the highest energy, the
+    basis resolves that energy, every partial wave to ``jitr.utils.suggest_lmax``."""
+    import jitr
+
+    st = SETTINGS[kind]
+    k = np.atleast_1d(kinematics.k)
+    radius = jitr.utils.interaction_range(reaction.target.A) + 2 + st["wavelengths_beyond_range"] * 2 * np.pi / k.max()
+    N = jitr.utils.suggested_basis_size(k.max() * radius, st["zeros_per_node"])
+    return radius, N, jitr.utils.suggest_lmax(k, radius)
+
+
+def _workspace(nucleon: str, A: int, Z: int, E, kind: str):
+    """The angle-free jitr elastic workspace over the lab energies ``E`` (one or many)."""
+    import jitr
+
+    rx = reaction(nucleon, A, Z)
+    kin = rx.kinematics(np.atleast_1d(np.asarray(E, float)))
+    radius, N, lmax = _mesh(rx, kin, kind)
+    return jitr.xs.elastic.Workspace(rx, kin, radius, lmax, N)
+
+
+def _potential(ws, nucleon: str):
+    """KD03's central, spin-orbit and Coulomb potentials on the workspace mesh (rxmc ``OpticalModel.potential``)."""
+    from jitr.xs.coupled import Potential
+
+    central, spin_orbit, coulomb = _omp(nucleon)(ws.r, ws.reaction, ws.kinematics, *_params(nucleon))
+    return Potential(central=central, spin_orbit=spin_orbit if ws.s > 0 else None,
+                     coulomb=coulomb if np.any(coulomb) else None)
 
 
 def compute_angular(obs: str, projectile: str, A: int, Z: int, E: float, theta_deg) -> np.ndarray:
     nuc = _nucleon(projectile)
-    m = _model("elastic", nuc, QUANTITY[obs])
-    pred = m.bind(np.radians(np.asarray(theta_deg, float)), dict(reaction=reaction(nuc, A, Z), Elab=float(E)))
-    return np.asarray(pred(*_params(nuc)), float)
+    ws = _workspace(nuc, A, Z, float(E), "elastic").at_angles(np.radians(np.asarray(theta_deg, float)))
+    xs = ws.xs(_potential(ws, nuc))
+    if obs == "dsdo":
+        return np.asarray(xs.dsdo[0], float) / MB_PER_B
+    if obs == "ratio":
+        return np.asarray(xs.dsdo[0] / ws.rutherford[0], float)
+    return np.asarray(xs.Ay[0], float)
 
 
-#: rxmc sizes the mesh (channel radius, basis) by the highest energy of a call: one call per range below. A range that
+#: the mesh (channel radius, basis) is sized by the highest energy of a call: one call per range below. A range that
 #: starts at keV energies must not stop low (its radius grows with the wavelength: sigma_tot 2x off at 2 keV), and one
 #: call 2 keV-250 MeV is 0.7 % off at keV energies; 2 keV-60 MeV in one call reproduces the averaging diagnostic's
 #: KD03 (kd.py, fixed 22 fm radius) to 2e-5.
@@ -163,24 +196,24 @@ def _ranges(E, split=SPLIT_MEV):
 
 
 def compute_integral(kind: str, projectile: str, A: int, Z: int, E, split=SPLIT_MEV) -> np.ndarray:
-    """sigma_tot ("total", n) or sigma_R ("reaction", p) in b, one rxmc call per energy range (``SPLIT_MEV``); with
-    ``split=()`` one call, elm_predict's exact call."""
+    """sigma_tot ("total", n) or sigma_R ("reaction", p) in b, one workspace per energy range (``SPLIT_MEV``); with
+    ``split=()`` one, elm_predict's exact call."""
     nuc = _nucleon(projectile)
-    m = _model(kind, nuc)
     out = []
     for e in _ranges(E, split):
-        out.append(np.asarray(m.bind(e, dict(reaction=reaction(nuc, A, Z)))(*_params(nuc)), float))
+        ws = _workspace(nuc, A, Z, e, kind)
+        xs = ws.xs(_potential(ws, nuc))
+        out.append(np.asarray(xs.t if kind == "total" else xs.rxn, float) / MB_PER_B)
     return np.concatenate(out)
 
 
 def compute_transmission(A: int, Z: int, E, lmax: int = LMAX_T) -> np.ndarray:
     """T_lj (NE, lmax+1, 2) [j = l+1/2, l-1/2] for neutrons (observables.transmission_predictor)."""
-    m = _model("transmission", "n")
     L = lmax + 1
     out = []
     for e in _ranges(E):
-        ws = m.workspace(e, dict(reaction=reaction("n", A, Z)))
-        S = ws.smatrix(m.potential(ws, _params("n")))
+        ws = _workspace("n", A, Z, e, "transmission")
+        S = ws.smatrix(_potential(ws, "n"))
         T = 1.0 - np.abs(np.asarray(ws.to_lj(S))) ** 2
         t = np.zeros((T.shape[0], L, 2))
         k = min(L, T.shape[1])

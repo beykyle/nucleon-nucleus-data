@@ -17,7 +17,7 @@ of every system of the build), ``review_items.md`` (the items as a markdown inde
 ``--dossiers`` every system's dossier as well). ``--merge-verdicts``: merge filled verdict CSVs into the review log.
 
 Run it in the review environment with the EXFOR database (``scripts/review_py.sh``: the ``preliminary`` producer reads
-the BIB, traces replay from EXFOR, KD03 needs jitr / rxmc unless ``--no-kd``).
+the BIB, traces replay from EXFOR, KD03 needs jitr unless ``--no-kd``).
 """
 from __future__ import annotations
 
