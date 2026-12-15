@@ -185,6 +185,30 @@ def collect(ctx: Context, names: Iterable[str] | None = None) -> list[Item]:
     if repeats:
         raise ValueError("notes that repeat what the records or the producers state (drop or shorten them):\n"
                          + "\n".join(repeats))
+    return sort(mark(ctx, out))
+
+
+def mark(ctx: Context, items: list[Item]) -> list[Item]:
+    """A note without text marks the items of other producers of its kind at its place (same system, the projectile
+    if the note names one, subentry, data set): they take the note's level, its title leads theirs and its evidence is
+    added; the note itself is then left out. A marking note that finds nothing stays, with a warning."""
+    notes_ = [it for it in items if it.source == "notes" and not it.text]
+    if not notes_:
+        return items
+    out = [it for it in items if it not in notes_]
+    for n in notes_:
+        hit = False
+        for i, it in enumerate(out):
+            if it.source == "notes" or it.kind != n.kind or (it.corpus, it.system) != (n.corpus, n.system):
+                continue
+            if (n.projectile and it.projectile != n.projectile) or it.subentry != n.subentry or it.record != n.record:
+                continue
+            out[i] = Item(**{**asdict(it), "level": n.level, "title": f"{n.title}: {it.title}",
+                             "evidence": "; ".join(filter(None, (it.evidence, n.evidence)))})
+            hit = True
+        if not hit:
+            out.append(n)
+            ctx.warnings.append(f"note {n.title!r} ({n.corpus}/{n.system}) marks no {n.kind!r} item; kept as a note")
     return out
 
 

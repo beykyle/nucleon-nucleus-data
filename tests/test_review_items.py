@@ -133,7 +133,8 @@ def test_windows_producer(build, tmp_path):
     figs = tmp_path / "figs"
     figs.mkdir()
     (figs / "elm_Pb_0_n.png").write_bytes(b"png")
-    got = I.collect(I.Context(build, inputs={"window_figures": figs}), ["windows"])
+    got = [it for it in I.collect(I.Context(build, inputs={"window_figures": figs}), ["windows"])
+           if it.kind == "window"]
     assert [(it.system, it.level) for it in got] == [("Pb_0", "look")]
     assert "W_int band 0.32-0.64" in got[0].title and str(figs / "elm_Pb_0_n.png") in got[0].evidence
 
@@ -425,3 +426,66 @@ def test_dossier_collapses_info_and_leaves_out_what_the_row_already_shows(build)
     assert [it.title for it in row.items] == ["the flagged run reads lower", "context"]
     html = PG.items_html(row.items)
     assert html.index("the flagged run reads lower") < html.index("<details><summary class=muted>1 info</summary>")
+
+
+def test_sigma_tot_use_is_computed_from_the_build(build):
+    """The final σ_tot use of a system, from the records and the window row: written from, used from, points in use
+    of the written points, records without a point in use (look); the numbers never come from a note."""
+    path = build / "data/elm/neutron_total/Pb_208.json"
+    recs = json.loads(path.read_text())
+    low = _rec("Z9999002", "neutron_total", None, target="Pb-208", status="excluded")
+    low["data"]["x"] = [0.5, 0.9, 1.1]
+    path.write_text(json.dumps(recs + [low]))
+    got = {it.system: it for it in I.collect(I.Context(build), ["windows"]) if it.kind == "σ_tot use"}
+    from nn_corpora import windows as W
+
+    w = W.load(build / "spec/windows.csv").rows[("elm", "Pb_208", "n")]
+    assert got["Pb_208"].level == "look" and got["Pb_208"].projectile == "n"
+    assert got["Pb_208"].text == (f"Written from {w.write_from:g} MeV, used from {w.use_from:g}: 3 of 6 written points "
+                                  f"in use; 1 record has no point from {w.use_from:g} MeV and is excluded (Z9999002).")
+    assert got["Pb_0"].level == "info" and ": 3 of 3 written points in use." in got["Pb_0"].text
+
+
+def test_a_note_without_text_marks_the_items_of_its_kind(build, tmp_path):
+    """A hand note can make a computed item a decision without restating its numbers."""
+    f = tmp_path / "notes.yaml"
+    f.write_text("- {system: elm/Pb_208, projectile: n, kind: σ_tot use, level: decide, title: is this the edge, "
+                 "evidence: open item 3}\n- {system: elm/Pb_208, kind: nothing like it, level: look, title: lonely}\n")
+    ctx = I.Context(build, inputs={"notes": f})
+    got = I.collect(ctx, ["windows", "notes"])
+    it = next(i for i in got if i.kind == "σ_tot use" and i.system == "Pb_208")
+    assert it.level == "decide" and it.title.startswith("is this the edge: ") and it.evidence.endswith("open item 3")
+    assert it.source == "windows" and not any(i.title == "is this the edge" for i in got)
+    assert any(i.title == "lonely" for i in got) and "marks no" in ctx.warnings[0]
+
+
+def test_sigma_tot_use_counts_the_data_sets_not_written(build):
+    """A system whose σ_tot data all end below the window's written-from edge has no file; its item says so."""
+    from nn_corpora import windows as W
+
+    csv = build / "spec/windows.csv"
+    csv.write_text(csv.read_text() + "elm,Zr_92,n,floor-1.28,floor-0.64,,,,data,evidence/windows.md#n-zr,fluctuations\n")
+    wf = W.load(csv).rows[("elm", "Zr_92", "n")].write_from
+    ex = json.loads((build / "data/elm/excluded.json").read_text())
+    ex["sectors"]["neutron_total"] = {"excluded": [
+        {"entry": "Z0001", "subentry": f"Z000100{i}", "target": "Zr-92", "projectile": "neutron", "quantity": "SIG",
+         "chain": [{"op": "exclude", "reason": f"every point below {wf:g} MeV (written from {wf:g} MeV, ...)"}]}
+        for i in (2, 3)]}
+    (build / "data/elm/excluded.json").write_text(json.dumps(ex))
+    got = {it.system: it for it in I.collect(I.Context(build), ["windows"]) if it.kind == "σ_tot use"}
+    assert got["Zr_92"].level == "look" and got["Zr_92"].title.endswith("σ_tot: no point written")
+    assert got["Zr_92"].text.endswith(f"no σ_tot point is written; 2 records end below {wf:g} MeV and are not "
+                                      "written (Z0001002, Z0001003).")
+
+
+def test_sigma_tot_use_of_test_data_and_dropped_bands(build):
+    """Out-of-domain σ_tot counts as test data, not as unused; a W_int band above the floor is named as not written."""
+    csv = build / "spec/windows.csv"
+    csv.write_text(csv.read_text().replace("elm,Pb_208,n,floor-2.56,floor-1.28,", "elm,Pb_208,n,floor-12.2,2-10.24,"))
+    path = build / "data/elm/neutron_total/Pb_208.json"
+    recs = json.loads(path.read_text())
+    for r in recs:
+        r["out_of_domain"] = True
+    path.write_text(json.dumps(recs))
+    it = next(i for i in I.collect(I.Context(build), ["windows"]) if i.kind == "σ_tot use" and i.system == "Pb_208")
+    assert "not written inside 2-10.24 MeV" in it.text and "(as test data" in it.text and it.level == "info"

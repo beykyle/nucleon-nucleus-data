@@ -5,7 +5,8 @@
 producer            what                                                                   input (``ctx.inputs``)
 ==================  =====================================================================  ==========================
 windows             the rows of ``spec/windows.csv`` with a window band (an edge that is   the build; figures from
-                    borderline), with the evidence anchor and figure                       ``window_figures`` (a dir)
+                    borderline), with the evidence anchor and figure; per system the       ``window_figures`` (a dir)
+                    final σ_tot use (``sigma_tot_use``)
 odd_a               odd-A fractions of 5 % or more (``odd_a``): per system and sector,     the build
                     and per record in an isotope's file
 norm_groups         an entry's angular subentries in separate groups by reference          the build, EXFOR BIB
@@ -72,6 +73,90 @@ def windows(ctx: Context):
         yield Item(corpus, stem, "window", "look", f"{w.label}: {', '.join(band)}",
                    f"{P.window_title(w)}. The edge is borderline: the band's data stay in use, marked; the run "
                    "decides.", projectile=proj, evidence="; ".join(filter(None, (w.evidence, str(fig) if fig else ""))))
+    yield from sigma_tot_use(ctx)
+
+
+#: a system whose σ_tot use is below this share of its written points (or that has records without a point in use)
+#: is a look
+SIGMA_USE_LOOK = 0.5
+
+
+def _below_write_from(ctx: Context, corpus: str, stem: str, write_from) -> list[str]:
+    """The σ_tot data sets of a system left unwritten because every point is below ``write_from``."""
+    if write_from is None:
+        return []
+    head = f"every point below {write_from:g} MeV (written from"
+    return sorted({e["subentry"][:8] for e in ctx.excluded(corpus, stem)
+                   if e["sector"] == "neutron_total" and e["reason"].startswith(head)})
+
+
+def _ids(ids: list[str]) -> str:
+    return ", ".join(ids[:6]) + (", …" if len(ids) > 6 else "")
+
+
+def _records_phrase(n: int, what: str) -> str:
+    return f"{n} record{'s' if n > 1 else ''} {what[0] if n > 1 else what[1]}"
+
+
+def sigma_tot_use(ctx: Context):
+    """Per system with σ_tot data and an n row: the final use of its σ_tot, from the build ("written from X, used from
+    Y: N of M written points in use; K records have no point from Y and are excluded"; data sets that end below X are
+    counted, not written). Look where under half of the written points are in use or records are left without a point
+    in use, else info. Kind ``σ_tot use`` (a note of that kind without text marks it as a decision, ``items.mark``)."""
+    import numpy as np
+
+    from .. import windows as W
+
+    if not ctx.windows_csv.exists():
+        return
+    table = W.load(ctx.windows_csv).rows
+    systems, built = list(ctx.covered()), set(ctx.all_systems)
+    if ctx.systems is None:
+        systems += [(c, s) for (c, s, p) in table if p == "n" and (c, s) not in systems]
+    for corpus, stem in systems:
+        w = table.get((corpus, stem, "n"))
+        if w is None:
+            continue
+        recs = ctx.records(corpus, stem).get("neutron_total", []) if (corpus, stem) in built else []
+        unwritten = _below_write_from(ctx, corpus, stem, w.write_from)
+        if not recs and not unwritten:
+            continue
+        use_from = w.use_from if w.use_from is not None else w.write_from
+        written = used = 0
+        empty = []
+        for r in recs:
+            x = np.asarray(r["data"]["x"], float)
+            written += x.size
+            if use_from is not None and x.size and x.max() < use_from:
+                empty.append(str(r["EXFORAccessionNumber"])[:8])
+            if R.status(r) not in ("use", "out-of-domain"):
+                continue
+            lo, hi = (r.get("selection") or {}).get("default_use_e_range_MeV") or (use_from, None)
+            lo = (use_from or 0.0) if lo is None else lo
+            used += int(((x >= lo) & (x <= (np.inf if hi is None else hi))).sum())
+        empty = sorted(set(empty))
+        head = (f"Written from {w.write_from:g} MeV" if w.write_from is not None else "Written in full")
+        head += f", used from {use_from:g}" if use_from is not None else ""
+        if w.drop_bands:
+            head += f", not written inside {W.fmt(w.drop_bands)} MeV"
+        if written:
+            text = f"{head}: {used} of {written} written points in use"
+            if recs and all(R.status(r) == "out-of-domain" for r in recs):
+                text += " (as test data: the system is out of the calibration domain)"
+            title = f"{w.label} σ_tot: {used} of {written} points in use" + (
+                f", from {use_from:g} MeV" if use_from is not None else "")
+        else:
+            text = f"{head}: no σ_tot point is written"
+            title = f"{w.label} σ_tot: no point written"
+        if empty:
+            text += (f"; {_records_phrase(len(empty), ('have', 'has'))} no point from {use_from:g} MeV and "
+                     f"{'are' if len(empty) > 1 else 'is'} excluded ({_ids(empty)})")
+        if unwritten:
+            text += (f"; {_records_phrase(len(unwritten), ('end', 'ends'))} below {w.write_from:g} MeV and "
+                     f"{'are' if len(unwritten) > 1 else 'is'} not written ({_ids(unwritten)})")
+        look = bool(empty) or not written or used < SIGMA_USE_LOOK * written
+        yield Item(corpus, stem, "σ_tot use", "look" if look else "info", title, text + ".", projectile="n",
+                   evidence=w.evidence)
 
 
 # --------------------------------------------------------------------------------------------------------------------

@@ -129,7 +129,9 @@ stem), one of its subentries (`subentry`) or one data set (`record`: `common.set
 of it); system items go to the decisions list or the system's notes. Items live in `review_items.json` next to the
 dossiers, never in `data/`.
 
-Producers (`nn_corpora.review.producers`): `windows` (the rows of `spec/windows.csv`), `odd_a`, `norm_groups` (shared
+Producers (`nn_corpora.review.producers`): `windows` (the rows of `spec/windows.csv` with a band, and per system the
+final σ_tot use, computed from the build: written from, used from, points in use of the written points, records with
+no point in use, data sets that end below the written range; kind `σ_tot use`), `odd_a`, `norm_groups` (shared
 angular groups), `flags` (`spec/flags.csv` and the records' FLAG notes), `flag_census` (census categories the flag
 table does not settle), `preliminary` (EXFOR STATUS (PRELM) and BIB mentions; reads the EXFOR database) and `notes`
 (hand-written notes, YAML). Every item states the build as it is: no producer compares with an earlier build (the
@@ -158,7 +160,10 @@ repository): each note targets a system (`system: elm/Pb_0`), a subentry (`suben
 every system whose files hold them) or a data set (`record`: a set key), and has a `level` and a `title`; optional
 `kind`, `projectile`, `text` (at most 300 characters; a longer argument goes to `evidence`) and `evidence`. Notes say
 what no record and no producer says: `items.collect` refuses a second note with one target and title, and a note
-that mostly restates its records' reasons and notes, the flag table or another producer's item.
+that mostly restates its records' reasons and notes, the flag table or another producer's item. A note without
+`text` marks the items of other producers of its `kind` at its place (system, projectile, subentry, data set): they
+take its level and its title leads theirs, so a decision on a computed fact (`kind: σ_tot use`, `level: decide`)
+carries no numbers that could go stale. A marking note that finds no item stays, with a warning.
 
 The dossier lists the decide and look items; the info items of a row are collapsed under one line, and an info item
 that restates the row's chain summary is not shown.
