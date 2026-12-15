@@ -185,6 +185,9 @@ def _tint(colour, white: float):
 
 #: the edge of a marker in a window band (with the half fill)
 BAND_EDGE = dict(mec="k", mew=0.9)
+#: a window band's points in an integral figure are this much larger than the set's other points (readable among
+#: thousands)
+BAND_SCALE = 1.8
 
 
 def _marker_kw(rec, colour, marker):
@@ -254,6 +257,30 @@ def _energies_of_a_subentry(records) -> dict[int, int]:
     return out
 
 
+#: a subentry at more energies than this in one slot gets one range label instead of one label per energy
+MAX_ENERGY_LABELS = 3
+
+
+def energy_labels(records) -> dict[int, str]:
+    """{id(record): text} for the subentries of a slot at several energies: each energy at its record (up to
+    ``MAX_ENERGY_LABELS``), else one label "lo–hi MeV (n energies)" at the highest-energy record."""
+    by: dict = {}
+    for r in records:
+        if energy_of(r) is not None:
+            by.setdefault((r["EXFORAccessionNumber"], r.get("pointer")), []).append(r)
+    out = {}
+    for recs in by.values():
+        es = sorted({energy_of(r) for r in recs})
+        if len(es) < 2:
+            continue
+        if len(es) <= MAX_ENERGY_LABELS:
+            out.update({id(r): f"{energy_of(r):g}" for r in recs})
+        else:
+            top = max(recs, key=energy_of)
+            out[id(top)] = f"{es[0]:g}–{es[-1]:g} MeV ({len(es)} energies)"
+    return out
+
+
 def differential_figures(stem: str, obs: str, projectile: str, records: list[dict], palette: Palette,
                          corpus: str = "", kd: bool = True, compute_kd: bool = True, rows=None, badges=None):
     """Yield (figure, slots) for one target, observable and projectile; ``rows``: the window rows the records use
@@ -282,6 +309,7 @@ def differential_figures(stem: str, obs: str, projectile: str, records: list[dic
                 ax.axhline(b + off, color="0.85", lw=0.7, zorder=0)
             marks = slot_markers(s.records)
             several = _energies_of_a_subentry(s.records)
+            elabels = energy_labels(s.records)
             nb = 0
             band_y = []
             for k, r in enumerate(s.records):
@@ -289,13 +317,15 @@ def differential_figures(stem: str, obs: str, projectile: str, records: list[dic
                 mk = marks[k]
                 col = pal.of(r)
                 yy, ee = (y * off, e * off) if obs in LOG_OBS else (y + off, e)
-                ms = 4 + several.get(id(r), 0)
+                ms = 4 + min(several.get(id(r), 0), 4)
                 eb = ax.errorbar(x, yy, ee, ls="none", ms=ms, lw=0.8, capsize=0, zorder=3 + k,
                                  label=_legend_label(r, badges=badges), **_marker_kw(r, col, mk))
                 _style_errorbar(eb, pal.variant(r))
-                if id(r) in several and x.size:       # one subentry at several energies: each energy named
-                    i = int(np.argmax(x))
-                    ax.annotate(f"{energy_of(r):g}", (x[i], yy[i]), xytext=(3, 3 + 6 * (several[id(r)] % 2)),
+                if id(r) in elabels and x.size:       # one subentry at several energies: named (or its range)
+                    rng = elabels[id(r)].endswith("energies)")     # a range: above the first point, clear of
+                    i = int(np.argmin(x) if rng else np.argmax(x))  # the slot label at the right end
+                    xyt = (-4, 9) if rng else (3, 3 + 6 * (several.get(id(r), 0) % 2))
+                    ax.annotate(elabels[id(r)], (x[i], yy[i]), xytext=xyt,
                                 textcoords="offset points", fontsize=6, color=col, zorder=40)
                 if B.angular_band(r) and not is_open(r) and x.size:
                     band_y += [np.nanmin(yy), np.nanmax(yy)]
@@ -399,18 +429,27 @@ def integral_figure(stem: str, sector: str, records: list[dict], palette: Palett
             many, few = x.size > 300, x.size <= 5
             mk = (VARIANT_MARKER_FEW if few else VARIANT_MARKER)[min(var, 2)]
             ms = 2.5 if many else (7 if few else 4)
+            # a used set's points: filled where in use, open inside W_int's clear part (not used, like excluded
+            # data), half-filled with a black edge and larger in a window band
+            inb = in_bands(x, B.ranges(r)) if not is_open(r) else np.zeros(x.shape, bool)
+            off = (in_bands(x, row.int_) & ~inb) if (row is not None and not is_open(r)) else np.zeros(x.shape, bool)
+            used = ~(inb | off)
+            kw = _marker_kw(r, col, mk) if used.any() else dict(marker=mk, mfc="white", mec=col, color=col)
+            if kw.get("fillstyle") == "bottom":      # the band is marked per point below, not on the whole set
+                kw = dict(marker=mk, mfc=col, mec=col, color=col)
             eb = ax.errorbar(x, y, e, ls="none", ms=ms, lw=0.5 if many else 0.8, elinewidth=0.4 if many else 0.8,
                              zorder=3 + k, label=_legend_label(r, False, badges) + f" ({x.size} pt)",
-                             **_marker_kw(r, col, mk))
+                             markevery=None if used.all() or not used.any() else used, **kw)
             _style_errorbar(eb, var)
+            if off.any() and used.any():
+                ax.plot(x[off], y[off], ls="none", ms=ms, zorder=3 + k, marker=mk, color=col, mfc="white", mec=col)
+            if inb.any():
+                ax.plot(x[inb], y[inb], ls="none", ms=ms * BAND_SCALE, zorder=30 + k, marker=mk, color=col, mfc=col,
+                        fillstyle="bottom", mfcalt="white", **BAND_EDGE)
             n = (badges or {}).get(set_key(r))
             if n:
                 i = int(np.argsort(x)[x.size // 2])
                 badge(ax, x[i], y[i], n, col, offset=(0, 12))
-            inb = in_bands(x, B.ranges(r)) if not is_open(r) else np.zeros(x.shape, bool)
-            if inb.any():  # the set's points in a window band: half-filled with a black edge, over the filled ones
-                ax.plot(x[inb], y[inb], ls="none", ms=ms, zorder=3 + k, marker=mk, color=col, mfc=col,
-                        fillstyle="bottom", mfcalt="white", **BAND_EDGE)
         if kdc is not None:
             E, sg = kdc
             m = (E >= xmin / 1.5) & (E <= xmax * 1.5)
@@ -418,15 +457,16 @@ def integral_figure(stem: str, sector: str, records: list[dict], palette: Palett
             ax.plot(E[m], sg[m], **{**KD_STYLE, "lw": 1.8}, label=lab)
         ax.set_xscale("log")
         if np.isfinite(xmin) and row is not None:
-            draw_windows(ax, row, xmin / 1.5, xmax * 1.5)
+            draw_windows(ax, row, xmin / 1.5, xmax * 1.5, integral=True)
             ax.set_xlim(xmin / 1.5, xmax * 1.5)
         ax.set_ylabel(f"{q} (b)")
         ax.grid(alpha=0.25, which="both")
         part = f"; panel {ip + 1} of {len(panels)} (grey: the other panels' sets)" if len(panels) > 1 else ""
         if ip == 0:
             ax.set_title(f"{corpus}: {q} ({'n' if proj == 'neutron' else 'p'}) on {stem_label(stem)}, "
-                         f"{len(records)} data sets (open markers: excluded / out of domain; half-filled, black edge: "
-                         "points in a window band)" + (f"\n{window_title(row)}" if row is not None else "") + part)
+                         f"{len(records)} data sets (open markers: excluded / out of domain, or not used: inside "
+                         "W_int; half-filled, black edge, larger: points in a window band)"
+                         + (f"\n{window_title(row, True)}" if row is not None else "") + part)
         elif part:
             ax.set_title(part.lstrip("; "), fontsize=10)
         ax.legend(fontsize=7, loc="upper left", bbox_to_anchor=(1.005, 1.0), frameon=False, ncol=1,
@@ -490,13 +530,16 @@ def _minus(bands, cuts):
     return out
 
 
-def window_spans(row) -> list[tuple[float, float, str]]:
+def window_spans(row, integral: bool = False) -> list[tuple[float, float, str]]:
     """(lo, hi, kind) of a window row (``windows.Windows``): kind "W_int", "W_ang" (the part of W_ang outside W_int)
     or "band" (the window bands of either window: the ``*_check`` columns). A band from the floor starts at
-    ``decisions.E_FLOOR_MEV``; ``draw_windows`` draws it from the axis edge."""
+    ``decisions.E_FLOOR_MEV``; ``draw_windows`` draws it from the axis edge. ``integral``: W_int and its bands only
+    (W_ang says nothing about integral data)."""
     if row is None:
         return []
     out = [(lo, hi, "W_int") for lo, hi in row.int_]
+    if integral:
+        return out + [(lo, hi, "band") for lo, hi in sorted(set(row.int_check))]
     out += [(lo, hi, "W_ang") for lo, hi in _minus(row.ang, row.int_)]
     out += [(lo, hi, "band") for lo, hi in sorted(set(row.int_check) | set(row.ang_check))]
     return out
@@ -514,13 +557,13 @@ def in_bands(E, bands) -> np.ndarray:
     return m
 
 
-def draw_windows(ax, row, xlo: float, xhi: float, label: bool = True) -> None:
+def draw_windows(ax, row, xlo: float, xhi: float, label: bool = True, integral: bool = False) -> None:
     """Shade a window row's W_int (orange) and the rest of its W_ang (yellow), hatch its window bands; each kind
     labelled once (the legend says what the shades are)."""
     from .. import decisions as D
 
     seen = set()
-    for lo, hi, kind in window_spans(row):
+    for lo, hi, kind in window_spans(row, integral):
         a, b = (xlo if lo <= D.E_FLOOR_MEV else max(lo, xlo)), min(hi, xhi)
         if b <= a:
             continue
@@ -529,12 +572,15 @@ def draw_windows(ax, row, xlo: float, xhi: float, label: bool = True) -> None:
         ax.axvspan(a, b, label=lab, **WINDOW_STYLE[kind])
 
 
-def window_title(row) -> str:
-    """One line with the row's windows, for figure titles and the dossier."""
+def window_title(row, integral: bool = False) -> str:
+    """One line with the row's windows, for figure titles and the dossier (``integral``: W_int and its band only)."""
     if row is None:
         return "no window row"
     from .. import windows
 
+    if integral:
+        band = f"; W_int band {windows.fmt(row.int_check)}" if row.int_check else ""
+        return f"W_int {windows.fmt(row.int_)} MeV{band}"
     s = f"W_ang {windows.fmt(row.ang)}, W_int {windows.fmt(row.int_)} MeV"
     chk = [f"{n} band {windows.fmt(b)}" for n, b in (("W_ang", row.ang_check), ("W_int", row.int_check)) if b]
     return s + ("; " + ", ".join(chk) if chk else "")
@@ -725,7 +771,7 @@ def pieces_without_averages(x, edges, E) -> list[tuple[float, float]]:
 
 def sigma_tot_figure(rec: dict, stem: str, colour, tf: TargetFluct | None = None, corpus: str = "", compute=True,
                      row=None):
-    """One sigma_tot set: its points, the system's windows (``row``: W_int orange, the rest of W_ang yellow, window
+    """One sigma_tot set: its points, the system's integral window (``row``: W_int orange, its window
     bands hatched), the ranges the record itself leaves out, and the averages per piece between the window edges
     (filled: outside W_int, of a used set; half-filled: in a window band; open: the others)."""
     import matplotlib.pyplot as plt
@@ -735,7 +781,7 @@ def sigma_tot_figure(rec: dict, stem: str, colour, tf: TargetFluct | None = None
     ax.errorbar(x, y, e, ls="none", marker="o", ms=2, color="0.6", mfc="0.6", mec="0.6", lw=0.4, zorder=2,
                 label=f"curated points ({x.size}; error bars: y_err)")
     xlo, xhi = (x[x > 0].min() / 1.6, x.max() * 1.6) if (x > 0).any() else (1e-2, 1e2)
-    draw_windows(ax, row, xlo, xhi)
+    draw_windows(ax, row, xlo, xhi, integral=True)
     for lo, hi in B.ranges(rec):
         ax.axvspan(max(lo, xlo), min(hi, xhi), label="this set's window-band range",
                    **{**WINDOW_STYLE["band"], "hatch": "\\\\\\"})
@@ -777,7 +823,7 @@ def sigma_tot_figure(rec: dict, stem: str, colour, tf: TargetFluct | None = None
         note.append(av["I_note"])
     if tf is not None and tf.note:
         note.append("fluctuation: " + tf.note)
-    title = (f"{corpus}: σ_tot(n) on {stem_label(stem)}, {set_label(rec)} ({st}); {window_title(row)}\n"
+    title = (f"{corpus}: σ_tot(n) on {stem_label(stem)}, {set_label(rec)} ({st}); {window_title(row, True)}\n"
              f"averages I(E) = max(0.05E, 5D) over [E-3I, E+3I), per piece between window edges, edge-trimmed; "
              f"neighbouring averages correlated")
     warn = [n for n in note if "WARNING" in n]

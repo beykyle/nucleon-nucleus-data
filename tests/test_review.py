@@ -374,6 +374,7 @@ def test_window_spans_shade_w_int_rest_of_w_ang_and_the_bands(windows_csv):
     floor = D.E_FLOOR_MEV
     assert P.window_spans(ar) == [(floor, 2.56, "W_int"), (2.56, 5.12, "W_ang"), (1.28, 2.56, "band"),
                                   (2.56, 5.12, "band")]
+    assert P.window_spans(ar, integral=True) == [(floor, 2.56, "W_int"), (1.28, 2.56, "band")]
     assert ar.edges() == [1.28, 2.56]
     assert P._minus([(floor, 12.2)], [(2.0, 4.5)]) == [(floor, 2.0), (4.5, 12.2)]
     assert CH.read_windows(windows_csv)[("elm", "Ca_40", "p")].ang == ()
@@ -413,9 +414,11 @@ def test_sigma_tot_figure_draws_the_windows(talys_tree, windows_csv, monkeypatch
     row = CH.read_windows(windows_csv)[("elm", "Ar_40", "n")]
     fig = P.sigma_tot_figure(_sigtot(np.linspace(0.2, 8.0, 400)), "Ar_40", "C0", None, "elm", compute=False, row=row)
     labels = [t.get_text() for t in fig.axes[0].get_legend().get_texts()]
-    assert {P.WINDOW_LABEL[k] for k in ("W_int", "W_ang", "band")} <= set(labels)
+    assert {P.WINDOW_LABEL[k] for k in ("W_int", "band")} <= set(labels)          # integral data: W_int only
+    assert P.WINDOW_LABEL["W_ang"] not in labels
     assert any("outside W_int (used)" in s for s in labels) and any("in a window band" in s for s in labels)
-    assert "W_ang floor-5.12, W_int floor-2.56 MeV" in fig.axes[0].get_title()
+    title = fig.axes[0].get_title()
+    assert "W_int floor-2.56 MeV; W_int band 1.28-2.56" in title and "W_ang" not in title
     plt.close(fig)
 
 
@@ -456,3 +459,23 @@ def test_review_texts_name_what_exists():
         assert hasattr(Dn, name), name
     head = (Path(__file__).resolve().parents[1] / "scripts" / "review_py.sh").read_text()
     assert "fall back to I = 0.05" not in head and "raises" in head
+
+
+def test_integral_figure_draws_unused_points_open_and_band_points_larger(windows_csv):
+    """A used set's points inside W_int's clear part look unused (open); its band points are half-filled, larger."""
+    from matplotlib.colors import to_rgba
+
+    from nn_corpora.review import changes as CH
+
+    row = CH.read_windows(windows_csv)[("elm", "Ar_40", "n")]
+    rec = _sigtot([0.5, 1.0, 1.5, 2.0, 3.0, 6.0])
+    rec["curation"]["window_band"] = {"window": "int", "range_MeV": [1.28, 2.56], "reason": "r", "evidence": "e"}
+    fig = P.integral_figure("Ar_40", "neutron_total", [rec], R.Palette({"neutron_total": [rec]}), "elm", kd=False,
+                            row=row)
+    lines = [ln for ln in fig.axes[0].get_lines() if ln.get_marker() not in ("None", "", None)]
+    open_ = [ln for ln in lines if to_rgba(ln.get_markerfacecolor()) == to_rgba("white")
+             and ln.get_fillstyle() == "full"]
+    assert any(list(ln.get_xdata()) == [0.5, 1.0] for ln in open_)
+    band = [ln for ln in lines if ln.get_fillstyle() == "bottom"]
+    assert [list(b.get_xdata()) for b in band] == [[1.5, 2.0]] and band[0].get_markersize() > 4
+    plt.close(fig)

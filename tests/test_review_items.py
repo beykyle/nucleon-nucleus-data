@@ -143,7 +143,8 @@ def test_no_producer_compares_with_an_earlier_build():
     import nn_corpora.review.producers  # noqa: F401
     from nn_corpora.review import changes as CH
 
-    assert set(I.PRODUCERS) == {"windows", "odd_a", "norm_groups", "flags", "flag_census", "preliminary", "notes"}
+    assert set(I.PRODUCERS) == {"windows", "kd03_distance", "odd_a", "norm_groups", "flags", "flag_census",
+                                "preliminary", "notes"}
     assert not hasattr(CH, "to_json")
 
 
@@ -489,3 +490,31 @@ def test_sigma_tot_use_of_test_data_and_dropped_bands(build):
     path.write_text(json.dumps(recs))
     it = next(i for i in I.collect(I.Context(build), ["windows"]) if i.kind == "σ_tot use" and i.system == "Pb_208")
     assert "not written inside 2-10.24 MeV" in it.text and "(as test data" in it.text and it.level == "info"
+
+
+def test_a_used_integral_set_far_from_kd03_is_a_look(build, monkeypatch):
+    """|mean(σ/σ_KD03 − 1)| over the points in use above KD03_DISTANCE: look; points inside W_int do not count."""
+    import nn_corpora.review.producers as PR
+
+    path = build / "data/elm/neutron_total/Pb_208.json"
+    near = _rec("N0001002", "neutron_total", None, target="Pb-208")
+    far = _rec("N0002002", "neutron_total", None, target="Pb-208")
+    low = _rec("N0003002", "neutron_total", None, target="Pb-208")
+    near["data"] = {"x": [2.0, 5.0, 20.0], "y": [5.2, 4.8, 5.1], "y_err": [0.1] * 3}
+    far["data"] = {"x": [9.0], "y": [7.4], "y_err": [0.2]}
+    low["data"] = {"x": [0.5, 0.8, 3.0], "y": [9.0, 9.0, 5.0], "y_err": [0.1] * 3}  # far only inside W_int (< 1.28)
+    path.write_text(json.dumps([near, far, low]))
+    monkeypatch.setattr(P, "kd_integral", lambda stem, proj, compute=True: (np.array([0.01, 300.0]),
+                                                                             np.array([5.0, 5.0])))
+    got = [it for it in I.collect(I.Context(build, [("elm", "Pb_208")]), ["kd03_distance"])]
+    assert [(it.record, it.level) for it in got] == [("N0002002", "look")]
+    assert got[0].title.endswith("+48% from KD03 on average") and f"{PR.KD03_DISTANCE:.0%}" in got[0].text
+
+
+def test_a_subentry_at_many_energies_in_a_slot_gets_one_range_label():
+    few = [_rec("X0001002", E=4.0), _rec("X0001002", E=4.5)]
+    many = [_rec("X0002002", E=4.0 + 0.1 * i) for i in range(P.MAX_ENERGY_LABELS + 2)]
+    got = P.energy_labels(few + many + [_rec("X0003002", E=4.2)])
+    assert [got[id(r)] for r in few] == ["4", "4.5"]
+    assert [got.get(id(r)) for r in many] == [None] * (len(many) - 1) + ["4–4.4 MeV (5 energies)"]
+    assert len(got) == 3

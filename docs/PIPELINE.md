@@ -131,7 +131,9 @@ dossiers, never in `data/`.
 
 Producers (`nn_corpora.review.producers`): `windows` (the rows of `spec/windows.csv` with a band, and per system the
 final σ_tot use, computed from the build: written from, used from, points in use of the written points, records with
-no point in use, data sets that end below the written range; kind `σ_tot use`), `odd_a`, `norm_groups` (shared
+no point in use, data sets that end below the written range; kind `σ_tot use`), `kd03_distance` (a used σ_tot or
+σ_R set whose points in use sit on average more than 10 % from KD03, |mean(σ/σ_KD03 − 1)|: look; a review aid,
+KD03 is never a curation input), `odd_a`, `norm_groups` (shared
 angular groups), `flags` (`spec/flags.csv` and the records' FLAG notes), `flag_census` (census categories the flag
 table does not settle), `preliminary` (EXFOR STATUS (PRELM) and BIB mentions; reads the EXFOR database) and `notes`
 (hand-written notes, YAML). Every item states the build as it is: no producer compares with an earlier build (the

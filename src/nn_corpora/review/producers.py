@@ -7,6 +7,8 @@ producer            what                                                        
 windows             the rows of ``spec/windows.csv`` with a window band (an edge that is   the build; figures from
                     borderline), with the evidence anchor and figure; per system the       ``window_figures`` (a dir)
                     final σ_tot use (``sigma_tot_use``)
+kd03_distance       a used σ_tot / σ_R set whose points in use sit on average more than    the build; KD03 (cache or
+                    10 % from KD03 (``KD03_DISTANCE``): look; a review aid only            jitr at the pinned rev)
 odd_a               odd-A fractions of 5 % or more (``odd_a``): per system and sector,     the build
                     and per record in an isotope's file
 norm_groups         an entry's angular subentries in separate groups by reference          the build, EXFOR BIB
@@ -157,6 +159,61 @@ def sigma_tot_use(ctx: Context):
         look = bool(empty) or not written or used < SIGMA_USE_LOOK * written
         yield Item(corpus, stem, "σ_tot use", "look" if look else "info", title, text + ".", projectile="n",
                    evidence=w.evidence)
+
+
+# --------------------------------------------------------------------------------------------------------------------
+# distance from KD03 (a review aid; KD03 is never a curation input)
+# --------------------------------------------------------------------------------------------------------------------
+
+#: a used integral set whose points in use sit on average further than this from KD03 is a look:
+#: |mean(sigma / sigma_KD03 - 1)| over the points in use (signed, so a systematic offset or a lone far point shows and
+#: resonance fluctuations around KD03 average out)
+KD03_DISTANCE = 0.10
+KD03_SECTORS = {"neutron_total": "n", "proton_reaction": "p"}
+
+
+@producer("kd03_distance")
+def kd03_distance(ctx: Context):
+    """A used σ_tot or σ_R set whose points in use (outside W_int, its window bands included) sit on average more than
+    ``KD03_DISTANCE`` from KD03: look. Only where KD03 is cached or computable; angular data are not tested (KD03
+    misses their minima and back angles by more than any useful threshold)."""
+    import numpy as np
+
+    from .. import windows as W
+    from . import kd03
+    from . import plots as P
+
+    table = W.load(ctx.windows_csv).rows if ctx.windows_csv.exists() else {}
+    compute = kd03.available()
+    for corpus, stem in ctx.covered():
+        recs_by = ctx.records(corpus, stem)
+        for sector, proj in KD03_SECTORS.items():
+            recs = [r for r in recs_by.get(sector, []) if R.status(r) == "use"]
+            if not recs:
+                continue
+            kd = P.kd_integral(stem, "neutron" if proj == "n" else "proton", compute)
+            if kd is None:
+                continue
+            E, s = (np.asarray(v, float) for v in kd)
+            row = table.get((corpus, stem, proj))
+            for r in recs:
+                x, y, _ = R.arrays(r)
+                m = (x >= E.min()) & (x <= E.max()) & np.isfinite(y)
+                if row is not None:
+                    m &= ~P.in_bands(x, row.int_) | P.in_bands(x, row.int_check)
+                if not m.any():
+                    continue
+                d = y[m] / np.interp(np.log(x[m]), np.log(E), s) - 1.0
+                mean = float(d.mean())
+                if abs(mean) <= KD03_DISTANCE:
+                    continue
+                rng = f"{x[m].min():.3g} MeV" if m.sum() == 1 else f"{x[m].min():.3g}–{x[m].max():.3g} MeV"
+                yield Item(corpus, stem, "KD03 distance", "look",
+                           f"{R.set_label(r)}: {mean:+.0%} from KD03 on average",
+                           f"Its {int(m.sum())} point{'s' if m.sum() > 1 else ''} in use ({rng}) sit on average "
+                           f"{mean:+.0%} from KD03 (mean of σ/σ_KD03 − 1; look above {KD03_DISTANCE:.0%}). A "
+                           "review aid: KD03 is not a curation input.",
+                           subentry=str(r["EXFORAccessionNumber"])[:8], record=R.set_key(r), projectile=proj)
 
 
 # --------------------------------------------------------------------------------------------------------------------
