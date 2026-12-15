@@ -143,9 +143,10 @@ def author_year(rec: dict) -> tuple[str, str]:
 
 
 def set_key(rec: dict) -> str:
-    """Identifies a data set within a target: subentry and, for integral sets, the pointer."""
-    p = rec.get("pointer")
-    return str(rec["EXFORAccessionNumber"]) + (f"#{p}" if p else "")
+    """Identifies a data set within a target: subentry, the pointer (integral sets) and the run (a data set split by
+    its EXFOR flags, ``nn_corpora.flags``): "10277005 run 1"."""
+    p, r = rec.get("pointer"), rec.get("run")
+    return str(rec["EXFORAccessionNumber"]) + (f"#{p}" if p else "") + (f" run {r}" if r else "")
 
 
 def set_label(rec: dict) -> str:

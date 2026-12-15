@@ -13,7 +13,7 @@ Rules (Kyle): plain titles, axes with units and legends inside the figure; data 
 record's y_err) in front of model curves; excluded / out-of-domain sets drawn with open markers and labelled so, data
 in a window band (``band``) half-filled, the bands hatched;
 legends name sets by subentry, first author and year; colours fixed per data set across a target's figures
-(``common.Palette``).
+(``common.Palette``); the runs of one subentry (``run``) share a marker, each in its own colour.
 """
 from __future__ import annotations
 
@@ -143,6 +143,15 @@ def differential_groups(records_by_sector: dict) -> dict[tuple[str, str], list[d
     return out
 
 
+def slot_markers(records) -> list[str]:
+    """The marker of each record of a slot: one per data set, the runs of one subentry (``run``) sharing their
+    subentry's marker (one group; each run has its own colour, ``common.Palette``)."""
+    first: dict = {}
+    for r in records:
+        first.setdefault((r["EXFORAccessionNumber"], r.get("pointer")), len(first))
+    return [MARKERS[first[(r["EXFORAccessionNumber"], r.get("pointer"))] % len(MARKERS)] for r in records]
+
+
 def _marker_kw(rec, colour, marker):
     """Open: excluded / out of domain; half-filled: an angular record in a window band; filled: the rest."""
     if is_open(rec):
@@ -196,12 +205,10 @@ def differential_figures(stem: str, obs: str, projectile: str, records: list[dic
             b = baseline(obs)
             if b is not None:
                 ax.axhline(b + off, color="0.85", lw=0.7, zorder=0)
-            subs = {}
+            marks = slot_markers(s.records)
             for k, r in enumerate(s.records):
                 x, y, e = arrays(r)
-                key = set_key(r)
-                subs[key] = subs.get(key, -1) + 1
-                mk = MARKERS[(k) % len(MARKERS)]
+                mk = marks[k]
                 col = palette.of(r)
                 yy, ee = (y * off, e * off) if obs in LOG_OBS else (y + off, e)
                 ax.errorbar(x, yy, ee, ls="none", ms=4, lw=0.8, capsize=0, zorder=3 + k,
@@ -267,7 +274,11 @@ def integral_figure(stem: str, sector: str, records: list[dict], palette: Palett
     fig, ax = plt.subplots(figsize=(22, 8))
     xmin, xmax = np.inf, 0.0
     # large sets first (underneath), small ones on top with larger markers so single points stay visible
-    for k, r in enumerate(sorted(records, key=lambda r: (-len(r["data"]["x"]), set_key(r)))):
+    size: dict = {}  # the runs of one subentry drawn together: ordered by the subentry's largest record
+    for r in records:
+        size[r["EXFORAccessionNumber"]] = max(size.get(r["EXFORAccessionNumber"], 0), len(r["data"]["x"]))
+    order = sorted(records, key=lambda r: (-size[r["EXFORAccessionNumber"]], r["EXFORAccessionNumber"], set_key(r)))
+    for k, r in enumerate(order):
         x, y, e = arrays(r)
         if x.size == 0:
             continue
