@@ -7,8 +7,8 @@ producer            what                                                        
 windows             the rows of ``spec/windows.csv`` with a window band (an edge that is   the build; figures from
                     borderline), with the evidence anchor and figure; per system the       ``window_figures`` (a dir)
                     final σ_tot use (``sigma_tot_use``)
-kd03_distance       a used σ_tot / σ_R set whose points in use sit on average more than    the build; KD03 (cache or
-                    10 % from KD03 (``KD03_DISTANCE``): look; a review aid only            jitr at the pinned rev)
+kd03_distance       a used σ_tot / σ_R set far from KD03 (|mean| over 25 %) or offset as a   the build; KD03 (cache or
+                    whole (median over 5 %, 75 % on one side): look; review aid only       jitr at the pinned rev)
 odd_a               odd-A fractions of 5 % or more (``odd_a``): per system and sector,     the build
                     and per record in an isotope's file
 norm_groups         an entry's angular subentries in separate groups by reference          the build, EXFOR BIB
@@ -165,18 +165,37 @@ def sigma_tot_use(ctx: Context):
 # distance from KD03 (a review aid; KD03 is never a curation input)
 # --------------------------------------------------------------------------------------------------------------------
 
-#: a used integral set whose points in use sit on average further than this from KD03 is a look:
-#: |mean(sigma / sigma_KD03 - 1)| over the points in use (signed, so a systematic offset or a lone far point shows and
-#: resonance fluctuations around KD03 average out)
-KD03_DISTANCE = 0.10
+#: a used integral set is a look when its points in use, d = sigma / sigma_KD03 - 1, are (A) far on average:
+#: |mean d| > KD03_FAR, or (B) offset as a whole: at least KD03_MIN_POINTS points, |median d| > KD03_OFFSET and at
+#: least KD03_SAME_SIDE of them on one side of KD03
+KD03_FAR = 0.25
+KD03_OFFSET = 0.05
+KD03_MIN_POINTS = 20
+KD03_SAME_SIDE = 0.75
 KD03_SECTORS = {"neutron_total": "n", "proton_reaction": "p"}
+
+
+def kd03_distance_of(d) -> str | None:
+    """Which rule a set's deviations ``d`` from KD03 meet: "far", "offset" or None."""
+    import numpy as np
+
+    d = np.asarray(d, float)
+    if not d.size:
+        return None
+    if abs(d.mean()) > KD03_FAR:
+        return "far"
+    same = max((d > 0).mean(), (d < 0).mean())
+    if d.size >= KD03_MIN_POINTS and abs(np.median(d)) > KD03_OFFSET and same >= KD03_SAME_SIDE:
+        return "offset"
+    return None
 
 
 @producer("kd03_distance")
 def kd03_distance(ctx: Context):
-    """A used σ_tot or σ_R set whose points in use (outside W_int, its window bands included) sit on average more than
-    ``KD03_DISTANCE`` from KD03: look. Only where KD03 is cached or computable; angular data are not tested (KD03
-    misses their minima and back angles by more than any useful threshold)."""
+    """A used σ_tot or σ_R set whose points in use (outside W_int; window-band points count) are far from KD03 or
+    offset from it as a whole (``kd03_distance_of``): look. A review aid, never a curation input. Only where KD03 is
+    cached or computable and every isotope of the target is in KD03's fit range (A 24-209); angular data are not
+    tested (KD03 misses their minima and back angles by more than any useful threshold)."""
     import numpy as np
 
     from .. import windows as W
@@ -186,6 +205,12 @@ def kd03_distance(ctx: Context):
     table = W.load(ctx.windows_csv).rows if ctx.windows_csv.exists() else {}
     compute = kd03.available()
     for corpus, stem in ctx.covered():
+        A, Z = R.stem_AZ(stem)
+        try:
+            if not all(kd03.in_fit_range(a) for a, _, _ in P._natural_weights(A, Z)):
+                continue
+        except Exception:  # noqa: BLE001
+            continue
         recs_by = ctx.records(corpus, stem)
         for sector, proj in KD03_SECTORS.items():
             recs = [r for r in recs_by.get(sector, []) if R.status(r) == "use"]
@@ -201,18 +226,23 @@ def kd03_distance(ctx: Context):
                 m = (x >= E.min()) & (x <= E.max()) & np.isfinite(y)
                 if row is not None:
                     m &= ~P.in_bands(x, row.int_) | P.in_bands(x, row.int_check)
-                if not m.any():
+                d = y[m] / np.interp(np.log(x[m]), np.log(E), s) - 1.0 if m.any() else np.array([])
+                rule = kd03_distance_of(d)
+                if rule is None:
                     continue
-                d = y[m] / np.interp(np.log(x[m]), np.log(E), s) - 1.0
-                mean = float(d.mean())
-                if abs(mean) <= KD03_DISTANCE:
-                    continue
-                rng = f"{x[m].min():.3g} MeV" if m.sum() == 1 else f"{x[m].min():.3g}–{x[m].max():.3g} MeV"
-                yield Item(corpus, stem, "KD03 distance", "look",
-                           f"{R.set_label(r)}: {mean:+.0%} from KD03 on average",
-                           f"Its {int(m.sum())} point{'s' if m.sum() > 1 else ''} in use ({rng}) sit on average "
-                           f"{mean:+.0%} from KD03 (mean of σ/σ_KD03 − 1; look above {KD03_DISTANCE:.0%}). A "
-                           "review aid: KD03 is not a curation input.",
+                n = int(m.sum())
+                rng = f"{x[m].min():.3g} MeV" if n == 1 else f"{x[m].min():.3g}–{x[m].max():.3g} MeV"
+                if rule == "far":
+                    title = f"{R.set_label(r)}: {d.mean():+.0%} from KD03 on average"
+                    why = f"mean of σ/σ_KD03 − 1 is {d.mean():+.0%} (look beyond ±{KD03_FAR:.0%})"
+                else:
+                    same = max((d > 0).mean(), (d < 0).mean())
+                    title = f"{R.set_label(r)}: offset {np.median(d):+.0%} from KD03"
+                    why = (f"median of σ/σ_KD03 − 1 is {np.median(d):+.0%} with {same:.0%} of the points on one side "
+                           f"(look beyond ±{KD03_OFFSET:.0%} with {KD03_SAME_SIDE:.0%}, {KD03_MIN_POINTS}+ points)")
+                yield Item(corpus, stem, "KD03 distance", "look", title,
+                           f"Its {n} point{'s' if n > 1 else ''} in use ({rng}): {why}. A review aid: KD03 is not "
+                           "a curation input.",
                            subentry=str(r["EXFORAccessionNumber"])[:8], record=R.set_key(r), projectile=proj)
 
 

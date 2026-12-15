@@ -493,7 +493,7 @@ def test_sigma_tot_use_of_test_data_and_dropped_bands(build):
 
 
 def test_a_used_integral_set_far_from_kd03_is_a_look(build, monkeypatch):
-    """|mean(σ/σ_KD03 − 1)| over the points in use above KD03_DISTANCE: look; points inside W_int do not count."""
+    """Far from KD03 on average, or offset as a whole: look; points inside W_int do not count."""
     import nn_corpora.review.producers as PR
 
     path = build / "data/elm/neutron_total/Pb_208.json"
@@ -508,7 +508,9 @@ def test_a_used_integral_set_far_from_kd03_is_a_look(build, monkeypatch):
                                                                              np.array([5.0, 5.0])))
     got = [it for it in I.collect(I.Context(build, [("elm", "Pb_208")]), ["kd03_distance"])]
     assert [(it.record, it.level) for it in got] == [("N0002002", "look")]
-    assert got[0].title.endswith("+48% from KD03 on average") and f"{PR.KD03_DISTANCE:.0%}" in got[0].text
+    assert got[0].title.endswith("+48% from KD03 on average") and f"{PR.KD03_FAR:.0%}" in got[0].text
+    assert PR.kd03_distance_of(np.full(30, -0.07)) == "offset" and PR.kd03_distance_of(np.full(10, -0.07)) is None
+    assert PR.kd03_distance_of(np.r_[np.full(15, -0.2), np.full(15, 0.1)]) is None
 
 
 def test_a_subentry_at_many_energies_in_a_slot_gets_one_range_label():
