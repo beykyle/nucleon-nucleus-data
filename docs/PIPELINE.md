@@ -106,6 +106,7 @@ root, logs to `logs/`).
 | `nn_corpora.review.trace` | `python -m nn_corpora.review.trace KEY [--corpus elm] [--from canonical\|raw] [--plot DIR]`: a record's chain step by step from the canonical (converted) or raw EXFOR points, with the code location of each step and of the names its reason cites, and a figure of each step's changes; records with a `drop`, `window` or `combine` are replayed from EXFOR |
 | `nn_corpora.review.plots`, `nn_corpora.review.common` | figures of the curated data: differential per observable and energy slot, integral per sector, sector overviews, the σ_tot averaging per set (`nn_corpora.averaging`); fixed colours per data set |
 | `nn_corpora.review.dossier`, `scripts/make_dossiers.py` | one notebook per system (`notebooks/review/<corpus>/<stem>.ipynb`, committed unexecuted; `write`, `list`, `run`): inventory with the system's entries of `excluded.json`, plots, the evaluation steps, σ_tot averaging, traces, the odd-A composition. `scripts/dossiers.slurm` executes them as a slurm array into HTML (`NN_DOSSIER_OUT`, default `build/dossiers`; never committed). Verdicts: [docs/curation/review_log.md](curation/review_log.md) |
+| `nn_corpora.review.items`, `nn_corpora.review.producers`, `nn_corpora.review.page`, `scripts/review.py` | the per-system review: `python scripts/review.py --corpus elm --system Pb_208 [--build DIR] [--out DIR] [--levels decide,look] [--inputs FILE]` collects the review items of a build (every note a review tool makes about a system or a data set, level `decide` / `look` / `info`) into `<out>/review_items.json` (and `review_items.md`, one section per producer), and writes one HTML dossier per system: the decide items first, the system's rules (window rows with evidence, composition after the 1 % cut, the normalisation groups with their colours), the curated figures (colour = normalisation group, marker = subentry, lighter fill = a flagged run, open = excluded, numbered badges on the data sets with notes), one row per data set (status, EXFOR → curated from the chain, trace, items, verdict cell) and the σ_tot averaging; `--all` writes the index (`--dossiers`: every dossier). Items never go into records. Verdicts: `<stem>_verdicts.csv`, merged into [docs/curation/review_log.md](curation/review_log.md) by `--merge-verdicts`. See "Review items" below |
 | `nn_corpora.review.band` | where a record says it lies in a window band (the field names of `nn_corpora.windows`: `curation.window_band` on angular records, `selection.band_e_range_MeV` on integral records; status is only `use` or `excluded`) |
 | `nn_corpora.flags`, `spec/flags.csv` | the EXFOR flags that mark separate runs: one row per (subentry, flag value), kind `run` / `drop` / `keep` with its reason; `elm_curate.split_runs` and `integral_curate.split_runs` write one record per run (docs/METHODS.md, Runs of a data set). The change gate's `flag split` category is keyed on this table |
 | `nn_corpora.norm_groups`, `scripts/norm_groups_review.py` | the angular normalisation groups: `build.py` writes them after a corpus's angular sectors; `python scripts/norm_groups_review.py [--data DIR] OUT.md` lists every entry with more than one angular subentry in use, what differs between its subentries (reference, year, institute, facility, target, energies, observable) and the default grouping with its amplitudes, entries of differing references first (reads the EXFOR BIB). A review list, never data |
@@ -119,6 +120,43 @@ imports them). `scripts/review_py.sh` runs that environment's python (`REVIEW_EN
 `NN_X4DB`, which it requires: a trace replays from the build's EXFOR database and no other (an `X43I_DATAPATH` from a
 login profile, which slurm jobs inherit, may name an older database whose index has rows without data sets). Without
 jitr and rxmc everything but the KD03 curves works.
+
+### Review items
+
+A review item (`nn_corpora.review.items.Item`) says one thing about a system (`corpus`, `system`: the target file
+stem), one of its subentries (`subentry`) or one data set (`record`: `common.set_key`, e.g. `10277005 run 1`): `kind`,
+`level` (`decide`: an open decision; `look`: worth a look; `info`: context), `title`, `text`, `evidence`, and `source`
+(the producer). The dossier puts each item next to the rows of its data set (an item on a subentry goes to every run
+of it); system items go to the decisions list or the system's notes. Items live in `review_items.json` next to the
+dossiers, never in `data/`.
+
+Producers (`nn_corpora.review.producers`): `windows` (the rows of `spec/windows.csv`), `window_impact` (σ_tot / σ_R use
+against the previous corpus; a log), `odd_a`, `norm_groups` (shared angular groups), `flags` (`spec/flags.csv` and the
+records' FLAG notes), `flag_census` (census categories the flag table does not settle), `preliminary` (EXFOR STATUS
+(PRELM) and BIB mentions; reads the EXFOR database), `gate` (the change gate's categories per data set from
+`scripts/system_changes.py --json`; a log) and `notes` (hand-written notes, YAML). The inputs outside the build are
+named in the `--inputs` YAML: `notes`, `census`, `gate`, `window_impact`, `window_figures`.
+
+**Adding a producer.** Write one function in `nn_corpora/review/producers.py` (or any module imported before
+`items.collect`) and register it; nothing else changes (the CLI, the file, the dossier and the index pick it up):
+
+```python
+@producer("my_check")
+def my_check(ctx: Context):                 # ctx.build, ctx.records(corpus, stem), ctx.excluded(...), ctx.inputs
+    for corpus, stem in ctx.covered():
+        for sec, recs in ctx.records(corpus, stem).items():
+            for r in recs:
+                if looks_odd(r):
+                    yield Item(corpus, stem, "my check", "look", "what is odd", "why, with numbers",
+                               subentry=r["EXFORAccessionNumber"][:8], record=common.set_key(r))
+```
+
+An input outside the build: read `ctx.inputs.get("name")` (yield nothing when it is missing) and add the name to
+`INPUTS` in `scripts/review.py`. Test the producer on mock data (`tests/test_review_items.py`).
+
+A notes file is a YAML list; each note has `title`, `level` and either `system` (`elm/Pb_0`) or `subentry` /
+`subentries` (placed in every system whose files hold them), and optionally `record`, `kind`, `text`, `evidence`,
+`projectile`.
 
 ## Coverage of the tabulated corpora
 

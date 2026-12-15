@@ -1,0 +1,326 @@
+"""Review items (nn_corpora.review.items, .producers) and the per-system page (nn_corpora.review.page)."""
+from __future__ import annotations
+
+import json
+import os
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")
+
+import numpy as np  # noqa: E402
+import pytest  # noqa: E402
+
+from nn_corpora.review import common as R  # noqa: E402
+from nn_corpora.review import items as I  # noqa: E402
+from nn_corpora.review import page as PG  # noqa: E402
+from nn_corpora.review import plots as P  # noqa: E402
+from nn_corpora.review import producers as PR  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def _rec(sub, sector="elastic_diff_xs", E=10.0, run=None, status="use", target="Pb-208", **kw):
+    r = {"EXFORAccessionNumber": sub, "energy": E, "sector": sector, "type": "ECS", "projectile": "neutron",
+         "target": target, "source": "A.Author, et al., Journal 1, 1 (1999);  Data taken from EXFOR",
+         "data": {"x": [20.0, 40.0, 60.0], "y": [1.0, 0.5, 0.2], "y_err": [0.1, 0.05, 0.02]},
+         "curation": {"status": status, "reasons": [] if status == "use" else ["why"]}, "chain": [], **kw}
+    if run:
+        r["run"] = run
+    return r
+
+
+WINDOWS = """corpus,target,projectile,W_ang,W_int,W_ang_check,W_int_check,write_from_MeV,source,evidence,reason
+elm,Pb_0,n,floor-1.28,floor-0.64,,0.32-0.64,,data,evidence/windows.md#n-pb,fluctuations; marginal at 0.32-0.64
+elm,Pb_208,n,floor-2.56,floor-1.28,,,,data,evidence/windows.md#n-pb,fluctuations
+"""
+
+
+@pytest.fixture()
+def build(tmp_path):
+    """A small build: elm Pb_208 (angular: a shared normalisation group, a split subentry, an enriched sigma_tot set)
+    and Pb_0 (natural sigma_tot), the window and flag tables."""
+    d = tmp_path / "data" / "elm"
+    comps = [{"group": "E0001/xs/Pb-208", "fraction": 0.05, "kind": "scale", "reason": "shared"}]
+    ang = [_rec("E0001002", norm_group="E0001/xs/Pb-208", normalization_components=comps),
+           _rec("E0001003", E=12.0, norm_group="E0001/xs/Pb-208", normalization_components=comps),
+           _rec("F0002002", run="main", norm_group="F0002002", flag_notes={"1": "measured later"}),
+           _rec("F0002002", run="1", norm_group="F0002002", flag_notes={"1": "measured later"}),
+           _rec("G0003002", E=30.0, status="excluded")]
+    tot = [_rec("10047092", "neutron_total", None, target="Pb-208", norm_group="10047",
+                composition={"kind": "enriched", "isotopes": [[204, 82, 0.02], [207, 82, 0.278], [208, 82, 0.702]],
+                             "note": "208Pb 0.702"})]
+    nat = [_rec("41518002", "neutron_total", None, target="Pb-0", natural_target=True)]
+    for sec, stem, recs in (("elastic_diff_xs", "Pb_208", ang), ("neutron_total", "Pb_208", tot),
+                            ("neutron_total", "Pb_0", nat)):
+        (d / sec).mkdir(parents=True, exist_ok=True)
+        (d / sec / f"{stem}.json").write_text(json.dumps(recs))
+    (d / "excluded.json").write_text(json.dumps({"corpus": "elm", "sectors": {"elastic_diff_xs": {"excluded": [
+        {"subentry": "H0004002", "target": "Pb-208", "energy": 5.0,
+         "chain": [{"op": "exclude", "stage": "read", "reason": "no uncertainty given in EXFOR"}]}]}}}))
+    (tmp_path / "spec").mkdir()
+    (tmp_path / "spec" / "windows.csv").write_text(WINDOWS)
+    (tmp_path / "spec" / "flags.csv").write_text("subentry,flag,kind,reason\nF0002002,1,run,separate measurement\n")
+    return tmp_path
+
+
+# --------------------------------------------------------------------------------------------------------------------
+# items: schema, file, merge
+# --------------------------------------------------------------------------------------------------------------------
+
+def test_item_schema():
+    it = I.Item("elm", "Pb_208", "flag", "look", "t", subentry="F0002002", record="F0002002 run 1")
+    assert I.Item.from_dict(it.to_dict()) == it
+    with pytest.raises(ValueError, match="level"):
+        I.Item("elm", "Pb_208", "flag", "urgent", "t")
+    with pytest.raises(ValueError, match="names its subentry"):
+        I.Item("elm", "Pb_208", "flag", "info", "t", record="F0002002 run 1")
+    with pytest.raises(ValueError, match="not a data set"):
+        I.Item("elm", "Pb_208", "flag", "info", "t", subentry="F0002002", record="E0001002")
+    with pytest.raises(ValueError, match="unknown item fields"):
+        I.Item.from_dict({**it.to_dict(), "verdict": "ok"})
+
+
+def test_items_file_round_trip(tmp_path):
+    its = [I.Item("elm", "Pb_208", "flag", "info", "a", source="flags"),
+           I.Item("elm", "Pb_208", "window", "decide", "b", source="notes")]
+    I.write(its, tmp_path / "review_items.json")
+    assert I.read(tmp_path / "review_items.json") == its
+    doc = json.loads((tmp_path / "review_items.json").read_text())
+    assert doc["counts"]["by_level"] == {"info": 1, "decide": 1}
+    assert doc["counts"]["by_source"] == {"flags": {"info": 1}, "notes": {"decide": 1}}
+
+
+def test_items_merge_by_record():
+    rows = [("row-1", "F0002002 run main"), ("row-2", "F0002002 run 1"), ("row-3", "E0001002")]
+    sub = I.Item("elm", "Pb_208", "flag", "info", "every run", subentry="F0002002")
+    run = I.Item("elm", "Pb_208", "flag", "look", "one run", subentry="F0002002", record="F0002002 run 1")
+    sys_ = I.Item("elm", "Pb_208", "window", "decide", "the system")
+    gone = I.Item("elm", "Pb_208", "flag", "info", "no row", subentry="Z9999002")
+    by, apart = I.attach([sub, run, sys_, gone], rows)
+    assert by == {"row-1": [sub], "row-2": [sub, run], "row-3": []}
+    assert apart == [sys_, gone]
+
+
+def test_adding_a_producer_is_one_registration(build):
+    @I.producer("test_extra")
+    def extra(ctx):
+        yield I.Item("elm", "Pb_208", "extra", "look", "from a new tool")
+
+    try:
+        got = I.collect(I.Context(build), ["test_extra"])
+        assert [(it.source, it.title) for it in got] == [("test_extra", "from a new tool")]
+        assert "test_extra" in I.counts(got)["by_source"]
+        assert "## test_extra (1 items: 0 decide, 1 look, 0 info)" in I.markdown(got)
+    finally:
+        I.PRODUCERS.pop("test_extra")
+
+
+def test_context_covers_only_its_systems(build):
+    ctx = I.Context(build, [("elm", "Pb_0")])
+    got = I.collect(ctx, ["windows"])
+    assert {it.system for it in got} == {"Pb_0"}
+    assert I.Context(build).all_systems == [("elm", "Pb_0"), ("elm", "Pb_208")]
+
+
+# --------------------------------------------------------------------------------------------------------------------
+# producers on mock data
+# --------------------------------------------------------------------------------------------------------------------
+
+def test_windows_producer(build, tmp_path):
+    figs = tmp_path / "figs"
+    figs.mkdir()
+    (figs / "elm_Pb_0_n.png").write_bytes(b"png")
+    got = {it.system: it for it in I.collect(I.Context(build, inputs={"window_figures": figs}), ["windows"])}
+    assert got["Pb_0"].level == "look" and "W_int band 0.32-0.64" in got["Pb_0"].text
+    assert str(figs / "elm_Pb_0_n.png") in got["Pb_0"].evidence
+    assert got["Pb_208"].level == "info" and got["Pb_208"].projectile == "n"
+
+
+def test_window_impact_producer(build, tmp_path):
+    f = tmp_path / "impact.json"
+    f.write_text(json.dumps([
+        dict(key="elm/Pb_0/n", old_written=10, old_used=8, new_written=10, new_used=10, new_band=2,
+             old_from=0.64, new_from=0.32, newly_excluded=["41518002"], lower_cut=True, write_from=0.16, use_from=0.32,
+             drops=[], band=[[0.32, 0.64]]),
+        dict(key="elm/Pb_208/n", old_written=5, old_used=5, new_written=5, new_used=5, new_band=0, old_from=1.0,
+             new_from=1.0, newly_excluded=[], lower_cut=False, write_from=0.64, use_from=1.28, drops=[], band=[])]))
+    got = I.collect(I.Context(build, inputs={"window_impact": f}), ["window_impact"])
+    assert {(it.system, it.subentry) for it in got} == {("Pb_0", ""), ("Pb_0", "41518002")}
+    assert all("(log)" in it.kind and it.level == "info" for it in got)
+
+
+def test_odd_a_producer(build):
+    got = I.collect(I.Context(build), ["odd_a"])
+    rec = [it for it in got if it.subentry == "10047092"]
+    assert len(rec) == 1 and rec[0].level == "look" and "27.8%" in rec[0].title and rec[0].record == "10047092"
+    nat = [it for it in got if it.system == "Pb_0"]
+    assert nat and not nat[0].subentry and nat[0].level == "look"          # natPb: 207Pb 22.1 %
+
+
+def test_norm_groups_producer(build):
+    got = I.collect(I.Context(build), ["norm_groups"])
+    assert sorted((it.subentry, it.level) for it in got) == [("", "look"), ("E0001002", "info"), ("E0001003", "info")]
+    assert all("E0001/xs/Pb-208" in it.title for it in got)
+
+
+def test_flags_producers(build, tmp_path):
+    got = I.collect(I.Context(build), ["flags"])
+    assert [(it.subentry, it.title) for it in got] == [("F0002002", "EXFOR FLAG: 1 run")]
+    census = tmp_path / "census.json"
+    census.write_text(json.dumps({"subentries": {
+        "F0002002": {"category": {"1": "run", "2": "unclear"}, "notes": {"2": "a second detector?"}},
+        "E0001002": {"category": {"1": "drop"}, "notes": {"1": "bad point"}},
+        "Z9999002": {"category": {"1": "unclear"}}}}))
+    got = I.collect(I.Context(build, inputs={"census": census}), ["flag_census"])
+    assert sorted((it.subentry, it.level) for it in got) == [("E0001002", "look"), ("F0002002", "look")]
+    assert "flag 2 unclear" in next(it.title for it in got if it.subentry == "F0002002")
+
+
+def test_preliminary_producer(build, monkeypatch):
+    from nn_corpora import decisions as D
+    from nn_corpora import x4text
+
+    bib = {"E0001": {"E0001001": ("BIB", "STATUS     (PRELM) Preliminary data", "ENDBIB"), "E0001002": (),
+                     "E0001003": ()},
+           "41518": {"41518001": ("BIB", "TITLE      Preliminary results of the measurements", "ENDBIB"),
+                     "41518002": ()},
+           "G0003": {"G0003002": ("BIB", "STATUS     (PRELM)", "ENDBIB")}}
+    monkeypatch.setattr(x4text, "subentries", lambda e: bib.get(e) or (_ for _ in ()).throw(FileNotFoundError(e)))
+    monkeypatch.setitem(D.PRELIMINARY, "E0001003", None)
+    got = {(it.subentry, it.level): it for it in I.collect(I.Context(build), ["preliminary"])}
+    assert ("E0001002", "decide") in got and "not in decisions.PRELIMINARY" in got[("E0001002", "decide")].title
+    rows = {r["EXFORAccessionNumber"]: r for r in json.loads((build / "data/elm/elastic_diff_xs/Pb_208.json").read_text())}
+    assert rows["E0001002"]["curation"]["status"] == "use"
+    assert ("E0001003", "info") in got                                   # registered
+    assert "(not in use)" in got[("G0003002", "info")].title             # excluded anyway: context only
+    assert got[("41518002", "info")].text.startswith("TITLE: Preliminary results")
+    assert ("H0004002", "look") in got                                   # not in the database: not checked
+
+
+def test_gate_producer(build, tmp_path):
+    f = tmp_path / "changes.json"
+    ch = lambda sub, cats: dict(kind="record", corpus="elm", sector="elastic_diff_xs",  # noqa: E731
+                                system=["elm", "Pb_208", "n"], sub=sub, pointer="", energy=10.0,
+                                aspects=sorted(cats), categories=cats, points=3, training=True)
+    f.write_text(json.dumps({"base": "B", "new": "N", "changes": [
+        ch("E0001002", {"norm_groups": "normalisation groups", "text": "text-only"}),
+        ch("E0001003", {"text": "text-only"})]}))
+    got = I.collect(I.Context(build, inputs={"gate": f}), ["gate"])
+    assert [(it.subentry, it.kind) for it in got] == [("E0001002", "change (log)")]
+    assert "normalisation groups" in got[0].title and "text-only" not in got[0].title
+
+
+def test_notes_producer(build, tmp_path):
+    f = tmp_path / "notes.yaml"
+    f.write_text("- {system: elm/Pb_0, level: decide, title: confirm the band, projectile: n}\n"
+                 "- {subentry: '10047092', level: decide, title: mixture or exclude}\n"
+                 "- {subentry: '99999002', level: info, title: nowhere}\n")
+    ctx = I.Context(build, inputs={"notes": f})
+    got = I.collect(ctx, ["notes"])
+    assert [(it.system, it.subentry, it.level) for it in got] == [("Pb_0", "", "decide"),
+                                                                    ("Pb_208", "10047092", "decide")]
+    assert ctx.warnings and "99999002" in ctx.warnings[0]
+    f.write_text("- {system: elm/Pb_0, level: decide, title: t, verdict: ok}\n")
+    with pytest.raises(ValueError, match="unknown fields"):
+        I.collect(I.Context(build, inputs={"notes": f}), ["notes"])
+
+
+# --------------------------------------------------------------------------------------------------------------------
+# colours: one per normalisation group, fixed order
+# --------------------------------------------------------------------------------------------------------------------
+
+def test_colour_is_the_normalisation_group_stable_and_in_fixed_order():
+    a = dict(_rec("E0001002", E=12.0), norm_group="E0001/xs")
+    b = dict(_rec("E0001003", E=14.0), norm_group="E0001/xs")
+    c = _rec("F0002002", E=5.0)
+    d = _rec("G0003002", E=20.0)
+    pal = R.Palette({"elastic_diff_xs": [d, b, a, c]})
+    base = R._base_colours()
+    assert pal.of(c) == base[0] and pal.of(a) == pal.of(b) == base[1] and pal.of(d) == base[2]  # by lowest energy
+    assert R.Palette({"elastic_diff_xs": [c, a, b, d]}).of(a) == pal.of(a)                       # stable
+    assert [k for _, k, _ in pal.legend()] == ["F0002002", "E0001/xs", "G0003002"]
+
+
+def test_runs_share_colour_and_marker_and_differ_in_fill():
+    runs = [_rec("F0002002", run=r) for r in ("main", "1", "2")]
+    pal = R.Palette({"elastic_diff_xs": runs})
+    assert len({pal.of(r) for r in runs}) == 1
+    marks = P.slot_markers(runs)
+    assert len(set(marks)) == 1
+    faces = [P._marker_kw(r, pal.of(r), marks[0])["mfc"] for r in runs]
+    assert faces[0] == pal.of(runs[0]) and len({str(f) for f in faces}) == 3
+    assert P._marker_kw(dict(runs[1], curation={"status": "excluded", "reasons": ["x"]}), "C0", "o")["mfc"] == "white"
+
+
+# --------------------------------------------------------------------------------------------------------------------
+# the page
+# --------------------------------------------------------------------------------------------------------------------
+
+def test_rows_every_data_set_and_the_left_out_ones(build):
+    ctx = I.Context(build)
+    rows = PG.build_rows(ctx.records("elm", "Pb_208"), ctx.excluded("elm", "Pb_208"))
+    assert [(r.n, r.sector, r.key) for r in rows] == [
+        (1, "elastic_diff_xs", "E0001002"), (2, "elastic_diff_xs", "E0001003"),
+        (3, "elastic_diff_xs", "F0002002 run main"), (4, "elastic_diff_xs", "F0002002 run 1"),
+        (5, "elastic_diff_xs", "G0003002"), (6, "neutron_total", "10047092"), (7, "elastic_diff_xs", "H0004002")]
+    assert rows[-1].left_out["reason"] == "no uncertainty given in EXFOR"
+    assert PG.status_line(rows[4])[0] == "excluded 1"
+
+
+def test_badges_drawn_on_the_sets_with_notes(build):
+    import matplotlib.pyplot as plt
+
+    ctx = I.Context(build)
+    recs = ctx.records("elm", "Pb_208")["elastic_diff_xs"]
+    fig, _ = next(P.differential_figures("Pb_208", "dsdo", "neutron", recs, R.Palette({"elastic_diff_xs": recs}),
+                                         "elm", kd=False, badges={"E0001003": 2}))
+    ax = fig.axes[0]
+    assert [t.get_text() for t in ax.texts if t.get_text() == "2"] == ["2"]
+    assert any(t.get_text().startswith("[2] E0001003") for t in ax.get_legend().get_texts())
+    plt.close(fig)
+
+
+def test_verdicts_merge_into_the_log(tmp_path):
+    log = tmp_path / "review_log.md"
+    log.write_text("# Review log\n\n## elm (1 systems)\n\n| system | verdict |\n|---|---|\n| natPb | |\n")
+    f = tmp_path / "v.csv"
+    head = ",".join(PG.VERDICT_COLUMNS)
+    f.write_text(head + "\nelm,Pb_208,1,elastic_diff_xs,E0001002,use 1,0,1,0,ok,,\n"
+                 "elm,Pb_208,2,elastic_diff_xs,E0001003,use 1,0,0,1,,,\n")
+    assert PG.merge_verdicts([f], log) == 1
+    f.write_text(head + "\nelm,Pb_208,1,elastic_diff_xs,E0001002,use 1,0,1,0,changes,drop point 3,a | b\n")
+    assert PG.merge_verdicts([f], log) == 1
+    text = log.read_text()
+    assert text.startswith("# Review log") and "| natPb | |" in text
+    assert text.count("| elm | Pb_208 | E0001002 | elastic_diff_xs |") == 1
+    assert "| changes | drop point 3 | a / b |" in text
+
+
+def test_dossier_end_to_end_on_a_small_real_system(tmp_path, monkeypatch):
+    """Sr_88 of the committed corpus (a σ_tot set, a dσ/dΩ and an A_y record): items, the page, its rows and figures,
+    the verdict CSV and the index."""
+    talys = tmp_path / "talys"
+    (talys / "structure" / "masses").mkdir(parents=True)
+    monkeypatch.setenv("NN_TALYS_DIR", str(talys))
+    monkeypatch.setattr(P.kd03, "CACHE", tmp_path / "no_cache")
+    ctx = I.Context(ROOT, [("elm", "Sr_88")])
+    names = [n for n in I.PRODUCERS if n != "preliminary" or os.environ.get("X43I_DATAPATH")] or None
+    its = I.collect(ctx, names)
+    its.append(I.Item("elm", "Sr_88", "note", "decide", "a test decision", subentry="10729004", source="test"))
+    out = tmp_path / "review"
+    page = PG.Dossier(ctx, "elm", "Sr_88", its, out, compute_kd=False, traces=True).write()
+    html = page.read_text()
+    for head in ("1. Decisions for this system", "2. The system's rules", "3. Curated data", "4. Data sets",
+                 "5. σ_tot averaging per set"):
+        assert head in html
+    assert "a test decision" in html and 'href="#row-' in html
+    n_rows = html.count('<tr id="row-')
+    assert n_rows >= 3
+    assert len(list((out / "elm" / "Sr_88").glob("fig_*.png"))) >= 3
+    lines = (out / "elm" / "Sr_88_verdicts.csv").read_text().splitlines()
+    assert lines[0] == ",".join(PG.VERDICT_COLUMNS) and len(lines) == n_rows + 1
+    idx = PG.index(ctx, its, out).read_text()
+    assert 'href="elm/Sr_88.html"' in idx
+    assert np.all([lv in idx for lv in I.LEVELS])

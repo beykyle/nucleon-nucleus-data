@@ -8,6 +8,11 @@ per system here: `ok`, `changes` or `hold`; list subentry-level actions (each ch
 Columns: *records* = records in the corpus files (all sectors, `*_direct` copies included); *verdict*; *actions*
 (subentry: action and reason); *date*; *notes*.
 
+Verdicts per data set: fill in the dossier's `<stem>_verdicts.csv` (`scripts/review.py`; one row per data set, the
+columns verdict, action and note) and merge it with `python scripts/review.py --merge-verdicts CSV ...`: the rows with
+a verdict go to the section "Verdicts per data set" at the end of this file, one row per (corpus, system, data set,
+sector).
+
 ## elm (32 systems)
 
 | system | records | verdict | actions | date | notes |
