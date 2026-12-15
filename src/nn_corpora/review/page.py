@@ -285,6 +285,17 @@ def lv(level: str) -> str:
     return f'<span class="lv" style="background:{LEVEL_COLOUR[level]}">{level}</span>'
 
 
+def items_html(items: list[I.Item]) -> str:
+    """decide and look items listed; info items collapsed under one line."""
+    items = sorted(items, key=lambda i: I.LEVELS.index(i.level))
+    shown = "".join(f"<li>{item_html(it)}</li>" for it in items if it.level != "info")
+    info = [it for it in items if it.level == "info"]
+    if info:
+        shown += (f"<li><details><summary class=muted>{len(info)} info</summary><ul class=items>"
+                  + "".join(f"<li>{item_html(it)}</li>" for it in info) + "</ul></details></li>")
+    return f"<ul class=items>{shown}</ul>" if shown else ""
+
+
 def item_html(it: I.Item, link: str = "") -> str:
     head = f"{lv(it.level)} <b>{esc(it.title)}</b>"
     if it.record or it.subentry:
@@ -312,7 +323,7 @@ class Dossier:
         self.rows = build_rows(self.records, ctx.excluded(corpus, stem))
         by_row, self.system_items = I.attach(self.items, [(r.rid, r.key) for r in self.rows])
         for r in self.rows:
-            r.items = by_row[r.rid]
+            r.items = [it for it in by_row[r.rid] if not self._routine(it, r)]
         self.table = W.load(ctx.windows_csv).rows if ctx.windows_csv.exists() else {}
         self.windows = {p: self.table[(corpus, stem, p)] for p in ("n", "p") if (corpus, stem, p) in self.table}
         self.directs = {}
@@ -322,6 +333,13 @@ class Dossier:
                     self.directs[(sec.replace("_direct", ""),) + _direct_key(r)] = r
         self.dir = self.out / corpus / stem
         self.figs: dict[str, list[str]] = {}
+
+    def _routine(self, it: I.Item, row: Row) -> bool:
+        """An info item that restates what the row's chain summary or status already shows (not repeated)."""
+        if it.level != "info" or row.left_out is not None:
+            return False
+        shown = status_line(row)[1] + [f for r in row.records for f in record_facts(r)]
+        return any(I.repeats(f"{it.title} {it.text}", f) for f in shown)
 
     # ------------------------------------------------------------------------------------------------------------
     @property
@@ -530,7 +548,7 @@ class Dossier:
             else:
                 a, y, pts, fs = "", "", "", []
             badge = f'<span class="badge">{r.n}</span>' if r.badged else str(r.n)
-            its = "".join(f"<li>{item_html(it)}</li>" for it in sorted(r.items, key=lambda i: I.LEVELS.index(i.level)))
+            its = items_html(r.items)
             tr = f'<a href="{esc(traces[r.n])}">trace</a>' if traces.get(r.n) else '<span class="muted">–</span>'
             out.append(
                 f'<tr id="{r.rid}"{" class=left" if r.left_out is not None else ""}><td>{badge}</td>'
@@ -538,7 +556,7 @@ class Dossier:
                 f"<td>{esc(energies(r))}</td><td>{pts}</td>"
                 f"<td><b>{esc(st)}</b>" + ("<br>" + "<br>".join(esc(_short(w, 300)) for w in why) if why else "")
                 + "</td><td><ul class=facts>" + "".join(f"<li>{esc(f)}</li>" for f in fs) + "</ul></td>"
-                f"<td>{tr}</td><td><ul class=items>{its}</ul></td><td class=verdict></td></tr>")
+                f"<td>{tr}</td><td>{its}</td><td class=verdict></td></tr>")
         return "\n".join(out + ["</table>"])
 
     # ------------------------------------------------------------------------------------------------------------
@@ -566,8 +584,7 @@ class Dossier:
             "<h3>Composition of the natural and composite samples</h3>", self.composition_html(),
             "<h3>Normalisation groups in use (the figures' colours)</h3>", self.norm_groups_html(),
             "<h3>Other notes on the system</h3>",
-            "<ul class=items>" + "".join(f"<li>{item_html(it)}</li>" for it in self.system_items
-                                         if it.level != "decide") + "</ul>",
+            items_html([it for it in self.system_items if it.level != "decide"]) or "<p>None.</p>",
             "<h2>3. Curated data</h2><p>Colour: normalisation group (the table above); marker: subentry; lighter "
             "fill: a flagged run of a split subentry; open: excluded; half-filled: in a window band (integral: "
             "hatched band); a numbered badge: the row below has decide or look items. KD03 (grey) behind.</p>",
@@ -582,9 +599,9 @@ class Dossier:
             from .plots import AVERAGING_NOTE
             parts.append(f"<p class=small>{esc(AVERAGING_NOTE)}</p>")
             for row, png in sig:
-                its = "".join(f"<li>{item_html(it)}</li>" for it in row.items)
                 parts.append(f'<h3>row <a href="#{row.rid}">{row.n}</a>: {esc(row.key)}</h3>'
-                             + (f"<ul class=items>{its}</ul>" if its else "") + f"<img class=fig src='{esc(png)}'>")
+                             + items_html([it for it in row.items if it.level != "info"])
+                             + f"<img class=fig src='{esc(png)}'>")
         parts.append("</body></html>")
         page = self.out / self.corpus / f"{self.stem}.html"
         page.parent.mkdir(parents=True, exist_ok=True)

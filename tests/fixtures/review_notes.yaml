@@ -1,0 +1,22 @@
+# An example notes file for scripts/review.py --inputs (notes: FILE). Hand notes say what no record and no producer
+# says: one target (system, subentry, subentries or record), a level, a short title and at most 300 characters of
+# text; a longer argument goes to evidence. The real notes live outside this repository.
+- system: elm/Pb_0
+  projectile: n
+  level: decide
+  kind: window
+  title: "natPb(n) W_int band 0.32-0.64 MeV: confirm"
+  text: The band holds the averages between the clear-structure and outer edges; they stay in use, marked.
+  evidence: evidence/windows.md#n-pb
+- subentry: "10047092"
+  level: decide
+  kind: odd-A
+  title: "'208Pb' sample with 27.8 % 207Pb: mixture or exclude"
+  text: Keep it as a mixture, or take it out of the 208Pb system.
+- record: "F0002002 run 1"
+  level: look
+  kind: flag
+  title: the flagged run reads lower
+- subentries: ["E0001002", "E0001003"]
+  level: info
+  title: another entry calls these results preliminary

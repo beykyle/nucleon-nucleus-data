@@ -153,9 +153,15 @@ def my_check(ctx: Context):                 # ctx.build, ctx.records(corpus, ste
 An input outside the build: read `ctx.inputs.get("name")` (yield nothing when it is missing) and add the name to
 `INPUTS` in `scripts/review.py`. Test the producer on mock data (`tests/test_review_items.py`).
 
-A notes file is a YAML list; each note has `title`, `level` and either `system` (`elm/Pb_0`) or `subentry` /
-`subentries` (placed in every system whose files hold them), and optionally `record`, `kind`, `text`, `evidence`,
-`projectile`.
+A notes file is a YAML list (`tests/fixtures/review_notes.yaml` is an example; the real notes are kept outside this
+repository): each note targets a system (`system: elm/Pb_0`), a subentry (`subentry`, or `subentries`: placed in
+every system whose files hold them) or a data set (`record`: a set key), and has a `level` and a `title`; optional
+`kind`, `projectile`, `text` (at most 300 characters; a longer argument goes to `evidence`) and `evidence`. Notes say
+what no record and no producer says: `items.collect` refuses a second note with one target and title, and a note
+that mostly restates its records' reasons and notes, the flag table or another producer's item.
+
+The dossier lists the decide and look items; the info items of a row are collapsed under one line, and an info item
+that restates the row's chain summary is not shown.
 
 ## Coverage of the tabulated corpora
 

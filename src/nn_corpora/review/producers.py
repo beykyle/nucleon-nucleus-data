@@ -4,10 +4,10 @@
 ==================  =====================================================================  ==========================
 producer            what                                                                   input (``ctx.inputs``)
 ==================  =====================================================================  ==========================
-windows             each system's rows of ``spec/windows.csv`` (look where a window band   the build; figures from
-                    makes an edge borderline), with the evidence anchor and figure         ``window_figures`` (a dir)
-odd_a               the odd-A fraction of natural and composite samples (``odd_a``):       the build
-                    per system and sector, and per record in an isotope's file
+windows             the rows of ``spec/windows.csv`` with a window band (an edge that is   the build; figures from
+                    borderline), with the evidence anchor and figure                       ``window_figures`` (a dir)
+odd_a               odd-A fractions of 5 % or more (``odd_a``): per system and sector,     the build
+                    and per record in an isotope's file
 norm_groups         an entry's angular subentries in separate groups by reference          the build, EXFOR BIB
 flags               the EXFOR FLAG rows of ``spec/flags.csv`` and the records' FLAG notes  the build
 flag_census         census categories (unclear, drop) the flag table does not settle       ``census`` (JSON)
@@ -55,6 +55,8 @@ def window_figure(ctx: Context, corpus: str, stem: str, proj: str):
 
 @producer("windows")
 def windows(ctx: Context):
+    """A row of ``spec/windows.csv`` with a window band (an edge that is borderline): look. The rows themselves are
+    the system's rules, shown in the dossier's window table."""
     from .. import windows as W
     from . import plots as P
 
@@ -64,14 +66,12 @@ def windows(ctx: Context):
         if not ctx.covers(corpus, stem):
             continue
         band = [f"{n} band {W.fmt(b)} MeV" for n, b in (("W_ang", w.ang_check), ("W_int", w.int_check)) if b]
-        use = (f"; σ written from {w.write_from:g} MeV, used from {w.use_from:g} MeV" if w.use_from is not None
-               else "")
+        if not band:
+            continue
         fig = window_figure(ctx, corpus, stem, proj)
-        yield Item(corpus, stem, "window", "look" if band else "info", f"{w.label} window row: {P.window_title(w)}",
-                   f"{w.reason} (source: {w.source}{use})."
-                   + (f" The edge is borderline: {', '.join(band)} (status use, marked; the run decides)." if band
-                      else ""),
-                   projectile=proj, evidence="; ".join(filter(None, (w.evidence, str(fig) if fig else ""))))
+        yield Item(corpus, stem, "window", "look", f"{w.label}: {', '.join(band)}",
+                   f"{P.window_title(w)}. The edge is borderline: the band's data stay in use, marked; the run "
+                   "decides.", projectile=proj, evidence="; ".join(filter(None, (w.evidence, str(fig) if fig else ""))))
 
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -80,14 +80,15 @@ def windows(ctx: Context):
 
 @producer("odd_a")
 def odd_a(ctx: Context):
+    """Odd-A fractions of ``odd_a.LOOK_AT`` or more: per system and sector, and per record in an isotope's file (a
+    smaller fraction is in the dossier's composition table and the row's chain summary)."""
     from . import odd_a as O
 
     corpora = sorted({c for c, _ in ctx.covered()})
     for r in O.rows(ctx.data, corpora):
-        if not ctx.covers(r.corpus, r.stem):
+        if not ctx.covers(r.corpus, r.stem) or r.total < O.LOOK_AT:
             continue
-        yield Item(r.corpus, r.stem, "odd-A", "look" if r.total >= O.LOOK_AT else "info",
-                   f"{r.sector}: odd-A fraction {r.total:.1%} ({O._fmt_odd(r)})",
+        yield Item(r.corpus, r.stem, "odd-A", "look", f"{r.sector}: odd-A fraction {r.total:.1%} ({O._fmt_odd(r)})",
                    f"After the {D.CALIBRATION_MIN_FRACTION:.0%} composition cut; records in use {r.in_use} of "
                    f"{r.records}, {r.points} points. {O.SENSITIVITY.get(r.sector, '')}.", projectile=r.projectile)
     for corpus, stem in ctx.covered():
@@ -99,16 +100,15 @@ def odd_a(ctx: Context):
                 continue
             for rec in recs:
                 odd = O.odd_a_weights(rec)
-                if not odd:
+                if not odd or sum(odd.values()) < O.LOOK_AT:
                     continue
                 tot = sum(odd.values())
-                comp = rec.get("composition") or {}
                 sym = stem.split("_")[0]
-                yield Item(corpus, stem, "odd-A", "look" if tot >= O.LOOK_AT else "info",
+                yield Item(corpus, stem, "odd-A", "look",
                            f"sample odd-A fraction {tot:.1%} ("
                            + ", ".join(f"{a}{sym} {f:.1%}" for a, f in sorted(odd.items(), key=lambda t: -t[1])) + ")",
-                           f"{comp.get('kind', 'natural')} sample" + (f": {comp['note']}" if comp.get("note") else "")
-                           + f"; after the {D.CALIBRATION_MIN_FRACTION:.0%} cut.",
+                           f"{(rec.get('composition') or {}).get('kind', 'natural')} sample in the {R.stem_plain(stem)} "
+                           f"file; after the {D.CALIBRATION_MIN_FRACTION:.0%} cut.",
                            subentry=str(rec["EXFORAccessionNumber"])[:8], record=R.set_key(rec), projectile=_proj(rec))
 
 
@@ -282,25 +282,47 @@ def preliminary(ctx: Context):
 #: the fields of a note in the notes file (``notes``: a YAML list)
 NOTE_FIELDS = ("system", "subentry", "subentries", "record", "projectile", "level", "kind", "title", "text",
                "evidence")
+#: the longest note text (characters); a longer argument goes to ``evidence`` (a file, a section)
+MAX_NOTE_TEXT = 300
+MAX_NOTE_TITLE = 120
 
 
 def read_notes(path) -> list[dict]:
-    """The notes file: a YAML list of mappings with ``title`` and ``level`` and either ``system`` ("elm/Pb_0") or
-    ``subentry`` / ``subentries`` (placed in every system whose files hold them), optional ``record``, ``kind``,
-    ``text``, ``evidence``, ``projectile``."""
+    """The notes file: a YAML list of mappings. Each note targets a system (``system``: "elm/Pb_0"), a subentry
+    (``subentry`` / ``subentries``: placed in every system whose files hold them) or a data set (``record``: a set key,
+    "10277005 run 1"); it has a ``level`` and a ``title``, optional ``kind``, ``text`` (at most ``MAX_NOTE_TEXT``
+    characters), ``evidence``, ``projectile``. Two notes with one target and one title are refused."""
     import yaml
 
     doc = yaml.safe_load(path.read_text()) or []
     if not isinstance(doc, list):
         raise ValueError(f"{path}: the notes file is a YAML list")
+    seen = set()
     for i, n in enumerate(doc):
+        where = f"{path} note {i}"
+        if not isinstance(n, dict):
+            raise ValueError(f"{where}: a note is a mapping")
         bad = set(n) - set(NOTE_FIELDS)
         if bad:
-            raise ValueError(f"{path} note {i}: unknown fields {sorted(bad)}")
+            raise ValueError(f"{where}: unknown fields {sorted(bad)}")
         if not n.get("title") or not n.get("level"):
-            raise ValueError(f"{path} note {i}: title and level are required")
-        if not (n.get("system") or n.get("subentry") or n.get("subentries")):
-            raise ValueError(f"{path} note {i}: give system, subentry or subentries")
+            raise ValueError(f"{where}: title and level are required")
+        if n["level"] not in ("decide", "look", "info"):
+            raise ValueError(f"{where}: level {n['level']!r} is not decide, look or info")
+        if not (n.get("system") or n.get("subentry") or n.get("subentries") or n.get("record")):
+            raise ValueError(f"{where}: give its target: system, subentry, subentries or record")
+        if len(" ".join(str(n.get("text", "")).split())) > MAX_NOTE_TEXT:
+            raise ValueError(f"{where} ({n['title']}): text over {MAX_NOTE_TEXT} characters; put the argument in "
+                             "evidence")
+        if len(str(n["title"])) > MAX_NOTE_TITLE:
+            raise ValueError(f"{where}: title over {MAX_NOTE_TITLE} characters")
+        rec = str(n.get("record", ""))
+        if rec and n.get("subentry") and not rec.startswith(str(n["subentry"])):
+            raise ValueError(f"{where}: record {rec} is not a data set of subentry {n['subentry']}")
+        target = (n.get("system"), str(n.get("subentry", "")), tuple(map(str, n.get("subentries") or ())), rec)
+        if (target, n["title"]) in seen:
+            raise ValueError(f"{where}: a second note with this target and title ({n['title']})")
+        seen.add((target, n["title"]))
     return doc
 
 
@@ -310,7 +332,9 @@ def notes(ctx: Context):
     if path is None:
         return
     for i, n in enumerate(read_notes(path)):
-        subs = [str(s) for s in (n.get("subentries") or ([n["subentry"]] if n.get("subentry") else [""]))]
+        rec = str(n.get("record", ""))
+        subs = [str(s) for s in (n.get("subentries") or ([n["subentry"]] if n.get("subentry") else
+                                                         [rec[:8]] if rec else [""]))]
         for sub in subs:
             if n.get("system"):
                 places = [tuple(n["system"].split("/"))]
@@ -321,6 +345,42 @@ def notes(ctx: Context):
                                     "build; not placed")
             for corpus, stem in places:
                 yield Item(corpus, stem, n.get("kind", "note"), n["level"], n["title"],
-                           " ".join(str(n.get("text", "")).split()), subentry=sub[:8],
-                           record=str(n.get("record", "")), projectile=str(n.get("projectile", "")),
-                           evidence=str(n.get("evidence", "")))
+                           " ".join(str(n.get("text", "")).split()), subentry=sub[:8], record=rec,
+                           projectile=str(n.get("projectile", "")), evidence=str(n.get("evidence", "")))
+
+
+def record_texts(rec: dict) -> list[str]:
+    """What a record states in words: its chain's reasons, notes, curation reasons and FLAG notes."""
+    from .. import chain as C
+
+    out = [s.reason for s in C.chain_of(rec) if getattr(s, "reason", "")]
+    out += list(rec.get("notes") or []) + list((rec.get("curation") or {}).get("reasons") or [])
+    out += [str(v) for v in (rec.get("flag_notes") or {}).values()]
+    return [str(t) for t in out if t]
+
+
+def note_repeats(ctx: Context, items: list[Item]) -> list[str]:
+    """The notes (items of the ``notes`` producer) whose title and text mostly restate a fact their records or
+    another producer's items already state (``items.repeats``): one line each."""
+    from .items import repeats
+
+    notes_ = [it for it in items if it.source == "notes"]
+    if not notes_:
+        return []
+    others = [it for it in items if it.source != "notes"]
+    flags_ = flag_rows(ctx.flags_csv)
+    out = []
+    for it in notes_:
+        said = f"{it.title} {it.text}"
+        facts = [f"{o.title} {o.text}" for o in others
+                 if (o.corpus, o.system) == (it.corpus, it.system) and (not it.subentry or o.subentry in ("", it.subentry))]
+        if it.subentry:
+            for recs in ctx.records(it.corpus, it.system).values():
+                for r in recs:
+                    if str(r["EXFORAccessionNumber"])[:8] == it.subentry:
+                        facts += record_texts(r)
+            facts += [r["reason"] for r in flags_.get(it.subentry, [])]
+        hit = next((f for f in facts if repeats(said, f)), None)
+        if hit is not None:
+            out.append(f"{it.corpus}/{it.system} {it.subentry or 'system'}: {it.title!r} repeats {hit[:120]!r}")
+    return out

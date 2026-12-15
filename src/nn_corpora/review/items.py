@@ -13,12 +13,16 @@ dossiers (``scripts/review.py``), outside ``data/``.
 Producers. A producer is a function ``f(ctx: Context) -> Iterable[Item]`` registered with ``@producer("name")``
 (``nn_corpora.review.producers`` holds the built-in ones). ``collect`` runs every registered producer (or the ones
 named) and stamps each item's ``source`` with the producer's name. Adding a tool means writing and registering one
-function; nothing else changes. A producer that needs an input outside the build (a manual-notes file, a change-gate
-log) reads its path from ``ctx.inputs`` and yields nothing when it is not given.
+function; nothing else changes. A producer that needs an input outside the build (a manual-notes file, a census)
+reads its path from ``ctx.inputs`` and yields nothing when it is not given.
+
+Hand notes say what no producer and no record says: ``collect`` refuses a note that repeats a fact of its records
+(``producers.note_repeats``).
 """
 from __future__ import annotations
 
 import json
+import re
 from collections import Counter, defaultdict
 from dataclasses import asdict, dataclass, field, fields
 from functools import cached_property
@@ -176,7 +180,12 @@ def collect(ctx: Context, names: Iterable[str] | None = None) -> list[Item]:
         for it in PRODUCERS[name](ctx):
             if ctx.covers(it.corpus, it.system):
                 out.append(Item(**{**asdict(it), "source": name}))
-    return sort(dedupe(out))
+    out = sort(dedupe(out))
+    repeats = producers.note_repeats(ctx, out)
+    if repeats:
+        raise ValueError("notes that repeat what the records or the producers state (drop or shorten them):\n"
+                         + "\n".join(repeats))
+    return out
 
 
 def dedupe(items: Iterable[Item]) -> list[Item]:
@@ -248,6 +257,24 @@ def attach(items: Iterable[Item], rows: Iterable[tuple[str, str]]) -> tuple[dict
         if not hit:
             apart.append(it)
     return by_row, apart
+
+
+#: words that carry no fact (for ``repeats``)
+_STOP = frozenset("the and for with from this that are was were not its into than then their there which when where "
+                  "has have had but all any one per its also only been being".split())
+
+
+def words(text: str) -> set[str]:
+    """The content words of a text (lower case, 3 or more characters, numbers kept)."""
+    return {w for w in re.findall(r"[a-z0-9][a-z0-9.-]*[a-z0-9]|[a-z0-9]", str(text).lower())
+            if (len(w) >= 3 or w[0].isdigit()) and w not in _STOP}
+
+
+def repeats(text: str, fact: str, share: float = 0.7, least: int = 5) -> bool:
+    """True if ``text`` mostly restates ``fact``: at least ``share`` of its content words (and at least ``least``
+    of them) are in ``fact``."""
+    a = words(text)
+    return len(a) >= least and len(a & words(fact)) >= share * len(a)
 
 
 def level_counts(items: Iterable[Item]) -> dict[str, int]:

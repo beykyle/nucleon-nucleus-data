@@ -118,9 +118,9 @@ def test_adding_a_producer_is_one_registration(build):
 
 
 def test_context_covers_only_its_systems(build):
-    ctx = I.Context(build, [("elm", "Pb_0")])
-    got = I.collect(ctx, ["windows"])
-    assert {it.system for it in got} == {"Pb_0"}
+    ctx = I.Context(build, [("elm", "Pb_208")])
+    got = I.collect(ctx, ["odd_a"])
+    assert {it.system for it in got} == {"Pb_208"}
     assert I.Context(build).all_systems == [("elm", "Pb_0"), ("elm", "Pb_208")]
 
 
@@ -129,14 +129,13 @@ def test_context_covers_only_its_systems(build):
 # --------------------------------------------------------------------------------------------------------------------
 
 def test_windows_producer(build, tmp_path):
+    """A row with a window band is a look; a row without one is the system's rule (the dossier's table), no item."""
     figs = tmp_path / "figs"
     figs.mkdir()
     (figs / "elm_Pb_0_n.png").write_bytes(b"png")
-    got = {it.system: it for it in I.collect(I.Context(build, inputs={"window_figures": figs}), ["windows"])}
-    assert got["Pb_0"].level == "look" and "W_int band 0.32-0.64" in got["Pb_0"].text
-    assert str(figs / "elm_Pb_0_n.png") in got["Pb_0"].evidence
-    assert got["Pb_208"].level == "info" and got["Pb_208"].projectile == "n"
-
+    got = I.collect(I.Context(build, inputs={"window_figures": figs}), ["windows"])
+    assert [(it.system, it.level) for it in got] == [("Pb_0", "look")]
+    assert "W_int band 0.32-0.64" in got[0].title and str(figs / "elm_Pb_0_n.png") in got[0].evidence
 
 def test_no_producer_compares_with_an_earlier_build():
     """The dossier states the final curation: no change-log producer (the change gate is its own tool)."""
@@ -207,24 +206,62 @@ def test_preliminary_producer(build, monkeypatch):
     assert ("H0004002", "look") in got                                   # not in the database: not checked
 
 
+NOTES = ROOT / "tests" / "fixtures" / "review_notes.yaml"
+
+
 def test_notes_producer(build, tmp_path):
-    f = tmp_path / "notes.yaml"
-    f.write_text("- {system: elm/Pb_0, level: decide, title: confirm the band, projectile: n}\n"
-                 "- {subentry: '10047092', level: decide, title: mixture or exclude}\n"
-                 "- {subentry: '99999002', level: info, title: nowhere}\n")
-    ctx = I.Context(build, inputs={"notes": f})
+    ctx = I.Context(build, inputs={"notes": NOTES})
     got = I.collect(ctx, ["notes"])
-    assert [(it.system, it.subentry, it.level) for it in got] == [("Pb_0", "", "decide"),
-                                                                    ("Pb_208", "10047092", "decide")]
-    assert ctx.warnings and "99999002" in ctx.warnings[0]
-    f.write_text("- {system: elm/Pb_0, level: decide, title: t, verdict: ok}\n")
-    with pytest.raises(ValueError, match="unknown fields"):
+    assert [(it.system, it.subentry, it.record, it.level) for it in got] == [
+        ("Pb_0", "", "", "decide"), ("Pb_208", "10047092", "", "decide"),
+        ("Pb_208", "F0002002", "F0002002 run 1", "look"), ("Pb_208", "E0001002", "", "info"),
+        ("Pb_208", "E0001003", "", "info")]
+    f = tmp_path / "notes.yaml"
+    f.write_text("- {subentry: '99999002', level: info, title: nowhere}\n")
+    ctx = I.Context(build, inputs={"notes": f})
+    assert I.collect(ctx, ["notes"]) == [] and "99999002" in ctx.warnings[0]
+
+
+@pytest.mark.parametrize("note, error", [
+    ("{system: elm/Pb_0, level: decide, title: t, verdict: ok}", "unknown fields"),
+    ("{level: look, title: t}", "its target"),
+    ("{system: elm/Pb_0, title: t}", "level are required"),
+    ("{system: elm/Pb_0, level: urgent, title: t}", "is not decide, look or info"),
+    ("{system: elm/Pb_0, level: look, title: t, text: '" + "word " * 70 + "'}", "over 300 characters"),
+    ("{record: 'F0002002 run 1', subentry: E0001002, level: look, title: t}", "not a data set"),
+])
+def test_a_note_targets_one_place_has_a_level_and_is_short(build, tmp_path, note, error):
+    f = tmp_path / "notes.yaml"
+    f.write_text(f"- {note}\n")
+    with pytest.raises(ValueError, match=error):
         I.collect(I.Context(build, inputs={"notes": f}), ["notes"])
 
 
-# --------------------------------------------------------------------------------------------------------------------
-# colours: one per normalisation group, fixed order
-# --------------------------------------------------------------------------------------------------------------------
+def test_a_note_is_not_written_twice(build, tmp_path):
+    f = tmp_path / "notes.yaml"
+    f.write_text("- {subentry: '10047092', level: look, title: same}\n" * 2)
+    with pytest.raises(ValueError, match="a second note"):
+        I.collect(I.Context(build, inputs={"notes": f}), ["notes"])
+
+
+def test_a_note_does_not_repeat_the_records_or_the_producers(build, tmp_path):
+    """Hand notes say what nothing else says: one that restates a record's FLAG note, the flag table or another
+    producer's item is refused (readability: no note proliferation)."""
+    f = tmp_path / "notes.yaml"
+    f.write_text("- {subentry: F0002002, level: info, title: flag 1, text: 'separate measurement'}\n")
+    I.collect(I.Context(build, inputs={"notes": f}), ["notes", "flags"])          # too short to restate anything
+    path = build / "data/elm/elastic_diff_xs/Pb_208.json"
+    recs = json.loads(path.read_text())
+    recs[0]["notes"] = ["the second detector was moved to forward angles after the first run"]
+    path.write_text(json.dumps(recs))
+    for sub, text in (("E0001002", "after the first run the second detector moved to forward angles"),  # the record
+                      ("F0002002", "EXFOR flag 1 marks a run: a separate measurement"),         # the flag table
+                      ("10047092", "the enriched sample's odd-A fraction is 27.8 % after the cut")):  # odd_a
+        f.write_text(f"- {{subentry: '{sub}', level: look, title: restated, text: \"{text}\"}}\n")
+        with pytest.raises(ValueError, match="repeat what the records or the producers state"):
+            I.collect(I.Context(build, inputs={"notes": f}), ["notes", "flags", "odd_a"])
+    assert I.repeats("the runs of flag 1 are a separate measurement, measured later", "separate measurement; "
+                     "measured later; the runs of flag 1") and not I.repeats("keep it", "keep it")
 
 def test_colour_is_the_normalisation_group_stable_and_in_fixed_order():
     a = dict(_rec("E0001002", E=12.0), norm_group="E0001/xs")
@@ -357,3 +394,25 @@ def test_row_facts_list_the_data_in_window_bands():
     tot["data"]["y"] = tot["data"]["y_err"] = [1.0] * 4
     tot["selection"] = {"band_e_range_MeV": [[2.56, 5.12]]}
     assert "2 points in the window band 2.56–5.12 MeV" in PG.record_facts(tot)
+
+
+def test_dossier_collapses_info_and_leaves_out_what_the_row_already_shows(build):
+    """decide and look items are listed; info items are collapsed per row; an info item that restates the row's chain
+    summary is not repeated."""
+    ctx = I.Context(build, [("elm", "Pb_208")])
+    its = [I.Item("elm", "Pb_208", "flag", "look", "the flagged run reads lower", subentry="F0002002", source="t"),
+           I.Item("elm", "Pb_208", "flag", "info", "context", "an unrelated remark about the detector geometry",
+                  subentry="F0002002", source="t"),
+           I.Item("elm", "Pb_208", "flag", "info", "FLAG", "flag 1 runs: a separate measurement, measured later",
+                  subentry="F0002002", source="t")]
+    path = build / "data/elm/elastic_diff_xs/Pb_208.json"
+    recs = json.loads(path.read_text())
+    for r in recs:
+        if r["EXFORAccessionNumber"] == "F0002002":
+            r["notes"] = ["flag 1 runs: a separate measurement, measured later"]
+    path.write_text(json.dumps(recs))
+    D = PG.Dossier(ctx, "elm", "Pb_208", its, build / "review", compute_kd=False)
+    row = next(r for r in D.rows if r.key == "F0002002 run 1")
+    assert [it.title for it in row.items] == ["the flagged run reads lower", "context"]
+    html = PG.items_html(row.items)
+    assert html.index("the flagged run reads lower") < html.index("<details><summary class=muted>1 info</summary>")
