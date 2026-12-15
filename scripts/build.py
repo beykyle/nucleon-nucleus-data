@@ -14,6 +14,8 @@ Corpora, in the order given:
     elm_test          out of domain: proton_reaction_inverse, and neutron_total of the deformed targets
     elm_light         the ELM-light angular sectors (scripts/curate_elm_light.py)
 
+elm and elm_light end with the shared normalisation of their angular records (nn_corpora.norm_groups).
+
 ``--sector`` limits elm / elm_test to the sectors named. After it: scripts/elm_integral_agreement.py,
 scripts/talys_compound.py run/apply, scripts/curate_sm3.py,
 scripts/build_manifests.py, scripts/check_chain.py (README, "Reproducing").
@@ -36,6 +38,7 @@ sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
 from nn_corpora import decisions as D  # noqa: E402
 from nn_corpora import elm, elm_curate, exclusions, integral_curate as ic, serialize, spec  # noqa: E402
+from nn_corpora import norm_groups as ng  # noqa: E402
 
 TABULATED = tuple(spec.TABULATED)  # kduq, chuq, test and any corpus registered since (docs/PIPELINE.md)
 ELM_SECTORS = ("elastic_diff_xs", "elastic_ay", "charge_exchange", "neutron_total", "proton_reaction")
@@ -200,9 +203,17 @@ def steps(corpus: str, args) -> list:
     if corpus in TABULATED:
         return [(corpus, script("curate_corpus", [corpus] + (["--allow-unresolved"] if args.allow_unresolved else [])))]
     if corpus == "elm_light":
-        return [(corpus, script("curate_elm_light", []))]
+        return [(corpus, script("curate_elm_light", [])), (f"{corpus}/norm_groups", lambda: norm_groups(corpus))]
     table = ELM if corpus == "elm" else ELM_TEST
-    return [(f"{corpus}/{sector}", run) for sector, run in table.items() if not args.sector or sector in args.sector]
+    out = [(f"{corpus}/{sector}", run) for sector, run in table.items() if not args.sector or sector in args.sector]
+    if corpus == "elm" and (not args.sector or set(args.sector) & set(ng.SECTORS)):
+        out.append((f"{corpus}/norm_groups", lambda: norm_groups(corpus)))
+    return out
+
+
+def norm_groups(corpus: str) -> None:
+    """The shared normalisation of the corpus's angular records (nn_corpora.norm_groups), after its angular sectors."""
+    print(ng.apply(spec.DATA_DIR, corpus))
 
 
 def main() -> None:

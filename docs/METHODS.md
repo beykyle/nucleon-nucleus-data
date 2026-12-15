@@ -258,6 +258,28 @@ self-shielding carry `self_shielding_corrected_by_authors` and no such component
 by default, split by target where the authors renormalised targets separately (`decisions.NORM_GROUP_BY_TARGET`) and
 by subentry where subentries are different runs or samples (`NORM_GROUP_BY_SUBENTRY`).
 
+## Normalisation groups of angular records
+
+Not a step: record metadata, written after a corpus's angular sectors are built. Code: `nn_corpora.norm_groups`;
+`decisions.ANGULAR_NORM_GROUP`.
+
+The angular records of the ELM corpora (elastic dσ/dΩ and σ/σ_R, A_y, the (p,n) to the IAS, and their `_direct`
+copies, which follow their parent) carry `norm_group` and `normalization_components` (kind `scale`), as the
+angle-integrated records do:
+
+- **Subentry level, always.** Every record of one subentry, at any energy, is in one group with the subentry's
+  normalisation (`systematic_normalization_error`: reported, or the default 5 %). A subentry holding both a cross
+  section and A_y (two pointers) is one unit per observable kind, named `subentry/xs` and `subentry/ay`.
+- **Entry level, by default.** The units of one EXFOR entry share one group, `entry/kind`, when they have the same
+  reference (the subentry's REFERENCE, else the entry's 001 REFERENCE) and the same observable kind: cross sections
+  (dσ/dΩ, σ/σ_R and (p,n)) together, A_y apart. Where several references split one kind of an entry, each shared
+  group is named `entry/kind/first subentry`. Otherwise each unit is its own group, named for it.
+- **Group amplitude.** A shared group's component has the smallest normalisation of its members. A member whose own
+  normalisation n is larger than that common c has a second component, in its own group, of sqrt(n^2 - c^2), so the
+  two in quadrature give its own n (`systematic_normalization_error` is unchanged).
+- **Overrides.** `decisions.ANGULAR_NORM_GROUP` (subentry -> group, reason) puts a subentry into the named group,
+  joining or splitting either way (empty: the default holds everywhere).
+
 ## Sparse sets, blanks, A_y bounds, downsampling
 
 Op: `drop` (kinds `blank`, `bound`, `angle`, `downsample`, `band`, `point`). Code: `munge`.

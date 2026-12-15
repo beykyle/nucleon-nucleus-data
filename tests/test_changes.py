@@ -508,3 +508,36 @@ def test_newly_readable_entries(tmp_path):
         assert cats[k] == {CH.UNCATEGORISED}, k
     with pytest.raises(ValueError):
         CH.make_keys(base, nw, {CH.NEWLY_READABLE: ["14452002"]})
+
+
+def _ang(sub, E, norm=0.05, sector="elastic_diff_xs"):
+    r = _rec(sub, E)
+    r["sector"], r["data"]["systematic_normalization_error"] = sector, norm
+    return r
+
+
+def test_normalisation_groups_are_checked_against_the_rule(tmp_path):
+    """Angular records gain norm_group / normalization_components: accepted when every record of a subentry carries
+    the same, a lone subentry is its own group with its normalisation, and a shared group's component is its members'
+    smallest normalisation with each member's remainder in quadrature. Anything else is uncategorised."""
+    from nn_corpora import norm_groups as NG
+
+    base = [_ang("11111002", 10.0), _ang("11111002", 12.0), _ang("11111003", 10.0, 0.10), _ang("22222002", 10.0),
+            _ang("33333002", 10.0), _ang("33333003", 10.0)]
+    new = copy.deepcopy(base)
+    rule = NG.assign([NG.Unit("11111002", "xs", 0.05, "A"), NG.Unit("11111003", "xs", 0.10, "A"),
+                      NG.Unit("22222002", "xs", 0.05, "B"), NG.Unit("33333002", "xs", 0.05, "C"),
+                      NG.Unit("33333003", "xs", 0.05, "C")], overrides={})
+    for r in new:
+        r["norm_group"], comps = rule[(r["EXFORAccessionNumber"], "xs")]
+        r["normalization_components"] = copy.deepcopy(comps)
+    new[3]["normalization_components"][0]["fraction"] = 0.04          # not its normalisation
+    new[5]["norm_group"] = new[5]["normalization_components"][0]["group"] = "33333003"   # breaks its group apart
+    b, n = _write(tmp_path / "b", base), _write(tmp_path / "n", new)
+    bb, nb = CH.load_build(b / "data"), CH.load_build(n / "data")
+    got = {(c.sub, c.energy): c for c in CH.compare(bb, nb, CH.make_keys(bb, nb, {}))}
+    for k in [("11111002", 10.0), ("11111002", 12.0), ("11111003", 10.0)]:
+        assert got[k].aspects == {"norm_groups", "text"} and got[k].categories["norm_groups"] == CH.NORM_GROUPS, k
+    assert got[("22222002", 10.0)].uncategorised == {"norm_groups"}
+    assert got[("33333002", 10.0)].uncategorised == {"norm_groups"}   # its group now has one member, named otherwise
+    assert got[("33333003", 10.0)].categories["norm_groups"] == CH.NORM_GROUPS   # alone, named for itself

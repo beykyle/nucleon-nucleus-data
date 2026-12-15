@@ -26,6 +26,7 @@ Records extend what `exfor_tools` writes (`Distribution.to_dataframe`), so files
 | `notes` | provenance remarks no step carries: natural targets, EXFOR reassignments and substitutions, frame verdicts, "derived from" / "copied from" lines |
 | `chain` | how the record was made: the steps from the EXFOR read to the record (docs/CHAIN.md) |
 | `summed_excitation_max_MeV` | only on quasi-elastic records (EXFOR `SCT`, summed below an upper bound on the residual's excitation): that bound. The published corpora count them as elastic; a consumer may filter on it |
+| `norm_group`, `normalization_components` | angular records of the ELM corpora (elastic dσ/dΩ and σ/σ_R, A_y, (p,n), and their `_direct` copies): the shared normalisation group and its `scale` components, as on the integral records below (docs/METHODS.md, Normalisation groups of angular records) |
 | `value_frame_unresolved` | EXFOR codes the values with `ANG-CM` but neither the entry nor the paper settles their frame: they are taken as CM, and this gives why (verdicts: `evidence/frame_verdicts.tsv`) |
 
 `data`:

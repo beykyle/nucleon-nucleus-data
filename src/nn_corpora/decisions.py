@@ -330,6 +330,10 @@ NORM_GROUP_BY_SUBENTRY: dict[str, str] = {
     "13766": "Harvey et al. 1977 (ORELA natSi): 13766002 and 13766003 are different runs with different sample "
              "thicknesses: one normalisation group each",
 }
+#: angular records (nn_corpora.norm_groups): subentry -> (normalisation group, reason), overriding the default rule
+#: (one group per subentry; the subentries of one entry with one reference and one observable kind share one) either
+#: way: a subentry named here joins the named group, alone if no other subentry names it
+ANGULAR_NORM_GROUP: dict[str, tuple[str, str]] = {}
 
 #: subentry -> (EXFOR column, value kept, reason): rows of a data set selected by a column (review bug 5)
 ROW_SELECT: dict[str, tuple[str, float, str]] = {

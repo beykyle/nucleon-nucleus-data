@@ -39,6 +39,10 @@ newly readable (v1.4)      entries the base could not read that            recor
                            exfor_tools 1.4 reads (the re-read scan; EXFOR  added / changed with a reason not of the
                            entries, ``12345``, not data sets)              read stage, removed as the read failure or
                                                                            regrouped (``ReadCheck``)
+normalisation groups       any angular record (no keys)                    norm_groups (``norm_group``,
+                                                                           ``normalization_components`` of an angular
+                                                                           record), as ``nn_corpora.norm_groups`` makes
+                                                                           them of the new build (``NormCheck``)
 window band                systems with a window band (the ``*_check``     band (``band.FIELDS``: the band mark of an
                            columns)                                        angular record, the band ranges of an
                                                                            integral one), inside the table's band
@@ -155,7 +159,9 @@ def load_build(root: Path, windows: Path | None = None) -> Build:
 # --------------------------------------------------------------------------------------------------------------------
 
 ASPECTS = ("added", "removed", "points", "values", "errors", "order", "norm", "shape", "flag", "status", "to_excluded",
-           "band", "selection", "chain", "other", "text", "excl_added", "excl_removed", "excl_changed")
+           "band", "selection", "chain", "norm_groups", "other", "text", "excl_added", "excl_removed", "excl_changed")
+#: the shared-normalisation fields (``nn_corpora.norm_groups``); on an angular record their change is ``norm_groups``
+_NORM_GROUP_FIELDS = ("norm_group", "normalization_components")
 _POINT_KEYS = ("x", "y", "y_err")
 _NORM = "systematic_normalization_error"
 _FLAG = "flag"                 #: ``data.flag``: the FLAG column's per-point values
@@ -299,13 +305,24 @@ def record_aspects(a: dict, b: dict) -> set[str]:
         out.add("selection")
     if not _same(skeleton(a.get("chain")), skeleton(b.get("chain"))):
         out.add("chain")
+    grouped = _angular(a) or _angular(b)
+    if grouped and not _same(skeleton({k: a.get(k) for k in _NORM_GROUP_FIELDS}),
+                             skeleton({k: b.get(k) for k in _NORM_GROUP_FIELDS})):
+        out.add("norm_groups")
+    skip = _NORM_GROUP_FIELDS if grouped else ()
     other = lambda r: skeleton({k: v for k, v in r.items()  # noqa: E731
-                                if k not in ("data", "curation", "chain", _FLAG_NOTES, *_SELECTION_KEYS)})
+                                if k not in ("data", "curation", "chain", _FLAG_NOTES, *_SELECTION_KEYS, *skip)})
     if not _same(other(a), other(b)):
         out.add("shape" if _same(other(_unshaped(a)), other(_unshaped(b))) else "other")
     if not _same(_strings(a), _strings(b)):
         out.add("text")
     return out
+
+
+def _angular(r: dict) -> bool:
+    from .. import norm_groups
+
+    return str(r.get("sector", "")).removesuffix("_direct") in norm_groups.SECTORS
 
 
 def _unshaped(r: dict) -> dict:
@@ -363,6 +380,7 @@ CATEGORIES: dict[str, set[str]] = {
     "error column": {"errors", "status", "to_excluded", "chain"} | _RECORDS,
     "S7 restore": {"added", "removed", "status", "to_excluded", "chain", "excl_added", "excl_removed", "excl_changed"},
     "newly readable (v1.4)": {"added", "excl_added", "excl_removed", "excl_changed"},
+    "normalisation groups": {"norm_groups"},
     "window band": {"band"},
     "window": {"to_excluded", "selection", "points", "shape", "chain"} | _RECORDS,
     "text-only": {"text"},
@@ -373,6 +391,7 @@ SUBENTRY_CATEGORIES = ("FLAG", "finite-error exclusion", "new data", "stable sor
 #: the categories keyed by EXFOR entry (keys from the allow file only)
 ENTRY_CATEGORIES = ("newly readable (v1.4)",)
 NEWLY_READABLE = "newly readable (v1.4)"
+NORM_GROUPS = "normalisation groups"
 _ENTRY = re.compile(r"^[0-9A-Z]{5}$")
 _KEY = re.compile(r"^([0-9A-Z]{8})(?:#([^@]+))?(?:@([0-9.eE+-]+))?$")
 
@@ -409,7 +428,7 @@ class Keys:
     entries: dict[str, set] = field(default_factory=dict)
 
     def allows(self, category: str, system: tuple, sub: str, pointer: str, energies=()) -> bool:
-        if category == "text-only":
+        if category in ("text-only", NORM_GROUPS):     # no keys: the check is the rule's (``NormCheck``)
             return True
         if category in self.systems:
             return system in self.systems[category]
@@ -427,7 +446,7 @@ def make_keys(base: Build, new: Build, allow: dict | None) -> Keys:
     k = Keys(systems={"window": set(new.windows), "window band": banded},
              subentries={c: [] for c in SUBENTRY_CATEGORIES}, entries={c: set() for c in ENTRY_CATEGORIES})
     for cat, keys in (allow or {}).items():
-        if cat not in CATEGORIES or cat == "text-only":
+        if cat not in CATEGORIES or cat in ("text-only", NORM_GROUPS):
             raise KeyError(f"no category {cat!r} takes keys")
         if cat in k.systems:
             k.systems[cat] |= {(c, R.excluded_stem(t), projectile(p)) for c, t, p in keys}
@@ -744,9 +763,87 @@ class ReadCheck:
         return ok
 
 
-def _both(window, read):
-    """One check for ``categorise``: the read check for newly readable, the window check for the others."""
-    return lambda category, aspect: read(aspect) if category == NEWLY_READABLE else window(category, aspect)
+@dataclass
+class NormCheck:
+    """Whether the shared-normalisation fields of an angular record are what ``nn_corpora.norm_groups`` makes of the
+    new build: every record of a unit (subentry and observable kind, ``*_direct`` copies included) carries the same
+    fields; a group of one unit is named for it (the subentry, or ``subentry/kind``) with one component, its
+    normalisation; a group of several is of one entry and one kind (``entry/kind[/first member]``), its shared
+    component the smallest of the members' normalisations, and a member's remainder component (its own name) makes
+    up its own value in quadrature; a group of ``decisions.ANGULAR_NORM_GROUP`` may take any members. Whether the
+    members share a reference is EXFOR's (not checked here)."""
+    fields: dict = field(default_factory=dict)    #: (corpus, unit) -> {json of the fields}
+    members: dict = field(default_factory=dict)   #: (corpus, group) -> {unit: normalisation}
+
+    @classmethod
+    def of(cls, new: Build) -> "NormCheck":
+        from .. import norm_groups as NG
+
+        fields, members = defaultdict(set), defaultdict(dict)
+        for ident, r in new.records.items():
+            if not _angular(r):
+                continue
+            unit = (ident[3], NG.kind(ident[1]))
+            fields[(ident[0], unit)].add(json.dumps([r.get(k) for k in _NORM_GROUP_FIELDS], sort_keys=True))
+            if not ident[1].endswith("_direct"):
+                n = round(float((r.get("data") or {}).get(_NORM) or 0.0), 9)
+                g = members[(ident[0], r.get("norm_group"))]
+                g[unit] = max(g.get(unit, 0.0), n)
+        return cls(dict(fields), dict(members))
+
+    def record(self, corpus: str, sector: str, b: dict | None):
+        from .. import decisions as D
+        from .. import norm_groups as NG
+
+        def ok(aspect: str) -> bool:
+            if aspect != "norm_groups" or b is None or not _angular(b):
+                return False
+            unit = (str(b.get("EXFORAccessionNumber", "")), NG.kind(sector))
+            group, comps = b.get("norm_group"), b.get("normalization_components")
+            if len(self.fields.get((corpus, unit), ())) != 1 or not group or not isinstance(comps, list) or not comps:
+                return False
+            if any(c.get("kind") != "scale" for c in comps):
+                return False
+            members = self.members.get((corpus, group), {})
+            if unit not in members:
+                return False
+            norm = float((b.get("data") or {}).get(_NORM) or 0.0)
+            if not math.isclose(math.hypot(*(c["fraction"] for c in comps)), norm, rel_tol=1e-6, abs_tol=1e-9):
+                return False
+            subs = {u[0] for u in members}
+            own = unit[0] if len(self.kinds(corpus, unit[0])) == 1 else f"{unit[0]}/{unit[1]}"
+            overridden = group in {g for g, _ in D.ANGULAR_NORM_GROUP.values()}
+            if len(members) == 1:
+                return (overridden or group == own) and len(comps) == 1 and comps[0]["group"] == group
+            if not overridden:
+                kinds = {u[1] for u in members}
+                if len({x[:5] for x in subs}) != 1 or len(kinds) != 1:
+                    return False
+                base = f"{unit[0][:5]}/{unit[1]}"
+                if group not in (base, f"{base}/{min(subs)}"):
+                    return False
+            common = min(members.values())
+            if comps[0]["group"] != group or not math.isclose(comps[0]["fraction"], common, rel_tol=1e-6,
+                                                               abs_tol=1e-9):
+                return False
+            return len(comps) == 1 or (len(comps) == 2 and comps[1]["group"] == own)
+        return ok
+
+    def kinds(self, corpus: str, subentry: str) -> set:
+        """The observable kinds of a subentry's units in a corpus."""
+        return {u[1] for (c, _), ms in self.members.items() if c == corpus for u in ms if u[0] == subentry}
+
+
+def _both(window, read, norm=lambda aspect: False):
+    """One check for ``categorise``: the read check for newly readable, the rule's for normalisation groups, the
+    window check for the others."""
+    def ok(category, aspect):
+        if category == NEWLY_READABLE:
+            return read(aspect)
+        if category == NORM_GROUPS:
+            return norm(aspect)
+        return window(category, aspect)
+    return ok
 
 
 def compare(base: Build, new: Build, keys: Keys) -> list[Change]:
@@ -754,6 +851,7 @@ def compare(base: Build, new: Build, keys: Keys) -> list[Change]:
     out = []
     written = frozenset((i[0], i[1], i[3]) for i in new.records)
     reads = ReadCheck.of(base, new)
+    norms = NormCheck.of(new)
     for ident in sorted(set(base.records) | set(new.records), key=repr):
         a, b = base.records.get(ident), new.records.get(ident)
         if a is not None and b is not None:
@@ -767,7 +865,7 @@ def compare(base: Build, new: Build, keys: Keys) -> list[Change]:
         st = {(r.get("curation") or {}).get("status", "use") for r in (a, b) if r is not None}
         npts = max(len((r.get("data") or {}).get("x") or []) for r in (a, b) if r is not None)
         ok = _both(WindowCheck(new.windows.get(_row_system(system, rec)), ident[1], written).record(a, b),
-                   reads.record(ident[0], ident[3][:5], b))
+                   reads.record(ident[0], ident[3][:5], b), norms.record(ident[0], ident[1], b))
         out.append(Change("record", ident[0], ident[1], system, ident[3], ident[4], ident[5], (ident[5],), asp,
                           categorise(asp, keys, system, ident[3], ident[4], (ident[5],), ok), npts, "use" in st))
     for ident in sorted(set(base.exclusions) | set(new.exclusions), key=repr):
