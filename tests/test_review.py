@@ -201,12 +201,13 @@ def test_palette_fixed_and_distinct():
     assert R.Palette(recs).of(recs["elastic_diff_xs"][1]) == cols[1]  # deterministic
 
 
-def test_the_runs_of_a_subentry_are_one_group_each_in_its_own_colour():
-    """Kyle 12-15: the runs of one subentry (``run``) share their subentry's marker and each has its own colour."""
+def test_the_runs_of_a_subentry_share_its_marker_and_colour():
+    """Colour = normalisation group: the runs of one subentry (``run``) share their subentry's marker and colour and
+    differ in fill (tests/test_review_items.py)."""
     runs = [dict(_rec(5.0, "X0000002"), run=r) for r in ("1", "2", "main")]
     other = _rec(5.0, "X0001002")
     pal = R.Palette({"elastic_diff_xs": runs + [other]})
-    assert len({str(pal.of(r)) for r in runs + [other]}) == 4
+    assert len({str(pal.of(r)) for r in runs}) == 1 and pal.of(other) != pal.of(runs[0])
     assert R.set_key(runs[0]) == "X0000002 run 1" and R.set_label(runs[1]).startswith("X0000002 run 2 ")
     marks = P.slot_markers(runs + [other])
     assert marks[0] == marks[1] == marks[2] != marks[3]

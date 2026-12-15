@@ -12,8 +12,10 @@
 Rules (Kyle): plain titles, axes with units and legends inside the figure; data drawn as reported (error bars are the
 record's y_err) in front of model curves; excluded / out-of-domain sets drawn with open markers and labelled so, data
 in a window band (``band``) half-filled, the bands hatched;
-legends name sets by subentry, first author and year; colours fixed per data set across a target's figures
-(``common.Palette``); the runs of one subentry (``run``) share a marker, each in its own colour.
+legends name sets by subentry, first author and year; colour = normalisation group (``common.Palette``: the same
+colour means a shared normalisation, fixed across a target's figures); marker = subentry; the runs of a split
+subentry (``run``) share their subentry's marker and colour, the unflagged run filled and the others in lighter fills
+(``run_fill``); ``badges`` puts a row number on the sets that have review items (``review.page``).
 """
 from __future__ import annotations
 
@@ -144,25 +146,66 @@ def differential_groups(records_by_sector: dict) -> dict[tuple[str, str], list[d
 
 
 def slot_markers(records) -> list[str]:
-    """The marker of each record of a slot: one per data set, the runs of one subentry (``run``) sharing their
-    subentry's marker (one group; each run has its own colour, ``common.Palette``)."""
+    """The marker of each record of a slot: one per subentry (and pointer), the runs of one subentry (``run``)
+    sharing it (they differ in fill, ``run_fill``)."""
     first: dict = {}
     for r in records:
         first.setdefault((r["EXFORAccessionNumber"], r.get("pointer")), len(first))
     return [MARKERS[first[(r["EXFORAccessionNumber"], r.get("pointer"))] % len(MARKERS)] for r in records]
 
 
+#: how much white the face of a flagged run's markers takes (run 1, 2, 3, then again)
+RUN_TINTS = (0.5, 0.72, 0.3)
+
+
+def run_fill(rec: dict) -> float:
+    """The white share of a record's marker face: 0 for a set that is not split and the unflagged run ("main"), else
+    ``RUN_TINTS`` by the run's number."""
+    run = rec.get("run")
+    if not run or run == "main":
+        return 0.0
+    try:
+        k = int(float(run))
+    except ValueError:
+        k = 1
+    return RUN_TINTS[(k - 1) % len(RUN_TINTS)]
+
+
+def _tint(colour, white: float):
+    from matplotlib.colors import to_rgb
+
+    c = np.asarray(to_rgb(colour))
+    return tuple(c + (1 - c) * white)
+
+
 def _marker_kw(rec, colour, marker):
-    """Open: excluded / out of domain; half-filled: an angular record in a window band; filled: the rest."""
+    """Open: excluded / out of domain; half-filled: an angular record in a window band; a lighter face: a flagged run of
+    a split subentry (``run_fill``); filled: the rest."""
     if is_open(rec):
         return dict(marker=marker, mfc="white", mec=colour, color=colour)
     if B.angular_band(rec):
         return dict(marker=marker, mfc=colour, mec=colour, color=colour, fillstyle="bottom", mfcalt="white")
+    w = run_fill(rec)
+    if w:
+        return dict(marker=marker, mfc=_tint(colour, w), mec=colour, color=colour, mew=1.2)
     return dict(marker=marker, mfc=colour, mec=colour, color=colour)
 
 
-def _legend_label(rec, with_energy=True) -> str:
-    lab = set_label(rec)
+#: the legend title of the curated figures: what colour, marker and fill say
+CODING = ("colour: normalisation group; marker: subentry; lighter fill: a flagged run of a split subentry; open: "
+          "excluded / out of domain; half-filled: in a window band; [n]: row n of the table has notes")
+
+
+def badge(ax, x, y, n: int, colour, offset=(-9, 7)) -> None:
+    """A row number at (x, y), boxed in the set's colour."""
+    ax.annotate(str(n), (x, y), xytext=offset, textcoords="offset points", fontsize=7, fontweight="bold",
+                ha="center", va="center", color="k", zorder=50, annotation_clip=True,
+                bbox=dict(boxstyle="round,pad=0.15", fc="white", ec=colour, lw=1.0, alpha=0.9))
+
+
+def _legend_label(rec, with_energy=True, badges=None) -> str:
+    n = (badges or {}).get(set_key(rec))
+    lab = (f"[{n}] " if n else "") + set_label(rec)
     if with_energy and energy_of(rec) is not None:
         lab += f", {energy_of(rec):g} MeV"
     st = status(rec)
@@ -181,9 +224,9 @@ def w_ang_label(rows) -> str:
 
 
 def differential_figures(stem: str, obs: str, projectile: str, records: list[dict], palette: Palette,
-                         corpus: str = "", kd: bool = True, compute_kd: bool = True, rows=None):
+                         corpus: str = "", kd: bool = True, compute_kd: bool = True, rows=None, badges=None):
     """Yield (figure, slots) for one target, observable and projectile; ``rows``: the window rows the records use
-    (their W_ang is named in the title)."""
+    (their W_ang is named in the title); ``badges``: {set key: row number} drawn at each such set's first point."""
     import matplotlib.pyplot as plt
 
     A, Z = stem_AZ(stem)
@@ -212,7 +255,11 @@ def differential_figures(stem: str, obs: str, projectile: str, records: list[dic
                 col = palette.of(r)
                 yy, ee = (y * off, e * off) if obs in LOG_OBS else (y + off, e)
                 ax.errorbar(x, yy, ee, ls="none", ms=4, lw=0.8, capsize=0, zorder=3 + k,
-                            label=_legend_label(r), **_marker_kw(r, col, mk))
+                            label=_legend_label(r, badges=badges), **_marker_kw(r, col, mk))
+                n = (badges or {}).get(set_key(r))
+                if n and x.size:
+                    i = int(np.argmin(x))
+                    badge(ax, x[i], yy[i], n, col)
             # slot label at the right end of the slot's data
             xs = np.concatenate([arrays(r)[0] for r in s.records])
             ys = np.concatenate([arrays(r)[1] for r in s.records])
@@ -233,8 +280,7 @@ def differential_figures(stem: str, obs: str, projectile: str, records: list[dic
                      + (f"\n{w_ang_label(rows)}" if rows is not None else ""))
         ncol = 1 if nleg <= 28 else 2
         ax.legend(fontsize=7, loc="upper left", bbox_to_anchor=(1.01, 1.0), ncol=ncol, frameon=False,
-                  title="subentry author year, E (open: excluded / out of domain; half-filled: in a window band)",
-                  title_fontsize=7)
+                  title="subentry author year, E\n" + textwrap.fill(CODING, 70), title_fontsize=7)
         fig.tight_layout()
         yield fig, page
 
@@ -265,8 +311,9 @@ def kd_integral(stem: str, projectile: str, compute: bool = True):
 
 
 def integral_figure(stem: str, sector: str, records: list[dict], palette: Palette, corpus: str = "",
-                    kd: bool = True, compute_kd: bool = True, row=None):
-    """sigma_tot(n) or sigma_R(p) of one target, every set, KD03 behind, and the system's windows (``row``)."""
+                    kd: bool = True, compute_kd: bool = True, row=None, badges=None):
+    """sigma_tot(n) or sigma_R(p) of one target, every set, KD03 behind, and the system's windows (``row``);
+    ``badges``: {set key: row number} drawn at each such set's middle point."""
     import matplotlib.pyplot as plt
 
     proj = "neutron" if sector == "neutron_total" else "proton"
@@ -286,8 +333,13 @@ def integral_figure(stem: str, sector: str, records: list[dict], palette: Palett
         col = palette.of(r)
         many, few = x.size > 300, x.size <= 5
         ax.errorbar(x, y, e, ls="none", ms=2.5 if many else (7 if few else 4), lw=0.5 if many else 0.8,
-                    elinewidth=0.4 if many else 0.8, zorder=3 + k, label=_legend_label(r, False) + f" [{x.size} pt]",
+                    elinewidth=0.4 if many else 0.8, zorder=3 + k,
+                    label=_legend_label(r, False, badges) + f" ({x.size} pt)",
                     **_marker_kw(r, col, "D" if few else "o"))
+        n = (badges or {}).get(set_key(r))
+        if n:
+            i = int(np.argsort(x)[x.size // 2])
+            badge(ax, x[i], y[i], n, col, offset=(0, 12))
         inb = in_bands(x, B.ranges(r)) if not is_open(r) else np.zeros(x.shape, bool)
         if inb.any():  # the set's points in a window band: half-filled, over the filled ones
             ax.plot(x[inb], y[inb], ls="none", ms=2.5 if many else (7 if few else 4), zorder=3 + k,
@@ -312,7 +364,8 @@ def integral_figure(stem: str, sector: str, records: list[dict], palette: Palett
     ax.grid(alpha=0.25, which="both")
     n = len(records)
     ax.legend(fontsize=7 if n <= 40 else 6, loc="upper left", bbox_to_anchor=(1.005, 1.0), frameon=False,
-              ncol=1 if n <= 40 else 2, title="subentry author year", title_fontsize=7)
+              ncol=1 if n <= 40 else 2, title="subentry author year (points)\n" + textwrap.fill(CODING, 70),
+              title_fontsize=7)
     fig.tight_layout()
     return fig
 

@@ -207,7 +207,7 @@ def observable(rec: dict) -> str:
 
 
 # --------------------------------------------------------------------------------------------------------------------
-# colours: fixed per target, in the order of the target's data sets
+# colours: one per normalisation group, fixed per target
 # --------------------------------------------------------------------------------------------------------------------
 
 #: sectors whose sets share one colour sequence (a set and its *_direct copy keep one colour)
@@ -215,29 +215,41 @@ PALETTE_GROUPS = (("elastic_diff_xs", "elastic_diff_xs_direct"), ("elastic_ay",)
                   ("neutron_total",), ("proton_reaction", "proton_reaction_direct"), ("proton_reaction_inverse",))
 
 
+def colour_key(rec: dict) -> str:
+    """What a colour stands for: the record's normalisation group (``norm_group``), else its own data set (subentry and
+    pointer; the runs of a split subentry share it)."""
+    p = rec.get("pointer")
+    return str(rec.get("norm_group") or (str(rec["EXFORAccessionNumber"]) + (f"#{p}" if p else "")))
+
+
 class Palette:
-    """Colour of each data set of one target. Within each group of sectors (``PALETTE_GROUPS``: the sets that can
-    share a figure) the sets are numbered in a fixed order (energy, then subentry) and take the qualitative colours in
-    that order, so a set keeps its colour in every figure of the target and no colour repeats within a figure.
-    ``Palette.of(rec)``."""
+    """Colour of each data set of one target: one colour per normalisation group (``colour_key``), so the same colour
+    means a shared normalisation. Within each group of sectors (``PALETTE_GROUPS``: the sets that can share a figure)
+    the normalisation groups are numbered in a fixed order (the lowest energy of their records, then the group name)
+    and take the qualitative colours in that order: a group keeps its colour in every figure of the target, and no
+    two groups of a figure share one. ``Palette.of(rec)``."""
 
     def __init__(self, records_by_sector: dict[str, list[dict]]):
         self.colour = {}
         self.keys = []
         for group in PALETTE_GROUPS + tuple((s,) for s in records_by_sector if not any(s in g for g in PALETTE_GROUPS)):
-            keys = []
+            first: dict = {}
             for sec in group:
-                for r in sorted(records_by_sector.get(sec, []), key=lambda r: (energy_of(r) or 0.0, set_key(r))):
-                    k = (group[0], set_key(r))
-                    if k not in keys:
-                        keys.append(k)
+                for r in records_by_sector.get(sec, []):
+                    k = (group[0], colour_key(r))
+                    first[k] = min(first.get(k, np.inf), energy_of(r) or 0.0)
+            keys = sorted(first, key=lambda k: (first[k], k[1]))
             self.keys += keys
             self.colour.update(zip(keys, _colours(len(keys))))
         self._group = {s: g[0] for g in PALETTE_GROUPS for s in g}
 
     def of(self, rec: dict):
         sec = rec.get("sector", "")
-        return self.colour.get((self._group.get(sec, sec), set_key(rec)), "k")
+        return self.colour.get((self._group.get(sec, sec), colour_key(rec)), "k")
+
+    def legend(self) -> list[tuple[str, str, str]]:
+        """(sector group, normalisation group, colour) in the fixed order."""
+        return [(g, k, self.colour[(g, k)]) for g, k in self.keys]
 
 
 def _colours(n: int) -> list:
