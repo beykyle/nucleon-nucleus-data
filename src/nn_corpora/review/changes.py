@@ -6,7 +6,7 @@ A check, not a record: the data and the dossiers state the final curation only; 
 module writes is a log for the rebuild's review (``--out``, a path outside the repository's ``data/``), never data.
 
 How a difference is read. Records are matched by (corpus, sector, file, subentry, pointer, energy, excitation
-energy, type, occurrence) and exclusion entries (``data/<corpus>/excluded.json``) by their identity. A matched pair
+energy, type, run, occurrence) and exclusion entries (``data/<corpus>/excluded.json``) by their identity. A matched pair
 differs in some *aspects* (``ASPECTS``): the points (x set), the values, the uncertainties, their order, the
 normalisation, the per-point FLAG arrays, the curation status, the selection / regions / curation block, the chain's
 numbers, other numbers, or text only; an unmatched record or entry is added or removed. A *category* (``CATEGORIES``)
@@ -16,14 +16,19 @@ pointer). A record is categorised when each of its aspects is allowed by some ca
 set; derived records (``*_direct`` sectors, evaluated corpora) carry the same system and subentry, so they inherit
 their parent's category. What no category allows is *uncategorised*, and ``--check`` fails on it.
 
-Categories, in the order they are tried, and their keys (the plan's gate, section 3). The data sets of the first six
-and the entries of the seventh come only from the allow file (``--allow``, JSON ``{category: [key, ...]}``: the
+Categories, in the order they are tried, and their keys (the plan's gate, section 3). The subentries of flag split
+come from the new build's flag table; the data sets of the next six and the entries of the one after come only
+from the allow file (``--allow``, JSON ``{category: [key, ...]}``: the
 gate's exact lists; nothing is derived from the data); the systems of window band and window from the two builds'
 window tables:
 
 =========================  ==============================================  ===========================================
 category                   keys (the round's allow file)                   aspects
 =========================  ==============================================  ===========================================
+flag split                 the subentries the new build's flag table       records removed / added and exclusions
+                           (``spec/flags.csv``) splits into runs           added / removed as the split makes them:
+                                                                           the same points, written as runs
+                                                                           (``SplitCheck``)
 FLAG                       subentries with a FLAG column                   flag, chain
 finite-error exclusion     the broadcast sets left out for no finite       records and exclusions added / removed /
                            uncertainty                                     changed, chain
@@ -115,6 +120,16 @@ class Build:
     records: dict = field(default_factory=dict)        #: identity -> record
     exclusions: dict = field(default_factory=dict)     #: identity -> entry
     windows: dict = field(default_factory=dict)
+    #: the subentries its flag table splits into runs (``nn_corpora.flags``; ``spec/flags.csv`` beside ``data/``)
+    flags: frozenset = frozenset()
+
+
+def read_flags(path: Path) -> frozenset:
+    """The subentries a flag table splits (``flags.split_subentries``); empty when the file does not exist."""
+    from .. import flags
+
+    path = Path(path)
+    return frozenset(flags.split_subentries(flags.parse(path))) if path.exists() else frozenset()
 
 
 def _r9(v):
@@ -122,20 +137,23 @@ def _r9(v):
 
 
 def record_identity(corpus: str, sector: str, stem_: str, rec: dict) -> tuple:
+    """(corpus, sector, file, subentry, pointer, energy, excitation energy, type, run)."""
     return (corpus, sector, stem_, str(rec.get("EXFORAccessionNumber", "")), str(rec.get("pointer") or ""),
-            _r9(rec.get("energy")), _r9(rec.get("ex_energy")), str(rec.get("type", "")))
+            _r9(rec.get("energy")), _r9(rec.get("ex_energy")), str(rec.get("type", "")), str(rec.get("run") or ""))
 
 
 def exclusion_identity(corpus: str, sector: str, e: dict) -> tuple:
     return (corpus, sector, str(e.get("subentry") or ""), str(e.get("entry") or ""), str(e.get("pointer") or ""),
             str(e.get("target") or ""), str(e.get("projectile") or ""), str(e.get("quantity") or e.get("type") or ""),
-            _r9(e.get("energy")), tuple(_r9(x) for x in e.get("energies") or ()), _r9(e.get("ex_energy")))
+            _r9(e.get("energy")), tuple(_r9(x) for x in e.get("energies") or ()), _r9(e.get("ex_energy")),
+            str(e.get("run") or ""))
 
 
 def load_build(root: Path, windows: Path | None = None) -> Build:
     """Read ``root`` (a ``data/`` tree); ``windows``: its window table (default ``root/../spec/windows.csv``)."""
     root = Path(root)
-    b = Build(root, windows=read_windows(windows if windows is not None else root.parent / "spec" / "windows.csv"))
+    b = Build(root, windows=read_windows(windows if windows is not None else root.parent / "spec" / "windows.csv"),
+              flags=read_flags(root.parent / "spec" / "flags.csv"))
     for f in sorted(root.glob("*/*/*.json")):
         corpus, sector = f.parts[-3], f.parts[-2]
         seen: Counter = Counter()
@@ -373,6 +391,7 @@ _RECORDS = {"added", "removed", "excl_added", "excl_removed", "excl_changed"}
 #: in the order they are tried: the subentry-keyed ones first, so a change of a named data set is reported under its
 #: own category rather than under the window of its system
 CATEGORIES: dict[str, set[str]] = {
+    "flag split": {"added", "removed", "excl_added", "excl_removed"},
     "FLAG": {"flag", "chain"},
     "finite-error exclusion": {"chain"} | _RECORDS,
     "new data": {"added", "excl_removed", "excl_changed", "chain"},
@@ -386,6 +405,7 @@ CATEGORIES: dict[str, set[str]] = {
     "text-only": {"text"},
 }
 UNCATEGORISED = "uncategorised"
+FLAG_SPLIT = "flag split"
 #: the categories keyed by data set (their keys come only from the allow file); the others are keyed by system
 SUBENTRY_CATEGORIES = ("FLAG", "finite-error exclusion", "new data", "stable sort", "error column", "S7 restore")
 #: the categories keyed by EXFOR entry (keys from the allow file only)
@@ -427,9 +447,14 @@ class Keys:
     subentries: dict[str, list] = field(default_factory=dict)
     entries: dict[str, set] = field(default_factory=dict)
 
+    #: the subentries of the new build's flag table that split into runs (``flag split``)
+    flags: frozenset = frozenset()
+
     def allows(self, category: str, system: tuple, sub: str, pointer: str, energies=()) -> bool:
         if category in ("text-only", NORM_GROUPS):     # no keys: the check is the rule's (``NormCheck``)
             return True
+        if category == FLAG_SPLIT:
+            return sub in self.flags
         if category in self.systems:
             return system in self.systems[category]
         if category in self.entries:
@@ -444,9 +469,10 @@ def make_keys(base: Build, new: Build, allow: dict | None) -> Keys:
     derived from the data). The base build's table is not used: a base without one is no reason to pass a change."""
     banded = {s for s, row in new.windows.items() if row.ang_check or row.int_check}
     k = Keys(systems={"window": set(new.windows), "window band": banded},
-             subentries={c: [] for c in SUBENTRY_CATEGORIES}, entries={c: set() for c in ENTRY_CATEGORIES})
+             subentries={c: [] for c in SUBENTRY_CATEGORIES}, entries={c: set() for c in ENTRY_CATEGORIES},
+             flags=new.flags)
     for cat, keys in (allow or {}).items():
-        if cat not in CATEGORIES or cat in ("text-only", NORM_GROUPS):
+        if cat not in CATEGORIES or cat in ("text-only", NORM_GROUPS, FLAG_SPLIT):
             raise KeyError(f"no category {cat!r} takes keys")
         if cat in k.systems:
             k.systems[cat] |= {(c, R.excluded_stem(t), projectile(p)) for c, t, p in keys}
@@ -838,14 +864,84 @@ class NormCheck:
         return {u[1] for (c, _), ms in self.members.items() if c == corpus for u in ms if u[0] == subentry}
 
 
-def _both(window, read, norm=lambda aspect: False):
+@dataclass
+class SplitCheck:
+    """Whether a record or exclusion entry of a subentry the flag table splits changed as the split makes it (``flag
+    split``): a data set (corpus, sector, file, subentry, pointer, energy, excitation energy, type) written as one
+    record in the base is written as its runs (``run``) in the new build, with the same points: the base's rows (x, y,
+    y_err) are the runs' rows, and the base's count is the runs' plus the whole repeated rows the split removed (a
+    ``drop`` of kind ``duplicate``). An exclusion entry is added for a run, or removed where the new build has the
+    data set's runs (written or left out)."""
+    groups: dict = field(default_factory=dict)   #: data set -> [base rows, new rows, repeated rows removed, runs]
+    runs_of: frozenset = frozenset()             #: (corpus, sector, subentry, energy) with runs in the new build
+
+    @staticmethod
+    def _rows(r: dict) -> Counter:
+        return Counter(tuple(_r9(v) for v in row) for row in _rows(r.get("data") or {}))
+
+    @classmethod
+    def of(cls, base: Build, new: Build) -> "SplitCheck":
+        groups: dict = defaultdict(lambda: [Counter(), Counter(), 0, 0])
+        runs_of = set()
+        for ident, r in base.records.items():
+            if ident[3] in new.flags:
+                groups[ident[:8]][0] += cls._rows(r)
+        for ident, r in new.records.items():
+            if ident[3] in new.flags:
+                g = groups[ident[:8]]
+                g[1] += cls._rows(r)
+                g[2] += sum(len(st.get("removed") or []) if isinstance(st.get("removed"), list)
+                            else len(_unruns(st.get("removed"))) for st in r.get("chain") or []
+                            if st.get("op") == "drop" and st.get("kind") == "duplicate")
+                g[3] += bool(ident[8])
+                if ident[8]:
+                    runs_of.add((ident[0], ident[1], ident[3], ident[5]))
+        for ident, e in new.exclusions.items():
+            if ident[11]:
+                for E in ident[9] or (ident[8],):
+                    runs_of.add((ident[0], ident[1], ident[2] or ident[3], E))
+        return cls(dict(groups), frozenset(runs_of))
+
+    def balanced(self, ident: tuple) -> bool:
+        base, new, dup, runs = self.groups.get(ident[:8], (Counter(), Counter(), 0, 0))
+        return runs > 0 and set(base) == set(new) and sum(base.values()) == sum(new.values()) + dup
+
+    def record(self, ident: tuple, b: dict | None):
+        def ok(aspect: str) -> bool:
+            if aspect == "added":
+                return bool(ident[8]) and self.balanced(ident)
+            if aspect == "removed":
+                return not ident[8] and self.balanced(ident)
+            return False
+        return ok
+
+    def exclusion(self, ident: tuple, a: dict | None, b: dict | None):
+        def ok(aspect: str) -> bool:
+            if aspect == "excl_added":
+                return bool(ident[11])
+            if aspect == "excl_removed":
+                return not ident[11] and all((ident[0], ident[1], ident[2] or ident[3], E) in self.runs_of
+                                             for E in ident[9] or (ident[8],))
+            return False
+        return ok
+
+
+def _unruns(text) -> list:
+    from ..chain import unruns
+
+    return unruns(text) if isinstance(text, str) else []
+
+
+def _both(window, read, norm=lambda aspect: False, split=lambda aspect: False):
     """One check for ``categorise``: the read check for newly readable, the rule's for normalisation groups, the
-    window check for the others."""
+    split's for flag split, the window check for the others."""
     def ok(category, aspect):
         if category == NEWLY_READABLE:
             return read(aspect)
         if category == NORM_GROUPS:
             return norm(aspect)
+        if category == FLAG_SPLIT:
+            return split(aspect)
         return window(category, aspect)
     return ok
 
@@ -856,6 +952,7 @@ def compare(base: Build, new: Build, keys: Keys) -> list[Change]:
     written = frozenset((i[0], i[1], i[3]) for i in new.records)
     reads = ReadCheck.of(base, new)
     norms = NormCheck.of(new)
+    splits = SplitCheck.of(base, new)
     for ident in sorted(set(base.records) | set(new.records), key=repr):
         a, b = base.records.get(ident), new.records.get(ident)
         if a is not None and b is not None:
@@ -869,7 +966,8 @@ def compare(base: Build, new: Build, keys: Keys) -> list[Change]:
         st = {(r.get("curation") or {}).get("status", "use") for r in (a, b) if r is not None}
         npts = max(len((r.get("data") or {}).get("x") or []) for r in (a, b) if r is not None)
         ok = _both(WindowCheck(new.windows.get(_row_system(system, rec)), ident[1], written).record(a, b),
-                   reads.record(ident[0], ident[3][:5], b), norms.record(ident[0], ident[1], b))
+                   reads.record(ident[0], ident[3][:5], b), norms.record(ident[0], ident[1], b),
+                   splits.record(ident, b))
         out.append(Change("record", ident[0], ident[1], system, ident[3], ident[4], ident[5], (ident[5],), asp,
                           categorise(asp, keys, system, ident[3], ident[4], (ident[5],), ok), npts, "use" in st))
     for ident in sorted(set(base.exclusions) | set(new.exclusions), key=repr):
@@ -885,7 +983,7 @@ def compare(base: Build, new: Build, keys: Keys) -> list[Change]:
         sub = ident[2] or ident[3]
         energies = ident[9] or (ident[8],)
         ok = _both(WindowCheck(new.windows.get(system), ident[1], written).exclusion(a, b, ident[0], sub),
-                   reads.exclusion(ident[0], ident[1], a, b))
+                   reads.exclusion(ident[0], ident[1], a, b), split=splits.exclusion(ident, a, b))
         out.append(Change("exclusion", ident[0], ident[1], system, sub, ident[4], ident[8], energies, asp,
                           categorise(asp, keys, system, sub, ident[4], energies, ok), int(e.get("count", 1))))
     return out
@@ -916,6 +1014,7 @@ def report(base: Build, new: Build, keys: Keys, changes: list[Change], base_labe
              f"{sum(1 for c in changes if c.uncategorised)} with an uncategorised aspect.", "",
              "Keys: " + "; ".join(f"{c} {len(keys.subentries.get(c, ()))} data sets" for c in SUBENTRY_CATEGORIES) +
              "; " + "; ".join(f"{c} {len(keys.entries.get(c, ()))} entries" for c in ENTRY_CATEGORIES) +
+             f"; {FLAG_SPLIT} {len(keys.flags)} subentries" +
              "; " + "; ".join(f"{c} {len(keys.systems[c])} systems" for c in ("window", "window band")), "",
              "Allowed data sets with no change in their category (expected a change, found none): "
              + (", ".join(unused_keys(keys, changes)) or "none"), "",

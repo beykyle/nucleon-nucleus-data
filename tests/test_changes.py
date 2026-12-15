@@ -553,3 +553,41 @@ def test_a_shared_group_spans_one_target(tmp_path):
     b, n = _write(tmp_path / "b", base), _write(tmp_path / "n", new)
     bb, nb = CH.load_build(b / "data"), CH.load_build(n / "data")
     assert all(c.uncategorised == {"norm_groups"} for c in CH.compare(bb, nb, CH.make_keys(bb, nb, {})))
+
+
+def test_flag_split_keeps_the_points(tmp_path):
+    """Kyle 12-15: a subentry the flag table splits is written as its runs (``run``): the base record goes, the runs
+    come, with the same rows (less whole repeated rows the split removed); exclusions of runs come and the parent's
+    goes. A split that loses or changes a point, a run of a subentry the table does not split, or a run record with
+    nothing to replace, is uncategorised."""
+    def run(rec, r, idx, dup=0):
+        out = copy.deepcopy(rec)
+        d = out["data"]
+        d["x"], d["y"], d["y_err"] = ([d[k][i] for i in idx] for k in ("x", "y", "y_err"))
+        out["run"] = r
+        out["chain"] = out["chain"] + [{"op": "split", "run": r, "removed": "0"}] + (
+            [{"op": "drop", "kind": "duplicate", "removed": "1"}] if dup else [])
+        return out
+    a, b, c = _rec("10277005", 1.0), _rec("12944002", 22.0), _rec("13194002", 20.0)
+    a["data"]["x"].append(30.0), a["data"]["y"].append(1.0), a["data"]["y_err"].append(0.1)   # a repeated row
+    new = [run(a, "1", [0, 1]), run(a, "2", [2], dup=1),
+           run(b, "1", [0]),                                       # 12944002 loses two points
+           run(c, "1", [0, 1, 2]), run(_rec("55555002", 9.0), "1", [0, 1, 2])]
+    base_ex = [{**_excl("13194002", "only 2 angles"), "energy": 21.0}]
+    new_ex = [{**_excl("13194002", "only 2 angles"), "energy": 21.0, "run": "1"},
+              {**_excl("13194002", "only 2 angles"), "energy": 21.0, "run": "2"}]
+    bb, nb = _write(tmp_path / "b", [a, b, c], base_ex), _write(tmp_path / "n", new, new_ex)
+    (nb / "spec").mkdir()
+    (nb / "spec" / "flags.csv").write_text("subentry,flag,kind,reason\n" + "".join(
+        f"{s},{k},run,series {k}\n" for s in ("10277005", "12944002", "13194002") for k in (1, 2)))
+    base, nw = CH.load_build(bb / "data"), CH.load_build(nb / "data")
+    keys = CH.make_keys(base, nw, {})
+    got = {(c.kind, c.sub, CH.FLAG_SPLIT in c.categories.values(), tuple(sorted(c.uncategorised))): 1
+           for c in CH.compare(base, nw, keys)}
+    assert ("record", "10277005", True, ()) in got and ("record", "13194002", True, ()) in got
+    assert ("exclusion", "13194002", True, ()) in got and not any(k[1] == "13194002" and k[3] for k in got)
+    assert ("record", "12944002", False, ("added",)) in got and ("record", "12944002", False, ("removed",)) in got
+    assert ("record", "55555002", False, ("added",)) in got
+    assert not any(k[1] == "10277005" and k[3] for k in got)
+    with pytest.raises(KeyError):
+        CH.make_keys(base, nw, {CH.FLAG_SPLIT: ["10277005"]})
