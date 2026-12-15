@@ -131,7 +131,8 @@ def fig_point_errors(A: CS.Analysis):
         ax.set_title(f"{CS.bin_label(bb)} MeV", fontsize=10)
         ax.set_xlabel("relative error before the floor")
         ax.set_ylabel("points")
-        ax.legend(fontsize=6.5, loc="upper right")
+        ax.set_ylim(0, ax.get_ylim()[1] * 1.6)
+        ax.legend(fontsize=6.5, loc="upper left", bbox_to_anchor=(0.0, 0.86), frameon=False)
     fig.suptitle(f"{A.corpus} {QUANTITY[A.sector]}: per-point relative uncorrelated errors of the used points, per "
                  "energy bin (black line: the 2 % floor)")
     fig.tight_layout()
@@ -159,7 +160,8 @@ def fig_average_errors(A: CS.Analysis):
         ax.set_title(f"{CS.bin_label(bb)} MeV", fontsize=10)
         ax.set_xlabel("relative error of the average")
         ax.set_ylabel("averages")
-        ax.legend(fontsize=6.5, loc="upper right")
+        ax.set_ylim(0, ax.get_ylim()[1] * 1.6)
+        ax.legend(fontsize=6.5, loc="upper left", bbox_to_anchor=(0.0, 0.86), frameon=False)
     fig.suptitle(f"{A.corpus} {QUANTITY[A.sector]}: relative errors of the I(E) averages (pre-floor errors "
                  "propagated), per energy bin (black line: 2 %)")
     fig.tight_layout()
@@ -167,35 +169,38 @@ def fig_average_errors(A: CS.Analysis):
 
 
 def fig_map(A: CS.Analysis):
-    """Target × energy-bin cells coloured by p, without and with the reported normalisations."""
+    """Target × energy-bin cells coloured by p, without (top) and with (bottom) the reported normalisations."""
     import matplotlib.pyplot as plt
     from matplotlib.colors import BoundaryNorm, ListedColormap
 
     bins = sorted({c.bin for c in A.cells})
     ts = sorted({c.target for c in A.cells})
-    fig, axs = plt.subplots(1, 2, figsize=(2.2 + 1.15 * len(bins) * 2, 1.6 + 0.55 * len(ts)), squeeze=False)
-    bounds = [0, 1e-6, 1e-4, 1e-2, 0.05, 1.0001]
+    fig, axs = plt.subplots(2, 1, figsize=(3.5 + 1.1 * len(bins), 2.2 + 1.1 * len(ts)), squeeze=False,
+                            layout="constrained")
+    bounds = [0, 1e-6, 1e-4, 1e-2, 0.05, 1.0]
     cmap = ListedColormap(["#67000d", "#cb181d", "#fc9272", "#fee0d2", "#f7f7f7"])
     norm = BoundaryNorm(bounds, cmap.N)
-    for ax, which in zip(axs[0], ("p", "p_norm")):
+    for ax, which in zip(axs[:, 0], ("p", "p_norm")):
         Z = np.full((len(ts), len(bins)), np.nan)
         for c in A.cells:
             i, j = ts.index(c.target), bins.index(c.bin)
-            Z[i, j] = getattr(c, which)
+            p = getattr(c, which)
+            Z[i, j] = max(p, 1e-300)
             t = c.tau if which == "p" else c.tau_norm
-            ax.text(j, i, f"{c.nsets} sets\nτ {100 * t:.1f} %", ha="center", va="center", fontsize=6.5)
+            ax.text(j, i, f"{c.nsets} sets\nτ {100 * t:.1f} %", ha="center", va="center", fontsize=7,
+                    color="white" if p < 1e-4 else "black")
         im = ax.imshow(np.ma.masked_invalid(Z), cmap=cmap, norm=norm, aspect="auto")
-        ax.set_xticks(range(len(bins)), [CS.bin_label(b) for b in bins], rotation=45, ha="right", fontsize=8)
+        ax.set_xticks(range(len(bins)), [CS.bin_label(b) for b in bins], rotation=30, ha="right", fontsize=8)
         ax.set_yticks(range(len(ts)), [R.stem_plain(A.targets[t]) for t in ts])
         ax.set_xlabel("energy bin (MeV)")
+        ax.set_facecolor("0.85")
         ax.set_title("reported uncorrelated errors only" if which == "p" else
-                     "with the reported normalisations", fontsize=10)
-    cb = fig.colorbar(im, ax=axs[0].tolist(), ticks=bounds[:-1] + [1], fraction=0.03)
-    cb.set_label("p-value of χ² (white: p ≥ 0.05; grey: no cell)")
+                     "with the reported normalisations (fully correlated within each set)", fontsize=10)
+    cb = fig.colorbar(im, ax=axs[:, 0].tolist(), ticks=bounds, fraction=0.03)
+    cb.ax.set_yticklabels(["0", "1e-6", "1e-4", "0.01", "0.05", "1"])
+    cb.set_label("p-value of χ² (grey: no cell)")
     fig.suptitle(f"{A.corpus} {QUANTITY[A.sector]}: consistency of the sets per target and energy bin "
                  "(τ: extra relative spread for χ² = dof)", fontsize=11)
-    for ax in axs[0]:
-        ax.set_facecolor("0.85")
     return fig
 
 
@@ -229,13 +234,13 @@ def fig_floors(A: CS.Analysis):
         ax.annotate(f"{b['n_obs']}", (e, 1.3e-4), ha="center", fontsize=7, color="0.4")
     ax.set_xscale("log")
     ax.set_yscale("log")
-    ax.set_ylim(1e-4, 0.5)
+    ax.set_ylim(1e-4, 3)
     ax.set_xlabel("lab energy (MeV)")
     ax.set_ylabel("relative uncertainty")
     ax.set_title(f"{A.corpus} {QUANTITY[A.sector]}: data-driven floors per factor-2 energy bin "
                  "(grey numbers: averages in the fit)")
     ax.grid(alpha=0.25, which="both")
-    ax.legend(fontsize=8, loc="upper right")
+    ax.legend(fontsize=8, loc="upper center", ncol=2)
     fig.tight_layout()
     return fig
 
@@ -252,13 +257,13 @@ def fig_nu(A: CS.Analysis):
     F = A.fit
     by = {t: [k for k in F.sets if A.sets[k].target == t] for t in A.targets}
     by = {t: sorted(ks, key=lambda k: A.sets[k].x[A.sets[k].used].min()) for t, ks in by.items() if ks}
-    fig, axs = plt.subplots(len(by), 1, figsize=(16, 3.6 * len(by) + 1), squeeze=False)
+    fig, axs = plt.subplots(len(by), 1, figsize=(16, 3.6 * len(by) + 1), squeeze=False, layout="constrained")
     for ax, (t, ks) in zip(axs[:, 0], by.items()):
         pal = _palette(A, t)
         for i, k in enumerate(ks):
             sd = A.sets[k]
             nu, err = F.nu_of(k)
-            ax.bar(i, 200 * sd.norm, bottom=-100 * sd.norm, width=0.6, color="0.88", zorder=0)
+            ax.bar(i, 200 * sd.norm, bottom=-100 * sd.norm, width=0.6, color="0.92", zorder=0)
             ax.errorbar(i, 100 * nu, 100 * err, marker="o", color=pal.of(sd.rec), ms=6, capsize=2, zorder=3)
         ax.axhspan(-100 * CS.Z_SET * F.sig_nu, 100 * CS.Z_SET * F.sig_nu, color="C1", alpha=0.08, lw=0)
         ax.axhline(0, color="0.5", lw=0.8)
@@ -268,12 +273,11 @@ def fig_nu(A: CS.Analysis):
         ax.set_xticks(range(len(ks)), [A.sets[k].label for k in ks], rotation=35, ha="right", fontsize=7)
         ax.set_xlim(-0.6, len(ks) - 0.4)
         ax.set_ylabel("n̂ (%)")
-        ax.set_title(f"{R.stem_plain(t)}: set offsets n̂ (points) and reported normalisation ± (grey lines); "
+        ax.set_title(f"{R.stem_plain(t)}: set offsets n̂ (points) and reported normalisation ± (grey bars); "
                      f"orange band: ± {CS.Z_SET:g} σ_ν", fontsize=10)
         ax.grid(alpha=0.25, axis="y")
     fig.suptitle(f"{A.corpus} {QUANTITY[A.sector]}: data-driven normalisation offsets per set "
                  f"(σ_ν = {_pct(F.sig_nu)}), sets by lowest used energy")
-    fig.tight_layout()
     return fig
 
 
@@ -286,7 +290,9 @@ def fig_target(A: CS.Analysis, t: str):
     ti = A.targets.index(t)
     ks = [k for k, sd in enumerate(A.sets) if sd.target == t]
     pal = _palette(A, t)
-    fig, (ax, ax2) = plt.subplots(2, 1, figsize=(19, 10), sharex=True, gridspec_kw=dict(height_ratios=(3, 2)))
+    ncol = max(1, -(-(len(ks) + 5) // 30))        # legend columns: at most 30 rows
+    fig, (ax, ax2) = plt.subplots(2, 1, figsize=(17 + 3.6 * ncol, 11), sharex=True, layout="constrained",
+                                  gridspec_kw=dict(height_ratios=(3, 2)))
     o = A.obs
     q = o.take(o.thin)
     d, v = CS.residuals(q, A.fit, len(A.sets))
@@ -298,7 +304,6 @@ def fig_target(A: CS.Analysis, t: str):
         r, er = sd.y / sd.K, sd.e / sd.K
         many = sd.x.size > 300
         u = sd.used
-        nn = CS.ebin(sd.x)  # noqa: F841
         lab = f"{sd.label} ({u.sum()} of {sd.x.size} pt used)"
         ax.errorbar(sd.x[u], r[u], er[u], ls="none", marker="o", ms=1.5 if many else 4, lw=0.4 if many else 0.8,
                     color=col, mfc=col, mec=col, zorder=3 + z * 0.01, label=lab)
@@ -306,8 +311,11 @@ def fig_target(A: CS.Analysis, t: str):
             ax.errorbar(sd.x[~u], r[~u], er[~u], ls="none", marker="o", ms=1.5 if many else 4, lw=0.3, color=col,
                         mfc="white", mec=col, alpha=0.6, zorder=2)
         if av.E.size:
-            ax.errorbar(av.E, av.r, av.r * av.s, ls="none", marker="D", ms=5, mfc=col, mec="k", mew=0.6, color=col,
-                        lw=1.2, zorder=20)
+            out = np.isin(CS.ebin(av.E), [b for kk, _, b in A.gross if kk == k])     # set apart from the fit
+            for mm, face in ((~out, col), (out, "white")):
+                if mm.any():
+                    ax.errorbar(av.E[mm], av.r[mm], (av.r * av.s)[mm], ls="none", marker="D", ms=5, mfc=face, mec="k",
+                                mew=0.6, color=col, lw=1.2, zorder=20)
         m = (q.set == k) & np.isfinite(d)
         if m.any():
             ax2.errorbar(q.E[m], 100 * (d[m] - nu_all[k]), 100 * np.sqrt(v[m]), ls="-", lw=0.8, marker="D", ms=5,
@@ -325,6 +333,9 @@ def fig_target(A: CS.Analysis, t: str):
             label=f"point outlier (|z| > {CS.Z_POINT:g})")
     ax.plot([], [], ls="none", marker="o", mfc="white", mec="0.3", label="not used (W_int, band, default-use range)")
     ax.plot([], [], ls="none", marker="D", mfc="0.6", mec="k", label="I(E) average of a set")
+    if any(t_ == ti for _, t_, _ in A.gross):
+        ax.plot([], [], ls="none", marker="D", mfc="white", mec="k",
+                label=f"average set apart from the fit (cell |z| > {CS.Z_GROSS:g})")
     ax.axhline(1, color="0.6", lw=0.8)
     ax.set_xscale("log")
     ax.set_ylabel("σ / σ_KD03")
@@ -337,9 +348,10 @@ def fig_target(A: CS.Analysis, t: str):
     ax.grid(alpha=0.25, which="both")
     ax.set_title(f"{A.corpus}: {QUANTITY[A.sector]} on {R.stem_label(t)} relative to KD03 (error bars: y_err / KD03; "
                  f"averages: propagated)\n{A.I_note.get(t) or 'I(E) = max(0.05E, 5D(E))'}", fontsize=10)
-    ax.legend(fontsize=7, loc="upper left", bbox_to_anchor=(1.005, 1.0), frameon=False,
+    ax.legend(fontsize=6.5, loc="upper left", bbox_to_anchor=(1.005, 1.0), frameon=False, ncol=ncol,
               title="subentry author year (used points)", title_fontsize=7)
-    Ef = np.geomspace(xs.min() / 1.3, xs.max() * 1.3, 200)
+    xu = np.concatenate([A.sets[k].x[A.sets[k].used] for k in ks] or [xs])
+    Ef = np.geomspace(xu.min(), xu.max(), 200)
     sdl = A.fit.delta_of(Ef)
     ax2.fill_between(Ef, -100 * sdl, 100 * sdl, color="0.85", lw=0, label="± σ_δ (fit)")
     ax2.axhline(0, color="0.5", lw=0.8)
@@ -348,10 +360,60 @@ def fig_target(A: CS.Analysis, t: str):
     ax2.set_title("each set's averages (every second node) minus the other sets' consensus and its own offset n̂; "
                   "error bars: its error ⊕ σ_δ ⊕ the consensus error", fontsize=10)
     ax2.grid(alpha=0.25, which="both")
-    ax2.legend(fontsize=8, loc="upper left", bbox_to_anchor=(1.005, 1.0), frameon=False)
+    ax2.legend(fontsize=8, loc="upper left")
     ylim = np.nanpercentile(np.abs(100 * (d - nu_all[q.set]))[(q.target == ti) & np.isfinite(d)], 99) \
         if ((q.target == ti) & np.isfinite(d)).any() else 10
     ax2.set_ylim(-max(ylim * 1.3, 3), max(ylim * 1.3, 3))
+    return fig
+
+
+def _num(v, quantity) -> str:
+    if not np.isfinite(v):
+        return "–"
+    if quantity == "angle":
+        return f"{v:.2g}°"
+    return f"{1e3 * v:.3g} keV" if v < 1 else f"{v:.3g} MeV"
+
+
+def fig_resolution(A: CS.Analysis):
+    """Per factor-2 bin: ΔE/E of the reported energy columns (rows in the sets' used ranges), resolution and
+    uncertainty apart, and the number of used sets with points in the bin that report no energy column."""
+    import matplotlib.pyplot as plt
+
+    E_all = np.concatenate([sd.x[sd.used] for sd in A.sets])
+    bins = _bins_with(E_all)
+    fig, axs = _panel_grid(len(bins))
+    h = np.geomspace(1e-5, 1.0, 41)
+    style = {"resolution": dict(color="#1f77b4"), "uncertainty": dict(color="#d62728")}
+    for ax, bb in zip(axs, bins):
+        nsets = nothing = 0
+        vals = {"resolution": [], "uncertainty": []}
+        for sd, (items, _) in zip(A.sets, A.resolution):
+            if not (CS.ebin(sd.x[sd.used]) == bb).any():
+                continue
+            nsets += 1
+            en = [i for i in items if i.quantity == "energy"]
+            if not en:
+                nothing += 1
+            for i in en:
+                rel = i.rel if i.E.size else np.full(1, i.rel_med)
+                Ei = i.E if i.E.size else np.full(1, np.median(sd.x[sd.used]))
+                vals[i.kind] += list(rel[(CS.ebin(Ei) == bb) & np.isfinite(rel) & (rel > 0)])
+        for k, v in vals.items():
+            if v:
+                ax.hist(v, h, histtype="step", lw=1.6, **style[k], label=f"{k} ({len(v)} rows)")
+        ax.text(0.02, 0.97, f"{nothing} of {nsets} sets\nreport no energy column", transform=ax.transAxes, va="top",
+                fontsize=8)
+        ax.set_xscale("log")
+        ax.set_title(f"{CS.bin_label(bb)} MeV", fontsize=10)
+        ax.set_xlim(1e-5, 1)
+        ax.set_xlabel("ΔE / E (as reported: FW or HW per label)")
+        ax.set_ylabel("rows")
+        ax.set_ylim(0, max(ax.get_ylim()[1], 1) * 1.6)
+        if any(vals.values()):
+            ax.legend(fontsize=6.5, loc="upper left", bbox_to_anchor=(0.0, 0.86), frameon=False)
+    fig.suptitle(f"{A.corpus} {QUANTITY[A.sector]}: reported incident-energy resolution and uncertainty "
+                 "(EXFOR columns), per energy bin")
     fig.tight_layout()
     return fig
 
@@ -534,19 +596,61 @@ def write(A: CS.Analysis, out: Path) -> Path:
     h.append(f"<h3>Cells: a set's mean deviation in one energy bin, after its own n̂, |z| &gt; {CS.Z_CELL:g} "
              f"({len(cz)} of {len(A.cell_z)} set × bin cells)</h3>" + _table(
                  ["set", "target", "bin (MeV)", "nodes", "deviation", "z"], rows))
-    pz = sorted(A.point_z, key=lambda p: (A.sets[p.set].target, A.sets[p.set].key, p.E))
-    rows = [[esc(A.sets[p.set].label), f"<a href='#{A.sets[p.set].target}'>{R.stem_plain(A.sets[p.set].target)}</a>",
-             f"{p.E:.4g}", f"{100 * p.dev:+.1f} ± {100 * p.err:.1f} %", f"{p.z:+.1f}", "band" if p.band else ""]
-            for p in pz]
-    h.append(f"<h3>Points: |z| &gt; {CS.Z_POINT:g} against the others' consensus ({len(pz)})</h3>"
-             "<p class=small>z = (log r − n̂_k − consensus) / (error ⊕ σ_δ ⊕ the set's own fine-structure scatter "
-             "about its local average ⊕ the consensus and n̂ errors). The consensus exists only where another set "
-             "has averages within 2 grid steps.</p>"
-             + _table(["set", "target", "E (MeV)", "deviation", "z", ""], rows))
+    if A.gross:
+        rows = [[esc(A.sets[k].label), f"<a href='#{A.targets[t]}'>{R.stem_plain(A.targets[t])}</a>",
+                 CS.bin_label(b)] + next(([str(c.n), f"{100 * c.dev:+.1f} ± {100 * c.err:.1f} %", f"{c.z:+.1f}"]
+                                          for c in A.cell_z if (c.set, c.target, c.bin) == (k, t, b)), ["", "", ""])
+                for k, t, b in A.gross]
+        h.append(f"<p>Set apart from the fit (|z| &gt; {CS.Z_GROSS:g}, iterated; they stay in the χ² cells and are "
+                 "drawn open in the target figures):</p>" + _table(["set", "target", "bin (MeV)", "nodes", "deviation",
+                                                                   "z"], rows))
 
-    # 8 method
+    def point_rows(ps):
+        return [[esc(A.sets[p.set].label),
+                 f"<a href='#{A.sets[p.set].target}'>{R.stem_plain(A.sets[p.set].target)}</a>", f"{p.E:.4g}",
+                 f"{100 * p.dev:+.1f} ± {100 * p.err:.1f} %", f"{p.z:+.1f}", "band" if p.band else ""] for p in ps]
+
+    pz = sorted(A.point_z, key=lambda p: (A.sets[p.set].target, A.sets[p.set].key, p.E))
+    smooth = [p for p in pz if not p.structure]
+    struct = [p for p in pz if p.structure]
+    head = ["set", "target", "E (MeV)", "deviation", "z", ""]
+    h.append(f"<h3>Points: |z| &gt; {CS.Z_POINT:g} against the others' consensus ({len(smooth)} in the smooth "
+             f"region, {len(struct)} below the system's smooth_min_MeV)</h3>"
+             "<p class=small>z = (log r − n̂_k − consensus) / (error ⊕ σ_δ ⊕ the set's own fine-structure scatter "
+             "about its local average within ±3I ⊕ the consensus and n̂ errors). The consensus exists only where "
+             "another set has averages within 2 grid steps. Below smooth_min_MeV (resonance structure) single "
+             "resonances exceed the robust scatter: listed apart.</p>" + _table(head, point_rows(smooth))
+             + f"<details><summary>{len(struct)} points in the resonance-structure region</summary>"
+             + _table(head, point_rows(struct)) + "</details>")
+
+    # 8 energy and angle uncertainties
+    h.append("<h2>8. Reported energy and angle uncertainties</h2>")
+    h.append("<p>For B2's resolution and shift nuisances: the EXFOR columns of each used set (its own COMMON and "
+             "DATA, the entry's 001 COMMON) named EN-RSL*, EN-RES*, EN-ERR*, E-ERR*, ANG-ERR*, ANG-RSL*, over its used "
+             "energy range, and the BIB sentences that mention energy or angle resolution or uncertainty "
+             "(ERR-ANALYS, INC-SOURCE, METHOD, FACILITY, DETECTOR, ...; not parsed into numbers). Kind: resolution "
+             "(RSL, RES) or uncertainty (ERR); width as the label states it (plain EN-RSL: not stated, the curation "
+             "halves it).</p>")
+    if A.resolution:
+        h.append(save(fig_resolution(A), "energy_resolution.png"))
+        rows = []
+        for sd, (items, texts) in zip(A.sets, A.resolution):
+            if not sd.used.any():
+                continue
+            cols = "<br>".join(
+                f"{esc(i.label)} ({i.quantity} {i.kind}, width {i.width}, {i.frame}; {esc(i.source)}): "
+                + (f"{_num(i.abs_med, i.quantity)}" + (f" [{_num(i.abs_lo, i.quantity)}–{_num(i.abs_hi, i.quantity)}]"
+                                                       if i.abs_hi > i.abs_lo else ""))
+                + (f", ΔE/E {_pct(i.rel_med, 2)}" if np.isfinite(i.rel_med) else "") for i in items) or "–"
+            txt = "<br>".join(esc(t) for t in texts) or "–"
+            rows.append([esc(sd.label), R.stem_plain(sd.target), cols, f"<span class=small>{txt}</span>"])
+        none = sum(1 for sd, (items, texts) in zip(A.sets, A.resolution) if sd.used.any() and not items and not texts)
+        h.append(f"<p>{none} of {S['sets_with_used_points']} used sets report neither a column nor a sentence.</p>"
+                 + _table(["set", "target", "columns (median [range])", "BIB text"], rows))
+
+    # 9 method
     r1, r2 = A.rho_thin
-    h.append("<h2>8. Method and caveats</h2><ul>")
+    h.append("<h2>9. Method and caveats</h2><ul>")
     for li in (
         "Every comparison is on r = σ / σ_KD03 at the point's own energy and the set's composition: KD03 only "
         "interpolates between sets at nearby energies; the consensus comes from the data. Points above KD03's grid "

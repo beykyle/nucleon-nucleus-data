@@ -29,14 +29,14 @@ Logs: r̄ and its error enter as log r̄ and s / r̄ (a relative error), so ever
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 import numpy as np
 
 from .. import averaging as AV
 
-#: factor-2 energy bins (MeV), as the fluctuation estimate
-EDGES = AV.EDGES
+#: factor-2 energy bins (MeV): the fluctuation estimate's, extended to 328 MeV
+EDGES = 0.01 * 2.0 ** np.arange(0, 16)
 #: integral sectors: projectile for KD03
 INTEGRAL = {"neutron_total": "neutron", "proton_reaction": "proton"}
 #: thresholds
@@ -45,6 +45,7 @@ Z_SET = 3.0
 Z_CELL = 3.0
 Z_POINT = 4.0
 Z_DRIFT = 3.0
+Z_GROSS = 5.0       #: a set x bin cell this far from the others is set apart from the fit (and listed)
 #: σ bounds of the fit (relative)
 SIG_MIN, SIG_MAX = 1e-4, 1.0
 
@@ -81,6 +82,7 @@ class SetData:
     norm_text: str
     role: str               #: "stat", "total" or "other"
     other_sys: str          #: the other stated systematic components
+    smooth_min: float = 0.0  #: regions.smooth_min_MeV: below it the system shows resonance structure
 
 
 def norm_kind(text: str) -> str:
@@ -155,7 +157,8 @@ def load_sets(data_dir, corpus: str, sector: str, compute: bool = True, warn=pri
             text = C.norm_source(rec)
             out.append(SetData(f.stem, R.set_key(rec), R.set_label(rec), rec, x, y, e, K, used, band, edges,
                                float(rec["data"].get("systematic_normalization_error") or 0.0), norm_kind(text), text,
-                               role_of(rec), _other_sys(rec)))
+                               role_of(rec), _other_sys(rec),
+                               float((rec.get("regions") or {}).get("smooth_min_MeV") or 0.0)))
     return out
 
 
@@ -264,9 +267,14 @@ class Obs:
     s: np.ndarray
     thin: np.ndarray
     neff: np.ndarray
+    fit: np.ndarray | None = None     #: enters the fit and the consensus (False: a gross outlier cell, set apart)
+
+    def __post_init__(self):
+        if self.fit is None:
+            self.fit = np.ones(self.y.shape, bool)
 
     def take(self, m) -> "Obs":
-        return Obs(*(getattr(self, f)[m] for f in ("target", "node", "E", "set", "y", "s", "thin", "neff")))
+        return Obs(*(getattr(self, f)[m] for f in ("target", "node", "E", "set", "y", "s", "thin", "neff", "fit")))
 
     @property
     def n(self) -> int:
@@ -481,29 +489,37 @@ def _minimise(f, p0, fixed: dict | None = None, restart: bool = True):
     return full(best.x), float(best.fun)
 
 
-def _profile(f, p, fmin, i, level):
-    """(lo, hi) of parameter i where the profile -2 log L rises by ``level`` (σ units; lo 0 at the lower bound)."""
-    from scipy.optimize import brentq
-
-    g = lambda v: _minimise(f, p, {i: v}, restart=False)[1] - fmin - level  # noqa: E731
+def _profile(f, p, fmin, i, levels=(1.0, 3.84), step: float = 0.15):
+    """[(lo, hi) per level] of parameter i: where the profile -2 log L rises by the level (σ units; lo 0 at the lower
+    bound, hi inf at the upper). A walk from the optimum in steps of ``step`` in log σ, each minimisation started
+    from the last; the crossings interpolated linearly in log σ."""
     lo_b, hi_b = np.log(SIG_MIN), np.log(SIG_MAX)
+    top = max(levels)
+    side = {}
+    for edge, sgn in ((lo_b, -1), (hi_b, 1)):
+        q, vs, gs = np.array(p, float), [p[i]], [0.0]
+        while gs[-1] <= top and vs[-1] != edge:
+            v = vs[-1] + sgn * step
+            v = max(v, edge) if sgn < 0 else min(v, edge)
+            q[i] = v
+            q, val = _minimise(f, q, {i: v}, restart=False)
+            vs.append(v)
+            gs.append(val - fmin)
+        side[sgn] = (np.array(vs), np.array(gs))
     out = []
-    for edge in (lo_b, hi_b):
-        # walk from the optimum to the edge in steps of 0.25 in log σ until the profile crosses the level
-        v0, v = p[i], p[i]
-        while True:
-            v1 = v + (0.25 if edge > v0 else -0.25)
-            if (edge > v0 and v1 >= edge) or (edge < v0 and v1 <= edge):
-                v1 = edge
-            if g(v1) > 0:
-                a, b_ = sorted((v, v1))
-                out.append(float(np.exp(brentq(g, a, b_, xtol=1e-3))))
-                break
-            if v1 == edge:
-                out.append(0.0 if edge == lo_b else np.inf)
-                break
-            v = v1
-    return tuple(out)
+    for lev in levels:
+        ends = []
+        for sgn, inf in ((-1, 0.0), (1, np.inf)):
+            vs, gs = side[sgn]
+            k = np.flatnonzero(gs > lev)
+            if not k.size:
+                ends.append(inf)
+                continue
+            k = k[0]
+            t = (lev - gs[k - 1]) / (gs[k] - gs[k - 1])
+            ends.append(float(np.exp(vs[k - 1] + t * (vs[k] - vs[k - 1]))))
+        out.append(tuple(ends))
+    return out
 
 
 def fit(o: Obs, intervals: bool = True) -> Fit:
@@ -511,7 +527,7 @@ def fit(o: Obs, intervals: bool = True) -> Fit:
     observation alone at its node carries no information on them). Sets left with no such node drop out."""
     from scipy.linalg import cho_factor, cho_solve
 
-    o = o.take(o.thin)
+    o = o.take(o.thin & o.fit)
     o = o.take(multi(o))
     M = _Model(o)
     p0 = np.full(1 + M.bins.size, np.log(0.02))
@@ -521,8 +537,8 @@ def fit(o: Obs, intervals: bool = True) -> Fit:
     th = cho_solve(cf, b)
     cov = cho_solve(cf, np.eye(H.shape[0]))
     err = np.sqrt(np.diag(cov))
-    ci = [_profile(M, p, fmin, i, 1.0) for i in range(p.size)] if intervals else [(np.nan, np.nan)] * p.size
-    ci95 = [_profile(M, p, fmin, i, 3.84) for i in range(p.size)] if intervals else [(np.nan, np.nan)] * p.size
+    prof = [_profile(M, p, fmin, i) if intervals else [(np.nan, np.nan)] * 2 for i in range(p.size)]
+    ci, ci95 = [c[0] for c in prof], [c[1] for c in prof]
     J = M.J
     return Fit(M.bins, float(np.exp(p[0])), np.exp(p[1:]), ci[0], ci[1:], ci95[0], ci95[1:], M.sets, th[J:],
                err[J:], M.nodes, th[:J], err[:J], o.n, fmin, np.bincount(M.bi, minlength=M.bins.size))
@@ -545,7 +561,7 @@ def loo(o: Obs, F: Fit, nsets: int):
     nu, var = _nu_all(F, nsets)
     sd2 = F.delta_of(o.E) ** 2
     v = o.s ** 2 + sd2 + var[o.set]
-    w = 1.0 / v
+    w = np.where(o.fit, 1.0 / v, 0.0)
     z = o.y - nu[o.set]
     _, nod = np.unique(o.node, return_inverse=True)
     W = np.bincount(nod, w)
@@ -632,10 +648,12 @@ def cell_outliers(o: Obs, F: Fit, nsets: int) -> list[CellZ]:
     return out
 
 
-def point_scatter(x, r, e_rel, I, groups=None) -> np.ndarray:
+def point_scatter(x, r, e_rel, I, min_points: int = 10) -> np.ndarray:
     """Per point: the excess relative scatter of a set's raw points about their own local average (leave-the-point-out
-    kernel average of width I), per factor-2 bin with at least 10 points: robust (MAD) variance minus the median
-    squared error, 0 if negative or too few points. Resonance structure narrower than I that the averages smooth."""
+    kernel average of width I): robust (MAD) variance minus the median squared error over the set's other points
+    within ±3I(E) (at least ``min_points``; else over its factor-2 bin), 0 if negative or too few points. Resonance
+    structure narrower than I that the averages smooth, local so that a resonance region does not borrow the
+    scatter of a smooth one."""
     out = np.zeros(x.size)
     if x.size < 3:
         return out
@@ -646,13 +664,21 @@ def point_scatter(x, r, e_rel, I, groups=None) -> np.ndarray:
         if k.sum() >= 2 and w[k].sum() > 0:
             loc[i] = np.dot(w[k], r[idx[k]]) / w[k].sum()
     q = np.log(r / loc)
-    b = ebin(x)
-    for bb in np.unique(b):
-        m = (b == bb) & np.isfinite(q)
-        if m.sum() < 10:
-            continue
+    ok = np.isfinite(q)
+
+    def excess(m):
         mad = 1.4826 * np.median(np.abs(q[m] - np.median(q[m])))
-        out[b == bb] = np.sqrt(max(mad ** 2 - np.median(e_rel[m] ** 2), 0.0))
+        return np.sqrt(max(mad ** 2 - np.median(e_rel[m] ** 2), 0.0))
+
+    b = ebin(x)
+    per_bin = {bb: excess((b == bb) & ok) for bb in np.unique(b) if ((b == bb) & ok).sum() >= min_points}
+    lo, hi = np.searchsorted(x, x - AV.TRUNC * I(x)), np.searchsorted(x, x + AV.TRUNC * I(x), side="right")
+    for i in range(x.size):
+        m = np.zeros(x.size, bool)
+        m[lo[i]:hi[i]] = True
+        m[i] = False
+        m &= ok
+        out[i] = excess(m) if m.sum() >= min_points else per_bin.get(b[i], 0.0)
     return out
 
 
@@ -660,7 +686,7 @@ def consensus_at(o: Obs, F: Fit, nsets: int, target: int, k: int, E) -> tuple[np
     """The others' consensus (log, var) at energies E on target ``target`` for set k: the leave-k-out node values
     (every node, not thinned), linear in log E between neighbouring nodes at most 2 grid steps apart; NaN elsewhere."""
     nu, var = _nu_all(F, nsets)
-    q = o.take((o.target == target) & (o.set != k))
+    q = o.take((o.target == target) & (o.set != k) & o.fit)
     E = np.asarray(E, float)
     if not q.n:
         return np.full(E.shape, np.nan), np.full(E.shape, np.nan)
@@ -694,6 +720,7 @@ class PointZ:
     err: float
     z: float
     band: bool
+    structure: bool         #: below the set's smooth_min_MeV (resonance structure region)
 
 
 def point_outliers(o: Obs, F: Fit, sets: list, targets: list, I_of: dict, use_band: bool = True) -> list[PointZ]:
@@ -716,7 +743,7 @@ def point_outliers(o: Obs, F: Fit, sets: list, targets: list, I_of: dict, use_ba
         z = dev / err
         for j in np.flatnonzero(np.abs(z) > Z_POINT):
             out.append(PointZ(k, int(idx[j]), float(x[j]), float(dev[j]), float(err[j]), float(z[j]),
-                              bool(sd.band[idx[j]])))
+                              bool(sd.band[idx[j]]), bool(x[j] < sd.smooth_min)))
     return out
 
 
@@ -742,6 +769,8 @@ class Analysis:
     point_z: list
     rho_thin: tuple         #: correlation of neighbouring / every-second averages
     warnings: list
+    gross: list = field(default_factory=list)   #: (set, target, bin) cells set apart from the fit
+    resolution: list = field(default_factory=list)   #: per set: (columns, text mentions), ``review.resolution``
 
 
 def build_obs(sets, targets, avg, grid) -> Obs:
@@ -771,7 +800,11 @@ def analyse(data_dir, corpus: str, sector: str, compute: bool = True, intervals:
     I_of, I_note = {}, {}
     for t in dict.fromkeys(sd.target for sd in sets):
         I_of[t], I_note[t] = target_width(t, compute)
-    return analyse_sets(sets, I_of, I_note, corpus, sector, intervals, warnings)
+    from . import resolution as RES
+
+    A = analyse_sets(sets, I_of, I_note, corpus, sector, intervals, warnings)
+    A.resolution = [RES.of_set(sd) for sd in sets]
+    return A
 
 
 def analyse_sets(sets: list, I_of: dict, I_note: dict | None = None, corpus: str = "", sector: str = "",
@@ -784,8 +817,20 @@ def analyse_sets(sets: list, I_of: dict, I_note: dict | None = None, corpus: str
         grid[t] = target_grid(xs.min(), xs.max(), I_of[t]) if xs.size else np.array([])
     avg = [set_averages(sd.x, sd.y, sd.e, sd.K, sd.used, sd.edges, grid[sd.target], I_of[sd.target]) for sd in sets]
     o = build_obs(sets, targets, avg, grid)
+    gross = []
+    for _ in range(5):                        # gross outlier cells (|z| > Z_GROSS) set apart, then refit
+        F = fit(o, intervals=False)
+        # σ_δ capped at 3x its median over the bins: a bin that a gross outlier inflates does not mask it
+        Fr = replace(F, sig_delta=np.minimum(F.sig_delta, 3 * np.median(F.sig_delta)))
+        bad = [c for c in cell_outliers(o, Fr, len(sets))
+               if abs(c.z) > Z_GROSS and (c.set, c.target, c.bin) not in gross]
+        if not bad:
+            break
+        for c in bad:
+            o.fit &= ~((o.set == c.set) & (o.target == c.target) & (ebin(o.E) == c.bin))
+        gross += [(c.set, c.target, c.bin) for c in bad]
     F = fit(o, intervals)
     norms = np.array([sd.norm for sd in sets])
     return Analysis(corpus, sector, sets, targets, I_of, I_note or {}, grid, avg, o, F, cells(o, norms),
                     drift(o, F, len(sets)), cell_outliers(o, F, len(sets)),
-                    point_outliers(o, F, sets, targets, I_of), thin_correlation(AV.width()), warnings or [])
+                    point_outliers(o, F, sets, targets, I_of), thin_correlation(AV.width()), warnings or [], gross)

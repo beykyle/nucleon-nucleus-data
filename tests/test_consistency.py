@@ -167,3 +167,21 @@ def test_gradient_matches_finite_differences():
     h = 1e-5
     num = np.array([(M(p + h * np.eye(p.size)[i]) - M(p - h * np.eye(p.size)[i])) / (2 * h) for i in range(p.size)])
     assert np.allclose(g, num, rtol=1e-4, atol=1e-6)
+
+
+def test_resolution_columns_parsed():
+    from nn_corpora.review import resolution as RS
+
+    def f(*xs):
+        return "".join(f"{x:<11}" for x in xs)
+
+    lines = ("BIB", "ENDBIB", f"{'COMMON':<11}{1:>11}{3:>11}",
+             f("ANG-ERR"), f("ADEG"), f("0.5"),
+             f"{'DATA':<11}{3:>11}{2:>11}", f("EN", "EN-RSL-FW", "DATA"), f("MEV", "KEV", "B"),
+             f("2.0", "40.", "5.1"), f("4.0", "80.", "5.0"))
+    secs = RS.sections(lines)
+    assert [s[0] for s in secs] == ["COMMON", "DATA"]
+    assert secs[1][1] == ["EN", "EN-RSL-FW", "DATA"] and secs[1][3][1] == [4.0, 80.0, 5.0]
+    assert RS._describe("EN-RSL-FW") == ("energy", "resolution", "FW", "lab")
+    assert RS._describe("ANG-ERR") == ("angle", "uncertainty", "not stated", "not stated")
+    assert RS._float("1.5+3") == 1500.0
