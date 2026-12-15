@@ -515,8 +515,8 @@ def test_a_used_integral_set_far_from_kd03_is_a_look(build, monkeypatch):
 
 def test_a_subentry_at_many_energies_in_a_slot_gets_one_range_label():
     few = [_rec("X0001002", E=4.0), _rec("X0001002", E=4.5)]
-    many = [_rec("X0002002", E=4.0 + 0.1 * i) for i in range(P.MAX_ENERGY_LABELS + 2)]
+    many = [_rec("X0002002", E=4.0 + 0.1 * i) for i in range(5)]
     got = P.energy_labels(few + many + [_rec("X0003002", E=4.2)])
-    assert [got[id(r)] for r in few] == ["4", "4.5"]
+    assert [got.get(id(r)) for r in few] == [None, "4–4.5 MeV (2 energies)"]
     assert [got.get(id(r)) for r in many] == [None] * (len(many) - 1) + ["4–4.4 MeV (5 energies)"]
-    assert len(got) == 3
+    assert len(got) == 2

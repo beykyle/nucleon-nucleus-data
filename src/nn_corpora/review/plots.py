@@ -257,8 +257,9 @@ def _energies_of_a_subentry(records) -> dict[int, int]:
     return out
 
 
-#: a subentry at more energies than this in one slot gets one range label instead of one label per energy
-MAX_ENERGY_LABELS = 3
+#: a subentry at more energies than this in one slot gets one range label instead of one label per energy (stacked
+#: per-energy labels at the right edge overlap even for two or three energies; the marker size tells them apart)
+MAX_ENERGY_LABELS = 1
 
 
 def energy_labels(records) -> dict[int, str]:
