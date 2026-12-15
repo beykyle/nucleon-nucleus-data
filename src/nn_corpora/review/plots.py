@@ -34,6 +34,12 @@ SLOT_MEV = 1.0
 MAX_PER_SLOT = 6
 SLOTS_PER_FIGURE = 10
 MARKERS = ("o", "s", "^", "v", "D", "<", ">", "p", "h", "*")
+#: a repeated colour (``Palette.variant`` 1, 2, ...): its error bars' line style, and its marker in integral figures
+VARIANT_LS = ("-", (0, (4, 2)), (0, (1, 1.5)))
+VARIANT_MARKER = ("o", "s", "^")
+VARIANT_MARKER_FEW = ("D", "P", "X")
+#: integral figures with more sets than this split them over panels (the other panels' sets in grey behind)
+PANEL_SETS = 20
 KD_STYLE = dict(color="0.55", lw=1.2, zorder=1)
 OBS_TITLE = {"dsdo": "elastic dσ/dΩ", "ratio": "elastic σ/σ_R", "ay": "elastic A_y", "pn": "(p,n) IAS dσ/dΩ"}
 OBS_YLABEL = {"dsdo": r"d$\sigma$/d$\Omega$ (b/sr), × offset", "pn": r"d$\sigma$/d$\Omega$ (b/sr), × offset",
@@ -177,13 +183,17 @@ def _tint(colour, white: float):
     return tuple(c + (1 - c) * white)
 
 
+#: the edge of a marker in a window band (with the half fill)
+BAND_EDGE = dict(mec="k", mew=0.9)
+
+
 def _marker_kw(rec, colour, marker):
-    """Open: excluded / out of domain; half-filled: an angular record in a window band; a lighter face: a flagged run of
-    a split subentry (``run_fill``); filled: the rest."""
+    """Open: excluded / out of domain; half-filled with a black edge: an angular record in a window band; a lighter
+    face: a flagged run of a split subentry (``run_fill``); filled: the rest."""
     if is_open(rec):
         return dict(marker=marker, mfc="white", mec=colour, color=colour)
     if B.angular_band(rec):
-        return dict(marker=marker, mfc=colour, mec=colour, color=colour, fillstyle="bottom", mfcalt="white")
+        return dict(marker=marker, mfc=colour, color=colour, fillstyle="bottom", mfcalt="white", **BAND_EDGE)
     w = run_fill(rec)
     if w:
         return dict(marker=marker, mfc=_tint(colour, w), mec=colour, color=colour, mew=1.2)
@@ -191,8 +201,16 @@ def _marker_kw(rec, colour, marker):
 
 
 #: the legend title of the curated figures: what colour, marker and fill say
-CODING = ("colour: normalisation group; marker: subentry; lighter fill: a flagged run of a split subentry; open: "
-          "excluded / out of domain; half-filled: in a window band; [n]: row n of the table has notes")
+CODING = ("colour: normalisation group (past 32 groups the colours repeat with dashed / dotted error bars); "
+          "marker: subentry; lighter fill: a flagged run of a split subentry; open: excluded / out of domain; "
+          "half-filled, black edge: in a window band (hatched); [n]: row n of the table has notes")
+
+
+def _style_errorbar(eb, variant: int) -> None:
+    """Dashed / dotted error bars for a repeated colour."""
+    if variant:
+        for lc in eb[2]:
+            lc.set_linestyle(VARIANT_LS[min(variant, len(VARIANT_LS) - 1)])
 
 
 def badge(ax, x, y, n: int, colour, offset=(-9, 7)) -> None:
@@ -222,6 +240,20 @@ def w_ang_label(rows) -> str:
         (f"{windows.fmt(w.ang)} MeV" if w.ang else "none") + f" ({w.label} row)" for w in rows)
 
 
+def _energies_of_a_subentry(records) -> dict[int, int]:
+    """{id(record): rank} of the records of a slot whose subentry is there at more than one energy (rank 0, 1, ... by
+    energy; the marker grows with it and the energy is written at the record's last point)."""
+    by: dict = {}
+    for r in records:
+        by.setdefault((r["EXFORAccessionNumber"], r.get("pointer")), set()).add(energy_of(r))
+    out = {}
+    for r in records:
+        es = sorted(e for e in by[(r["EXFORAccessionNumber"], r.get("pointer"))] if e is not None)
+        if len(es) > 1 and energy_of(r) is not None:
+            out[id(r)] = es.index(energy_of(r))
+    return out
+
+
 def differential_figures(stem: str, obs: str, projectile: str, records: list[dict], palette: Palette,
                          corpus: str = "", kd: bool = True, compute_kd: bool = True, rows=None, badges=None):
     """Yield (figure, slots) for one target, observable and projectile; ``rows``: the window rows the records use
@@ -234,7 +266,7 @@ def differential_figures(stem: str, obs: str, projectile: str, records: list[dic
     for ip, page in enumerate(pgs):
         offs = offsets(obs, page)
         nleg = sum(len(s.records) for s in page)
-        pal = palette.for_figure([r for s in page for r in s.records])
+        pal = palette
         fig, ax = plt.subplots(figsize=(15, 4 + 1.05 * len(page)))
         kd_drawn = False
         for s, off in zip(page, offs):
@@ -249,19 +281,33 @@ def differential_figures(stem: str, obs: str, projectile: str, records: list[dic
             if b is not None:
                 ax.axhline(b + off, color="0.85", lw=0.7, zorder=0)
             marks = slot_markers(s.records)
+            several = _energies_of_a_subentry(s.records)
             nb = 0
+            band_y = []
             for k, r in enumerate(s.records):
                 x, y, e = arrays(r)
                 mk = marks[k]
                 col = pal.of(r)
                 yy, ee = (y * off, e * off) if obs in LOG_OBS else (y + off, e)
-                ax.errorbar(x, yy, ee, ls="none", ms=4, lw=0.8, capsize=0, zorder=3 + k,
-                            label=_legend_label(r, badges=badges), **_marker_kw(r, col, mk))
+                ms = 4 + several.get(id(r), 0)
+                eb = ax.errorbar(x, yy, ee, ls="none", ms=ms, lw=0.8, capsize=0, zorder=3 + k,
+                                 label=_legend_label(r, badges=badges), **_marker_kw(r, col, mk))
+                _style_errorbar(eb, pal.variant(r))
+                if id(r) in several and x.size:       # one subentry at several energies: each energy named
+                    i = int(np.argmax(x))
+                    ax.annotate(f"{energy_of(r):g}", (x[i], yy[i]), xytext=(3, 3 + 6 * (several[id(r)] % 2)),
+                                textcoords="offset points", fontsize=6, color=col, zorder=40)
+                if B.angular_band(r) and not is_open(r) and x.size:
+                    band_y += [np.nanmin(yy), np.nanmax(yy)]
                 n = (badges or {}).get(set_key(r))
                 if n and x.size:
                     i = int(np.argmin(x))
                     badge(ax, x[i], yy[i], n, col, offset=(-9 - 18 * (nb % 3), 7))     # staggered within a slot
                     nb += 1
+            if band_y:                                # the slot holds data in a window band: hatched behind
+                lo, hi = min(band_y), max(band_y)
+                pad = (hi / lo) ** 0.08 if obs in LOG_OBS and lo > 0 else 0.0
+                ax.axhspan(lo / pad if pad else lo - 0.1, hi * pad if pad else hi + 0.1, **WINDOW_STYLE["band"])
             # slot label at the right end of the slot's data
             xs = np.concatenate([arrays(r)[0] for r in s.records])
             ys = np.concatenate([arrays(r)[1] for r in s.records])
@@ -315,60 +361,78 @@ def kd_integral(stem: str, projectile: str, compute: bool = True):
 def integral_figure(stem: str, sector: str, records: list[dict], palette: Palette, corpus: str = "",
                     kd: bool = True, compute_kd: bool = True, row=None, badges=None):
     """sigma_tot(n) or sigma_R(p) of one target, every set, KD03 behind, and the system's windows (``row``);
-    ``badges``: {set key: row number} drawn at each such set's middle point."""
+    ``badges``: {set key: row number} drawn at each such set's middle point. More than ``PANEL_SETS`` sets: one panel
+    per ``PANEL_SETS`` (largest sets first), the other panels' sets in grey behind."""
     import matplotlib.pyplot as plt
 
     proj = "neutron" if sector == "neutron_total" else "proton"
     q = r"$\sigma_{\rm tot}$" if proj == "neutron" else r"$\sigma_{\rm R}$"
-    fig, ax = plt.subplots(figsize=(22, 8))
-    xmin, xmax = np.inf, 0.0
-    # large sets first (underneath), small ones on top with larger markers so single points stay visible
-    size: dict = {}  # the runs of one subentry drawn together: ordered by the subentry's largest record
+    # large sets first (underneath), small ones on top with larger markers so single points stay visible; the runs of
+    # one subentry drawn together, ordered by the subentry's largest record
+    size: dict = {}
     for r in records:
         size[r["EXFORAccessionNumber"]] = max(size.get(r["EXFORAccessionNumber"], 0), len(r["data"]["x"]))
-    order = sorted(records, key=lambda r: (-size[r["EXFORAccessionNumber"]], r["EXFORAccessionNumber"], set_key(r)))
-    pal = palette.for_figure(records)
-    for k, r in enumerate(order):
-        x, y, e = arrays(r)
-        if x.size == 0:
-            continue
-        xmin, xmax = min(xmin, x[x > 0].min() if (x > 0).any() else xmin), max(xmax, x.max())
-        col = pal.of(r)
-        many, few = x.size > 300, x.size <= 5
-        ax.errorbar(x, y, e, ls="none", ms=2.5 if many else (7 if few else 4), lw=0.5 if many else 0.8,
-                    elinewidth=0.4 if many else 0.8, zorder=3 + k,
-                    label=_legend_label(r, False, badges) + f" ({x.size} pt)",
-                    **_marker_kw(r, col, "D" if few else "o"))
-        n = (badges or {}).get(set_key(r))
-        if n:
-            i = int(np.argsort(x)[x.size // 2])
-            badge(ax, x[i], y[i], n, col, offset=(0, 12))
-        inb = in_bands(x, B.ranges(r)) if not is_open(r) else np.zeros(x.shape, bool)
-        if inb.any():  # the set's points in a window band: half-filled, over the filled ones
-            ax.plot(x[inb], y[inb], ls="none", ms=2.5 if many else (7 if few else 4), zorder=3 + k,
-                    marker="D" if few else "o", color=col, mec=col, mfc=col, fillstyle="bottom", mfcalt="white")
+    order = [r for r in sorted(records, key=lambda r: (-size[r["EXFORAccessionNumber"]], r["EXFORAccessionNumber"],
+                                                        set_key(r))) if arrays(r)[0].size]
+    npan = max(1, -(-len(order) // PANEL_SETS))
+    per = -(-len(order) // npan) if order else 1
+    panels = [order[i:i + per] for i in range(0, len(order), per)] or [[]]
+    xs = np.concatenate([arrays(r)[0] for r in order]) if order else np.array([])
+    xs = xs[xs > 0]
+    xmin, xmax = (xs.min(), xs.max()) if xs.size else (np.inf, 0.0)
+    fig, axs = plt.subplots(len(panels), 1, figsize=(22, 8 if len(panels) == 1 else 5.2 * len(panels)), sharex=True,
+                            squeeze=False)
+    kdc = None
     if kd and np.isfinite(xmin):
-        A, _ = stem_AZ(stem)
-        k = kd_integral(stem, proj, compute_kd)
-        if k is not None:
-            E, s = k
+        kdc = kd_integral(stem, proj, compute_kd)
+    A, _ = stem_AZ(stem)
+    for ip, (ax, recs) in enumerate(zip(axs[:, 0], panels)):
+        if len(panels) > 1:                          # the other panels' sets, grey, for context
+            for r in order:
+                if r in recs:
+                    continue
+                x, y, e = arrays(r)
+                ax.plot(x, y, ls="none", marker=".", ms=1.5, color="0.82", zorder=1)
+        for k, r in enumerate(recs):
+            x, y, e = arrays(r)
+            col, var = palette.of(r), palette.variant(r)
+            many, few = x.size > 300, x.size <= 5
+            mk = (VARIANT_MARKER_FEW if few else VARIANT_MARKER)[min(var, 2)]
+            ms = 2.5 if many else (7 if few else 4)
+            eb = ax.errorbar(x, y, e, ls="none", ms=ms, lw=0.5 if many else 0.8, elinewidth=0.4 if many else 0.8,
+                             zorder=3 + k, label=_legend_label(r, False, badges) + f" ({x.size} pt)",
+                             **_marker_kw(r, col, mk))
+            _style_errorbar(eb, var)
+            n = (badges or {}).get(set_key(r))
+            if n:
+                i = int(np.argsort(x)[x.size // 2])
+                badge(ax, x[i], y[i], n, col, offset=(0, 12))
+            inb = in_bands(x, B.ranges(r)) if not is_open(r) else np.zeros(x.shape, bool)
+            if inb.any():  # the set's points in a window band: half-filled with a black edge, over the filled ones
+                ax.plot(x[inb], y[inb], ls="none", ms=ms, zorder=3 + k, marker=mk, color=col, mfc=col,
+                        fillstyle="bottom", mfcalt="white", **BAND_EDGE)
+        if kdc is not None:
+            E, sg = kdc
             m = (E >= xmin / 1.5) & (E <= xmax * 1.5)
             lab = kd03.label(A) if A else "KD03, natural-abundance mixture"
-            ax.plot(E[m], s[m], **{**KD_STYLE, "lw": 1.8}, label=lab)
-    ax.set_xscale("log")
-    if np.isfinite(xmin) and row is not None:
-        draw_windows(ax, row, xmin / 1.5, xmax * 1.5)
-        ax.set_xlim(xmin / 1.5, xmax * 1.5)
-    ax.set_xlabel("lab energy (MeV)")
-    ax.set_ylabel(f"{q} (b)")
-    ax.set_title(f"{corpus}: {q} ({'n' if proj == 'neutron' else 'p'}) on {stem_label(stem)}, {len(records)} data sets "
-                 f"(open markers: excluded / out of domain; half-filled: points in a window band)"
-                 + (f"\n{window_title(row)}" if row is not None else ""))
-    ax.grid(alpha=0.25, which="both")
-    n = len(records)
-    ax.legend(fontsize=7 if n <= 40 else 6, loc="upper left", bbox_to_anchor=(1.005, 1.0), frameon=False,
-              ncol=1 if n <= 40 else 2, title="subentry author year (points)\n" + textwrap.fill(CODING, 52),
-              title_fontsize=7)
+            ax.plot(E[m], sg[m], **{**KD_STYLE, "lw": 1.8}, label=lab)
+        ax.set_xscale("log")
+        if np.isfinite(xmin) and row is not None:
+            draw_windows(ax, row, xmin / 1.5, xmax * 1.5)
+            ax.set_xlim(xmin / 1.5, xmax * 1.5)
+        ax.set_ylabel(f"{q} (b)")
+        ax.grid(alpha=0.25, which="both")
+        part = f"; panel {ip + 1} of {len(panels)} (grey: the other panels' sets)" if len(panels) > 1 else ""
+        if ip == 0:
+            ax.set_title(f"{corpus}: {q} ({'n' if proj == 'neutron' else 'p'}) on {stem_label(stem)}, "
+                         f"{len(records)} data sets (open markers: excluded / out of domain; half-filled, black edge: "
+                         "points in a window band)" + (f"\n{window_title(row)}" if row is not None else "") + part)
+        elif part:
+            ax.set_title(part.lstrip("; "), fontsize=10)
+        ax.legend(fontsize=7, loc="upper left", bbox_to_anchor=(1.005, 1.0), frameon=False, ncol=1,
+                  title=("subentry author year (points)\n" + textwrap.fill(CODING, 52)) if ip == 0 else None,
+                  title_fontsize=7)
+    axs[-1, 0].set_xlabel("lab energy (MeV)")
     fig.tight_layout()
     return fig
 
@@ -625,7 +689,7 @@ def sigma_tot_averages(rec: dict, tf: TargetFluct | None, compute=True, row=None
         f"WARNING: composition unknown for {set_label(rec)}: I = 0.05E"))
     av = AV.averages(x, y, e, I, edges=sorted(edges))
     if av.E.size == 0:
-        return None
+        return dict(E=av.E, edges=sorted(edges), I=I, I_note=note)
     ok = np.isfinite(av.A)
     Ej, A, sA = av.E[ok], av.A[ok], av.sA[ok]
     bands = [*row.int_check] if row is not None else own
@@ -641,7 +705,22 @@ def sigma_tot_averages(rec: dict, tf: TargetFluct | None, compute=True, row=None
         fl = np.full(Ej.shape, np.nan)
     fabs = np.nan_to_num(fl) * A
     return dict(E=Ej, A=A, stat=sA, fluct=fl, total=np.hypot(sA, fabs), used=used, band=band, I_note=note,
-                n=av.n[ok], I=I)
+                n=av.n[ok], I=I, edges=sorted(edges))
+
+
+def pieces_without_averages(x, edges, E) -> list[tuple[float, float]]:
+    """The pieces of a set between window edges (at least 2 points) that hold no average: narrower than an average's
+    window [E-3I, E+3I) anywhere inside them (no one-sided averages)."""
+    x = np.sort(np.asarray(x, float))
+    if x.size < 2:
+        return []
+    cuts = [v for v in sorted(edges) if x[0] < v <= x[-1]]
+    out = []
+    for lo, hi in zip([x[0], *cuts], [*cuts, x[-1]]):
+        inside = x[(x >= lo) & ((x < hi) if hi < x[-1] else (x <= hi))]
+        if inside.size >= 2 and not np.any((np.asarray(E) >= inside[0]) & (np.asarray(E) <= inside[-1])):
+            out.append((float(inside[0]), float(inside[-1])))
+    return out
 
 
 def sigma_tot_figure(rec: dict, stem: str, colour, tf: TargetFluct | None = None, corpus: str = "", compute=True,
@@ -668,6 +747,12 @@ def sigma_tot_figure(rec: dict, stem: str, colour, tf: TargetFluct | None = None
         ax.axvspan(max(a, xlo), min(b, xhi), color=shades[k % len(shades)], alpha=0.45, zorder=0, lw=0,
                    label=textwrap.fill(_short(why, 240), 80))
     av = sigma_tot_averages(rec, tf, compute, row)
+    if av is not None:
+        for lo, hi in pieces_without_averages(x, av["edges"], av["E"]):
+            Ic = float(av["I"](np.array([np.sqrt(lo * hi)]))[0])
+            ax.annotate(f"no average: {lo:.3g}–{hi:.3g} MeV is narrower\nthan an average's ±3I(E) (I ≈ {Ic:.2g} MeV)",
+                        (np.sqrt(lo * hi), 0.04), xycoords=("data", "axes fraction"), ha="center", fontsize=8,
+                        color="0.25", bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="0.6", alpha=0.9), zorder=8)
     if av is not None and av["E"].size:
         fill = {"training": dict(mfc=colour), "band": dict(mfc=colour, fillstyle="bottom", mfcalt="white"),
                 "other": dict(mfc="white")}

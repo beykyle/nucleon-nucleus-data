@@ -513,13 +513,12 @@ class Dossier:
         from matplotlib.colors import to_hex
 
         leg = self.palette.legend()
-        per_figure = {g for g, _, _ in leg if sum(g == x for x, _, _ in leg) > len(R._base_colours())}
-        out = [f"<p>{esc(', '.join(sorted(per_figure)))}: more normalisation groups than distinct colours; each "
-               "figure gives the groups it shows the colours in this table's order (within a figure, one colour is "
-               "one normalisation).</p>"] if per_figure else []
+        out = ["<p>More normalisation groups than the 32 colours: the colours repeat, the repeat drawn with dashed "
+               "(second) or dotted (third) error bars and, in the σ figures, square or triangle markers.</p>"
+               ] if any(v for *_, v in leg) else []
         out += ["<table><tr><th>colour</th><th>sectors</th><th>normalisation group</th><th>components</th>"
                 "<th>subentries (rows)</th></tr>"]
-        for g, k, col in leg:
+        for g, k, col, var in leg:
             rows = list({r.n: r for r in members.get((g, k), [])}.values())
             if not rows:
                 continue
@@ -528,8 +527,8 @@ class Dossier:
                                for c in rec.get("normalization_components") or []) or \
                 f"{100 * float(rec['data'].get('systematic_normalization_error') or 0):.3g} % (the set's own)"
             subs = sorted({r.subentry for r in rows})
-            sw = ("per figure" if g in per_figure else
-                  f'<span class="sw" style="background:{to_hex(col)}"></span>')
+            sw = (f'<span class="sw" style="background:{to_hex(col)}"></span>'
+                  + ("" if not var else f" {('dashed', 'dotted')[min(var, 2) - 1]}"))
             out.append(f'<tr><td>{sw}</td><td>{esc(g)}</td>'
                        f"<td>{esc(k)}{' <b>(shared)</b>' if len(subs) > 1 else ''}</td><td>{esc(comps)}</td>"
                        f"<td>{esc(', '.join(subs))}: {_row_links([r.n for r in rows])}</td></tr>")
@@ -585,9 +584,11 @@ class Dossier:
             "<h3>Normalisation groups in use (the figures' colours)</h3>", self.norm_groups_html(),
             "<h3>Other notes on the system</h3>",
             items_html([it for it in self.system_items if it.level != "decide"]) or "<p>None.</p>",
-            "<h2>3. Curated data</h2><p>Colour: normalisation group (the table above); marker: subentry; lighter "
-            "fill: a flagged run of a split subentry; open: excluded; half-filled: in a window band (integral: "
-            "hatched band); a numbered badge: the row below has decide or look items. KD03 (grey) behind.</p>",
+            "<h2>3. Curated data</h2><p>Colour: normalisation group (the table above); marker: subentry (one "
+            "subentry at several energies in one group: larger markers for higher energies, each energy written at "
+            "its last point); lighter fill: a flagged run of a split subentry; open: excluded; half-filled with a "
+            "black edge, over a hatched span: in a window band; a numbered badge: the row below has decide or look "
+            "items. KD03 (grey) behind.</p>",
         ]
         for label, png in self.figs.get("curated", []):
             parts.append(f"<p><b>{esc(label)}</b></p><img class=fig src='{esc(png)}'>")

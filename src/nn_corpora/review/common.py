@@ -22,8 +22,8 @@ SECTORS = ANGULAR_SECTORS[:1] + ANGULAR_SECTORS[2:] + ("neutron_total", "proton_
                                                          "elastic_diff_xs_direct", "proton_reaction_direct")
 
 #: qualitative colours assigned to data sets in a fixed order per target (``Palette``), never cycled within a figure:
-#: matplotlib's tab10, then 22 further hand-picked colours distinct from it and from each other; a group with more sets
-#: takes evenly spaced colours of a perceptual map, interleaved so neighbours in the order differ
+#: matplotlib's tab10, then 22 further hand-picked colours distinct from it and from each other; past 32 groups the
+#: colours repeat as a later variant (``Palette.variant``)
 _EXTRA = ["#000000", "#e6194b", "#3cb44b", "#b8860b", "#4363d8", "#f58231", "#911eb4", "#42d4f4", "#f032e6",
           "#bfef45", "#469990", "#9a6324", "#800000", "#808000", "#000075", "#708090", "#cd5c5c", "#6a5acd",
           "#a9a9a9", "#556b2f", "#20b2aa", "#ff1493"]
@@ -226,11 +226,14 @@ class Palette:
     """Colour of each data set of one target: one colour per normalisation group (``colour_key``), so the same colour
     means a shared normalisation. Within each group of sectors (``PALETTE_GROUPS``: the sets that can share a figure)
     the normalisation groups are numbered in a fixed order (the lowest energy of their records, then the group name)
-    and take the qualitative colours in that order: a group keeps its colour in every figure of the target, and no
-    two groups of a figure share one. ``Palette.of(rec)``."""
+    and take the qualitative colours in that order: a group keeps its colour in every figure of the target. Where a
+    target has more groups than colours the colours repeat, and the repeat is told apart by its ``variant`` (1, 2, ...:
+    dashed / dotted error bars and another marker in the integral figures). ``Palette.of(rec)``,
+    ``Palette.variant(rec)``."""
 
     def __init__(self, records_by_sector: dict[str, list[dict]]):
         self.colour = {}
+        self.variants = {}
         self.keys = []
         for group in PALETTE_GROUPS + tuple((s,) for s in records_by_sector if not any(s in g for g in PALETTE_GROUPS)):
             first: dict = {}
@@ -241,45 +244,26 @@ class Palette:
             keys = sorted(first, key=lambda k: (first[k], k[1]))
             self.keys += keys
             self.colour.update(zip(keys, _colours(len(keys))))
+            self.variants.update((k, i // len(_base_colours())) for i, k in enumerate(keys))
         self._group = {s: g[0] for g in PALETTE_GROUPS for s in g}
-
-    def of(self, rec: dict):
-        return self.colour.get(self._key(rec), "k")
-
-    def legend(self) -> list[tuple[str, str, str]]:
-        """(sector group, normalisation group, colour) in the fixed order."""
-        return [(g, k, self.colour[(g, k)]) for g, k in self.keys]
 
     def _key(self, rec: dict) -> tuple[str, str]:
         sec = rec.get("sector", "")
         return self._group.get(sec, sec), colour_key(rec)
 
-    def crowded(self, records) -> bool:
-        """Whether the records' sector groups hold more normalisation groups than there are qualitative colours (the
-        colours then come from the turbo map and neighbours look alike)."""
-        groups = {self._key(r)[0] for r in records}
-        return any(sum(g == k[0] for k in self.keys) > len(_base_colours()) for g in groups)
+    def of(self, rec: dict):
+        return self.colour.get(self._key(rec), "k")
 
-    def for_figure(self, records) -> "Palette":
-        """The palette of one figure: this one where the target's groups fit the qualitative colours (a group keeps
-        its colour in every figure), else the figure's own groups, in the fixed order, take the qualitative colours
-        (distinct within the figure; a group's colour may differ between figures)."""
-        if not self.crowded(records):
-            return self
-        keys = sorted({self._key(r) for r in records}, key=lambda k: self.keys.index(k) if k in self.keys else 10**9)
-        local = Palette({})
-        local._group, local.keys = self._group, keys
-        local.colour = dict(zip(keys, _colours(len(keys))))
-        return local
+    def variant(self, rec: dict) -> int:
+        """0 for the first cycle of colours, 1, 2, ... for the repeats."""
+        return self.variants.get(self._key(rec), 0)
+
+    def legend(self) -> list[tuple[str, str, str, int]]:
+        """(sector group, normalisation group, colour, variant) in the fixed order."""
+        return [(g, k, self.colour[(g, k)], self.variants[(g, k)]) for g, k in self.keys]
 
 
 def _colours(n: int) -> list:
+    """The first n colours of the fixed order: the qualitative colours, cycled (a repeat is a later ``variant``)."""
     base = _base_colours()
-    if n <= len(base):
-        return base[:n]
-    from matplotlib import colormaps
-
-    cmap = colormaps["turbo"]
-    cols = [cmap(0.05 + 0.9 * i / max(n - 1, 1)) for i in range(n)]
-    half = (n + 1) // 2
-    return [cols[(i // 2) + (half if i % 2 else 0)] for i in range(n)]
+    return [base[i % len(base)] for i in range(n)]

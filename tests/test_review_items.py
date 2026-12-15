@@ -272,7 +272,7 @@ def test_colour_is_the_normalisation_group_stable_and_in_fixed_order():
     base = R._base_colours()
     assert pal.of(c) == base[0] and pal.of(a) == pal.of(b) == base[1] and pal.of(d) == base[2]  # by lowest energy
     assert R.Palette({"elastic_diff_xs": [c, a, b, d]}).of(a) == pal.of(a)                       # stable
-    assert [k for _, k, _ in pal.legend()] == ["F0002002", "E0001/xs", "G0003002"]
+    assert [k for _, k, _, _ in pal.legend()] == ["F0002002", "E0001/xs", "G0003002"]
 
 
 def test_runs_share_colour_and_marker_and_differ_in_fill():
@@ -358,22 +358,31 @@ def test_dossier_end_to_end_on_a_small_real_system(tmp_path, monkeypatch):
     assert np.all([lv in idx for lv in I.LEVELS])
 
 
-def test_a_crowded_target_colours_each_figure_with_distinct_colours():
-    """More normalisation groups than qualitative colours: a figure's own groups take them in the fixed order, so a
-    colour within a figure is one normalisation; a target that fits keeps one palette for every figure."""
-    n = len(R._base_colours()) + 8
-    recs = [_rec(f"X{i:04d}002", E=1.0 + i) for i in range(n)]
+def test_a_crowded_target_keeps_one_colour_per_group_and_repeats_with_a_variant():
+    """More normalisation groups than colours: every group keeps its colour in every figure; the colours repeat and
+    the repeat is a later variant (dashed / dotted error bars, another marker in the σ figures)."""
+    nb = len(R._base_colours())
+    recs = [_rec(f"X{i:04d}002", E=1.0 + i) for i in range(nb + 8)]
     pal = R.Palette({"elastic_diff_xs": recs})
-    assert pal.crowded(recs)
-    page = recs[20:30] + [dict(_rec("X0025003", E=50.0), norm_group="X0025002")]
-    fig = pal.for_figure(page)
-    cols = [fig.of(r) for r in page]
-    assert cols[:10] == R._base_colours()[:10] and len(set(cols[:10])) == 10
-    assert fig.of(page[-1]) == fig.of(recs[25])                       # one normalisation group, one colour
-    small = R.Palette({"elastic_diff_xs": recs[:5]})
-    assert not small.crowded(recs[:5]) and small.for_figure(recs[2:4]) is small
+    assert [pal.of(r) for r in recs[:nb]] == R._base_colours()
+    assert pal.of(recs[nb + 3]) == pal.of(recs[3]) and pal.variant(recs[nb + 3]) == 1 and pal.variant(recs[3]) == 0
+    assert not hasattr(pal, "for_figure")
+    fig = P.integral_figure("Pb_208", "neutron_total", [dict(r, sector="neutron_total") for r in recs],
+                            R.Palette({"neutron_total": [dict(r, sector="neutron_total") for r in recs]}), "elm",
+                            kd=False)
+    assert len(fig.axes) == -(-len(recs) // P.PANEL_SETS)                # split over panels
+    import matplotlib.pyplot as plt
+    plt.close(fig)
 
 
+def test_one_subentry_at_several_energies_in_a_slot_is_told_apart():
+    a, b, c = _rec("X0001002", E=4.0), _rec("X0001002", E=4.5), _rec("X0002002", E=4.2)
+    assert P._energies_of_a_subentry([a, c, b]) == {id(a): 0, id(b): 1}
+
+
+def test_sigma_tot_piece_narrower_than_an_average_is_named():
+    x = np.concatenate([np.linspace(1.2, 2.0, 50), np.linspace(10.3, 13.5, 50)])
+    assert P.pieces_without_averages(x, [2.0, 10.24], np.array([1.5])) == [(10.3, 13.5)]
 def test_dossier_names_the_window_rows_of_natural_samples(build):
     """A figure with natural-sample records names the element's _0 row as well (the dossier's W_ang line)."""
     ctx = I.Context(build, [("elm", "Pb_208")])

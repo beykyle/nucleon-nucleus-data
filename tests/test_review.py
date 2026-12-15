@@ -112,6 +112,19 @@ def test_trace_figure_renders():
     plt.close(fig)
 
 
+def test_trace_figure_of_a_drop_only_chain_has_no_empty_panels():
+    """Panels that no step changes are left out: a chain that only drops points shows the points alone."""
+    p = C.Points([10.0, 20.0, 30.0, 40.0], [2.0, 1.0, 0.5, 0.25], [0.2, 0.1, 0.05, 0.02], 0.05)
+    before = p
+    st = T.StepTrace(1, C.Drop(removed=[1], kind="point", reason="a doubtful angle"), T._with_ids(before),
+                     T._with_ids(before).take(np.array([True, False, True, True])))
+    t = T.trace_record(_synthetic(), "canonical", allow_replay=False)
+    t.steps = [st]
+    fig = T.figure(t)
+    assert len(fig.axes) == 1
+    plt.close(fig)
+
+
 def test_trace_replace_combine_keeps_ids_at_the_same_x():
     """A combine how=replace (another tabulation) is a value change at the x it shares, not 'all points removed'."""
     p = T._with_ids(C.Points([0.0, 10.0, 20.0, 30.0], [4.0, 3.0, 2.0, 1.0], [0.4, 0.3, 0.2, 0.1], 0.1))

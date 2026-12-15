@@ -406,14 +406,24 @@ _MARKERS = ("x", "+", "1", "4", "*", "D")
 def figure(t: Trace):
     """Canonical vs final points (removed points marked by the step that removed them), and below, per step, the
     relative change of the values (Δy/y) and of the uncertainties (Δσ/σ) at the points it kept (ids: a replaced point
-    at the same x is kept), with any change of the normalisation uncertainty in the Δσ/σ legend."""
+    at the same x is kept), with any change of the normalisation uncertainty in the Δσ/σ legend. A panel no step
+    changes is left out (a chain that only drops points has the top panel alone)."""
     import matplotlib.pyplot as plt
     from matplotlib import colormaps
 
     rec = t.record
     obs = observable(rec)
-    fig, (ax, ay, ae) = plt.subplots(3, 1, figsize=(11, 10), sharex=(t.mode == "canonical"),
-                                     gridspec_kw=dict(height_ratios=[3, 1.3, 1.3]))
+    changes = [(st, *st.changes()[1:]) for st in t.steps]
+    moved = lambda v: np.abs(np.nan_to_num(v)) > 1e-12  # noqa: E731
+    has_dy = any(moved(dy).any() for _, _, dy, _ in changes)
+    has_de = any(moved(de).any() or st.norm_change() for st, _, _, de in changes)
+    n = 1 + has_dy + has_de
+    fig, axs = plt.subplots(n, 1, figsize=(11, 5.5 + 2.2 * (n - 1)), sharex=(t.mode == "canonical"), squeeze=False,
+                            gridspec_kw=dict(height_ratios=[3] + [1.3] * (n - 1)))
+    ax = axs[0, 0]
+    ay = axs[1, 0] if has_dy else None
+    ae = axs[-1, 0] if has_de else None
+    lower = [a for a in (ay, ae) if a is not None]
     s, f = t.start, t.final
     start_label = "canonical (after units, frame, ratio)" if t.mode == "canonical" else "as read from EXFOR"
     if t.method == "partial":
@@ -437,16 +447,15 @@ def figure(t: Trace):
     if obs in ("dsdo", "pn") or (obs == "ratio" and np.nanmin(f.y) > 0 and np.nanmax(f.y) / np.nanmin(f.y) > 30):
         ax.set_yscale("log")
     if obs == "integral":
-        for a in (ax, ay, ae):
+        for a in (ax, *lower):
             a.set_xscale("log")
     ax.set_title(t.title, fontsize=11)
     ax.legend(fontsize=8, loc="best")
     cmap = colormaps["tab10"]
-    for k, st in enumerate(t.steps):
-        _, x, dy, de = st.changes()
+    for k, (st, x, dy, de) in enumerate(changes):
         c = cmap(k % 10)
         lab = f"step {st.index}: {st.short}"
-        my, me = np.abs(np.nan_to_num(dy)) > 1e-12, np.abs(np.nan_to_num(de)) > 1e-12
+        my, me = moved(dy), moved(de)
         if my.any():
             ay.plot(x[my], dy[my], "o", color=c, ms=4, label=f"{lab} ({my.sum()} pt changed)")
         if me.any():
@@ -456,18 +465,19 @@ def figure(t: Trace):
             ae.plot([], [], "s", color=c, ms=4,
                     label=f"{lab}: normalisation {100 * nc[0]:.3g} % -> {100 * nc[1]:.3g} %")
     for a, lab in ((ay, r"$\Delta y / y$ per step"), (ae, r"$\Delta\sigma / \sigma$ per step")):
+        if a is None:
+            continue
         a.axhline(0, color="0.6", lw=0.8)
         a.set_ylabel(lab)
-        h, _ = a.get_legend_handles_labels()
-        if h:
-            a.legend(fontsize=7, loc="best")
-        else:
-            a.text(0.5, 0.5, "no change", transform=a.transAxes, ha="center", va="center", color="0.4")
-    if t.mode == "raw":
-        for a in (ay, ae):
+        a.legend(fontsize=7, loc="best")
+        if t.mode == "raw":
             a.set_yscale("symlog", linthresh=0.01)
-    ae.set_xlabel(xlab)
-    ax.set_xlabel(xlab if t.mode == "raw" else "")
+    for a in (ax, *lower):
+        a.set_xlabel("")
+    axs[-1, 0].set_xlabel(xlab)
+    if t.mode == "raw":
+        for a in (ax, *lower):
+            a.set_xlabel(xlab)
     fig.tight_layout()
     return fig
 
