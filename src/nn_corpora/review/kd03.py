@@ -91,11 +91,13 @@ def _cached(kind, proj, A, Z, compute, fn, **kw):
 # --------------------------------------------------------------------------------------------------------------------
 
 def available() -> bool:
+    """jitr at ``JITR_REV`` (the revision in the cache key): another jitr computes nothing, so the cache never mixes
+    revisions."""
     try:
-        import jitr  # noqa: F401
+        import jitr
     except Exception:  # noqa: BLE001
         return False
-    return True
+    return f"+g{JITR_REV[:9]}" in str(getattr(jitr, "__version__", ""))
 
 
 def _proj(projectile: str) -> tuple[int, int]:

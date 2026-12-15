@@ -20,13 +20,15 @@ def test_kd03_needs_jitr_only():
                    .splitlines() if not line.lstrip().startswith("#"))
 
 
-jitr = pytest.importorskip("jitr")
+#: the tests that compute KD03 need jitr at the revision of the cache key (review env, scripts/review_env.sh)
+pinned = pytest.mark.skipif(not kd03.available(), reason=f"jitr is not at {kd03.JITR_REV[:9]}")
 
 #: the elm repository's calibrations/elm_predict and calibrations/diagnostics_s4/averaging (skipped when unset)
 ELM_PREDICT = Path(os.environ.get("ELM_PREDICT_DIR", "/nonexistent"))
 DIAG_KD = Path(os.environ.get("NN_AVERAGING_DIAG", "/nonexistent")) / "out" / "kd03_fine.npz"
 
 
+@pinned
 def test_sigma_r_does_not_depend_on_what_was_computed_before():
     """sigma_R in one process equals sigma_R computed first, after angular curves and sigma_tot (relative 1e-10 where
     sigma_R is above 1e-6 b; below that, deep under the Coulomb barrier, sigma_R is round-off of 1 - |S|^2)."""
@@ -44,6 +46,8 @@ def test_sigma_r_does_not_depend_on_what_was_computed_before():
 
 @pytest.fixture(scope="module")
 def ep():
+    if not kd03.available():
+        pytest.skip(f"jitr is not at {kd03.JITR_REV[:9]}")
     if not (ELM_PREDICT / "elm_predict" / "observables.py").exists():
         pytest.skip("elm_predict not available")
     pytest.importorskip("rxmc")
@@ -76,6 +80,7 @@ def test_integral_matches_elm_predict(ep, kind, nuc, A, Z):
     np.testing.assert_allclose(kd03.compute_integral(kind, nuc, A, Z, E, split=()), ref, rtol=1e-12)
 
 
+@pinned
 def test_cached_sigma_tot_matches_the_averaging_diagnostic():
     """The cached overlay on the standard grid (two calls, split at 60 MeV) against the averaging diagnostic's KD03
     (jitr directly, fixed 22 fm mesh) at shared energies."""
