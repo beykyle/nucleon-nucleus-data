@@ -13,6 +13,6 @@ EXFOR_TOOLS=${EXFOR_TOOLS:-$ROOT/external/exfor_tools}
 export X43I_DATAPATH="${NN_X4DB:?set NN_X4DB to the EXFOR database the data were built with}"
 uv venv --python 3.13 "$ENV"
 PY="$ENV/bin/python"
-SETUPTOOLS_SCM_PRETEND_VERSION_FOR_EXFOR_TOOLS=${EXFOR_TOOLS_VERSION:-1.4.dev17+gdc1fbee1a} uv pip install --python "$PY" "$EXFOR_TOOLS"
+uv pip install --python "$PY" "$EXFOR_TOOLS"
 uv pip install --python "$PY" --no-sources -e "$ROOT[review]" pytest
 "$PY" -c "import jitr, nn_corpora; print('review env ok: jitr', jitr.__version__)"
