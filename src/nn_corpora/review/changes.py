@@ -1065,6 +1065,15 @@ def report(base: Build, new: Build, keys: Keys, changes: list[Change], base_labe
     return "\n".join(lines) + "\n"
 
 
+def to_json(changes: list[Change], base_label: str = "base", new_label: str = "new") -> dict:
+    """The changes as JSON (a log, never data): what ``review.producers.gate`` turns into review items."""
+    return {"base": base_label, "new": new_label,
+            "changes": [dict(kind=c.kind, corpus=c.corpus, sector=c.sector, system=list(c.system), sub=c.sub,
+                             pointer=c.pointer, energy=c.energy, aspects=sorted(c.aspects),
+                             categories=dict(sorted(c.categories.items())), points=c.points, training=c.training)
+                        for c in changes]}
+
+
 def unused_keys(keys: Keys, changes: list[Change]) -> list[str]:
     """``category: key`` of every allowed data set that no change was put under that category."""
     out = []

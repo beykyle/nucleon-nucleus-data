@@ -2,13 +2,14 @@
 """The rebuild's change gate: compare two builds of ``data/`` and put every difference into a named category
 (``nn_corpora.review.changes``); fail on anything uncategorised.
 
-    python scripts/system_changes.py --base c6a8748 --allow FILE [--new data] [--out LOG] [--check]
+    python scripts/system_changes.py --base c6a8748 --allow FILE [--new data] [--out LOG] [--json LOG.json] [--check]
 
 ``--base``: a git revision (its ``data/`` and ``spec/windows.csv`` are read with ``git archive``) or a directory
 holding ``data/`` (and ``spec/``). ``--new``: the new ``data/`` tree (default: this checkout's). ``--allow``: JSON
 ``{category: [key, ...]}``, the exact data sets each category allows (``SUBENTRY[#POINTER][@MeV]``; required: the
 keys are never derived from the data). ``--out``: write the per-system report there (a log: outside the repository's
-data/, docs/ and notebooks/); without it the report goes to stdout. ``--check``: exit 1 if any change is
+data/, docs/ and notebooks/); without it the report goes to stdout. ``--json``: the changes as JSON, the input of the
+review items' ``gate`` producer (a log too). ``--check``: exit 1 if any change is
 uncategorised.
 """
 from __future__ import annotations
@@ -62,9 +63,11 @@ def main(argv=None) -> int:
                     help="JSON {category: [key, ...]}: the data sets each category allows (SUBENTRY[#POINTER][@MeV])")
     ap.add_argument("--out", type=Path, help="write the report here (a log outside data/, docs/, notebooks/)")
     ap.add_argument("--check", action="store_true", help="exit 1 if any change is uncategorised")
+    ap.add_argument("--json", type=Path, help="also write the changes as JSON (a log; the review items' gate input)")
     a = ap.parse_args(argv)
-    if a.out:
-        check_out_path(a.out)
+    for p in (a.out, a.json):
+        if p:
+            check_out_path(p)
     with tempfile.TemporaryDirectory() as tmp:
         bt = base_tree(a.base, Path(tmp))
         base = CH.load_build(bt / "data", bt / "spec" / "windows.csv")
@@ -72,6 +75,9 @@ def main(argv=None) -> int:
     keys = CH.make_keys(base, new, json.loads(a.allow.read_text()) if a.allow else None)
     changes = CH.compare(base, new, keys)
     text = CH.report(base, new, keys, changes, a.base, str(a.new))
+    if a.json:
+        a.json.parent.mkdir(parents=True, exist_ok=True)
+        a.json.write_text(json.dumps(CH.to_json(changes, a.base, str(a.new))))
     if a.out:
         a.out.parent.mkdir(parents=True, exist_ok=True)
         a.out.write_text(text)

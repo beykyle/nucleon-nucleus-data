@@ -605,3 +605,18 @@ def test_preliminary_data_leave_by_their_key(tmp_path):
     assert got[("record", "41752002")].categories == {"removed": "preliminary data"}
     assert got[("exclusion", "41752002")].categories == {"excl_added": "preliminary data"}
     assert ("record", "41752003") not in got
+
+
+def test_changes_as_json_for_the_review_items(tmp_path):
+    """``to_json`` (``system_changes.py --json``): every change with its system, data set, aspects and categories, the
+    input of the review items' gate producer."""
+    base = [_rec("41752002", 14.1), _rec("41752003", 14.1)]
+    new_ex = [{**_excl("41752002", "preliminary data; the final data are not in EXFOR"), "energy": 14.1}]
+    bb, nb = _write(tmp_path / "b", base), _write(tmp_path / "n", base[1:], new_ex)
+    base_b, new_b = CH.load_build(bb / "data"), CH.load_build(nb / "data")
+    changes = CH.compare(base_b, new_b, CH.make_keys(base_b, new_b, {"preliminary data": ["41752002"]}))
+    doc = json.loads(json.dumps(CH.to_json(changes, "B", "N")))
+    assert doc["base"] == "B" and doc["new"] == "N" and len(doc["changes"]) == len(changes)
+    rec = next(c for c in doc["changes"] if c["kind"] == "record")
+    assert rec["sub"] == "41752002" and rec["categories"] == {"removed": "preliminary data"}
+    assert rec["aspects"] == ["removed"] and len(rec["system"]) == 3
