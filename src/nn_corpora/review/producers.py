@@ -7,8 +7,8 @@ producer            what                                                        
 windows             the rows of ``spec/windows.csv`` with a window band (an edge that is   the build; figures from
                     borderline), with the evidence anchor and figure; per system the       ``window_figures`` (a dir)
                     final σ_tot use (``sigma_tot_use``)
-kd03_distance       a used σ_tot / σ_R set far from KD03 (|mean| over 25 %) or offset as a   the build; KD03 (cache or
-                    whole (median over 5 %, 75 % on one side): look; review aid only       jitr at the pinned rev)
+kd03_distance       a used σ_tot / σ_R set far from KD03 (|mean| > 25 %) or offset as      the build; KD03 (cache or
+                    a whole (median > 5 %, 75 % on one side): look; a review aid           jitr at the pinned rev)
 odd_a               odd-A fractions of 5 % or more (``odd_a``): per system and sector,     the build
                     and per record in an isotope's file
 norm_groups         an entry's angular subentries in separate groups by reference          the build, EXFOR BIB
