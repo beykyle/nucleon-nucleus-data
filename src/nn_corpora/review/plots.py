@@ -219,8 +219,8 @@ def w_ang_label(rows) -> str:
 
     if not rows:
         return "no window row"
-    return "W_ang (angular data not used): " + "; ".join(f"{windows.fmt(w.ang) or 'none'} MeV ({w.label} row)"
-                                                         for w in rows)
+    return "W_ang (angular data not used): " + "; ".join(
+        (f"{windows.fmt(w.ang)} MeV" if w.ang else "none") + f" ({w.label} row)" for w in rows)
 
 
 def differential_figures(stem: str, obs: str, projectile: str, records: list[dict], palette: Palette,
@@ -235,6 +235,7 @@ def differential_figures(stem: str, obs: str, projectile: str, records: list[dic
     for ip, page in enumerate(pgs):
         offs = offsets(obs, page)
         nleg = sum(len(s.records) for s in page)
+        pal = palette.for_figure([r for s in page for r in s.records])
         fig, ax = plt.subplots(figsize=(15, 4 + 1.05 * len(page)))
         kd_drawn = False
         for s, off in zip(page, offs):
@@ -249,17 +250,19 @@ def differential_figures(stem: str, obs: str, projectile: str, records: list[dic
             if b is not None:
                 ax.axhline(b + off, color="0.85", lw=0.7, zorder=0)
             marks = slot_markers(s.records)
+            nb = 0
             for k, r in enumerate(s.records):
                 x, y, e = arrays(r)
                 mk = marks[k]
-                col = palette.of(r)
+                col = pal.of(r)
                 yy, ee = (y * off, e * off) if obs in LOG_OBS else (y + off, e)
                 ax.errorbar(x, yy, ee, ls="none", ms=4, lw=0.8, capsize=0, zorder=3 + k,
                             label=_legend_label(r, badges=badges), **_marker_kw(r, col, mk))
                 n = (badges or {}).get(set_key(r))
                 if n and x.size:
                     i = int(np.argmin(x))
-                    badge(ax, x[i], yy[i], n, col)
+                    badge(ax, x[i], yy[i], n, col, offset=(-9 - 18 * (nb % 3), 7))     # staggered within a slot
+                    nb += 1
             # slot label at the right end of the slot's data
             xs = np.concatenate([arrays(r)[0] for r in s.records])
             ys = np.concatenate([arrays(r)[1] for r in s.records])
@@ -280,7 +283,7 @@ def differential_figures(stem: str, obs: str, projectile: str, records: list[dic
                      + (f"\n{w_ang_label(rows)}" if rows is not None else ""))
         ncol = 1 if nleg <= 28 else 2
         ax.legend(fontsize=7, loc="upper left", bbox_to_anchor=(1.01, 1.0), ncol=ncol, frameon=False,
-                  title="subentry author year, E\n" + textwrap.fill(CODING, 70), title_fontsize=7)
+                  title="subentry author year, E\n" + textwrap.fill(CODING, 52), title_fontsize=7)
         fig.tight_layout()
         yield fig, page
 
@@ -325,12 +328,13 @@ def integral_figure(stem: str, sector: str, records: list[dict], palette: Palett
     for r in records:
         size[r["EXFORAccessionNumber"]] = max(size.get(r["EXFORAccessionNumber"], 0), len(r["data"]["x"]))
     order = sorted(records, key=lambda r: (-size[r["EXFORAccessionNumber"]], r["EXFORAccessionNumber"], set_key(r)))
+    pal = palette.for_figure(records)
     for k, r in enumerate(order):
         x, y, e = arrays(r)
         if x.size == 0:
             continue
         xmin, xmax = min(xmin, x[x > 0].min() if (x > 0).any() else xmin), max(xmax, x.max())
-        col = palette.of(r)
+        col = pal.of(r)
         many, few = x.size > 300, x.size <= 5
         ax.errorbar(x, y, e, ls="none", ms=2.5 if many else (7 if few else 4), lw=0.5 if many else 0.8,
                     elinewidth=0.4 if many else 0.8, zorder=3 + k,
@@ -364,7 +368,7 @@ def integral_figure(stem: str, sector: str, records: list[dict], palette: Palett
     ax.grid(alpha=0.25, which="both")
     n = len(records)
     ax.legend(fontsize=7 if n <= 40 else 6, loc="upper left", bbox_to_anchor=(1.005, 1.0), frameon=False,
-              ncol=1 if n <= 40 else 2, title="subentry author year (points)\n" + textwrap.fill(CODING, 70),
+              ncol=1 if n <= 40 else 2, title="subentry author year (points)\n" + textwrap.fill(CODING, 52),
               title_fontsize=7)
     fig.tight_layout()
     return fig

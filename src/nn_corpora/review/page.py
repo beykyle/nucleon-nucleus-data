@@ -184,7 +184,8 @@ def record_facts(rec: dict, direct: dict | None = None) -> list[str]:
     sel = rec.get("selection") or {}
     if sel.get("default_use_e_range_MeV"):
         lo, hi = sel["default_use_e_range_MeV"]
-        out.append(f"used from {lo if lo is not None else '-'} to {hi if hi is not None else '-'} MeV")
+        out.append("used " + " ".join(filter(None, (f"from {lo:g}" if lo is not None else "",
+                                                    f"to {hi:g}" if hi is not None else ""))) + " MeV")
     if direct is not None:
         for s in C.chain_of(direct):
             if isinstance(s, C.AddModel):
@@ -195,17 +196,40 @@ def record_facts(rec: dict, direct: dict | None = None) -> list[str]:
     return out
 
 
+_FLOOR = re.compile(r"^error floor (.+?) \((\d+) pt raised\) \(routine ELM floor\)$")
+_CE = re.compile(r"^(TALYS CE .*); Σ\|CE\| / Σ\|σ\| = (\S+)$")
+
+
 def facts(rows_records: list[dict], directs: dict) -> list[str]:
-    """The facts of a data set's records, each once, with "(k of N records)" where not all have it."""
+    """The facts of a data set's records, each once, with "(k of N records)" where not all have it; the routine floor
+    summed and the TALYS CE fraction as a range over the records."""
     n = len(rows_records)
     c: Counter = Counter()
     order: list = []
+    floor: dict = {}
+    ce: dict = {}
     for r in rows_records:
         for f in dict.fromkeys(record_facts(r, directs.get(_direct_key(r)))):
+            m, k = _FLOOR.match(f), _CE.match(f)
+            if m:
+                f = f"error floor {m.group(1)} (routine ELM floor)"
+                floor[f] = floor.get(f, 0) + int(m.group(2))
+            elif k:
+                f = k.group(1)
+                ce.setdefault(f, []).append(float(k.group(2)))
             if f not in c:
                 order.append(f)
             c[f] += 1
-    return [f + ("" if c[f] == n else f" ({c[f]} of {n} records)") for f in order]
+    out = []
+    for f in order:
+        text = f
+        if f in floor:
+            text = f.replace(" (routine ELM floor)", f" ({floor[f]} pt raised; routine ELM floor)")
+        if f in ce:
+            v = [x for x in ce[f] if np.isfinite(x)]
+            text = f + (f"; Σ|CE| / Σ|σ| {min(v):.2f}" + (f"–{max(v):.2f}" if max(v) > min(v) else "") if v else "")
+        out.append(text + ("" if c[f] == n else f" ({c[f]} of {n} records)"))
+    return out
 
 
 def _direct_key(r: dict):
@@ -216,7 +240,8 @@ def status_line(row: Row) -> tuple[str, list[str]]:
     """("use 3, excluded 1", [reasons])."""
     if row.left_out is not None:
         e = row.left_out
-        return "left out of the corpus", [f"{e['stage']} {e['table']}: {e['reason']}".strip()]
+        return "left out of the corpus", [f"{e['stage']}" + (f" ({e['table']})" if e.get("table") else "")
+                                          + f": {e['reason']}"]
     st = Counter(R.status(r) for r in row.records)
     why = list(dict.fromkeys(w for r in row.records for w in R.status_reasons(r)))
     return ", ".join(f"{k} {v}" for k, v in st.most_common()), why
@@ -229,7 +254,9 @@ def energies(row: Row) -> str:
     if es:
         return ", ".join(f"{e:g}" for e in es) if len(es) <= 6 else f"{len(es)} energies {es[0]:g}–{es[-1]:g}"
     x = np.concatenate([np.asarray(r["data"]["x"], float) for r in row.records]) if row.records else np.array([])
-    return f"{x.min():.3g}–{x.max():.3g}" if x.size else ""
+    if not x.size:
+        return ""
+    return f"{x.min():.3g}" if np.isclose(x.min(), x.max()) else f"{x.min():.3g}–{x.max():.3g}"
 
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -311,7 +338,7 @@ class Dossier:
         import matplotlib.pyplot as plt
 
         self.dir.mkdir(parents=True, exist_ok=True)
-        fig.savefig(self.dir / name, dpi=DPI)
+        fig.savefig(self.dir / name, dpi=DPI, bbox_inches="tight")
         plt.close(fig)
         return f"{self.stem}/{name}"
 
@@ -383,10 +410,11 @@ class Dossier:
 
                 fig = T.figure(t)
                 png = f"{slug(row.key)}_{row.sector}_{k}.png"
-                fig.savefig(tdir / png, dpi=DPI)
+                fig.savefig(tdir / png, dpi=DPI, bbox_inches="tight")
                 plt.close(fig)
                 img = f'<img class="fig" src="{esc(png)}">'
-            parts.append(f"<h3>{esc(t.title)}</h3><pre class=small>{esc(chr(10).join(t.text()))}</pre>{img}")
+            title = re.sub(r"\$\^\{(\w+)\}\$", r"\1", re.sub(r"\$\^\{\\rm nat\}\$", "nat", t.title))
+            parts.append(f"<h3>{esc(title)}</h3><pre class=small>{esc(chr(10).join(t.text()))}</pre>{img}")
         more = (f"<p>{len(recs) - MAX_TRACES} more records: <code>python -m nn_corpora.review.trace "
                 f"{esc(row.subentry)} --corpus {self.corpus} --data {esc(self.ctx.data)} --plot DIR</code></p>"
                 if len(recs) > MAX_TRACES else "")
@@ -465,9 +493,16 @@ class Dossier:
         for r in self.rows:
             for rec in r.records:
                 members.setdefault((self.palette._group.get(r.sector, r.sector), R.colour_key(rec)), []).append(r)
-        out = ["<table><tr><th>colour</th><th>sectors</th><th>normalisation group</th><th>components</th>"
-               "<th>subentries (rows)</th></tr>"]
-        for g, k, col in self.palette.legend():
+        from matplotlib.colors import to_hex
+
+        leg = self.palette.legend()
+        per_figure = {g for g, _, _ in leg if sum(g == x for x, _, _ in leg) > len(R._base_colours())}
+        out = [f"<p>{esc(', '.join(sorted(per_figure)))}: more normalisation groups than distinct colours; each "
+               "figure gives the groups it shows the colours in this table's order (within a figure, one colour is "
+               "one normalisation).</p>"] if per_figure else []
+        out += ["<table><tr><th>colour</th><th>sectors</th><th>normalisation group</th><th>components</th>"
+                "<th>subentries (rows)</th></tr>"]
+        for g, k, col in leg:
             rows = list({r.n: r for r in members.get((g, k), [])}.values())
             if not rows:
                 continue
@@ -476,8 +511,9 @@ class Dossier:
                                for c in rec.get("normalization_components") or []) or \
                 f"{100 * float(rec['data'].get('systematic_normalization_error') or 0):.3g} % (the set's own)"
             subs = sorted({r.subentry for r in rows})
-            from matplotlib.colors import to_hex
-            out.append(f'<tr><td><span class="sw" style="background:{to_hex(col)}"></span></td><td>{esc(g)}</td>'
+            sw = ("per figure" if g in per_figure else
+                  f'<span class="sw" style="background:{to_hex(col)}"></span>')
+            out.append(f'<tr><td>{sw}</td><td>{esc(g)}</td>'
                        f"<td>{esc(k)}{' <b>(shared)</b>' if len(subs) > 1 else ''}</td><td>{esc(comps)}</td>"
                        f"<td>{esc(', '.join(subs))}: {_row_links([r.n for r in rows])}</td></tr>")
         return "\n".join(out + ["</table>"])
@@ -516,14 +552,15 @@ class Dossier:
         traces = {r.n: self.make_traces(r) for r in self.rows if r.left_out is None}
         c = I.level_counts(self.items)
         nrec = sum(len(v) for k, v in self.records.items() if not k.endswith("_direct"))
+        nleft = sum(r.left_out is not None for r in self.rows)
         parts = [
             f"<!DOCTYPE html><html><head><meta charset=utf-8><title>{esc(self.title)}</title><style>{CSS}</style>"
             f"</head><body><p><a href='../index.html'>index</a> · verdicts: "
             f"<a href='{esc(self.stem)}_verdicts.csv'>{esc(self.stem)}_verdicts.csv</a></p>",
             f"<h1>{esc(self.title)}</h1>",
-            f"<p>{nrec} records in {len(self.rows)} data sets ("
+            f"<p>{nrec} records ("
             + ", ".join(f"{esc(s)} {len(v)}" for s, v in self.records.items() if not s.endswith("_direct"))
-            + f"); items: {c['decide']} decide, {c['look']} look, {c['info']} info. The page states the final "
+            + f") in {len(self.rows) - nleft} data sets, and {nleft} data sets the build read and left out; items: {c['decide']} decide, {c['look']} look, {c['info']} info. The page states the final "
             "curation of this build; kinds marked (log) compare with an earlier corpus.</p>",
             "<h2>1. Decisions for this system</h2>", self.decisions_html(),
             '<h2 id="rules">2. The system\'s rules</h2>', "<h3>Windows</h3>", self.windows_html(),

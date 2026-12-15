@@ -244,12 +244,33 @@ class Palette:
         self._group = {s: g[0] for g in PALETTE_GROUPS for s in g}
 
     def of(self, rec: dict):
-        sec = rec.get("sector", "")
-        return self.colour.get((self._group.get(sec, sec), colour_key(rec)), "k")
+        return self.colour.get(self._key(rec), "k")
 
     def legend(self) -> list[tuple[str, str, str]]:
         """(sector group, normalisation group, colour) in the fixed order."""
         return [(g, k, self.colour[(g, k)]) for g, k in self.keys]
+
+    def _key(self, rec: dict) -> tuple[str, str]:
+        sec = rec.get("sector", "")
+        return self._group.get(sec, sec), colour_key(rec)
+
+    def crowded(self, records) -> bool:
+        """Whether the records' sector groups hold more normalisation groups than there are qualitative colours (the
+        colours then come from the turbo map and neighbours look alike)."""
+        groups = {self._key(r)[0] for r in records}
+        return any(sum(g == k[0] for k in self.keys) > len(_base_colours()) for g in groups)
+
+    def for_figure(self, records) -> "Palette":
+        """The palette of one figure: this one where the target's groups fit the qualitative colours (a group keeps
+        its colour in every figure), else the figure's own groups, in the fixed order, take the qualitative colours
+        (distinct within the figure; a group's colour may differ between figures)."""
+        if not self.crowded(records):
+            return self
+        keys = sorted({self._key(r) for r in records}, key=lambda k: self.keys.index(k) if k in self.keys else 10**9)
+        local = Palette({})
+        local._group, local.keys = self._group, keys
+        local.colour = dict(zip(keys, _colours(len(keys))))
+        return local
 
 
 def _colours(n: int) -> list:

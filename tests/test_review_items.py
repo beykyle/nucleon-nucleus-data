@@ -324,3 +324,19 @@ def test_dossier_end_to_end_on_a_small_real_system(tmp_path, monkeypatch):
     idx = PG.index(ctx, its, out).read_text()
     assert 'href="elm/Sr_88.html"' in idx
     assert np.all([lv in idx for lv in I.LEVELS])
+
+
+def test_a_crowded_target_colours_each_figure_with_distinct_colours():
+    """More normalisation groups than qualitative colours: a figure's own groups take them in the fixed order, so a
+    colour within a figure is one normalisation; a target that fits keeps one palette for every figure."""
+    n = len(R._base_colours()) + 8
+    recs = [_rec(f"X{i:04d}002", E=1.0 + i) for i in range(n)]
+    pal = R.Palette({"elastic_diff_xs": recs})
+    assert pal.crowded(recs)
+    page = recs[20:30] + [dict(_rec("X0025003", E=50.0), norm_group="X0025002")]
+    fig = pal.for_figure(page)
+    cols = [fig.of(r) for r in page]
+    assert cols[:10] == R._base_colours()[:10] and len(set(cols[:10])) == 10
+    assert fig.of(page[-1]) == fig.of(recs[25])                       # one normalisation group, one colour
+    small = R.Palette({"elastic_diff_xs": recs[:5]})
+    assert not small.crowded(recs[:5]) and small.for_figure(recs[2:4]) is small
