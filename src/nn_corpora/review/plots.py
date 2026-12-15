@@ -486,8 +486,9 @@ class TargetFluct:
 
 def _weights(rec):
     from .. import composition
+    from .. import decisions as D
 
-    return [(a, z, f) for a, z, f in composition.weights(rec, min_fraction=0.01, remainder="natural").isotopes]
+    return [(a, z, f) for a, z, f in composition.weights(rec, min_fraction=D.CALIBRATION_MIN_FRACTION, remainder="natural").isotopes]
 
 
 def _kd_at(ws, x, compute):

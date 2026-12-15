@@ -420,7 +420,7 @@ dsigma/dOmega) a sample's value is sum_i w_i O_i with w_i the atom fractions; an
 sigma-weighted, sum_i w_i sigma_i A_y,i / sum_i w_i sigma_i. Nothing is renormalised silently: stated fractions summing
 above 1 (beyond a 0.002 rounding tolerance) raise an error; a partial listing raises unless the caller asks for the
 remainder to be filled with the element's other isotopes in natural proportions (recorded in `filled`); isotopes below
-a threshold can be left out with the amount recorded (the calibration setting is 0.1 %,
+a threshold can be left out, the rest scaled to 1, with the amount recorded (the calibration setting is 1 % atom fraction,
 `decisions.CALIBRATION_MIN_FRACTION`). A record without a composition block is its target isotope.
 
 ## Energy windows

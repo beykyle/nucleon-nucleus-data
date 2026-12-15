@@ -602,10 +602,11 @@ NATURAL_ABUNDANCE_SUPPLEMENT: dict[int, tuple[list, str]] = {
 ISOTOPIC_MIN = 0.90
 
 #: composition.weights for the calibration (library default min_fraction = 0, partial listings
-#: raise): isotopes below 0.1 % of the sample left out with the amount recorded; a calibration fills
-#: a partial listing's remainder with the unlisted isotopes in natural proportions (remainder="natural", recorded in
-#: composition.Weights.filled)
-CALIBRATION_MIN_FRACTION = 0.001
+#: raise): isotopes below 1 % (atom fraction) of the sample left out, the rest scaled to 1 and the amount left out
+#: recorded (e.g. 64Ni 0.93 % of natNi, 112Sn 0.97 % of natSn, 33S 0.75 % of natS, 42Ca 0.65 % of natCa); a
+#: calibration fills a partial listing's remainder with the unlisted isotopes in natural proportions
+#: (remainder="natural", recorded in composition.Weights.filled)
+CALIBRATION_MIN_FRACTION = 0.01
 
 # -- composition read by hand -------------------------------------------------------------------------------------------
 #: enrichments from the entries' own text where SAMPLE has none (review default a): subentry or entry ->

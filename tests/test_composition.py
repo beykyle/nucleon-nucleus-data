@@ -25,11 +25,20 @@ def test_natural_weights_sum_to_one_and_threshold_is_recorded():
     assert w.isotopes[0][2] == pytest.approx(0.6 / 0.95) and "min_fraction" in w.note
 
 
-def test_library_default_keeps_every_isotope_and_calibration_default_is_0p1_percent():
+def test_library_default_keeps_every_isotope_and_calibration_cut_is_1_percent():
+    """Kyle 12-12: isotopes below 1 % atom fraction are left out of the calibration's weights, the rest scaled to 1
+    and the amount recorded."""
     import inspect
 
     assert inspect.signature(C.weights).parameters["min_fraction"].default == 0.0
-    assert D.CALIBRATION_MIN_FRACTION == 0.001  # Kyle 12-10 (I)
+    assert D.CALIBRATION_MIN_FRACTION == 0.01
+    cut = {}
+    for sym, Z in (("Ni", 28), ("Sn", 50), ("S", 16), ("Ca", 20)):
+        w = C.weights(rec("natural", C.natural_abundances(Z), f"{sym}-0"), min_fraction=D.CALIBRATION_MIN_FRACTION)
+        cut[sym] = {a for a, *_ in w.dropped}
+        assert sum(f for *_, f in w.isotopes) == pytest.approx(1.0)
+        assert w.dropped_fraction > 0 and w.dropped_fraction == pytest.approx(sum(f for *_, f in w.dropped))
+    assert 64 in cut["Ni"] and 112 in cut["Sn"] and 33 in cut["S"] and 42 in cut["Ca"]
 
 
 def test_partial_listing_is_not_renormalised():
