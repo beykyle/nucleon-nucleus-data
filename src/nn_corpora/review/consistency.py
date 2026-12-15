@@ -818,7 +818,7 @@ def analyse_sets(sets: list, I_of: dict, I_note: dict | None = None, corpus: str
     avg = [set_averages(sd.x, sd.y, sd.e, sd.K, sd.used, sd.edges, grid[sd.target], I_of[sd.target]) for sd in sets]
     o = build_obs(sets, targets, avg, grid)
     gross = []
-    for _ in range(5):                        # gross outlier cells (|z| > Z_GROSS) set apart, then refit
+    for _ in range(20):                       # gross outlier cells (|z| > Z_GROSS) set apart one at a time, worst first
         F = fit(o, intervals=False)
         # σ_δ capped at 3x its median over the bins: a bin that a gross outlier inflates does not mask it
         Fr = replace(F, sig_delta=np.minimum(F.sig_delta, 3 * np.median(F.sig_delta)))
@@ -826,9 +826,9 @@ def analyse_sets(sets: list, I_of: dict, I_note: dict | None = None, corpus: str
                if abs(c.z) > Z_GROSS and (c.set, c.target, c.bin) not in gross]
         if not bad:
             break
-        for c in bad:
-            o.fit &= ~((o.set == c.set) & (o.target == c.target) & (ebin(o.E) == c.bin))
-        gross += [(c.set, c.target, c.bin) for c in bad]
+        c = max(bad, key=lambda c: abs(c.z))
+        o.fit &= ~((o.set == c.set) & (o.target == c.target) & (ebin(o.E) == c.bin))
+        gross.append((c.set, c.target, c.bin))
     F = fit(o, intervals)
     norms = np.array([sd.norm for sd in sets])
     return Analysis(corpus, sector, sets, targets, I_of, I_note or {}, grid, avg, o, F, cells(o, norms),
