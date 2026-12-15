@@ -346,6 +346,10 @@ Sets are left out at these stages:
   data, sets inconsistent with independent data, sets miscompiled in EXFOR (`decisions.DROP_FLAGGED`,
   `DROP_DUPLICATES`, `DROP_INCONSISTENT`, `DROP_MISCOMPILED`, `EXFOR_ERRORS`; the compilation errors are reported in
   [EXFOR_ERRORS_FOR_NRDC.md](EXFOR_ERRORS_FOR_NRDC.md)); data superseded per EXFOR STATUS `SPSDD` (ELM family only);
+  preliminary data (`decisions.PRELIMINARY`, ELM family only): a set with EXFOR STATUS `PRELM`, or marked
+  preliminary in its REFERENCE or STATUS text, is left out when the final data are in EXFOR ("preliminary data; the
+  final data are in EXFOR <subentry>"), and by decision where they are not ("preliminary data; the final data are not
+  in EXFOR"); a preliminary conference report cited beside the final reference the data come from is not one;
   per-corpus tables (`decisions.EXCLUDED`, `elm_light.MANUAL_DROPS`, ...); sets with every point outside the curated
   energy window or below the integral window's write cut.
 - **evaluate:** the ELM evaluation (`elm_evaluation.EXCLUDED_SUBENTRIES`, `EXCLUDED_RECORDS`), e.g. neutron elastic

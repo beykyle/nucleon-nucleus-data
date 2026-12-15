@@ -174,11 +174,31 @@ DROP_MISCOMPILED = {
 }
 
 
+#: preliminary data: subentry -> the subentry holding the final data in EXFOR, or None where the final data are not in
+#: EXFOR. The rule: a set with EXFOR STATUS (PRELM), or marked preliminary in its REFERENCE or STATUS text, is excluded
+#: when the final data are in EXFOR; a set whose final data are not in EXFOR is excluded only by a decision listed
+#: here (None). Found by hand from the BIB text (STATUS, REFERENCE, TITLE, REL-REF) of the subentries in use; an
+#: incidental mention (a preliminary conference report beside the final reference the data come from) is not one.
+PRELIMINARY: dict[str, str | None] = {
+    # n+12C elastic 14.1 MeV, tagged neutrons: REFERENCE "Preliminary data" (the strips of Fig. 3); the final data were
+    # published in a university journal and are not compiled
+    "41752002": None,
+    # n+natNi sigma_tot: STATUS (PRELM) "Preliminary data", received on magnetic tape; no final set compiled
+    "10342002": None,
+    "10342003": None,
+}
+
+
+def preliminary_reason(final: str | None) -> str:
+    return ("preliminary data; the final data are not in EXFOR" if final is None else
+            f"preliminary data; the final data are in EXFOR {final}")
+
+
 def drop_rule(subentry: str, corpus: str) -> tuple[str, str, str] | None:
     """(register, key, reason) of the rule that removes a subentry from a corpus (angular and integral sectors
     alike), or None if it is kept. In order: EXFOR compilation errors (``EXFOR_ERRORS``), EXFOR STATUS SPSDD (in
-    ``SPSDD_DROP_CORPORA``), the reader-error cleaning (``DROP_FLAGGED``, ``DROP_DUPLICATES``) and the inconsistent
-    or miscompiled sets. Only the evaluated corpora (``author_errors.SCOPE``) drop; applied where the records are built
+    ``SPSDD_DROP_CORPORA``), preliminary data (``PRELIMINARY``), the reader-error cleaning (``DROP_FLAGGED``,
+    ``DROP_DUPLICATES``) and the inconsistent or miscompiled sets. Only the evaluated corpora (``author_errors.SCOPE``) drop; applied where the records are built
     (elm_curate.finalize, integral_curate.apply_exclusions, corpus.curate for the evaluated copies)."""
     from .author_errors import SCOPE
     from . import x4text
@@ -195,6 +215,8 @@ def drop_rule(subentry: str, corpus: str) -> tuple[str, str, str] | None:
                 "superseded in EXFOR (STATUS SPSDD, " + (f"superseded by {by}" if by else
                                                          "the superseding subentry not named")
                 + "): superseded data are not used next to the data that replace them")
+    if sub in PRELIMINARY:
+        return "decisions.PRELIMINARY", sub, preliminary_reason(PRELIMINARY[sub])
     if sub in DROP_FLAGGED:
         return "decisions.DROP_FLAGGED", sub, (
             "dropped in reader-error cleaning: no author statement of the per-point uncertainty was found (paper "

@@ -85,6 +85,16 @@ def test_exfor_error_drop_t0108009():
     assert "104 MeV" in D.drop_reason("T0108009", "elm") and D.drop_reason("T0152006", "sm3") is None
 
 
+def test_preliminary_data_are_dropped_with_a_self_contained_reason():
+    """Kyle 12-15: preliminary data whose final data are not in EXFOR are excluded by decision (41752002, 10342002,
+    10342003); the reason says so, and the reproduction corpora keep them."""
+    for sub in ("41752002", "10342002", "10342003"):
+        assert D.drop_rule(sub, "elm") == ("decisions.PRELIMINARY", sub,
+                                           "preliminary data; the final data are not in EXFOR")
+        assert D.drop_reason(sub, "kduq") is None
+    assert D.preliminary_reason("12345002") == "preliminary data; the final data are in EXFOR 12345002"
+
+
 @pytest.mark.skipif(not os.environ.get("X43I_DATAPATH"), reason="needs the EXFOR database (X43I_DATAPATH)")
 @pytest.mark.parametrize("sub", sorted(D.SPSDD_KNOWN))
 def test_spsdd_rule_drops_each_known_case(sub):
