@@ -90,8 +90,8 @@ def markdown(es: list[dict], label: str) -> str:
              "(docs/METHODS.md, Normalisation groups of angular records), with no review labels.", "",
              f"Every EXFOR entry with more than one angular subentry in use ({len(es)} entries; {n_ref} with "
              "subentries of different references, listed first). Rule: one group per subentry; the subentries of one "
-             "entry share a group when they have one reference (the subentry's REFERENCE, else the entry's 001) "
-             "and one observable kind (cross sections dσ/dΩ, σ/σ_R and (p,n) together; A_y apart); a shared group's "
+             "entry share a group when they have one target (as written), one reference (the subentry's REFERENCE, "
+             "else the entry's 001) and one observable kind (cross sections dσ/dΩ, σ/σ_R and (p,n) together; A_y apart); a shared group's "
              "component is its members' smallest normalisation, and a member above it has its own remainder in "
              "quadrature. Overrides go in `decisions.ANGULAR_NORM_GROUP`.", "",
              "Columns: kind (xs: cross sections, ay: A_y); reference, year, institute and facility from the EXFOR BIB "

@@ -768,18 +768,20 @@ class NormCheck:
     """Whether the shared-normalisation fields of an angular record are what ``nn_corpora.norm_groups`` makes of the
     new build: every record of a unit (subentry and observable kind, ``*_direct`` copies included) carries the same
     fields; a group of one unit is named for it (the subentry, or ``subentry/kind``) with one component, its
-    normalisation; a group of several is of one entry and one kind (``entry/kind[/first member]``), its shared
+    normalisation; a group of several is of one entry, one kind and one target (``entry/kind/target[/first
+    member]``), its shared
     component the smallest of the members' normalisations, and a member's remainder component (its own name) makes
     up its own value in quadrature; a group of ``decisions.ANGULAR_NORM_GROUP`` may take any members. Whether the
     members share a reference is EXFOR's (not checked here)."""
     fields: dict = field(default_factory=dict)    #: (corpus, unit) -> {json of the fields}
     members: dict = field(default_factory=dict)   #: (corpus, group) -> {unit: normalisation}
+    targets: dict = field(default_factory=dict)   #: (corpus, unit) -> its records' targets as written
 
     @classmethod
     def of(cls, new: Build) -> "NormCheck":
         from .. import norm_groups as NG
 
-        fields, members = defaultdict(set), defaultdict(dict)
+        fields, members, targets = defaultdict(set), defaultdict(dict), defaultdict(set)
         for ident, r in new.records.items():
             if not _angular(r):
                 continue
@@ -789,7 +791,8 @@ class NormCheck:
                 n = round(float((r.get("data") or {}).get(_NORM) or 0.0), 9)
                 g = members[(ident[0], r.get("norm_group"))]
                 g[unit] = max(g.get(unit, 0.0), n)
-        return cls(dict(fields), dict(members))
+                targets[(ident[0], unit)].add(str(r.get("target", "")))
+        return cls(dict(fields), dict(members), dict(targets))
 
     def record(self, corpus: str, sector: str, b: dict | None):
         from .. import decisions as D
@@ -817,9 +820,10 @@ class NormCheck:
                 return (overridden or group == own) and len(comps) == 1 and comps[0]["group"] == group
             if not overridden:
                 kinds = {u[1] for u in members}
-                if len({x[:5] for x in subs}) != 1 or len(kinds) != 1:
+                tgts = {"+".join(sorted(self.targets.get((corpus, u), ()))) for u in members}
+                if len({x[:5] for x in subs}) != 1 or len(kinds) != 1 or len(tgts) != 1:
                     return False
-                base = f"{unit[0][:5]}/{unit[1]}"
+                base = NG.group_name(unit[0][:5], unit[1], tgts.pop())
                 if group not in (base, f"{base}/{min(subs)}"):
                     return False
             common = min(members.values())

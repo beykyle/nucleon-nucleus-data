@@ -270,10 +270,12 @@ angle-integrated records do:
 - **Subentry level, always.** Every record of one subentry, at any energy, is in one group with the subentry's
   normalisation (`systematic_normalization_error`: reported, or the default 5 %). A subentry holding both a cross
   section and A_y (two pointers) is one unit per observable kind, named `subentry/xs` and `subentry/ay`.
-- **Entry level, by default.** The units of one EXFOR entry share one group, `entry/kind`, when they have the same
-  reference (the subentry's REFERENCE, else the entry's 001 REFERENCE) and the same observable kind: cross sections
-  (dσ/dΩ, σ/σ_R and (p,n)) together, A_y apart. Where several references split one kind of an entry, each shared
-  group is named `entry/kind/first subentry`. Otherwise each unit is its own group, named for it.
+- **Entry level, by default.** The units of one EXFOR entry share one group, `entry/kind/target`, when they have
+  the same target (the record's target as written: a natural sample by its element row, `C-0`, or as the isotope it
+  is written as), the same reference (the subentry's REFERENCE, else the entry's 001 REFERENCE) and the same
+  observable kind: cross sections (dσ/dΩ, σ/σ_R and (p,n)) together, A_y apart. Where several references split one
+  kind and target of an entry, each shared group is named `entry/kind/target/first subentry`. Otherwise each unit is
+  its own group, named for it.
 - **Group amplitude.** A shared group's component has the smallest normalisation of its members. A member whose own
   normalisation n is larger than that common c has a second component, in its own group, of sqrt(n^2 - c^2), so the
   two in quadrature give its own n (`systematic_normalization_error` is unchanged).

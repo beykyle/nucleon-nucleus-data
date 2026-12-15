@@ -6,9 +6,10 @@ The rule (docs/METHODS.md, Normalisation groups):
 1. Subentry level, always: every record of one subentry (at any energy) is in one group with that subentry's
    normalisation (``data.systematic_normalization_error``: reported, or the default 5 %). A subentry with both a
    cross section and A_y (pointers) is one unit per observable kind.
-2. Entry level, by default: the units of one EXFOR entry share a group when they have the same reference (the
-   subentry's REFERENCE, else the entry's 001 REFERENCE) and the same observable kind (cross sections, dσ/dΩ, σ/σ_R
-   and (p,n), together; A_y apart). Otherwise each unit is its own group.
+2. Entry level, by default: the units of one EXFOR entry share a group when they have the same target (the record's
+   target as written: a natural sample by its element row), the same reference (the subentry's REFERENCE, else the
+   entry's 001 REFERENCE) and the same observable kind (cross sections, dσ/dΩ, σ/σ_R and (p,n), together; A_y
+   apart). Otherwise each unit is its own group.
 3. Group amplitude: the shared component has the smallest normalisation of the group's members; a member whose own is
    larger has a remainder component (its own group) so the two in quadrature give its own value.
 4. ``decisions.ANGULAR_NORM_GROUP`` (subentry -> (group, reason)) overrides the default either way.
@@ -57,6 +58,8 @@ class Unit:
     kind: str
     norm: float
     reference: str = ""
+    #: the target(s) of its records as written ("Pb-208"; several joined by "+")
+    target: str = ""
 
     @property
     def entry(self) -> str:
@@ -85,12 +88,12 @@ def assign(units, overrides: dict | None = None) -> dict[tuple, tuple[str, list[
             by_key[("override", g)].append(u)
             forced[("override", g)] = g
         else:
-            by_key[(u.entry, u.kind, u.reference)].append(u)
-    # entry-level names: entry/kind, or entry/kind/first member where references split one kind of an entry
+            by_key[(u.entry, u.kind, u.target, u.reference)].append(u)
+    # entry-level names: entry/kind/target, and the first member where references split one kind and target
     per_kind = defaultdict(int)
     for key, members in by_key.items():
         if key[0] != "override" and len(members) > 1:
-            per_kind[key[:2]] += 1
+            per_kind[key[:3]] += 1
     out = {}
     for key, members in by_key.items():
         if key in forced:
@@ -99,15 +102,15 @@ def assign(units, overrides: dict | None = None) -> dict[tuple, tuple[str, list[
             name, why = own[(members[0].subentry, members[0].kind)], ""
         else:
             first = min(m.subentry for m in members)
-            name = f"{key[0]}/{key[1]}" + (f"/{first}" if per_kind[key[:2]] > 1 else "")
+            name = group_name(key[0], key[1], key[2]) + (f"/{first}" if per_kind[key[:3]] > 1 else "")
             why = ""
         if len(members) == 1:
             u = members[0]
             out[(u.subentry, u.kind)] = (name, [_component(name, u.norm, why or "the subentry's normalisation")])
             continue
         common = min(m.norm for m in members)
-        shared = why or (f"shared by the {len(members)} subentries of entry {members[0].entry} with one reference "
-                         f"({KIND_TEXT[members[0].kind]}): the smallest of their normalisations")
+        shared = why or (f"shared by the {len(members)} subentries of entry {members[0].entry} with one target and "
+                         f"one reference ({KIND_TEXT[members[0].kind]}): the smallest of their normalisations")
         for u in members:
             comps = [_component(name, common, shared)]
             rest = math.sqrt(max(u.norm ** 2 - common ** 2, 0.0))
@@ -116,6 +119,11 @@ def assign(units, overrides: dict | None = None) -> dict[tuple, tuple[str, list[
                                         "shared part (in quadrature with it)"))
             out[(u.subentry, u.kind)] = (name, comps)
     return out
+
+
+def group_name(entry: str, kind_: str, target: str) -> str:
+    """The name of a shared group: ``entry/kind/target``."""
+    return f"{entry}/{kind_}/{target}"
 
 
 def _component(group: str, fraction: float, reason: str) -> dict:
@@ -134,13 +142,15 @@ def _files(data: Path, corpus: str) -> list[tuple[str, Path]]:
 def units_of(data: Path, corpus: str, ref=reference) -> list[Unit]:
     """The units of a corpus's written angular records (parent sectors; a unit's norm is its records' largest)."""
     norms: dict[tuple, float] = {}
+    targets: dict[tuple, set] = defaultdict(set)
     for sector, path in _files(data, corpus):
         if sector.endswith("_direct"):
             continue
         for r in json.loads(path.read_text()):
             k = (r["EXFORAccessionNumber"], kind(sector))
             norms[k] = max(norms.get(k, 0.0), round(_norm(r), 9))
-    return [Unit(s, k, n, ref(s[:5], s)) for (s, k), n in sorted(norms.items())]
+            targets[k].add(str(r.get("target", "")))
+    return [Unit(s, k, n, ref(s[:5], s), "+".join(sorted(targets[(s, k)]))) for (s, k), n in sorted(norms.items())]
 
 
 def apply(data: Path, corpus: str, ref=reference, overrides: dict | None = None) -> dict:

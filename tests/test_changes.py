@@ -525,9 +525,9 @@ def test_normalisation_groups_are_checked_against_the_rule(tmp_path):
     base = [_ang("11111002", 10.0), _ang("11111002", 12.0), _ang("11111003", 10.0, 0.10), _ang("22222002", 10.0),
             _ang("33333002", 10.0), _ang("33333003", 10.0)]
     new = copy.deepcopy(base)
-    rule = NG.assign([NG.Unit("11111002", "xs", 0.05, "A"), NG.Unit("11111003", "xs", 0.10, "A"),
-                      NG.Unit("22222002", "xs", 0.05, "B"), NG.Unit("33333002", "xs", 0.05, "C"),
-                      NG.Unit("33333003", "xs", 0.05, "C")], overrides={})
+    rule = NG.assign([NG.Unit("11111002", "xs", 0.05, "A", "C-12"), NG.Unit("11111003", "xs", 0.10, "A", "C-12"),
+                      NG.Unit("22222002", "xs", 0.05, "B", "C-12"), NG.Unit("33333002", "xs", 0.05, "C", "C-12"),
+                      NG.Unit("33333003", "xs", 0.05, "C", "C-12")], overrides={})
     for r in new:
         r["norm_group"], comps = rule[(r["EXFORAccessionNumber"], "xs")]
         r["normalization_components"] = copy.deepcopy(comps)
@@ -541,3 +541,15 @@ def test_normalisation_groups_are_checked_against_the_rule(tmp_path):
     assert got[("22222002", 10.0)].uncategorised == {"norm_groups"}
     assert got[("33333002", 10.0)].uncategorised == {"norm_groups"}   # its group now has one member, named otherwise
     assert got[("33333003", 10.0)].categories["norm_groups"] == CH.NORM_GROUPS   # alone, named for itself
+
+
+def test_a_shared_group_spans_one_target(tmp_path):
+    """Kyle 12-14: a shared angular group named for one target holds only that target's subentries."""
+    base = [_ang("11111002", 10.0), {**_ang("11111003", 10.0), "target": "Ca-40"}]
+    new = copy.deepcopy(base)
+    for r in new:
+        r["norm_group"] = "11111/xs/C-12"
+        r["normalization_components"] = [{"group": "11111/xs/C-12", "fraction": 0.05, "reason": "x", "kind": "scale"}]
+    b, n = _write(tmp_path / "b", base), _write(tmp_path / "n", new)
+    bb, nb = CH.load_build(b / "data"), CH.load_build(n / "data")
+    assert all(c.uncategorised == {"norm_groups"} for c in CH.compare(bb, nb, CH.make_keys(bb, nb, {})))
