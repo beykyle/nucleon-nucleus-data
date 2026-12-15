@@ -264,7 +264,7 @@ Not a step: record metadata, written after a corpus's angular sectors are built.
 `decisions.ANGULAR_NORM_GROUP`.
 
 The angular records of the ELM corpora (elastic dσ/dΩ and σ/σ_R, A_y, the (p,n) to the IAS, and their `_direct`
-copies, which follow their parent) carry `norm_group` and `normalization_components` (kind `scale`), as the
+copies, which `scripts/talys_compound.py apply` writes from the parent record afterwards) carry `norm_group` and `normalization_components` (kind `scale`), as the
 angle-integrated records do:
 
 - **Subentry level, always.** Every record of one subentry, at any energy, is in one group with the subentry's

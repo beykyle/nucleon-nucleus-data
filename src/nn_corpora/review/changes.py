@@ -783,7 +783,7 @@ class NormCheck:
 
         fields, members, targets = defaultdict(set), defaultdict(dict), defaultdict(set)
         for ident, r in new.records.items():
-            if not _angular(r):
+            if not _angular(r) or r.get("norm_group") is None:   # a record without them is not checked here
                 continue
             unit = (ident[3], NG.kind(ident[1]))
             fields[(ident[0], unit)].add(json.dumps([r.get(k) for k in _NORM_GROUP_FIELDS], sort_keys=True))

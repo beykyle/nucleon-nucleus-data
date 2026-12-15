@@ -52,7 +52,9 @@ def _rec(sub, E, norm, sector):
             "chain": [{"op": "read", "args": {"subentry": sub}}]}
 
 
-def test_apply_writes_every_angular_record_and_the_direct_copies_follow(tmp_path):
+def test_apply_writes_every_parent_angular_record_and_leaves_the_direct_copies(tmp_path):
+    """The ``*_direct`` copies are written from their parents afterwards (talys_compound.py apply copies the record);
+    a stale copy without its parent does not stop the pass."""
     def put(sector, recs):
         d = tmp_path / "elm" / sector
         d.mkdir(parents=True, exist_ok=True)
@@ -61,7 +63,8 @@ def test_apply_writes_every_angular_record_and_the_direct_copies_follow(tmp_path
                             _rec("77777002", 12.0, 0.05, "elastic_diff_xs")])
     put("charge_exchange", [_rec("77777003", 30.0, 0.08, "charge_exchange")])
     put("elastic_ay", [_rec("77777004", 10.0, 0.03, "elastic_ay")])
-    put("elastic_diff_xs_direct", [_rec("77777002", 10.0, 0.05, "elastic_diff_xs_direct")])
+    put("elastic_diff_xs_direct", [_rec("77777002", 10.0, 0.05, "elastic_diff_xs_direct"),
+                                   _rec("99999002", 10.0, 0.05, "elastic_diff_xs_direct")])
     put("neutron_total", [{**_rec("77777009", None, 0.05, "neutron_total"), "norm_group": "77777"}])
     counts = NG.apply(tmp_path, "elm", ref=lambda entry, sub: "J,PR,1,2,1970", overrides={})
     got = {(p.parent.name, r["EXFORAccessionNumber"], r["energy"]): r
@@ -69,14 +72,13 @@ def test_apply_writes_every_angular_record_and_the_direct_copies_follow(tmp_path
     xs = got[("elastic_diff_xs", "77777002", 10.0)]
     assert xs["norm_group"] == "77777/xs/C-12" == got[("charge_exchange", "77777003", 30.0)]["norm_group"]
     assert got[("elastic_diff_xs", "77777002", 12.0)]["normalization_components"] == xs["normalization_components"]
-    assert got[("elastic_diff_xs_direct", "77777002", 10.0)]["normalization_components"] == \
-        xs["normalization_components"]
+    assert "norm_group" not in got[("elastic_diff_xs_direct", "77777002", 10.0)]
     pn = got[("charge_exchange", "77777003", 30.0)]["normalization_components"]
     assert [c["group"] for c in pn] == ["77777/xs/C-12", "77777003"] and pn[0]["fraction"] == 0.05
     assert got[("elastic_ay", "77777004", 10.0)]["norm_group"] == "77777004"
     assert "normalization_components" not in got[("neutron_total", "77777009", None)]   # integral: not touched
     assert counts["groups at entry level"] == 1 and counts["groups at subentry level"] == 1
-    assert counts["records elastic_diff_xs"] == 2 and counts["records elastic_diff_xs_direct"] == 1
+    assert counts["records elastic_diff_xs"] == 2 and "records elastic_diff_xs_direct" not in counts
 
 
 def test_targets_of_one_entry_are_separate_groups():

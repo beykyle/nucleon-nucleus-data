@@ -14,8 +14,8 @@ The rule (docs/METHODS.md, Normalisation groups):
    larger has a remainder component (its own group) so the two in quadrature give its own value.
 4. ``decisions.ANGULAR_NORM_GROUP`` (subentry -> (group, reason)) overrides the default either way.
 
-``apply`` runs over a corpus's written angular sectors (and any ``*_direct`` copies, which follow their parent) after
-the build; ``scripts/talys_compound.py apply`` copies the fields to new ``*_direct`` copies.
+``apply`` runs over a corpus's written angular sectors after the build; ``scripts/talys_compound.py apply``, which runs
+after it, copies each parent record (fields included) into its ``*_direct`` copy.
 """
 from __future__ import annotations
 
@@ -135,8 +135,8 @@ def _norm(rec: dict) -> float:
 
 
 def _files(data: Path, corpus: str) -> list[tuple[str, Path]]:
-    return [(p.parent.name, p) for sec in SECTORS for d in (sec, f"{sec}_direct")
-            for p in sorted((Path(data) / corpus / d).glob("*.json"))]
+    """The parent angular sectors' files (the ``*_direct`` copies are written from them afterwards)."""
+    return [(sec, p) for sec in SECTORS for p in sorted((Path(data) / corpus / sec).glob("*.json"))]
 
 
 def units_of(data: Path, corpus: str, ref=reference) -> list[Unit]:
@@ -144,8 +144,6 @@ def units_of(data: Path, corpus: str, ref=reference) -> list[Unit]:
     norms: dict[tuple, float] = {}
     targets: dict[tuple, set] = defaultdict(set)
     for sector, path in _files(data, corpus):
-        if sector.endswith("_direct"):
-            continue
         for r in json.loads(path.read_text()):
             k = (r["EXFORAccessionNumber"], kind(sector))
             norms[k] = max(norms.get(k, 0.0), round(_norm(r), 9))
@@ -154,8 +152,8 @@ def units_of(data: Path, corpus: str, ref=reference) -> list[Unit]:
 
 
 def apply(data: Path, corpus: str, ref=reference, overrides: dict | None = None) -> dict:
-    """Write ``norm_group`` and ``normalization_components`` on every angular record of a corpus (and its
-    ``*_direct`` copies); counts of groups and records."""
+    """Write ``norm_group`` and ``normalization_components`` on every angular record of a corpus's parent sectors;
+    counts of groups and records."""
     from .serialize import dumps_records
 
     units = units_of(data, corpus, ref)
