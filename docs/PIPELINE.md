@@ -184,6 +184,7 @@ Every row of a spec table either produces data or is an entry of `excluded.json`
 | `absent-from-exfor` | the table marks it as not in EXFOR (blank subentry) |
 | `x4i3-parse-failure` | the entry is not in x4i3's index or does not parse |
 | `subentry-withdrawn` | EXFOR has renumbered or removed the subentry |
+| `summed-not-elastic` | the tabulated subentry is elastic plus inelastic scattering summed (`inelastic.NOT_ELASTIC_TABULATED`), and no elastic-only subentry has data at that energy |
 | `energy-not-found` | no measurement at that energy within tolerance |
 | `uncertainty-unresolved` | several error columns and the preference rule cannot choose |
 | `dropped-in-cleaning` | read, but no usable uncertainty, too few angles, or the wrong observable |

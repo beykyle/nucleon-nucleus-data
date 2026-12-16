@@ -22,7 +22,8 @@ import numpy as np
 from exfor_tools import curate as exfor_curate
 from exfor_tools.reaction import Reaction
 
-from . import author_errors, decisions, elm, errors, exclusions, flags, munge, retrieve, serialize, spec, x4text
+from . import (author_errors, decisions, elm, errors, exclusions, flags, inelastic, munge, retrieve, serialize, spec,
+               x4text)
 from .chain import Chain, Combine, ErrorSet, Scale, apply_to_measurement, measurement_points, stamp
 
 
@@ -578,15 +579,16 @@ def _short(why) -> str:
 
 
 def _flag_summed_scattering(measurement, entry_id: str) -> None:
-    """Record the excitation bound of a measurement that is summed scattering."""
-    bound = retrieve.summed_scattering_bound(entry_id, measurement.subentry)
-    if bound is None:
+    """Record the excitation bound, and the ``inelastic_contamination`` flag (category A or B), of a measurement that
+    is summed scattering."""
+    data_set = retrieve.summed_scattering_set(entry_id, measurement.subentry)
+    if data_set is None:
         return
-    measurement.summed_excitation_max_mev = bound
-    munge.note(measurement,
-               f"EXFOR records this as scattering (SCT) summed over excitations up to "
-               f"{bound * 1e3:.0f} keV rather than as resolved elastic scattering; the "
-               f"corpus counts it as elastic, and it is kept on that basis")
+    measurement.summed_excitation_max_mev = retrieve.summed_excitation_bound(data_set)
+    flag = inelastic.flag(str(measurement.subentry), inelastic.target_of(data_set),
+                          float(getattr(measurement, "Einc", 0.0)), "elm", data_set)
+    measurement.inelastic_contamination = flag
+    munge.note(measurement, inelastic.note(flag) + "; the corpus counts it as elastic, and it is kept on that basis")
 
 
 def has_several_pointers(subentry: str) -> bool:

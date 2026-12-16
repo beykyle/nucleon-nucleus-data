@@ -76,6 +76,8 @@ def categorize(reason: str) -> str:
     """Bucket an unresolved row's reason, for the allowlist's ``category`` column."""
     if reason.startswith("the supplement marks"):
         return "absent-from-exfor"
+    if reason.startswith("summed, not elastic"):  # inelastic.NOT_ELASTIC_PREFIX
+        return "summed-not-elastic"
     if "not present in the database" in reason or "not present in entry" in reason:
         return "subentry-withdrawn"
     if "not in the x4i3 index" in reason:

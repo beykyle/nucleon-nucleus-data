@@ -63,7 +63,31 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Sc-45",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category B, docs/METHODS.md#inelastic-contamination): EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over the levels it lists: the ground state and 12.4 keV. Evidence: EXFOR 13547002 REACTION: '(21-SC-45(N,SCT)21-SC-45,PAR,DA)'; EXFOR 13547002 COMMON/DATA: 'E-LVL 0 KEV; E-LVL 12.4 KEV'; EXFOR 13547001 CORRECTION: 'Inelastic scattering to 12.4 keV level not resolved from elastic scattering measurements'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "summed_excitation_max_MeV": 0.0124,
+        "inelastic_contamination": {
+            "category": "B",
+            "levels_MeV": [
+                0.0124
+            ],
+            "evidence": [
+                {
+                    "source": "EXFOR 13547002 REACTION",
+                    "quote": "(21-SC-45(N,SCT)21-SC-45,PAR,DA)"
+                },
+                {
+                    "source": "EXFOR 13547002 COMMON/DATA",
+                    "quote": "E-LVL 0 KEV; E-LVL 12.4 KEV"
+                },
+                {
+                    "source": "EXFOR 13547001 CORRECTION",
+                    "quote": "Inelastic scattering to 12.4 keV level not resolved from elastic scattering measurements"
+                }
+            ],
+            "basis": "EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over the levels it lists: the ground state and 12.4 keV"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [45, 21], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 2.62, "target": [45, 21], "projectile": [1, 0], "values": true},
@@ -134,7 +158,31 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Sc-45",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category B, docs/METHODS.md#inelastic-contamination): EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over the levels it lists: the ground state and 12.4 keV. Evidence: EXFOR 13547002 REACTION: '(21-SC-45(N,SCT)21-SC-45,PAR,DA)'; EXFOR 13547002 COMMON/DATA: 'E-LVL 0 KEV; E-LVL 12.4 KEV'; EXFOR 13547001 CORRECTION: 'Inelastic scattering to 12.4 keV level not resolved from elastic scattering measurements'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "summed_excitation_max_MeV": 0.0124,
+        "inelastic_contamination": {
+            "category": "B",
+            "levels_MeV": [
+                0.0124
+            ],
+            "evidence": [
+                {
+                    "source": "EXFOR 13547002 REACTION",
+                    "quote": "(21-SC-45(N,SCT)21-SC-45,PAR,DA)"
+                },
+                {
+                    "source": "EXFOR 13547002 COMMON/DATA",
+                    "quote": "E-LVL 0 KEV; E-LVL 12.4 KEV"
+                },
+                {
+                    "source": "EXFOR 13547001 CORRECTION",
+                    "quote": "Inelastic scattering to 12.4 keV level not resolved from elastic scattering measurements"
+                }
+            ],
+            "basis": "EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over the levels it lists: the ground state and 12.4 keV"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [45, 21], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 2.86, "target": [45, 21], "projectile": [1, 0], "values": true},
@@ -205,7 +253,31 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Sc-45",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category B, docs/METHODS.md#inelastic-contamination): EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over the levels it lists: the ground state and 12.4 keV. Evidence: EXFOR 13547002 REACTION: '(21-SC-45(N,SCT)21-SC-45,PAR,DA)'; EXFOR 13547002 COMMON/DATA: 'E-LVL 0 KEV; E-LVL 12.4 KEV'; EXFOR 13547001 CORRECTION: 'Inelastic scattering to 12.4 keV level not resolved from elastic scattering measurements'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "summed_excitation_max_MeV": 0.0124,
+        "inelastic_contamination": {
+            "category": "B",
+            "levels_MeV": [
+                0.0124
+            ],
+            "evidence": [
+                {
+                    "source": "EXFOR 13547002 REACTION",
+                    "quote": "(21-SC-45(N,SCT)21-SC-45,PAR,DA)"
+                },
+                {
+                    "source": "EXFOR 13547002 COMMON/DATA",
+                    "quote": "E-LVL 0 KEV; E-LVL 12.4 KEV"
+                },
+                {
+                    "source": "EXFOR 13547001 CORRECTION",
+                    "quote": "Inelastic scattering to 12.4 keV level not resolved from elastic scattering measurements"
+                }
+            ],
+            "basis": "EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over the levels it lists: the ground state and 12.4 keV"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [45, 21], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 3.83, "target": [45, 21], "projectile": [1, 0], "values": true},
@@ -512,7 +584,31 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Sc-45",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category B, docs/METHODS.md#inelastic-contamination): EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over the levels it lists: the ground state and 12.4 keV. Evidence: EXFOR 13547003 REACTION: '(21-SC-45(N,SCT)21-SC-45,PAR,DA)'; EXFOR 13547003 COMMON/DATA: 'E-LVL 0 KEV; E-LVL 12.4 KEV'; EXFOR 13547001 CORRECTION: 'Inelastic scattering to 12.4 keV level not resolved from elastic scattering measurements'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "summed_excitation_max_MeV": 0.0124,
+        "inelastic_contamination": {
+            "category": "B",
+            "levels_MeV": [
+                0.0124
+            ],
+            "evidence": [
+                {
+                    "source": "EXFOR 13547003 REACTION",
+                    "quote": "(21-SC-45(N,SCT)21-SC-45,PAR,DA)"
+                },
+                {
+                    "source": "EXFOR 13547003 COMMON/DATA",
+                    "quote": "E-LVL 0 KEV; E-LVL 12.4 KEV"
+                },
+                {
+                    "source": "EXFOR 13547001 CORRECTION",
+                    "quote": "Inelastic scattering to 12.4 keV level not resolved from elastic scattering measurements"
+                }
+            ],
+            "basis": "EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over the levels it lists: the ground state and 12.4 keV"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [45, 21], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 5.0, "target": [45, 21], "projectile": [1, 0], "values": true},
@@ -663,7 +759,31 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Sc-45",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category B, docs/METHODS.md#inelastic-contamination): EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over the levels it lists: the ground state and 12.4 keV. Evidence: EXFOR 13547003 REACTION: '(21-SC-45(N,SCT)21-SC-45,PAR,DA)'; EXFOR 13547003 COMMON/DATA: 'E-LVL 0 KEV; E-LVL 12.4 KEV'; EXFOR 13547001 CORRECTION: 'Inelastic scattering to 12.4 keV level not resolved from elastic scattering measurements'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "summed_excitation_max_MeV": 0.0124,
+        "inelastic_contamination": {
+            "category": "B",
+            "levels_MeV": [
+                0.0124
+            ],
+            "evidence": [
+                {
+                    "source": "EXFOR 13547003 REACTION",
+                    "quote": "(21-SC-45(N,SCT)21-SC-45,PAR,DA)"
+                },
+                {
+                    "source": "EXFOR 13547003 COMMON/DATA",
+                    "quote": "E-LVL 0 KEV; E-LVL 12.4 KEV"
+                },
+                {
+                    "source": "EXFOR 13547001 CORRECTION",
+                    "quote": "Inelastic scattering to 12.4 keV level not resolved from elastic scattering measurements"
+                }
+            ],
+            "basis": "EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over the levels it lists: the ground state and 12.4 keV"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [45, 21], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 5.9, "target": [45, 21], "projectile": [1, 0], "values": true},
@@ -974,7 +1094,31 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Sc-45",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category B, docs/METHODS.md#inelastic-contamination): EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over the levels it lists: the ground state and 12.4 keV. Evidence: EXFOR 13547003 REACTION: '(21-SC-45(N,SCT)21-SC-45,PAR,DA)'; EXFOR 13547003 COMMON/DATA: 'E-LVL 0 KEV; E-LVL 12.4 KEV'; EXFOR 13547001 CORRECTION: 'Inelastic scattering to 12.4 keV level not resolved from elastic scattering measurements'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "summed_excitation_max_MeV": 0.0124,
+        "inelastic_contamination": {
+            "category": "B",
+            "levels_MeV": [
+                0.0124
+            ],
+            "evidence": [
+                {
+                    "source": "EXFOR 13547003 REACTION",
+                    "quote": "(21-SC-45(N,SCT)21-SC-45,PAR,DA)"
+                },
+                {
+                    "source": "EXFOR 13547003 COMMON/DATA",
+                    "quote": "E-LVL 0 KEV; E-LVL 12.4 KEV"
+                },
+                {
+                    "source": "EXFOR 13547001 CORRECTION",
+                    "quote": "Inelastic scattering to 12.4 keV level not resolved from elastic scattering measurements"
+                }
+            ],
+            "basis": "EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over the levels it lists: the ground state and 12.4 keV"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [45, 21], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 6.5, "target": [45, 21], "projectile": [1, 0], "values": true},
@@ -1125,7 +1269,31 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Sc-45",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category B, docs/METHODS.md#inelastic-contamination): EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over the levels it lists: the ground state and 12.4 keV. Evidence: EXFOR 13547003 REACTION: '(21-SC-45(N,SCT)21-SC-45,PAR,DA)'; EXFOR 13547003 COMMON/DATA: 'E-LVL 0 KEV; E-LVL 12.4 KEV'; EXFOR 13547001 CORRECTION: 'Inelastic scattering to 12.4 keV level not resolved from elastic scattering measurements'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "summed_excitation_max_MeV": 0.0124,
+        "inelastic_contamination": {
+            "category": "B",
+            "levels_MeV": [
+                0.0124
+            ],
+            "evidence": [
+                {
+                    "source": "EXFOR 13547003 REACTION",
+                    "quote": "(21-SC-45(N,SCT)21-SC-45,PAR,DA)"
+                },
+                {
+                    "source": "EXFOR 13547003 COMMON/DATA",
+                    "quote": "E-LVL 0 KEV; E-LVL 12.4 KEV"
+                },
+                {
+                    "source": "EXFOR 13547001 CORRECTION",
+                    "quote": "Inelastic scattering to 12.4 keV level not resolved from elastic scattering measurements"
+                }
+            ],
+            "basis": "EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over the levels it lists: the ground state and 12.4 keV"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [45, 21], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 7.14, "target": [45, 21], "projectile": [1, 0], "values": true},
@@ -1276,7 +1444,31 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Sc-45",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category B, docs/METHODS.md#inelastic-contamination): EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over the levels it lists: the ground state and 12.4 keV. Evidence: EXFOR 13547003 REACTION: '(21-SC-45(N,SCT)21-SC-45,PAR,DA)'; EXFOR 13547003 COMMON/DATA: 'E-LVL 0 KEV; E-LVL 12.4 KEV'; EXFOR 13547001 CORRECTION: 'Inelastic scattering to 12.4 keV level not resolved from elastic scattering measurements'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "summed_excitation_max_MeV": 0.0124,
+        "inelastic_contamination": {
+            "category": "B",
+            "levels_MeV": [
+                0.0124
+            ],
+            "evidence": [
+                {
+                    "source": "EXFOR 13547003 REACTION",
+                    "quote": "(21-SC-45(N,SCT)21-SC-45,PAR,DA)"
+                },
+                {
+                    "source": "EXFOR 13547003 COMMON/DATA",
+                    "quote": "E-LVL 0 KEV; E-LVL 12.4 KEV"
+                },
+                {
+                    "source": "EXFOR 13547001 CORRECTION",
+                    "quote": "Inelastic scattering to 12.4 keV level not resolved from elastic scattering measurements"
+                }
+            ],
+            "basis": "EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over the levels it lists: the ground state and 12.4 keV"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [45, 21], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 8.03, "target": [45, 21], "projectile": [1, 0], "values": true},
@@ -1427,7 +1619,31 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Sc-45",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category B, docs/METHODS.md#inelastic-contamination): EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over the levels it lists: the ground state and 12.4 keV. Evidence: EXFOR 13547003 REACTION: '(21-SC-45(N,SCT)21-SC-45,PAR,DA)'; EXFOR 13547003 COMMON/DATA: 'E-LVL 0 KEV; E-LVL 12.4 KEV'; EXFOR 13547001 CORRECTION: 'Inelastic scattering to 12.4 keV level not resolved from elastic scattering measurements'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "summed_excitation_max_MeV": 0.0124,
+        "inelastic_contamination": {
+            "category": "B",
+            "levels_MeV": [
+                0.0124
+            ],
+            "evidence": [
+                {
+                    "source": "EXFOR 13547003 REACTION",
+                    "quote": "(21-SC-45(N,SCT)21-SC-45,PAR,DA)"
+                },
+                {
+                    "source": "EXFOR 13547003 COMMON/DATA",
+                    "quote": "E-LVL 0 KEV; E-LVL 12.4 KEV"
+                },
+                {
+                    "source": "EXFOR 13547001 CORRECTION",
+                    "quote": "Inelastic scattering to 12.4 keV level not resolved from elastic scattering measurements"
+                }
+            ],
+            "basis": "EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over the levels it lists: the ground state and 12.4 keV"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [45, 21], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 9.06, "target": [45, 21], "projectile": [1, 0], "values": true},
@@ -1578,7 +1794,31 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Sc-45",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category B, docs/METHODS.md#inelastic-contamination): EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over the levels it lists: the ground state and 12.4 keV. Evidence: EXFOR 13547003 REACTION: '(21-SC-45(N,SCT)21-SC-45,PAR,DA)'; EXFOR 13547003 COMMON/DATA: 'E-LVL 0 KEV; E-LVL 12.4 KEV'; EXFOR 13547001 CORRECTION: 'Inelastic scattering to 12.4 keV level not resolved from elastic scattering measurements'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "summed_excitation_max_MeV": 0.0124,
+        "inelastic_contamination": {
+            "category": "B",
+            "levels_MeV": [
+                0.0124
+            ],
+            "evidence": [
+                {
+                    "source": "EXFOR 13547003 REACTION",
+                    "quote": "(21-SC-45(N,SCT)21-SC-45,PAR,DA)"
+                },
+                {
+                    "source": "EXFOR 13547003 COMMON/DATA",
+                    "quote": "E-LVL 0 KEV; E-LVL 12.4 KEV"
+                },
+                {
+                    "source": "EXFOR 13547001 CORRECTION",
+                    "quote": "Inelastic scattering to 12.4 keV level not resolved from elastic scattering measurements"
+                }
+            ],
+            "basis": "EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over the levels it lists: the ground state and 12.4 keV"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [45, 21], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 10.0, "target": [45, 21], "projectile": [1, 0], "values": true},

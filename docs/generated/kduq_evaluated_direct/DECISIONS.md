@@ -2,7 +2,7 @@
 
 # kduq_evaluated_direct: decisions
 
-Every data set left out of `kduq_evaluated_direct` (0), every record kept with curation status excluded or lying in a window band (0), and every step after `convert` in its records' chains (921), grouped by reason: 23 reasons. Exclusions first (by stage), then the kept records by status, then the steps by stage and op. What a step does is its `describe()` text (docs/CHAIN.md); the decision table and key of an exclusion are in brackets. Read off `data/` by `scripts/decision_views.py`; `scripts/trace.py` shows one record's chain.
+Every data set left out of `kduq_evaluated_direct` (0), every record kept with curation status excluded or lying in a window band (0), and every step after `convert` in its records' chains (804), grouped by reason: 23 reasons. Exclusions first (by stage), then the kept records by status, then the steps by stage and op. What a step does is its `describe()` text (docs/CHAIN.md); the decision table and key of an exclusion are in brackets. Read off `data/` by `scripts/decision_views.py`; `scripts/trace.py` shows one record's chain.
 
 ## drop (curate): 61
 
@@ -221,49 +221,42 @@ Every data set left out of `kduq_evaluated_direct` (0), every record kept with c
 | proton_reaction | Pb-0 | 1 | 1 |
 | proton_reaction | Sn-0 | 1 | 1 |
 
-## add_model (model): 674
+## add_model (model): 560
 
 > direct (shape) elastic = measured - TALYS compound elastic
 
 | sector | target | data sets | subentries |
 |---|---|---:|---:|
-| neutron_elastic | Ag-0 | 12 | 1 |
-| neutron_elastic | Ag-107 | 5 | 1 |
 | neutron_elastic | Al-27 | 16 | 7 |
 | neutron_elastic | Ar-0 | 1 | 1 |
 | neutron_elastic | Ar-40 | 1 | 1 |
 | neutron_elastic | As-75 | 1 | 1 |
-| neutron_elastic | Au-197 | 1 | 1 |
 | neutron_elastic | Ba-0 | 3 | 3 |
-| neutron_elastic | Bi-209 | 22 | 6 |
+| neutron_elastic | Bi-209 | 21 | 5 |
 | neutron_elastic | Ca-0 | 13 | 6 |
 | neutron_elastic | Ca-40 | 4 | 2 |
-| neutron_elastic | Cd-0 | 13 | 5 |
-| neutron_elastic | Ce-0 | 3 | 3 |
+| neutron_elastic | Cd-0 | 12 | 5 |
+| neutron_elastic | Ce-0 | 2 | 2 |
 | neutron_elastic | Cl-0 | 1 | 1 |
-| neutron_elastic | Co-59 | 16 | 4 |
+| neutron_elastic | Co-59 | 15 | 3 |
 | neutron_elastic | Cr-0 | 18 | 4 |
 | neutron_elastic | Cu-0 | 9 | 3 |
 | neutron_elastic | Cu-63 | 7 | 2 |
-| neutron_elastic | Fe-0 | 5 | 3 |
+| neutron_elastic | Fe-0 | 4 | 2 |
 | neutron_elastic | Fe-54 | 10 | 4 |
 | neutron_elastic | Fe-56 | 13 | 4 |
 | neutron_elastic | Ge-0 | 1 | 1 |
 | neutron_elastic | Hg-0 | 3 | 3 |
-| neutron_elastic | I-127 | 1 | 1 |
 | neutron_elastic | In-0 | 9 | 2 |
 | neutron_elastic | K-0 | 5 | 2 |
 | neutron_elastic | La-0 | 3 | 1 |
 | neutron_elastic | Mg-0 | 7 | 4 |
 | neutron_elastic | Mg-24 | 4 | 4 |
-| neutron_elastic | Mn-55 | 8 | 1 |
 | neutron_elastic | Mo-100 | 18 | 4 |
 | neutron_elastic | Mo-92 | 17 | 3 |
 | neutron_elastic | Mo-94 | 1 | 1 |
 | neutron_elastic | Mo-96 | 17 | 4 |
 | neutron_elastic | Mo-98 | 16 | 2 |
-| neutron_elastic | Nb-93 | 16 | 3 |
-| neutron_elastic | Nd-0 | 1 | 1 |
 | neutron_elastic | Nd-142 | 1 | 1 |
 | neutron_elastic | Nd-144 | 1 | 1 |
 | neutron_elastic | Ni-0 | 10 | 3 |
@@ -271,21 +264,17 @@ Every data set left out of `kduq_evaluated_direct` (0), every record kept with c
 | neutron_elastic | Ni-60 | 10 | 4 |
 | neutron_elastic | P-31 | 8 | 3 |
 | neutron_elastic | Pb-0 | 6 | 4 |
-| neutron_elastic | Pb-206 | 4 | 4 |
+| neutron_elastic | Pb-206 | 2 | 2 |
 | neutron_elastic | Pb-208 | 16 | 7 |
 | neutron_elastic | Pd-0 | 9 | 2 |
-| neutron_elastic | Pr-141 | 8 | 4 |
-| neutron_elastic | Rh-103 | 18 | 3 |
 | neutron_elastic | S-0 | 16 | 5 |
 | neutron_elastic | S-32 | 1 | 1 |
-| neutron_elastic | Sb-0 | 18 | 4 |
-| neutron_elastic | Sc-45 | 10 | 2 |
 | neutron_elastic | Se-0 | 4 | 4 |
 | neutron_elastic | Se-80 | 3 | 2 |
 | neutron_elastic | Si-0 | 18 | 6 |
 | neutron_elastic | Si-28 | 1 | 1 |
 | neutron_elastic | Sm-148 | 3 | 3 |
-| neutron_elastic | Sn-0 | 14 | 5 |
+| neutron_elastic | Sn-0 | 13 | 4 |
 | neutron_elastic | Sn-116 | 4 | 2 |
 | neutron_elastic | Sn-118 | 1 | 1 |
 | neutron_elastic | Sn-120 | 3 | 1 |
@@ -293,9 +282,8 @@ Every data set left out of `kduq_evaluated_direct` (0), every record kept with c
 | neutron_elastic | Sr-0 | 4 | 4 |
 | neutron_elastic | Sr-88 | 1 | 1 |
 | neutron_elastic | Te-0 | 2 | 2 |
-| neutron_elastic | Ti-0 | 10 | 2 |
+| neutron_elastic | Ti-0 | 9 | 1 |
 | neutron_elastic | V-0 | 3 | 1 |
-| neutron_elastic | V-51 | 7 | 1 |
 | neutron_elastic | Y-89 | 18 | 6 |
 | neutron_elastic | Zr-0 | 3 | 1 |
 | neutron_elastic | Zr-90 | 14 | 7 |
@@ -372,7 +360,7 @@ Every data set left out of `kduq_evaluated_direct` (0), every record kept with c
 | proton_reaction | Sn-120 | O0579012 | 65.5-65.5 | add TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py) (± 30 % of it) |
 | proton_reaction | Zr-0 | O0340016 | 98.8-98.8 | add TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py) (± 30 % of it) |
 
-## add_model (model): 9
+## add_model (model): 6
 
 > direct (shape) elastic = measured: the authors already removed compound elastic: EXFOR 10633001 ANALYSIS 'Data corrected for compound elastic contribution.' (Ferrer, Carlson & Rapaport, NP/A 275, 325 (1977); the A <= 60 subentries are coded DI, the direct-interaction part; for A > 60 EXFOR adds 'compound nucleus contribution is less than quoted uncertainty'); TALYS compound elastic is not subtracted again
 
@@ -380,10 +368,7 @@ Every data set left out of `kduq_evaluated_direct` (0), every record kept with c
 |---|---|---|---|---|
 | neutron_elastic | Ca-0 | 10633005 | 11.01 | subtract TALYS-2.26 (commit 7629373) compound elastic; input: default settings plus 'filetotal y', 'outangle y', 'fileelastic y' (± 30 % of it) |
 | neutron_elastic | Co-59 | 10633009 | 11.01 | subtract TALYS-2.26 (commit 7629373) compound elastic; input: default settings plus 'filetotal y', 'outangle y', 'fileelastic y' (± 30 % of it) |
-| neutron_elastic | In-0 | 10633016 | 11.01 | subtract TALYS-2.26 (commit 7629373) compound elastic; input: default settings plus 'filetotal y', 'outangle y', 'fileelastic y' (± 30 % of it) |
 | neutron_elastic | Mg-0 | 10633002 | 11.01 | subtract TALYS-2.26 (commit 7629373) compound elastic; input: default settings plus 'filetotal y', 'outangle y', 'fileelastic y' (± 30 % of it) |
-| neutron_elastic | Mn-55 | 10633007 | 11.01 | subtract TALYS-2.26 (commit 7629373) compound elastic; input: default settings plus 'filetotal y', 'outangle y', 'fileelastic y' (± 30 % of it) |
-| neutron_elastic | Nb-93 | 10633011 | 11.01 | subtract TALYS-2.26 (commit 7629373) compound elastic; input: default settings plus 'filetotal y', 'outangle y', 'fileelastic y' (± 30 % of it) |
 | neutron_elastic | Ni-0 | 10633010 | 11.01 | subtract TALYS-2.26 (commit 7629373) compound elastic; input: default settings plus 'filetotal y', 'outangle y', 'fileelastic y' (± 30 % of it) |
 | neutron_elastic | Pb-206 | 10633020 | 11.01 | subtract TALYS-2.26 (commit 7629373) compound elastic; input: default settings plus 'filetotal y', 'outangle y', 'fileelastic y' (± 30 % of it) |
 | neutron_elastic | S-0 | 10633004 | 11.01 | subtract TALYS-2.26 (commit 7629373) compound elastic; input: default settings plus 'filetotal y', 'outangle y', 'fileelastic y' (± 30 % of it) |

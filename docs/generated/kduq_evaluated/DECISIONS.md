@@ -2,7 +2,7 @@
 
 # kduq_evaluated: decisions
 
-Every data set left out of `kduq_evaluated` (75), every record kept with curation status excluded or lying in a window band (0), and every step after `convert` in its records' chains (157), grouped by reason: 35 reasons. Exclusions first (by stage), then the kept records by status, then the steps by stage and op. What a step does is its `describe()` text (docs/CHAIN.md); the decision table and key of an exclusion are in brackets. Read off `data/` by `scripts/decision_views.py`; `scripts/trace.py` shows one record's chain.
+Every data set left out of `kduq_evaluated` (194), every record kept with curation status excluded or lying in a window band (0), and every step after `convert` in its records' chains (157), grouped by reason: 81 reasons. Exclusions first (by stage), then the kept records by status, then the steps by stage and op. What a step does is its `describe()` text (docs/CHAIN.md); the decision table and key of an exclusion are in brackets. Read off `data/` by `scripts/decision_views.py`; `scripts/trace.py` shows one record's chain.
 
 ## excluded (read): 10
 
@@ -36,7 +36,7 @@ Every data set left out of `kduq_evaluated` (75), every record kept with curatio
 
 ## excluded (read): 5
 
-> subentry not present in entry 13585 for this quantity
+> summed, not elastic: EXFOR codes 13585002 as elastic plus inelastic scattering summed, and no elastic-only subentry of entry 13585 has data at this energy
 
 | sector | target | data set | energy (MeV) | what |
 |---|---|---|---|---|
@@ -164,6 +164,29 @@ Every data set left out of `kduq_evaluated` (75), every record kept with curatio
 | proton_elastic | Ni-60 | O0436002 | 39.6 | exclude the data set |
 | proton_elastic | Zr-90 | O0393007 | 9.7 | exclude the data set |
 
+## excluded (curate): 16
+
+> possible inelastic contamination, category C: coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering (left out of the evaluated corpus; the static corpus keeps it, flagged)
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| neutron_elastic | Bi-209 | 22121014 | 7.82 | exclude the data set (inelastic.DROP_CORPORA C) [C] |
+| neutron_elastic | Cd-0 | 13585003 | 7.5 | exclude the data set (inelastic.DROP_CORPORA C) [C] |
+| neutron_elastic | Co-59 | 11486015 | 13.95 | exclude the data set (inelastic.DROP_CORPORA C) [C] |
+| neutron_elastic | Fe-56 | 11490003 | 24.8 | exclude the data set (inelastic.DROP_CORPORA C) [C] |
+| neutron_elastic | I-127 | 40221029 | 4 | exclude the data set (inelastic.DROP_CORPORA C) [C] |
+| neutron_elastic | Pb-206 | 22121012 | 7.71 | exclude the data set (inelastic.DROP_CORPORA C) [C] |
+| neutron_elastic | Pb-206 | 40288002 | 13.7 | exclude the data set (inelastic.DROP_CORPORA C) [C] |
+| neutron_elastic | Sn-0 | 11490004 | 24 | exclude the data set (inelastic.DROP_CORPORA C) [C] |
+| neutron_elastic | Ti-0 | 11486011 | 13.95 | exclude the data set (inelastic.DROP_CORPORA C) [C] |
+| neutron_elastic | V-51 | 22409002 | 10.07 | exclude the data set (inelastic.DROP_CORPORA C) [C] |
+| neutron_elastic | V-51 | 22409002 | 10.91 | exclude the data set (inelastic.DROP_CORPORA C) [C] |
+| neutron_elastic | V-51 | 22409002 | 11.9 | exclude the data set (inelastic.DROP_CORPORA C) [C] |
+| neutron_elastic | V-51 | 22409002 | 13.03 | exclude the data set (inelastic.DROP_CORPORA C) [C] |
+| neutron_elastic | V-51 | 22409002 | 14.37 | exclude the data set (inelastic.DROP_CORPORA C) [C] |
+| neutron_elastic | V-51 | 22409002 | 7.99 | exclude the data set (inelastic.DROP_CORPORA C) [C] |
+| neutron_elastic | V-51 | 22409002 | 9.01 | exclude the data set (inelastic.DROP_CORPORA C) [C] |
+
 ## excluded (curate): 15
 
 > dropped in reader-error cleaning: no author statement of the per-point uncertainty was found (paper unavailable or silent), so the data would rest on the EXFOR reader (digitisation) error alone
@@ -186,6 +209,106 @@ Every data set left out of `kduq_evaluated` (75), every record kept with curatio
 | proton_elastic | Zr-90 | O0370002 | 18.8 | exclude the data set (decisions.DROP_FLAGGED O0370002) [O0370002] |
 | proton_elastic | Zr-90 | O0372013 | 14.71 | exclude the data set (decisions.DROP_FLAGGED O0372013) [O0372013] |
 
+## excluded (curate): 12
+
+> possible inelastic contamination, category A: EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over every level up to 30 keV; the ground state was not separated from the levels below it (30.77 keV) (left out of the evaluated corpus; the static corpus keeps it, flagged)
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| neutron_elastic | Nb-93 | 12797003 | 2.55 | exclude the data set (inelastic.DROP_CORPORA A) [A] |
+| neutron_elastic | Nb-93 | 12797003 | 2.85 | exclude the data set (inelastic.DROP_CORPORA A) [A] |
+| neutron_elastic | Nb-93 | 12937002 | 4.5 | exclude the data set (inelastic.DROP_CORPORA A) [A] |
+| neutron_elastic | Nb-93 | 12937002 | 5 | exclude the data set (inelastic.DROP_CORPORA A) [A] |
+| neutron_elastic | Nb-93 | 12937002 | 5.5 | exclude the data set (inelastic.DROP_CORPORA A) [A] |
+| neutron_elastic | Nb-93 | 12937002 | 5.9 | exclude the data set (inelastic.DROP_CORPORA A) [A] |
+| neutron_elastic | Nb-93 | 12937002 | 6.5 | exclude the data set (inelastic.DROP_CORPORA A) [A] |
+| neutron_elastic | Nb-93 | 12937002 | 7.14 | exclude the data set (inelastic.DROP_CORPORA A) [A] |
+| neutron_elastic | Nb-93 | 12937002 | 7.5 | exclude the data set (inelastic.DROP_CORPORA A) [A] |
+| neutron_elastic | Nb-93 | 12937002 | 8.03 | exclude the data set (inelastic.DROP_CORPORA A) [A] |
+| neutron_elastic | Nb-93 | 12937002 | 8.4 | exclude the data set (inelastic.DROP_CORPORA A) [A] |
+| neutron_elastic | Nb-93 | 12937002 | 9.06 | exclude the data set (inelastic.DROP_CORPORA A) [A] |
+
+## excluded (curate): 12
+
+> possible inelastic contamination, category A: EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over every level up to 450 keV; the ground state was not separated from the levels below it (88.034, 93.125, 125.59, 132.762, 311.378, 324.81, 415.193, 420, 423.15 keV) (left out of the evaluated corpus; the static corpus keeps it, flagged)
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| neutron_elastic | Ag-0 | 13638002 | 4.51 | exclude the data set (inelastic.DROP_CORPORA A) [A] |
+| neutron_elastic | Ag-0 | 13638002 | 5.01 | exclude the data set (inelastic.DROP_CORPORA A) [A] |
+| neutron_elastic | Ag-0 | 13638002 | 5.51 | exclude the data set (inelastic.DROP_CORPORA A) [A] |
+| neutron_elastic | Ag-0 | 13638002 | 5.91 | exclude the data set (inelastic.DROP_CORPORA A) [A] |
+| neutron_elastic | Ag-0 | 13638002 | 6.51 | exclude the data set (inelastic.DROP_CORPORA A) [A] |
+| neutron_elastic | Ag-0 | 13638002 | 7.14 | exclude the data set (inelastic.DROP_CORPORA A) [A] |
+| neutron_elastic | Ag-0 | 13638002 | 7.51 | exclude the data set (inelastic.DROP_CORPORA A) [A] |
+| neutron_elastic | Ag-0 | 13638002 | 8.03 | exclude the data set (inelastic.DROP_CORPORA A) [A] |
+| neutron_elastic | Ag-0 | 13638002 | 8.41 | exclude the data set (inelastic.DROP_CORPORA A) [A] |
+| neutron_elastic | Ag-0 | 13638002 | 9.06 | exclude the data set (inelastic.DROP_CORPORA A) [A] |
+| neutron_elastic | Ag-0 | 13638002 | 9.51 | exclude the data set (inelastic.DROP_CORPORA A) [A] |
+| neutron_elastic | Ag-0 | 13638002 | 9.99 | exclude the data set (inelastic.DROP_CORPORA A) [A] |
+
+## excluded (curate): 12
+
+> possible inelastic contamination, category B: EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over the levels it lists: the ground state and 39.8, 93 keV (left out of the evaluated corpus; the static corpus keeps it, flagged)
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| neutron_elastic | Rh-103 | 13589002 | 4.505 | exclude the data set (inelastic.DROP_CORPORA B) [B] |
+| neutron_elastic | Rh-103 | 13589002 | 5.005 | exclude the data set (inelastic.DROP_CORPORA B) [B] |
+| neutron_elastic | Rh-103 | 13589002 | 5.505 | exclude the data set (inelastic.DROP_CORPORA B) [B] |
+| neutron_elastic | Rh-103 | 13589002 | 5.905 | exclude the data set (inelastic.DROP_CORPORA B) [B] |
+| neutron_elastic | Rh-103 | 13589002 | 6.505 | exclude the data set (inelastic.DROP_CORPORA B) [B] |
+| neutron_elastic | Rh-103 | 13589002 | 7.14 | exclude the data set (inelastic.DROP_CORPORA B) [B] |
+| neutron_elastic | Rh-103 | 13589002 | 7.505 | exclude the data set (inelastic.DROP_CORPORA B) [B] |
+| neutron_elastic | Rh-103 | 13589002 | 8.03 | exclude the data set (inelastic.DROP_CORPORA B) [B] |
+| neutron_elastic | Rh-103 | 13589002 | 8.405 | exclude the data set (inelastic.DROP_CORPORA B) [B] |
+| neutron_elastic | Rh-103 | 13589002 | 9.06 | exclude the data set (inelastic.DROP_CORPORA B) [B] |
+| neutron_elastic | Rh-103 | 13589002 | 9.505 | exclude the data set (inelastic.DROP_CORPORA B) [B] |
+| neutron_elastic | Rh-103 | 13589002 | 9.995 | exclude the data set (inelastic.DROP_CORPORA B) [B] |
+
+## excluded (curate): 10
+
+> possible inelastic contamination, category B: EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over the levels it lists: the ground state and 12.4 keV (left out of the evaluated corpus; the static corpus keeps it, flagged)
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| neutron_elastic | Sc-45 | 13547002 | 2.62 | exclude the data set (inelastic.DROP_CORPORA B) [B] |
+| neutron_elastic | Sc-45 | 13547002 | 2.86 | exclude the data set (inelastic.DROP_CORPORA B) [B] |
+| neutron_elastic | Sc-45 | 13547002 | 3.83 | exclude the data set (inelastic.DROP_CORPORA B) [B] |
+| neutron_elastic | Sc-45 | 13547003 | 10 | exclude the data set (inelastic.DROP_CORPORA B) [B] |
+| neutron_elastic | Sc-45 | 13547003 | 5 | exclude the data set (inelastic.DROP_CORPORA B) [B] |
+| neutron_elastic | Sc-45 | 13547003 | 5.9 | exclude the data set (inelastic.DROP_CORPORA B) [B] |
+| neutron_elastic | Sc-45 | 13547003 | 6.5 | exclude the data set (inelastic.DROP_CORPORA B) [B] |
+| neutron_elastic | Sc-45 | 13547003 | 7.14 | exclude the data set (inelastic.DROP_CORPORA B) [B] |
+| neutron_elastic | Sc-45 | 13547003 | 8.03 | exclude the data set (inelastic.DROP_CORPORA B) [B] |
+| neutron_elastic | Sc-45 | 13547003 | 9.06 | exclude the data set (inelastic.DROP_CORPORA B) [B] |
+
+## excluded (curate): 6
+
+> possible inelastic contamination, category A: EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over every level up to 160 keV; the ground state was not separated from the levels below it (37.13, 160.33 keV) (left out of the evaluated corpus; the static corpus keeps it, flagged)
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| neutron_elastic | Sb-123 | 12805003 | 1.55 | exclude the data set (inelastic.DROP_CORPORA A) [A] |
+| neutron_elastic | Sb-123 | 12805003 | 2.05 | exclude the data set (inelastic.DROP_CORPORA A) [A] |
+| neutron_elastic | Sb-123 | 12805003 | 2.55 | exclude the data set (inelastic.DROP_CORPORA A) [A] |
+| neutron_elastic | Sb-123 | 12805004 | 3 | exclude the data set (inelastic.DROP_CORPORA A) [A] |
+| neutron_elastic | Sb-123 | 12805004 | 3.4 | exclude the data set (inelastic.DROP_CORPORA A) [A] |
+| neutron_elastic | Sb-123 | 12805004 | 4 | exclude the data set (inelastic.DROP_CORPORA A) [A] |
+
+## excluded (curate): 6
+
+> possible inelastic contamination, category A: EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over every level up to 93 keV; the ground state was not separated from the levels below it (39.753, 93.036 keV) (left out of the evaluated corpus; the static corpus keeps it, flagged)
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| neutron_elastic | Rh-103 | 12796003 | 1.5 | exclude the data set (inelastic.DROP_CORPORA A) [A] |
+| neutron_elastic | Rh-103 | 12796003 | 1.8 | exclude the data set (inelastic.DROP_CORPORA A) [A] |
+| neutron_elastic | Rh-103 | 12796003 | 2.3 | exclude the data set (inelastic.DROP_CORPORA A) [A] |
+| neutron_elastic | Rh-103 | 12796003 | 2.8 | exclude the data set (inelastic.DROP_CORPORA A) [A] |
+| neutron_elastic | Rh-103 | 12796004 | 3.25 | exclude the data set (inelastic.DROP_CORPORA A) [A] |
+| neutron_elastic | Rh-103 | 12796004 | 3.75 | exclude the data set (inelastic.DROP_CORPORA A) [A] |
+
 ## excluded (curate): 5
 
 > not in the static kduq corpus (the evaluated copy holds only its records)
@@ -197,6 +320,324 @@ Every data set left out of `kduq_evaluated` (75), every record kept with curatio
 | proton_ay | Ni-58 | O0091015 | 20.4 | exclude the data set |
 | proton_ay | Ni-60 | O0091019 | 20.4 | exclude the data set |
 | proton_elastic | Ni-58 | O0300003 | 100.4 | exclude the data set |
+
+## excluded (curate): 5
+
+> possible inelastic contamination, category B: EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over the levels it lists: the ground state and 30.77 keV (left out of the evaluated corpus; the static corpus keeps it, flagged)
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| neutron_elastic | Nb-93 | 10633011 | 11.01 | exclude the data set (inelastic.DROP_CORPORA B) [B] |
+| neutron_elastic | Nb-93 | 12995002 | 11.928 | exclude the data set (inelastic.DROP_CORPORA B) [B] |
+| neutron_elastic | Nb-93 | 12995002 | 13.915 | exclude the data set (inelastic.DROP_CORPORA B) [B] |
+| neutron_elastic | Nb-93 | 12995002 | 16.91 | exclude the data set (inelastic.DROP_CORPORA B) [B] |
+| neutron_elastic | Nb-93 | 12995002 | 9.941 | exclude the data set (inelastic.DROP_CORPORA B) [B] |
+
+## excluded (curate): 2
+
+> possible inelastic contamination, category D: coded as elastic scattering with no excitation column, at 4 MeV, on a target 100 % of whose nuclei have a first excited state below 150 keV; fast-neutron time-of-flight measurements resolve outgoing energies to about 100 keV or worse at these energies, so scattering to that state is very likely in the data (left out of the evaluated corpus; the static corpus keeps it, flagged)
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| neutron_elastic | Ag-107 | 10876003 | 4 | exclude the data set (inelastic.DROP_CORPORA D) [D] |
+| neutron_elastic | Mn-55 | 20019082 | 4 | exclude the data set (inelastic.DROP_CORPORA D) [D] |
+
+## excluded (curate): 2
+
+> possible inelastic contamination, category D: coded as elastic scattering with no excitation column, at 8.05 MeV, on a target 100 % of whose nuclei have a first excited state below 150 keV; fast-neutron time-of-flight measurements resolve outgoing energies to about 100 keV or worse at these energies, so scattering to that state is very likely in the data (left out of the evaluated corpus; the static corpus keeps it, flagged)
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| neutron_elastic | Au-197 | 20162024 | 8.05 | exclude the data set (inelastic.DROP_CORPORA D) [D] |
+| neutron_elastic | Mn-55 | 20019082 | 8.05 | exclude the data set (inelastic.DROP_CORPORA D) [D] |
+
+## excluded (curate): 1
+
+> possible inelastic contamination, category A: EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over every level up to 250 keV; the ground state was not separated from any state below it (RIPL-3 tabulates none) (left out of the evaluated corpus; the static corpus keeps it, flagged)
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| neutron_elastic | Ce-0 | 21110007 | 0.98 | exclude the data set (inelastic.DROP_CORPORA A) [A] |
+
+## excluded (curate): 1
+
+> possible inelastic contamination, category A: EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over every level up to 250 keV; the ground state was not separated from the levels below it (67.167, 72.486, 130.21 keV) (left out of the evaluated corpus; the static corpus keeps it, flagged)
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| neutron_elastic | Nd-0 | 21110009 | 0.98 | exclude the data set (inelastic.DROP_CORPORA A) [A] |
+
+## excluded (curate): 1
+
+> possible inelastic contamination, category A: EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over every level up to 800 keV; the ground state was not separated from the levels below it (145.443 keV) (left out of the evaluated corpus; the static corpus keeps it, flagged)
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| neutron_elastic | Pr-141 | 12054005 | 8 | exclude the data set (inelastic.DROP_CORPORA A) [A] |
+
+## excluded (curate): 1
+
+> possible inelastic contamination, category B: EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over the levels it lists: the ground state and 125.949 keV (left out of the evaluated corpus; the static corpus keeps it, flagged)
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| neutron_elastic | Mn-55 | 10633007 | 11.01 | exclude the data set (inelastic.DROP_CORPORA B) [B] |
+
+## excluded (curate): 1
+
+> possible inelastic contamination, category B: EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over the levels it lists: the ground state and 336.244 keV (left out of the evaluated corpus; the static corpus keeps it, flagged)
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| neutron_elastic | In-0 | 10633016 | 11.01 | exclude the data set (inelastic.DROP_CORPORA B) [B] |
+
+## excluded (curate): 1
+
+> possible inelastic contamination, category D: coded as elastic scattering with no excitation column, at 1.2 MeV, on a target 100 % of whose nuclei have a first excited state below 150 keV; fast-neutron time-of-flight measurements resolve outgoing energies to about 100 keV or worse at these energies, so scattering to that state is very likely in the data (left out of the evaluated corpus; the static corpus keeps it, flagged)
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| neutron_elastic | Pr-141 | 21292003 | 1.2 | exclude the data set (inelastic.DROP_CORPORA D) [D] |
+
+## excluded (curate): 1
+
+> possible inelastic contamination, category D: coded as elastic scattering with no excitation column, at 1.5 MeV, on a target 100 % of whose nuclei have a first excited state below 150 keV; fast-neutron time-of-flight measurements resolve outgoing energies to about 100 keV or worse at these energies, so scattering to that state is very likely in the data (left out of the evaluated corpus; the static corpus keeps it, flagged)
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| neutron_elastic | Pr-141 | 20337008 | 1.5 | exclude the data set (inelastic.DROP_CORPORA D) [D] |
+
+## excluded (curate): 1
+
+> possible inelastic contamination, category D: coded as elastic scattering with no excitation column, at 1.6 MeV, on a target 100 % of whose nuclei have a first excited state below 150 keV; fast-neutron time-of-flight measurements resolve outgoing energies to about 100 keV or worse at these energies, so scattering to that state is very likely in the data (left out of the evaluated corpus; the static corpus keeps it, flagged)
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| neutron_elastic | Ag-107 | 10876003 | 1.6 | exclude the data set (inelastic.DROP_CORPORA D) [D] |
+
+## excluded (curate): 1
+
+> possible inelastic contamination, category D: coded as elastic scattering with no excitation column, at 13.915 MeV, on a target 100 % of whose nuclei have a first excited state below 150 keV; fast-neutron time-of-flight measurements resolve outgoing energies to about 100 keV or worse at these energies, so scattering to that state is very likely in the data (left out of the evaluated corpus; the static corpus keeps it, flagged)
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| neutron_ay | Nb-93 | 12995003 | 13.915 | exclude the data set (inelastic.DROP_CORPORA D) [D] |
+
+## excluded (curate): 1
+
+> possible inelastic contamination, category D: coded as elastic scattering with no excitation column, at 14 MeV, on a target 57 % of whose nuclei have a first excited state below 150 keV; fast-neutron time-of-flight measurements resolve outgoing energies to about 100 keV or worse at these energies, so scattering to that state is very likely in the data (left out of the evaluated corpus; the static corpus keeps it, flagged)
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| neutron_elastic | Sb-123 | 11806004 | 14 | exclude the data set (inelastic.DROP_CORPORA D) [D] |
+
+## excluded (curate): 1
+
+> possible inelastic contamination, category D: coded as elastic scattering with no excitation column, at 2.03 MeV, on a target 100 % of whose nuclei have a first excited state below 150 keV; fast-neutron time-of-flight measurements resolve outgoing energies to about 100 keV or worse at these energies, so scattering to that state is very likely in the data (left out of the evaluated corpus; the static corpus keeps it, flagged)
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| neutron_elastic | Pr-141 | 20337008 | 2.03 | exclude the data set (inelastic.DROP_CORPORA D) [D] |
+
+## excluded (curate): 1
+
+> possible inelastic contamination, category D: coded as elastic scattering with no excitation column, at 2.2 MeV, on a target 100 % of whose nuclei have a first excited state below 150 keV; fast-neutron time-of-flight measurements resolve outgoing energies to about 100 keV or worse at these energies, so scattering to that state is very likely in the data (left out of the evaluated corpus; the static corpus keeps it, flagged)
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| neutron_elastic | Ag-107 | 10876003 | 2.2 | exclude the data set (inelastic.DROP_CORPORA D) [D] |
+
+## excluded (curate): 1
+
+> possible inelastic contamination, category D: coded as elastic scattering with no excitation column, at 2.47 MeV, on a target 100 % of whose nuclei have a first excited state below 150 keV; fast-neutron time-of-flight measurements resolve outgoing energies to about 100 keV or worse at these energies, so scattering to that state is very likely in the data (left out of the evaluated corpus; the static corpus keeps it, flagged)
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| neutron_elastic | Mn-55 | 20019082 | 2.47 | exclude the data set (inelastic.DROP_CORPORA D) [D] |
+
+## excluded (curate): 1
+
+> possible inelastic contamination, category D: coded as elastic scattering with no excitation column, at 2.545 MeV, on a target 100 % of whose nuclei have a first excited state below 150 keV; fast-neutron time-of-flight measurements resolve outgoing energies to about 100 keV or worse at these energies, so scattering to that state is very likely in the data (left out of the evaluated corpus; the static corpus keeps it, flagged)
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| neutron_elastic | Pr-141 | 20337008 | 2.545 | exclude the data set (inelastic.DROP_CORPORA D) [D] |
+
+## excluded (curate): 1
+
+> possible inelastic contamination, category D: coded as elastic scattering with no excitation column, at 2.8 MeV, on a target 100 % of whose nuclei have a first excited state below 150 keV; fast-neutron time-of-flight measurements resolve outgoing energies to about 100 keV or worse at these energies, so scattering to that state is very likely in the data (left out of the evaluated corpus; the static corpus keeps it, flagged)
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| neutron_elastic | Ag-107 | 10876003 | 2.8 | exclude the data set (inelastic.DROP_CORPORA D) [D] |
+
+## excluded (curate): 1
+
+> possible inelastic contamination, category D: coded as elastic scattering with no excitation column, at 3 MeV, on a target 100 % of whose nuclei have a first excited state below 150 keV; fast-neutron time-of-flight measurements resolve outgoing energies to about 100 keV or worse at these energies, so scattering to that state is very likely in the data (left out of the evaluated corpus; the static corpus keeps it, flagged)
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| neutron_elastic | Mn-55 | 20019082 | 3 | exclude the data set (inelastic.DROP_CORPORA D) [D] |
+
+## excluded (curate): 1
+
+> possible inelastic contamination, category D: coded as elastic scattering with no excitation column, at 3.07 MeV, on a target 100 % of whose nuclei have a first excited state below 150 keV; fast-neutron time-of-flight measurements resolve outgoing energies to about 100 keV or worse at these energies, so scattering to that state is very likely in the data (left out of the evaluated corpus; the static corpus keeps it, flagged)
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| neutron_elastic | Pr-141 | 20337008 | 3.07 | exclude the data set (inelastic.DROP_CORPORA D) [D] |
+
+## excluded (curate): 1
+
+> possible inelastic contamination, category D: coded as elastic scattering with no excitation column, at 3.2 MeV, on a target 100 % of whose nuclei have a first excited state below 150 keV; fast-neutron time-of-flight measurements resolve outgoing energies to about 100 keV or worse at these energies, so scattering to that state is very likely in the data (left out of the evaluated corpus; the static corpus keeps it, flagged)
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| neutron_elastic | Pr-141 | 11511031 | 3.2 | exclude the data set (inelastic.DROP_CORPORA D) [D] |
+
+## excluded (curate): 1
+
+> possible inelastic contamination, category D: coded as elastic scattering with no excitation column, at 3.4 MeV, on a target 100 % of whose nuclei have a first excited state below 150 keV; fast-neutron time-of-flight measurements resolve outgoing energies to about 100 keV or worse at these energies, so scattering to that state is very likely in the data (left out of the evaluated corpus; the static corpus keeps it, flagged)
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| neutron_elastic | Ag-107 | 10876003 | 3.4 | exclude the data set (inelastic.DROP_CORPORA D) [D] |
+
+## excluded (curate): 1
+
+> possible inelastic contamination, category D: coded as elastic scattering with no excitation column, at 3.49 MeV, on a target 100 % of whose nuclei have a first excited state below 150 keV; fast-neutron time-of-flight measurements resolve outgoing energies to about 100 keV or worse at these energies, so scattering to that state is very likely in the data (left out of the evaluated corpus; the static corpus keeps it, flagged)
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| neutron_elastic | Mn-55 | 20019082 | 3.49 | exclude the data set (inelastic.DROP_CORPORA D) [D] |
+
+## excluded (curate): 1
+
+> possible inelastic contamination, category D: coded as elastic scattering with no excitation column, at 3.578 MeV, on a target 100 % of whose nuclei have a first excited state below 150 keV; fast-neutron time-of-flight measurements resolve outgoing energies to about 100 keV or worse at these energies, so scattering to that state is very likely in the data (left out of the evaluated corpus; the static corpus keeps it, flagged)
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| neutron_elastic | Pr-141 | 20337008 | 3.578 | exclude the data set (inelastic.DROP_CORPORA D) [D] |
+
+## excluded (curate): 1
+
+> possible inelastic contamination, category D: coded as elastic scattering with no excitation column, at 4.5 MeV, on a target 57 % of whose nuclei have a first excited state below 150 keV; fast-neutron time-of-flight measurements resolve outgoing energies to about 100 keV or worse at these energies, so scattering to that state is very likely in the data (left out of the evaluated corpus; the static corpus keeps it, flagged)
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| neutron_elastic | Sb-123 | 13802002 | 4.5 | exclude the data set (inelastic.DROP_CORPORA D) [D] |
+
+## excluded (curate): 1
+
+> possible inelastic contamination, category D: coded as elastic scattering with no excitation column, at 4.56 MeV, on a target 100 % of whose nuclei have a first excited state below 150 keV; fast-neutron time-of-flight measurements resolve outgoing energies to about 100 keV or worse at these energies, so scattering to that state is very likely in the data (left out of the evaluated corpus; the static corpus keeps it, flagged)
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| neutron_elastic | Mn-55 | 20019082 | 4.56 | exclude the data set (inelastic.DROP_CORPORA D) [D] |
+
+## excluded (curate): 1
+
+> possible inelastic contamination, category D: coded as elastic scattering with no excitation column, at 5.5 MeV, on a target 57 % of whose nuclei have a first excited state below 150 keV; fast-neutron time-of-flight measurements resolve outgoing energies to about 100 keV or worse at these energies, so scattering to that state is very likely in the data (left out of the evaluated corpus; the static corpus keeps it, flagged)
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| neutron_elastic | Sb-123 | 13802002 | 5.5 | exclude the data set (inelastic.DROP_CORPORA D) [D] |
+
+## excluded (curate): 1
+
+> possible inelastic contamination, category D: coded as elastic scattering with no excitation column, at 5.9 MeV, on a target 57 % of whose nuclei have a first excited state below 150 keV; fast-neutron time-of-flight measurements resolve outgoing energies to about 100 keV or worse at these energies, so scattering to that state is very likely in the data (left out of the evaluated corpus; the static corpus keeps it, flagged)
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| neutron_elastic | Sb-123 | 13802002 | 5.9 | exclude the data set (inelastic.DROP_CORPORA D) [D] |
+
+## excluded (curate): 1
+
+> possible inelastic contamination, category D: coded as elastic scattering with no excitation column, at 6.09 MeV, on a target 100 % of whose nuclei have a first excited state below 150 keV; fast-neutron time-of-flight measurements resolve outgoing energies to about 100 keV or worse at these energies, so scattering to that state is very likely in the data (left out of the evaluated corpus; the static corpus keeps it, flagged)
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| neutron_elastic | Mn-55 | 20019082 | 6.09 | exclude the data set (inelastic.DROP_CORPORA D) [D] |
+
+## excluded (curate): 1
+
+> possible inelastic contamination, category D: coded as elastic scattering with no excitation column, at 6.5 MeV, on a target 57 % of whose nuclei have a first excited state below 150 keV; fast-neutron time-of-flight measurements resolve outgoing energies to about 100 keV or worse at these energies, so scattering to that state is very likely in the data (left out of the evaluated corpus; the static corpus keeps it, flagged)
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| neutron_elastic | Sb-123 | 13802002 | 6.5 | exclude the data set (inelastic.DROP_CORPORA D) [D] |
+
+## excluded (curate): 1
+
+> possible inelastic contamination, category D: coded as elastic scattering with no excitation column, at 7.05 MeV, on a target 100 % of whose nuclei have a first excited state below 150 keV; fast-neutron time-of-flight measurements resolve outgoing energies to about 100 keV or worse at these energies, so scattering to that state is very likely in the data (left out of the evaluated corpus; the static corpus keeps it, flagged)
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| neutron_elastic | Mn-55 | 20019082 | 7.05 | exclude the data set (inelastic.DROP_CORPORA D) [D] |
+
+## excluded (curate): 1
+
+> possible inelastic contamination, category D: coded as elastic scattering with no excitation column, at 7.14 MeV, on a target 57 % of whose nuclei have a first excited state below 150 keV; fast-neutron time-of-flight measurements resolve outgoing energies to about 100 keV or worse at these energies, so scattering to that state is very likely in the data (left out of the evaluated corpus; the static corpus keeps it, flagged)
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| neutron_elastic | Sb-123 | 13802002 | 7.14 | exclude the data set (inelastic.DROP_CORPORA D) [D] |
+
+## excluded (curate): 1
+
+> possible inelastic contamination, category D: coded as elastic scattering with no excitation column, at 7.55 MeV, on a target 57 % of whose nuclei have a first excited state below 150 keV; fast-neutron time-of-flight measurements resolve outgoing energies to about 100 keV or worse at these energies, so scattering to that state is very likely in the data (left out of the evaluated corpus; the static corpus keeps it, flagged)
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| neutron_elastic | Sb-123 | 13802002 | 7.55 | exclude the data set (inelastic.DROP_CORPORA D) [D] |
+
+## excluded (curate): 1
+
+> possible inelastic contamination, category D: coded as elastic scattering with no excitation column, at 8.08 MeV, on a target 57 % of whose nuclei have a first excited state below 150 keV; fast-neutron time-of-flight measurements resolve outgoing energies to about 100 keV or worse at these energies, so scattering to that state is very likely in the data (left out of the evaluated corpus; the static corpus keeps it, flagged)
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| neutron_elastic | Sb-123 | 13802002 | 8.08 | exclude the data set (inelastic.DROP_CORPORA D) [D] |
+
+## excluded (curate): 1
+
+> possible inelastic contamination, category D: coded as elastic scattering with no excitation column, at 8.41 MeV, on a target 57 % of whose nuclei have a first excited state below 150 keV; fast-neutron time-of-flight measurements resolve outgoing energies to about 100 keV or worse at these energies, so scattering to that state is very likely in the data (left out of the evaluated corpus; the static corpus keeps it, flagged)
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| neutron_elastic | Sb-123 | 13802002 | 8.41 | exclude the data set (inelastic.DROP_CORPORA D) [D] |
+
+## excluded (curate): 1
+
+> possible inelastic contamination, category D: coded as elastic scattering with no excitation column, at 9.06 MeV, on a target 57 % of whose nuclei have a first excited state below 150 keV; fast-neutron time-of-flight measurements resolve outgoing energies to about 100 keV or worse at these energies, so scattering to that state is very likely in the data (left out of the evaluated corpus; the static corpus keeps it, flagged)
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| neutron_elastic | Sb-123 | 13802002 | 9.06 | exclude the data set (inelastic.DROP_CORPORA D) [D] |
+
+## excluded (curate): 1
+
+> possible inelastic contamination, category D: coded as elastic scattering with no excitation column, at 9.5 MeV, on a target 57 % of whose nuclei have a first excited state below 150 keV; fast-neutron time-of-flight measurements resolve outgoing energies to about 100 keV or worse at these energies, so scattering to that state is very likely in the data (left out of the evaluated corpus; the static corpus keeps it, flagged)
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| neutron_elastic | Sb-123 | 13802002 | 9.5 | exclude the data set (inelastic.DROP_CORPORA D) [D] |
+
+## excluded (curate): 1
+
+> possible inelastic contamination, category D: coded as elastic scattering with no excitation column, at 9.941 MeV, on a target 100 % of whose nuclei have a first excited state below 150 keV; fast-neutron time-of-flight measurements resolve outgoing energies to about 100 keV or worse at these energies, so scattering to that state is very likely in the data (left out of the evaluated corpus; the static corpus keeps it, flagged)
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| neutron_ay | Nb-93 | 12995003 | 9.941 | exclude the data set (inelastic.DROP_CORPORA D) [D] |
+
+## excluded (curate): 1
+
+> possible inelastic contamination, category D: coded as elastic scattering with no excitation column, at 9.99 MeV, on a target 57 % of whose nuclei have a first excited state below 150 keV; fast-neutron time-of-flight measurements resolve outgoing energies to about 100 keV or worse at these energies, so scattering to that state is very likely in the data (left out of the evaluated corpus; the static corpus keeps it, flagged)
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| neutron_elastic | Sb-123 | 13802002 | 9.99 | exclude the data set (inelastic.DROP_CORPORA D) [D] |
 
 ## drop (curate): 61
 

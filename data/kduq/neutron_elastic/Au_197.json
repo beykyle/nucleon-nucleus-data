@@ -82,9 +82,27 @@
         "projectile": "neutron",
         "target": "Au-197",
         "notes": [
+            "possible inelastic contamination (category D, docs/METHODS.md#inelastic-contamination): coded as elastic scattering with no excitation column, at 8.05 MeV, on a target 100 % of whose nuclei have a first excited state below 150 keV; fast-neutron time-of-flight measurements resolve outgoing energies to about 100 keV or worse at these energies, so scattering to that state is very likely in the data. Evidence: EXFOR 20162024 REACTION: '(79-AU-197(N,EL)79-AU-197,,DA)'; RIPL-3 levels (TALYS structure database; spec/low_lying_levels.csv): '197Au 77.4 keV 1/2+'; the supplement counts it as elastic, and it is kept on that basis",
             "EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES)"
         ],
         "value_frame_unresolved": "value frame unresolved, taken as CM: EXFOR codes the values DATA (lab) but the angles CM: taken as CM (inconsistent coding; kinematics.AMBIGUOUS_DATA_WITH_CM_ANGLES); check (evidence/frame_verdicts.tsv): low confidence, As 20162006 (20/20 invert to round lab). [EXFOR text]",
+        "inelastic_contamination": {
+            "category": "D",
+            "levels_MeV": [
+                0.077351
+            ],
+            "evidence": [
+                {
+                    "source": "EXFOR 20162024 REACTION",
+                    "quote": "(79-AU-197(N,EL)79-AU-197,,DA)"
+                },
+                {
+                    "source": "RIPL-3 levels (TALYS structure database; spec/low_lying_levels.csv)",
+                    "quote": "197Au 77.4 keV 1/2+"
+                }
+            ],
+            "basis": "coded as elastic scattering with no excitation column, at 8.05 MeV, on a target 100 % of whose nuclei have a first excited state below 150 keV; fast-neutron time-of-flight measurements resolve outgoing energies to about 100 keV or worse at these energies, so scattering to that state is very likely in the data"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [197, 79], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}

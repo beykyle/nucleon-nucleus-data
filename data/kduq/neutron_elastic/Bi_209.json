@@ -1871,7 +1871,26 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Bi-209",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category C, docs/METHODS.md#inelastic-contamination): coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering. Evidence: EXFOR 22121001 COMMENT: 'the experiment could not exclude excitation to low-lying levels due to poor energy resolution of 0.8 MeV'; EXFOR 22121001 DETECTOR: 'The resolution of the neutron detectors is about 800 keV.'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "C",
+            "levels_MeV": [
+                0.896
+            ],
+            "evidence": [
+                {
+                    "source": "EXFOR 22121001 COMMENT",
+                    "quote": "the experiment could not exclude excitation to low-lying levels due to poor energy resolution of 0.8 MeV"
+                },
+                {
+                    "source": "EXFOR 22121001 DETECTOR",
+                    "quote": "The resolution of the neutron detectors is about 800 keV."
+                }
+            ],
+            "basis": "coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [209, 83], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}

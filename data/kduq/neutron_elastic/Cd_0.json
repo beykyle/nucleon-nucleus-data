@@ -506,7 +506,7 @@
         "projectile": "neutron",
         "target": "Cd-0",
         "notes": [
-            "the supplement tabulates subentry 13585002 for this data set, which is no longer in EXFOR; taken from 13585003 in the same entry at the same scattering energy"
+            "the supplement tabulates 13585002 for this energy; EXFOR codes 13585002 as ((48-CD-0(N,EL)48-CD-0,,DA)+(48-CD-0(N,INL)48-CD-0,PAR,DA)) with E-LVL 0.650 MeV, elastic and inelastic scattering to the first excited state summed, so the elastic-only 13585003 (STATUS DEP,13585002) is used: taken from 13585003 in the same entry at the same scattering energy"
         ],
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 48], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
@@ -657,7 +657,7 @@
         "projectile": "neutron",
         "target": "Cd-0",
         "notes": [
-            "the supplement tabulates subentry 13585002 for this data set, which is no longer in EXFOR; taken from 13585003 in the same entry at the same scattering energy"
+            "the supplement tabulates 13585002 for this energy; EXFOR codes 13585002 as ((48-CD-0(N,EL)48-CD-0,,DA)+(48-CD-0(N,INL)48-CD-0,PAR,DA)) with E-LVL 0.650 MeV, elastic and inelastic scattering to the first excited state summed, so the elastic-only 13585003 (STATUS DEP,13585002) is used: taken from 13585003 in the same entry at the same scattering energy"
         ],
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 48], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
@@ -808,7 +808,7 @@
         "projectile": "neutron",
         "target": "Cd-0",
         "notes": [
-            "the supplement tabulates subentry 13585002 for this data set, which is no longer in EXFOR; taken from 13585003 in the same entry at the same scattering energy"
+            "the supplement tabulates 13585002 for this energy; EXFOR codes 13585002 as ((48-CD-0(N,EL)48-CD-0,,DA)+(48-CD-0(N,INL)48-CD-0,PAR,DA)) with E-LVL 0.650 MeV, elastic and inelastic scattering to the first excited state summed, so the elastic-only 13585003 (STATUS DEP,13585002) is used: taken from 13585003 in the same entry at the same scattering energy"
         ],
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 48], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
@@ -959,7 +959,7 @@
         "projectile": "neutron",
         "target": "Cd-0",
         "notes": [
-            "the supplement tabulates subentry 13585002 for this data set, which is no longer in EXFOR; taken from 13585003 in the same entry at the same scattering energy"
+            "the supplement tabulates 13585002 for this energy; EXFOR codes 13585002 as ((48-CD-0(N,EL)48-CD-0,,DA)+(48-CD-0(N,INL)48-CD-0,PAR,DA)) with E-LVL 0.650 MeV, elastic and inelastic scattering to the first excited state summed, so the elastic-only 13585003 (STATUS DEP,13585002) is used: taken from 13585003 in the same entry at the same scattering energy"
         ],
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 48], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
@@ -1110,7 +1110,7 @@
         "projectile": "neutron",
         "target": "Cd-0",
         "notes": [
-            "the supplement tabulates subentry 13585002 for this data set, which is no longer in EXFOR; taken from 13585003 in the same entry at the same scattering energy"
+            "the supplement tabulates 13585002 for this energy; EXFOR codes 13585002 as ((48-CD-0(N,EL)48-CD-0,,DA)+(48-CD-0(N,INL)48-CD-0,PAR,DA)) with E-LVL 0.650 MeV, elastic and inelastic scattering to the first excited state summed, so the elastic-only 13585003 (STATUS DEP,13585002) is used: taken from 13585003 in the same entry at the same scattering energy"
         ],
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 48], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
@@ -1365,7 +1365,22 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Cd-0",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category C, docs/METHODS.md#inelastic-contamination): coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering. Evidence: Pruitt et al., PRC 107, 014602 (2023), supplemental material B, KDUQ comment on natCd: 'The data set at 7.5 MeV from NP/A 568 221 (1994) is actually the sum of elastic scattering and inelastic scattering to the first excited state (this state is low-lying and could not be resolved from the ground state in the scattering experiment). This quantity was described as \"pseudo-elastic\"'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "C",
+            "levels_MeV": [
+                0.65
+            ],
+            "evidence": [
+                {
+                    "source": "Pruitt et al., PRC 107, 014602 (2023), supplemental material B, KDUQ comment on natCd",
+                    "quote": "The data set at 7.5 MeV from NP/A 568 221 (1994) is actually the sum of elastic scattering and inelastic scattering to the first excited state (this state is low-lying and could not be resolved from the ground state in the scattering experiment). This quantity was described as \"pseudo-elastic\""
+                }
+            ],
+            "basis": "coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 48], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 7.5, "target": [0, 48], "projectile": [1, 0], "values": true},
@@ -1500,7 +1515,7 @@
         "projectile": "neutron",
         "target": "Cd-0",
         "notes": [
-            "the supplement tabulates subentry 13585002 for this data set, which is no longer in EXFOR; taken from 13585003 in the same entry at the same scattering energy"
+            "the supplement tabulates 13585002 for this energy; EXFOR codes 13585002 as ((48-CD-0(N,EL)48-CD-0,,DA)+(48-CD-0(N,INL)48-CD-0,PAR,DA)) with E-LVL 0.650 MeV, elastic and inelastic scattering to the first excited state summed, so the elastic-only 13585003 (STATUS DEP,13585002) is used: taken from 13585003 in the same entry at the same scattering energy"
         ],
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 48], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},

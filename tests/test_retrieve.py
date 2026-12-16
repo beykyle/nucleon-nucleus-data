@@ -174,8 +174,9 @@ class TestScatteringCode:
         assert bounds["12797003"] == pytest.approx(0.030)
         assert max(bounds.values()) == pytest.approx(0.800)
 
-        # A resolved ground state is not a bound, and must not be flagged as one.
-        assert retrieve.summed_scattering_bound("13965", "13965002") is None
+        # 181Ta: EXFOR lists E-LVL 0 and 6.2 keV in COMMON, the ground state summed with the 6.24 keV level the
+        # experiment could not separate (category B); a single level column is resolved (tests/test_inelastic.py).
+        assert retrieve.summed_scattering_bound("13965", "13965002") == pytest.approx(0.0062)
 
 
 class TestPointerDataSets:

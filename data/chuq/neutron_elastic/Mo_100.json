@@ -131,7 +131,9 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Mo-100",
-        "notes": [],
+        "notes": [
+            "inelastic scattering the experiment could not resolve was subtracted by the authors (with a model or other data), so the elastic values depend on that subtraction: EXFOR 10867001 METHOD: 'Where inelastic peaks could not Be resolved from elastic peaks theoretical calculations of inelastic contribution was subtracted.'"
+        ],
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [100, 42], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
@@ -375,7 +377,9 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Mo-100",
-        "notes": [],
+        "notes": [
+            "inelastic scattering the experiment could not resolve was subtracted by the authors (with a model or other data), so the elastic values depend on that subtraction: EXFOR 10867001 METHOD: 'Where inelastic peaks could not Be resolved from elastic peaks theoretical calculations of inelastic contribution was subtracted.'"
+        ],
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [100, 42], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
@@ -521,7 +525,9 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Mo-100",
-        "notes": [],
+        "notes": [
+            "inelastic scattering the experiment could not resolve was subtracted by the authors (with a model or other data), so the elastic values depend on that subtraction: EXFOR 10867001 METHOD: 'Where inelastic peaks could not Be resolved from elastic peaks theoretical calculations of inelastic contribution was subtracted.'"
+        ],
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [100, 42], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}

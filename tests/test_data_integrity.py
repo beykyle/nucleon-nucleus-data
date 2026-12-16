@@ -201,7 +201,7 @@ class TestCoverage:
                 for record in load(path):
                     produced.add(record["EXFORAccessionNumber"])
                     for note in record["notes"]:
-                        if "no longer in EXFOR" in note:
+                        if "in the same entry at the same scattering energy" in note:
                             substituted.update(
                                 w for w in note.replace(",", " ").split() if len(w) == 8
                             )

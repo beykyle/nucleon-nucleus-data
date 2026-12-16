@@ -1,62 +1,6 @@
 [
     {
         "type": "ECS",
-        "energy": 0.98,
-        "energy_err": 0.05,
-        "energy_units": "MeV",
-        "EXFORAccessionNumber": "21110007",
-        "source": "W.B.Gilboy, J.H.Towle, Nuclear Physics 42, 86 (1963);  Data taken from the EXFOR database, file EXFOR 21110001 dated 1963, retrieved from the IAEA Nuclear Data Services website.",
-        "x_units": "CM-degrees",
-        "y_units": "b/sr",
-        "data": {
-            "x": [
-                30.205102713122756,
-                45.28909300232309,
-                60.35464492061769,
-                75.39522533978571,
-                90.4068034524187,
-                105.39666498837799,
-                120.35790885376063,
-                136.7858879357085
-            ],
-            "y": [
-                1.559,
-                1.022,
-                0.6096,
-                0.3356,
-                0.19,
-                0.1486,
-                0.1904,
-                0.3446
-            ],
-            "y_err": [
-                0.016,
-                0.01,
-                0.006,
-                0.003,
-                0.003,
-                0.002,
-                0.003,
-                0.004
-            ],
-            "systematic_normalization_error": 0.05
-        },
-        "corpus": "kduq_evaluated",
-        "sector": "neutron_elastic",
-        "projectile": "neutron",
-        "target": "Ce-0",
-        "notes": [
-            "EXFOR records this as scattering (SCT) summed over excitations up to 250 keV rather than as resolved elastic scattering; the supplement counts it as elastic, and it is kept on that basis",
-            "derived from the kduq corpus"
-        ],
-        "summed_excitation_max_MeV": 0.25,
-        "chain": [
-            {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 58], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
-            {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
-        ]
-    },
-    {
-        "type": "ECS",
         "energy": 3.2,
         "energy_err": 0.05,
         "energy_units": "MeV",

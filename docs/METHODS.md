@@ -114,16 +114,56 @@ Not a step: a record field (`summed_excitation_max_MeV`) and a note. Code: `retr
 `elm_curate._flag_summed_scattering`, `serialize.to_record`.
 
 EXFOR compiles some measurements under the scattering code `SCT`, "Total scattering (elastic + inelastic)", and states
-separately which residual excitation the data cover. Where it resolves the excitation to a level and gives the ground
-state, the data are elastic. Where it gives only an upper bound (an `E-LVL-MAX`, `E-EXC-MAX` or `E-EXC-MX-A` column),
-the data are summed over the ground state and every level below the bound, which the experiment could not separate:
-quasi-elastic, not elastic. In the published corpora twelve of the twenty-two `SCT` subentries in elastic sectors are
-of this kind, with bounds from 30 keV (93Nb, just under its 30.8 keV isomer) to 800 keV.
+separately which residual excitation the data cover. Where it gives one level per row (a single `E-LVL`, `E-EXC` or
+`LVL-NUMB` column) and the row is the ground state, the data are elastic: exfor_tools' excitation filter selects them.
+Otherwise the data are the ground state summed with excited states the experiment could not separate, quasi-elastic
+rather than elastic, in two ways: an upper bound on the excitation (`E-LVL-MAX`, `E-EXC-MAX`, `E-EXC-MX-A`; bounds
+from 30 keV, 93Nb's 30.8 keV level, to 800 keV), or the levels summed listed in repeated level columns (`E-LVL` 0 and
+12.4 keV for 45Sc, `LVL-NUMB` 0 and 1 for 93Nb). x4i3 keeps the repeated columns; until 12-16 any level column was
+read as resolved, and the second kind went unflagged.
 
-The supplements count them as elastic, and so do the corpora here: dropping them would depart from the corpora being
-reproduced. Each such record carries `summed_excitation_max_MeV` (the bound, the largest if several) and a note. The
-tabulated corpora flag them during retrieval, the ELM family when the record is built. A consumer fitting an optical
-potential can filter on the field.
+The supplements count them as elastic, and so do the static corpora here: dropping them would depart from the corpora
+being reproduced. Each such record carries `summed_excitation_max_MeV` (the bound, or the highest level listed) and
+an `inelastic_contamination` flag of category A or B (below). The tabulated corpora flag them during retrieval, the
+ELM family when the record is built.
+
+## Inelastic contamination
+
+Not a step: a record field (`inelastic_contamination`) and a note; in `kduq_evaluated` a drop. Code:
+`nn_corpora.inelastic`, `retrieve.contamination`; level energies and abundances `spec/levels.csv`
+(`scripts/build_level_table.py`, from the RIPL-3 levels of the TALYS structure database).
+
+An optical potential describes scattering on the ground state. Data that may include scattering to low-lying excited
+states are flagged with a category, the levels involved, a basis and the evidence (the EXFOR text quoted verbatim, each
+quote checked against the EXFOR database when the record is built; Kyle 12-16):
+
+- **A**: `SCT` with an upper bound on the excitation (above): the ground state and every level below the bound.
+- **B**: `SCT` with the levels summed listed (above).
+- **C**: coded elastic (`EL`), but the EXFOR text, or the supplement, says the data include or may include inelastic
+  scattering: "The elastic cross sections include the inelastic scattering on the 0.320 MeV level" (51V, 22409002),
+  "Some inelastic contribution probable" (11486), "Possible inclusion of inelastic scattering below Ex ~1. MeV"
+  (127I, 40221029), the resolution of 0.8 MeV of 22121, and the 7.5 MeV natCd set the supplement calls
+  "pseudo-elastic" (`inelastic.CATEGORY_C`, from a reading of every BIB sentence on inelastic scattering, resolution,
+  levels or admixtures of the tabulated corpora's elastic subentries up to 20 MeV).
+- **D**: coded `(N,EL)` with no excitation column, at 20 MeV or below, on a target half or more of whose nuclei have a
+  first excited state below 150 keV (93Nb 30.8 keV, 103Rh 39.8 keV, 55Mn 126 keV, natSb, ...). Fast-neutron
+  time-of-flight measurements resolve outgoing energies to about 100 keV or worse, so scattering to that state is very
+  likely in the data, though the EXFOR text does not say so.
+
+Data whose unresolved inelastic part the authors subtracted with a model or other data (10867, 22962, 32673;
+`inelastic.INELASTIC_SUBTRACTED`) are not flagged; a note quotes the subtraction.
+
+The static corpora (`kduq`, `chuq`, `test`, the ELM family) keep every flagged record: they reproduce the published
+corpora. `kduq_evaluated` leaves categories A-D out (register `inelastic.DROP_CORPORA`, in `excluded.json`), and
+`kduq_evaluated_direct`, built from it, with them; a later refinement may restore records whose inelastic part a TALYS
+estimate shows to be small. The flag is not applied to proton data (magnetic spectrometers resolve tens of keV).
+
+The supplement tabulates natCd from 13585002, which EXFOR codes as
+`((48-CD-0(N,EL)48-CD-0,,DA)+(48-CD-0(N,INL)48-CD-0,PAR,DA))` with `E-LVL` 0.650 MeV, elastic and inelastic scattering
+to the first excited state summed. x4i3 1.2.6 does not build coupled data sets with different quantities, so the
+subentry does not parse; the elastic-only 13585003 of the same entry (STATUS `DEP,13585002`) is read instead at the
+energies it has (5.0-8.08 MeV, a substitution note on each record), and the rows at 4.5, 8.41, 9.06, 9.5 and 9.99 MeV,
+which only the summed set has, are left out (`summed-not-elastic`). Its 7.5 MeV set is category C.
 
 ## Uncertainty columns
 

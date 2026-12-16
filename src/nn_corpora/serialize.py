@@ -18,7 +18,11 @@ These fields are added, because the ELM corpus format cannot express them:
     present only on the quasi-elastic records: EXFOR writes these as scattering (SCT)
     summed below an upper bound on the residual's excitation rather than as resolved
     elastic scattering, and this is that bound. The supplement counts them as elastic;
-    the field is here so a consumer can decide whether to.
+    the field is here so a consumer can decide whether to. Also set (since 12-16) when EXFOR lists the levels
+    summed in repeated level columns; then it is the highest of them.
+``inelastic_contamination``
+    present only on records that may sum inelastic scattering (``nn_corpora.inelastic``): ``category`` A-D,
+    ``levels_MeV``, ``basis`` and ``evidence`` (source, verbatim quote). The same text is in ``notes``.
 """
 
 from __future__ import annotations
@@ -141,6 +145,9 @@ def to_record(
     bound = getattr(measurement, "summed_excitation_max_mev", None)
     if bound is not None:
         payload["summed_excitation_max_MeV"] = bound
+    contamination = getattr(measurement, "inelastic_contamination", None)
+    if contamination is not None:  # nn_corpora.inelastic: may sum inelastic scattering (category A-D, evidence)
+        payload["inelastic_contamination"] = contamination
     # the chain of steps that made the points
     payload["chain"] = Chain(list(getattr(measurement, "chain", None) or [])).to_json()
 

@@ -93,7 +93,26 @@
         "sector": "neutron_ay",
         "projectile": "neutron",
         "target": "Nb-93",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category D, docs/METHODS.md#inelastic-contamination): coded as elastic scattering with no excitation column, at 9.941 MeV, on a target 100 % of whose nuclei have a first excited state below 150 keV; fast-neutron time-of-flight measurements resolve outgoing energies to about 100 keV or worse at these energies, so scattering to that state is very likely in the data. Evidence: EXFOR 12995003 REACTION: '(41-NB-93(N,EL)41-NB-93,,POL/DA,,ANA)'; RIPL-3 levels (TALYS structure database; spec/low_lying_levels.csv): '93Nb 30.8 keV 1/2-'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "D",
+            "levels_MeV": [
+                0.03077
+            ],
+            "evidence": [
+                {
+                    "source": "EXFOR 12995003 REACTION",
+                    "quote": "(41-NB-93(N,EL)41-NB-93,,POL/DA,,ANA)"
+                },
+                {
+                    "source": "RIPL-3 levels (TALYS structure database; spec/low_lying_levels.csv)",
+                    "quote": "93Nb 30.8 keV 1/2-"
+                }
+            ],
+            "basis": "coded as elastic scattering with no excitation column, at 9.941 MeV, on a target 100 % of whose nuclei have a first excited state below 150 keV; fast-neutron time-of-flight measurements resolve outgoing energies to about 100 keV or worse at these energies, so scattering to that state is very likely in the data"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [93, 41], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
@@ -190,7 +209,26 @@
         "sector": "neutron_ay",
         "projectile": "neutron",
         "target": "Nb-93",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category D, docs/METHODS.md#inelastic-contamination): coded as elastic scattering with no excitation column, at 13.915 MeV, on a target 100 % of whose nuclei have a first excited state below 150 keV; fast-neutron time-of-flight measurements resolve outgoing energies to about 100 keV or worse at these energies, so scattering to that state is very likely in the data. Evidence: EXFOR 12995003 REACTION: '(41-NB-93(N,EL)41-NB-93,,POL/DA,,ANA)'; RIPL-3 levels (TALYS structure database; spec/low_lying_levels.csv): '93Nb 30.8 keV 1/2-'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "D",
+            "levels_MeV": [
+                0.03077
+            ],
+            "evidence": [
+                {
+                    "source": "EXFOR 12995003 REACTION",
+                    "quote": "(41-NB-93(N,EL)41-NB-93,,POL/DA,,ANA)"
+                },
+                {
+                    "source": "RIPL-3 levels (TALYS structure database; spec/low_lying_levels.csv)",
+                    "quote": "93Nb 30.8 keV 1/2-"
+                }
+            ],
+            "basis": "coded as elastic scattering with no excitation column, at 13.915 MeV, on a target 100 % of whose nuclei have a first excited state below 150 keV; fast-neutron time-of-flight measurements resolve outgoing energies to about 100 keV or worse at these energies, so scattering to that state is very likely in the data"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "Ay", "reaction": {"target": [93, 41], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}

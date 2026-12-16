@@ -36,7 +36,7 @@ Every data set left out of `kduq` (60), every record kept with curation status e
 
 ## excluded (read): 5
 
-> subentry not present in entry 13585 for this quantity
+> summed, not elastic: EXFOR codes 13585002 as elastic plus inelastic scattering summed, and no elastic-only subentry of entry 13585 has data at this energy
 
 | sector | target | data set | energy (MeV) | what |
 |---|---|---|---|---|

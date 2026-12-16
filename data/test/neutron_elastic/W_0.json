@@ -179,7 +179,9 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "W-0",
-        "notes": [],
+        "notes": [
+            "inelastic scattering the experiment could not resolve was subtracted by the authors (with a model or other data), so the elastic values depend on that subtraction: EXFOR 22962001 ANALYSIS: 'The elastic scattering could not be separated from inelastic scattering on low-lying levels of all tungsten isotopes.'; EXFOR 22962002 COMMENT: 'The inelastic cross sections of these nine levels were taken from the ENDF/B-VI evaluation.'"
+        ],
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 74], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
@@ -365,7 +367,9 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "W-0",
-        "notes": [],
+        "notes": [
+            "inelastic scattering the experiment could not resolve was subtracted by the authors (with a model or other data), so the elastic values depend on that subtraction: EXFOR 22962001 ANALYSIS: 'The elastic scattering could not be separated from inelastic scattering on low-lying levels of all tungsten isotopes.'; EXFOR 22962002 COMMENT: 'The inelastic cross sections of these nine levels were taken from the ENDF/B-VI evaluation.'"
+        ],
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 74], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
@@ -551,7 +555,9 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "W-0",
-        "notes": [],
+        "notes": [
+            "inelastic scattering the experiment could not resolve was subtracted by the authors (with a model or other data), so the elastic values depend on that subtraction: EXFOR 22962001 ANALYSIS: 'The elastic scattering could not be separated from inelastic scattering on low-lying levels of all tungsten isotopes.'; EXFOR 22962002 COMMENT: 'The inelastic cross sections of these nine levels were taken from the ENDF/B-VI evaluation.'"
+        ],
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 74], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
@@ -737,7 +743,9 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "W-0",
-        "notes": [],
+        "notes": [
+            "inelastic scattering the experiment could not resolve was subtracted by the authors (with a model or other data), so the elastic values depend on that subtraction: EXFOR 22962001 ANALYSIS: 'The elastic scattering could not be separated from inelastic scattering on low-lying levels of all tungsten isotopes.'; EXFOR 22962002 COMMENT: 'The inelastic cross sections of these nine levels were taken from the ENDF/B-VI evaluation.'"
+        ],
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 74], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
@@ -923,7 +931,9 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "W-0",
-        "notes": [],
+        "notes": [
+            "inelastic scattering the experiment could not resolve was subtracted by the authors (with a model or other data), so the elastic values depend on that subtraction: EXFOR 22962001 ANALYSIS: 'The elastic scattering could not be separated from inelastic scattering on low-lying levels of all tungsten isotopes.'; EXFOR 22962002 COMMENT: 'The inelastic cross sections of these nine levels were taken from the ENDF/B-VI evaluation.'"
+        ],
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 74], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
@@ -1109,7 +1119,9 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "W-0",
-        "notes": [],
+        "notes": [
+            "inelastic scattering the experiment could not resolve was subtracted by the authors (with a model or other data), so the elastic values depend on that subtraction: EXFOR 22962001 ANALYSIS: 'The elastic scattering could not be separated from inelastic scattering on low-lying levels of all tungsten isotopes.'; EXFOR 22962002 COMMENT: 'The inelastic cross sections of these nine levels were taken from the ENDF/B-VI evaluation.'"
+        ],
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 74], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
@@ -1295,7 +1307,9 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "W-0",
-        "notes": [],
+        "notes": [
+            "inelastic scattering the experiment could not resolve was subtracted by the authors (with a model or other data), so the elastic values depend on that subtraction: EXFOR 22962001 ANALYSIS: 'The elastic scattering could not be separated from inelastic scattering on low-lying levels of all tungsten isotopes.'; EXFOR 22962002 COMMENT: 'The inelastic cross sections of these nine levels were taken from the ENDF/B-VI evaluation.'"
+        ],
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 74], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
@@ -1481,7 +1495,9 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "W-0",
-        "notes": [],
+        "notes": [
+            "inelastic scattering the experiment could not resolve was subtracted by the authors (with a model or other data), so the elastic values depend on that subtraction: EXFOR 22962001 ANALYSIS: 'The elastic scattering could not be separated from inelastic scattering on low-lying levels of all tungsten isotopes.'; EXFOR 22962002 COMMENT: 'The inelastic cross sections of these nine levels were taken from the ENDF/B-VI evaluation.'"
+        ],
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 74], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}

@@ -45,11 +45,11 @@ kduq,neutron_elastic,27Al,7.62,22532002,uncertainty-unresolved,uncertainty unres
 kduq,neutron_elastic,59Co,23.0,12962004,x4i3-parse-failure,parse failed: Error while parsing 12962004: Attempted to extract error column POL-BM-ERR with incompatible unitsno-dim for data column DATA-CM with units barns/ster
 kduq,neutron_elastic,93Nb,20.0,13532002,x4i3-parse-failure,retrieval failed: dXS/dA: AttributeError: 'NoneType' object has no attribute 'total_len'
 kduq,neutron_elastic,96Mo,11.0,10867003,dropped-in-cleaning,one or more data points carry no uncertainty
-kduq,neutron_elastic,natCd,4.5,13585002,subentry-withdrawn,subentry not present in entry 13585 for this quantity
-kduq,neutron_elastic,natCd,8.41,13585002,subentry-withdrawn,subentry not present in entry 13585 for this quantity
-kduq,neutron_elastic,natCd,9.06,13585002,subentry-withdrawn,subentry not present in entry 13585 for this quantity
-kduq,neutron_elastic,natCd,9.5,13585002,subentry-withdrawn,subentry not present in entry 13585 for this quantity
-kduq,neutron_elastic,natCd,9.99,13585002,subentry-withdrawn,subentry not present in entry 13585 for this quantity
+kduq,neutron_elastic,natCd,4.5,13585002,summed-not-elastic,"summed, not elastic: EXFOR codes 13585002 as elastic plus inelastic scattering summed, and no elastic-only subentry of entry 13585 has data at this energy"
+kduq,neutron_elastic,natCd,8.41,13585002,summed-not-elastic,"summed, not elastic: EXFOR codes 13585002 as elastic plus inelastic scattering summed, and no elastic-only subentry of entry 13585 has data at this energy"
+kduq,neutron_elastic,natCd,9.06,13585002,summed-not-elastic,"summed, not elastic: EXFOR codes 13585002 as elastic plus inelastic scattering summed, and no elastic-only subentry of entry 13585 has data at this energy"
+kduq,neutron_elastic,natCd,9.5,13585002,summed-not-elastic,"summed, not elastic: EXFOR codes 13585002 as elastic plus inelastic scattering summed, and no elastic-only subentry of entry 13585 has data at this energy"
+kduq,neutron_elastic,natCd,9.99,13585002,summed-not-elastic,"summed, not elastic: EXFOR codes 13585002 as elastic plus inelastic scattering summed, and no elastic-only subentry of entry 13585 has data at this energy"
 kduq,neutron_elastic,natCe,5.0,11877006,dropped-in-cleaning,one or more data points carry no uncertainty
 kduq,neutron_elastic,natCu,155.0,,absent-from-exfor,the supplement marks this row as absent from EXFOR
 kduq,neutron_elastic,natHg,16.1,21664014,x4i3-parse-failure,parse failed: Error while parsing 21664014: Attempted to extract error column POL-BM-ERR with incompatible unitsno-dim for data column DATA with units barns/ster

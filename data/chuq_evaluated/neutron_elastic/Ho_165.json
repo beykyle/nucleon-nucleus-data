@@ -128,11 +128,31 @@
         "projectile": "neutron",
         "target": "Ho-165",
         "notes": [
-            "EXFOR records this as scattering (SCT) summed over excitations up to 360 keV rather than as resolved elastic scattering; the supplement counts it as elastic, and it is kept on that basis",
+            "possible inelastic contamination (category A, docs/METHODS.md#inelastic-contamination): EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over every level up to 360 keV; the ground state was not separated from the levels below it (94.7, 209.804, 344.9, 361.675 keV). Evidence: EXFOR 10633018 REACTION: '(67-HO-165(N,SCT)67-HO-165,PAR,DA)'; EXFOR 10633018 COMMON/DATA: 'E-EXC-MX-A 360 KEV'; the supplement counts it as elastic, and it is kept on that basis",
             "the supplement tabulates this data set under 165Hg; EXFOR now assigns it to A=165, Z=67, which is used here",
             "derived from the chuq corpus"
         ],
         "summed_excitation_max_MeV": 0.36,
+        "inelastic_contamination": {
+            "category": "A",
+            "levels_MeV": [
+                0.0947,
+                0.209804,
+                0.3449,
+                0.361675
+            ],
+            "evidence": [
+                {
+                    "source": "EXFOR 10633018 REACTION",
+                    "quote": "(67-HO-165(N,SCT)67-HO-165,PAR,DA)"
+                },
+                {
+                    "source": "EXFOR 10633018 COMMON/DATA",
+                    "quote": "E-EXC-MX-A 360 KEV"
+                }
+            ],
+            "basis": "EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over every level up to 360 keV; the ground state was not separated from the levels below it (94.7, 209.804, 344.9, 361.675 keV)"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [165, 67], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR1", "DATA-ERR2"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0, "errors": {"rule": "columns", "reader": [], "author": ["DATA-ERR1"], "norm": ["DATA-ERR2"], "source": "EXFOR DATA-ERR1", "reason": "DATA-ERR1 relative uncertainties; DATA-ERR2 normalization error"}}}
         ]

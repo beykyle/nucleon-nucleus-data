@@ -48,7 +48,20 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Gd-0",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category C, docs/METHODS.md#inelastic-contamination): coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering. Evidence: EXFOR 13894002 CORRECTION: 'Not corrected for inclusion of low-lying levels of gadolinium isotopes above 900 kev incident neutron energy.'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "C",
+            "levels_MeV": null,
+            "evidence": [
+                {
+                    "source": "EXFOR 13894002 CORRECTION",
+                    "quote": "Not corrected for inclusion of low-lying levels of gadolinium isotopes above 900 kev incident neutron energy."
+                }
+            ],
+            "basis": "coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 64], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 0.334, "target": [0, 64], "projectile": [1, 0], "values": true},
@@ -107,7 +120,20 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Gd-0",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category C, docs/METHODS.md#inelastic-contamination): coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering. Evidence: EXFOR 13894002 CORRECTION: 'Not corrected for inclusion of low-lying levels of gadolinium isotopes above 900 kev incident neutron energy.'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "C",
+            "levels_MeV": null,
+            "evidence": [
+                {
+                    "source": "EXFOR 13894002 CORRECTION",
+                    "quote": "Not corrected for inclusion of low-lying levels of gadolinium isotopes above 900 kev incident neutron energy."
+                }
+            ],
+            "basis": "coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 64], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 0.456, "target": [0, 64], "projectile": [1, 0], "values": true},
@@ -166,7 +192,20 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Gd-0",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category C, docs/METHODS.md#inelastic-contamination): coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering. Evidence: EXFOR 13894002 CORRECTION: 'Not corrected for inclusion of low-lying levels of gadolinium isotopes above 900 kev incident neutron energy.'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "C",
+            "levels_MeV": null,
+            "evidence": [
+                {
+                    "source": "EXFOR 13894002 CORRECTION",
+                    "quote": "Not corrected for inclusion of low-lying levels of gadolinium isotopes above 900 kev incident neutron energy."
+                }
+            ],
+            "basis": "coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 64], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 0.55, "target": [0, 64], "projectile": [1, 0], "values": true},
@@ -225,7 +264,20 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Gd-0",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category C, docs/METHODS.md#inelastic-contamination): coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering. Evidence: EXFOR 13894002 CORRECTION: 'Not corrected for inclusion of low-lying levels of gadolinium isotopes above 900 kev incident neutron energy.'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "C",
+            "levels_MeV": null,
+            "evidence": [
+                {
+                    "source": "EXFOR 13894002 CORRECTION",
+                    "quote": "Not corrected for inclusion of low-lying levels of gadolinium isotopes above 900 kev incident neutron energy."
+                }
+            ],
+            "basis": "coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 64], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 0.649, "target": [0, 64], "projectile": [1, 0], "values": true},
@@ -284,7 +336,20 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Gd-0",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category C, docs/METHODS.md#inelastic-contamination): coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering. Evidence: EXFOR 13894002 CORRECTION: 'Not corrected for inclusion of low-lying levels of gadolinium isotopes above 900 kev incident neutron energy.'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "C",
+            "levels_MeV": null,
+            "evidence": [
+                {
+                    "source": "EXFOR 13894002 CORRECTION",
+                    "quote": "Not corrected for inclusion of low-lying levels of gadolinium isotopes above 900 kev incident neutron energy."
+                }
+            ],
+            "basis": "coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 64], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 0.785, "target": [0, 64], "projectile": [1, 0], "values": true},
@@ -343,7 +408,20 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Gd-0",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category C, docs/METHODS.md#inelastic-contamination): coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering. Evidence: EXFOR 13894002 CORRECTION: 'Not corrected for inclusion of low-lying levels of gadolinium isotopes above 900 kev incident neutron energy.'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "C",
+            "levels_MeV": null,
+            "evidence": [
+                {
+                    "source": "EXFOR 13894002 CORRECTION",
+                    "quote": "Not corrected for inclusion of low-lying levels of gadolinium isotopes above 900 kev incident neutron energy."
+                }
+            ],
+            "basis": "coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 64], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 0.919, "target": [0, 64], "projectile": [1, 0], "values": true},
@@ -411,7 +489,20 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Gd-0",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category C, docs/METHODS.md#inelastic-contamination): coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering. Evidence: EXFOR 13894002 CORRECTION: 'Not corrected for inclusion of low-lying levels of gadolinium isotopes above 900 kev incident neutron energy.'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "C",
+            "levels_MeV": null,
+            "evidence": [
+                {
+                    "source": "EXFOR 13894002 CORRECTION",
+                    "quote": "Not corrected for inclusion of low-lying levels of gadolinium isotopes above 900 kev incident neutron energy."
+                }
+            ],
+            "basis": "coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 64], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 1.08, "target": [0, 64], "projectile": [1, 0], "values": true},
@@ -479,7 +570,20 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Gd-0",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category C, docs/METHODS.md#inelastic-contamination): coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering. Evidence: EXFOR 13894002 CORRECTION: 'Not corrected for inclusion of low-lying levels of gadolinium isotopes above 900 kev incident neutron energy.'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "C",
+            "levels_MeV": null,
+            "evidence": [
+                {
+                    "source": "EXFOR 13894002 CORRECTION",
+                    "quote": "Not corrected for inclusion of low-lying levels of gadolinium isotopes above 900 kev incident neutron energy."
+                }
+            ],
+            "basis": "coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 64], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 1.264, "target": [0, 64], "projectile": [1, 0], "values": true},
@@ -547,7 +651,20 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Gd-0",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category C, docs/METHODS.md#inelastic-contamination): coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering. Evidence: EXFOR 13894002 CORRECTION: 'Not corrected for inclusion of low-lying levels of gadolinium isotopes above 900 kev incident neutron energy.'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "C",
+            "levels_MeV": null,
+            "evidence": [
+                {
+                    "source": "EXFOR 13894002 CORRECTION",
+                    "quote": "Not corrected for inclusion of low-lying levels of gadolinium isotopes above 900 kev incident neutron energy."
+                }
+            ],
+            "basis": "coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 64], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 1.432, "target": [0, 64], "projectile": [1, 0], "values": true},
@@ -696,7 +813,20 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Gd-0",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category C, docs/METHODS.md#inelastic-contamination): coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering. Evidence: EXFOR 13894004 CORRECTION: 'Not corrected for inclusion of low-lying levels, in particular, the excitation of the 1st two levels of gadolinium even-even isotopes.'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "C",
+            "levels_MeV": null,
+            "evidence": [
+                {
+                    "source": "EXFOR 13894004 CORRECTION",
+                    "quote": "Not corrected for inclusion of low-lying levels, in particular, the excitation of the 1st two levels of gadolinium even-even isotopes."
+                }
+            ],
+            "basis": "coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 64], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 4.51, "target": [0, 64], "projectile": [1, 0], "values": true},
@@ -845,7 +975,20 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Gd-0",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category C, docs/METHODS.md#inelastic-contamination): coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering. Evidence: EXFOR 13894004 CORRECTION: 'Not corrected for inclusion of low-lying levels, in particular, the excitation of the 1st two levels of gadolinium even-even isotopes.'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "C",
+            "levels_MeV": null,
+            "evidence": [
+                {
+                    "source": "EXFOR 13894004 CORRECTION",
+                    "quote": "Not corrected for inclusion of low-lying levels, in particular, the excitation of the 1st two levels of gadolinium even-even isotopes."
+                }
+            ],
+            "basis": "coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 64], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 5.01, "target": [0, 64], "projectile": [1, 0], "values": true},
@@ -994,7 +1137,20 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Gd-0",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category C, docs/METHODS.md#inelastic-contamination): coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering. Evidence: EXFOR 13894004 CORRECTION: 'Not corrected for inclusion of low-lying levels, in particular, the excitation of the 1st two levels of gadolinium even-even isotopes.'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "C",
+            "levels_MeV": null,
+            "evidence": [
+                {
+                    "source": "EXFOR 13894004 CORRECTION",
+                    "quote": "Not corrected for inclusion of low-lying levels, in particular, the excitation of the 1st two levels of gadolinium even-even isotopes."
+                }
+            ],
+            "basis": "coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 64], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 5.51, "target": [0, 64], "projectile": [1, 0], "values": true},
@@ -1143,7 +1299,20 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Gd-0",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category C, docs/METHODS.md#inelastic-contamination): coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering. Evidence: EXFOR 13894004 CORRECTION: 'Not corrected for inclusion of low-lying levels, in particular, the excitation of the 1st two levels of gadolinium even-even isotopes.'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "C",
+            "levels_MeV": null,
+            "evidence": [
+                {
+                    "source": "EXFOR 13894004 CORRECTION",
+                    "quote": "Not corrected for inclusion of low-lying levels, in particular, the excitation of the 1st two levels of gadolinium even-even isotopes."
+                }
+            ],
+            "basis": "coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 64], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 5.91, "target": [0, 64], "projectile": [1, 0], "values": true},
@@ -1292,7 +1461,20 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Gd-0",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category C, docs/METHODS.md#inelastic-contamination): coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering. Evidence: EXFOR 13894004 CORRECTION: 'Not corrected for inclusion of low-lying levels, in particular, the excitation of the 1st two levels of gadolinium even-even isotopes.'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "C",
+            "levels_MeV": null,
+            "evidence": [
+                {
+                    "source": "EXFOR 13894004 CORRECTION",
+                    "quote": "Not corrected for inclusion of low-lying levels, in particular, the excitation of the 1st two levels of gadolinium even-even isotopes."
+                }
+            ],
+            "basis": "coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 64], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 6.51, "target": [0, 64], "projectile": [1, 0], "values": true},
@@ -1441,7 +1623,20 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Gd-0",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category C, docs/METHODS.md#inelastic-contamination): coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering. Evidence: EXFOR 13894004 CORRECTION: 'Not corrected for inclusion of low-lying levels, in particular, the excitation of the 1st two levels of gadolinium even-even isotopes.'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "C",
+            "levels_MeV": null,
+            "evidence": [
+                {
+                    "source": "EXFOR 13894004 CORRECTION",
+                    "quote": "Not corrected for inclusion of low-lying levels, in particular, the excitation of the 1st two levels of gadolinium even-even isotopes."
+                }
+            ],
+            "basis": "coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 64], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 7.14, "target": [0, 64], "projectile": [1, 0], "values": true},
@@ -1590,7 +1785,20 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Gd-0",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category C, docs/METHODS.md#inelastic-contamination): coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering. Evidence: EXFOR 13894004 CORRECTION: 'Not corrected for inclusion of low-lying levels, in particular, the excitation of the 1st two levels of gadolinium even-even isotopes.'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "C",
+            "levels_MeV": null,
+            "evidence": [
+                {
+                    "source": "EXFOR 13894004 CORRECTION",
+                    "quote": "Not corrected for inclusion of low-lying levels, in particular, the excitation of the 1st two levels of gadolinium even-even isotopes."
+                }
+            ],
+            "basis": "coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 64], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 7.51, "target": [0, 64], "projectile": [1, 0], "values": true},
@@ -1739,7 +1947,20 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Gd-0",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category C, docs/METHODS.md#inelastic-contamination): coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering. Evidence: EXFOR 13894004 CORRECTION: 'Not corrected for inclusion of low-lying levels, in particular, the excitation of the 1st two levels of gadolinium even-even isotopes.'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "C",
+            "levels_MeV": null,
+            "evidence": [
+                {
+                    "source": "EXFOR 13894004 CORRECTION",
+                    "quote": "Not corrected for inclusion of low-lying levels, in particular, the excitation of the 1st two levels of gadolinium even-even isotopes."
+                }
+            ],
+            "basis": "coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 64], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 8.03, "target": [0, 64], "projectile": [1, 0], "values": true},
@@ -1888,7 +2109,20 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Gd-0",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category C, docs/METHODS.md#inelastic-contamination): coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering. Evidence: EXFOR 13894004 CORRECTION: 'Not corrected for inclusion of low-lying levels, in particular, the excitation of the 1st two levels of gadolinium even-even isotopes.'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "C",
+            "levels_MeV": null,
+            "evidence": [
+                {
+                    "source": "EXFOR 13894004 CORRECTION",
+                    "quote": "Not corrected for inclusion of low-lying levels, in particular, the excitation of the 1st two levels of gadolinium even-even isotopes."
+                }
+            ],
+            "basis": "coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 64], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 8.41, "target": [0, 64], "projectile": [1, 0], "values": true},
@@ -2037,7 +2271,20 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Gd-0",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category C, docs/METHODS.md#inelastic-contamination): coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering. Evidence: EXFOR 13894004 CORRECTION: 'Not corrected for inclusion of low-lying levels, in particular, the excitation of the 1st two levels of gadolinium even-even isotopes.'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "C",
+            "levels_MeV": null,
+            "evidence": [
+                {
+                    "source": "EXFOR 13894004 CORRECTION",
+                    "quote": "Not corrected for inclusion of low-lying levels, in particular, the excitation of the 1st two levels of gadolinium even-even isotopes."
+                }
+            ],
+            "basis": "coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 64], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 9.06, "target": [0, 64], "projectile": [1, 0], "values": true},
@@ -2216,7 +2463,20 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Gd-0",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category C, docs/METHODS.md#inelastic-contamination): coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering. Evidence: EXFOR 13894004 CORRECTION: 'Not corrected for inclusion of low-lying levels, in particular, the excitation of the 1st two levels of gadolinium even-even isotopes.'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "C",
+            "levels_MeV": null,
+            "evidence": [
+                {
+                    "source": "EXFOR 13894004 CORRECTION",
+                    "quote": "Not corrected for inclusion of low-lying levels, in particular, the excitation of the 1st two levels of gadolinium even-even isotopes."
+                }
+            ],
+            "basis": "coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 64], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 9.51, "target": [0, 64], "projectile": [1, 0], "values": true},
@@ -2365,7 +2625,20 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Gd-0",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category C, docs/METHODS.md#inelastic-contamination): coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering. Evidence: EXFOR 13894004 CORRECTION: 'Not corrected for inclusion of low-lying levels, in particular, the excitation of the 1st two levels of gadolinium even-even isotopes.'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "C",
+            "levels_MeV": null,
+            "evidence": [
+                {
+                    "source": "EXFOR 13894004 CORRECTION",
+                    "quote": "Not corrected for inclusion of low-lying levels, in particular, the excitation of the 1st two levels of gadolinium even-even isotopes."
+                }
+            ],
+            "basis": "coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 64], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 9.99, "target": [0, 64], "projectile": [1, 0], "values": true},

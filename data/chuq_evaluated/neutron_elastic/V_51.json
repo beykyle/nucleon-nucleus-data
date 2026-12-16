@@ -128,8 +128,27 @@
         "projectile": "neutron",
         "target": "V-51",
         "notes": [
+            "possible inelastic contamination (category B, docs/METHODS.md#inelastic-contamination): EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over the levels it lists: the ground state and 320.084 keV. Evidence: EXFOR 10633006 REACTION: '(23-V-51(N,SCT)23-V-51,DI,DA,,MSC)'; EXFOR 10633006 COMMON/DATA: 'LVL-NUMB 0; LVL-NUMB 1'; the supplement counts it as elastic, and it is kept on that basis",
             "derived from the chuq corpus"
         ],
+        "summed_excitation_max_MeV": 0.320084,
+        "inelastic_contamination": {
+            "category": "B",
+            "levels_MeV": [
+                0.320084
+            ],
+            "evidence": [
+                {
+                    "source": "EXFOR 10633006 REACTION",
+                    "quote": "(23-V-51(N,SCT)23-V-51,DI,DA,,MSC)"
+                },
+                {
+                    "source": "EXFOR 10633006 COMMON/DATA",
+                    "quote": "LVL-NUMB 0; LVL-NUMB 1"
+                }
+            ],
+            "basis": "EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over the levels it lists: the ground state and 320.084 keV"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [51, 23], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR1", "DATA-ERR2"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0, "errors": {"rule": "columns", "reader": [], "author": ["DATA-ERR1"], "norm": ["DATA-ERR2"], "source": "EXFOR DATA-ERR1", "reason": "DATA-ERR1 relative uncertainties; DATA-ERR2 normalization error"}}}
         ]

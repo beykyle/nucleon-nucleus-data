@@ -16,7 +16,7 @@ from dataclasses import dataclass, field
 from exfor_tools import ExforEntry
 from exfor_tools.reaction import Reaction
 
-from . import errors, munge, x4text
+from . import errors, inelastic, munge
 from .chain import stamp
 from .overrides import OVERRIDES
 from .spec import SECTORS, SpecRow
@@ -28,65 +28,61 @@ ENERGY_ABS_TOL_MEV = 0.05
 ENERGY_REL_TOL = 0.01
 
 
-#: Columns by which EXFOR resolves the residual excitation to a single level.
-EXCITATION_LEVEL_LABELS = ("E-LVL", "E-EXC", "LVL-NUMB")
-
-#: Columns by which it instead states only an upper bound on the excitation summed
-#: over. EXFOR spells the bound several ways; all of them mean the same thing.
-EXCITATION_BOUND_LABELS = ("E-LVL-MAX", "E-LVL-MX-A", "E-EXC-MAX", "E-EXC-MX-A")
-
-#: EXFOR energy units, to MeV.
+#: Columns by which EXFOR names the residual's level, and by which it bounds the excitation summed over (it spells the
+#: bound several ways, all meaning the same): ``inelastic.LEVEL_LABELS`` / ``BOUND_LABELS``
+EXCITATION_LEVEL_LABELS = inelastic.LEVEL_LABELS
+EXCITATION_BOUND_LABELS = inelastic.BOUND_LABELS
 
 
 def summed_excitation_bound(data_set) -> float | None:
-    """The excitation in MeV a data set sums up to, when it only bounds it.
+    """The excitation in MeV a data set sums up to, else ``None``.
 
-    ``None`` when the data set resolves the residual's level, which is the case the
-    excitation filter can act on. Otherwise EXFOR states only an upper bound, and the
-    measurement is the ground state summed together with every level below that bound
-    -- the low-lying states the experiment could not separate.
+    ``None`` when the data set resolves the residual's level (one level column, one level per row: the case the
+    excitation filter acts on) or says nothing of it. Otherwise the measurement is the ground state summed with
+    excited states: with every level below an upper bound (``E-EXC-MAX`` and its spellings; category A of
+    ``inelastic``), or with the levels EXFOR lists in repeated level columns (``E-LVL`` 0, 39.8, 93 keV, or
+    ``LVL-NUMB`` 0 and 1; category B), whose highest level is returned. x4i3 keeps the repeated columns; before
+    12-16 any level column was read as resolved, and the B data sets went unflagged.
     """
-    labels, units = list(data_set.labels), list(data_set.units)
-    if any(label in EXCITATION_LEVEL_LABELS for label in labels):
+    exc = inelastic.excitation(data_set)
+    return None if exc is None else exc["bound_MeV"]
+
+
+def summed_scattering_set(entry: str, subentry: str, pointer: str = ""):
+    """The data set of a subentry that is summed scattering (EXFOR SCT with an excitation bound or a list of
+    levels), else ``None``."""
+    try:
+        blocks = errors.data_sets_for(entry, subentry, pointer)
+    except errors.EntryUnavailable:
         return None
-
-    bounds = []
-    for index, label in enumerate(labels):
-        if label not in EXCITATION_BOUND_LABELS:
-            continue
-        scale = x4text.TO_MEV.get(units[index].upper())
-        if scale is None:
-            continue
-        values = [row[index] for row in data_set.data if row[index] is not None]
-        if values:
-            bounds.append(max(values) * scale)
-
-    return max(bounds) if bounds else None
+    sets = [d for d in blocks.values()
+            if getattr(d.reaction[0], "products", None) == ["SCT"] and summed_excitation_bound(d) is not None]
+    return max(sets, key=summed_excitation_bound) if sets else None
 
 
 def summed_scattering_bound(entry: str, subentry: str, pointer: str = "") -> float | None:
     """The excitation bound of a subentry that is summed scattering, else ``None``.
 
-    EXFOR's SCT is "Total scattering (elastic + inelastic)". A data set written that
-    way satisfies an elastic query only because it says which excitation it covers; when
-    all it says is an upper bound, what reaches the corpus is quasi-elastic rather than
-    elastic. The published corpora count these as elastic -- twelve of their twenty-two
-    SCT subentries are of this kind, with bounds from 30 keV up to 800 keV -- so they
-    are kept, and flagged with the bound so a consumer can judge for itself.
+    EXFOR's SCT is "Total scattering (elastic + inelastic)". A data set written that way satisfies an elastic query
+    because it says which excitation it covers; what reaches the corpus is the ground state summed with low-lying
+    states (quasi-elastic), not elastic scattering. The published corpora count these as elastic, so they are kept,
+    flagged with the bound (and ``inelastic_contamination``) so a consumer can judge for itself.
     """
-    try:
-        blocks = errors.data_sets_for(entry, subentry, pointer)
-    except errors.EntryUnavailable:
-        return None
+    data_set = summed_scattering_set(entry, subentry, pointer)
+    return None if data_set is None else summed_excitation_bound(data_set)
 
-    bounds = [
-        bound
-        for data_set in blocks.values()
-        if getattr(data_set.reaction[0], "products", None) == ["SCT"]
-        for bound in [summed_excitation_bound(data_set)]
-        if bound is not None
-    ]
-    return max(bounds) if bounds else None
+
+def contamination(entry: str, subentry: str, pointer: str, target: tuple[int, int], energy: float,
+                  corpus: str) -> dict | None:
+    """The ``inelastic_contamination`` field of a measurement (``inelastic.flag``), or None. ``target`` is (A, Z)."""
+    data_set = summed_scattering_set(entry, subentry, pointer)
+    if data_set is None:
+        try:
+            blocks = errors.data_sets_for(entry, subentry, pointer)
+        except errors.EntryUnavailable:
+            blocks = {}
+        data_set = next(iter(blocks.values()), None)
+    return inelastic.flag(subentry, target, energy, corpus, data_set)
 
 
 def energy_matches(spec_energy: float, measured: float) -> bool:
@@ -338,12 +334,17 @@ def _record(data, retrieved, row, candidates, claimed, integral, target,
     measurement.target = target
     bound = summed_scattering_bound(exfor_entry.entry, measurement.subentry, row.pointer)
     if bound is not None:
-        from .munge import note
         measurement.summed_excitation_max_mev = bound
-        note(measurement,
-             f"EXFOR records this as scattering (SCT) summed over excitations up to "
-             f"{bound * 1e3:.0f} keV rather than as resolved elastic scattering; the "
-             f"supplement counts it as elastic, and it is kept on that basis")
+    flag = contamination(exfor_entry.entry, measurement.subentry, row.pointer, target,
+                         float(getattr(measurement, "Einc", row.energy_mev)), row.corpus)
+    if flag is not None:
+        from .munge import note
+        measurement.inelastic_contamination = flag
+        note(measurement, inelastic.note(flag) + "; the supplement counts it as elastic, and it is kept on that basis")
+    subtracted = inelastic.subtracted_note(measurement.subentry)
+    if subtracted:
+        from .munge import note
+        note(measurement, subtracted)
     if target != row.target:
         from .munge import note
         note(measurement,
@@ -351,10 +352,10 @@ def _record(data, retrieved, row, candidates, claimed, integral, target,
              f"now assigns it to A={target[0] or 'nat'}, Z={target[1]}, which is used here")
     if substituted:
         from .munge import note
-        note(measurement,
+        note(measurement, inelastic.NOT_ELASTIC_TABULATED.get(row.subentry[:8]) or (
              f"the supplement tabulates subentry {row.subentry} for this data set, which "
              f"is no longer in EXFOR; taken from {measurement.subentry} in the same entry "
-             "at the same scattering energy")
+             "at the same scattering energy"))
     return RowOutcome(
         row, True,
         reason=(f"substituted {measurement.subentry} for the tabulated {row.subentry}"
@@ -379,6 +380,9 @@ def _why_not(retrieved: list[ExforEntry], row: SpecRow) -> str:
         if m.subentry == row.subentry and hasattr(m, "Einc")
     )
     if not energies:
+        summed = inelastic.not_elastic_reason(row.subentry)
+        if summed:
+            return summed
         if failed:
             return (f"subentry not parsed from entry {entry} "
                     f"(failed subentries: {', '.join(sorted(failed))})")

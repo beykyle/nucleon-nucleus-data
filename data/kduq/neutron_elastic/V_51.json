@@ -179,7 +179,26 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "V-51",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category C, docs/METHODS.md#inelastic-contamination): coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering. Evidence: EXFOR 22409001 ANALYSIS: 'The elastic cross sections include the inelastic scattering on the 0.320 MeV level.'; EXFOR 22409002 REACTION: 'Admixture of Inelastic Scattering to the 0.32 MeV Level is No More Than 1%'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "C",
+            "levels_MeV": [
+                0.32
+            ],
+            "evidence": [
+                {
+                    "source": "EXFOR 22409001 ANALYSIS",
+                    "quote": "The elastic cross sections include the inelastic scattering on the 0.320 MeV level."
+                },
+                {
+                    "source": "EXFOR 22409002 REACTION",
+                    "quote": "Admixture of Inelastic Scattering to the 0.32 MeV Level is No More Than 1%"
+                }
+            ],
+            "basis": "coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [51, 23], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
@@ -365,7 +384,26 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "V-51",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category C, docs/METHODS.md#inelastic-contamination): coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering. Evidence: EXFOR 22409001 ANALYSIS: 'The elastic cross sections include the inelastic scattering on the 0.320 MeV level.'; EXFOR 22409002 REACTION: 'Admixture of Inelastic Scattering to the 0.32 MeV Level is No More Than 1%'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "C",
+            "levels_MeV": [
+                0.32
+            ],
+            "evidence": [
+                {
+                    "source": "EXFOR 22409001 ANALYSIS",
+                    "quote": "The elastic cross sections include the inelastic scattering on the 0.320 MeV level."
+                },
+                {
+                    "source": "EXFOR 22409002 REACTION",
+                    "quote": "Admixture of Inelastic Scattering to the 0.32 MeV Level is No More Than 1%"
+                }
+            ],
+            "basis": "coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [51, 23], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
@@ -551,7 +589,26 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "V-51",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category C, docs/METHODS.md#inelastic-contamination): coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering. Evidence: EXFOR 22409001 ANALYSIS: 'The elastic cross sections include the inelastic scattering on the 0.320 MeV level.'; EXFOR 22409002 REACTION: 'Admixture of Inelastic Scattering to the 0.32 MeV Level is No More Than 1%'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "C",
+            "levels_MeV": [
+                0.32
+            ],
+            "evidence": [
+                {
+                    "source": "EXFOR 22409001 ANALYSIS",
+                    "quote": "The elastic cross sections include the inelastic scattering on the 0.320 MeV level."
+                },
+                {
+                    "source": "EXFOR 22409002 REACTION",
+                    "quote": "Admixture of Inelastic Scattering to the 0.32 MeV Level is No More Than 1%"
+                }
+            ],
+            "basis": "coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [51, 23], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
@@ -717,7 +774,26 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "V-51",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category C, docs/METHODS.md#inelastic-contamination): coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering. Evidence: EXFOR 22409001 ANALYSIS: 'The elastic cross sections include the inelastic scattering on the 0.320 MeV level.'; EXFOR 22409002 REACTION: 'Admixture of Inelastic Scattering to the 0.32 MeV Level is No More Than 1%'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "C",
+            "levels_MeV": [
+                0.32
+            ],
+            "evidence": [
+                {
+                    "source": "EXFOR 22409001 ANALYSIS",
+                    "quote": "The elastic cross sections include the inelastic scattering on the 0.320 MeV level."
+                },
+                {
+                    "source": "EXFOR 22409002 REACTION",
+                    "quote": "Admixture of Inelastic Scattering to the 0.32 MeV Level is No More Than 1%"
+                }
+            ],
+            "basis": "coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [51, 23], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
@@ -903,7 +979,26 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "V-51",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category C, docs/METHODS.md#inelastic-contamination): coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering. Evidence: EXFOR 22409001 ANALYSIS: 'The elastic cross sections include the inelastic scattering on the 0.320 MeV level.'; EXFOR 22409002 REACTION: 'Admixture of Inelastic Scattering to the 0.32 MeV Level is No More Than 1%'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "C",
+            "levels_MeV": [
+                0.32
+            ],
+            "evidence": [
+                {
+                    "source": "EXFOR 22409001 ANALYSIS",
+                    "quote": "The elastic cross sections include the inelastic scattering on the 0.320 MeV level."
+                },
+                {
+                    "source": "EXFOR 22409002 REACTION",
+                    "quote": "Admixture of Inelastic Scattering to the 0.32 MeV Level is No More Than 1%"
+                }
+            ],
+            "basis": "coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [51, 23], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
@@ -1089,7 +1184,26 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "V-51",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category C, docs/METHODS.md#inelastic-contamination): coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering. Evidence: EXFOR 22409001 ANALYSIS: 'The elastic cross sections include the inelastic scattering on the 0.320 MeV level.'; EXFOR 22409002 REACTION: 'Admixture of Inelastic Scattering to the 0.32 MeV Level is No More Than 1%'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "C",
+            "levels_MeV": [
+                0.32
+            ],
+            "evidence": [
+                {
+                    "source": "EXFOR 22409001 ANALYSIS",
+                    "quote": "The elastic cross sections include the inelastic scattering on the 0.320 MeV level."
+                },
+                {
+                    "source": "EXFOR 22409002 REACTION",
+                    "quote": "Admixture of Inelastic Scattering to the 0.32 MeV Level is No More Than 1%"
+                }
+            ],
+            "basis": "coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [51, 23], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
@@ -1275,7 +1389,26 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "V-51",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category C, docs/METHODS.md#inelastic-contamination): coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering. Evidence: EXFOR 22409001 ANALYSIS: 'The elastic cross sections include the inelastic scattering on the 0.320 MeV level.'; EXFOR 22409002 REACTION: 'Admixture of Inelastic Scattering to the 0.32 MeV Level is No More Than 1%'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "C",
+            "levels_MeV": [
+                0.32
+            ],
+            "evidence": [
+                {
+                    "source": "EXFOR 22409001 ANALYSIS",
+                    "quote": "The elastic cross sections include the inelastic scattering on the 0.320 MeV level."
+                },
+                {
+                    "source": "EXFOR 22409002 REACTION",
+                    "quote": "Admixture of Inelastic Scattering to the 0.32 MeV Level is No More Than 1%"
+                }
+            ],
+            "basis": "coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [51, 23], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}

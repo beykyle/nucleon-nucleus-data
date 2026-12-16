@@ -45,7 +45,20 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Re-0",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category C, docs/METHODS.md#inelastic-contamination): coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering. Evidence: EXFOR 13878002 CORRECTION: 'Inelastic scattering from low-lying levels was not clearly resolved.'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "C",
+            "levels_MeV": null,
+            "evidence": [
+                {
+                    "source": "EXFOR 13878002 CORRECTION",
+                    "quote": "Inelastic scattering from low-lying levels was not clearly resolved."
+                }
+            ],
+            "basis": "coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 75], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 0.352, "target": [0, 75], "projectile": [1, 0], "values": true},
@@ -98,7 +111,20 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Re-0",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category C, docs/METHODS.md#inelastic-contamination): coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering. Evidence: EXFOR 13878002 CORRECTION: 'Inelastic scattering from low-lying levels was not clearly resolved.'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "C",
+            "levels_MeV": null,
+            "evidence": [
+                {
+                    "source": "EXFOR 13878002 CORRECTION",
+                    "quote": "Inelastic scattering from low-lying levels was not clearly resolved."
+                }
+            ],
+            "basis": "coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 75], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 0.446, "target": [0, 75], "projectile": [1, 0], "values": true},
@@ -151,7 +177,20 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Re-0",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category C, docs/METHODS.md#inelastic-contamination): coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering. Evidence: EXFOR 13878002 CORRECTION: 'Inelastic scattering from low-lying levels was not clearly resolved.'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "C",
+            "levels_MeV": null,
+            "evidence": [
+                {
+                    "source": "EXFOR 13878002 CORRECTION",
+                    "quote": "Inelastic scattering from low-lying levels was not clearly resolved."
+                }
+            ],
+            "basis": "coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 75], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 0.544, "target": [0, 75], "projectile": [1, 0], "values": true},
@@ -204,7 +243,20 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Re-0",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category C, docs/METHODS.md#inelastic-contamination): coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering. Evidence: EXFOR 13878002 CORRECTION: 'Inelastic scattering from low-lying levels was not clearly resolved.'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "C",
+            "levels_MeV": null,
+            "evidence": [
+                {
+                    "source": "EXFOR 13878002 CORRECTION",
+                    "quote": "Inelastic scattering from low-lying levels was not clearly resolved."
+                }
+            ],
+            "basis": "coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 75], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 0.643, "target": [0, 75], "projectile": [1, 0], "values": true},
@@ -257,7 +309,20 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Re-0",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category C, docs/METHODS.md#inelastic-contamination): coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering. Evidence: EXFOR 13878002 CORRECTION: 'Inelastic scattering from low-lying levels was not clearly resolved.'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "C",
+            "levels_MeV": null,
+            "evidence": [
+                {
+                    "source": "EXFOR 13878002 CORRECTION",
+                    "quote": "Inelastic scattering from low-lying levels was not clearly resolved."
+                }
+            ],
+            "basis": "coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 75], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 0.748, "target": [0, 75], "projectile": [1, 0], "values": true},
@@ -310,7 +375,20 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Re-0",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category C, docs/METHODS.md#inelastic-contamination): coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering. Evidence: EXFOR 13878002 CORRECTION: 'Inelastic scattering from low-lying levels was not clearly resolved.'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "C",
+            "levels_MeV": null,
+            "evidence": [
+                {
+                    "source": "EXFOR 13878002 CORRECTION",
+                    "quote": "Inelastic scattering from low-lying levels was not clearly resolved."
+                }
+            ],
+            "basis": "coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 75], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 0.846, "target": [0, 75], "projectile": [1, 0], "values": true},
@@ -363,7 +441,20 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Re-0",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category C, docs/METHODS.md#inelastic-contamination): coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering. Evidence: EXFOR 13878002 CORRECTION: 'Inelastic scattering from low-lying levels was not clearly resolved.'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "C",
+            "levels_MeV": null,
+            "evidence": [
+                {
+                    "source": "EXFOR 13878002 CORRECTION",
+                    "quote": "Inelastic scattering from low-lying levels was not clearly resolved."
+                }
+            ],
+            "basis": "coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 75], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 0.944, "target": [0, 75], "projectile": [1, 0], "values": true},
@@ -416,7 +507,20 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Re-0",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category C, docs/METHODS.md#inelastic-contamination): coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering. Evidence: EXFOR 13878002 CORRECTION: 'Inelastic scattering from low-lying levels was not clearly resolved.'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "C",
+            "levels_MeV": null,
+            "evidence": [
+                {
+                    "source": "EXFOR 13878002 CORRECTION",
+                    "quote": "Inelastic scattering from low-lying levels was not clearly resolved."
+                }
+            ],
+            "basis": "coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 75], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 1.034, "target": [0, 75], "projectile": [1, 0], "values": true},
@@ -469,7 +573,20 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Re-0",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category C, docs/METHODS.md#inelastic-contamination): coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering. Evidence: EXFOR 13878002 CORRECTION: 'Inelastic scattering from low-lying levels was not clearly resolved.'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "C",
+            "levels_MeV": null,
+            "evidence": [
+                {
+                    "source": "EXFOR 13878002 CORRECTION",
+                    "quote": "Inelastic scattering from low-lying levels was not clearly resolved."
+                }
+            ],
+            "basis": "coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 75], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 1.144, "target": [0, 75], "projectile": [1, 0], "values": true},
@@ -522,7 +639,20 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Re-0",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category C, docs/METHODS.md#inelastic-contamination): coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering. Evidence: EXFOR 13878002 CORRECTION: 'Inelastic scattering from low-lying levels was not clearly resolved.'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "C",
+            "levels_MeV": null,
+            "evidence": [
+                {
+                    "source": "EXFOR 13878002 CORRECTION",
+                    "quote": "Inelastic scattering from low-lying levels was not clearly resolved."
+                }
+            ],
+            "basis": "coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 75], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 1.241, "target": [0, 75], "projectile": [1, 0], "values": true},
@@ -575,7 +705,20 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Re-0",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category C, docs/METHODS.md#inelastic-contamination): coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering. Evidence: EXFOR 13878002 CORRECTION: 'Inelastic scattering from low-lying levels was not clearly resolved.'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "C",
+            "levels_MeV": null,
+            "evidence": [
+                {
+                    "source": "EXFOR 13878002 CORRECTION",
+                    "quote": "Inelastic scattering from low-lying levels was not clearly resolved."
+                }
+            ],
+            "basis": "coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 75], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 1.345, "target": [0, 75], "projectile": [1, 0], "values": true},
@@ -628,7 +771,20 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Re-0",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category C, docs/METHODS.md#inelastic-contamination): coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering. Evidence: EXFOR 13878002 CORRECTION: 'Inelastic scattering from low-lying levels was not clearly resolved.'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "C",
+            "levels_MeV": null,
+            "evidence": [
+                {
+                    "source": "EXFOR 13878002 CORRECTION",
+                    "quote": "Inelastic scattering from low-lying levels was not clearly resolved."
+                }
+            ],
+            "basis": "coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 75], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 1.44, "target": [0, 75], "projectile": [1, 0], "values": true},
@@ -768,7 +924,20 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Re-0",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category C, docs/METHODS.md#inelastic-contamination): coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering. Evidence: EXFOR 13878004 CORRECTION: 'Inelastic scattering from low-lying levels was not clearly resolved.'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "C",
+            "levels_MeV": null,
+            "evidence": [
+                {
+                    "source": "EXFOR 13878004 CORRECTION",
+                    "quote": "Inelastic scattering from low-lying levels was not clearly resolved."
+                }
+            ],
+            "basis": "coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 75], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 4.51, "target": [0, 75], "projectile": [1, 0], "values": true},
@@ -917,7 +1086,20 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Re-0",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category C, docs/METHODS.md#inelastic-contamination): coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering. Evidence: EXFOR 13878004 CORRECTION: 'Inelastic scattering from low-lying levels was not clearly resolved.'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "C",
+            "levels_MeV": null,
+            "evidence": [
+                {
+                    "source": "EXFOR 13878004 CORRECTION",
+                    "quote": "Inelastic scattering from low-lying levels was not clearly resolved."
+                }
+            ],
+            "basis": "coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 75], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 5.01, "target": [0, 75], "projectile": [1, 0], "values": true},
@@ -1066,7 +1248,20 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Re-0",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category C, docs/METHODS.md#inelastic-contamination): coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering. Evidence: EXFOR 13878004 CORRECTION: 'Inelastic scattering from low-lying levels was not clearly resolved.'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "C",
+            "levels_MeV": null,
+            "evidence": [
+                {
+                    "source": "EXFOR 13878004 CORRECTION",
+                    "quote": "Inelastic scattering from low-lying levels was not clearly resolved."
+                }
+            ],
+            "basis": "coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 75], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 5.51, "target": [0, 75], "projectile": [1, 0], "values": true},
@@ -1215,7 +1410,20 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Re-0",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category C, docs/METHODS.md#inelastic-contamination): coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering. Evidence: EXFOR 13878004 CORRECTION: 'Inelastic scattering from low-lying levels was not clearly resolved.'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "C",
+            "levels_MeV": null,
+            "evidence": [
+                {
+                    "source": "EXFOR 13878004 CORRECTION",
+                    "quote": "Inelastic scattering from low-lying levels was not clearly resolved."
+                }
+            ],
+            "basis": "coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 75], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 5.91, "target": [0, 75], "projectile": [1, 0], "values": true},
@@ -1364,7 +1572,20 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Re-0",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category C, docs/METHODS.md#inelastic-contamination): coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering. Evidence: EXFOR 13878004 CORRECTION: 'Inelastic scattering from low-lying levels was not clearly resolved.'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "C",
+            "levels_MeV": null,
+            "evidence": [
+                {
+                    "source": "EXFOR 13878004 CORRECTION",
+                    "quote": "Inelastic scattering from low-lying levels was not clearly resolved."
+                }
+            ],
+            "basis": "coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 75], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 6.51, "target": [0, 75], "projectile": [1, 0], "values": true},
@@ -1513,7 +1734,20 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Re-0",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category C, docs/METHODS.md#inelastic-contamination): coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering. Evidence: EXFOR 13878004 CORRECTION: 'Inelastic scattering from low-lying levels was not clearly resolved.'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "C",
+            "levels_MeV": null,
+            "evidence": [
+                {
+                    "source": "EXFOR 13878004 CORRECTION",
+                    "quote": "Inelastic scattering from low-lying levels was not clearly resolved."
+                }
+            ],
+            "basis": "coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 75], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 7.14, "target": [0, 75], "projectile": [1, 0], "values": true},
@@ -1662,7 +1896,20 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Re-0",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category C, docs/METHODS.md#inelastic-contamination): coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering. Evidence: EXFOR 13878004 CORRECTION: 'Inelastic scattering from low-lying levels was not clearly resolved.'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "C",
+            "levels_MeV": null,
+            "evidence": [
+                {
+                    "source": "EXFOR 13878004 CORRECTION",
+                    "quote": "Inelastic scattering from low-lying levels was not clearly resolved."
+                }
+            ],
+            "basis": "coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 75], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 7.51, "target": [0, 75], "projectile": [1, 0], "values": true},
@@ -1811,7 +2058,20 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Re-0",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category C, docs/METHODS.md#inelastic-contamination): coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering. Evidence: EXFOR 13878004 CORRECTION: 'Inelastic scattering from low-lying levels was not clearly resolved.'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "C",
+            "levels_MeV": null,
+            "evidence": [
+                {
+                    "source": "EXFOR 13878004 CORRECTION",
+                    "quote": "Inelastic scattering from low-lying levels was not clearly resolved."
+                }
+            ],
+            "basis": "coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 75], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 8.03, "target": [0, 75], "projectile": [1, 0], "values": true},
@@ -1960,7 +2220,20 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Re-0",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category C, docs/METHODS.md#inelastic-contamination): coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering. Evidence: EXFOR 13878004 CORRECTION: 'Inelastic scattering from low-lying levels was not clearly resolved.'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "C",
+            "levels_MeV": null,
+            "evidence": [
+                {
+                    "source": "EXFOR 13878004 CORRECTION",
+                    "quote": "Inelastic scattering from low-lying levels was not clearly resolved."
+                }
+            ],
+            "basis": "coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 75], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 8.41, "target": [0, 75], "projectile": [1, 0], "values": true},
@@ -2109,7 +2382,20 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Re-0",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category C, docs/METHODS.md#inelastic-contamination): coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering. Evidence: EXFOR 13878004 CORRECTION: 'Inelastic scattering from low-lying levels was not clearly resolved.'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "C",
+            "levels_MeV": null,
+            "evidence": [
+                {
+                    "source": "EXFOR 13878004 CORRECTION",
+                    "quote": "Inelastic scattering from low-lying levels was not clearly resolved."
+                }
+            ],
+            "basis": "coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 75], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 9.06, "target": [0, 75], "projectile": [1, 0], "values": true},
@@ -2258,7 +2544,20 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Re-0",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category C, docs/METHODS.md#inelastic-contamination): coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering. Evidence: EXFOR 13878004 CORRECTION: 'Inelastic scattering from low-lying levels was not clearly resolved.'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "C",
+            "levels_MeV": null,
+            "evidence": [
+                {
+                    "source": "EXFOR 13878004 CORRECTION",
+                    "quote": "Inelastic scattering from low-lying levels was not clearly resolved."
+                }
+            ],
+            "basis": "coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 75], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 9.51, "target": [0, 75], "projectile": [1, 0], "values": true},
@@ -2407,7 +2706,20 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Re-0",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category C, docs/METHODS.md#inelastic-contamination): coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering. Evidence: EXFOR 13878004 CORRECTION: 'Inelastic scattering from low-lying levels was not clearly resolved.'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "C",
+            "levels_MeV": null,
+            "evidence": [
+                {
+                    "source": "EXFOR 13878004 CORRECTION",
+                    "quote": "Inelastic scattering from low-lying levels was not clearly resolved."
+                }
+            ],
+            "basis": "coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 75], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 9.99, "target": [0, 75], "projectile": [1, 0], "values": true},

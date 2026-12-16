@@ -9,7 +9,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 
-from . import author_errors, decisions, exclusions, munge, report, retrieve, serialize
+from . import author_errors, decisions, exclusions, inelastic, munge, report, retrieve, serialize
 from .spec import SECTORS, load_sector
 
 #: Sectors whose data are stored as a ratio to Rutherford, whatever EXFOR reports.
@@ -93,13 +93,17 @@ def curate(
         citation = exfor_entry.meta.citation() if exfor_entry.meta is not None else ""
         kept = []
         for measurement in measurements:
+            dropped_inelastic = inelastic.drop_rule(getattr(measurement, "inelastic_contamination", None), name)
             why = (decisions.drop_reason(str(measurement.subentry), name)
+                   or (dropped_inelastic[2] if dropped_inelastic else None)
                    or _munge_one(measurement, sector, default_norm_err, min_points_per_distribution))
             if why is None and keep is not None and record_key(measurement) not in keep:
                 why = f"not in the static {corpus} corpus (the evaluated copy holds only its records)"
             if why is not None:
                 result.dropped.append((measurement.spec_row, measurement.subentry, why))
                 rule = decisions.drop_rule(str(measurement.subentry), name)
+                if rule is None and dropped_inelastic and why == dropped_inelastic[2]:
+                    rule = dropped_inelastic
                 row = measurement.spec_row
                 stage = "convert" if rule is None and not why.startswith("not in the static") else "curate"
                 exclusions.exclude_measurement(

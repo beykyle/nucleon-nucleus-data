@@ -54,7 +54,26 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Pr-141",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category D, docs/METHODS.md#inelastic-contamination): coded as elastic scattering with no excitation column, at 1.2 MeV, on a target 100 % of whose nuclei have a first excited state below 150 keV; fast-neutron time-of-flight measurements resolve outgoing energies to about 100 keV or worse at these energies, so scattering to that state is very likely in the data. Evidence: EXFOR 21292003 REACTION: '(59-PR-141(N,EL)59-PR-141,,DA)'; RIPL-3 levels (TALYS structure database; spec/low_lying_levels.csv): '141Pr 145.4 keV 7/2+'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "D",
+            "levels_MeV": [
+                0.145443
+            ],
+            "evidence": [
+                {
+                    "source": "EXFOR 21292003 REACTION",
+                    "quote": "(59-PR-141(N,EL)59-PR-141,,DA)"
+                },
+                {
+                    "source": "RIPL-3 levels (TALYS structure database; spec/low_lying_levels.csv)",
+                    "quote": "141Pr 145.4 keV 7/2+"
+                }
+            ],
+            "basis": "coded as elastic scattering with no excitation column, at 1.2 MeV, on a target 100 % of whose nuclei have a first excited state below 150 keV; fast-neutron time-of-flight measurements resolve outgoing energies to about 100 keV or worse at these energies, so scattering to that state is very likely in the data"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [141, 59], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 1.2, "target": [141, 59], "projectile": [1, 0], "values": true},
@@ -122,7 +141,26 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Pr-141",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category D, docs/METHODS.md#inelastic-contamination): coded as elastic scattering with no excitation column, at 1.5 MeV, on a target 100 % of whose nuclei have a first excited state below 150 keV; fast-neutron time-of-flight measurements resolve outgoing energies to about 100 keV or worse at these energies, so scattering to that state is very likely in the data. Evidence: EXFOR 20337008 REACTION: '(59-PR-141(N,EL)59-PR-141,,DA)'; RIPL-3 levels (TALYS structure database; spec/low_lying_levels.csv): '141Pr 145.4 keV 7/2+'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "D",
+            "levels_MeV": [
+                0.145443
+            ],
+            "evidence": [
+                {
+                    "source": "EXFOR 20337008 REACTION",
+                    "quote": "(59-PR-141(N,EL)59-PR-141,,DA)"
+                },
+                {
+                    "source": "RIPL-3 levels (TALYS structure database; spec/low_lying_levels.csv)",
+                    "quote": "141Pr 145.4 keV 7/2+"
+                }
+            ],
+            "basis": "coded as elastic scattering with no excitation column, at 1.5 MeV, on a target 100 % of whose nuclei have a first excited state below 150 keV; fast-neutron time-of-flight measurements resolve outgoing energies to about 100 keV or worse at these energies, so scattering to that state is very likely in the data"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [141, 59], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
@@ -189,7 +227,26 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Pr-141",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category D, docs/METHODS.md#inelastic-contamination): coded as elastic scattering with no excitation column, at 2.03 MeV, on a target 100 % of whose nuclei have a first excited state below 150 keV; fast-neutron time-of-flight measurements resolve outgoing energies to about 100 keV or worse at these energies, so scattering to that state is very likely in the data. Evidence: EXFOR 20337008 REACTION: '(59-PR-141(N,EL)59-PR-141,,DA)'; RIPL-3 levels (TALYS structure database; spec/low_lying_levels.csv): '141Pr 145.4 keV 7/2+'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "D",
+            "levels_MeV": [
+                0.145443
+            ],
+            "evidence": [
+                {
+                    "source": "EXFOR 20337008 REACTION",
+                    "quote": "(59-PR-141(N,EL)59-PR-141,,DA)"
+                },
+                {
+                    "source": "RIPL-3 levels (TALYS structure database; spec/low_lying_levels.csv)",
+                    "quote": "141Pr 145.4 keV 7/2+"
+                }
+            ],
+            "basis": "coded as elastic scattering with no excitation column, at 2.03 MeV, on a target 100 % of whose nuclei have a first excited state below 150 keV; fast-neutron time-of-flight measurements resolve outgoing energies to about 100 keV or worse at these energies, so scattering to that state is very likely in the data"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [141, 59], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
@@ -256,7 +313,26 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Pr-141",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category D, docs/METHODS.md#inelastic-contamination): coded as elastic scattering with no excitation column, at 2.545 MeV, on a target 100 % of whose nuclei have a first excited state below 150 keV; fast-neutron time-of-flight measurements resolve outgoing energies to about 100 keV or worse at these energies, so scattering to that state is very likely in the data. Evidence: EXFOR 20337008 REACTION: '(59-PR-141(N,EL)59-PR-141,,DA)'; RIPL-3 levels (TALYS structure database; spec/low_lying_levels.csv): '141Pr 145.4 keV 7/2+'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "D",
+            "levels_MeV": [
+                0.145443
+            ],
+            "evidence": [
+                {
+                    "source": "EXFOR 20337008 REACTION",
+                    "quote": "(59-PR-141(N,EL)59-PR-141,,DA)"
+                },
+                {
+                    "source": "RIPL-3 levels (TALYS structure database; spec/low_lying_levels.csv)",
+                    "quote": "141Pr 145.4 keV 7/2+"
+                }
+            ],
+            "basis": "coded as elastic scattering with no excitation column, at 2.545 MeV, on a target 100 % of whose nuclei have a first excited state below 150 keV; fast-neutron time-of-flight measurements resolve outgoing energies to about 100 keV or worse at these energies, so scattering to that state is very likely in the data"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [141, 59], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
@@ -323,7 +399,26 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Pr-141",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category D, docs/METHODS.md#inelastic-contamination): coded as elastic scattering with no excitation column, at 3.07 MeV, on a target 100 % of whose nuclei have a first excited state below 150 keV; fast-neutron time-of-flight measurements resolve outgoing energies to about 100 keV or worse at these energies, so scattering to that state is very likely in the data. Evidence: EXFOR 20337008 REACTION: '(59-PR-141(N,EL)59-PR-141,,DA)'; RIPL-3 levels (TALYS structure database; spec/low_lying_levels.csv): '141Pr 145.4 keV 7/2+'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "D",
+            "levels_MeV": [
+                0.145443
+            ],
+            "evidence": [
+                {
+                    "source": "EXFOR 20337008 REACTION",
+                    "quote": "(59-PR-141(N,EL)59-PR-141,,DA)"
+                },
+                {
+                    "source": "RIPL-3 levels (TALYS structure database; spec/low_lying_levels.csv)",
+                    "quote": "141Pr 145.4 keV 7/2+"
+                }
+            ],
+            "basis": "coded as elastic scattering with no excitation column, at 3.07 MeV, on a target 100 % of whose nuclei have a first excited state below 150 keV; fast-neutron time-of-flight measurements resolve outgoing energies to about 100 keV or worse at these energies, so scattering to that state is very likely in the data"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [141, 59], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
@@ -387,7 +482,26 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Pr-141",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category D, docs/METHODS.md#inelastic-contamination): coded as elastic scattering with no excitation column, at 3.2 MeV, on a target 100 % of whose nuclei have a first excited state below 150 keV; fast-neutron time-of-flight measurements resolve outgoing energies to about 100 keV or worse at these energies, so scattering to that state is very likely in the data. Evidence: EXFOR 11511031 REACTION: '(59-PR-141(N,EL)59-PR-141,,DA)'; RIPL-3 levels (TALYS structure database; spec/low_lying_levels.csv): '141Pr 145.4 keV 7/2+'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "D",
+            "levels_MeV": [
+                0.145443
+            ],
+            "evidence": [
+                {
+                    "source": "EXFOR 11511031 REACTION",
+                    "quote": "(59-PR-141(N,EL)59-PR-141,,DA)"
+                },
+                {
+                    "source": "RIPL-3 levels (TALYS structure database; spec/low_lying_levels.csv)",
+                    "quote": "141Pr 145.4 keV 7/2+"
+                }
+            ],
+            "basis": "coded as elastic scattering with no excitation column, at 3.2 MeV, on a target 100 % of whose nuclei have a first excited state below 150 keV; fast-neutron time-of-flight measurements resolve outgoing energies to about 100 keV or worse at these energies, so scattering to that state is very likely in the data"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [141, 59], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
@@ -454,7 +568,26 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Pr-141",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category D, docs/METHODS.md#inelastic-contamination): coded as elastic scattering with no excitation column, at 3.578 MeV, on a target 100 % of whose nuclei have a first excited state below 150 keV; fast-neutron time-of-flight measurements resolve outgoing energies to about 100 keV or worse at these energies, so scattering to that state is very likely in the data. Evidence: EXFOR 20337008 REACTION: '(59-PR-141(N,EL)59-PR-141,,DA)'; RIPL-3 levels (TALYS structure database; spec/low_lying_levels.csv): '141Pr 145.4 keV 7/2+'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "D",
+            "levels_MeV": [
+                0.145443
+            ],
+            "evidence": [
+                {
+                    "source": "EXFOR 20337008 REACTION",
+                    "quote": "(59-PR-141(N,EL)59-PR-141,,DA)"
+                },
+                {
+                    "source": "RIPL-3 levels (TALYS structure database; spec/low_lying_levels.csv)",
+                    "quote": "141Pr 145.4 keV 7/2+"
+                }
+            ],
+            "basis": "coded as elastic scattering with no excitation column, at 3.578 MeV, on a target 100 % of whose nuclei have a first excited state below 150 keV; fast-neutron time-of-flight measurements resolve outgoing energies to about 100 keV or worse at these energies, so scattering to that state is very likely in the data"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [141, 59], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
@@ -540,9 +673,30 @@
         "projectile": "neutron",
         "target": "Pr-141",
         "notes": [
-            "EXFOR records this as scattering (SCT) summed over excitations up to 800 keV rather than as resolved elastic scattering; the supplement counts it as elastic, and it is kept on that basis"
+            "possible inelastic contamination (category A, docs/METHODS.md#inelastic-contamination): EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over every level up to 800 keV; the ground state was not separated from the levels below it (145.443 keV). Evidence: EXFOR 12054005 REACTION: '(59-PR-141(N,SCT)59-PR-141,PAR,DA)'; EXFOR 12054005 COMMON/DATA: 'E-EXC-MX-A 800 KEV'; EXFOR 12054001 CORRECTION: 'Not corrected for inelastic scattering.'; the supplement counts it as elastic, and it is kept on that basis"
         ],
         "summed_excitation_max_MeV": 0.8,
+        "inelastic_contamination": {
+            "category": "A",
+            "levels_MeV": [
+                0.145443
+            ],
+            "evidence": [
+                {
+                    "source": "EXFOR 12054005 REACTION",
+                    "quote": "(59-PR-141(N,SCT)59-PR-141,PAR,DA)"
+                },
+                {
+                    "source": "EXFOR 12054005 COMMON/DATA",
+                    "quote": "E-EXC-MX-A 800 KEV"
+                },
+                {
+                    "source": "EXFOR 12054001 CORRECTION",
+                    "quote": "Not corrected for inelastic scattering."
+                }
+            ],
+            "basis": "EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over every level up to 800 keV; the ground state was not separated from the levels below it (145.443 keV)"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [141, 59], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}

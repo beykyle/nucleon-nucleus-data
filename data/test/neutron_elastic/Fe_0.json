@@ -118,7 +118,9 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Fe-0",
-        "notes": [],
+        "notes": [
+            "inelastic scattering the experiment could not resolve was subtracted by the authors (with a model or other data), so the elastic values depend on that subtraction: EXFOR 32673002 ANALYSIS: 'Elastic peak in the measured TOF spectra contains the first inelastic scattering of Fe-56 (Q=-0.847 MeV).'"
+        ],
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 26], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-T"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}

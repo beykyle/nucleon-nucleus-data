@@ -1172,7 +1172,20 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Sn-0",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category C, docs/METHODS.md#inelastic-contamination): coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering. Evidence: EXFOR 11490004 COMMENT: 'INELASTIC CONTRIBUTION LESS THAN 10PERCENT EXCEPT POSSIBLY UP TO 40PERCENT AT SOME MINIMA'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "inelastic_contamination": {
+            "category": "C",
+            "levels_MeV": null,
+            "evidence": [
+                {
+                    "source": "EXFOR 11490004 COMMENT",
+                    "quote": "INELASTIC CONTRIBUTION LESS THAN 10PERCENT EXCEPT POSSIBLY UP TO 40PERCENT AT SOME MINIMA"
+                }
+            ],
+            "basis": "coded as elastic scattering, but the text quoted says the data include, or may include, inelastic scattering"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 50], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["ERR-S"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 24.0, "target": [0, 50], "projectile": [1, 0], "values": true},

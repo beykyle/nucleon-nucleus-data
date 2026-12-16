@@ -66,8 +66,12 @@ def test_static_corpora_are_not_corrected(corpus):
 
 @pytest.mark.parametrize("static", STATIC)
 def test_evaluated_corpus_is_its_static_corpus_less_the_drops(static):
+    from nn_corpora import inelastic
     evaluated = ae.EVALUATED[static]
-    kept = {k for k in keys(static) if not D.drop_reason(k[1], evaluated)}
+    flagged = {(path.parent.name, rec["EXFORAccessionNumber"], rec.get("energy"), rec["type"])
+               for path, rec in records(static)
+               if inelastic.drop_rule(rec.get("inelastic_contamination"), evaluated)}
+    kept = {k for k in keys(static) if not D.drop_reason(k[1], evaluated) and k not in flagged}
     assert kept == keys(evaluated)
 
 

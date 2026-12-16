@@ -142,9 +142,34 @@
         "projectile": "neutron",
         "target": "Ag-0",
         "notes": [
-            "EXFOR records this as scattering (SCT) summed over excitations up to 450 keV rather than as resolved elastic scattering; the supplement counts it as elastic, and it is kept on that basis"
+            "possible inelastic contamination (category A, docs/METHODS.md#inelastic-contamination): EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over every level up to 450 keV; the ground state was not separated from the levels below it (88.034, 93.125, 125.59, 132.762, 311.378, 324.81, 415.193, 420, 423.15 keV). Evidence: EXFOR 13638002 REACTION: '(47-AG-0(N,SCT)47-AG-0,PAR,DA)'; EXFOR 13638002 COMMON/DATA: 'E-LVL-MAX 450 KEV'; the supplement counts it as elastic, and it is kept on that basis"
         ],
         "summed_excitation_max_MeV": 0.45,
+        "inelastic_contamination": {
+            "category": "A",
+            "levels_MeV": [
+                0.088034,
+                0.093125,
+                0.12559,
+                0.132762,
+                0.311378,
+                0.32481,
+                0.415193,
+                0.42,
+                0.42315
+            ],
+            "evidence": [
+                {
+                    "source": "EXFOR 13638002 REACTION",
+                    "quote": "(47-AG-0(N,SCT)47-AG-0,PAR,DA)"
+                },
+                {
+                    "source": "EXFOR 13638002 COMMON/DATA",
+                    "quote": "E-LVL-MAX 450 KEV"
+                }
+            ],
+            "basis": "EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over every level up to 450 keV; the ground state was not separated from the levels below it (88.034, 93.125, 125.59, 132.762, 311.378, 324.81, 415.193, 420, 423.15 keV)"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 47], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 4.51, "target": [0, 47], "projectile": [1, 0], "values": true},
@@ -294,9 +319,34 @@
         "projectile": "neutron",
         "target": "Ag-0",
         "notes": [
-            "EXFOR records this as scattering (SCT) summed over excitations up to 450 keV rather than as resolved elastic scattering; the supplement counts it as elastic, and it is kept on that basis"
+            "possible inelastic contamination (category A, docs/METHODS.md#inelastic-contamination): EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over every level up to 450 keV; the ground state was not separated from the levels below it (88.034, 93.125, 125.59, 132.762, 311.378, 324.81, 415.193, 420, 423.15 keV). Evidence: EXFOR 13638002 REACTION: '(47-AG-0(N,SCT)47-AG-0,PAR,DA)'; EXFOR 13638002 COMMON/DATA: 'E-LVL-MAX 450 KEV'; the supplement counts it as elastic, and it is kept on that basis"
         ],
         "summed_excitation_max_MeV": 0.45,
+        "inelastic_contamination": {
+            "category": "A",
+            "levels_MeV": [
+                0.088034,
+                0.093125,
+                0.12559,
+                0.132762,
+                0.311378,
+                0.32481,
+                0.415193,
+                0.42,
+                0.42315
+            ],
+            "evidence": [
+                {
+                    "source": "EXFOR 13638002 REACTION",
+                    "quote": "(47-AG-0(N,SCT)47-AG-0,PAR,DA)"
+                },
+                {
+                    "source": "EXFOR 13638002 COMMON/DATA",
+                    "quote": "E-LVL-MAX 450 KEV"
+                }
+            ],
+            "basis": "EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over every level up to 450 keV; the ground state was not separated from the levels below it (88.034, 93.125, 125.59, 132.762, 311.378, 324.81, 415.193, 420, 423.15 keV)"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 47], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 5.01, "target": [0, 47], "projectile": [1, 0], "values": true},
@@ -446,9 +496,34 @@
         "projectile": "neutron",
         "target": "Ag-0",
         "notes": [
-            "EXFOR records this as scattering (SCT) summed over excitations up to 450 keV rather than as resolved elastic scattering; the supplement counts it as elastic, and it is kept on that basis"
+            "possible inelastic contamination (category A, docs/METHODS.md#inelastic-contamination): EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over every level up to 450 keV; the ground state was not separated from the levels below it (88.034, 93.125, 125.59, 132.762, 311.378, 324.81, 415.193, 420, 423.15 keV). Evidence: EXFOR 13638002 REACTION: '(47-AG-0(N,SCT)47-AG-0,PAR,DA)'; EXFOR 13638002 COMMON/DATA: 'E-LVL-MAX 450 KEV'; the supplement counts it as elastic, and it is kept on that basis"
         ],
         "summed_excitation_max_MeV": 0.45,
+        "inelastic_contamination": {
+            "category": "A",
+            "levels_MeV": [
+                0.088034,
+                0.093125,
+                0.12559,
+                0.132762,
+                0.311378,
+                0.32481,
+                0.415193,
+                0.42,
+                0.42315
+            ],
+            "evidence": [
+                {
+                    "source": "EXFOR 13638002 REACTION",
+                    "quote": "(47-AG-0(N,SCT)47-AG-0,PAR,DA)"
+                },
+                {
+                    "source": "EXFOR 13638002 COMMON/DATA",
+                    "quote": "E-LVL-MAX 450 KEV"
+                }
+            ],
+            "basis": "EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over every level up to 450 keV; the ground state was not separated from the levels below it (88.034, 93.125, 125.59, 132.762, 311.378, 324.81, 415.193, 420, 423.15 keV)"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 47], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 5.51, "target": [0, 47], "projectile": [1, 0], "values": true},
@@ -598,9 +673,34 @@
         "projectile": "neutron",
         "target": "Ag-0",
         "notes": [
-            "EXFOR records this as scattering (SCT) summed over excitations up to 450 keV rather than as resolved elastic scattering; the supplement counts it as elastic, and it is kept on that basis"
+            "possible inelastic contamination (category A, docs/METHODS.md#inelastic-contamination): EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over every level up to 450 keV; the ground state was not separated from the levels below it (88.034, 93.125, 125.59, 132.762, 311.378, 324.81, 415.193, 420, 423.15 keV). Evidence: EXFOR 13638002 REACTION: '(47-AG-0(N,SCT)47-AG-0,PAR,DA)'; EXFOR 13638002 COMMON/DATA: 'E-LVL-MAX 450 KEV'; the supplement counts it as elastic, and it is kept on that basis"
         ],
         "summed_excitation_max_MeV": 0.45,
+        "inelastic_contamination": {
+            "category": "A",
+            "levels_MeV": [
+                0.088034,
+                0.093125,
+                0.12559,
+                0.132762,
+                0.311378,
+                0.32481,
+                0.415193,
+                0.42,
+                0.42315
+            ],
+            "evidence": [
+                {
+                    "source": "EXFOR 13638002 REACTION",
+                    "quote": "(47-AG-0(N,SCT)47-AG-0,PAR,DA)"
+                },
+                {
+                    "source": "EXFOR 13638002 COMMON/DATA",
+                    "quote": "E-LVL-MAX 450 KEV"
+                }
+            ],
+            "basis": "EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over every level up to 450 keV; the ground state was not separated from the levels below it (88.034, 93.125, 125.59, 132.762, 311.378, 324.81, 415.193, 420, 423.15 keV)"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 47], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 5.91, "target": [0, 47], "projectile": [1, 0], "values": true},
@@ -750,9 +850,34 @@
         "projectile": "neutron",
         "target": "Ag-0",
         "notes": [
-            "EXFOR records this as scattering (SCT) summed over excitations up to 450 keV rather than as resolved elastic scattering; the supplement counts it as elastic, and it is kept on that basis"
+            "possible inelastic contamination (category A, docs/METHODS.md#inelastic-contamination): EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over every level up to 450 keV; the ground state was not separated from the levels below it (88.034, 93.125, 125.59, 132.762, 311.378, 324.81, 415.193, 420, 423.15 keV). Evidence: EXFOR 13638002 REACTION: '(47-AG-0(N,SCT)47-AG-0,PAR,DA)'; EXFOR 13638002 COMMON/DATA: 'E-LVL-MAX 450 KEV'; the supplement counts it as elastic, and it is kept on that basis"
         ],
         "summed_excitation_max_MeV": 0.45,
+        "inelastic_contamination": {
+            "category": "A",
+            "levels_MeV": [
+                0.088034,
+                0.093125,
+                0.12559,
+                0.132762,
+                0.311378,
+                0.32481,
+                0.415193,
+                0.42,
+                0.42315
+            ],
+            "evidence": [
+                {
+                    "source": "EXFOR 13638002 REACTION",
+                    "quote": "(47-AG-0(N,SCT)47-AG-0,PAR,DA)"
+                },
+                {
+                    "source": "EXFOR 13638002 COMMON/DATA",
+                    "quote": "E-LVL-MAX 450 KEV"
+                }
+            ],
+            "basis": "EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over every level up to 450 keV; the ground state was not separated from the levels below it (88.034, 93.125, 125.59, 132.762, 311.378, 324.81, 415.193, 420, 423.15 keV)"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 47], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 6.51, "target": [0, 47], "projectile": [1, 0], "values": true},
@@ -902,9 +1027,34 @@
         "projectile": "neutron",
         "target": "Ag-0",
         "notes": [
-            "EXFOR records this as scattering (SCT) summed over excitations up to 450 keV rather than as resolved elastic scattering; the supplement counts it as elastic, and it is kept on that basis"
+            "possible inelastic contamination (category A, docs/METHODS.md#inelastic-contamination): EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over every level up to 450 keV; the ground state was not separated from the levels below it (88.034, 93.125, 125.59, 132.762, 311.378, 324.81, 415.193, 420, 423.15 keV). Evidence: EXFOR 13638002 REACTION: '(47-AG-0(N,SCT)47-AG-0,PAR,DA)'; EXFOR 13638002 COMMON/DATA: 'E-LVL-MAX 450 KEV'; the supplement counts it as elastic, and it is kept on that basis"
         ],
         "summed_excitation_max_MeV": 0.45,
+        "inelastic_contamination": {
+            "category": "A",
+            "levels_MeV": [
+                0.088034,
+                0.093125,
+                0.12559,
+                0.132762,
+                0.311378,
+                0.32481,
+                0.415193,
+                0.42,
+                0.42315
+            ],
+            "evidence": [
+                {
+                    "source": "EXFOR 13638002 REACTION",
+                    "quote": "(47-AG-0(N,SCT)47-AG-0,PAR,DA)"
+                },
+                {
+                    "source": "EXFOR 13638002 COMMON/DATA",
+                    "quote": "E-LVL-MAX 450 KEV"
+                }
+            ],
+            "basis": "EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over every level up to 450 keV; the ground state was not separated from the levels below it (88.034, 93.125, 125.59, 132.762, 311.378, 324.81, 415.193, 420, 423.15 keV)"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 47], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 7.14, "target": [0, 47], "projectile": [1, 0], "values": true},
@@ -1054,9 +1204,34 @@
         "projectile": "neutron",
         "target": "Ag-0",
         "notes": [
-            "EXFOR records this as scattering (SCT) summed over excitations up to 450 keV rather than as resolved elastic scattering; the supplement counts it as elastic, and it is kept on that basis"
+            "possible inelastic contamination (category A, docs/METHODS.md#inelastic-contamination): EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over every level up to 450 keV; the ground state was not separated from the levels below it (88.034, 93.125, 125.59, 132.762, 311.378, 324.81, 415.193, 420, 423.15 keV). Evidence: EXFOR 13638002 REACTION: '(47-AG-0(N,SCT)47-AG-0,PAR,DA)'; EXFOR 13638002 COMMON/DATA: 'E-LVL-MAX 450 KEV'; the supplement counts it as elastic, and it is kept on that basis"
         ],
         "summed_excitation_max_MeV": 0.45,
+        "inelastic_contamination": {
+            "category": "A",
+            "levels_MeV": [
+                0.088034,
+                0.093125,
+                0.12559,
+                0.132762,
+                0.311378,
+                0.32481,
+                0.415193,
+                0.42,
+                0.42315
+            ],
+            "evidence": [
+                {
+                    "source": "EXFOR 13638002 REACTION",
+                    "quote": "(47-AG-0(N,SCT)47-AG-0,PAR,DA)"
+                },
+                {
+                    "source": "EXFOR 13638002 COMMON/DATA",
+                    "quote": "E-LVL-MAX 450 KEV"
+                }
+            ],
+            "basis": "EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over every level up to 450 keV; the ground state was not separated from the levels below it (88.034, 93.125, 125.59, 132.762, 311.378, 324.81, 415.193, 420, 423.15 keV)"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 47], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 7.51, "target": [0, 47], "projectile": [1, 0], "values": true},
@@ -1206,9 +1381,34 @@
         "projectile": "neutron",
         "target": "Ag-0",
         "notes": [
-            "EXFOR records this as scattering (SCT) summed over excitations up to 450 keV rather than as resolved elastic scattering; the supplement counts it as elastic, and it is kept on that basis"
+            "possible inelastic contamination (category A, docs/METHODS.md#inelastic-contamination): EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over every level up to 450 keV; the ground state was not separated from the levels below it (88.034, 93.125, 125.59, 132.762, 311.378, 324.81, 415.193, 420, 423.15 keV). Evidence: EXFOR 13638002 REACTION: '(47-AG-0(N,SCT)47-AG-0,PAR,DA)'; EXFOR 13638002 COMMON/DATA: 'E-LVL-MAX 450 KEV'; the supplement counts it as elastic, and it is kept on that basis"
         ],
         "summed_excitation_max_MeV": 0.45,
+        "inelastic_contamination": {
+            "category": "A",
+            "levels_MeV": [
+                0.088034,
+                0.093125,
+                0.12559,
+                0.132762,
+                0.311378,
+                0.32481,
+                0.415193,
+                0.42,
+                0.42315
+            ],
+            "evidence": [
+                {
+                    "source": "EXFOR 13638002 REACTION",
+                    "quote": "(47-AG-0(N,SCT)47-AG-0,PAR,DA)"
+                },
+                {
+                    "source": "EXFOR 13638002 COMMON/DATA",
+                    "quote": "E-LVL-MAX 450 KEV"
+                }
+            ],
+            "basis": "EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over every level up to 450 keV; the ground state was not separated from the levels below it (88.034, 93.125, 125.59, 132.762, 311.378, 324.81, 415.193, 420, 423.15 keV)"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 47], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 8.03, "target": [0, 47], "projectile": [1, 0], "values": true},
@@ -1358,9 +1558,34 @@
         "projectile": "neutron",
         "target": "Ag-0",
         "notes": [
-            "EXFOR records this as scattering (SCT) summed over excitations up to 450 keV rather than as resolved elastic scattering; the supplement counts it as elastic, and it is kept on that basis"
+            "possible inelastic contamination (category A, docs/METHODS.md#inelastic-contamination): EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over every level up to 450 keV; the ground state was not separated from the levels below it (88.034, 93.125, 125.59, 132.762, 311.378, 324.81, 415.193, 420, 423.15 keV). Evidence: EXFOR 13638002 REACTION: '(47-AG-0(N,SCT)47-AG-0,PAR,DA)'; EXFOR 13638002 COMMON/DATA: 'E-LVL-MAX 450 KEV'; the supplement counts it as elastic, and it is kept on that basis"
         ],
         "summed_excitation_max_MeV": 0.45,
+        "inelastic_contamination": {
+            "category": "A",
+            "levels_MeV": [
+                0.088034,
+                0.093125,
+                0.12559,
+                0.132762,
+                0.311378,
+                0.32481,
+                0.415193,
+                0.42,
+                0.42315
+            ],
+            "evidence": [
+                {
+                    "source": "EXFOR 13638002 REACTION",
+                    "quote": "(47-AG-0(N,SCT)47-AG-0,PAR,DA)"
+                },
+                {
+                    "source": "EXFOR 13638002 COMMON/DATA",
+                    "quote": "E-LVL-MAX 450 KEV"
+                }
+            ],
+            "basis": "EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over every level up to 450 keV; the ground state was not separated from the levels below it (88.034, 93.125, 125.59, 132.762, 311.378, 324.81, 415.193, 420, 423.15 keV)"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 47], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 8.41, "target": [0, 47], "projectile": [1, 0], "values": true},
@@ -1510,9 +1735,34 @@
         "projectile": "neutron",
         "target": "Ag-0",
         "notes": [
-            "EXFOR records this as scattering (SCT) summed over excitations up to 450 keV rather than as resolved elastic scattering; the supplement counts it as elastic, and it is kept on that basis"
+            "possible inelastic contamination (category A, docs/METHODS.md#inelastic-contamination): EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over every level up to 450 keV; the ground state was not separated from the levels below it (88.034, 93.125, 125.59, 132.762, 311.378, 324.81, 415.193, 420, 423.15 keV). Evidence: EXFOR 13638002 REACTION: '(47-AG-0(N,SCT)47-AG-0,PAR,DA)'; EXFOR 13638002 COMMON/DATA: 'E-LVL-MAX 450 KEV'; the supplement counts it as elastic, and it is kept on that basis"
         ],
         "summed_excitation_max_MeV": 0.45,
+        "inelastic_contamination": {
+            "category": "A",
+            "levels_MeV": [
+                0.088034,
+                0.093125,
+                0.12559,
+                0.132762,
+                0.311378,
+                0.32481,
+                0.415193,
+                0.42,
+                0.42315
+            ],
+            "evidence": [
+                {
+                    "source": "EXFOR 13638002 REACTION",
+                    "quote": "(47-AG-0(N,SCT)47-AG-0,PAR,DA)"
+                },
+                {
+                    "source": "EXFOR 13638002 COMMON/DATA",
+                    "quote": "E-LVL-MAX 450 KEV"
+                }
+            ],
+            "basis": "EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over every level up to 450 keV; the ground state was not separated from the levels below it (88.034, 93.125, 125.59, 132.762, 311.378, 324.81, 415.193, 420, 423.15 keV)"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 47], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 9.06, "target": [0, 47], "projectile": [1, 0], "values": true},
@@ -1659,9 +1909,34 @@
         "projectile": "neutron",
         "target": "Ag-0",
         "notes": [
-            "EXFOR records this as scattering (SCT) summed over excitations up to 450 keV rather than as resolved elastic scattering; the supplement counts it as elastic, and it is kept on that basis"
+            "possible inelastic contamination (category A, docs/METHODS.md#inelastic-contamination): EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over every level up to 450 keV; the ground state was not separated from the levels below it (88.034, 93.125, 125.59, 132.762, 311.378, 324.81, 415.193, 420, 423.15 keV). Evidence: EXFOR 13638002 REACTION: '(47-AG-0(N,SCT)47-AG-0,PAR,DA)'; EXFOR 13638002 COMMON/DATA: 'E-LVL-MAX 450 KEV'; the supplement counts it as elastic, and it is kept on that basis"
         ],
         "summed_excitation_max_MeV": 0.45,
+        "inelastic_contamination": {
+            "category": "A",
+            "levels_MeV": [
+                0.088034,
+                0.093125,
+                0.12559,
+                0.132762,
+                0.311378,
+                0.32481,
+                0.415193,
+                0.42,
+                0.42315
+            ],
+            "evidence": [
+                {
+                    "source": "EXFOR 13638002 REACTION",
+                    "quote": "(47-AG-0(N,SCT)47-AG-0,PAR,DA)"
+                },
+                {
+                    "source": "EXFOR 13638002 COMMON/DATA",
+                    "quote": "E-LVL-MAX 450 KEV"
+                }
+            ],
+            "basis": "EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over every level up to 450 keV; the ground state was not separated from the levels below it (88.034, 93.125, 125.59, 132.762, 311.378, 324.81, 415.193, 420, 423.15 keV)"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 47], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 9.51, "target": [0, 47], "projectile": [1, 0], "values": true},
@@ -1811,9 +2086,34 @@
         "projectile": "neutron",
         "target": "Ag-0",
         "notes": [
-            "EXFOR records this as scattering (SCT) summed over excitations up to 450 keV rather than as resolved elastic scattering; the supplement counts it as elastic, and it is kept on that basis"
+            "possible inelastic contamination (category A, docs/METHODS.md#inelastic-contamination): EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over every level up to 450 keV; the ground state was not separated from the levels below it (88.034, 93.125, 125.59, 132.762, 311.378, 324.81, 415.193, 420, 423.15 keV). Evidence: EXFOR 13638002 REACTION: '(47-AG-0(N,SCT)47-AG-0,PAR,DA)'; EXFOR 13638002 COMMON/DATA: 'E-LVL-MAX 450 KEV'; the supplement counts it as elastic, and it is kept on that basis"
         ],
         "summed_excitation_max_MeV": 0.45,
+        "inelastic_contamination": {
+            "category": "A",
+            "levels_MeV": [
+                0.088034,
+                0.093125,
+                0.12559,
+                0.132762,
+                0.311378,
+                0.32481,
+                0.415193,
+                0.42,
+                0.42315
+            ],
+            "evidence": [
+                {
+                    "source": "EXFOR 13638002 REACTION",
+                    "quote": "(47-AG-0(N,SCT)47-AG-0,PAR,DA)"
+                },
+                {
+                    "source": "EXFOR 13638002 COMMON/DATA",
+                    "quote": "E-LVL-MAX 450 KEV"
+                }
+            ],
+            "basis": "EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over every level up to 450 keV; the ground state was not separated from the levels below it (88.034, 93.125, 125.59, 132.762, 311.378, 324.81, 415.193, 420, 423.15 keV)"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 47], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "frame", "reason": "EXFOR DATA with lab angles", "E": 9.99, "target": [0, 47], "projectile": [1, 0], "values": true},

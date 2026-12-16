@@ -25,7 +25,8 @@ Records extend what `exfor_tools` writes (`Distribution.to_dataframe`), so files
 | `flag_notes` | with `data.flag`: what each flag value means (the BIB keyword FLAG), keyed by the value as text (`"1"`) |
 | `notes` | provenance remarks no step carries: natural targets, EXFOR reassignments and substitutions, frame verdicts, "derived from" / "copied from" lines |
 | `chain` | how the record was made: the steps from the EXFOR read to the record (docs/CHAIN.md) |
-| `summed_excitation_max_MeV` | only on quasi-elastic records (EXFOR `SCT`, summed below an upper bound on the residual's excitation): that bound. The published corpora count them as elastic; a consumer may filter on it |
+| `summed_excitation_max_MeV` | only on quasi-elastic records (EXFOR `SCT`, summed below an upper bound on the residual's excitation, or over the levels it lists): that bound, or the highest level. The published corpora count them as elastic; a consumer may filter on it |
+| `inelastic_contamination` | only on records that may include inelastic scattering (docs/METHODS.md, Inelastic contamination): `category` (A: `SCT` below a bound; B: `SCT` over listed levels; C: the EXFOR text or supplement says so; D: an unresolved first excited state below 150 keV), `levels_MeV` (the excited levels involved, or null if unknown), `basis` (why), `evidence` (a list of `source`, `quote`: EXFOR text verbatim). A note repeats it. `kduq_evaluated` leaves these records out |
 | `norm_group`, `normalization_components` | angular records of the ELM corpora (elastic dσ/dΩ and σ/σ_R, A_y, (p,n), and their `_direct` copies): the shared normalisation group and its `scale` components, as on the integral records below (docs/METHODS.md, Normalisation groups of angular records) |
 | `value_frame_unresolved` | EXFOR codes the values with `ANG-CM` but neither the entry nor the paper settles their frame: they are taken as CM, and this gives why (verdicts: `evidence/frame_verdicts.tsv`) |
 

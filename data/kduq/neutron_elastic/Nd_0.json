@@ -49,9 +49,28 @@
         "projectile": "neutron",
         "target": "Nd-0",
         "notes": [
-            "EXFOR records this as scattering (SCT) summed over excitations up to 250 keV rather than as resolved elastic scattering; the supplement counts it as elastic, and it is kept on that basis"
+            "possible inelastic contamination (category A, docs/METHODS.md#inelastic-contamination): EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over every level up to 250 keV; the ground state was not separated from the levels below it (67.167, 72.486, 130.21 keV). Evidence: EXFOR 21110009 REACTION: '(60-ND-0(N,SCT)60-ND-0,PAR,DA)'; EXFOR 21110009 COMMON/DATA: 'E-LVL-MAX 250 KEV'; the supplement counts it as elastic, and it is kept on that basis"
         ],
         "summed_excitation_max_MeV": 0.25,
+        "inelastic_contamination": {
+            "category": "A",
+            "levels_MeV": [
+                0.067167,
+                0.072486,
+                0.13021
+            ],
+            "evidence": [
+                {
+                    "source": "EXFOR 21110009 REACTION",
+                    "quote": "(60-ND-0(N,SCT)60-ND-0,PAR,DA)"
+                },
+                {
+                    "source": "EXFOR 21110009 COMMON/DATA",
+                    "quote": "E-LVL-MAX 250 KEV"
+                }
+            ],
+            "basis": "EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over every level up to 250 keV; the ground state was not separated from the levels below it (67.167, 72.486, 130.21 keV)"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [0, 60], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}

@@ -139,7 +139,27 @@
         "sector": "neutron_elastic",
         "projectile": "neutron",
         "target": "Mn-55",
-        "notes": [],
+        "notes": [
+            "possible inelastic contamination (category B, docs/METHODS.md#inelastic-contamination): EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over the levels it lists: the ground state and 125.949 keV. Evidence: EXFOR 10633007 REACTION: '(25-MN-55(N,SCT)25-MN-55,DI,DA,,MSC)'; EXFOR 10633007 COMMON/DATA: 'LVL-NUMB 0; LVL-NUMB 1'; the supplement counts it as elastic, and it is kept on that basis"
+        ],
+        "summed_excitation_max_MeV": 0.125949,
+        "inelastic_contamination": {
+            "category": "B",
+            "levels_MeV": [
+                0.125949
+            ],
+            "evidence": [
+                {
+                    "source": "EXFOR 10633007 REACTION",
+                    "quote": "(25-MN-55(N,SCT)25-MN-55,DI,DA,,MSC)"
+                },
+                {
+                    "source": "EXFOR 10633007 COMMON/DATA",
+                    "quote": "LVL-NUMB 0; LVL-NUMB 1"
+                }
+            ],
+            "basis": "EXFOR codes the data as scattering (SCT: elastic + inelastic) summed over the levels it lists: the ground state and 125.949 keV"
+        },
         "chain": [
             {"op": "read", "args": {"quantity": "dXS/dA", "reaction": {"target": [55, 25], "projectile": [1, 0], "process": "el"}, "settings": {"elastic_only": true, "parsing_kwargs": {"statistical_err_labels": ["DATA-ERR1", "DATA-ERR2"], "statistical_err_treatment": "independent", "systematic_err_labels": []}, "filter_kwargs": {"min_num_pts": 1, "allow_cos": true, "filter_lab_angle": false}}, "rank": 0}},
             {"op": "norm", "stage": "convert", "reason": "none reported", "to": 0.05, "default": true}
