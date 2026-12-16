@@ -133,15 +133,18 @@ def test_records_unique():
     Ay of one 38 MeV data set under one key)."""
     # integral sets: one subentry can hold several measurements (14269002, natC sigma_tot of two samples, pointers 1
     # and 2), so their first value is part of the key; a duplicate repeats it. Angular sets split across pointers of
-    # one subentry are merged into one record (E1667006; elm_curate.merge_pointer_sets), so they need no such key
-    keys = Counter((p.parent.name, p.stem, r["EXFORAccessionNumber"], r.get("energy"), r.get("ex_energy"),
+    # one subentry are merged into one record (E1667006; elm_curate.merge_pointer_sets), so they need no such key.
+    # The runs of a FLAG-split data set (spec/flags.csv) are separate records: the run label is part of the identity
+    keys = Counter((p.parent.name, p.stem, r["EXFORAccessionNumber"], r.get("run"), r.get("energy"), r.get("ex_energy"),
                     r["data"]["y"][0] if "energy" not in r else None) for p, r in _records())
     assert not [k for k, n in keys.items() if n > 1]
 
 
 def test_angular_records_have_distinct_angles():
+    """The minimum-angle rules apply to a FLAG-split data set as a whole, before the split (elm_curate.split_runs):
+    its runs are not held to them."""
     for path, rec in _records():
-        if "energy" in rec:
+        if "energy" in rec and "run" not in rec:
             assert len(set(np.round(rec["data"]["x"], 2))) >= elm_light.MIN_DISTINCT_ANGLES, (path, rec["EXFORAccessionNumber"])
 
 

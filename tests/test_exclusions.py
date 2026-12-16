@@ -98,7 +98,7 @@ def test_entries_end_in_exclude(corpus, docs):
 
 @pytest.mark.parametrize("corpus", CORPORA)
 def test_no_data_set_left_out_twice(corpus, docs):
-    fields = ("subentry", "entry", "pointer", "target", "projectile", "quantity", "type", "energy", "energies",
+    fields = ("subentry", "entry", "pointer", "run", "target", "projectile", "quantity", "type", "energy", "energies",
               "ex_energy")
     for sector, section in docs[corpus]["sectors"].items():
         ids = Counter(tuple(json.dumps(e.get(f)) for f in fields) for e in section["excluded"])

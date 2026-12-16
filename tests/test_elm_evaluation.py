@@ -294,13 +294,13 @@ def test_direct_copies_inherit_the_parent_curation(corpus):
     for parent_sector in ("elastic_diff_xs", "proton_reaction"):
         parents = {}
         for path, rec in _sector_records(root, parent_sector):
-            key = (path.stem, rec["EXFORAccessionNumber"], rec.get("pointer"), rec.get("energy"), rec.get("ex_energy"),
-                   rec["projectile"])
+            key = (path.stem, rec["EXFORAccessionNumber"], rec.get("pointer"), rec.get("run"), rec.get("energy"),
+                   rec.get("ex_energy"), rec["projectile"])
             parents.setdefault(key, []).append(rec)
         n = 0
         for path, rec in _sector_records(root, parent_sector + "_direct"):
-            key = (path.stem, rec["EXFORAccessionNumber"], rec.get("pointer"), rec.get("energy"), rec.get("ex_energy"),
-                   rec["projectile"])
+            key = (path.stem, rec["EXFORAccessionNumber"], rec.get("pointer"), rec.get("run"), rec.get("energy"),
+                   rec.get("ex_energy"), rec["projectile"])
             matches = [p for p in parents.get(key, []) if p["data"]["x"] == rec["data"]["x"]]
             assert matches, (path, key)
             p = matches[0]
