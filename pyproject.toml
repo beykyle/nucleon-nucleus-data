@@ -27,19 +27,24 @@ curate = [
     "x4i3>=1.2.6",  # PyPI 1.2.6 carries the multi-line row fix ([0:66]); Kyle 12-11: the fork is dropped
 ]
 # Review tooling (nn_corpora.review: items, HTML dossiers, trace, plots; KD03 overlays). KD03 is computed with jitr
-# alone, at elm_predict's pinned revision (jitr v4, JAX core; not on PyPI); the core never imports it.
+# alone (jitr v4, JAX core; not on PyPI); the core never imports it. One jitr pin for the review and dev extras:
+# jax-core 18e4975, the first commit with jitr.utils.kinematics.jacobian_lab_to_cm (tests/test_frame_kinematics.py).
+# Both pins move to the jitr v4 release when it lands.
 review = [
     "nn-corpora[curate]",
-    "jitr @ git+https://github.com/beykyle/jitr.git@c9308f55f40779eac33e21cd516f2fc5b0102a3f ; python_version >= '3.12'",
+    "jitr @ git+https://github.com/beykyle/jitr.git@18e4975a0524a479a299323b49d4580337eaa7e5 ; python_version >= '3.12'",
     "pyyaml>=6.0",
 ]
 dev = [
     "nn-corpora[curate]",
     "pytest>=8.0",
     # jitr is NOT a curation dependency. It is installed for tests only, to check
-    # that src/nn_corpora/kinematics.py reproduces the Rutherford cross section and
-    # kinematics that rxmc uses downstream. See tests/test_kinematics.py.
-    "jitr>=2.5",
+    # that src/nn_corpora/kinematics.py reproduces the Rutherford cross section,
+    # kinematics and lab/CM Jacobian that rxmc uses downstream (tests/test_kinematics.py,
+    # tests/test_frame_kinematics.py). The review extra's pin (moves to the jitr v4
+    # release when it lands); PyPI jitr on Python 3.11, which jitr v4 does not support.
+    "jitr @ git+https://github.com/beykyle/jitr.git@18e4975a0524a479a299323b49d4580337eaa7e5 ; python_version >= '3.12'",
+    "jitr>=2.5 ; python_version < '3.12'",
     "jupyter>=1.0",  # notebooks run with jupyter nbconvert --execute (the one runner)
     "ipykernel>=6.29",
 ]
@@ -51,7 +56,7 @@ exfor-tools = { path = "external/exfor_tools", editable = true }
 # a scratch copy of the 2025-12-31 release with its own index.
 
 [tool.hatch.metadata]
-allow-direct-references = true  # jitr at elm_predict's pin (the review extra)
+allow-direct-references = true  # jitr at its git pin (the review and dev extras)
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/nn_corpora"]

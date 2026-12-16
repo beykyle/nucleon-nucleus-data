@@ -1,5 +1,5 @@
 """The KD03 overlay (nn_corpora.review.kd03, jitr alone) equals elm_predict's KD03 (rxmc on jitr) at shared points
-(review environment: jitr at elm_predict's pin, scripts/review_env.sh; the comparison with elm_predict needs its
+(review environment: jitr at the review extra's pin, scripts/review_env.sh; the comparison with elm_predict needs its
 environment and ELM_PREDICT_DIR, skipped elsewhere)."""
 from __future__ import annotations
 

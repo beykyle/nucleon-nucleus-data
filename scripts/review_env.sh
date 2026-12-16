@@ -4,8 +4,8 @@
 #
 #   NN_X4DB=<the build's X43I_DATAPATH> scripts/review_env.sh [ENV_DIR]        default .venv-review (REVIEW_ENV for scripts/review_py.sh)
 #
-# KD03 is computed with jitr alone, at elm_predict's pinned revision (jitr v4, JAX core), which the review extra
-# names; the core curation never imports it.
+# KD03 is computed with jitr alone, at the revision the review extra pins (jitr v4, JAX core: jax-core 18e4975);
+# the core curation never imports it.
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 ENV=${1:-$ROOT/.venv-review}

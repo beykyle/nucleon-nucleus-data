@@ -114,7 +114,7 @@ root, logs to `logs/`).
 | `nn_corpora.review.kd03`, `scripts/kd03_cache.py` | KD03 curves drawn behind the data (never a curation input), computed with jitr as elm_predict computes them; cached in `NN_REVIEW_CACHE` (default `build/review/kd03_cache`); `scripts/kd03_cache.slurm` fills the cache as a slurm array |
 
 The KD03 environment: `scripts/review_env.sh [ENV]` builds a venv (default `.venv-review`) with the `review` extra,
-which names jitr at elm_predict's pinned revision (KD03 is computed with jitr alone; the core never imports it).
+which names jitr at its pinned revision, jax-core 18e4975 (KD03 is computed with jitr alone; the core never imports it).
 `scripts/review_py.sh` runs that environment's python (`REVIEW_ENV`) with `X43I_DATAPATH` set from `NN_X4DB`, which it
 requires: a trace replays from the build's EXFOR database and no other (an `X43I_DATAPATH` from a login profile, which
 slurm jobs inherit, may name an older database whose index has rows without data sets). Without jitr everything but

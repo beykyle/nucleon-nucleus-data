@@ -912,8 +912,8 @@ wheels = [
 
 [[package]]
 name = "jitr"
-version = "3.0.2.dev52+gc9308f55f"
-source = { git = "https://github.com/beykyle/jitr.git?rev=c9308f55f40779eac33e21cd516f2fc5b0102a3f#c9308f55f40779eac33e21cd516f2fc5b0102a3f" }
+version = "3.0.2.dev60+g18e4975a0"
+source = { git = "https://github.com/beykyle/jitr.git?rev=18e4975a0524a479a299323b49d4580337eaa7e5#18e4975a0524a479a299323b49d4580337eaa7e5" }
 resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'win32'",
     "python_full_version >= '3.14' and sys_platform == 'emscripten'",
@@ -1651,7 +1651,7 @@ dev = [
     { name = "exfor-tools" },
     { name = "ipykernel" },
     { name = "jitr", version = "2.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
-    { name = "jitr", version = "3.0.2.dev52+gc9308f55f", source = { git = "https://github.com/beykyle/jitr.git?rev=c9308f55f40779eac33e21cd516f2fc5b0102a3f#c9308f55f40779eac33e21cd516f2fc5b0102a3f" }, marker = "python_full_version >= '3.12'" },
+    { name = "jitr", version = "3.0.2.dev60+g18e4975a0", source = { git = "https://github.com/beykyle/jitr.git?rev=18e4975a0524a479a299323b49d4580337eaa7e5#18e4975a0524a479a299323b49d4580337eaa7e5" }, marker = "python_full_version >= '3.12'" },
     { name = "jupyter" },
     { name = "matplotlib" },
     { name = "pandas" },
@@ -1660,7 +1660,7 @@ dev = [
 ]
 review = [
     { name = "exfor-tools" },
-    { name = "jitr", version = "3.0.2.dev52+gc9308f55f", source = { git = "https://github.com/beykyle/jitr.git?rev=c9308f55f40779eac33e21cd516f2fc5b0102a3f#c9308f55f40779eac33e21cd516f2fc5b0102a3f" }, marker = "python_full_version >= '3.12'" },
+    { name = "jitr", version = "3.0.2.dev60+g18e4975a0", source = { git = "https://github.com/beykyle/jitr.git?rev=18e4975a0524a479a299323b49d4580337eaa7e5#18e4975a0524a479a299323b49d4580337eaa7e5" }, marker = "python_full_version >= '3.12'" },
     { name = "matplotlib" },
     { name = "pandas" },
     { name = "pyyaml" },
@@ -1671,8 +1671,9 @@ review = [
 requires-dist = [
     { name = "exfor-tools", marker = "extra == 'curate'", editable = "external/exfor_tools" },
     { name = "ipykernel", marker = "extra == 'dev'", specifier = ">=6.29" },
-    { name = "jitr", marker = "python_full_version >= '3.12' and extra == 'review'", git = "https://github.com/beykyle/jitr.git?rev=c9308f55f40779eac33e21cd516f2fc5b0102a3f" },
-    { name = "jitr", marker = "extra == 'dev'", specifier = ">=2.5" },
+    { name = "jitr", marker = "python_full_version >= '3.12' and extra == 'dev'", git = "https://github.com/beykyle/jitr.git?rev=18e4975a0524a479a299323b49d4580337eaa7e5" },
+    { name = "jitr", marker = "python_full_version >= '3.12' and extra == 'review'", git = "https://github.com/beykyle/jitr.git?rev=18e4975a0524a479a299323b49d4580337eaa7e5" },
+    { name = "jitr", marker = "python_full_version < '3.12' and extra == 'dev'", specifier = ">=2.5" },
     { name = "jupyter", marker = "extra == 'dev'", specifier = ">=1.0" },
     { name = "matplotlib", marker = "extra == 'curate'", specifier = ">=3.7" },
     { name = "nn-corpora", extras = ["curate"], marker = "extra == 'dev'" },

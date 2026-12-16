@@ -27,8 +27,8 @@ from pathlib import Path
 import numpy as np
 
 CACHE = Path(os.environ.get("NN_REVIEW_CACHE", Path(__file__).resolve().parents[3] / "build" / "review" / "kd03_cache"))
-#: elm_predict's pins (env/pyproject.toml); part of the cache key
-JITR_REV = "c9308f55f40779eac33e21cd516f2fc5b0102a3f"
+#: the jitr revision of the review extra (pyproject.toml); part of the cache key
+JITR_REV = "18e4975a0524a479a299323b49d4580337eaa7e5"
 VERSION = 2
 
 #: elm_predict solver settings (configs/extrapolation_v1.toml)
