@@ -39,7 +39,6 @@ from dataclasses import dataclass, field, replace
 import numpy as np
 
 from .. import averaging as AV
-from ..serialize import record_files
 
 #: factor-2 energy bins (MeV): the fluctuation estimate's, extended to 328 MeV
 EDGES = 0.01 * 2.0 ** np.arange(0, 16)
@@ -56,8 +55,9 @@ Z_GROSS = 5.0       #: pre-clean: a set x bin cell this far from the others is s
 DEV_LARGE = 0.10    #: a set x bin deviation this large (ratio − 1) is flagged already at |z| > 2
 FLOOR_NOW = 0.02    #: the current per-point floor (decisions); the keep rule ignores flagged ranges below it
 SHAPE_E0 = 60.0     #: MeV; the lab-family shape term starts here
-#: lab families with one shared shape above SHAPE_E0 (EXFOR entries). Both are LANSCE/WNR measurements, two setups or
-#: eras at one facility: Finlay 1993 and Abfalterer 2001 (one setup line), and Pruitt 2020 (a later setup)
+#: lab families with one shared shape above SHAPE_E0 (EXFOR entries): a diagnostic grouping only. All are LANSCE/WNR
+#: measurements; the curated drift mode (decisions.DRIFT_SETUP) gives Finlay 1993, Abfalterer 2001 and each Pruitt
+#: run configuration their own setup and coefficient
 LAB_FAMILIES = {"Finlay 1993 / Abfalterer 2001": ("13569", "13753"), "Pruitt 2020": ("14661",)}
 #: σ bounds of the fit (relative)
 SIG_MIN, SIG_MAX = 1e-4, 1.0
@@ -97,8 +97,8 @@ class SetData:
     other_sys: str          #: the other stated systematic components
     smooth_min: float = 0.0  #: regions.smooth_min_MeV: below it the system shows resonance structure
     group: str = ""          #: normalisation group (``common.colour_key``): its sets share one offset ν
-    err_flagged: np.ndarray | None = None  #: reported errors flagged implausible (``implausible_point_errors``): out of
-    #: the reported-error statistics
+    err_flagged: np.ndarray | None = None  #: every point of a set with reported errors flagged implausible
+    #: (``implausible_point_errors``, in part of its range): the whole set is out of the reported-error statistics
 
     @property
     def err_stats(self) -> np.ndarray:
@@ -147,8 +147,7 @@ def load_sets(data_dir, corpus: str, sector: str, compute: bool = True, warn=pri
     proj = INTEGRAL[sector]
     emax = float((kd03.E_TOTAL if proj == "neutron" else kd03.E_REACTION).max())
     out = []
-    files = record_files((Path(data_dir) / corpus / sector).glob("*.json"))
-    for f in sorted(files, key=lambda p: R.stem_order(p.stem)):
+    for f in sorted((Path(data_dir) / corpus / sector).glob("*.json"), key=lambda p: R.stem_order(p.stem)):
         for rec in R.load(f):
             if R.status(rec) != "use":
                 continue
@@ -181,7 +180,7 @@ def load_sets(data_dir, corpus: str, sector: str, compute: bool = True, warn=pri
                                float(rec["data"].get("systematic_normalization_error") or 0.0), norm_kind(text), text,
                                role_of(rec), _other_sys(rec),
                                float((rec.get("regions") or {}).get("smooth_min_MeV") or 0.0), R.colour_key(rec),
-                               C.implausible_error_mask(rec, x)))
+                               np.full(x.size, bool(rec.get("implausible_point_errors")))))
     return out
 
 

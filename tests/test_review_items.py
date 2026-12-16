@@ -626,7 +626,7 @@ def test_systematics_page_explains_every_term_with_build_examples(tmp_path):
                                  "element_s": {"20": [0.04, 0.04, 0.01]}, "prior": {"A": "c_A ~ N(1, 1)"},
                                  "cap": 0.3, "evidence": "pairs", "groups": {}},
         "self_shielding_tau": {"group_key": "<subentry>/self_shielding_tau", "records": ["14661008 (Ni-0)"]}}}
-    (d / "systematic_modes.json").write_text(json.dumps(modes))
+    (d.parent / "systematic_modes.json").write_text(json.dumps(modes))
     drift = {"group": "14661/x/drift", "fraction": 0.0679, "kind": "shape", "form": "linear above E0",
              "mode": "high_energy_drift", "E0_MeV": 50, "E_ref_MeV": 300}
     cls = {"group": "self_shielding/class_A", "fraction": 0.0139, "kind": "shape", "form": "tabulated",

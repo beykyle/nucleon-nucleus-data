@@ -7,7 +7,6 @@ import pytest
 
 from nn_corpora import decisions as D
 from nn_corpora import annotate, exclusions, spec
-from nn_corpora.serialize import record_files
 
 INTEGRAL = ("neutron_total", "proton_reaction", "proton_reaction_inverse")
 
@@ -15,7 +14,7 @@ INTEGRAL = ("neutron_total", "proton_reaction", "proton_reaction_inverse")
 def records(sectors=INTEGRAL, corpora=spec.ELM_CORPORA):
     for c in corpora:
         for s in sectors:
-            for path in record_files((spec.DATA_DIR / c / s).glob("*.json")):
+            for path in sorted((spec.DATA_DIR / c / s).glob("*.json")):
                 for r in json.loads(path.read_text()):
                     yield path, r
 
@@ -76,12 +75,18 @@ def test_12c_evaluation_set():
             for sub in subs:
                 st = annotate.selection(recs[sub])["evaluation_sets"][D.EVAL_12C]
                 assert (st["alternative_group"], st["alternative"]) == (group, option)
-    # the cyclotron rule is the pre-1980 data (coordinator 12-10): Franz 1988, Gordon 1983 not caught
-    for sub in sorted({"22117003", "12839003"} - gone):
-        assert annotate.selection(recs[sub])["evaluation_sets"][D.EVAL_12C]["status"] == "not_selected", sub
-    rules = [r for r in recs.values()
-             if annotate.selection(r)["evaluation_sets"][D.EVAL_12C]["reason"] in D.EVAL_12C_RULES.values()]
-    assert len(rules) >= 3  # the cyclotron groups (the single-point 14 MeV sets are left out by the few-point rule)
+    # the cyclotron rule is the pre-1980 data (coordinator 12-10): Franz 1988 (22117003, left out by the few-point
+    # rule: 8 points, covered by denser natC sets), Gordon 1983 not caught
+    assert "22117003" in gone
+    assert annotate.selection(recs["12839003"])["evaluation_sets"][D.EVAL_12C]["status"] == "not_selected"
+    rules = {s for s, r in recs.items()
+             if annotate.selection(r)["evaluation_sets"][D.EVAL_12C]["reason"] in D.EVAL_12C_RULES.values()}
+    # every set the two rules catch (single-point 14 MeV; 40-190 MeV cyclotron) is caught, or left out by the few-point
+    # rule (fewer than 10 points, covered by denser natC sets); the few-point rule took 22 of the 25
+    caught = {"10230003", "10379004", "10379005", "10379006", "11039007", "11041004", "11053004", "11057005",
+              "11081005", "11088004", "11146006", "11151003", "11174007", "11177003", "11338002", "12069015",
+              "12524007", "12641004", "13038003", "13850002", "20907006", "21257002", "21378003", "22573004", "40709003"}
+    assert caught <= rules | gone and rules >= {"11088004", "11338002", "21378003"}
     # no record is both a member and set aside, and none outside 12C carries the set
     for p, r in records(("neutron_total",)):
         if p.stem not in ("C_12", "C_0"):
@@ -118,7 +123,7 @@ def test_angular_selection_keys_match_records():
     have = set()
     for c in spec.ELM_CORPORA:
         for s in ("elastic_diff_xs", "charge_exchange"):
-            for path in record_files((spec.DATA_DIR / c / s).glob("*.json")):
+            for path in sorted((spec.DATA_DIR / c / s).glob("*.json")):
                 for r in json.loads(path.read_text()):
                     have.add((s, r["EXFORAccessionNumber"], r.get("energy")))
     for sector, sub, energy, action, why in D.ANGULAR_SELECTION:
@@ -200,7 +205,7 @@ def test_pruitt_energy_systematic_and_run_configuration():
         assert len(shape) == 1 and shape[0]["kind"] == "shape" and shape[0]["zero_mean"]
         assert (shape[0]["E0_MeV"], shape[0]["E_ref_MeV"]) == (D.DRIFT_E0, D.DRIFT_E_REF)
         assert shape[0]["prior"] == {"amplitude": "half_normal", "scale": D.DRIFT_PRIOR_SCALE}
-        rc = r.get("run_configuration", {}).get("group", "14661/config_not_stated")
+        rc = r.get("run_configuration", {}).get("group", r["EXFORAccessionNumber"])  # not stated: its own
         assert shape[0]["group"] == f"{rc}/drift"
         assert "energy_dependent_systematic" not in r
     assert seen >= 8
@@ -323,7 +328,7 @@ def test_kyle_1210_answers_in_the_written_data():
                        for c in r["normalization_components"])
         if sub in D.SIBLING_ASSAY:  # Musaelyan: sibling elastic assays, flagged
             sib, a, f = D.SIBLING_ASSAY[sub]
-            # used, unless every point lies in the system's integral window (none at present)
+            # used, unless every point lies in the system's integral window (41005031, 124Sn: all below 2.56 MeV)
             assert r["composition"]["isotopes"] == [[a, 50, f]] and (sel["default_use"] is True or _only_window(sel))
             assert any("assay from sibling subentry " + sib in x for x in sel["flags"])
         if sub in D.SILENT_CO.split():  # 98 % rule: silent C / O are natural
@@ -380,7 +385,7 @@ def test_review_1210_rebuild_in_the_written_data():
     n = 0
     for c in ("elm_light",):
         for s in ("elastic_diff_xs", "elastic_diff_xs_direct"):
-            for path in record_files((spec.DATA_DIR / c / s).glob("*.json")):
+            for path in sorted((spec.DATA_DIR / c / s).glob("*.json")):
                 for r in json.loads(path.read_text()):
                     sub = r["EXFORAccessionNumber"]
                     if sub in elm_light.LAB_FRAME_EXCLUDED:
@@ -420,3 +425,15 @@ def test_natural_sm_sigtot_in_elm_test():
     assert len(recs) + len({"11320009", "11733008"} & _sparse(D.TEST_CORPUS)) >= 5  # (two few-point sets left out)
     assert all(r["out_of_domain"] == "deformed" and r["sector"] == "neutron_total" for r in recs)
     assert all("regions" in r and r["regions"]["write_from_MeV"] < D.HOLDOUT_E_MIN for r in recs)  # main curation
+
+
+def test_a_normalisation_group_holds_one_fraction():
+    """A scale group is one term: every record in it carries the same fraction (sample groups of subentries that state
+    different normalisations are split per subentry)."""
+    fractions: dict[str, set] = {}
+    for p, r in records(("neutron_total",)):
+        for c in r["normalization_components"]:
+            if c["kind"] == "scale":
+                fractions.setdefault(c["group"], set()).add(round(c["fraction"], 6))
+    assert {g: f for g, f in fractions.items() if len(f) > 1} == {}
+    assert "10791/sample/Mg_0/0.2192" not in fractions  # Weigmann 10791002 (3 %) and 10791010 (5 %): one group each

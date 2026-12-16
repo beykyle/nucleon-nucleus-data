@@ -350,7 +350,7 @@ def duplicates(ctx: Context):
                 fp = fingerprint(r)
                 if fp is not None:
                     seen[fp].append((corpus, stem, sec, r))
-    for group in seen.values():
+    for group in seen.values():  # a data set is (sector, subentry): the same subentry in two sectors is two sets
         if len({str(r["EXFORAccessionNumber"])[:8] for *_, r in group}) < 2:
             continue
         for corpus, stem, sec, r in group:
@@ -361,11 +361,11 @@ def duplicates(ctx: Context):
             names = "; ".join(f"{R.set_label(o)} ({c}/{s} {sc}{'' if R.energy_of(o) is None else f', {R.energy_of(o):g} MeV'})"
                               for c, s, sc, o in other)
             yield Item(corpus, stem, "duplicate data", "look",
-                       f"points repeat {', '.join(sorted({str(o[3]['EXFORAccessionNumber']) for o in other}))}",
-                       f"Its {len(r['data']['x'])} points (x, y, y_err to {DUPLICATE_DIGITS} significant digits) are "
-                       f"those of {names}. Status here: {R.status(r)}; there: "
+                       f"{sec}: points repeat {', '.join(sorted({str(o[3]['EXFORAccessionNumber']) for o in other}))}",
+                       f"Its {len(r['data']['x'])} {sec} points (x, y, y_err to {DUPLICATE_DIGITS} significant digits) are "
+                       f"those of {names}. Status here ({sec}): {R.status(r)}; there: "
                        + ", ".join(sorted({R.status(o) for *_, o in other})) + ".",
-                       subentry=sub, record=R.set_key(r), projectile=_proj(r))
+                       subentry=sub, record=R.set_key(r), projectile=_proj(r), sector=sec)
 
 
 # --------------------------------------------------------------------------------------------------------------------

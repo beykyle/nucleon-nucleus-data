@@ -511,7 +511,8 @@ def cap_entry(entry, entry_id: str, target, projectile: str, result: ElmSectorRe
     if not energies:
         return
     cap = decisions.energy_cap(energies)
-    why = decisions.energy_cap_reason(cap) + f" (EXFOR entry {entry_id}: {len(energies)} data sets)"
+    n = len(energies)
+    why = decisions.energy_cap_reason(cap) + f" (EXFOR entry {entry_id}: {n} data set{'s' if n > 1 else ''})"
     above: dict[tuple, list] = {}  # data sets of one subentry and energy (unlabelled data columns) left out as one
     for m in [m for m in entry.measurements if float(m.Einc) > cap]:
         above.setdefault((str(m.subentry), float(m.Einc)), []).append(m)

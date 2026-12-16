@@ -27,7 +27,6 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from . import decisions as D
-from .serialize import record_files
 
 #: the angular sectors (their ``_direct`` copies follow them)
 SECTORS = ("elastic_diff_xs", "elastic_ay", "charge_exchange")
@@ -137,7 +136,7 @@ def _norm(rec: dict) -> float:
 
 def _files(data: Path, corpus: str) -> list[tuple[str, Path]]:
     """The parent angular sectors' files (the ``*_direct`` copies are written from them afterwards)."""
-    return [(sec, p) for sec in SECTORS for p in record_files((Path(data) / corpus / sec).glob("*.json"))]
+    return [(sec, p) for sec in SECTORS for p in sorted((Path(data) / corpus / sec).glob("*.json"))]
 
 
 def units_of(data: Path, corpus: str, ref=reference) -> list[Unit]:

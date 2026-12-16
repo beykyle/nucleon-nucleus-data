@@ -57,7 +57,6 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "src"))
 from nn_corpora import exclusions, serialize, spec  # noqa: E402
 from nn_corpora.chain import AddModel, apply_to_payload  # noqa: E402
-from nn_corpora.serialize import record_files  # noqa: E402
 
 #: the TALYS checkout (git submodule); NN_TALYS_DIR points at a built one elsewhere, e.g. another worktree's
 TALYS = Path(os.environ.get("NN_TALYS_DIR", REPO_ROOT / "external" / "talys"))
@@ -185,7 +184,7 @@ def energy_tag(E: float) -> str:
 def systems(corpus: str, sector: str, targets=None) -> dict:
     """{(projectile, target file stem): sorted energies} for the angular records of a corpus sector."""
     out = {}
-    for path in record_files((spec.DATA_DIR / corpus / sector).glob("*.json")):
+    for path in sorted((spec.DATA_DIR / corpus / sector).glob("*.json")):
         if targets and path.stem not in targets:
             continue
         for rec in json.loads(path.read_text()):
@@ -359,7 +358,7 @@ def apply(args) -> None:
     for stale in dst.glob("*.json"):
         stale.unlink()
     n_rec = 0
-    for path in record_files(src.glob("*.json")):
+    for path in sorted(src.glob("*.json")):
         out = []
         for rec in json.loads(path.read_text()):
             proj = PROJ[rec["projectile"]][0]
@@ -442,7 +441,7 @@ def copy(args) -> None:
     note = (f"copied unchanged from {args.corpus}: no compound-elastic correction (sigma_tot already contains "
             "compound elastic; analysing powers as in ELM)")
     n_rec = 0
-    for path in record_files(src.glob("*.json")):
+    for path in sorted(src.glob("*.json")):
         out = []
         for rec in json.loads(path.read_text()):
             rec["corpus"] = args.out_corpus

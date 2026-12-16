@@ -247,14 +247,15 @@ and c_m ~ N(0, 1) unless the term states a prior mean.
     identified (`LOW_E_SET_SYSTEMATIC`);
   - `tabulated`: resonance-region self-shielding, `E_MeV` and `fraction_profile` (below).
 
-The sigma_tot modes are defined once per corpus in `data/<corpus>/neutron_total/systematic_modes.json`: each mode's
+The sigma_tot modes are defined once per corpus in `data/<corpus>/systematic_modes.json`: each mode's
 definition, E0 / E_ref, prior, group key, evidence, and the records of each group. A calibration marginalises the
 coefficients analytically; the records name their groups.
 
 **Sample normalisation.** `norm_group` of a sigma_tot record is its physical sample: `<entry>/sample/<target>/<n>`
 where the EXFOR SAMPLE text states one thickness n (atoms/b), so sets measured with the same sample share it, else
-the subentry. The angular and reaction records keep the entry ([Normalisation groups of angular
-records](#normalisation-groups-of-angular-records)).
+the subentry. Subentries of one sample that state different normalisation uncertainties keep one group each (a group
+holds one fraction; Weigmann 10791002 and 10791010, natMg). The angular and reaction records keep the entry
+([Normalisation groups of angular records](#normalisation-groups-of-angular-records)).
 
 **High-energy drift.** Pruitt et al. (PRC 102, 034601, p. 6) compare their two LANSCE approaches: they "show slight
 deviation above 100 MeV (a relative difference of up to 5% at 300 MeV), suggesting a small systematic error at high
@@ -277,16 +278,17 @@ nucleus (`SELF_SHIELDING_CLASS_S`):
 
 | class | below 1.63 MeV | 1.63-3.26 MeV | 3.26-6.5 MeV | nuclei |
 |---|---|---|---|---|
-| A | 0.04 (Ca 0.04) | 0.024 (Ca 0.04) | 0 (Ca 0.01) | near closed shells, few broad resonances: Ca, Ti, Cr, Fe, Ni, Zn, Pb, 88Sr, 90Zr, 92Mo, 138Ba |
+| A | 0.04 (Ca 0.04) | 0.024 (Ca 0.04) | 0 (Ca 0.01) | near closed shells, few broad resonances: Ca, Ti, Cr, Fe, Ni, Zn, Pb; the closed neutron shells 88Sr, 90Zr, 92Mo (N = 50), 138Ba, 144Sm (N = 82) |
 | B | 0.02 | 0.01 | 0 | intermediate: Sr, Zr, Mo, Sn, Ba (other isotopes and natural Zr, Mo) |
-| C | 0.01 | 0.005 | 0 | light or dense-level nuclei: C, O, Ne, Mg, Si, S, Ar, Co, Sm, Hf, Ta, Th, U |
+| C | 0.01 | 0.005 | 0 | light or dense-level nuclei: C, O, Ne, Mg, Si, S, Ar, Co, Sm (other isotopes), Hf, Ta, Th, U |
 
 The class values come from thin / thick sample pairs of one experiment (RPI Ti; ORELA Ca, Fe, Ni) and Perey's
 self-shielding analysis (`SELF_SHIELDING_SOURCE`); the class of each element is `SELF_SHIELDING_ELEMENT_CLASS`,
-of an isotope that differs from its element's `SELF_SHIELDING_ISOTOPE_CLASS`. A natural sample takes the abundance
+of an isotope with a closed neutron shell (N = 50, 82, 126: `SELF_SHIELDING_CLOSED_SHELL_N`) class A. A natural sample takes the abundance
 mixture: one term per class present, weighted by the atom fraction. tau(E) uses the stated thickness
 (`sample_thickness`, `THICKNESS_OVERRIDE`) and the record's own cross section; where the thickness is not stated
-tau = ln 2 (about 50 % transmission). Each term is capped at 30 %.
+tau = ln 2 (about 50 % transmission). The profile is tabulated at each point below 6.5 MeV, at the point's own energy
+(sigma in tau is the median of the record in the point's factor-1.25 bin). Each term is capped at 30 %.
 
 The modes: (i) one per class, `self_shielding/class_<k>`, shared by every sigma_tot record of the class, profile
 w tau(E) s_k(E); (ii) for a record whose thickness is not stated, a mode of its own,
@@ -425,7 +427,8 @@ nothing there.
 0.01-0.09 % of the value against a point-to-point scatter of about 0.6-1 %), the record keeps its values and errors and
 names the range and reason in `implausible_point_errors`; its points there take the floor, and the floor step's reason
 says so. The review's reported-error statistics (`review.consistency` `SetData.err_stats`: the error histograms,
-percentiles and fractions below the floor) leave these points out, and the sector report states it.
+percentiles and fractions below the floor) leave these sets out whole, every point of them, and the sector report
+states it.
 
 The step stores the indices of the points it raised and their uncertainties before, so it is invertible:
 `chain.pre_floor_errors` gives the errors before it, and `elm_evaluation.revert` removes it. `sm3`, which copies ELM
@@ -574,8 +577,10 @@ Op: `window` (angle-integrated sets), `exclude` (angular data sets). Code: `deci
 The ELM corpora reach 300 MeV (`E_CAP`), softly: a data set or entry with most of its data at or below 300 MeV keeps
 its points up to 500 MeV (`E_CAP_EXTENDED`), so one experiment's energy range is not cut in two; one with most of its
 data above 300 MeV keeps only those at or below it. Angle-integrated sets count their points; angular entries count
-their data sets (one per incident energy), and the angular queries reach 500 MeV (`spec.ELM_ELASTIC_EINC_RANGE`,
-`ELM_PN_EINC_RANGE`). The data sets of an angular entry above its cap are left out with the reason.
+their data sets (one per incident energy) separately for each target and quantity (the cap is decided per
+entry x target x quantity, one sector's query of one target), and the angular queries reach 500 MeV
+(`spec.ELM_ELASTIC_EINC_RANGE`, `ELM_PN_EINC_RANGE`). The data sets of an angular entry above its cap are left out
+with the reason.
 
 ## Energy averages of sigma_tot
 

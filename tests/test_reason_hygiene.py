@@ -29,7 +29,6 @@ import re
 from pathlib import Path
 
 import pytest
-from nn_corpora.serialize import record_files
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 
@@ -84,14 +83,14 @@ def _field_texts(obj, path):
 
 def reason_texts(root: Path = DATA_DIR):
     """(corpus, where, text) for every reason in the data under ``root``."""
-    for f in record_files(root.glob("*/*/*.json")):
+    for f in sorted(root.glob("*/*/*.json")):
         corpus = f.parts[-3]
         for rec in json.loads(f.read_text()):
             for where, t in _chain_texts(rec.get("chain"), "chain"):
                 yield corpus, where, t
             for where, t in _field_texts(rec, ""):
                 yield corpus, where, t
-    for f in record_files(root.glob("*/excluded.json")):
+    for f in sorted(root.glob("*/excluded.json")):
         corpus = f.parts[-2]
         for sector in json.loads(f.read_text()).get("sectors", {}).values():
             for e in sector.get("excluded", []):

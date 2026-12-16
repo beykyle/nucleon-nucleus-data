@@ -31,7 +31,6 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from nn_corpora.chain import STAGES, Step  # noqa: E402
 from nn_corpora.review import band  # noqa: E402
-from nn_corpora.serialize import record_files  # noqa: E402
 
 DATA = ROOT / "data"
 OUT = ROOT / "docs" / "generated"
@@ -48,7 +47,7 @@ def corpora() -> list[str]:
 def records(corpus: str):
     """(sector, record) of a corpus, in file order."""
     for sector_dir in sorted(p for p in (DATA / corpus).iterdir() if p.is_dir()):
-        for f in record_files(sector_dir.glob("*.json")):
+        for f in sorted(sector_dir.glob("*.json")):
             for rec in json.loads(f.read_text()):
                 yield sector_dir.name, rec
 

@@ -140,8 +140,8 @@ EXCLUDED: dict[str, str] = {
 POINT_ENERGY_MAX: dict[str, tuple[float, str]] = {
     "22184003": (5.0, "Moxon et al. (natC sigma_tot): EXFOR STATUS 'the cross section above 5 MeV are not thought to "
                       "be meaningful' (background, gamma flash); 1.5-3x the other 12C sets above 5 MeV"),
-    "13735002": (17.25, "Carlton et al. 1991 (208Pb sigma_tot): the last 3 points (17.26-17.67 MeV) are +11, +32 and "
-                        "+24 % against Finlay 1993 and Harvey 1999, an end-of-run artefact"),
+    "13735002": (17.25, "Carlton et al. 1991 (208Pb sigma_tot): the last 3 points (17.26-17.67 MeV) lie +11, +32 and "
+                        "+24 % above Finlay 1993 and Harvey 1999 at the same energies"),
 }
 #: target (A, Z) -> (subentries kept, reason): the hand-picked sigma_tot sets of a target. Every other sigma_tot set of
 #: the target is dropped with the reason. Systems not listed keep every set (their proposed keep lists are on the
@@ -150,7 +150,8 @@ SIGMA_TOT_KEEP: dict[tuple[int, int], tuple[tuple[str, ...], str]] = {
     (0, 82): (("13753028", "14661015", "10069002", "12882015"),
               "natPb sigma_tot keeps the hand-picked sets Abfalterer 2001 (13753028), Pruitt 2020 (14661015), Schwartz "
               "1974 (10069002, 0.47-15 MeV) and Larson 1980 (12882015): dense, documented and consistent with each "
-              "other; the other natPb sets add no coverage these do not have"),
+              "other. Below Schwartz's start at 0.47 MeV the kept sets have no data: the 0.32-0.47 MeV part of the "
+              "integral check band (0.32-0.64 MeV), where other natPb sets have points, is not covered"),
 }
 #: sparse sigma_tot sets: a set with fewer than SPARSE_MIN_POINTS points is dropped where denser sets (at least
 #: SPARSE_MIN_POINTS used points) of the same target have a point within a factor SPARSE_COVER_RATIO in energy of each
@@ -167,8 +168,8 @@ EXFOR_ERRORS: dict[str, str] = {
                  "where T0152006 has 0.073 (a typo). Dropped; reported to the NRDC as a compilation error"),
     "12844007": ("EXFOR copy error: the 13.9 MeV 208Pb(n,n) A_y block repeats the 9.97 MeV block (same angles, values "
                  "and errors), and the 9.97 MeV block duplicates 13635002 (Floyd thesis 1981); the genuine 13.9 MeV "
-                 "measurement is 12859002 (Floyd et al., PRC 25, 1682 (1982)), kept. Dropped; to be reported to the "
-                 "NRDC as a compilation error"),
+                 "measurement is 12859002 (Floyd et al., PRC 25, 1682 (1982)). Dropped; to be reported to the NRDC as a "
+                 "compilation error"),
 }
 
 #: drop every record whose subentry (or its entry's common subentry) carries EXFOR STATUS
@@ -388,7 +389,8 @@ POINTER_AVERAGE: dict[str, str] = {
 #: RPI 2019 natZr samples at the 100 m and 250 m flight paths, 14576008 / 14576009 and 14576010 / 14576011).
 #: integral_curate.norm_group. proton_reaction keeps the entry as its normalisation group
 SAMPLE_GROUP_RULE = ("one normalisation term per physical sample: the subentry, or the subentries of one entry and "
-                     "target with the same stated areal density (one sample measured in several runs)")
+                     "target with the same stated areal density (one sample measured in several runs) and the same "
+                     "stated normalisation uncertainty")
 #: angular records (nn_corpora.norm_groups): subentry -> (normalisation group, reason), overriding the default rule
 #: (one group per subentry; the subentries of one entry with one reference and one observable kind share one) either
 #: way: a subentry named here joins the named group, alone if no other subentry names it
@@ -560,7 +562,7 @@ SELF_SHIELDING_CLASS_S: dict[str, tuple[float, ...]] = {"A": (0.04, 0.024, 0.0),
 SELF_SHIELDING_ELEMENT_S: dict[int, tuple[float, ...]] = {20: (0.04, 0.04, 0.01)}
 #: classes with a non-zero prior mean (signed: the data are biased low)
 SELF_SHIELDING_SIGNED = ("A",)
-#: Z -> (class, source): every isotope and natural sample of the element, unless SELF_SHIELDING_ISOTOPE_CLASS or
+#: Z -> (class, source): every isotope and natural sample of the element, unless self_shielding_isotope_class or
 #: SELF_SHIELDING_NATURAL_CLASS names it. "measured": a pair of the element; "inferred": by analogy
 SELF_SHIELDING_ELEMENT_CLASS: dict[int, tuple[str, str]] = {
     6: ("C", "measured: natC (RPI 2012 pairs)"),
@@ -582,20 +584,26 @@ SELF_SHIELDING_ELEMENT_CLASS: dict[int, tuple[str, str]] = {
     42: ("B", "inferred: as natZr"),
     50: ("B", "inferred: as natZr"),
     56: ("B", "inferred: the Ba isotopes other than 138Ba are not closed-shell (as natZr, Mo, Sn)"),
-    62: ("C", "inferred: dense resonances (as Ta, Hf)"),
+    62: ("C", "inferred: dense resonances (as Ta, Hf); 144Sm (N = 82) is class A"),
     72: ("C", "inferred: dense resonances (as Ta)"),
     73: ("C", "measured: 181Ta (RPI 2019): no positive shielding"),
     82: ("A", "measured: 207Pb (ORELA); the Pb isotopes and natPb as 207Pb"),
     90: ("C", "inferred: dense resonances (as Ta, Hf, Sm)"),
     92: ("C", "inferred: dense resonances (as Ta, Hf, Sm)"),
 }
-#: (A, Z) -> (class, source): isotopes whose class is not the element's
-SELF_SHIELDING_ISOTOPE_CLASS: dict[tuple[int, int], tuple[str, str]] = {
-    (88, 38): ("A", "inferred: N = 50 closed shell, strong structure within the resolution (as 90Zr, 92Mo, 208Pb)"),
-    (90, 40): ("A", "inferred: N = 50 closed shell (as 88Sr, 92Mo)"),
-    (92, 42): ("A", "inferred: N = 50 closed shell (as 88Sr, 90Zr)"),
-    (138, 56): ("A", "inferred: N = 82 closed shell (as 88Sr, 90Zr, 208Pb)"),
-}
+#: closed neutron shells: an isotope with one of these N is class A whatever its element's class (strong structure
+#: within the resolution, as 208Pb): 88Sr, 90Zr, 92Mo (N = 50), 138Ba, 144Sm (N = 82)
+SELF_SHIELDING_CLOSED_SHELL_N = (50, 82, 126)
+
+
+def self_shielding_isotope_class(A: int, Z: int) -> tuple[str, str] | None:
+    """(class, source) of an isotope whose class is not its element's (``SELF_SHIELDING_CLOSED_SHELL_N``), else None."""
+    N = A - Z
+    if N in SELF_SHIELDING_CLOSED_SHELL_N:
+        return "A", f"inferred: N = {N} closed shell, strong structure within the resolution (as 208Pb)"
+    return None
+
+
 #: Z -> (class, source): natural elements with an isotope of another class that take one class, not the abundance
 #: mixture (the other natural elements with mixed classes are the mixture: natSr, natBa)
 SELF_SHIELDING_NATURAL_CLASS: dict[int, tuple[str, str]] = {
@@ -1121,8 +1129,8 @@ FLAGGED: dict[str, str] = {
            "D0314006 within 2-7 %, others without a neighbour; errors 6-14 % (Pb 68 %)")
        for s in ("O0741008", "O0741015", "O0741016", "O0741017", "O0741019")},
     # Pruitt C / Pb (14661014 / 015): the paper does not give their run configuration
-    **{s: ("Pruitt run configuration not stated in the paper: the C and Pb runs share the high-energy drift group "
-           "14661/config_not_stated/drift") for s in ("14661014", "14661015")},
+    **{s: ("Pruitt run configuration not stated in the paper: no basis to share a high-energy drift coefficient "
+           "with another run; the set has its own (group <subentry>/drift)") for s in ("14661014", "14661015")},
     "10896002": ("R-matrix derived: EXFOR METHOD 'Cross sections derived from data using R-matrix least squares "
                  "fit' (Horen et al., PRC 20, 478 (1979)); the paper analyses 85-605 keV only"),
     "13569012": ("assumed_enrichment + author_renormalised: Finlay 90Zr (ZrO2, enrichment not stated, "
@@ -1302,17 +1310,17 @@ for _e, (_subs, _why) in _CORE_ADOPTED.items():
 #: core (14661014, a 12C evaluation member) keeps that reason
 _PRUITT = ("Pruitt et al., PRC 102, 034601 (2020) (LANSCE, EXFOR 14661): modern, well documented (a stated "
            "normalisation of about 1 %, a drift mode per run configuration, a water term for the water samples), "
-           "2.5-300 MeV")
+           "2.5-490 MeV")
 PRUITT_CORE_SUBENTRIES: dict[str, str] = {
-    "14661006": "the only isotopic 64Ni sigma_tot above ~20 MeV (to 290 MeV): unique coverage",
-    "14661004": "the only isotopic 112Sn sigma_tot (3.9-300 MeV): unique coverage",
-    "14661003": "the only isotopic 124Sn sigma_tot above ~20 MeV (to 300 MeV): unique coverage",
-    "14661009": "the only 18O sigma_tot at higher energies (3-300 MeV, from water): unique coverage",
-    "14661008": "natural Ni to 290 MeV with the 64Ni run (same configuration): the reference that ties 64Ni to natNi",
-    "14661002": "natural Sn to 300 MeV with the 112Sn / 124Sn runs (same configuration): ties the isotopes to natSn",
-    "14661015": "natural Pb to 290 MeV: the same normalisation as the isotopic runs, a check on the Pb references",
-    "14661010": "natural O from water to 300 MeV: fixes the water term shared with 18O (14661009)",
-    "14661014": "natural C to 290 MeV: 12C sigma_tot evaluation member",
+    "14661006": "the only isotopic 64Ni sigma_tot above ~20 MeV (to 490 MeV): unique coverage",
+    "14661004": "the only isotopic 112Sn sigma_tot (3.9-480 MeV): unique coverage",
+    "14661003": "the only isotopic 124Sn sigma_tot above ~20 MeV (to 480 MeV): unique coverage",
+    "14661009": "the only 18O sigma_tot at higher energies (3-480 MeV, from water): unique coverage",
+    "14661008": "natural Ni to 490 MeV with the 64Ni run (same configuration): the reference that ties 64Ni to natNi",
+    "14661002": "natural Sn to 480 MeV with the 112Sn / 124Sn runs (same configuration): ties the isotopes to natSn",
+    "14661015": "natural Pb to 490 MeV: the same normalisation as the isotopic runs, a check on the Pb references",
+    "14661010": "natural O from water to 480 MeV: fixes the water term shared with 18O (14661009)",
+    "14661014": "natural C to 490 MeV: 12C sigma_tot evaluation member",
 }
 for _s, _why in PRUITT_CORE_SUBENTRIES.items():
     CORE.setdefault(_s, f"{_PRUITT}: {_why}")

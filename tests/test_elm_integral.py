@@ -156,10 +156,11 @@ def test_every_record_is_well_formed(sigtot, sigr, inverse):
 
 
 def test_inverse_kinematics_energies(inverse):
+    """17F + p (E2794002): the soft energy cap applies to the energy per nucleon (MeV/u, as ``_window`` reads it); x is
+    the equal-velocity proton energy, energy_per_nucleon the EXFOR EN."""
     (p,) = _rec(inverse, "E2794002")
     en = _col(_raw("E2794", "E2794002"), "EN")
-    xp = ic.equivalent_proton_energy(en, 17, 9)
-    keep = xp <= D.energy_cap(xp)
+    keep = en <= D.energy_cap(en)
     np.testing.assert_allclose(p["data"]["energy_per_nucleon"], en[keep])
     np.testing.assert_allclose(p["data"]["x"], ic.equivalent_proton_energy(en[keep], 17, 9))
     assert p["inverse_kinematics"] and p["nucleus"] == "F-17" and p["measured_quantity"] == "sigma_R"
@@ -395,6 +396,9 @@ def test_isotope_coded_samples_flagged_and_decided_from_the_paper(sigtot, lead):
     assert j["target"] == "Ca-0" and j["composition"]["kind"] == "natural" and j["selection"]["default_use"] is True
     (low,) = [c for c in j["normalization_components"] if c["group"] == "10721002/low_energy"]
     assert low["fraction"] == 0.08 and low["E_max_MeV"] == 2.5 and low["kind"] == "shape"
+    # 30201003 (EXFOR 001: 99.9 % Ca-40): one point at 2.76 MeV, left out by the few-point rule (covered by Foster)
+    assert not [r for r in sigtot.records if r.payload["EXFORAccessionNumber"] == "30201003"]
+    assert any(d.startswith("30201003") and "sparse sigma_tot set (1 point" in d for d in sigtot.dropped)
     for sub, dec in D.ISOTOPE_CODED.items():
         assert dec["action"] in ("natural", "isotopic", "author_corrected", "abundance", "unfolded", "exclude",
                                  "superseded") and dec["source"]
@@ -525,6 +529,6 @@ def test_review_1210_rebuild_switches():
     assert "SELF-SHIELDING" in D.AUTHOR_SELF_SHIELDING_CORRECTED["12853"]
     assert all(D.COMPOSITION_OVERRIDES[s]["kind"] == "compound" for s in ("10225015", "10225016", "10225017"))
     assert D.ISOTOPE_CODED["O0475002"]["action"] == D.ISOTOPE_CODED["O0732002"]["action"] == "natural"
-    assert "config_not_stated" in D.FLAGGED["14661014"] and not hasattr(D, "DROP_144SM_SIGMA_TOT")
+    assert "run configuration not stated" in D.FLAGGED["14661014"] and not hasattr(D, "DROP_144SM_SIGMA_TOT")
 
 

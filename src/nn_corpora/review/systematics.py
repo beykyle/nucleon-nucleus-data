@@ -18,7 +18,6 @@ from pathlib import Path
 import numpy as np
 
 from .. import decisions as D
-from ..serialize import record_files
 from . import common as R
 
 #: the self-shielding profiles are tabulated on factor-1.25 energy bins (``integral_curate.self_shielding``): a point
@@ -26,7 +25,7 @@ from . import common as R
 #: s(E) step
 TAB_BIN_RATIO = 1.25
 #: energies (MeV) at which the worked examples evaluate the terms
-EXAMPLE_E = (0.5, 1.0, 2.0, 5.0, 20.0, 50.0, 100.0, 200.0, 300.0)
+EXAMPLE_E = (0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 5.0, 6.0, 20.0, 50.0, 100.0, 200.0, 300.0)
 #: points per decade of energy in the correlation figure (one point of each record per bin)
 CORR_PER_DECADE = 3
 
@@ -123,7 +122,7 @@ def mode_of(comp: dict) -> str:
 @lru_cache(None)
 def _members(data: str, corpus: str, sector: str) -> dict:
     out: dict = {}
-    for p in record_files((Path(data) / corpus / sector).glob("*.json")):
+    for p in sorted((Path(data) / corpus / sector).glob("*.json")):
         for r in R.load(p):
             for c in components(r):
                 out.setdefault(c["group"], []).append((p.stem, R.set_key(r)))
@@ -197,7 +196,7 @@ def correlation(records: list[dict], used=None, per_decade: int = CORR_PER_DECAD
 # --------------------------------------------------------------------------------------------------------------------
 
 def modes_file(data: Path, corpus: str) -> dict:
-    p = Path(data) / corpus / "neutron_total" / "systematic_modes.json"
+    p = Path(data) / corpus / "systematic_modes.json"
     return json.loads(p.read_text()) if p.exists() else {}
 
 
@@ -206,7 +205,7 @@ def _sigma_tot(data: Path):
     from .items import CORPORA
 
     for corpus in CORPORA:
-        for p in record_files((Path(data) / corpus / "neutron_total").glob("*.json")):
+        for p in sorted((Path(data) / corpus / "neutron_total").glob("*.json")):
             for r in R.load(p):
                 yield corpus, p.stem, r
 
@@ -238,10 +237,11 @@ def _pct(v: float) -> str:
 
 
 def example_table(rec: dict) -> str:
-    """The record's terms evaluated at ``EXAMPLE_E`` inside its energy range: u(E) per term, the prior mean of a signed
+    """The record's terms evaluated at its first energy and at ``EXAMPLE_E`` inside its energy range (so the
+    self-shielding steps below 6.5 MeV show): u(E) per term, the prior mean of a signed
     term, the systematic total sqrt(sum u^2) and the point error y_err / y nearest each energy."""
     x, y, e = R.arrays(rec)
-    Es = [E for E in EXAMPLE_E if x.size and x.min() <= E <= x.max()]
+    Es = sorted({round(float(x.min()), 3)} | {E for E in EXAMPLE_E if x.min() < E <= x.max()}) if x.size else []
     if not Es:
         return ""
     head = "<tr><th>term (group)</th><th>form</th>" + "".join(f"<th>{E:g} MeV</th>" for E in Es) + "</tr>"
@@ -372,7 +372,7 @@ def write_page(data: Path, out: Path) -> Path:
     h = [f"<!DOCTYPE html><html><head><meta charset=utf-8><title>Correlated systematics</title><style>{PAGE_CSS}"
          "</style></head><body><p><a href='index.html'>index</a></p><h1>Correlated systematics of the σ_tot records</h1>",
          "<p>Every σ_tot record lists its correlated terms in <code>normalization_components</code>; each mode is defined "
-         "once per corpus in <code>data/&lt;corpus&gt;/neutron_total/systematic_modes.json</code> "
+         "once per corpus in <code>data/&lt;corpus&gt;/systematic_modes.json</code> "
          f"({', '.join(esc(c) for c in corpora) or 'none in this build'}). docs/METHODS.md, \"Normalisation components "
          "and shape terms\", is the reference; this page shows the same with numbers from the build.</p>",
          "<h2>The model</h2><pre class=f>y_true(E) = y(E) · (1 + Σ_m c_m u_m(E))\n"
@@ -509,7 +509,7 @@ def write_page(data: Path, out: Path) -> Path:
     h.append("<h2 id=examples>7. Worked examples from this build</h2><p>Each record's terms evaluated at a few "
              "energies inside its range (u(E) as a percentage of the value), their quadrature sum, and the point's "
              "own y_err / y for comparison; the figure is the record's profiles (also on its trace page).</p>")
-    titles = {"pruitt": "Pruitt 2020 (LANSCE, two approaches): scale and drift",
+    titles = {"pruitt": "Pruitt 2020 (LANSCE/WNR): scale and drift",
               "finlay": "Finlay 1993: scale, drift and implausible point errors",
               "natNi": "natNi: self-shielding of class A (signed) and, without a stated thickness, the τ mode",
               "step": "a low-energy step term"}

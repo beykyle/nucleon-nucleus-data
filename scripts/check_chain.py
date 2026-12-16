@@ -32,7 +32,6 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from nn_corpora import chain as C  # noqa: E402
-from nn_corpora.serialize import record_files  # noqa: E402
 
 
 def undo_to_read(ch: C.Chain, p: C.Points) -> tuple[C.Points, int]:
@@ -124,7 +123,7 @@ def main(argv=None) -> int:
     ap.add_argument("--corpus", nargs="*")
     ap.add_argument("--workers", type=int, default=1)
     a = ap.parse_args(argv)
-    files = [str(f) for f in record_files(a.data.glob("*/*/*.json"))
+    files = [str(f) for f in sorted(a.data.glob("*/*/*.json"))
              if not a.corpus or f.parts[-3] in a.corpus]
     total, bad = Counter(), []
     with ProcessPoolExecutor(a.workers) as ex:

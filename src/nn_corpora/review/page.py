@@ -328,7 +328,7 @@ class Dossier:
         self.palette = R.Palette(self.records)
         self.items = [it for it in I.of_system(items, corpus, stem) if it.level in levels]
         self.rows = build_rows(self.records, ctx.excluded(corpus, stem))
-        by_row, self.system_items = I.attach(self.items, [(r.rid, r.key) for r in self.rows])
+        by_row, self.system_items = I.attach(self.items, [(r.rid, r.key, r.sector) for r in self.rows])
         for r in self.rows:
             r.items = [it for it in by_row[r.rid] if not self._routine(it, r)]
         self.table = W.load(ctx.windows_csv).rows if ctx.windows_csv.exists() else {}

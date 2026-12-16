@@ -8,7 +8,6 @@ import pytest
 
 from nn_corpora import decisions as D
 from nn_corpora import spec, windows as W
-from nn_corpora.serialize import record_files
 
 FIXTURE = Path(__file__).parent / "fixtures" / "windows.csv"
 HEAD = ",".join(W.COLUMNS)
@@ -138,7 +137,7 @@ def _systems(corpus: str) -> set[tuple[str, str, str]]:
     natural element's row (A = 0) where a natural-sample record is written as an isotope (its windows are the
     element's)."""
     out = set()
-    for path in record_files((spec.DATA_DIR / corpus).glob("*/*.json")):
+    for path in sorted((spec.DATA_DIR / corpus).glob("*/*.json")):
         if path.name in ("excluded.json", "manifest.json"):
             continue
         for rec in json.loads(path.read_text()):

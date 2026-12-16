@@ -16,7 +16,6 @@ from pathlib import Path
 import numpy as np
 
 from . import annotate, chain, spec
-from .serialize import record_files
 
 #: relative half-window (fraction of E) of the top-hat average used to compare two sets at one energy
 WINDOW = 0.02
@@ -38,7 +37,7 @@ def _key(p: dict) -> str:
 def load_corpus(root: Path, corpus: str, sector: str) -> list[dict]:
     d = Path(root) / corpus / sector
     out = []
-    for path in record_files(d.glob("*.json")) if d.is_dir() else []:
+    for path in sorted(d.glob("*.json")) if d.is_dir() else []:
         for p in json.loads(path.read_text()):
             p["_file"] = path.stem
             out.append(p)

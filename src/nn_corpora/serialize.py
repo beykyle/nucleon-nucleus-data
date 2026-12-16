@@ -35,7 +35,6 @@ import pandas as pd
 from exfor_tools.reaction import get_exfor_particle_symbol
 
 from .chain import Chain
-from .read import MODES_FILE, record_files  # noqa: F401 (the record files of a sector)
 from .spec import DATA_DIR
 
 #: Corpus-sector -> the ``type`` values its records may carry.

@@ -9,7 +9,6 @@ from pathlib import Path
 
 from nn_corpora import author_errors, decisions, elm_evaluation, spec, windows
 from nn_corpora.chain import chain_of, errors_before_added_error, payload_points, pre_floor_errors
-from nn_corpora.serialize import record_files
 
 ELM = spec.DATA_DIR / "elm"
 #: the window table of the unit tests (a fixture, not spec/windows.csv)
@@ -104,7 +103,7 @@ def test_rapaport_total_uncertainty():
 
 
 def _elm_records():
-    for path in record_files(ELM.glob("*/*.json")):
+    for path in sorted(ELM.glob("*/*.json")):
         if path.parent.name.startswith("_"):
             continue
         for rec in json.loads(path.read_text()):
@@ -264,7 +263,7 @@ def test_window_status_on_the_selection():
 
 
 def _sector_records(root, sector):
-    for path in record_files((root / sector).glob("*.json")):
+    for path in sorted((root / sector).glob("*.json")):
         for rec in json.loads(path.read_text()):
             yield path, rec
 

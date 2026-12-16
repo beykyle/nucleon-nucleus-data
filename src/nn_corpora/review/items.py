@@ -50,6 +50,7 @@ class Item:
     projectile: str = ""        #: "n" / "p" where the item is about one projectile's rules
     evidence: str = ""          #: where the evidence is (a file, a figure, an anchor)
     source: str = ""            #: the producer
+    sector: str = ""            #: the sector of the data set where the subentry has data sets in several sectors
 
     def __post_init__(self):
         if self.level not in LEVELS:
@@ -259,17 +260,20 @@ def of_system(items: Iterable[Item], corpus: str, stem: str) -> list[Item]:
     return [it for it in items if it.corpus == corpus and it.system == stem]
 
 
-def attach(items: Iterable[Item], rows: Iterable[tuple[str, str]]) -> tuple[dict[str, list[Item]], list[Item]]:
-    """Merge items onto a system's rows. ``rows``: (row id, set key) pairs. An item with a ``record`` goes to the rows
-    of that data set, one with only a ``subentry`` to every row of the subentry; the rest (system items, and items
+def attach(items: Iterable[Item], rows: Iterable[tuple]) -> tuple[dict[str, list[Item]], list[Item]]:
+    """Merge items onto a system's rows. ``rows``: (row id, set key[, sector]) tuples. An item with a ``record`` goes to
+    the rows of that data set, one with only a ``subentry`` to every row of the subentry, either only in its
+    ``sector`` where it names one; the rest (system items, and items
     whose data set has no row) are returned apart. Returns ({row id: items}, system items)."""
     rows = list(rows)
-    by_row: dict[str, list[Item]] = {rid: [] for rid, _ in rows}
+    by_row: dict[str, list[Item]] = {row[0]: [] for row in rows}
     apart = []
     for it in items:
         hit = []
         if it.subentry:
-            for rid, key in rows:
+            for rid, key, *sector in rows:
+                if it.sector and sector and sector[0] != it.sector:
+                    continue
                 sub = key.split("#")[0].split(" ")[0][:8]
                 if it.record:
                     if key == it.record:

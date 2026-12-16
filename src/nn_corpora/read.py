@@ -23,18 +23,6 @@ import periodictable
 
 from . import snapshot as _snapshot
 
-
-#: a sector directory's files that are not record lists: the correlated-systematic mode definitions of the sigma_tot
-#: sectors (``integral_curate.systematic_modes``)
-MODES_FILE = "systematic_modes.json"
-
-
-def record_files(paths) -> list:
-    """The record files among ``paths`` (a glob of a sector, corpus or data directory), sorted: every ``*.json`` but
-    ``MODES_FILE``."""
-    return sorted(p for p in paths if p.name != MODES_FILE)
-
-
 #: top-level record keys mapped to Measurement fields; every other top-level key goes to ``extra``
 _MAPPED = {"type", "energy", "energy_err", "energy_units", "EXFORAccessionNumber", "source", "x_units", "y_units", "data",
            "corpus", "sector", "projectile", "target", "notes", "ex_energy", "ex_energy_err", "ex_energy_units"}
@@ -162,7 +150,7 @@ def load(root: str | os.PathLike, corpus: str, sector: str, *, targets=None,
         raise FileNotFoundError(f"{directory}: no such sector (have: {', '.join(sectors(root, corpus)) or 'none'})")
     wanted = None if targets is None else {tuple(t) for t in targets}
     out = []
-    for path in record_files(directory.glob("*.json")):
+    for path in sorted(directory.glob("*.json")):
         file_target = parse_target(path.stem)
         if wanted is not None and file_target not in wanted:
             continue

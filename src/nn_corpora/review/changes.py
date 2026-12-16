@@ -87,7 +87,6 @@ from pathlib import Path
 from .. import windows
 from . import band as B
 from . import common as R
-from ..serialize import record_files
 
 # --------------------------------------------------------------------------------------------------------------------
 # the window table
@@ -157,14 +156,14 @@ def load_build(root: Path, windows: Path | None = None) -> Build:
     root = Path(root)
     b = Build(root, windows=read_windows(windows if windows is not None else root.parent / "spec" / "windows.csv"),
               flags=read_flags(root.parent / "spec" / "flags.csv"))
-    for f in record_files(root.glob("*/*/*.json")):
+    for f in sorted(root.glob("*/*/*.json")):
         corpus, sector = f.parts[-3], f.parts[-2]
         seen: Counter = Counter()
         for rec in json.loads(f.read_text()):
             ident = record_identity(corpus, sector, f.stem, rec)
             b.records[ident + (seen[ident],)] = rec
             seen[ident] += 1
-    for f in record_files(root.glob("*/excluded.json")):
+    for f in sorted(root.glob("*/excluded.json")):
         corpus = f.parts[-2]
         for sector, sec in json.loads(f.read_text()).get("sectors", {}).items():
             seen = Counter()

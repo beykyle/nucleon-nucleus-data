@@ -866,8 +866,9 @@ def _shape_html(A: CS.Analysis, S: dict) -> str:
             "measurement of the split: the hinge is misspecified (the raw ratios above rise faster than linearly in "
             "log E) and its difference understates the split at the top. The fit again with one shape per lab family, "
             f"shared by its sets on every target: c_f · max(0, log2(E / {CS.SHAPE_E0:g} MeV)) on the averages of "
-            f"family f, c_f free (flat). Families: {esc(fam)}; both are LANSCE/WNR measurements, two setups or eras at "
-            "one facility (Finlay 1993 and Abfalterer 2001 one setup line, Pruitt 2020 a later setup). On targets where the two families are the only data "
+            f"family f, c_f free (flat). Families: {esc(fam)}. The families are a diagnostic grouping only: all three "
+            "are LANSCE/WNR measurements, and the curated drift mode gives Finlay 1993, Abfalterer 2001 and each Pruitt "
+            "2020 run configuration their own setup, one coefficient each. On targets where the two families are the only data "
             "above 60 MeV only their difference is fixed by the data. σ_ν with the shapes "
             f"{_pct(Fs.sig_nu)}, σ_β {_pct(Fs.sig_beta, 2)}.</p>"
             + _table(["family", "c per factor 2", f"at {E1:g} MeV"], sh_rows)
@@ -1012,8 +1013,9 @@ def write(A: CS.Analysis, out: Path) -> Path:
              f"The floor raises <b>{_pct(S['fraction_points_raised'])}</b> of the {S['points_used']} used points.</p>")
     if S["points_error_flagged"]:
         h.append(f"<p>Left out of every reported-error statistic on this page (histograms, percentiles, the fraction "
-                 f"below the floor): {S['points_error_flagged']} used points whose reported errors the records flag "
-                 f"as implausibly small (<code>implausible_point_errors</code>; they take the per-point floor), of "
+                 f"below the floor): the {S['points_error_flagged']} used points of the sets whose reported errors the records "
+                 f"flag as implausibly small in part of their range (<code>implausible_point_errors</code>; the flagged "
+                 f"points take the per-point floor), the whole set left out: "
                  f"{esc(', '.join(S['sets_error_flagged']))}.</p>")
     rows = []
     for k, sd in enumerate(A.sets):
@@ -1023,8 +1025,8 @@ def write(A: CS.Analysis, out: Path) -> Path:
         av = A.avg[k]
         q = sd.err_stats
         nq = int((u & ~q).sum())
-        rows.append([esc(sd.label) + (f" ({nq} points with implausible reported errors left out of the error "
-                                      "columns)" if nq else ""), R.stem_plain(sd.target), sd.role, str(u.sum()),
+        rows.append([esc(sd.label) + (f" (left out of the error columns: reported errors flagged implausible "
+                                      "in part of its range)" if nq else ""), R.stem_plain(sd.target), sd.role, str(u.sum()),
                      _pct(np.median(sd.e[q] / sd.y[q]), 2) if q.any() else "–",
                      _pct(np.mean(sd.e[q] / sd.y[q] < FLOOR), 0) if q.any() else "–",
                      str(av.E.size), f"{np.median(av.neff):.0f}" if av.E.size else "–",
@@ -1215,8 +1217,8 @@ def write(A: CS.Analysis, out: Path) -> Path:
              f"those ranges are cut from it (flagged ranges below the floor are ignored). Normalisation groups are "
              f"kept whole: a group is a candidate if every set of it with averages passes. Greedily the group that most "
              f"raises Σ log2(length) × min(groups covering, 2) over the target's used range, i.e. two independent "
-             f"groups wherever the data allow; Finlay 1993 and Abfalterer 2001 (one LANSCE/WNR setup line) count as one; "
-             f"Pruitt 2020, a later LANSCE setup, counts apart "
+             f"groups wherever the data allow; Finlay 1993 and Abfalterer 2001 (one LANSCE/WNR group, two setups) count as one "
+             f"for this rule; Pruitt 2020, a later LANSCE/WNR measurement, counts apart "
              f"(ties: more points per factor 2 in energy, a resolution proxy), until "
              f"a group adds less than 0.05 factor-2 or six groups; then, only where nothing chosen covers, groups that "
              f"fail only the offset criterion (fallback, marked). Each target lists the energies covered by fewer "

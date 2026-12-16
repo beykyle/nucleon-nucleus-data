@@ -18,7 +18,6 @@ from pathlib import Path
 import pytest
 
 from nn_corpora import chain, spec
-from nn_corpora.serialize import record_files
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
@@ -62,7 +61,7 @@ def test_every_corpus_has_pipeline_entry_and_views(corpus):
 def test_every_record_field_is_documented():
     text = (DOCS / "RECORD_SCHEMA.md").read_text()
     top, data = set(), set()
-    for f in record_files(DATA.glob("*/*/*.json")):
+    for f in sorted(DATA.glob("*/*/*.json")):
         for rec in json.loads(f.read_text()):
             top |= set(rec)
             data |= set(rec.get("data", {}))

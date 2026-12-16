@@ -18,11 +18,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from nn_corpora.chain import STAGES, chain_of  # noqa: E402
-from nn_corpora.serialize import record_files  # noqa: E402
 
 
 def records(data: Path, corpus: str, keys: list[str]):
-    for path in record_files((data / corpus).glob("*/*.json")):
+    for path in sorted((data / corpus).glob("*/*.json")):
         stem_match = path.stem in keys
         for rec in json.loads(path.read_text()):
             sub = str(rec.get("EXFORAccessionNumber", ""))

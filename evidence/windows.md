@@ -151,18 +151,17 @@ natZr, 90Zr, 92Zr, 94Zr.
 
 ### n-data-start
 
-44Ca, 64Ni, 112Sn: one dense set each, smooth from its first edge-trimmed average. 124Sn: three sets from 1.28 MeV.
+44Ca, 64Ni, 112Sn, 124Sn: one dense set each, smooth from its first edge-trimmed average.
 
 - 44Ca, Foster 10047103 (2.27–14.9 MeV): I_int A 3.3±1.0 at 2.56–5.12; I_ang 4.3±0.6 at 2.56–5.12 (C 3.5). Window
   floor-2.94, the first trimmed average.
 - 64Ni, 14661006 (2.50–29.7 MeV): I_ang 3.6±0.5 at 2.56–5.12. Window floor-3.25.
 - 112Sn, 14661004 (3.0–29.7 MeV): I_ang 1.1 at 2.56–5.12. Window floor-3.89.
-- 124Sn, 14661003 (3.0–29.7 MeV), Harper 12791006 (1.28–4.98 MeV, 23 points) and Musaelyan 41005031 (1.30–2.07 MeV, 8
-  points), all three in the pool (the two short sets are below the pool's 100-point minimum, so they were averaged
-  with it lowered to 5 for this system): I_int 0.0±0.6 % at 1.28–2.56 (4 averages), 1.9±0.6 at 2.56–5.12; I_ang
-  0.0±0.6 at 1.28–2.56 (10 averages), 2.4±0.2 at 2.56–5.12. Both walks pass to the data start. Window floor-1.28,
-  `data end`: Carlton 13605002 at 0.16–0.32 MeV fluctuates 9.2±1.5 to its end, and there are no data at
-  0.32–1.28.
+- 124Sn, 14661003 (3.0–29.7 MeV): I_int 2.3±0.7 at 2.56–5.12 (3 averages), I_ang 2.4±0.2 there. Window floor-2.56.
+  Below it the written data are two short sets, Harper 12791006 (from 1.28 MeV, the write cut; EXFOR from 0.65 MeV)
+  and Musaelyan 41005031 (1.30–2.07 MeV), both below the pool's 100-point minimum, so the walk does not reach them.
+  For information only (not applied): with the minimum lowered to 5 and both sets read from their EXFOR start, the
+  walk passes to 0.64 MeV (I_int 1.0±0.7 at 0.64–1.28, 0.8±0.5 at 1.28–2.56; I_ang 1.1±1.3 and 1.1±0.6).
 
 ### n-guard
 

@@ -16,7 +16,6 @@ import re
 from pathlib import Path
 
 import pytest
-from nn_corpora.serialize import record_files
 
 REPO = Path(__file__).resolve().parents[1]
 DATA_DIR = REPO / "data"
@@ -82,7 +81,7 @@ def _strings(obj, path):
 
 def data_strings(root: Path = DATA_DIR):
     """(file, where, text) of every string in the JSON files under ``root``."""
-    for f in record_files(root.rglob("*.json")):
+    for f in sorted(root.rglob("*.json")):
         doc = json.loads(f.read_text())
         for where, text in _strings(doc, ""):
             yield f.relative_to(root), where, text

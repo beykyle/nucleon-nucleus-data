@@ -44,7 +44,7 @@ elm,Sn_120,n,floor-0.16,floor-0.04,,,,data end,evidence/windows.md#n-sn,sigma_to
 elm,Sn_120,p,,,,,,model,evidence/windows.md#p-heavy,heavy target: compound elastic below 10 % above 5 MeV and no resolved structure
 elm,Sn_122,n,floor-0.32,floor-0.08,,,,data end,evidence/windows.md#n-sn,sigma_tot fluctuates above 5 % at 1 % resolution to the end of its set and at the averaging width below 0.08 MeV
 elm,Sn_122,p,,,,,,model,evidence/windows.md#p-heavy,heavy target: compound elastic below 10 % above 5 MeV and no resolved structure
-elm,Sn_124,n,floor-1.28,floor-1.28,,,,data end,evidence/windows.md#n-data-start,sigma_tot fluctuates to the end of the data below 0.32 MeV; there are none from 0.32 to 1.28 MeV; the sets from 1.28 MeV are smooth
+elm,Sn_124,n,floor-2.56,floor-2.56,,,,data,evidence/windows.md#n-data-start,the dense sigma_tot set starts at 3 MeV and is smooth from there; the shorter sets below 2.56 MeV are too sparse for the fluctuation test
 elm,Sn_124,p,,,,,,model,evidence/windows.md#p-heavy,heavy target: compound elastic below 10 % above 5 MeV and no resolved structure
 elm,Sr_0,n,floor-0.95,floor-0.95,,,,model,evidence/windows.md#n-computed,top of the evaluated resolved-resonance range; the sigma_tot data start at 2.3 MeV and fluctuate less than 5 % above it
 elm,Sr_86,n,floor-1.28,floor-0.08,,0.03-0.08,,data end,evidence/windows.md#n-sr86,sigma_tot fluctuates above 5 % at 1 % resolution to the end of its set; at the averaging width marginally so below 0.08 MeV

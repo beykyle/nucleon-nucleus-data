@@ -7,7 +7,6 @@ import numpy as np
 import pytest
 
 from nn_corpora import chain
-from nn_corpora.serialize import record_files
 
 ROOT = Path(__file__).resolve().parents[1]
 spec_ = importlib.util.spec_from_file_location("talys_compound", ROOT / "scripts" / "talys_compound.py")
@@ -138,7 +137,7 @@ def test_kduq_evaluated_direct_follows_kduq_evaluated():
     assert sorted(p.name for p in DIRECT.iterdir() if p.is_dir()) == \
         sorted(p.name for p in src.iterdir() if p.is_dir())
     for sector_dir in sorted(p for p in src.iterdir() if p.is_dir()):
-        for path in record_files(sector_dir.glob("*.json")):
+        for path in sorted(sector_dir.glob("*.json")):
             mine = json.loads((DIRECT / sector_dir.name / path.name).read_text())
             theirs = json.loads(path.read_text())
             assert len(mine) == len(theirs), path

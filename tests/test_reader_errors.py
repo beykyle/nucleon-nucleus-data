@@ -20,7 +20,6 @@ from nn_corpora import author_errors as ae
 from nn_corpora import chain
 from nn_corpora import decisions as D
 from nn_corpora.spec import DATA_DIR
-from nn_corpora.serialize import record_files
 
 #: corpora the corrections apply to, and the static ones they must never touch
 CORRECTED = sorted(ae.SCOPE)
@@ -43,8 +42,8 @@ ALLOWLIST = {
 
 
 def records(corpus):
-    for path in record_files((DATA_DIR / corpus).rglob("*.json")):
-        if path.name in ("manifest.json", "excluded.json"):
+    for path in sorted((DATA_DIR / corpus).rglob("*.json")):
+        if path.name in ("manifest.json", "excluded.json", "systematic_modes.json"):  # corpus-level files
             continue
         for rec in json.loads(path.read_text()):
             yield path, rec

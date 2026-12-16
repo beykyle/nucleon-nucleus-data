@@ -10,7 +10,6 @@ from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
-from ..serialize import record_files
 
 REPO = Path(__file__).resolve().parents[3]
 DATA = REPO / "data"
@@ -40,7 +39,7 @@ def _base_colours() -> list:
 def corpus_files(corpus: str, data: Path = DATA) -> dict[str, list[Path]]:
     """{target stem: [files]} of a corpus (every sector)."""
     out: dict[str, list[Path]] = {}
-    for p in record_files((Path(data) / corpus).glob("*/*.json")):
+    for p in sorted((Path(data) / corpus).glob("*/*.json")):
         out.setdefault(p.stem, []).append(p)
     return out
 

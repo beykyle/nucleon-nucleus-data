@@ -8,7 +8,6 @@ import os
 import pytest
 
 from nn_corpora import annotate, decisions as D, spec, x4text
-from nn_corpora.serialize import record_files
 
 
 # -- unit ----------------------------------------------------------------------------------------------------------------
@@ -123,7 +122,7 @@ def test_every_in_use_set_with_status_prelm_is_registered():
 
 def records(corpora=spec.ELM_CORPORA):
     for c in corpora:
-        for path in record_files((spec.DATA_DIR / c).glob("*/*.json")):
+        for path in sorted((spec.DATA_DIR / c).glob("*/*.json")):
             for r in json.loads(path.read_text()):
                 yield c, path, r
 
@@ -193,7 +192,7 @@ def test_clark_sets_are_not_converted_twice_and_unresolved_frames_are_flagged():
 
 def test_derived_and_other_corpora_carry_no_curation_block():
     for c in ("sm3", "kduq", "kduq_evaluated_direct", "test"):
-        for path in record_files((spec.DATA_DIR / c).glob("*/*.json")):
+        for path in sorted((spec.DATA_DIR / c).glob("*/*.json")):
             assert not any("curation" in r for r in json.loads(path.read_text())), path
 
 

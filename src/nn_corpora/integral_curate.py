@@ -1250,16 +1250,17 @@ def shielding_classes(target: tuple[int, int]) -> list[tuple[str, float, tuple[f
         raise KeyError(f"no self-shielding class for Z = {Z}: add it to decisions.SELF_SHIELDING_ELEMENT_CLASS")
 
     def of(a: int) -> tuple[str, str]:
-        return D.SELF_SHIELDING_ISOTOPE_CLASS.get((a, Z)) or D.SELF_SHIELDING_ELEMENT_CLASS[Z]
+        return D.self_shielding_isotope_class(a, Z) or D.SELF_SHIELDING_ELEMENT_CLASS[Z]
 
     if A:
         cls, why = of(A)
         return [(cls, 1.0, _class_s(cls, Z), why)]
-    if Z in D.SELF_SHIELDING_NATURAL_CLASS or not any(z == Z for _, z in D.SELF_SHIELDING_ISOTOPE_CLASS):
+    natural = C.natural_abundances(Z)
+    if Z in D.SELF_SHIELDING_NATURAL_CLASS or len({of(a)[0] for a, _, _ in natural}) == 1:
         cls, why = D.SELF_SHIELDING_NATURAL_CLASS.get(Z) or D.SELF_SHIELDING_ELEMENT_CLASS[Z]
         return [(cls, 1.0, _class_s(cls, Z), why)]
     mix: dict[str, list] = {}
-    for a, _, f in C.natural_abundances(Z):
+    for a, _, f in natural:
         cls, why = of(a)
         m = mix.setdefault(cls, [0.0, []])
         m[0] += f
@@ -1282,21 +1283,22 @@ def self_shielding(x, y, thickness: dict, target: tuple[int, int], subentry: str
     the target, one mode shared by every record of the class (group ``self_shielding/class_<k>``, profile
     w tau(E) s_k(E); class A signed: prior mean and 1 sigma both half of it), and, where the thickness is not stated,
     a per-set tau mode (``<subentry>/self_shielding_tau``) that widens the record's term by
-    ``SELF_SHIELDING_TAU_WIDEN``. tau(E) = n sigma(E), sigma the median of the data in factor-1.25 bins below the last
-    s(E) step; tau = ln 2 where n is not stated. [] where s is 0 at every energy of the data."""
+    ``SELF_SHIELDING_TAU_WIDEN``. The profile is given at each point below the last s(E) step, at the point's own
+    energy (s(E) of that energy); tau = n sigma, sigma the median of the data in the point's factor-1.25 bin; tau = ln 2
+    where n is not stated. [] where s is 0 at every energy of the data."""
     x, y = np.asarray(x, float), np.asarray(y, float)
     m = (x < D.SELF_SHIELDING_EDGES[-1]) & np.isfinite(y)
     if not m.any():
         return []
     edges = log_bins(max(x[m].min(), 1e-6), x[m].max() * (1 + 1e-9), 1.25)
-    E, tau = [], []
     n = thickness.get("atoms_per_b")
-    for lo, hi in zip(edges[:-1], edges[1:]):
-        k = m & (x >= lo) & (x < hi)
-        if k.any():
-            E.append(float(np.sqrt(lo * hi)))
-            tau.append(n * float(np.median(y[k])) if n else D.SELF_SHIELDING_DEFAULT_TAU)
-    E_, tau_ = np.array(E), np.array(tau)
+    E_ = x[m]
+    tau_ = np.full(E_.size, D.SELF_SHIELDING_DEFAULT_TAU)
+    if n:
+        b = np.searchsorted(edges, E_, side="right") - 1
+        med = {k: float(np.median(y[m][b == k])) for k in set(b.tolist())}
+        tau_ = n * np.array([med[k] for k in b.tolist()])
+    E = [float(v) for v in E_]
     out, total = [], np.zeros(E_.size)
     for cls, w, steps, why in shielding_classes(target):
         full = w * tau_ * _step_s(E_, steps)
@@ -1397,7 +1399,7 @@ def drift_group(s: IntegralSet) -> tuple[str, str]:
     if s.entry == "14661":
         rc = D.RUN_CONFIGURATION.get(s.subentry)
         return (f"{rc['group']}/drift", rc["source"]) if rc else (
-            "14661/config_not_stated/drift", "Pruitt et al. 2020, run configuration not stated (C and Pb samples)")
+            f"{s.subentry}/drift", "Pruitt et al. 2020, run configuration not stated: a coefficient of its own")
     if s.entry in D.DRIFT_SETUP:
         return D.DRIFT_SETUP[s.entry]
     return f"{s.entry}/drift", f"EXFOR entry {s.entry}, one setup"
@@ -1419,6 +1421,7 @@ def record_corpus(s: IntegralSet) -> tuple[str, str | None]:
 def to_records(result: IntegralResult) -> None:
     """Energy window, the system's integral window, point cuts, regions, and the JSON records (not yet evaluated or
     written)."""
+    _split_mixed_sample_groups(result.sets)
     result.records = []
     for s in result.sets:
         why = _window(s, result)
@@ -1430,6 +1433,18 @@ def to_records(result: IntegralResult) -> None:
         result.records.append(rec)
         if s.entry not in result.bibtex:
             result.bibtex[s.entry] = bibtex(s.entry)
+
+
+def _split_mixed_sample_groups(sets) -> None:
+    """A sample group (``norm_group``) whose subentries carry different normalisation fractions is not one term: each
+    of its subentries gets its own group (a group never holds two fractions)."""
+    fractions: dict[str, set] = {}
+    for s in sets:
+        if s.norm_components:
+            fractions.setdefault(s.norm_components[0][0], set()).add(round(float(s.norm_components[0][1]), 6))
+    for s in sets:
+        if s.norm_components and len(fractions[s.norm_components[0][0]]) > 1:
+            s.norm_components[0] = (s.subentry, *s.norm_components[0][1:])
 
 
 def _window(s: IntegralSet, result: IntegralResult) -> str | None:
@@ -1550,7 +1565,7 @@ def _record(s: IntegralSet) -> serialize.Record:
     if s.error_model:
         payload["error_model"] = s.error_model
     payload["error_roles"] = dict(s.roles)
-    payload["norm_group"] = norm_group(s)
+    payload["norm_group"] = s.norm_components[0][0] if s.norm_components else norm_group(s)
     payload["normalization_components"] = [
         {"group": c[0], "fraction": float(c[1]), "reason": c[2], **(c[3] if len(c) > 3 else {"kind": "scale"})}
         for c in (s.norm_components or [(norm_group(s), s.norm_err, "")])]
@@ -1942,8 +1957,12 @@ def _record_key(p: dict) -> str:
             + (f" run {p['run']}" if p.get("run") else "") + f" ({p['target']})")
 
 
+#: the sigma_tot correlated-systematic modes of a corpus, beside its manifest (``write_systematic_modes``)
+MODES_FILE = "systematic_modes.json"
+
+
 def systematic_modes(records, corpus: str) -> dict:
-    """The correlated-systematic modes of a corpus's sigma_tot records (``data/<corpus>/neutron_total/
+    """The correlated-systematic modes of a corpus's sigma_tot records (``data/<corpus>/
     systematic_modes.json``): each mode's definition, prior, group key, evidence, and the records of each group. The
     records carry their components (``normalization_components``); this file states what the modes are."""
     groups: dict[str, dict[str, list[str]]] = {}
@@ -1998,17 +2017,17 @@ def systematic_modes(records, corpus: str) -> dict:
     return {"corpus": corpus, "sector": "neutron_total",
             "convention": ("each mode m multiplies the data: y_true = y (1 + sum_m c_m u_m(E)); a scale mode has u = "
                            "its fraction, a shape mode its profile; zero-mean modes unless a prior mean is stated"),
-            "modes": {"normalisation": {"definition": "one scale term per physical sample: " + D.SAMPLE_GROUP_RULE,
+            "modes": {"normalisation": {"definition": D.SAMPLE_GROUP_RULE,
                                         "default_fraction": D.DEFAULT_NORM},
                       "high_energy_drift": drift, "self_shielding_class": classes, "self_shielding_tau": tau}}
 
 
 def write_systematic_modes(records, corpus: str, data_dir: Path | None = None) -> Path:
-    """``data/<corpus>/neutron_total/systematic_modes.json`` (after ``serialize.write_sector``, which clears the
-    directory)."""
+    """``data/<corpus>/systematic_modes.json``: the sigma_tot modes, beside the corpus manifest (outside the sector
+    directories, whose every ``*.json`` is a record list)."""
     import json
 
-    out = Path(data_dir or spec.DATA_DIR) / corpus / "neutron_total" / serialize.MODES_FILE
+    out = Path(data_dir or spec.DATA_DIR) / corpus / MODES_FILE
     out.write_text(json.dumps(systematic_modes(records, corpus), indent=1) + "\n")
     return out
 

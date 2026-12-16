@@ -15,7 +15,6 @@ from matplotlib import pyplot as plt
 
 from exfor_tools.curate import categorize_measurement_list
 from exfor_tools.distribution import AngularDistribution, EnergyDistribution
-from .serialize import record_files
 
 #: Per-quantity plot styling, matching the ELM notebooks.
 STYLE = {
@@ -191,7 +190,7 @@ def load_records(path) -> list[dict]:
     from pathlib import Path
 
     path = Path(path)
-    files = record_files(path.rglob("*.json")) if path.is_dir() else [path]
+    files = sorted(path.rglob("*.json")) if path.is_dir() else [path]
     return [r for f in files for r in json.loads(f.read_text()) if isinstance(r, dict) and "data" in r]
 
 
