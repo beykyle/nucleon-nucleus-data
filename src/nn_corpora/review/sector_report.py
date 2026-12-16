@@ -385,7 +385,8 @@ def fig_floors(A: CS.Analysis):
                     label="σ_δ 68 % profile-likelihood interval" if lab else None)
         if bt:
             ax.plot([e * 1.04] * 2, [max(bt[0], 1.2e-4), min(bt[1], 1)], color="C2", lw=4,
-                    label="σ_δ 16–84 % of a parametric bootstrap (robust selection redone)" if lab else None)
+                    label="σ_δ 68 % basic interval of a parametric bootstrap (a check; robust selection redone)"
+                    if lab else None)
         if lo:
             ax.plot([e * 1.12] * 2, [max(lo[0], 1.2e-4), max(lo[1], 1.2e-4)], color="0.4", lw=1.5, marker="_", ms=8,
                     label="σ_δ range leaving one group out" if lab else None)
@@ -811,6 +812,10 @@ def _excess_html(A: CS.Analysis, S: dict) -> str:
             "(sets with ≥ 20 points; * the bin is below the set's smooth_min_MeV, where resonance structure narrower "
             "than 3I counts as excess). Sorted by the excess above "
             f"{CS.E_SMOOTH:g} MeV. Last row: median / 90 % / largest over sets (number of sets).</p>"
+            "<p class=small>Caveats: the excess σ is a mean-square measure, not robust (a few unflagged outlying "
+            "points raise it; compare the robust column), and a quadratic over ±3I does not follow intermediate "
+            "structure narrower than that window: in Ca and Ni at 5–15 MeV such structure counts as excess here, "
+            "so those numbers are upper limits for an uncorrelated per-point error.</p>"
             + "<details><summary>per set</summary>"
             + _table(["set", "target", f"points > {CS.E_SMOOTH:g} MeV", "median pre-floor error", "χ²/dof",
                       "excess σ", "excess σ (robust)"] + [CS.bin_label(b) for b in bins], rows + qrow)
@@ -841,7 +846,23 @@ def _shape_html(A: CS.Analysis, S: dict) -> str:
             continue
         rows.append([b["bin"], _pct(b["sig_delta"], 2), _ci(b["profile68"], 2), _pct(b["sig_delta_shape"], 2),
                      _ci(b["shape_profile68"], 2)])
-    return (f"<h3>Lab-family shapes above {CS.SHAPE_E0:g} MeV</h3><p>The fit again with one shape per lab family, "
+    rr = family_ratios(A)
+    rtab = ""
+    if rr:
+        rtab = ("<p><b>The split itself, from the raw ratios</b>: at each common node above "
+                f"{CS.SHAPE_E0:g} MeV the ratio of the two families' averages on the same target (reported errors "
+                "only). These numbers, not the shape fit, quote the disagreement: " + esc("; ".join(
+                    f"{R.stem_plain(t)} {la.split()[1]}/{lb.split()[1]} " + " / ".join(
+                        f"{r:.3f}" for _, _, _, _, r, _ in sel) + " at " + " / ".join(
+                        f"{E:.0f}" for _, _, _, E, _, _ in sel) + " MeV"
+                    for (t, la, lb), sel in _ratio_summary(rr).items())) + ".</p><details><summary>ratios per node"
+                "</summary>"
+                + _table(["target", "sets", "E (MeV)", "ratio", "error"],
+                         [[R.stem_plain(t), esc(la) + " / " + esc(lb), f"{E:.0f}", f"{r:.3f}", f"{e:.3f}"]
+                          for t, la, lb, E, r, e in rr]) + "</details>")
+    return (rtab + f"<h3>Lab-family shapes above {CS.SHAPE_E0:g} MeV (diagnostic only)</h3><p>A diagnostic, not a "
+            "measurement of the split: the hinge is misspecified (the raw ratios above rise faster than linearly in "
+            "log E) and its difference understates the split at the top. The fit again with one shape per lab family, "
             f"shared by its sets on every target: c_f · max(0, log2(E / {CS.SHAPE_E0:g} MeV)) on the averages of "
             f"family f, c_f free (flat). Families: {esc(fam)}. On targets where the two families are the only data "
             "above 60 MeV only their difference is fixed by the data. σ_ν with the shapes "
@@ -850,12 +871,55 @@ def _shape_html(A: CS.Analysis, S: dict) -> str:
             + _table(["bin (MeV)", "σ_δ", "68 % profile", "σ_δ with the shapes", "68 % profile"], rows))
 
 
+def _ratio_summary(rr, at=(90.0, 128.0, 181.0)) -> dict:
+    """Per (target, set a, set b): the ratio rows nearest to the energies ``at`` and the highest node."""
+    by = {}
+    for row in rr:
+        by.setdefault(row[:3], []).append(row)
+    out = {}
+    for key, rows in by.items():
+        pick = []
+        for e in at:
+            r = min(rows, key=lambda v: abs(np.log(v[3] / e)))
+            if r not in pick and abs(np.log(r[3] / e)) < 0.15:
+                pick.append(r)
+        top = max(rows, key=lambda v: v[3])
+        out[key] = pick + ([top] if top not in pick else [])
+    return out
+
+
+def family_ratios(A: CS.Analysis) -> list:
+    """Per target with a set of each of the two lab families: at their common nodes above ``SHAPE_E0`` the ratio of
+    the first family's average to the second's, its error from the reported errors: [(target, label a, label b, E,
+    ratio, error)]."""
+    if A.family is None or len(CS.LAB_FAMILIES) < 2:
+        return []
+    o, out = A.obs, []
+    for t in A.targets:
+        ti = A.targets.index(t)
+        ka = [k for k, sd in enumerate(A.sets) if sd.target == t and A.family[k] == 0]
+        kb = [k for k, sd in enumerate(A.sets) if sd.target == t and A.family[k] == 1]
+        for a in ka:
+            for b in kb:
+                na, nb = o.take((o.set == a) & (o.target == ti)), o.take((o.set == b) & (o.target == ti))
+                for n in np.intersect1d(na.node, nb.node):
+                    i, j = np.flatnonzero(na.node == n)[0], np.flatnonzero(nb.node == n)[0]
+                    if na.E[i] <= CS.SHAPE_E0:
+                        continue
+                    r = float(np.exp(na.y[i] - nb.y[j]))
+                    out.append((t, A.sets[a].label, A.sets[b].label, float(na.E[i]), r,
+                                r * float(np.hypot(na.s[i], nb.s[j]))))
+    return out
+
+
 def _chance_html(A: CS.Analysis, S: dict) -> str:
     """Chance rates of the range rules from the null simulations; the point joining from the data."""
     nl = A.null or {}
     out = []
     if nl:
-        out.append(f"Null simulations ({nl['reps']} replicates of the fitted model on the real design, every group "
+        out.append(f"Chance rates, lower bounds: the null model has no correlation along a set beyond its slope and "
+                   f"no lab-family shape, both present in the data, so the true chance rates are higher. "
+                   f"Null simulations ({nl['reps']} replicates of the fitted model on the real design, every group "
                    f"in the fit, one refit each): per replicate {nl['cells_z3']:.2f} set × bin cells with |z| &gt; "
                    f"{CS.Z_CELL:g} and {nl['cells_10']:.2f} more from the 10 % rule, of {nl['ncells']:.0f} cells; "
                    f"{nl['ranges']:.2f} bins ranges covering {nl['range_bins']:.2f} bins, of which the |z| &gt; 2 "
@@ -911,7 +975,7 @@ def write(A: CS.Analysis, out: Path) -> Path:
         f"points). The fit says nothing about the other sets' offsets; their points are checked one by one against "
         f"the consensus (section 7, {S['few_point_sets']} sets).",
         f"<b>Normalisation.</b> Robust σ_ν = <b>{_pct(F.sig_nu)}</b> (68 % profile {_ci(S['sig_nu_profile68'])}, "
-        f"parametric bootstrap {_ci(S['sig_nu_boot68'])}; leaving one group out "
+        f"check by a parametric bootstrap {_ci(S['sig_nu_boot68'])}; leaving one group out "
         + ("–" if lr is None else f"{_pct(lr[0])} – {_pct(lr[1])}") + f") after setting apart "
         f"{len(S['flagged_groups'])} group(s) whose offsets are beyond {CS.Z_SET:g}σ: "
         + ("; ".join(f"{esc(n)} {_deve(v, e)}" for n, v, e, _ in S["flagged_groups"]) or "none")
@@ -1018,10 +1082,11 @@ def write(A: CS.Analysis, out: Path) -> Path:
              f"set), d_kj ~ N(0, σ_δ²) per node with one σ_δ per factor-2 bin, ε the reported error. Restricted "
              f"maximum likelihood over {F.nobs} averages of {F.sets.size} sets in {F.groups.size} groups at "
              f"{F.nodes.size} nodes, after the pre-clean and the robust exclusion (section 7). Intervals: profile "
-             f"likelihood (roots of Δ(−2 log L) = 1 and 3.84; the main intervals) and a parametric bootstrap on the "
-             f"real design ({S['boot_reps'] or 0} replicates simulated from the robust fit with the groups set apart at "
-             f"their measured offsets, the robust selection redone in each; 16–84 % of the replicate estimates, their "
-             f"median in brackets: against the value, the bias). A lower bound at zero reads as an upper limit. The "
+             f"likelihood (roots of Δ(−2 log L) = 1 and 3.84; the main intervals) and, as a check, a parametric "
+             f"bootstrap on the real design ({S['boot_reps'] or 0} replicates simulated from the robust fit with the "
+             f"groups set apart at their measured offsets, the robust selection redone in each): basic (bias-"
+             f"corrected) 68 % intervals [2θ̂ − q84, 2θ̂ − q16], the replicates' median in brackets (against the "
+             f"value: the bias). A lower bound at zero reads as an upper limit. The "
              "last column: the per-point excess scatter of the raw points of each set about its own local fit "
              "(median / 90 % / largest over the sets with ≥ 20 points in the bin; table below).</p>")
     h.append("<p class=small>Where the profile interval is much wider than the bootstrap's, the likelihood of the "
@@ -1031,7 +1096,7 @@ def write(A: CS.Analysis, out: Path) -> Path:
     if bf:
         h.append(f"<p class=small>In the bootstrap the robust loop set apart every input outlier group in "
                  f"{100 * bf[0]:.0f} % of the replicates, and {bf[1]:.2f} other groups per replicate.</p>")
-    h.append(_table(["parameter", "value", "68 % profile", "68 % bootstrap (median)", "95 % profile",
+    h.append(_table(["parameter", "value", "68 % profile", "68 % bootstrap check, basic (median)", "95 % profile",
                      "leaving one group out (min – max)", "per-point excess scatter (median / 90 % / largest set)"],
                     [r + ([""] if len(r) == 6 else []) for r in _sigma_rows(F, A, S)]))
     h.append(save(fig_floors(A), "floors.png"))
@@ -1138,10 +1203,11 @@ def write(A: CS.Analysis, out: Path) -> Path:
              f"those ranges are cut from it (flagged ranges below the floor are ignored). Normalisation groups are "
              f"kept whole: a group is a candidate if every set of it with averages passes. Greedily the group that most "
              f"raises Σ log2(length) × min(groups covering, 2) over the target's used range, i.e. two independent "
-             f"groups wherever the data allow (ties: more points per factor 2 in energy, a resolution proxy), until "
+             f"groups wherever the data allow; Finlay 1993 and Abfalterer 2001 (one LANSCE/WNR line) count as one "
+             f"(ties: more points per factor 2 in energy, a resolution proxy), until "
              f"a group adds less than 0.05 factor-2 or six groups; then, only where nothing chosen covers, groups that "
              f"fail only the offset criterion (fallback, marked). Each target lists the energies covered by fewer "
-             f"independent keep groups than the data allow. Offsets against the consensus of the fit without the "
+             f"independent keep groups than the data allow (coverage after the cuts and Kyle's dropped points). Offsets against the consensus of the fit without the "
              f"set's group (the robust fit: the groups set apart are not in it).</p>")
     gap_rows = []
     for t in A.targets:
@@ -1187,7 +1253,7 @@ def write(A: CS.Analysis, out: Path) -> Path:
                  f"{esc('; '.join(KS['flagged_groups']) or 'none')}. Flagged ranges: "
                  + esc("; ".join(f"{a} {b} {c:.3g}–{d:.3g} {100 * e:+.1f} %" for a, b, c, d, e in KS["ranges"])
                        or "none") + ".</p>")
-        h.append(_table(["parameter", "value", "68 % profile", "68 % bootstrap (median)", "95 % profile",
+        h.append(_table(["parameter", "value", "68 % profile", "68 % bootstrap check, basic (median)", "95 % profile",
                          "leaving one group out (min – max)"], _sigma_rows(K.fit, K)))
     if gap_rows:
         h.append("<h3>Coverage gaps of the keep lists</h3>" + _table(["target", "gaps"], gap_rows))

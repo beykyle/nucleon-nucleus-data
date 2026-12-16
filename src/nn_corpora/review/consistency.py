@@ -740,9 +740,10 @@ def _boot_rep(args):
 
 def bootstrap(o: Obs, F: Fit, flagged: list, reps: int = 100, seed: int = 1) -> dict:
     """Parametric bootstrap on the real design (``simulate`` from the robust fit, the groups it set apart at their
-    measured offsets), the robust selection (``robust``) redone in each replicate. Intervals into ``F.ci``:
-    "boot68", "boot95" (16-84 and 2.5-97.5 percentiles of the replicate estimates), "boot_med" (their median: against
-    the input value, the bias), "boot_n". Returns {"values": {name: array}, "flagged": [groups per replicate],
+    measured offsets), the robust selection (``robust``) redone in each replicate. A check on the profile intervals.
+    Into ``F.ci``: "boot68", "boot95" basic (bias-corrected) intervals [2θ̂ − q_hi, 2θ̂ − q_lo] of the replicate
+    estimates' 16-84 and 2.5-97.5 percentiles, clipped at 0; "boot_pct68" the plain percentiles; "boot_med" their
+    median (against θ̂: the bias); "boot_n". Returns {"values": {name: array}, "flagged": [groups per replicate],
     "outliers": the input outlier groups}."""
     out_nu = {int(g): float(v) for g, v, _, _ in flagged}
     res = _pmap(_boot_rep, [(o, F, out_nu, seed + r) for r in range(reps)])
@@ -750,12 +751,19 @@ def bootstrap(o: Obs, F: Fit, flagged: list, reps: int = 100, seed: int = 1) -> 
     for d, _ in res:
         for k, v in d.items():
             vals.setdefault(k, []).append(v)
+    th = dict(zip(F.names(), F.values().tolist()))
     for name, v in vals.items():
         v = np.array(v)
-        if v.size < 10:
+        if v.size < 10 or name not in th:
             continue
-        F.ci.setdefault(name, {}).update(boot68=tuple(np.percentile(v, [16, 84]).tolist()),
-                                         boot95=tuple(np.percentile(v, [2.5, 97.5]).tolist()),
+        t = th[name]
+
+        def basic(lo, hi):
+            q = np.percentile(v, [lo, hi])
+            return (max(2 * t - q[1], 0.0), max(2 * t - q[0], 0.0))
+
+        F.ci.setdefault(name, {}).update(boot68=basic(16, 84), boot95=basic(2.5, 97.5),
+                                         boot_pct68=tuple(np.percentile(v, [16, 84]).tolist()),
                                          boot_med=float(np.median(v)), boot_n=int(v.size))
     return dict(values={k: np.array(v) for k, v in vals.items()}, flagged=[f for _, f in res],
                 outliers=sorted(out_nu))
@@ -1570,9 +1578,23 @@ def _depth(ranges_by_group: dict, lo: float, hi: float) -> list[tuple[float, flo
     return out
 
 
-def _score(ranges_by_group: dict, lo: float, hi: float, cap: int = 2) -> float:
-    """Σ over segments of log2 length × min(groups covering, cap)."""
-    return float(sum(np.log2(b / a) * min(len(g), cap) for a, b, g in _depth(ranges_by_group, lo, hi)))
+#: EXFOR entries of one measurement line: their groups count as one for the "two independent groups" keep rule
+SAME_LINE = {"13569": "LANSCE/WNR 1993-2001 (Finlay, Abfalterer)", "13753": "LANSCE/WNR 1993-2001 (Finlay, Abfalterer)"}
+
+
+def indep_key(A: Analysis, g):
+    """The independence key of group g: its measurement line (``SAME_LINE``) or the group itself."""
+    for k, sd in enumerate(A.sets):
+        if A.group_of(k) == g and _sub(sd)[:5] in SAME_LINE:
+            return SAME_LINE[_sub(sd)[:5]]
+    return g
+
+
+def _score(ranges_by_group: dict, lo: float, hi: float, cap: int = 2, key=None) -> float:
+    """Σ over segments of log2 length × min(independent groups covering (distinct ``key``), cap)."""
+    key = key or (lambda g: g)
+    return float(sum(np.log2(b / a) * min(len({key(x) for x in g}), cap)
+                     for a, b, g in _depth(ranges_by_group, lo, hi)))
 
 
 def _group_cover(A: Analysis, ks) -> list:
@@ -1624,7 +1646,8 @@ def propose_keep(A: Analysis, max_groups: int = 6, min_gain: float = 0.05, **kw)
     passes ``keep_reason``; a group with a set that is "out" is not a candidate). A set passes if it is in the robust
     fit, from 1970 on, its flagged ranges beyond the 2 % floor take at most a third of its range (they are cut), and
     |ν̂| < 2σ_ν against the others. Greedily the candidate group that most raises Σ log2 length × min(groups covering,
-    2) over the target's used range (two independent groups wherever the data allow; ties: more points per factor 2),
+    2) over the target's used range (two independent groups wherever the data allow, groups of one measurement line,
+    ``SAME_LINE``, counting as one; ties: more points per factor 2),
     until it adds less than ``min_gain`` or ``max_groups``; then, where nothing chosen covers, groups that fail only
     the offset criterion (fallback, marked). Returns ({target: [subentries]}, {target: {set: reason}},
     {subentry: cuts})."""
@@ -1656,14 +1679,15 @@ def propose_keep(A: Analysis, max_groups: int = 6, min_gain: float = 0.05, **kw)
                 for k in v:
                     if res[k][0] != "out":
                         why[t][k] = "another set of its group is out"
+        key = lambda g: indep_key(A, g)  # noqa: E731
         chosen = {}
         for pool, cap, tag in ((cand, 2, ""), (fall, 1, "fallback")):
             while pool and len(chosen) < max_groups:
-                base = _score(chosen, lo, hi, cap)
+                base = _score(chosen, lo, hi, cap, key)
                 best = None
                 for g, v in pool.items():
                     cv = cov(v)
-                    gain = _score({**chosen, g: cv}, lo, hi, cap) - base
+                    gain = _score({**chosen, g: cv}, lo, hi, cap, key) - base
                     dens = sum(A.sets[k].used.sum() for k in v) / max(_union_len(cv), 0.1)
                     if best is None or (round(gain, 2), dens) > (round(best[1], 2), best[2]):
                         best = (g, gain, dens, cv)
@@ -1690,10 +1714,20 @@ def propose_keep(A: Analysis, max_groups: int = 6, min_gain: float = 0.05, **kw)
     return out, why, cut
 
 
+def kept_used(A: Analysis, sd) -> np.ndarray:
+    """The used points a keep list keeps of set sd: without its cuts (``A.keep_cuts``) and Kyle's dropped points."""
+    used = _cut_used(sd, A.keep_cuts.get(_sub(sd), []))
+    n = dict(KYLE_KEEP.get(sd.target, ())).get(_sub(sd), 0)
+    if n:
+        used[np.flatnonzero(used)[-n:]] = False
+    return used
+
+
 def keep_gaps(A: Analysis, t: str, min_len: float = 0.1) -> list:
-    """Energy regions of target t (within its used data) covered by fewer than min(2, groups with data there)
-    independent groups of the keep list: [(lo, hi, keep groups, [labels of the other sets with data there])], merged,
-    at least ``min_len`` in log2."""
+    """Energy regions of target t (within its used data) covered by fewer than min(2, independent groups with data
+    there) independent groups of the keep list (coverage after the cuts, ``kept_used``; groups of one measurement
+    line count as one, ``indep_key``): [(lo, hi, independent keep groups, [labels of the other sets with data
+    there])], merged, at least ``min_len`` in log2."""
     subs = set(A.keep.get(t, ([], ""))[0])
     ks = [k for k, sd in enumerate(A.sets) if sd.target == t and A.cover[k]]
     if not ks:
@@ -1702,21 +1736,23 @@ def keep_gaps(A: Analysis, t: str, min_len: float = 0.1) -> list:
     for k in ks:
         allg.setdefault(A.group_of(k), []).extend(A.cover[k])
         if _sub(A.sets[k]) in subs:
-            keepg.setdefault(A.group_of(k), []).extend(A.cover[k])
+            cv = coverage(replace(A.sets[k], used=kept_used(A, A.sets[k])), A.I_of[t]) if A.I_of else A.cover[k]
+            keepg.setdefault(A.group_of(k), []).extend(cv)
     lo = min(a for rs in allg.values() for a, _ in rs)
     hi = max(b for rs in allg.values() for _, b in rs)
     segs = []
     for a, b, gs in _depth(allg, lo, hi):
         mid = np.sqrt(a * b)
         kg = [g for g, rs in keepg.items() if any(u <= mid <= v for u, v in rs)]
-        need = min(2, len(gs))
-        if len(kg) < need:
+        nk = len({indep_key(A, g) for g in kg})
+        need = min(2, len({indep_key(A, g) for g in gs}))
+        if nk < need:
             others = [A.sets[k].label for k in ks if A.group_of(k) in gs and A.group_of(k) not in kg
                       and any(u <= mid <= v for u, v in A.cover[k])]
-            if segs and abs(segs[-1][1] - a) < 1e-9 * a and segs[-1][2] == len(kg):
-                segs[-1] = (segs[-1][0], b, len(kg), sorted(set(segs[-1][3]) | set(others)))
+            if segs and abs(segs[-1][1] - a) < 1e-9 * a and segs[-1][2] == nk:
+                segs[-1] = (segs[-1][0], b, nk, sorted(set(segs[-1][3]) | set(others)))
             else:
-                segs.append((a, b, len(kg), sorted(set(others))))
+                segs.append((a, b, nk, sorted(set(others))))
     return [s for s in segs if np.log2(s[1] / s[0]) >= min_len]
 
 
@@ -1725,15 +1761,10 @@ def keep_sets(A: Analysis) -> list:
     lists without their cuts, ``A.keep_cuts``)."""
     out = []
     for t, (subs, _) in A.keep.items():
-        drop = dict(KYLE_KEEP.get(t, ()))
         for sd in A.sets:
             if sd.target != t or _sub(sd) not in subs:
                 continue
-            n = drop.get(_sub(sd), 0)
-            used = _cut_used(sd, A.keep_cuts.get(_sub(sd), []))
-            if n:
-                used[np.flatnonzero(used)[-n:]] = False
-            out.append(replace(sd, used=used))
+            out.append(replace(sd, used=kept_used(A, sd)))
     return out
 
 
