@@ -8,6 +8,7 @@ import pytest
 from nn_corpora import decisions as D
 from nn_corpora import integral_curate as ic
 from nn_corpora import rotor, spec
+from nn_corpora.serialize import record_files
 
 DATA = Path(spec.REPO_ROOT) / "data"
 
@@ -75,7 +76,7 @@ def test_rotor_flag_in_elm_light_and_dicello_flags():
 
 
 def test_written_data_hold_no_rotor_in_elm():
-    for f in (DATA / "elm" / "neutron_total").glob("*.json"):
+    for f in record_files((DATA / "elm" / "neutron_total").glob("*.json")):
         for r in json.loads(f.read_text()):
             sym, A = r["target"].split("-")
             Z = next(z for z in range(1, 100) if ic._symbol(z) == sym)

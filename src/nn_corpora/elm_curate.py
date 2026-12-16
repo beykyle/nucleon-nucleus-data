@@ -512,10 +512,14 @@ def cap_entry(entry, entry_id: str, target, projectile: str, result: ElmSectorRe
         return
     cap = decisions.energy_cap(energies)
     why = decisions.energy_cap_reason(cap) + f" (EXFOR entry {entry_id}: {len(energies)} data sets)"
+    above: dict[tuple, list] = {}  # data sets of one subentry and energy (unlabelled data columns) left out as one
     for m in [m for m in entry.measurements if float(m.Einc) > cap]:
-        result.dropped.append(f"{m.subentry} at {float(m.Einc):g} MeV: {why}")
-        result.exclude(m, why, target=target, projectile=projectile, register="decisions.E_CAP", key=entry_id)
+        above.setdefault((str(m.subentry), float(m.Einc)), []).append(m)
         entry.measurements.remove(m)
+    for (sub, E), ms in above.items():
+        result.dropped.append(f"{sub} at {E:g} MeV: {why}")
+        kw = {"count": len(ms)} if len(ms) > 1 else {}
+        result.exclude(ms[0], why, target=target, projectile=projectile, register="decisions.E_CAP", key=entry_id, **kw)
 
 
 def split_runs(m, result: ElmSectorResult, min_points: int = spec.ELM_MIN_NUM_PTS,

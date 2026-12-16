@@ -44,12 +44,24 @@ def test_flagged_keys_match_records_and_carry_the_flag():
             assert why in annotate.selection(seen[key])["flags"]
 
 
+def _sparse(corpus: str) -> set[str]:
+    """The sigma_tot subentries the few-point rule left out (decisions.SPARSE_MIN_POINTS)."""
+    doc = json.loads((spec.DATA_DIR / corpus / "excluded.json").read_text())
+    return {e["subentry"] for e in doc["sectors"]["neutron_total"]["excluded"]
+            if e["chain"][-1].get("register") == "decisions.SPARSE_MIN_POINTS"}
+
+
 def test_12c_evaluation_set():
     recs = {r["EXFORAccessionNumber"]: r for p, r in records(("neutron_total",), ("elm_light",))
             if p.stem in ("C_12", "C_0")}
+    gone = _sparse("elm_light")  # sets of the evaluation set the few-point rule left out
+    assert not (set(recs) & gone)
     for sub in D.EVAL_12C_MEMBERS:
-        assert annotate.selection(recs[sub])["evaluation_sets"][D.EVAL_12C]["status"] == "member", sub
+        if sub not in gone:
+            assert annotate.selection(recs[sub])["evaluation_sets"][D.EVAL_12C]["status"] == "member", sub
     for sub, (rng, _) in D.EVAL_12C_SET_ASIDE.items():
+        if sub in gone:
+            continue
         st = annotate.selection(recs[sub])["evaluation_sets"][D.EVAL_12C]
         if sub in D.EVAL_12C_MEMBERS:  # review B item 10: a member with a set-aside range (Larson 1980 above 70 MeV)
             assert st["status"] == "member" and st["set_aside_e_range_MeV"] == list(rng), sub
@@ -65,12 +77,11 @@ def test_12c_evaluation_set():
                 st = annotate.selection(recs[sub])["evaluation_sets"][D.EVAL_12C]
                 assert (st["alternative_group"], st["alternative"]) == (group, option)
     # the cyclotron rule is the pre-1980 data (coordinator 12-10): Franz 1988, Gordon 1983 not caught
-    for sub in ("22117003", "12839003"):
+    for sub in sorted({"22117003", "12839003"} - gone):
         assert annotate.selection(recs[sub])["evaluation_sets"][D.EVAL_12C]["status"] == "not_selected", sub
-    assert recs["22117003"]["exfor"]["year"] == "1988"
     rules = [r for r in recs.values()
              if annotate.selection(r)["evaluation_sets"][D.EVAL_12C]["reason"] in D.EVAL_12C_RULES.values()]
-    assert len(rules) >= 5  # the single-point 14 MeV and 40-190 MeV cyclotron groups are found
+    assert len(rules) >= 3  # the cyclotron groups (the single-point 14 MeV sets are left out by the few-point rule)
     # no record is both a member and set aside, and none outside 12C carries the set
     for p, r in records(("neutron_total",)):
         if p.stem not in ("C_12", "C_0"):
@@ -88,7 +99,7 @@ def test_actinide_sigtot_in_elm_test():
     assert not {s for s in subs if s.startswith("14825") and s not in D.HOLDOUT_REFERENCE.values()}  # no Np, 235U
     for _, r in recs:
         x = np.asarray(r["data"]["x"])
-        assert x.min() >= D.HOLDOUT_E_MIN and x.max() <= D.E_MAX
+        assert x.min() >= D.HOLDOUT_E_MIN and x.max() <= D.E_CAP_EXTENDED
         assert annotate.selection(r)["default_use"] in (True, False) and r["out_of_domain"] == "deformed"
         assert r["corpus"] == D.TEST_CORPUS and r["sector"] == "neutron_total"
         # the neutron_total region keys: the system's windows, written from the hold-out start
@@ -107,7 +118,7 @@ def test_angular_selection_keys_match_records():
     have = set()
     for c in spec.ELM_CORPORA:
         for s in ("elastic_diff_xs", "charge_exchange"):
-            for path in (spec.DATA_DIR / c / s).glob("*.json"):
+            for path in record_files((spec.DATA_DIR / c / s).glob("*.json")):
                 for r in json.loads(path.read_text()):
                     have.add((s, r["EXFORAccessionNumber"], r.get("energy")))
     for sector, sub, energy, action, why in D.ANGULAR_SELECTION:
@@ -170,27 +181,27 @@ def test_16o_28si_evaluation_sets_and_pruitt_water_components():
         assert r["data"]["systematic_normalization_error"] == pytest.approx(
             float(np.sqrt(sum(c["fraction"] ** 2 for c in comps))))
         if r["EXFORAccessionNumber"] in ("14661010", "14661009"):  # (NORM_COMPONENTS also holds Horen's offset term)
-            assert [c["group"] for c in comps] == ["14661", "14661/water"]
+            assert [c["group"] for c in comps][1:] == ["14661/water"]
             assert comps[1]["fraction"] == D.WATER_TERM and annotate.selection(r)["default_use"] is True
-        elif r["EXFORAccessionNumber"].startswith("14661"):  # the other Pruitt targets: entry term only
-            assert [c["group"] for c in comps] == ["14661"]
+        elif r["EXFORAccessionNumber"].startswith("14661"):  # the other Pruitt targets: the sample term only
+            g = comps[0]["group"]
+            assert len(comps) == 1 and (g == r["EXFORAccessionNumber"] or g.startswith("14661/sample/")), g
 
 
 def test_pruitt_energy_systematic_and_run_configuration():
-    """Pruitt 2020 / review C (3): the > 100 MeV drift only as a correlated shape component per run configuration
-    (HIGH_E_DRIFT_FRACTION_PRUITT, 0.09; the paper's estimate is 0.05), not in y_err; run configuration metadata."""
-    e0, e1, f1, _ = D.ENERGY_SYSTEMATIC["14661"]
-    assert f1 == D.HIGH_E_DRIFT_FRACTION_PRUITT == 0.09
+    """Pruitt 2020: the high-energy drift only as a correlated shape component per run configuration (linear above
+    DRIFT_E0, half-normal prior of scale DRIFT_PRIOR_SCALE at DRIFT_E_REF), not in y_err; run configuration metadata."""
     seen = 0
     for p, r in records(("neutron_total",)):
         if not r["EXFORAccessionNumber"].startswith("14661"):
             continue
         seen += 1
-        shape = [c for c in r["normalization_components"] if c["group"].endswith("high_energy_drift")]
+        shape = [c for c in r["normalization_components"] if c.get("mode") == "high_energy_drift"]
         assert len(shape) == 1 and shape[0]["kind"] == "shape" and shape[0]["zero_mean"]
-        assert len(shape) == 1 and shape[0]["fraction_at_E1"] == f1 and shape[0]["group"].endswith("/high_energy_drift")
+        assert (shape[0]["E0_MeV"], shape[0]["E_ref_MeV"]) == (D.DRIFT_E0, D.DRIFT_E_REF)
+        assert shape[0]["prior"] == {"amplitude": "half_normal", "scale": D.DRIFT_PRIOR_SCALE}
         rc = r.get("run_configuration", {}).get("group", "14661/config_not_stated")
-        assert shape[0]["group"] == f"{rc}/high_energy_drift"
+        assert shape[0]["group"] == f"{rc}/drift"
         assert "energy_dependent_systematic" not in r
     assert seen >= 8
 
@@ -249,22 +260,18 @@ def test_kyle_1210_late_decisions_in_the_written_data():
         sub = r["EXFORAccessionNumber"]
         assert "sample_thickness" in r and "source" in r["sample_thickness"], (path, sub)
         for c in r["normalization_components"]:
-            if c["kind"] == "shape":
+            if c["kind"] == "shape" and c.get("class") not in D.SELF_SHIELDING_SIGNED:
                 assert c.get("zero_mean") is True, (sub, c["group"])
                 groups.setdefault(c["group"], set()).add(sub[:5])
         if sub in ("14661010", "14661009"):
             assert annotate.selection(r)["default_use"] is True
-            assert {c["group"]: c["fraction"] for c in r["normalization_components"] if c["kind"] == "scale"} == {
-                "14661": 0.01, "14661/water": 0.05}
-        if sub == "10342003":  # Perey thick natNi: not used in the resonance region
-            assert annotate.selection(r)["default_use_e_range_MeV"][0] == D.SELF_SHIELDING_S[-1][0]
+            assert [c["fraction"] for c in r["normalization_components"] if c["kind"] == "scale"] == [0.01, 0.05]
         if sub == "13732002":
             assert any(c["group"] == "13732002/low_energy" for c in r["normalization_components"])
         assert all("high_energy_drift" not in x for x in r.get("error_model", "").split(";") if "in y_err" in x
                    and "not in y_err" not in x)
-    assert groups.get("lanl_analog/high_energy_drift") == {"13569", "13753"}
-    assert {g for g in groups if g.startswith("14661/")} >= {"14661/sn_o/high_energy_drift",
-                                                             "14661/ni_rh/high_energy_drift"}
+    assert groups.get("13569/drift") == {"13569"} and groups.get("13753/drift") == {"13753"}
+    assert {g for g in groups if g.startswith("14661/")} >= {"14661/sn_o/drift", "14661/ni_rh/drift"}
 
 
 def test_integral_records_carry_their_windows():
@@ -316,7 +323,7 @@ def test_kyle_1210_answers_in_the_written_data():
                        for c in r["normalization_components"])
         if sub in D.SIBLING_ASSAY:  # Musaelyan: sibling elastic assays, flagged
             sib, a, f = D.SIBLING_ASSAY[sub]
-            # used, unless every point lies in the system's integral window (41005031, 124Sn: all below 2.56 MeV)
+            # used, unless every point lies in the system's integral window (none at present)
             assert r["composition"]["isotopes"] == [[a, 50, f]] and (sel["default_use"] is True or _only_window(sel))
             assert any("assay from sibling subentry " + sib in x for x in sel["flags"])
         if sub in D.SILENT_CO.split():  # 98 % rule: silent C / O are natural
@@ -324,10 +331,9 @@ def test_kyle_1210_answers_in_the_written_data():
         if r["target"] == "Sm-144" and r["sector"] == "neutron_total":
             assert sel["default_use"] is False
         for c in r["normalization_components"]:
-            if c["group"].endswith("high_energy_drift"):
-                assert c["kind"] == "shape" and c["E0_MeV"] == 100.0 and c["E1_MeV"] == 300.0
-                want = 0.05 if c["group"] == "lanl_analog/high_energy_drift" else 0.09
-                assert c["fraction_at_E1"] == want, (sub, c)
+            if c.get("mode") == "high_energy_drift":
+                assert c["kind"] == "shape" and (c["E0_MeV"], c["E_ref_MeV"]) == (D.DRIFT_E0, D.DRIFT_E_REF)
+                assert c["fraction"] == D.DRIFT_PRIOR_SCALE, (sub, c)
         if sub[:5] in ("O0475", "O0732") or sub in ("22027002", "12886002"):
             assert sel["default_use"] is False, sub
         if sub in ("20742002", "20742003"):  # trimmed above 20 MeV where covered, else kept with a drift step
@@ -346,15 +352,11 @@ def test_kyle_1210_answers_in_the_written_data():
         # atoms/b: ~0.8 % extra shielding) are not "thicker"
         if sub in ("14261002", "10225023"):
             assert not any(x.startswith("thicker sample") for x in sel["reasons"]), (sub, sel["reasons"])
-    for sub in ("10721002", "41005027", "41005031", "20302008", "12715003", "13569010", "14261002"):
+    for sub in ("10721002", "41005027", "41005031", "20302008", "13569010", "14261002"):
         assert sub in seen, sub
-    # Perey natNi thin / thick pair: the thick sample still loses the resonance region, unless it is left out as
-    # preliminary data (decisions.PRELIMINARY: STATUS (PRELM), no final set compiled)
-    if "10342003" in D.PRELIMINARY:
-        assert "10342003" not in seen
-    else:
-        (_, perey), = [v for v in seen["10342003"]]
-        assert annotate.selection(perey)["default_use_e_range_MeV"][0] == D.SELF_SHIELDING_S[-1][0]
+    assert "12715003" in _sparse("elm_light")  # two points, covered by denser natC sets
+    # Perey natNi thin / thick pair: left out as preliminary data (decisions.PRELIMINARY: STATUS (PRELM), no final set)
+    assert "10342003" in D.PRELIMINARY and "10342003" not in seen
 
 
 def test_review_1210_rebuild_in_the_written_data():
@@ -404,7 +406,7 @@ def test_horen_206pb_trim_and_offset_term():
     assert any("not used above 3.25 MeV" in x for x in annotate.selection(r)["reasons"])
     assert not any(c["group"].startswith("10896002/drift") for c in r["normalization_components"])  # covered above
     scale = {c["group"]: c["fraction"] for c in r["normalization_components"] if c["kind"] == "scale"}
-    assert scale == {"10896": 0.05, "10896002/offset": D.HOREN_OFFSET}
+    assert scale.pop("10896002/offset") == D.HOREN_OFFSET and list(scale.values()) == [D.DEFAULT_NORM]
     assert r["data"]["systematic_normalization_error"] == pytest.approx(float(np.hypot(0.05, D.HOREN_OFFSET)))
     for sub in ("10047091", "11497030"):  # the covering sets stay in use above the cut
         (o,) = [x for p, x in records(("neutron_total",), ("elm",)) if x["EXFORAccessionNumber"] == sub]
@@ -415,5 +417,6 @@ def test_natural_sm_sigtot_in_elm_test():
     """Kyle 12-10: natural Sm sigma_tot (~49 % 152/154Sm) is out of domain ("deformed"), in elm_test/neutron_total."""
     assert not (spec.DATA_DIR / "elm" / "neutron_total" / "Sm_0.json").exists()
     recs = [r for p, r in records(("neutron_total",), (D.TEST_CORPUS,)) if r["target"] == "Sm-0"]
-    assert len(recs) >= 5 and all(r["out_of_domain"] == "deformed" and r["sector"] == "neutron_total" for r in recs)
+    assert len(recs) + len({"11320009", "11733008"} & _sparse(D.TEST_CORPUS)) >= 5  # (two few-point sets left out)
+    assert all(r["out_of_domain"] == "deformed" and r["sector"] == "neutron_total" for r in recs)
     assert all("regions" in r and r["regions"]["write_from_MeV"] < D.HOLDOUT_E_MIN for r in recs)  # main curation

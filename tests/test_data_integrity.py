@@ -198,7 +198,7 @@ class TestCoverage:
         produced, substituted = set(), set()
         directory = DATA_DIR / corpus / sector
         if directory.exists():
-            for path in directory.glob("*.json"):
+            for path in record_files(directory.glob("*.json")):
                 for record in load(path):
                     produced.add(record["EXFORAccessionNumber"])
                     for note in record["notes"]:

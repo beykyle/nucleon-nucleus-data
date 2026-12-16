@@ -1247,7 +1247,7 @@ def shielding_classes(target: tuple[int, int]) -> list[tuple[str, float, tuple[f
     class; a natural element its own class where one is named, else the abundance mixture of its isotopes' classes."""
     A, Z = int(target[0]), int(target[1])
     if Z not in D.SELF_SHIELDING_ELEMENT_CLASS:
-        raise KeyError(f"no self-shielding class for Z = {Z} (decisions.SELF_SHIELDING_ELEMENT_CLASS)")
+        raise KeyError(f"no self-shielding class for Z = {Z}: add it to decisions.SELF_SHIELDING_ELEMENT_CLASS")
 
     def of(a: int) -> tuple[str, str]:
         return D.SELF_SHIELDING_ISOTOPE_CLASS.get((a, Z)) or D.SELF_SHIELDING_ELEMENT_CLASS[Z]
@@ -1890,7 +1890,7 @@ def apply_keep_lists(result: IntegralResult) -> None:
             continue
         why = f"hand-picked keep list: {rule[1]}"
         result.excluded.append(f"{s.key} ({_label(t)}): {why}")
-        result.exclude(s, why, register="decisions.SIGMA_TOT_KEEP", key=_label(t))
+        result.exclude(s, why, register="decisions.SIGMA_TOT_KEEP", key=str(t))
     result.sets = keep
 
 

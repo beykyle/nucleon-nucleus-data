@@ -35,6 +35,7 @@ import pandas as pd
 from exfor_tools.reaction import get_exfor_particle_symbol
 
 from .chain import Chain
+from .read import MODES_FILE, record_files  # noqa: F401 (the record files of a sector)
 from .spec import DATA_DIR
 
 #: Corpus-sector -> the ``type`` values its records may carry.
@@ -69,17 +70,6 @@ EXPECTED_UNITS = {
 for _s in ("elastic_diff_xs", "proton_reaction"):
     EXPECTED_TYPES[f"{_s}_direct"] = EXPECTED_TYPES[_s]
     EXPECTED_UNITS[f"{_s}_direct"] = EXPECTED_UNITS[_s]
-
-
-#: a sector directory's files that are not record lists: the correlated-systematic mode definitions of the sigma_tot
-#: sectors (``integral_curate.systematic_modes``)
-MODES_FILE = "systematic_modes.json"
-
-
-def record_files(paths) -> list:
-    """The record files among ``paths`` (a glob of a sector, corpus or data directory), sorted: every ``*.json`` but
-    ``MODES_FILE``."""
-    return sorted(p for p in paths if p.name != MODES_FILE)
 
 
 def target_filename(target: tuple[int, int]) -> str:

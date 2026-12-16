@@ -193,6 +193,9 @@ DROP_FLAGGED = {
     # entering ELM with the rotor rule: Bane et al., NPA 116, 580 (1968), 42Ca / 44Ca(p,p) at 22.85 MeV,
     # STATUS CURVE (CAJaD), DATA-ERR "data-point reader uncertainty"; EXFOR only, the publication not checked
     "O0440002", "O0440004",
+    # entering ELM with the 500 MeV soft cap: Djalali et al., NPA 380, 42 (1982), 208Pb(p,p) at 201 MeV, CURVE (CAJaD),
+    # DATA-ERR "data-point reader uncertainty"; no tabulated twin in the corpora; EXFOR only, the publication not checked
+    "O0270002",
 }
 #: EXFOR entries (5 characters) or subentries (8) removed from every evaluated corpus as inconsistent -> reason
 DROP_INCONSISTENT = {

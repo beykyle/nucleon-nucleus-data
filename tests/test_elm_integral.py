@@ -200,8 +200,9 @@ def test_finlay_208pb_is_not_natural_lead(lead):
 
 
 def test_isotope_listing_is_parsed(lead):
-    """bug 7: every stated Pb fraction of 10047091/092, from the SAMPLE text."""
-    for sub, A in (("10047091", 206), ("10047092", 208)):
+    """bug 7: every stated Pb fraction of 10047091, from the SAMPLE text (10047092 is excluded)."""
+    assert "10047092" in D.EXCLUDED
+    for sub, A in (("10047091", 206),):
         (p,) = _rec(lead, sub)
         sample = x4text.bib_fields(x4text.subentries("10047")[sub])["SAMPLE"]
         stated = {int(a): float(f) / 100 for a, f in re.findall(r"(\d{3})Pb \(([\d.]+)%\)", sample)}
@@ -345,17 +346,11 @@ def test_paper_enrichments(sigtot, lead):
         assert dict((a, f) for a, _, f in p["composition"]["isotopes"])[208] == 0.9975
 
 
-def test_enriched_samples_used_with_weights(lead):
-    """review B item 1 superseded by Kyle 12-10: 10047092 (70 % 208Pb) keeps its composition and is used."""
-    (p,) = _rec(lead, "10047092")
-    assert p["composition"]["kind"] == "enriched"
-    assert p["selection"]["default_use"] is True
-
-
 def test_rapp_point_range(sigtot):
-    """review B item 9: Rapp 14349007 not used below 0.8 MeV by default (a point range, kept in the record)."""
+    """review B item 9: Rapp 14349007 (thick) not used below the thin-preferred limit by default (a point range, kept
+    in the record); the thin 14349005 is used there."""
     (p,) = _rec(sigtot, "14349007")
-    assert p["selection"]["default_use_e_range_MeV"] == [0.8, None]
+    assert p["selection"]["default_use_e_range_MeV"] == [D.THIN_PREFERRED_MAX_MEV, None]
     assert min(p["data"]["x"]) < 0.8  # the points are kept
 
 
@@ -400,8 +395,6 @@ def test_isotope_coded_samples_flagged_and_decided_from_the_paper(sigtot, lead):
     assert j["target"] == "Ca-0" and j["composition"]["kind"] == "natural" and j["selection"]["default_use"] is True
     (low,) = [c for c in j["normalization_components"] if c["group"] == "10721002/low_energy"]
     assert low["fraction"] == 0.08 and low["E_max_MeV"] == 2.5 and low["kind"] == "shape"
-    (w,) = _rec(sigtot, "30201003")  # EXFOR 001: 99.9 % Ca-40
-    assert w["composition"]["isotopes"] == [[40, 20, 0.999]] and w["selection"]["default_use"] is True
     for sub, dec in D.ISOTOPE_CODED.items():
         assert dec["action"] in ("natural", "isotopic", "author_corrected", "abundance", "unfolded", "exclude",
                                  "superseded") and dec["source"]

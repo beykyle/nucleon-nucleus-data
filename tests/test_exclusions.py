@@ -20,6 +20,7 @@ import pytest
 
 from nn_corpora import exclusions, report, spec
 from nn_corpora.chain import Exclude
+from nn_corpora.serialize import record_files
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = spec.DATA_DIR
@@ -77,7 +78,7 @@ def docs():
 def test_every_data_set_accounted_for(corpus, docs):
     doc = docs[corpus]
     for sector_dir in sorted(p for p in (DATA / corpus).iterdir() if p.is_dir()):
-        on_disk = sum(len(json.loads(f.read_text())) for f in sector_dir.glob("*.json"))
+        on_disk = sum(len(json.loads(f.read_text())) for f in record_files(sector_dir.glob("*.json")))
         if not on_disk:
             continue
         section = doc["sectors"].get(sector_dir.name)
@@ -138,7 +139,7 @@ def _seen(corpora) -> tuple[set, set]:
             for x in e["excluded"]:
                 for energy in x.get("energies") or [x.get("energy")]:
                     add(x.get("subentry"), x.get("entry"), energy)
-        for f in (DATA / corpus).glob("*/*.json"):
+        for f in record_files((DATA / corpus).glob("*/*.json")):
             for r in json.loads(f.read_text()):
                 add(r.get("subentry"), r.get("entry"), r.get("energy"))
     return ids, pairs

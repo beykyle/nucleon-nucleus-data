@@ -46,7 +46,7 @@ def test_drop_tables_have_reasons():
 
 # --- data ------------------------------------------------------------------------------------------------------------
 def test_files_are_light_targets():
-    for path in LIGHT.glob("*/*.json"):
+    for path in record_files(LIGHT.glob("*/*.json")):
         if path.parent.name != INVERSE:
             assert path.stem in STEMS, path
 
@@ -125,6 +125,9 @@ def test_direct_copies_mirror_the_curated_sectors():
         x = np.asarray(d["x"], dtype=float)
         low = x <= 50.0 if path.parent.name == "proton_reaction_direct" else np.ones(x.size, bool)
         f = np.array([np.nan if v is None else v for v in d["ce_fraction_model"]], dtype=float)
+        if path.parent.name == "elastic_diff_xs_direct" and float(rec["energy"]) > 50.0 and not np.isfinite(f).any():
+            low[:] = False  # above the top of the system's TALYS table: CE = 0, no model
+
         assert np.all(np.isfinite(f[low])), (path, rec["EXFORAccessionNumber"])
         assert np.all(ce[~low] == 0.0), (path, rec["EXFORAccessionNumber"])
 

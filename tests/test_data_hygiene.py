@@ -190,7 +190,7 @@ def test_decision_texts_stand_on_their_own():
         assert not offences(t), (t, offences(t))
         assert "decisions" not in t and "section" not in t, t
     assert "98 %" in D.ISOTOPE_CODED["10037011"]["source"]
-    assert "difference measurement; the 0.5 % normalisation" in D.FLAGGED["13569018"]
+    assert "the 0.5 % normalisation and the evaluation's per-point floor dominate" in D.FLAGGED["13569018"]
     src = (REPO / "src" / "nn_corpora" / "integral_curate.py").read_text()
     assert not re.search(r'f"[^"\n]*\(decisions\.', src)    # no code name in a text written into records
 

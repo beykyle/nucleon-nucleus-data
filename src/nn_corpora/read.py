@@ -22,7 +22,18 @@ import numpy as np
 import periodictable
 
 from . import snapshot as _snapshot
-from .serialize import record_files
+
+
+#: a sector directory's files that are not record lists: the correlated-systematic mode definitions of the sigma_tot
+#: sectors (``integral_curate.systematic_modes``)
+MODES_FILE = "systematic_modes.json"
+
+
+def record_files(paths) -> list:
+    """The record files among ``paths`` (a glob of a sector, corpus or data directory), sorted: every ``*.json`` but
+    ``MODES_FILE``."""
+    return sorted(p for p in paths if p.name != MODES_FILE)
+
 
 #: top-level record keys mapped to Measurement fields; every other top-level key goes to ``extra``
 _MAPPED = {"type", "energy", "energy_err", "energy_units", "EXFORAccessionNumber", "source", "x_units", "y_units", "data",

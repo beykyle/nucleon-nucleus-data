@@ -9,6 +9,7 @@ from pathlib import Path
 
 from nn_corpora import author_errors, decisions, elm_evaluation, spec, windows
 from nn_corpora.chain import chain_of, errors_before_added_error, payload_points, pre_floor_errors
+from nn_corpora.serialize import record_files
 
 ELM = spec.DATA_DIR / "elm"
 #: the window table of the unit tests (a fixture, not spec/windows.csv)
@@ -79,8 +80,13 @@ def test_d0049008_triplet_points_and_allowance():
 
 
 def test_new_drops_have_reasons():
-    for sub in ("O0287004", "O0287010", "C0622002", "14662004"):
+    for sub in ("C0622002", "14662004"):
         assert decisions.drop_reason(sub, "elm")
+    # the digitised Van Oers copies give way to the tables (elm_curate.drop_duplicate_records)
+    doc = json.loads((ELM / "excluded.json").read_text())
+    dup = {e["subentry"] for e in doc["sectors"]["elastic_diff_xs"]["excluded"]
+           if e["chain"][-1].get("register") == "elm_curate.drop_duplicate_records"}
+    assert {"O0287004", "O0287010"} <= dup
     assert decisions.drop_reason("O0287011", "elm") is None  # the tabulated Van Oers data stay
     assert decisions.drop_reason("14662005", "elm") is None  # Pruitt 17 MeV stays
 
@@ -98,7 +104,7 @@ def test_rapaport_total_uncertainty():
 
 
 def _elm_records():
-    for path in ELM.glob("*/*.json"):
+    for path in record_files(ELM.glob("*/*.json")):
         if path.parent.name.startswith("_"):
             continue
         for rec in json.loads(path.read_text()):
@@ -258,7 +264,7 @@ def test_window_status_on_the_selection():
 
 
 def _sector_records(root, sector):
-    for path in (root / sector).glob("*.json"):
+    for path in record_files((root / sector).glob("*.json")):
         for rec in json.loads(path.read_text()):
             yield path, rec
 
