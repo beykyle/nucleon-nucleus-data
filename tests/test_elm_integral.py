@@ -321,19 +321,16 @@ def test_integral_windows_written(sigtot, lead):
 
 
 def test_composition_overrides_from_exfor_text(sigtot, lead):
-    """review B items 3, 4: 10896002 effective >99.5 % 206Pb (METHOD); 40617008 recoded from Zr-100 to 94Zr."""
+    """review B item 3: 10896002 effective >99.5 % 206Pb (METHOD). 40617007 / 40617008 (92Zr / 94Zr, the same 4
+    points, 40617008 coded 100Zr) are dropped as an EXFOR compilation error."""
     (p,) = _rec(lead, "10896002")
     method = " ".join(x4text.bib_fields(x4text.subentries("10896")["10896002"])["METHOD"].split())
     assert "99.5% 206Pb" in method
     assert p["composition"]["kind"] == "isotopic" and p["composition"]["isotopes"] == [[206, 82, 1.0]]
     assert "99.5%" in p["composition"]["composition_corrected_by_authors"]["quote"]  # Kyle 12-10 (B)
-    (z,) = _rec(sigtot, "40617008")
-    sample = x4text.bib_fields(x4text.subentries("40617")["40617008"])["SAMPLE"]
-    # the ZR-100 code the override was written for (review B item 4) is not in the raw 40617.x4 of the database read
-    # here (REACTION 40-ZR-94, SAMPLE lists the assay); the override's composition is the listing either way
-    stated = {int(a): float(f) / 100 for a, f in re.findall(r"Zr-(\d+) content is\s+([\d.]+)", sample, re.I)}
-    assert {a: pytest.approx(f) for a, _, f in z["composition"]["isotopes"]} == stated
-    assert z["target"] == "Zr-94"
+    for sub in ("40617007", "40617008"):
+        assert not [r for r in sigtot.records if r.payload["EXFORAccessionNumber"] == sub]
+        assert "EXFOR compilation error" in D.EXFOR_ERRORS[sub]
 
 
 def test_paper_enrichments(sigtot, lead):

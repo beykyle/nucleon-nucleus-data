@@ -530,9 +530,9 @@ Fe, Cr, Ni at 0.5–0.7 sigma_Zr). Kind `compound`, Zr natural.
 
 ### 40617008
 
-94Zr sigma_tot (Pasechnik et al.). EXFOR SAMPLE text: 90Zr 4.29 %, 91Zr 1.34 %, 92Zr 1.90 %, 94Zr 92.2 %, 96Zr 0.27 %;
-ZrO2, the oxygen subtracted by the authors (water-layer transmission). EXFOR's code (40-ZR-100,ENR=0.922) names
-the wrong isotope (100Zr): an EXFOR coding error. Recoded to 94Zr at 92.2 % from the listing.
+94Zr sigma_tot (Pasechnik et al.). Dropped as an EXFOR compilation error (`decisions.EXFOR_ERRORS`): it carries the
+same 4 points (0.442-0.637 MeV) as the 92Zr set 40617007, and its SAMPLE code (40-ZR-100, ENR=0.922) does not match
+its 94Zr reaction, so neither set can be attributed to its isotope. Both are dropped.
 
 ### 10468
 

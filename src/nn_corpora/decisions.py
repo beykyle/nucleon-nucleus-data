@@ -170,6 +170,10 @@ EXFOR_ERRORS: dict[str, str] = {
                  "and errors), and the 9.97 MeV block duplicates 13635002 (Floyd thesis 1981); the genuine 13.9 MeV "
                  "measurement is 12859002 (Floyd et al., PRC 25, 1682 (1982)). Dropped; to be reported to the NRDC as a "
                  "compilation error"),
+    **{s: ("EXFOR compilation error: 40617007 (92Zr) and 40617008 (94Zr) sigma_tot carry the same 4 points "
+           "(0.442-0.637 MeV: 12.74, 8.79, 9.52, 8.48 b), and the SAMPLE of 40617008 reads 40-ZR-100 (ENR=0.922), "
+           "which does not match its 94Zr reaction: neither can be attributed to its isotope. Dropped; to be "
+           "reported to the NRDC as a compilation error") for s in ("40617007", "40617008")},
 }
 
 #: drop every record whose subentry (or its entry's common subentry) carries EXFOR STATUS
@@ -846,14 +850,6 @@ COMPOSITION_OVERRIDES: dict[str, dict] = {
                  "and a 92.4 % 207Pb compensating sample, are two samples, not one composition: they summed to 1.81). "
                  "'Below energy of 70 keV, no compensation sample is used': those points are not used by default "
                  ""),
-    },
-    "40617008": {
-        "kind": "isotopic",
-        "isotopes": [[90, 40, 0.0429], [91, 40, 0.0134], [92, 40, 0.0190], [94, 40, 0.922], [96, 40, 0.0027]],
-        "other_elements": "ZrO2 oxide; the oxygen contribution as subtracted by the authors (water-layer transmission)",
-        "note": ("Pasechnik et al. 94Zr, EXFOR SAMPLE text: Zr-90 4.29 %, Zr-91 1.34 %, Zr-92 1.90 %, Zr-94 92.2 %, Zr-96 "
-                 "0.27 %. EXFOR's code (40-ZR-100,ENR=0.922) names the wrong isotope (an EXFOR "
-                 "coding error): recoded to 94Zr at 92.2 % from the listing"),
     },
     "13569018": {
         "kind": "isotopic",
