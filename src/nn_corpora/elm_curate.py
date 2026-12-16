@@ -275,7 +275,8 @@ def drop_duplicate_records(result: ElmSectorResult) -> None:
       record with author errors and no reader column at the same energy (either quantity), is dropped: the table is
       used;
     - an absolute cross section (dXS/dA) at an energy where the entry also gives the ratio to Rutherford (dXS/dRuth)
-      is dropped: the ratio is used (exfor_tools' rule, ``curate.remove_duplicates``, by exact energy)."""
+      is dropped: the ratio is used (exfor_tools' rule, ``curate.remove_duplicates``, by exact energy);
+    - a digitised record whose values are a table of another entry (``_digitised_copies_across_entries``)."""
     groups: dict[tuple, list] = {}
     for r in result.records:
         p = r.payload
@@ -301,6 +302,7 @@ def drop_duplicate_records(result: ElmSectorResult) -> None:
             if _quantity(r.payload) == "dXS/dA" and id(r) not in gone and E in ratio:
                 gone[id(r)] = (f"absolute cross section also given as the ratio to Rutherford in the same entry "
                                f"({ratio[E].payload['EXFORAccessionNumber']}); the ratio is used")
+    _digitised_copies_across_entries(result.records, gone)
     keep = []
     for r in result.records:
         why = gone.get(id(r))
@@ -312,6 +314,40 @@ def drop_duplicate_records(result: ElmSectorResult) -> None:
         exclusions.exclude_payload(result.corpus, result.sector, p, why, register="elm_curate.drop_duplicate_records",
                                    key=p["EXFORAccessionNumber"][:8])
     result.records = keep
+
+
+#: a digitised record and a table of another entry are one measurement when the table has a point within this angle
+#: (deg) of at least COPY_MIN_SHARED of the digitised points, and their values agree there to COPY_MAX_DEV (median)
+COPY_ANGLE_TOL, COPY_MIN_SHARED, COPY_MAX_DEV = 0.5, 0.7, 0.03
+
+
+def _digitised_copies_across_entries(records, gone: dict) -> None:
+    """A digitised record (``error_kind``) whose data are a table of another EXFOR entry (same target, projectile and
+    energy; the values agree point by point, ``COPY_*``): the table is used."""
+    tables: dict[tuple, list] = {}
+    for r in records:
+        p = r.payload
+        if id(r) not in gone and p.get("energy") is not None and _quantity(p) in XS_QUANTITIES \
+                and error_kind(p["EXFORAccessionNumber"][:8], _quantity(p)) == "table":
+            tables.setdefault((p.get("target"), p.get("projectile")), []).append(r)
+    for r in records:
+        p = r.payload
+        if id(r) in gone or p.get("energy") is None or _quantity(p) not in XS_QUANTITIES \
+                or error_kind(p["EXFORAccessionNumber"][:8], _quantity(p)) != "digitised":
+            continue
+        x, y = np.asarray(p["data"]["x"], float), np.asarray(p["data"]["y"], float)
+        for t in tables.get((p.get("target"), p.get("projectile")), []):
+            q = t.payload
+            if q["EXFORAccessionNumber"][:5] == p["EXFORAccessionNumber"][:5] or q.get("y_units") != p.get("y_units") \
+                    or not np.isclose(float(q["energy"]), float(p["energy"]), rtol=2e-3):
+                continue
+            tx, ty = np.asarray(q["data"]["x"], float), np.asarray(q["data"]["y"], float)
+            j = np.abs(x[:, None] - tx[None, :]).argmin(axis=1)
+            near = np.abs(tx[j] - x) <= COPY_ANGLE_TOL
+            if near.mean() >= COPY_MIN_SHARED and np.median(np.abs(y[near] / ty[j][near] - 1)) <= COPY_MAX_DEV:
+                gone[id(r)] = (f"digitised copy of the tabulated {q['EXFORAccessionNumber']} (another EXFOR entry: same "
+                               f"target and energy, the values agree point by point); the table is used")
+                break
 
 
 def drop_subentries(data: dict, quantity: str, drops: dict[str, str], result: ElmSectorResult,
