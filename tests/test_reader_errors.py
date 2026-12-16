@@ -162,13 +162,14 @@ def test_drop_reasons_only_in_scope():
 
 def test_one_table_compiled_twice_is_used_once():
     """Identical tables in two entries: the later compilation (O0032, Sakaguchi) or the original one (T0108007) is
-    written, the other copy dropped, and no evaluated corpus holds both."""
+    written, the other copy dropped, and no ELM-family corpus holds both."""
     for drop, keep in (("E0166013", "O0032002"), ("E0166015", "O0032056"), ("E0166017", "O0032057"),
                        ("E0166029", "O0032021"), ("E1201015", "O0032025"), ("T0152003", "T0108007")):
         assert D.drop_rule(drop, "elm")[0] == "decisions.DROP_DUPLICATE_COMPILATION"
         assert keep in D.drop_reason(drop, "elm")
         assert D.drop_reason(keep, "elm") is None
-    for corpus in CORRECTED:
+    assert D.drop_reason("E0166013", "kduq_evaluated") is None  # the reproduction corpora keep their selection
+    for corpus in D.SPSDD_DROP_CORPORA:
         subs = {rec["EXFORAccessionNumber"][:8] for _, rec in records(corpus)}
         assert not subs & set(D.DROP_DUPLICATE_COMPILATION), corpus
 

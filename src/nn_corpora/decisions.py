@@ -223,7 +223,9 @@ DROP_MISCOMPILED = {
 
 #: the same table compiled in two EXFOR entries: subentry dropped -> reason. The rule: for the same authors and paper
 #: the more recent compilation is kept, unless EXFOR's annotations (STATUS, a preliminary mark) say otherwise; where
-#: the later paper reuses an earlier measurement, the original compilation is kept
+#: the later paper reuses an earlier measurement, the original compilation is kept. ELM family only
+#: (SPSDD_DROP_CORPORA), whose queries read both copies; the reproduction corpora keep the published selection (kduq
+#: holds E0166013 and E1201015 without their O0032 twins)
 _SAKAGUCHI = ("Sakaguchi et al., 65 MeV (p,p) A_y: the same table as {keep} (the tables of Memoirs of the Faculty of "
               "Science, Kyoto University, Series A 36 (1983)), which compiles that table directly and was corrected in "
               "1995 (the more recent compilation): {keep} is used, this copy dropped")
@@ -285,7 +287,7 @@ def drop_rule(subentry: str, corpus: str) -> tuple[str, str, str] | None:
                 + "): superseded data are not used next to the data that replace them")
     if sub in PRELIMINARY:
         return "decisions.PRELIMINARY", sub, preliminary_reason(PRELIMINARY[sub])
-    if sub in DROP_DUPLICATE_COMPILATION:
+    if sub in DROP_DUPLICATE_COMPILATION and corpus in SPSDD_DROP_CORPORA:
         return "decisions.DROP_DUPLICATE_COMPILATION", sub, DROP_DUPLICATE_COMPILATION[sub]
     if sub in DROP_FLAGGED:
         return "decisions.DROP_FLAGGED", sub, (
