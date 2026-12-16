@@ -395,6 +395,9 @@ Sets are left out at these stages:
   preliminary in its REFERENCE or STATUS text, is left out when the final data are in EXFOR ("preliminary data; the
   final data are in EXFOR <subentry>"), and by decision where they are not ("preliminary data; the final data are not
   in EXFOR"); a preliminary conference report cited beside the final reference the data come from is not one;
+  one table compiled in two EXFOR entries (`decisions.DROP_DUPLICATE_COMPILATION`): for the same authors and paper the
+  more recent compilation is kept unless EXFOR's annotations (STATUS, a preliminary mark) say otherwise, and where a
+  later paper reuses an earlier measurement the original compilation is kept;
   per-corpus tables (`decisions.EXCLUDED`, `elm_light.MANUAL_DROPS`, ...); sets with every point outside the curated
   energy window or below the integral window's write cut; angular data sets above their entry's energy cap
   ([Energy cap](#energy-cap)); sigma_tot sets of a target with a hand-picked keep list that are not on it

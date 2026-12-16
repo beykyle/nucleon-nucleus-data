@@ -217,6 +217,24 @@ DROP_MISCOMPILED = {
               "below the Coulomb barrier, i.e. per mille: 1000x KD03 at every point (log offset -6.9)"),
 }
 
+#: the same table compiled in two EXFOR entries: subentry dropped -> reason. The rule: for the same authors and paper
+#: the more recent compilation is kept, unless EXFOR's annotations (STATUS, a preliminary mark) say otherwise; where
+#: the later paper reuses an earlier measurement, the original compilation is kept
+_SAKAGUCHI = ("Sakaguchi et al., 65 MeV (p,p) A_y: the same table as {keep} (the tables of Memoirs of the Faculty of "
+              "Science, Kyoto University, Series A 36 (1983)), which compiles that table directly and was corrected in "
+              "1995 (the more recent compilation): {keep} is used, this copy dropped")
+DROP_DUPLICATE_COMPILATION: dict[str, str] = {
+    "E0166013": _SAKAGUCHI.format(keep="O0032002"),
+    "E0166015": _SAKAGUCHI.format(keep="O0032056"),
+    "E0166017": _SAKAGUCHI.format(keep="O0032057"),
+    "E0166029": _SAKAGUCHI.format(keep="O0032021"),
+    "E1201015": _SAKAGUCHI.format(keep="O0032025"),
+    "T0152003": ("Kailas et al., PRC 29, 2075 (1984), 92Zr(p,p) A_y: the same table as T0108007 (Schwandt et al., "
+                 "PRC 26, 55 (1982)), the measurement the later paper reuses; T0108007 is the original compilation, "
+                 "approved by the author, while this entry's STATUS records no reply from the first author to the "
+                 "proof: T0108007 is used, this copy dropped"),
+}
+
 
 #: preliminary data: subentry -> the subentry holding the final data in EXFOR, or None where the final data are not in
 #: EXFOR. The rule: a set with EXFOR STATUS (PRELM), or marked preliminary in its REFERENCE or STATUS text, is excluded
@@ -242,7 +260,8 @@ def drop_rule(subentry: str, corpus: str) -> tuple[str, str, str] | None:
     """(register, key, reason) of the rule that removes a subentry from a corpus (angular and integral sectors
     alike), or None if it is kept. In order: EXFOR compilation errors (``EXFOR_ERRORS``), EXFOR STATUS SPSDD (in
     ``SPSDD_DROP_CORPORA``), preliminary data (``PRELIMINARY``), the reader-error cleaning (``DROP_FLAGGED``; digitised
-    copies of tabulated data: ``elm_curate.drop_duplicate_records``) and the inconsistent or miscompiled sets. Only the
+    copies of tabulated data: ``elm_curate.drop_duplicate_records``), one table compiled twice
+    (``DROP_DUPLICATE_COMPILATION``) and the inconsistent or miscompiled sets. Only the
     evaluated corpora (``author_errors.SCOPE``) drop; applied where the records are built
     (elm_curate.finalize, integral_curate.apply_exclusions, corpus.curate for the evaluated copies)."""
     from .author_errors import SCOPE
@@ -262,6 +281,8 @@ def drop_rule(subentry: str, corpus: str) -> tuple[str, str, str] | None:
                 + "): superseded data are not used next to the data that replace them")
     if sub in PRELIMINARY:
         return "decisions.PRELIMINARY", sub, preliminary_reason(PRELIMINARY[sub])
+    if sub in DROP_DUPLICATE_COMPILATION:
+        return "decisions.DROP_DUPLICATE_COMPILATION", sub, DROP_DUPLICATE_COMPILATION[sub]
     if sub in DROP_FLAGGED:
         return "decisions.DROP_FLAGGED", sub, (
             "dropped in reader-error cleaning: no author statement of the per-point uncertainty was found (paper "
