@@ -27,7 +27,6 @@ EXCLUDED_PP_ABSOLUTE: dict[str, str] = {
     "E0120": "no uncertainties reported",
     "C0078": "redundant, huge uncertainties",
     "E0795": "duplicate, no uncertainties",
-    "E0249": "duplicate to E0166 and O0032",
     "O0253": "duplicate to the ratio to Rutherford from the same entry",
     "C3000": "no uncertainties",
     "E0904": "no uncertainties",

@@ -526,6 +526,7 @@ def test_review_1210_rebuild_switches():
     assert "SELF-SHIELDING" in D.AUTHOR_SELF_SHIELDING_CORRECTED["12853"]
     assert all(D.COMPOSITION_OVERRIDES[s]["kind"] == "compound" for s in ("10225015", "10225016", "10225017"))
     assert D.ISOTOPE_CODED["O0475002"]["action"] == D.ISOTOPE_CODED["O0732002"]["action"] == "natural"
-    assert "run configuration not stated" in D.FLAGGED["14661014"] and not hasattr(D, "DROP_144SM_SIGMA_TOT")
+    assert "best guess" in D.FLAGGED["14661014"] and D.RUN_CONFIGURATION["14661015"]["inferred"]
+    assert not hasattr(D, "DROP_144SM_SIGMA_TOT")
 
 

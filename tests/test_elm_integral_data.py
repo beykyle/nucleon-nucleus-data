@@ -205,8 +205,10 @@ def test_pruitt_energy_systematic_and_run_configuration():
         assert len(shape) == 1 and shape[0]["kind"] == "shape" and shape[0]["zero_mean"]
         assert (shape[0]["E0_MeV"], shape[0]["E_ref_MeV"]) == (D.DRIFT_E0, D.DRIFT_E_REF)
         assert shape[0]["prior"] == {"amplitude": "half_normal", "scale": D.DRIFT_PRIOR_SCALE}
-        rc = r.get("run_configuration", {}).get("group", r["EXFORAccessionNumber"])  # not stated: its own
-        assert shape[0]["group"] == f"{rc}/drift"
+        rc = r["run_configuration"]
+        assert shape[0]["group"] == f"{rc['group']}/drift"
+        if r["EXFORAccessionNumber"] in ("14661014", "14661015"):  # C, Pb: a best guess from the energy grid
+            assert rc["group"] == "14661/ni_rh" and rc["inferred"] and "best guess" in shape[0]["reason"]
         assert "energy_dependent_systematic" not in r
     assert seen >= 8
 

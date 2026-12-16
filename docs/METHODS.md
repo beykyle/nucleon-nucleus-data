@@ -268,7 +268,8 @@ setup or run configuration g, for every sigma_tot record with points above E0 = 
 Two setups' coefficients differ by sqrt(2) a b(E) (rms), so a is fitted by least squares to the overlap table's bin
 midpoints d = (2, 4.5, 7.5, 8.5) % at the bin centres b = (0.3, 0.5, 0.7, 0.9):
 a = sum(d b) / sum(b^2) / sqrt(2) = 0.1575 / 1.64 / sqrt(2) = 0.068. The amplitude has a half-normal prior of that
-scale (`DRIFT_PRIOR_SCALE`). Groups: Pruitt by run configuration (`RUN_CONFIGURATION`), Finlay (13569) and
+scale (`DRIFT_PRIOR_SCALE`). Groups: Pruitt by run configuration (`RUN_CONFIGURATION`; C and Pb, not stated in
+the paper, in the Ni and Rh configuration as a best guess from their EXFOR energy grid), Finlay (13569) and
 Abfalterer (13753) one each, every other entry its own (`integral_curate.drift_group`).
 
 **Self-shielding.** A transmission sample of optical depth tau = n sigma_bar (n atoms/b) measures

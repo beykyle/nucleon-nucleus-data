@@ -511,6 +511,12 @@ RUN_CONFIGURATION: dict[str, dict] = {
     **{s: _SN_O for s in ("14661002", "14661003", "14661004", "14661009", "14661010", "14661011", "14661012",
                           "14661013")},
     **{s: _NI_RH for s in ("14661005", "14661006", "14661007", "14661008")},
+    # C and Pb: the paper does not state their configuration; a best guess from the EXFOR energy grid
+    **{s: {**_NI_RH, "inferred": True,
+           "source": ("best guess, not stated in the paper: the Ni and Rh run configuration, inferred from the EXFOR "
+                      "energy grid (first energy 2.50475 MeV, resolution 0.0081 MeV, as the Ni and Rh sets; the Sn and "
+                      "O sets start at 3.00567 MeV with 0.0113 MeV). " + _NI_RH["source"])}
+       for s in ("14661014", "14661015")},
 }
 
 # -- Horen 1979 206Pb sigma_tot ----------------------------------------------------
@@ -1219,8 +1225,9 @@ FLAGGED: dict[str, str] = {
            "D0314006 within 2-7 %, others without a neighbour; errors 6-14 % (Pb 68 %)")
        for s in ("O0741008", "O0741015", "O0741016", "O0741017", "O0741019")},
     # Pruitt C / Pb (14661014 / 015): the paper does not give their run configuration
-    **{s: ("Pruitt run configuration not stated in the paper: no basis to share a high-energy drift coefficient "
-           "with another run; the set has its own (group <subentry>/drift)") for s in ("14661014", "14661015")},
+    **{s: ("Pruitt run configuration not stated in the paper: taken as the Ni and Rh configuration (a best guess "
+           "from the EXFOR energy grid, shared with the Ni and Rh sets), so the set shares their high-energy drift "
+           "coefficient") for s in ("14661014", "14661015")},
     "10896002": ("R-matrix derived: EXFOR METHOD 'Cross sections derived from data using R-matrix least squares "
                  "fit' (Horen et al., PRC 20, 478 (1979)); the paper analyses 85-605 keV only"),
     "13569012": ("assumed_enrichment + author_renormalised: Finlay 90Zr (ZrO2, enrichment not stated, "

@@ -1397,9 +1397,8 @@ def drift_group(s: IntegralSet) -> tuple[str, str]:
     """(group, setup) of the set's high-energy drift mode: Pruitt's run configuration, an entry's stated setup
     (``decisions.DRIFT_SETUP``), else the entry (one setup per experiment)."""
     if s.entry == "14661":
-        rc = D.RUN_CONFIGURATION.get(s.subentry)
-        return (f"{rc['group']}/drift", rc["source"]) if rc else (
-            f"{s.subentry}/drift", "Pruitt et al. 2020, run configuration not stated: a coefficient of its own")
+        rc = D.RUN_CONFIGURATION[s.subentry]
+        return f"{rc['group']}/drift", rc["source"]
     if s.entry in D.DRIFT_SETUP:
         return D.DRIFT_SETUP[s.entry]
     return f"{s.entry}/drift", f"EXFOR entry {s.entry}, one setup"

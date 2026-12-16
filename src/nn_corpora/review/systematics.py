@@ -428,7 +428,10 @@ def write_page(data: Path, out: Path) -> Path:
             f"<p>a = {sum(d * b for *_, b, d in rows):.4f} / {sum(b * b for *_, b, d in rows):.2f} / √2 = "
             f"<b>{a:.4f}</b> (the records carry {scale:g}).</p>"
             "<img class=fig src='systematics/drift.png'>"
-            f"<p>One coefficient per detector setup or run configuration ({esc(dr.get('group_key', ''))}):</p>"
+            f"<p>One coefficient per detector setup or run configuration ({esc(dr.get('group_key', ''))}). Pruitt 2020 C "
+            "(14661014) and Pb (14661015) are in the Ni and Rh configuration as a best guess: the paper does not state "
+            "their configuration, and their EXFOR energy grid (first energy 2.50475 MeV, resolution 0.0081 MeV) is the "
+            "Ni and Rh sets' (the Sn and O sets start at 3.00567 MeV, 0.0113 MeV).</p>"
             + _members_html(dr.get("groups", {})))
 
     # 3 self-shielding
