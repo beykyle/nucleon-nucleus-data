@@ -221,6 +221,28 @@ DROP_MISCOMPILED = {
               "below the Coulomb barrier, i.e. per mille: 1000x KD03 at every point (log offset -6.9)"),
 }
 
+#: EXFOR entries (5 characters) or subentries (8) whose elastic data the authors already corrected for compound
+#: elastic scattering -> reason. ``scripts/talys_compound.py apply`` does not subtract TALYS compound elastic from them
+#: again (Kyle 12-16): their ``_direct`` copy is the measured value, with an ``add_model`` step of zero CE that says
+#: why. Ferrer, Carlson & Rapaport, NP/A 275, 325 (1977), 11 MeV (n,n): EXFOR codes the A <= 60 subentries as the
+#: direct-interaction part (SF5 DI); for A > 60 it states that the compound contribution is below the quoted error.
+#: ``tests/test_talys_compound.py`` checks the table against EXFOR (every elastic subentry coded DI is in it)
+COMPOUND_SUBTRACTED_BY_AUTHORS: dict[str, str] = {
+    "10633": ("the authors already removed compound elastic: EXFOR 10633001 ANALYSIS 'Data corrected for compound "
+              "elastic contribution.' (Ferrer, Carlson & Rapaport, NP/A 275, 325 (1977); the A <= 60 subentries are "
+              "coded DI, the direct-interaction part; for A > 60 EXFOR adds 'compound nucleus contribution is less "
+              "than quoted uncertainty'); TALYS compound elastic is not subtracted again"),
+}
+
+
+def compound_subtracted_by_authors(subentry: str) -> str | None:
+    """Why the compound elastic of ``subentry`` is not subtracted again, or None."""
+    for key in (subentry[:8], subentry[:5]):
+        if key in COMPOUND_SUBTRACTED_BY_AUTHORS:
+            return COMPOUND_SUBTRACTED_BY_AUTHORS[key]
+    return None
+
+
 #: the same table compiled in two EXFOR entries: subentry dropped -> reason. The rule: for the same authors and paper
 #: the later, direct compilation is kept, unless EXFOR's annotations (STATUS, a preliminary mark) say otherwise; where
 #: a later paper reuses an earlier measurement, the original compilation is kept. The pairs were found by comparing

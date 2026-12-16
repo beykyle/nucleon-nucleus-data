@@ -128,6 +128,77 @@ def test_apply_to_a_separate_corpus_and_copy(tmp_path, monkeypatch):
     assert json.loads((sec / "Sn_120.json").read_text())[0] == rec
 
 
+def test_apply_does_not_subtract_twice_where_the_authors_did(tmp_path, monkeypatch):
+    """A record of decisions.COMPOUND_SUBTRACTED_BY_AUTHORS keeps its measured values: CE 0, the reason in the step."""
+    data = tmp_path / "data"
+    sec = data / "kduq_evaluated" / "neutron_elastic"
+    sec.mkdir(parents=True)
+    tal = tmp_path / "cache" / "kduq_evaluated" / "neutron_elastic" / "n_Mg_0"
+    tal.mkdir(parents=True)
+    (tal / "angular.csv").write_text("E_MeV,angle_cm_deg,xs_mb_sr,direct_mb_sr,compound_mb_sr,ratio_rutherford\n"
+                                     "11.010,0,4000,3990,10,nan\n11.010,90,20,10,10,nan\n11.010,180,30,18,12,nan\n")
+    (tal / "meta.json").write_text(json.dumps({"talys_commit": "abcdef0"}))
+    rec = {"EXFORAccessionNumber": "10633002", "projectile": "neutron", "energy": 11.01, "y_units": "b/sr",
+           "corpus": "kduq_evaluated", "sector": "neutron_elastic",
+           "data": {"x": [90.0, 180.0], "y": [0.020, 0.030], "y_err": [0.001, 0.001]}, "notes": []}
+    (sec / "Mg_0.json").write_text(json.dumps([rec]))
+    monkeypatch.setattr(tc.spec, "DATA_DIR", data)
+    monkeypatch.setattr(tc, "CACHE", tmp_path / "cache")
+    tc.apply(type("A", (), {"corpus": "kduq_evaluated", "sector": "neutron_elastic",
+                            "out_corpus": "kduq_evaluated_direct"})())
+    out = json.loads((data / "kduq_evaluated_direct" / "neutron_elastic" / "Mg_0.json").read_text())[0]
+    assert out["data"]["y"] == pytest.approx([0.020, 0.030])
+    assert out["data"]["y_err"] == pytest.approx([0.001, 0.001])
+    assert chain.compound_elastic(out) == pytest.approx([0.0, 0.0])
+    assert out["data"]["talys_model"] == pytest.approx([0.020, 0.030])  # TALYS's elastic kept for reference
+    assert "the authors already removed compound elastic" in json.dumps(out["chain"])
+
+
+def test_compound_subtracted_by_authors_covers_exfor_di():
+    """Every elastic record whose EXFOR REACTION is the direct-interaction part (SF5 DI) is in the table, and every
+    key of the table matches a record (needs the EXFOR database the data were built with)."""
+    import re
+    from nn_corpora import decisions, x4text
+    try:
+        x4text.x4_dir()
+    except Exception:  # noqa: BLE001
+        pytest.skip("no EXFOR database")
+    di = re.compile(r"\([^()]*\([^()]*\)[^,()]*,DI,")
+    subs = {rec["EXFORAccessionNumber"][:8]
+            for path in tc.spec.DATA_DIR.glob("*/*/*.json") if "elastic" in path.parent.name
+            for rec in json.loads(path.read_text())}
+    missing, used = [], set()
+    for sub in sorted(subs):
+        try:
+            lines = x4text.subentries(sub[:5]).get(sub, ())
+        except FileNotFoundError:
+            pytest.skip(f"EXFOR entry {sub[:5]} not in the database")
+        reaction = " ".join(v for k, v in x4text.bib_fields(lines).items() if k.startswith("REACTION"))
+        if decisions.compound_subtracted_by_authors(sub) is not None:
+            used.update(k for k in (sub[:8], sub[:5]) if k in decisions.COMPOUND_SUBTRACTED_BY_AUTHORS)
+        elif di.search(reaction):
+            missing.append(sub)
+    assert not missing, f"DI-coded elastic subentries not in COMPOUND_SUBTRACTED_BY_AUTHORS: {missing}"
+    assert used == set(decisions.COMPOUND_SUBTRACTED_BY_AUTHORS), "unused keys"
+
+
+def test_kduq_evaluated_direct_keeps_author_subtracted_values():
+    """The 10633 records (compound elastic removed by the authors) are the evaluated values in kduq_evaluated_direct."""
+    from nn_corpora import decisions
+    src = tc.spec.DATA_DIR / "kduq_evaluated" / "neutron_elastic"
+    seen = 0
+    for path in sorted(src.glob("*.json")):
+        direct = {(r["EXFORAccessionNumber"], r["energy"]): r for r in json.loads(
+            (tc.spec.DATA_DIR / "kduq_evaluated_direct" / "neutron_elastic" / path.name).read_text())}
+        for rec in json.loads(path.read_text()):
+            if decisions.compound_subtracted_by_authors(rec["EXFORAccessionNumber"]) is None:
+                continue
+            out = direct[(rec["EXFORAccessionNumber"], rec["energy"])]
+            assert out["data"]["y"] == rec["data"]["y"] and out["data"]["y_err"] == rec["data"]["y_err"]
+            seen += 1
+    assert seen > 0
+
+
 DIRECT = tc.spec.DATA_DIR / "kduq_evaluated_direct"
 
 

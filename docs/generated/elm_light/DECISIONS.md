@@ -2,7 +2,7 @@
 
 # elm_light: decisions
 
-Every data set left out of `elm_light` (67590), every record kept with curation status excluded or lying in a window band (3176), and every step after `convert` in its records' chains (5829), grouped by reason: 389 reasons. Exclusions first (by stage), then the kept records by status, then the steps by stage and op. What a step does is its `describe()` text (docs/CHAIN.md); the decision table and key of an exclusion are in brackets. Read off `data/` by `scripts/decision_views.py`; `scripts/trace.py` shows one record's chain.
+Every data set left out of `elm_light` (67590), every record kept with curation status excluded or lying in a window band (3176), and every step after `convert` in its records' chains (5829), grouped by reason: 390 reasons. Exclusions first (by stage), then the kept records by status, then the steps by stage and op. What a step does is its `describe()` text (docs/CHAIN.md); the decision table and key of an exclusion are in brackets. Read off `data/` by `scripts/decision_views.py`; `scripts/trace.py` shows one record's chain.
 
 ## excluded (read): 43
 
@@ -3861,7 +3861,7 @@ Every data set left out of `elm_light` (67590), every record kept with curation 
 | proton_reaction_direct | O-0 | 1 | 1 |
 | proton_reaction_direct | Si-0 | 1 | 1 |
 
-## add_model (model): 4673
+## add_model (model): 4672
 
 > direct (shape) elastic = measured - TALYS compound elastic
 
@@ -3875,7 +3875,7 @@ Every data set left out of `elm_light` (67590), every record kept with curation 
 | elastic_diff_xs_direct | Ne-20 | 24 | 7 |
 | elastic_diff_xs_direct | O-16 | 337 | 66 |
 | elastic_diff_xs_direct | O-18 | 57 | 6 |
-| elastic_diff_xs_direct | S-32 | 69 | 38 |
+| elastic_diff_xs_direct | S-32 | 68 | 37 |
 | elastic_diff_xs_direct | S-34 | 13 | 4 |
 | elastic_diff_xs_direct | Si-28 | 2875 | 56 |
 | elastic_diff_xs_direct | Si-30 | 1 | 1 |
@@ -3935,3 +3935,11 @@ Every data set left out of `elm_light` (67590), every record kept with curation 
 |---|---|---|---|---|
 | proton_reaction_direct | C-0 | O1946002 | 25-54 | add TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py) (± 30 % of it) |
 | proton_reaction_direct | C-12 | O0081002 | 30-60.8 | add TALYS 7629373 compound elastic (default settings + outangle/cpang; scripts/talys_compound.py) (± 30 % of it) |
+
+## add_model (model): 1
+
+> direct (shape) elastic = measured: the authors already removed compound elastic: EXFOR 10633001 ANALYSIS 'Data corrected for compound elastic contribution.' (Ferrer, Carlson & Rapaport, NP/A 275, 325 (1977); the A <= 60 subentries are coded DI, the direct-interaction part; for A > 60 EXFOR adds 'compound nucleus contribution is less than quoted uncertainty'); TALYS compound elastic is not subtracted again
+
+| sector | target | data set | energy (MeV) | what |
+|---|---|---|---|---|
+| elastic_diff_xs_direct | S-32 | 10633004 | 11.01 | subtract TALYS-2.26 (commit 7629373) compound elastic; input: default settings plus 'filetotal y', 'outangle y', 'fileelastic y' (± 30 % of it) |

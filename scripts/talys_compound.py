@@ -55,7 +55,7 @@ import numpy as np
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "src"))
-from nn_corpora import exclusions, serialize, spec  # noqa: E402
+from nn_corpora import decisions, exclusions, serialize, spec  # noqa: E402
 from nn_corpora.chain import AddModel, apply_to_payload  # noqa: E402
 
 #: the TALYS checkout (git submodule); NN_TALYS_DIR points at a built one elsewhere, e.g. another worktree's
@@ -401,6 +401,12 @@ def apply(args) -> None:
                     ce, model = talys_at(table, E, np.asarray(d["x"], float), ratio)
                     if not ratio:
                         ce, model = ce / 1000.0, model / 1000.0  # mb/sr -> b/sr
+                authors = decisions.compound_subtracted_by_authors(rec["EXFORAccessionNumber"])
+                if authors is not None:
+                    # the measured values are already direct (shape) elastic: no second subtraction; TALYS's elastic
+                    # stays as talys_model, for reference
+                    ce = np.zeros(len(d["x"]))
+                    note = f"direct (shape) elastic = measured: {authors}"
             meta = base / "meta.json"
             if meta.exists():
                 model_name = model_text(json.loads(meta.read_text()))

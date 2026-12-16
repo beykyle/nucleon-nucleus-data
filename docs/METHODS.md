@@ -457,6 +457,11 @@ absorption. The `_direct` sectors are copies with CE from TALYS:
   absorption but not in the measured nonelastic cross section;
 - neutron total cross sections: no correction (sigma_tot = sigma_SE + sigma_R(OM) already contains CE);
 - analysing powers: no `_direct` copy.
+- data the authors already corrected for compound elastic (`decisions.COMPOUND_SUBTRACTED_BY_AUTHORS`; EXFOR codes
+  them as the direct-interaction part, SF5 `DI`, or states the correction in ANALYSIS): not subtracted again. The
+  `add_model` step carries CE = 0 and the reason, so the `_direct` value is the measured one. So far one entry,
+  Ferrer, Carlson & Rapaport (10633, 11 MeV (n,n)); `tests/test_talys_compound.py` checks that every elastic
+  subentry coded `DI` in EXFOR is in the table.
 
 The `add_model` step stores CE at the data points and the measured uncertainties, and adds err_frac CE in quadrature:
 y_err = sqrt(y_err^2 + (0.3 CE)^2) (`CE_UNCERTAINTY` = 0.30, also kept as `data.compound_uncertainty`). The stored
