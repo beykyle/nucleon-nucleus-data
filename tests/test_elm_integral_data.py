@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 
 from nn_corpora import decisions as D
-from nn_corpora import annotate, spec
+from nn_corpora import annotate, exclusions, spec
 
 INTEGRAL = ("neutron_total", "proton_reaction", "proton_reaction_inverse")
 
@@ -30,12 +30,17 @@ def test_every_record_has_a_selection_block():
 
 
 def test_flagged_keys_match_records_and_carry_the_flag():
+    """Each FLAGGED key names a written record that carries the flag, or a data set left out as a whole by a later
+    rule (11460002: every point inside the natMg integral window)."""
     seen = {}
     for _, r in records():
         seen[r["EXFORAccessionNumber"]] = r
+    left_out = {e.get("subentry") for c in spec.ELM_CORPORA for s in INTEGRAL
+                for e in exclusions.load(c, spec.DATA_DIR)["sectors"].get(s, {}).get("excluded", [])}
     for key, why in D.FLAGGED.items():
-        assert key in seen, key
-        assert why in annotate.selection(seen[key])["flags"]
+        assert key in seen or key in left_out, key
+        if key in seen:
+            assert why in annotate.selection(seen[key])["flags"]
 
 
 def test_12c_evaluation_set():
@@ -291,6 +296,12 @@ def test_resonance_table_from_ripl3_nook():
     assert text[1].split(",")[:5] == ["Z", "A", "D0_eV", "dD0_eV", "D0_talys_eV"]
 
 
+def _only_window(sel: dict) -> bool:
+    """True if a record is not used only because it lies in its system's resonance window (spec/windows.csv)."""
+    return bool(sel["reasons"]) and all("inside the integral window" in x or x.startswith("inside the angular window")
+                                        for x in sel["reasons"])
+
+
 def test_kyle_1210_answers_in_the_written_data():
     """Kyle 12-10 answers to the A-K review and the review's fixes, in the written integral sectors."""
     seen = {}
@@ -304,7 +315,8 @@ def test_kyle_1210_answers_in_the_written_data():
                        for c in r["normalization_components"])
         if sub in D.SIBLING_ASSAY:  # Musaelyan: sibling elastic assays, flagged
             sib, a, f = D.SIBLING_ASSAY[sub]
-            assert r["composition"]["isotopes"] == [[a, 50, f]] and sel["default_use"] is True
+            # used, unless every point lies in the system's integral window (41005031, 124Sn: all below 2.56 MeV)
+            assert r["composition"]["isotopes"] == [[a, 50, f]] and (sel["default_use"] is True or _only_window(sel))
             assert any("assay from sibling subentry " + sib in x for x in sel["flags"])
         if sub in D.SILENT_CO.split():  # 98 % rule: silent C / O are natural
             assert path.stem in ("C_0", "O_0") and r["composition"]["kind"] == "natural", (path, sub)
@@ -372,7 +384,8 @@ def test_review_1210_rebuild_in_the_written_data():
                         assert annotate.selection(r)["flags"][0].startswith("no same-energy comparison")
                         n += 1
                     if sub.startswith("20007") or sub == "22075177":  # returned after the lab-frame fix (12-10)
-                        assert annotate.selection(r).get("default_use", True) is not False, sub
+                        sel = annotate.selection(r)  # used, unless in the natC(n) angular window (20007032, 2 MeV)
+                        assert sel.get("default_use", True) is not False or _only_window(sel), sub
                         assert any(s["op"] == "frame" and s.get("values") for s in r["chain"]), sub  # the Jacobian
     assert n >= 5
 
