@@ -162,9 +162,11 @@ def test_drop_reasons_only_in_scope():
 
 def test_one_table_compiled_twice_is_used_once():
     """Identical tables in two entries: the later compilation (O0032, Sakaguchi) or the original one (T0108007) is
-    written, the other copy dropped, and no ELM-family corpus holds both."""
-    for drop, keep in (("E0166013", "O0032002"), ("E0166015", "O0032056"), ("E0166017", "O0032057"),
-                       ("E0166029", "O0032021"), ("E1201015", "O0032025"), ("T0152003", "T0108007")):
+    written, the other copy dropped, in every sector, and no ELM-family corpus holds both. The 144Sm 65 MeV cross
+    section is E0904044 with the uncertainties of O0032069 (elm.UNCERTAINTY_TRANSPLANT)."""
+    for drop, keep in (("E0166012", "O0032002"), ("E0166013", "O0032002"), ("E0166028", "O0032021"),
+                       ("E1201014", "O0032025"), ("E1201015", "O0032025"), ("E1201012", "O0032065"),
+                       ("T0152002", "T0108011"), ("T0152003", "T0108007"), ("T0152007", "T0108008")):
         assert D.drop_rule(drop, "elm")[0] == "decisions.DROP_DUPLICATE_COMPILATION"
         assert keep in D.drop_reason(drop, "elm")
         assert D.drop_reason(keep, "elm") is None
@@ -172,6 +174,9 @@ def test_one_table_compiled_twice_is_used_once():
     for corpus in D.SPSDD_DROP_CORPORA:
         subs = {rec["EXFORAccessionNumber"][:8] for _, rec in records(corpus)}
         assert not subs & set(D.DROP_DUPLICATE_COMPILATION), corpus
+    (sm,) = [r for p, r in records("elm") if p.parent.name == "elastic_diff_xs" and p.stem == "Sm_144"
+             and r["EXFORAccessionNumber"].startswith(("E0904", "O0032"))]
+    assert sm["EXFORAccessionNumber"] == "E0904044" and min(sm["data"]["y_err"]) > 0
 
 
 @pytest.mark.slow

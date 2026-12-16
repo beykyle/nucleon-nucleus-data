@@ -27,7 +27,6 @@ EXCLUDED_PP_ABSOLUTE: dict[str, str] = {
     "E0120": "no uncertainties reported",
     "C0078": "redundant, huge uncertainties",
     "E0795": "duplicate, no uncertainties",
-    "O0032": "duplicate to E0166 and E0249",
     "E0249": "duplicate to E0166 and O0032",
     "O0253": "duplicate to the ratio to Rutherford from the same entry",
     "C3000": "no uncertainties",
@@ -73,8 +72,7 @@ EXCLUDED_PN: dict[str, str] = {
     "T0162": "dominated by Gamow-Teller strength, not the isobaric analog state",
 }
 
-#: proton analysing powers (48Ca: E0249 and O0032 are kept for Ay, though excluded from the cross sections, where they
-#: duplicate E0166)
+#: proton analysing powers
 EXCLUDED_PP_AY: dict[str, str] = {
     "E0773": "duplicate",
     "E0904": "no uncertainties",

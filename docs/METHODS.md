@@ -286,7 +286,10 @@ The class values come from thin / thick sample pairs of one experiment (RPI Ti; 
 self-shielding analysis (`SELF_SHIELDING_SOURCE`); the class of each element is `SELF_SHIELDING_ELEMENT_CLASS`,
 of an isotope with a closed neutron shell (N = 50, 82, 126: `SELF_SHIELDING_CLOSED_SHELL_N`) class A. A natural sample takes the abundance
 mixture: one term per class present, weighted by the atom fraction. tau(E) uses the stated thickness
-(`sample_thickness`, `THICKNESS_OVERRIDE`) and the record's own cross section; where the thickness is not stated
+(`sample_thickness`, `THICKNESS_OVERRIDE`: e.g. Pruitt 2020 from the paper's Table I, the areal densities in mol/cm2
+times 0.60221; for the water samples the O atoms per barn, one per molecule, since the H term subtracted is smooth and
+the shielding of the water transmission is that of the O structure) and the record's own cross section; where the
+thickness is not stated
 tau = ln 2 (about 50 % transmission). The profile is tabulated at each point below 6.5 MeV, at the point's own energy
 (sigma in tau is the median of the record in the point's factor-1.25 bin). Each term is capped at 30 %.
 
@@ -395,8 +398,9 @@ Sets are left out at these stages:
   preliminary in its REFERENCE or STATUS text, is left out when the final data are in EXFOR ("preliminary data; the
   final data are in EXFOR <subentry>"), and by decision where they are not ("preliminary data; the final data are not
   in EXFOR"); a preliminary conference report cited beside the final reference the data come from is not one;
-  one table compiled in two EXFOR entries (`decisions.DROP_DUPLICATE_COMPILATION`, ELM family only): for the same authors and paper the
-  more recent compilation is kept unless EXFOR's annotations (STATUS, a preliminary mark) say otherwise, and where a
+  one table compiled in two EXFOR entries (`decisions.DROP_DUPLICATE_COMPILATION`, ELM family only, every sector; found by comparing every
+  data set of the entries point by point): for the same authors and paper the later, direct compilation is kept
+  unless EXFOR's annotations (STATUS, a preliminary mark) say otherwise, and where a
   later paper reuses an earlier measurement the original compilation is kept;
   per-corpus tables (`decisions.EXCLUDED`, `elm_light.MANUAL_DROPS`, ...); sets with every point outside the curated
   energy window or below the integral window's write cut; angular data sets above their entry's energy cap

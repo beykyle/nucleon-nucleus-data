@@ -222,24 +222,74 @@ DROP_MISCOMPILED = {
 }
 
 #: the same table compiled in two EXFOR entries: subentry dropped -> reason. The rule: for the same authors and paper
-#: the more recent compilation is kept, unless EXFOR's annotations (STATUS, a preliminary mark) say otherwise; where
-#: the later paper reuses an earlier measurement, the original compilation is kept. ELM family only
-#: (SPSDD_DROP_CORPORA), whose queries read both copies; the reproduction corpora keep the published selection (kduq
-#: holds E0166013 and E1201015 without their O0032 twins)
-_SAKAGUCHI = ("Sakaguchi et al., 65 MeV (p,p) A_y: the same table as {keep} (the tables of Memoirs of the Faculty of "
-              "Science, Kyoto University, Series A 36 (1983)), which compiles that table directly and was corrected in "
-              "1995 (the more recent compilation): {keep} is used, this copy dropped")
-DROP_DUPLICATE_COMPILATION: dict[str, str] = {
-    "E0166013": _SAKAGUCHI.format(keep="O0032002"),
-    "E0166015": _SAKAGUCHI.format(keep="O0032056"),
-    "E0166017": _SAKAGUCHI.format(keep="O0032057"),
-    "E0166029": _SAKAGUCHI.format(keep="O0032021"),
-    "E1201015": _SAKAGUCHI.format(keep="O0032025"),
-    "T0152003": ("Kailas et al., PRC 29, 2075 (1984), 92Zr(p,p) A_y: the same table as T0108007 (Schwandt et al., "
-                 "PRC 26, 55 (1982)), the measurement the later paper reuses; T0108007 is the original compilation, "
-                 "approved by the author, while this entry's STATUS records no reply from the first author to the "
-                 "proof: T0108007 is used, this copy dropped"),
-}
+#: the later, direct compilation is kept, unless EXFOR's annotations (STATUS, a preliminary mark) say otherwise; where
+#: a later paper reuses an earlier measurement, the original compilation is kept. The pairs were found by comparing
+#: every data set of the entries (angle and value, to 4 significant digits). ELM family only (SPSDD_DROP_CORPORA),
+#: whose queries read both copies; the reproduction corpora keep the published selection (kduq holds E0166013 and
+#: E1201015 without their O0032 twins)
+_SAME_TABLE: tuple[tuple[str, str, int, int], ...] = (  # (dropped, kept, identical points, points)
+    ("E0166002", "O0032052", 27, 27),
+    ("E0166003", "O0032052", 27, 27),
+    ("E0166004", "O0032003", 26, 26),
+    ("E0166005", "O0032003", 26, 26),
+    ("E0166006", "O0032053", 27, 27),
+    ("E0166007", "O0032053", 27, 27),
+    ("E0166008", "O0032054", 31, 31),
+    ("E0166009", "O0032054", 31, 31),
+    ("E0166010", "O0032055", 24, 24),
+    ("E0166011", "O0032055", 24, 24),
+    ("E0166012", "O0032002", 30, 30),
+    ("E0166013", "O0032002", 30, 30),
+    ("E0166014", "O0032056", 29, 29),
+    ("E0166015", "O0032056", 29, 29),
+    ("E0166016", "O0032057", 23, 23),
+    ("E0166017", "O0032057", 23, 23),
+    ("E0166018", "O0032058", 29, 29),
+    ("E0166019", "O0032058", 29, 29),
+    ("E0166020", "O0032059", 31, 32),
+    ("E0166021", "O0032059", 32, 32),
+    ("E0166022", "O0032060", 32, 32),
+    ("E0166023", "O0032060", 32, 32),
+    ("E0166024", "O0032061", 34, 34),
+    ("E0166025", "O0032061", 34, 34),
+    ("E0166026", "O0032066", 34, 34),
+    ("E0166027", "O0032066", 34, 34),
+    ("E0166028", "O0032021", 26, 26),
+    ("E0166029", "O0032021", 26, 26),
+    ("E1201006", "O0032008", 31, 31),
+    ("E1201007", "O0032008", 31, 31),
+    ("E1201004", "O0032015", 33, 33),
+    ("E1201005", "O0032015", 33, 33),
+    ("E1201014", "O0032025", 51, 51),
+    ("E1201015", "O0032025", 51, 51),
+    ("E1201002", "O0032062", 28, 28),
+    ("E1201003", "O0032062", 27, 28),
+    ("E1201008", "O0032063", 30, 30),
+    ("E1201009", "O0032063", 30, 30),
+    ("E1201010", "O0032064", 32, 32),
+    ("E1201011", "O0032064", 32, 32),
+    ("E1201012", "O0032065", 33, 34),
+    ("E1201013", "O0032065", 33, 34),
+    ("T0152003", "T0108007", 14, 14),
+    ("T0152007", "T0108008", 16, 17),
+    ("T0152002", "T0108011", 14, 14),
+)
+
+
+def _same_table_reason(drop: str, keep: str, same: int, n: int) -> str:
+    pts = "every point identical" if same == n else f"{same} of {n} points identical"
+    if keep.startswith("O0032"):
+        return (f"Sakaguchi et al., 65 MeV (p,p): the same table as {keep} ({pts}), from the tables of Memoirs of the "
+                f"Faculty of Science, Kyoto University, Series A 36 (1983); {keep} compiles that table directly, with "
+                f"the corrections and the data replaced by the author's (EXFOR history), while this entry converts the "
+                f"NRDF copy: {keep} is used, this copy dropped")
+    return (f"Kailas et al., PRC 29, 2075 (1984): the same table as {keep} (Schwandt et al., PRC 26, 55 (1982); {pts}), "
+            f"the measurement the later paper reuses; {keep} is the original compilation, approved by the author, "
+            f"while this entry's BIB records no reply from the first author to the proof: {keep} is used, this copy "
+            f"dropped")
+
+
+DROP_DUPLICATE_COMPILATION: dict[str, str] = {d: _same_table_reason(d, k, s, n) for d, k, s, n in _SAME_TABLE}
 
 
 #: preliminary data: subentry -> the subentry holding the final data in EXFOR, or None where the final data are not in
@@ -449,12 +499,14 @@ WATER_TERM_SOURCE = ("Pruitt et al. 2020, p. 6 and Fig. 8 (D - H 2-3 % off Abfal
 #: over common energies is 0.9524 vs Finlay, members mean 1.0091: a -5.6 % offset
 WATER_TERM = 0.05
 
-#: subentry -> run configuration (Pruitt p. 3-4): Sn and O samples in one configuration (flight path 2554 cm, dead
+#: subentry -> run configuration (Pruitt p. 5): Sn and O samples in one configuration (flight path 2554 cm, dead
 #: time 228.1 ns), Ni and Rh in another (2709 cm, 159.7 ns); C and Pb not stated. Metadata for B2 correlations
 _SN_O = {"group": "14661/sn_o", "flight_path_cm": 2554, "dead_time_ns": 228.1,
-         "source": "Pruitt et al. 2020, p. 3-4: 'Sn and O run configuration'"}
+         "source": "Pruitt et al. 2020, p. 5: the Sn and O run configuration, flight path 25.54 m, mean dead time "
+                   "228.1 ns, dead-time correction about 40 % at small time of flight (high energies)"}
 _NI_RH = {"group": "14661/ni_rh", "flight_path_cm": 2709, "dead_time_ns": 159.7,
-          "source": "Pruitt et al. 2020, p. 3-4: 'Ni and Rh run configuration'"}
+          "source": "Pruitt et al. 2020, p. 5: the Ni and Rh run configuration, flight path 27.09 m, mean dead time "
+                    "159.7 ns, dead-time correction about 20 % at small time of flight (high energies)"}
 RUN_CONFIGURATION: dict[str, dict] = {
     **{s: _SN_O for s in ("14661002", "14661003", "14661004", "14661009", "14661010", "14661011", "14661012",
                           "14661013")},
@@ -656,6 +708,25 @@ THIN_PREFERRED_S_1MEV = 0.04
 THIN_PREFERRED_MAX_MEV = 3.26
 #: thickness read by hand where the SAMPLE text misleads the parser (subentry -> sample_thickness block)
 THICKNESS_OVERRIDE: dict[str, dict] = {
+    # Pruitt et al. 2020 (14661), Table I: areal density rho_A of nuclei in mol/cm2, times N_A 1e-24 = 0.60221 for
+    # atoms/b. Water samples (H2O, D2O, H2-18O): rho_A of molecules, one O atom per molecule, so the O thickness of the
+    # subtracted 16O / 18O sets (the H term is smooth: the shielding of the water transmission is the O structure's)
+    **{s: {"atoms_per_b": round(0.60221 * rho, 5), "all_atoms_per_b": [round(0.60221 * rho, 5)],
+           "source": f"Pruitt et al. 2020, Table I: {what}, rho_A = {rho:g} mol/cm2 = {0.60221 * rho:.4g} atoms/b"}
+       for s, what, rho in (("14661002", "natSn", 0.08414), ("14661003", "124Sn", 0.08399),
+                            ("14661004", "112Sn", 0.08332), ("14661005", "103Rh", 0.02426),
+                            ("14661006", "64Ni", 0.1192), ("14661007", "58Ni", 0.1197), ("14661008", "natNi", 0.1192),
+                            ("14661009", "H2-18O (molecules: the 18O atoms)", 0.1107),
+                            ("14661010", "H2O (molecules: the O atoms)", 0.1107), ("14661011", "D2O (molecules)", 0.1107),
+                            ("14661012", "H2O (molecules)", 0.1107), ("14661013", "H2-18O (molecules)", 0.1107),
+                            ("14661015", "natPb", 0.05508))},
+    # natC: EXFOR SAMPLE names both samples (13.66 and 27.29 mm) and not which points come from which: both values, the
+    # larger used for the shielding estimate (as for any set with several samples, sample_thickness)
+    "14661014": {"atoms_per_b": round(0.60221 * 0.3835, 5),
+                 "all_atoms_per_b": [round(0.60221 * 0.1921, 5), round(0.60221 * 0.3835, 5)],
+                 "source": "Pruitt et al. 2020, Table I: natC 13.66 mm, rho_A = 0.1921 mol/cm2, and 27.29 mm, 0.3835 "
+                           "mol/cm2 (0.1157 and 0.2309 atoms/b); EXFOR does not say which points come from which "
+                           "sample: the larger used"},
     "20302008": {"atoms_per_b": round(1.0 / 9.984, 5), "all_atoms_per_b": [round(1.0 / 9.984, 5)],
                  "source": "EXFOR SAMPLE '9.984 atoms/barn, ... 1.18 cm in thick, reactor grade' (graphite): 1.18 cm "
                            "x ~1.7 g/cm3 is ~0.10 atoms/b, so 9.984 is the inverse thickness in b/atom (inference)"},

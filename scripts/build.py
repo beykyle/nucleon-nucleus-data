@@ -63,6 +63,7 @@ def elm_elastic_diff_xs() -> None:
     elm_curate.repair_failed_parses(pp, ("dXS/dA", "dXS/dRuth"), result)
     result.read_sets(nn, "neutron")
     result.read_sets(pp, "proton")
+    elm_curate.transplant_uncertainties(pp, result)
     elm_curate.exclude_entries(nn, "dXS/dA", elm.EXCLUDED_NN, result, "elm.EXCLUDED_NN", "neutron")
     elm_curate.exclude_entries(pp, "dXS/dA", elm.EXCLUDED_PP_ABSOLUTE, result, "elm.EXCLUDED_PP_ABSOLUTE", "proton")
     elm_curate.exclude_entries(pp, "dXS/dRuth", elm.EXCLUDED_PP_RUTHERFORD, result, "elm.EXCLUDED_PP_RUTHERFORD",
@@ -88,7 +89,6 @@ def elm_elastic_ay() -> None:
     elm_curate.repair_failed_parses(pp, ("Ay",), result)
     result.read_sets(nn, "neutron")
     result.read_sets(pp, "proton")
-    # 48Ca: E0249 and O0032 are kept for Ay, though excluded from the cross sections, where they duplicate E0166
     elm_curate.exclude_entries(pp, "Ay", elm.EXCLUDED_PP_AY, result, "elm.EXCLUDED_PP_AY", "proton")
     elm_curate.finalize(nn, "elastic_ay", "neutron", result)
     elm_curate.finalize(pp, "elastic_ay", "proton", result)

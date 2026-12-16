@@ -96,13 +96,6 @@ MANUAL_DROPS: dict[str, str] = {
     "22113015": "Boerker et al., Mito 1988, 28Si(n,n) 10.2 MeV: paper not available to check the 1.78 MeV 2+ separation",
     "21629002": "Yamanouti & Tanaka, NEANDC(J)-51/U (1977), 28Si(n,n) 21 MeV: paper not available to check the 1.78 MeV "
                 "2+ separation",
-    # Sakaguchi et al., 65 MeV (p,p): O0032 and E0166 are the same data (ELM excludes O0032 on the same grounds);
-    # ratio to E0166 is 1.000 at every angle
-    "O0032052": "same data as E0166002 (16O, 65 MeV)",
-    "O0032003": "same data as E0166004 (20Ne, 65 MeV)",
-    "O0032053": "same data as E0166006 (24Mg, 65 MeV)",
-    "O0032054": "same data as E0166008 (28Si, 65 MeV)",
-    "O0032055": "same data as E0166010 (40Ar, 65 MeV)",
     "22189002": "same data as 22284003 (12C, 14.1 MeV), which has more angles",
     "22160005": "same data as 22160002 (12C, 28.2 MeV), which has more angles",
     "O0480005": "subset of O0480012 (16O, 49.5 MeV) from the same entry",
@@ -148,7 +141,7 @@ MANUAL_RECORD_DROPS: dict[tuple[str, float], str] = {
                         "both are in the CM frame), which is kept"),
     ("D0292002", 8.6): "C_12 p elastic_ay 8.6 MeV: the same values as C1018004 at all 15 angles (both Rosen et al., "
                        "PR 124, 199 (1961) and NP 33, 458 (1962)), which is kept",
-    ("E0823002", 65.0): "Si_28 p elastic_diff_xs 65 MeV: near duplicate of E0166008 (31 angles vs 22; median |ratio - 1| "
+    ("E0823002", 65.0): "Si_28 p elastic_diff_xs 65 MeV: near duplicate of O0032054 (31 angles vs 22; median |ratio - 1| "
                         "1.7 %), which is kept",
     ("10027002", 5.04): "C_12 n elastic_diff_xs 5.04 MeV: within 3 % of 10174002 at 5.05 MeV, which is kept",
     ("10037030", 5.59): "C_12 n elastic_diff_xs 5.59 MeV: within 3 % of 10174002 at 5.57 MeV, which is kept",
@@ -175,7 +168,7 @@ MANUAL_RECORD_DROPS: dict[tuple[str, float], str] = {
     ("23365002", 6.0709): "C_12 n elastic_diff_xs 6.0709 MeV: within 3 % of 23664002 at 6.0709 MeV, which is kept",
     ("C0585002", 121.8): "C_12 p elastic_diff_xs 121.8 MeV: within 3 % of C0055002 at 122.0 MeV, which is kept",
     ("E0926003", 65.0): "C_12 p elastic_ay 65.0 MeV: within 3 % of E0243005 at 65.0 MeV, which is kept",
-    ("E0926013", 65.0): "Mg_24 p elastic_ay 65.0 MeV: within 3 % of E0166007 at 65.0 MeV, which is kept",
+    ("E0926013", 65.0): "Mg_24 p elastic_ay 65.0 MeV: within 3 % of O0032053 at 65.0 MeV, which is kept",
     ("E2076031", 64.9): "C_12 p elastic_ay 64.9 MeV: within 3 % of E0243005 at 65.0 MeV, which is kept",
     ("F0571003", 1.6): "C_12 p elastic_diff_xs 1.6 MeV: within 3 % of O0852002 at 1.55 MeV, which is kept",
     ("F0571003", 1.65): "C_12 p elastic_diff_xs 1.65 MeV: within 3 % of O0852002 at 1.65 MeV, which is kept",

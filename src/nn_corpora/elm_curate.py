@@ -224,10 +224,13 @@ def reparse(entries, entry_id: str, parsing_kwargs: dict) -> bool:
 def exclude_entries(data: dict, quantity: str, excluded: dict[str, str], result: ElmSectorResult,
                     register: str = "", projectile: str | None = None) -> None:
     """Remove the entries ``excluded`` names (entry -> reason), recording each data set left out (``register``: the
-    decision table the reasons come from)."""
+    decision table the reasons come from), except the set that takes its uncertainties from another
+    (``elm.UNCERTAINTY_TRANSPLANT``, applied before the exclusions: ``transplant_uncertainties``)."""
     for target, multi in data.items():
         entries = multi.data[quantity]
         for entry_id, reason in excluded.items():
+            if _transplanted(target, quantity, entry_id):  # kept: its uncertainties come from the other set
+                continue
             if entry_id in entries.entries:
                 for m in entries.entries[entry_id].measurements:
                     result.exclude(m, reason, target=target, projectile=projectile, register=register, key=entry_id)
@@ -387,9 +390,8 @@ def drop_subentries(data: dict, quantity: str, drops: dict[str, str], result: El
 
 def apply_repairs(data: dict, result: ElmSectorResult) -> None:
     """Repair the data the ELM notebooks found wrong in EXFOR, as chain steps: points mistranscribed
-    (``elm.POINT_FIXES``), uncertainties EXFOR omits, from the publications (``elm.UNCERTAINTY_PATCHES``), and the
-    144Sm 65 MeV set that takes its uncertainties from the other (``elm.UNCERTAINTY_TRANSPLANT``). ``data`` is one
-    projectile's {target: MultiQuantityReactionData}; a repair whose entry is not in it is skipped."""
+    (``elm.POINT_FIXES``) and uncertainties EXFOR omits, from the publications (``elm.UNCERTAINTY_PATCHES``). ``data``
+    is one projectile's {target: MultiQuantityReactionData}; a repair whose entry is not in it is skipped."""
     for fix in elm.POINT_FIXES:
         multi = data.get(fix.target)
         if multi is None or fix.quantity not in multi.data:
@@ -427,6 +429,15 @@ def apply_repairs(data: dict, result: ElmSectorResult) -> None:
             munge.note(measurement, patch.note)
             result.repaired.append(f"{patch.subentry}: {patch.note}")
 
+
+def _transplanted(target, quantity: str, entry_id: str) -> bool:
+    t = elm.UNCERTAINTY_TRANSPLANT
+    return (tuple(target), quantity, entry_id) == (tuple(t["target"]), t["quantity"], t["into"])
+
+
+def transplant_uncertainties(data: dict, result: ElmSectorResult) -> None:
+    """The 144Sm 65 MeV set that takes its uncertainties from the other (``elm.UNCERTAINTY_TRANSPLANT``): run before
+    the entry exclusions, which keep it (``exclude_entries``)."""
     t = elm.UNCERTAINTY_TRANSPLANT
     multi = data.get(t["target"])
     if multi is None or t["quantity"] not in multi.data:
