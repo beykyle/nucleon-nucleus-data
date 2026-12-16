@@ -39,6 +39,7 @@ from dataclasses import dataclass, field, replace
 import numpy as np
 
 from .. import averaging as AV
+from ..serialize import record_files
 
 #: factor-2 energy bins (MeV): the fluctuation estimate's, extended to 328 MeV
 EDGES = 0.01 * 2.0 ** np.arange(0, 16)
@@ -96,6 +97,13 @@ class SetData:
     other_sys: str          #: the other stated systematic components
     smooth_min: float = 0.0  #: regions.smooth_min_MeV: below it the system shows resonance structure
     group: str = ""          #: normalisation group (``common.colour_key``): its sets share one offset ν
+    err_flagged: np.ndarray | None = None  #: reported errors flagged implausible (``implausible_point_errors``): out of
+    #: the reported-error statistics
+
+    @property
+    def err_stats(self) -> np.ndarray:
+        """Used points whose reported errors enter the error statistics (histograms, percentiles, floor fractions)."""
+        return self.used & ~(np.zeros_like(self.used) if self.err_flagged is None else self.err_flagged)
 
 
 def norm_kind(text: str) -> str:
@@ -139,7 +147,8 @@ def load_sets(data_dir, corpus: str, sector: str, compute: bool = True, warn=pri
     proj = INTEGRAL[sector]
     emax = float((kd03.E_TOTAL if proj == "neutron" else kd03.E_REACTION).max())
     out = []
-    for f in sorted((Path(data_dir) / corpus / sector).glob("*.json"), key=lambda p: R.stem_order(p.stem)):
+    files = record_files((Path(data_dir) / corpus / sector).glob("*.json"))
+    for f in sorted(files, key=lambda p: R.stem_order(p.stem)):
         for rec in R.load(f):
             if R.status(rec) != "use":
                 continue
@@ -171,7 +180,8 @@ def load_sets(data_dir, corpus: str, sector: str, compute: bool = True, warn=pri
             out.append(SetData(f.stem, R.set_key(rec), R.set_label(rec), rec, x, y, e, K, used, band, edges,
                                float(rec["data"].get("systematic_normalization_error") or 0.0), norm_kind(text), text,
                                role_of(rec), _other_sys(rec),
-                               float((rec.get("regions") or {}).get("smooth_min_MeV") or 0.0), R.colour_key(rec)))
+                               float((rec.get("regions") or {}).get("smooth_min_MeV") or 0.0), R.colour_key(rec),
+                               C.implausible_error_mask(rec, x)))
     return out
 
 

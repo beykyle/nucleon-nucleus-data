@@ -24,9 +24,28 @@ from . import spec
 # ---------------------------------------------------------------------------
 
 SECTORS = ("neutron_total", "proton_reaction", "proton_reaction_inverse")
-#: curated up to this lab energy (MeV; MeV per nucleon in inverse kinematics)
-E_MAX = 300.0
-# the calibration windows stay at 200 MeV until the D-6 checks pass: the calibrations' choice, not here
+#: the soft energy cap of every sector (lab MeV; MeV per nucleon in inverse kinematics). A data set with most of its
+#: data at or below E_CAP keeps its points up to E_CAP_EXTENDED; one with most of its data above E_CAP keeps only
+#: its points at or below E_CAP. "A data set" is a set of points (angle-integrated sectors) or, for the angular
+#: sectors, the energies of one EXFOR entry in the sector (``energy_cap``). Calibration windows are the calibrations'
+#: choice, not the corpus's
+E_CAP = 300.0
+E_CAP_EXTENDED = 500.0
+
+
+def energy_cap(energies) -> float:
+    """The top energy kept for a data set whose points (or, angular, whose entry's energies) are ``energies``:
+    E_CAP_EXTENDED when more than half of them are at or below E_CAP, else E_CAP."""
+    e = np.asarray(energies, dtype=float)
+    return E_CAP_EXTENDED if 2 * int(np.count_nonzero(e <= E_CAP)) > e.size else E_CAP
+
+
+def energy_cap_reason(cap: float, units: str = "MeV") -> str:
+    if cap > E_CAP:
+        return (f"above {cap:g} {units}: the data set has most of its data at or below the {E_CAP:g} {units} cap, "
+                f"so it is kept up to {cap:g} {units}")
+    return (f"above the {E_CAP:g} {units} cap: most of the data set's data are above it, so only its data at or "
+            f"below {E_CAP:g} {units} are kept")
 
 #: EXFOR index codes (projectile, reactions) of the forward sectors. P,TOT (widths, attenuation) is screened, not
 #: curated: it is not a reaction cross section.
@@ -108,12 +127,36 @@ EXCLUDED: dict[str, str] = {
     "E2350003": "the same value as E2174002 (19C + p at 40 MeV/u; Yamaguchi 2011 re-reports Tanaka 2010); E2174002 "
                 "kept (the first publication)",
     "E2350004": "the same value as E2174003 (20C + p at 40 MeV/u); E2174003 kept",
+    # 208Pb sigma_tot review: 208Pb keeps Harvey 1999 (13732002), Finlay 1993 (13569018) and Carlton 1991 (13735002)
+    "12215003": ("Fowler et al. 1962 (208Pb sigma_tot, 0.72-1.89 MeV): 208Pb sigma_tot is taken from Harvey 1999, "
+                 "Finlay 1993 and Carlton 1991, which cover these energies"),
+    "10047092": ("Foster & Glasgow 1971 (208Pb sigma_tot): the sample is 72 % 208Pb (27.8 % 207Pb); 208Pb sigma_tot is "
+                 "taken from Harvey 1999, Finlay 1993 and Carlton 1991, which cover these energies with enriched "
+                 "samples"),
+    "41518002": ("Laptev et al. 2004 (natPb sigma_tot): preliminary, and about -11 % against the other natPb sets "
+                 "with an energy-dependent offset; dropped"),
 }
 #: subentry -> (E_max MeV, reason): points above E_max removed (as elm_light.POINT_ENERGY_MAX)
 POINT_ENERGY_MAX: dict[str, tuple[float, str]] = {
     "22184003": (5.0, "Moxon et al. (natC sigma_tot): EXFOR STATUS 'the cross section above 5 MeV are not thought to "
                       "be meaningful' (background, gamma flash); 1.5-3x the other 12C sets above 5 MeV"),
+    "13735002": (17.25, "Carlton et al. 1991 (208Pb sigma_tot): the last 3 points (17.26-17.67 MeV) are +11, +32 and "
+                        "+24 % against Finlay 1993 and Harvey 1999, an end-of-run artefact"),
 }
+#: target (A, Z) -> (subentries kept, reason): the hand-picked sigma_tot sets of a target. Every other sigma_tot set of
+#: the target is dropped with the reason. Systems not listed keep every set (their proposed keep lists are on the
+#: review pages, from the consistency report)
+SIGMA_TOT_KEEP: dict[tuple[int, int], tuple[tuple[str, ...], str]] = {
+    (0, 82): (("13753028", "14661015", "10069002", "12882015"),
+              "natPb sigma_tot keeps the hand-picked sets Abfalterer 2001 (13753028), Pruitt 2020 (14661015), Schwartz "
+              "1974 (10069002, 0.47-15 MeV) and Larson 1980 (12882015): dense, documented and consistent with each "
+              "other; the other natPb sets add no coverage these do not have"),
+}
+#: sparse sigma_tot sets: a set with fewer than SPARSE_MIN_POINTS points is dropped where denser sets (at least
+#: SPARSE_MIN_POINTS used points) of the same target have a point within a factor SPARSE_COVER_RATIO in energy of each
+#: of its points; a sparse set with an energy no denser set covers is kept
+SPARSE_MIN_POINTS = 10
+SPARSE_COVER_RATIO = 1.25
 
 #: subentry -> reason: dropped from every evaluated corpus as an EXFOR compilation error (for the NRDC
 #: list, docs/EXFOR_ERRORS_FOR_NRDC.md)
@@ -122,6 +165,10 @@ EXFOR_ERRORS: dict[str, str] = {
                  "'120Sn(p,p), E = 104 MeV'; no 120Sn at 134.7 MeV) has 120Sn only at 104 MeV; the 17 values are those of "
                  "T0152006 (Kailas et al., PRC 29, 2075 (1984), EN 103.5 MeV, kept), and the last error is 0.0073 mb/sr "
                  "where T0152006 has 0.073 (a typo). Dropped; reported to the NRDC as a compilation error"),
+    "12844007": ("EXFOR copy error: the 13.9 MeV 208Pb(n,n) A_y block repeats the 9.97 MeV block (same angles, values "
+                 "and errors), and the 9.97 MeV block duplicates 13635002 (Floyd thesis 1981); the genuine 13.9 MeV "
+                 "measurement is 12859002 (Floyd et al., PRC 25, 1682 (1982)), kept. Dropped; to be reported to the "
+                 "NRDC as a compilation error"),
 }
 
 #: drop every record whose subentry (or its entry's common subentry) carries EXFOR STATUS
@@ -147,13 +194,6 @@ DROP_FLAGGED = {
     # STATUS CURVE (CAJaD), DATA-ERR "data-point reader uncertainty"; EXFOR only, the publication not checked
     "O0440002", "O0440004",
 }
-#: Fulmer et al. 61.4 MeV elastic is in EXFOR twice: figure digitisations (STATUS CURVE, reader errors only) and the
-#: authors' tables (O0211012/015/016/017). ELM carried both; the digitisations are removed, and only the tables kept.
-#: Van Oers et al. 208Pb(p,p) 21-47.3 MeV is in EXFOR twice: figure digitisations with a flat 6 % reader error
-#: (O0287004-010) and the tabulated data with per-point author errors from B. Clark's collection (O0287011-017, the
-#: version sm3 uses). ELM carried both at all seven energies (found by the elm_lane data audit).
-DROP_DUPLICATES = {"O0211004", "O0211007", "O0211008", "O0211009",
-                   "O0287004", "O0287005", "O0287006", "O0287007", "O0287008", "O0287009", "O0287010"}
 #: EXFOR entries (5 characters) or subentries (8) removed from every evaluated corpus as inconsistent -> reason
 DROP_INCONSISTENT = {
     "14662004": ("dropped as inconsistent: Pruitt, thesis (2019), 124Sn(n,n) 11 MeV lies 1.4-2.5x above "
@@ -197,8 +237,9 @@ def preliminary_reason(final: str | None) -> str:
 def drop_rule(subentry: str, corpus: str) -> tuple[str, str, str] | None:
     """(register, key, reason) of the rule that removes a subentry from a corpus (angular and integral sectors
     alike), or None if it is kept. In order: EXFOR compilation errors (``EXFOR_ERRORS``), EXFOR STATUS SPSDD (in
-    ``SPSDD_DROP_CORPORA``), preliminary data (``PRELIMINARY``), the reader-error cleaning (``DROP_FLAGGED``,
-    ``DROP_DUPLICATES``) and the inconsistent or miscompiled sets. Only the evaluated corpora (``author_errors.SCOPE``) drop; applied where the records are built
+    ``SPSDD_DROP_CORPORA``), preliminary data (``PRELIMINARY``), the reader-error cleaning (``DROP_FLAGGED``; digitised
+    copies of tabulated data: ``elm_curate.drop_duplicate_records``) and the inconsistent or miscompiled sets. Only the
+    evaluated corpora (``author_errors.SCOPE``) drop; applied where the records are built
     (elm_curate.finalize, integral_curate.apply_exclusions, corpus.curate for the evaluated copies)."""
     from .author_errors import SCOPE
     from . import x4text
@@ -221,10 +262,6 @@ def drop_rule(subentry: str, corpus: str) -> tuple[str, str, str] | None:
         return "decisions.DROP_FLAGGED", sub, (
             "dropped in reader-error cleaning: no author statement of the per-point uncertainty was found (paper "
             "unavailable or silent), so the data would rest on the EXFOR reader (digitisation) error alone")
-    if sub in DROP_DUPLICATES:
-        return "decisions.DROP_DUPLICATES", sub, (
-            "dropped in reader-error cleaning: a figure digitisation (reader errors only) duplicating the authors' "
-            "tabulated data, which are kept")
     for key in (sub, sub[:5]):
         if key in DROP_INCONSISTENT:
             return "decisions.DROP_INCONSISTENT", key, DROP_INCONSISTENT[key]
@@ -342,16 +379,13 @@ POINTER_AVERAGE: dict[str, str] = {
                  "per-point systematic"),
 }
 
-#: entries whose normalisation group is split by target (the authors renormalised targets separately)
-NORM_GROUP_BY_TARGET: dict[str, str] = {
-    "13569": ("Finlay et al.: 40Ca (+2 %), 90Zr (-2.5 %) and N (-5 %) renormalised to ORNL data, the others not: "
-              "one normalisation group per target"),
-}
-#: entries whose subentries are separate normalisation groups (different runs / samples)
-NORM_GROUP_BY_SUBENTRY: dict[str, str] = {
-    "13766": "Harvey et al. 1977 (ORELA natSi): 13766002 and 13766003 are different runs with different sample "
-             "thicknesses: one normalisation group each",
-}
+#: sigma_tot normalisation: one scale term per physical sample (its areal density), the stated normalisation, else
+#: DEFAULT_NORM; no facility- or entry-wide scale term. A sample is the subentry, except that subentries of
+#: one entry and target with the same single stated areal density are one sample measured in several runs (e.g. the
+#: RPI 2019 natZr samples at the 100 m and 250 m flight paths, 14576008 / 14576009 and 14576010 / 14576011).
+#: integral_curate.norm_group. proton_reaction keeps the entry as its normalisation group
+SAMPLE_GROUP_RULE = ("one normalisation term per physical sample: the subentry, or the subentries of one entry and "
+                     "target with the same stated areal density (one sample measured in several runs)")
 #: angular records (nn_corpora.norm_groups): subentry -> (normalisation group, reason), overriding the default rule
 #: (one group per subentry; the subentries of one entry with one reference and one observable kind share one) either
 #: way: a subentry named here joins the named group, alone if no other subentry names it
@@ -378,10 +412,9 @@ ADDED_ERRORS: dict[str, tuple[float, str]] = {
 #: C. The H2O areal density 0.1107(3) mol/cm2 (0.3 %, Table I, literature density at 25 C) is inside the 1 % entry term
 WATER_TERM_SOURCE = ("Pruitt et al. 2020, p. 6 and Fig. 8 (D - H 2-3 % off Abfalterer; literature H subtracted); size "
                      "5.6 % from the overlapping-range offset of 14661010 against the accepted 16O members")
-#: the Pruitt water samples are in training with two normalisation contributions carried separately
-#: (payload["normalization_components"]): the Pruitt entry term (group "14661", 1 %, shared by every Pruitt target) and
-#: a 5 % water-sample term (group "14661/water", shared by the 16O and 18O water results). Observed: 14661010 against
-#: the accepted 16O members over common energies is 0.9524 vs Finlay, members mean 1.0091: a -5.6 % offset
+#: the Pruitt water samples carry, beside their sample normalisation (1 %, AUTHOR_NORM), a 5 % water-sample term
+#: (group "14661/water", shared by the 16O and 18O water results). Observed: 14661010 against the accepted 16O members
+#: over common energies is 0.9524 vs Finlay, members mean 1.0091: a -5.6 % offset
 WATER_TERM = 0.05
 
 #: subentry -> run configuration (Pruitt p. 3-4): Sn and O samples in one configuration (flight path 2554 cm, dead
@@ -417,43 +450,68 @@ _HOREN_WHY = ("Horen et al. 1979 206Pb (paper range 85-605 keV; EXFOR data to 9.
               "departure to -30 % at 9 MeV (Horen averaged over +-2 % at each point of the other sets, median per "
               "factor-1.15 bin)")
 
-#: subentry -> normalisation contributions carried separately (payload["normalization_components"])
+#: subentry -> normalisation contributions carried beside the sample's own (payload["normalization_components"]);
+#: systematic_normalization_error is the quadrature sum
 NORM_COMPONENTS: dict[str, list[tuple[str, float, str]]] = {
-    **{sub: [("14661", 0.01, "Pruitt et al. 2020 entry normalisation (the paper's overall 1 %), shared by every Pruitt target"),
-             ("14661/water", WATER_TERM, "water-sample (H2O - H subtraction) term 5 %, shared by the 16O "
+    **{sub: [("14661/water", WATER_TERM, "water-sample (H2O - H subtraction) term 5 %, shared by the 16O "
                                          "and 18O water results; " + WATER_TERM_SOURCE.replace("size 5.6 %", "observed")
                                          + " (-5.6 %)")]
        for sub in ("14661010", "14661009")},
-    "10896002": [
-        ("10896", 0.05, "the set's normalisation (default 5 %, none stated)"),
-        ("10896002/offset", HOREN_OFFSET, "observed -8 % offset against the other 206Pb sets at 0.6-3.25 MeV "
-                                          "(median -0.078 over 123 points): " + _HOREN_WHY)],
+    "10896002": [("10896002/offset", HOREN_OFFSET, "observed -8 % offset against the other 206Pb sets at 0.6-3.25 MeV "
+                                                   "(median -0.078 over 123 points): " + _HOREN_WHY)],
 }
 
-# -- high-energy drift: zero-mean shape modes ----------------------
-#: Pruitt vs the LANSCE analog family differ by 7-10 % at 250-300 MeV; which family drifts is open (independent data:
-#: evidence/composition.md, section E). One zero-mean shape mode per Pruitt run configuration (9 % at 300 MeV)
-#: and one shared by Finlay 13569 + Abfalterer 13753 (5 %). Own comparison (median local ratio, common energies;
-#: checkpoint-c data), relative to the 5-50 MeV level: natC vs Abfalterer 13753007 0.994 -> 0.972 / 0.945 / 0.897 /
-#: 0.905 in 100-150 / 150-200 / 200-250 / 250-300 MeV; natSn vs Finlay 13569014 0.987 -> 0.973 / 0.942 / 0.911 / 0.891;
-#: natPb vs 13753028 0.991 -> 0.968 / 0.945 / 0.918 / 0.908; natNi vs 13753021 1.005 -> 0.984 / 0.955 / 0.938 / 0.921:
-#: deficits 1-3, 4-5, 6-9, 7-10 % (the paper: up to ~5 % at 300 MeV vs Finlay/Abfalterer, high instantaneous flux)
-HIGH_E_DRIFT_FRACTION_PRUITT = 0.09
-HIGH_E_DRIFT_FRACTION_ANALOG = 0.05
-_DRIFT = ("high-energy drift between Pruitt 2020 and the LANSCE analog family (Finlay 1993 / Abfalterer 2001): 1-3 / "
-          "4-5 / 6-9 / 7-10 % in 100-150 / 150-200 / 200-250 / 250-300 MeV (corpus comparison; Pruitt et al. p. 6: in "
-          "'one or both approaches'); zero-mean shape mode, 0 at 100 MeV, linear to {} % at 300 MeV")
-#: entry -> (E0, E1, fraction at E1, source): an energy-dependent systematic, zero below E0 and linear in E to the
-#: fraction at E1
-ENERGY_SYSTEMATIC: dict[str, tuple[float, float, float, str]] = {
-    "14661": (100.0, 300.0, HIGH_E_DRIFT_FRACTION_PRUITT, _DRIFT.format(f"{100 * HIGH_E_DRIFT_FRACTION_PRUITT:g}")),
-    "13569": (100.0, 300.0, HIGH_E_DRIFT_FRACTION_ANALOG, _DRIFT.format(f"{100 * HIGH_E_DRIFT_FRACTION_ANALOG:g}")),
-    "13753": (100.0, 300.0, HIGH_E_DRIFT_FRACTION_ANALOG, _DRIFT.format(f"{100 * HIGH_E_DRIFT_FRACTION_ANALOG:g}")),
+# -- high-energy drift of sigma_tot: one linear mode per detector setup -------------------------------------------------
+#: Pruitt et al., PRC 102, 034601 (2020), p. 6, on their natural samples against Finlay 1993 and Abfalterer 2001: "in
+#: excellent agreement with these previous results from 3-100 MeV and show slight deviation above 100 MeV (a relative
+#: difference of up to 5% at 300 MeV), suggesting a small systematic error at high energies in one or both approaches
+#: when the instantaneous neutron flux is highest". The corpus overlaps (median local ratio over common energies,
+#: relative to the 5-50 MeV level): natC vs Abfalterer 13753007 0.972 / 0.945 / 0.897 / 0.905, natSn vs Finlay
+#: 13569014 0.973 / 0.942 / 0.911 / 0.891, natPb vs 13753028 0.968 / 0.945 / 0.918 / 0.908, natNi vs 13753021 0.984 /
+#: 0.955 / 0.938 / 0.921 in 100-150 / 150-200 / 200-250 / 250-300 MeV: Pruitt below the earlier sets by
+#: DRIFT_OVERLAP. Which setup drifts is not known, so every sigma_tot setup gets the same mode: the drift is a general
+#: effect of transmission measurements at high instantaneous flux, not only where sets overlap.
+#:
+#: The mode: y_true = y (1 + c_g b(E)), b(E) = (E - E0) / (E_ref - E0) above E0, 0 below (linear: the overlap
+#: deficits grow linearly in E above ~50 MeV), so b = 1 at E_ref; one coefficient c_g per detector setup / run
+#: configuration g, shared by every target measured in it; c_g ~ N(0, a^2), independent between setups, a calibration
+#: marginalises the c_g analytically. The amplitude a has a fixed half-normal prior of scale DRIFT_PRIOR_SCALE, the
+#: least-squares a of the overlap table: two independent coefficients differ by sqrt(2) a b(E) (rms), so
+#: a = sum(d b) / sum(b^2) / sqrt(2) over the bin midpoints d (2, 4.5, 7.5, 8.5 %) at the bin centres (125, 175, 225,
+#: 275 MeV; b = 0.3, 0.5, 0.7, 0.9): 0.1575 / 1.64 / sqrt(2) = 6.8 %
+DRIFT_E0 = 50.0
+DRIFT_E_REF = 300.0
+#: (E_lo, E_hi, deficit_lo, deficit_hi): Pruitt 2020 below Finlay 1993 / Abfalterer 2001, the corpus overlaps above
+DRIFT_OVERLAP = ((100.0, 150.0, 0.01, 0.03), (150.0, 200.0, 0.04, 0.05), (200.0, 250.0, 0.06, 0.09),
+                 (250.0, 300.0, 0.07, 0.10))
+
+
+def drift_profile(E) -> np.ndarray:
+    """b(E): 0 at and below DRIFT_E0, linear above it, 1 at DRIFT_E_REF."""
+    return np.clip((np.asarray(E, dtype=float) - DRIFT_E0) / (DRIFT_E_REF - DRIFT_E0), 0.0, None)
+
+
+def _drift_prior_scale() -> float:
+    E = np.array([(lo + hi) / 2 for lo, hi, _, _ in DRIFT_OVERLAP])
+    d = np.array([(a + b) / 2 for _, _, a, b in DRIFT_OVERLAP])
+    b = drift_profile(E)
+    return float(np.sum(d * b) / np.sum(b * b) / np.sqrt(2.0))
+
+
+DRIFT_PRIOR_SCALE = round(_drift_prior_scale(), 4)
+DRIFT_SOURCE = ("Pruitt et al. 2020, p. 6: natural-sample results 'show slight deviation above 100 MeV (a relative "
+                "difference of up to 5% at 300 MeV), suggesting a small systematic error at high energies in one or "
+                "both approaches when the instantaneous neutron flux is highest'; corpus overlaps of Pruitt 2020 with "
+                "Finlay 1993 / Abfalterer 2001 (natC, natNi, natSn, natPb): 1-3 / 4-5 / 6-9 / 7-10 % in 100-150 / "
+                "150-200 / 200-250 / 250-300 MeV")
+#: entry -> (drift group, evidence): the detector setup of an entry where it is stated. Pruitt's run configurations
+#: are RUN_CONFIGURATION's; every other entry is one setup (group "<entry>/drift")
+DRIFT_SETUP: dict[str, tuple[str, str]] = {
+    "13569": ("13569/drift", "Finlay et al. 1993 (EXFOR 13569001): WNR at LAMPF, 38.14 m flight path, one 1.27 cm "
+                             "BC404 detector"),
+    "13753": ("13753/drift", "Abfalterer et al. 2001 (EXFOR 13753001): LANSCE/WNR, two thick BC404 slabs at 37.70 m "
+                             "and 39.61 m: a setup of its own, not Finlay's"),
 }
-# ENERGY_SYSTEMATIC is carried ONLY as a correlated shape component (normalization_components, kind
-# "shape"), never in y_err
-#: entry -> shape-mode group (the Pruitt entries use their run configuration, RUN_CONFIGURATION)
-DRIFT_GROUP = {"13569": "lanl_analog/high_energy_drift", "13753": "lanl_analog/high_energy_drift"}
 
 # -- H. per-set low-energy systematics (averaging REPORT, set-to-set disagreements) ------------------------------------
 #: subentry -> (E_max MeV, fraction, reason): a set-specific systematic below E_max, a zero-mean shape component
@@ -468,29 +526,96 @@ LOW_E_SET_SYSTEMATIC: dict[str, tuple[float, float, str]] = {
 
 # -- F. resonance-region self-shielding ---------------------------------------------------------------------------------
 #: a transmission sample of optical depth tau = n sigma_bar (n atoms/b) measures sigma_eff = -ln<T>/n below <sigma>
-#: where sigma fluctuates within the resolution: the bias is delta(E) = tau(E) * s(E). s(E), the bias per unit optical
-#: depth, from the thin/thick pair Perey natNi 10342002 (0.2304 atoms/b) / 10342003 (0.9211 atoms/b), I = 0.05 E
-#: averages: thick/thin - 1 = -7.7 / -7.9 / -9.1 / -5.3 / -1.4 % in 0.20-0.41 / 0.41-0.81
-#: / 0.81-1.63 / 1.63-3.26 / 3.26-6.51 MeV, Delta tau = 3.4 / 2.4 / 2.2 / 2.2 / 2.5: s = 0.023 / 0.034 / 0.041 / 0.024 /
-#: 0.006. The 5 %-of-E fluctuation does NOT predict s (kappa = s / (phi_I^2 / 2) runs 6 -> 550 from 0.2 to 3 MeV): the
-#: shielding comes from structure inside the resolution, so s is taken from the pair, as an envelope: 0.04 below
-#: 1.63 MeV, 0.024 to 3.26 MeV, zero above (the 3-26 MeV residual 0.5-1 % is within the two samples' normalisations).
-#: The natZr thickness series (Salah 12940004-009, 0.001-0.007 atoms/b, tau <= 0.1) shows no thickness trend beyond
-#: its +-10-30 % set-to-set scatter at 20-450 keV, consistent with delta <= 0.4 %. Unstated thickness: tau = ln 2
-#: (the common "about 50 % transmission" choice; flagged). Carried as a shape component per set
-#: (group <subentry>/self_shielding, form "tabulated"), training and hold-out; capped at SELF_SHIELDING_CAP
-SELF_SHIELDING_S: tuple[tuple[float, float], ...] = ((1.63, 0.04), (3.26, 0.024))  # (E_max MeV, s) steps
+#: where sigma fluctuates within the resolution (Jensen: -ln<exp(-n sigma)> <= n <sigma>): the data are biased low by
+#: delta(E) = tau(E) s(E), s the bias per unit optical depth. The 5 %-of-E fluctuation does not predict s: the
+#: shielding comes from structure inside the resolution, which differs by target. s is taken per class from thin/thick
+#: pairs of one experiment (anchored on their 8-20 MeV ratio) and cross-experiment pairs, in bins 0.2-0.41 / 0.41-0.81
+#: / 0.81-1.63 / 1.63-3.26 / 3.26-6.51 MeV:
+#: - class A (strong structure within the resolution): RPI 2019 natTi (14576004/006 at 100 m, 005/007 at 250 m: s
+#:   0.020-0.027 below 1.63 MeV, 0.009-0.013 at 1.63-3.26), ORELA natCa / natFe / natNi against Perey (Larson 80 m /
+#:   Perey 47 m: Ca 0.037 +- 0.006 at 1.63-3.26 and 0.011 +- 0.006 at 3.26-6.51 MeV; Fe 0.018 / 0.006; Ni 0.015 /
+#:   0.002), and the Perey natNi and natCr pairs (10342002/003, 10342004/005; preliminary data, used here only as
+#:   evidence: Ni 0.028-0.034 below 1.63 MeV, 0.017 at 1.63-3.26; Cr 0.023-0.043, 0.020). Pair values are chord
+#:   slopes of a concave bias and so biased low: the class keeps the envelope 0.04 / 0.024 / 0, with Ca 0.04 / 0.04 /
+#:   0.01;
+#: - class B: RPI 2019 natZr (14576008/010, 009/011: 0.009-0.013 at 0.81-1.63 MeV, 0.008-0.009 at 1.63-3.26):
+#:   0.02 / 0.01 / 0;
+#: - class C: natC (RPI 2012 14349005/006/007: below 0.005 from 0.8 MeV), 181Ta and 59Co (RPI, ORELA: no positive
+#:   shielding), natSi (ORELA / Harvey vs Perey: 0.002-0.019): 0.01 / 0.005 / 0.
+#: Class A is signed: the data are biased low, so the mode's prior mean is +tau s / 2 (the unshielded cross section
+#: lies above the data by that fraction) with 1 sigma tau s / 2; classes B and C are zero-mean with 1 sigma tau s.
+#: Two components per record (integral_curate.self_shielding): one shared mode per class (group
+#: "self_shielding/class_<k>", profile tau(E) s_k(E), one coefficient for every record of the class) and, where the
+#: thickness is not stated (tau = ln 2, the median of the stated tau is 0.72), a per-set tau mode (group
+#: "<subentry>/self_shielding_tau") that widens the record's self-shielding term by SELF_SHIELDING_TAU_WIDEN. Each
+#: profile value is capped at SELF_SHIELDING_CAP
+SELF_SHIELDING_EDGES: tuple[float, ...] = (1.63, 3.26, 6.5)  # upper edges (MeV) of the s(E) steps; s = 0 above
+SELF_SHIELDING_CLASS_S: dict[str, tuple[float, ...]] = {"A": (0.04, 0.024, 0.0), "B": (0.02, 0.01, 0.0),
+                                                        "C": (0.01, 0.005, 0.0)}
+#: Z -> s steps of an element whose own pairs exceed its class's envelope (natCa: 0.037 +- 0.006 at 1.63-3.26 MeV and
+#: 0.011 +- 0.006 at 3.26-6.51 MeV, Larson / Perey)
+SELF_SHIELDING_ELEMENT_S: dict[int, tuple[float, ...]] = {20: (0.04, 0.04, 0.01)}
+#: classes with a non-zero prior mean (signed: the data are biased low)
+SELF_SHIELDING_SIGNED = ("A",)
+#: Z -> (class, source): every isotope and natural sample of the element, unless SELF_SHIELDING_ISOTOPE_CLASS or
+#: SELF_SHIELDING_NATURAL_CLASS names it. "measured": a pair of the element; "inferred": by analogy
+SELF_SHIELDING_ELEMENT_CLASS: dict[int, tuple[str, str]] = {
+    6: ("C", "measured: natC (RPI 2012 pairs)"),
+    8: ("C", "inferred: light target, little structure within the resolution (as C and Si)"),
+    10: ("C", "inferred: light target (as C, O, Si, Mg)"),
+    12: ("C", "inferred: light target (as C, O, Si)"),
+    14: ("C", "measured: natSi (ORELA, Harvey vs Perey)"),
+    16: ("C", "inferred: light target (as C, O, Si, Mg)"),
+    18: ("C", "inferred: light target (as C, O, Si, Mg)"),
+    20: ("A", "measured: natCa (Larson / Perey), steps 0.04 / 0.04 / 0.01"),
+    22: ("A", "measured: natTi (RPI 2019)"),
+    24: ("A", "measured: natCr (Perey pair)"),
+    26: ("A", "measured: natFe (Larson / Perey)"),
+    27: ("C", "measured: 59Co (ORELA): no positive shielding"),
+    28: ("A", "measured: natNi (Perey pair; Larson / Perey)"),
+    30: ("A", "measured: 68Zn (ORELA)"),
+    38: ("B", "inferred: the Sr isotopes other than 88Sr are not closed-shell (as natZr, Mo)"),
+    40: ("B", "measured: natZr (RPI 2019); the Zr isotopes other than 90Zr as natZr"),
+    42: ("B", "inferred: as natZr"),
+    50: ("B", "inferred: as natZr"),
+    56: ("B", "inferred: the Ba isotopes other than 138Ba are not closed-shell (as natZr, Mo, Sn)"),
+    62: ("C", "inferred: dense resonances (as Ta, Hf)"),
+    72: ("C", "inferred: dense resonances (as Ta)"),
+    73: ("C", "measured: 181Ta (RPI 2019): no positive shielding"),
+    82: ("A", "measured: 207Pb (ORELA); the Pb isotopes and natPb as 207Pb"),
+    90: ("C", "inferred: dense resonances (as Ta, Hf, Sm)"),
+    92: ("C", "inferred: dense resonances (as Ta, Hf, Sm)"),
+}
+#: (A, Z) -> (class, source): isotopes whose class is not the element's
+SELF_SHIELDING_ISOTOPE_CLASS: dict[tuple[int, int], tuple[str, str]] = {
+    (88, 38): ("A", "inferred: N = 50 closed shell, strong structure within the resolution (as 90Zr, 92Mo, 208Pb)"),
+    (90, 40): ("A", "inferred: N = 50 closed shell (as 88Sr, 92Mo)"),
+    (92, 42): ("A", "inferred: N = 50 closed shell (as 88Sr, 90Zr)"),
+    (138, 56): ("A", "inferred: N = 82 closed shell (as 88Sr, 90Zr, 208Pb)"),
+}
+#: Z -> (class, source): natural elements with an isotope of another class that take one class, not the abundance
+#: mixture (the other natural elements with mixed classes are the mixture: natSr, natBa)
+SELF_SHIELDING_NATURAL_CLASS: dict[int, tuple[str, str]] = {
+    40: ("B", "measured: natZr (RPI 2019)"),
+    42: ("B", "inferred: natMo as natZr"),
+}
 SELF_SHIELDING_DEFAULT_TAU = float(np.log(2.0))
+#: the self-shielding term of a record without a stated thickness is this factor wider (the stated tau scatter about
+#: ln 2): sqrt(SELF_SHIELDING_TAU_WIDEN^2 - 1) times the class term, as a per-set tau mode
+SELF_SHIELDING_TAU_WIDEN = 1.6
 SELF_SHIELDING_CAP = 0.30
-SELF_SHIELDING_SOURCE = ("thin/thick pair Perey natNi 10342002/003 (s = bias per unit optical depth), natZr series "
-                         "Salah 12940004-009 as a check; decisions section F")
+SELF_SHIELDING_SOURCE = ("class s(E) from thin/thick sample pairs: RPI 2019 natTi and natZr (14576), ORELA natCa / natFe "
+                         "/ natNi against Perey, the Perey natNi and natCr pairs (10342), RPI 2012 natC (14349), ORELA "
+                         "natSi, 59Co, 207Pb and 68Zn, RPI 2019 181Ta; decisions section F")
 #: prefer thin samples in training (rule: stated thickness, used siblings only, energy overlap): a set is
 #: "thicker" when its STATED areal density exceeds that of a used, overlapping sibling by more than
-#: THIN_PREFERRED_MIN_RATIO, and the extra shielding at 1 MeV, (n - n_thin) x sigma(thin sibling, overlap) x s(1 MeV),
-#: exceeds THIN_PREFERRED_MIN_EXCESS (1 %): sigma only sizes the effect of the stated thickness difference. Such a set
-#: is not used by default below 3.26 MeV
+#: THIN_PREFERRED_MIN_RATIO, and the extra shielding at 1 MeV, (n - n_thin) x sigma(thin sibling, overlap) x
+#: THIN_PREFERRED_S_1MEV, exceeds THIN_PREFERRED_MIN_EXCESS (1 %): sigma only sizes the effect of the stated thickness
+#: difference. Such a set is not used by default below THIN_PREFERRED_MAX_MEV
 THIN_PREFERRED_MIN_EXCESS = 0.01
 THIN_PREFERRED_MIN_RATIO = 1.10
+THIN_PREFERRED_S_1MEV = 0.04
+THIN_PREFERRED_MAX_MEV = 3.26
 #: thickness read by hand where the SAMPLE text misleads the parser (subentry -> sample_thickness block)
 THICKNESS_OVERRIDE: dict[str, dict] = {
     "20302008": {"atoms_per_b": round(1.0 / 9.984, 5), "all_atoms_per_b": [round(1.0 / 9.984, 5)],
@@ -508,6 +633,14 @@ THICKNESS_OVERRIDE: dict[str, dict] = {
         "atoms_per_b": 0.0989, "all_atoms_per_b": [0.0989],
         "source": "EXFOR 10896002 METHOD: 'Effective purity of sample is >99.5% 206Pb, effective thickness is "
                   "0.0989-atoms/barn' (compensated 206Pb sample above 70 keV; below, 0.0257 atoms/b per the paper p. 479)"},
+    # Rapp et al. 2019 (RPI) natZr: EXFOR SAMPLE gives mass and diameter, not the areal density: n = m N_A / (M pi r^2),
+    # M(Zr) = 91.224 g/mol; the same two samples at the 100 m (008, 010) and 250 m (009, 011) flight paths
+    **{s: {"atoms_per_b": 0.2581, "all_atoms_per_b": [0.2581],
+           "source": "EXFOR SAMPLE: natural Zr cylinder, (1783.4+-0.1) g, diameter (76.21+-0.01) mm: n = m N_A / "
+                     "(M pi r^2) = 0.2581 atoms/b"} for s in ("14576008", "14576009")},
+    **{s: {"atoms_per_b": 0.4296, "all_atoms_per_b": [0.4296],
+           "source": "EXFOR SAMPLE: natural Zr cylinder, (2967.2+-0.1) g, diameter (76.19+-0.01) mm: n = m N_A / "
+                     "(M pi r^2) = 0.4296 atoms/b"} for s in ("14576010", "14576011")},
 }
 #: Poenitz & Whalen (12853001 CORRECTION): 'corrected for dead-time, background and resonance self-shielding': no
 #: extra self-shielding mode, no thin-sample preference, flag kept (as other author corrections)
@@ -939,6 +1072,19 @@ AUTHOR_RENORMALISED: dict[str, dict] = {
 DROP_INVERSE_KINEMATICS_ANGULAR = True
 
 #: subentry (or subentry#pointer) -> reason: flagged for review, kept and used
+#: subentry -> (E_max MeV, reason): the reported per-point errors (DATA-ERR) below E_max are implausibly small. The
+#: values are kept; the record names the range (``implausible_point_errors``), its points take the evaluation's
+#: per-point error floor, and the review's error statistics (the reported-error percentiles) leave them out.
+#: Finlay et al. 1993: DATA-ERR is 0.01-0.09 % of the value below 50 MeV, while the set's own point-to-point scatter
+#: is about 0.6-1 % (13569018 at 5.29 MeV: 7.36983 b +- 0.0006207 b)
+_FINLAY_ERR = ("DATA-ERR (counting statistics) is 0.01-0.09 % of the value below 50 MeV, while the set's own "
+               "point-to-point scatter there is about 0.6-1 % (e.g. 7.36983 b +- 0.0006207 b at 5.29 MeV in 13569018): "
+               "the stated errors are implausibly small; the values are kept and these points take the per-point "
+               "error floor")
+IMPLAUSIBLE_POINT_ERRORS: dict[str, tuple[float, str]] = {
+    s: (50.0, _FINLAY_ERR) for s in ("13569018", "13569004", "13569005", "13569012")}
+
+
 FLAGGED: dict[str, str] = {
     # duplicates resolved: the dropped member is in EXCLUDED
     "13766002": "duplicate 14203002 (identical values) dropped; this one kept",
@@ -950,12 +1096,12 @@ FLAGGED: dict[str, str] = {
     "E2616005": ("sigma_R as the sum of measured isotope-production cross sections (ANALYSIS): effectively a "
                  "lower bound on sigma_R"),
     "13569018": ("208Pb by the difference of matched R206 and R208 + natural-Pb samples; "
-                 "DATA-ERR is 0.008-0.03 % of the value, implausibly small for a difference measurement; "
-                 "the 0.5 % normalisation and the evaluation's statistical floor dominate"),
+                 "DATA-ERR is implausibly small below 50 MeV (implausible point errors): "
+                 "the 0.5 % normalisation and the evaluation's per-point floor dominate"),
     "13735002": "assumed_enrichment: " + _ORELA_208,
     "13732002": ("assumed_enrichment: " + _ORELA_208 + "; low-energy detector / background systematic 10 % below "
                  "1.5 MeV vs Carlton 13735002"),
-    **{k: ("Pruitt water sample: in training with a 1 % entry term (14661) and a 5 % water term "
+    **{k: ("Pruitt water sample: its 1 % sample normalisation and a 5 % water term "
            "(14661/water, shared by 16O and 18O); 14661010 is -5.6 % from the accepted 16O members")
        for k in ("14661010", "14661009")},
     "13569010": ("author_renormalised: Finlay 40Ca, container mass numbers 'clearly erroneous' (p. 243), "
@@ -971,10 +1117,9 @@ FLAGGED: dict[str, str] = {
     **{s: ("Wilkins & Igo 1963, 10 MeV: Ni agrees with "
            "D0314006 within 2-7 %, others without a neighbour; errors 6-14 % (Pb 68 %)")
        for s in ("O0741008", "O0741015", "O0741016", "O0741017", "O0741019")},
-    # Pruitt C / Pb (14661014 / 015) carry their own 9 % drift mode (group 14661/config_not_stated): the paper does
-    # not give their run configuration
-    **{s: ("Pruitt run configuration not stated in the paper: own 9 % high-energy drift mode "
-           "14661/config_not_stated") for s in ("14661014", "14661015")},
+    # Pruitt C / Pb (14661014 / 015): the paper does not give their run configuration
+    **{s: ("Pruitt run configuration not stated in the paper: the C and Pb runs share the high-energy drift group "
+           "14661/config_not_stated/drift") for s in ("14661014", "14661015")},
     "10896002": ("R-matrix derived: EXFOR METHOD 'Cross sections derived from data using R-matrix least squares "
                  "fit' (Horen et al., PRC 20, 478 (1979)); the paper analyses 85-605 keV only"),
     "13569012": ("assumed_enrichment + author_renormalised: Finlay 90Zr (ZrO2, enrichment not stated, "
@@ -1152,8 +1297,8 @@ for _e, (_subs, _why) in _CORE_ADOPTED.items():
         CORE.setdefault(_s, _why)
 #: Pruitt 14661 is core (every used subentry in elm / elm_light, never elm_test); a subentry already
 #: core (14661014, a 12C evaluation member) keeps that reason
-_PRUITT = ("Pruitt et al., PRC 102, 034601 (2020) (LANSCE, EXFOR 14661): modern, well documented (a shared entry "
-           "normalisation of about 1 %, run-configuration drift modes, a water term for the water samples), "
+_PRUITT = ("Pruitt et al., PRC 102, 034601 (2020) (LANSCE, EXFOR 14661): modern, well documented (a stated "
+           "normalisation of about 1 %, a drift mode per run configuration, a water term for the water samples), "
            "2.5-300 MeV")
 PRUITT_CORE_SUBENTRIES: dict[str, str] = {
     "14661006": "the only isotopic 64Ni sigma_tot above ~20 MeV (to 290 MeV): unique coverage",
@@ -1237,7 +1382,7 @@ HOLDOUT_E_MIN_REASON = (
     "fluctuation of the 5 %-of-E Lorentz average <= 0.4 % in every dense 232Th/238U set from about 2 MeV up, so "
     "fluctuations do not force a later start; the lowest start keeps the most data")
 HOLDOUT_REFERENCE = {(232, 90): "14825002", (238, 92): "14825005"}
-#: a set joins the hold-out if it has >= HOLDOUT_MIN_POINTS points in [E_MIN, E_MAX] and its median local ratio to
+#: a set joins the hold-out if it has >= HOLDOUT_MIN_POINTS points from E_MIN to its energy cap and its median local ratio to
 #: the reference (Lisowski 2024), over the overlapping energies only, is within HOLDOUT_AGREEMENT of 1
 HOLDOUT_MIN_POINTS = 20
 HOLDOUT_AGREEMENT = 0.03

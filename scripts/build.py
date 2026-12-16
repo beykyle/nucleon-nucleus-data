@@ -56,7 +56,8 @@ def elm_elastic_diff_xs() -> None:
     targets = spec.elm_targets()
     kw = dict(targets=targets, einc_range=spec.ELM_ELASTIC_EINC_RANGE, min_num_pts=spec.ELM_MIN_NUM_PTS)
     nn = elm_curate.query_elastic(projectile=spec.PROJECTILES["neutron"], quantities=("dXS/dA",), **kw)
-    pp = elm_curate.query_elastic(projectile=spec.PROJECTILES["proton"], quantities=("dXS/dA", "dXS/dRuth"), **kw)
+    pp = elm_curate.query_elastic(projectile=spec.PROJECTILES["proton"], quantities=("dXS/dA", "dXS/dRuth"),
+                                  split_quantities=True, **kw)
     result = elm_curate.ElmSectorResult(sector="elastic_diff_xs")
     elm_curate.repair_failed_parses(nn, ("dXS/dA",), result)
     elm_curate.repair_failed_parses(pp, ("dXS/dA", "dXS/dRuth"), result)
@@ -72,6 +73,7 @@ def elm_elastic_diff_xs() -> None:
         elm_curate.apply_repairs(data, result)
     elm_curate.finalize(nn, "elastic_diff_xs", "neutron", result)
     elm_curate.finalize(pp, "elastic_diff_xs", "proton", result)
+    elm_curate.drop_duplicate_records(result)
     _write_angular(result, "elastic_diff_xs")
 
 
@@ -121,6 +123,7 @@ def elm_charge_exchange() -> None:
     elm_curate.drop_subentries(pn, "dXS/dA", elm.SUBENTRY_DROPS, result, "elm.SUBENTRY_DROPS", "proton")
     elm_curate.apply_repairs(pn, result)
     elm_curate.finalize(pn, "charge_exchange", "proton", result)
+    elm_curate.drop_duplicate_records(result)
     _write_angular(result, "charge_exchange")
 
 
@@ -145,9 +148,11 @@ def _integral(sector: str) -> None:
     ic.split_runs(result)
     ic.average_pointers(result)
     ic.assign_composition(result)
+    ic.apply_keep_lists(result)
     ic.to_records(result)
-    print(result.summary())
     result.flagged += ic.apply_selection(result.records)
+    ic.drop_sparse_sets(result)
+    print(result.summary())
     if sector == "neutron_total":
         recs_, bib_ = ic.deformed_in_domain()
         result.records += recs_
@@ -159,9 +164,11 @@ def _integral(sector: str) -> None:
         if recs:
             bib = {e: b for e, b in result.bibtex.items()
                    if any(r.payload["EXFORAccessionNumber"][:5] == e for r in recs)}
-            out = serialize.write_sector(serialize.evaluate(recs, corpus, sector), corpus=corpus, sector=sector,
-                                         bibtex=bib)
+            recs = serialize.evaluate(recs, corpus, sector)
+            out = serialize.write_sector(recs, corpus=corpus, sector=sector, bibtex=bib)
             print(f"wrote {len(recs)} records to {out}")
+            if sector == "neutron_total":
+                print(f"wrote {ic.write_systematic_modes(recs, corpus)}")
 
 
 def elm_test_neutron_total() -> None:
@@ -179,9 +186,10 @@ def _elm_test_neutron_total() -> None:
     result.flagged += log_m
     recs = [r for r in result.records if r.payload["corpus"] == D.TEST_CORPUS]  # OUT_OF_DOMAIN_TO_TEST['deformed']
     if recs:
-        out = serialize.write_sector(serialize.evaluate(recs, D.TEST_CORPUS, "neutron_total"), corpus=D.TEST_CORPUS,
-                                     sector="neutron_total", bibtex=result.bibtex)
+        recs = serialize.evaluate(recs, D.TEST_CORPUS, "neutron_total")
+        out = serialize.write_sector(recs, corpus=D.TEST_CORPUS, sector="neutron_total", bibtex=result.bibtex)
         print(f"wrote {len(recs)} records to {out}")
+        print(f"wrote {ic.write_systematic_modes(recs, D.TEST_CORPUS)}")
     else:
         print("deformed actinides routed to elm (written by the elm neutron_total build)")
 

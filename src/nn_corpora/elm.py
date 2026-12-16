@@ -37,6 +37,8 @@ EXCLUDED_PP_ABSOLUTE: dict[str, str] = {
     "O0553": "ratio to Rutherford does not go to 1 at low angle",
     "O0166": "ratio to Rutherford does not go to 1 at low angle",
     "C0081": "apparent mistranscriptions",
+    "O0157": ("disagrees with the other 30.3-30.8 MeV 208Pb(p,p) data sets at forward angles, where the method "
+              "changes: below about 30 deg the Faraday cup is replaced by a crystal detector at 40 deg"),
     "T0289": "no uncertainties",
 }
 
@@ -152,9 +154,6 @@ POINT_FIXES: tuple[PointFix, ...] = (
     PointFix("O0142", "dXS/dA", (208, 82), 0, 3, 0.1,
              "26 deg point decreased by a factor of 10 (transcription slip: sigma/sigma_R 5.58 in EXFOR, ten times "
              "its neighbours, 0.638 at 24 and 0.438 at 28 deg)"),
-    PointFix("O0157", "dXS/dA", (208, 82), 0, 0, 0.1,
-             "7.87 deg point decreased by a factor of 10 (transcription slip: sigma/sigma_R 9.77 in EXFOR at the most "
-             "forward angle, against 1.32 at 8.56 and 1.29 at 10.6 deg)"),
     PointFix("O0211", "dXS/dRuth", (208, 82), 0, -12, 0.1,
              "90.0 deg point decreased by a factor of 10 (transcription slip: sigma/sigma_R 0.300 in EXFOR, against "
              "0.0658 at 87.9 and 0.0493 at 93.0 deg)"),

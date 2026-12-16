@@ -75,7 +75,7 @@ def test_finlay_normalisation_is_read_from_err_analys(sigtot):
         text = " ".join(x4text.bib_lines(x4text.subentries("13569")[sub]).get("ERR-ANALYS", []))
         stated = float(re.search(r"<\s*([\d.]+)\s*%", text).group(1)) / 100
         assert p["data"]["systematic_normalization_error"] == pytest.approx(stated)
-        assert p["norm_group"].startswith("13569/")
+        assert p["norm_group"].startswith("13569/sample/") or p["norm_group"] == sub  # the physical sample
         assert p["error_roles"] == {"DATA-ERR": "stat"}
 
 
@@ -151,14 +151,15 @@ def test_every_record_is_well_formed(sigtot, sigr, inverse):
             assert len(d["x"]) == len(d["y"]) == len(d["y_err"]) > 0
             assert np.all(np.asarray(d["y_err"]) > 0) and np.all(np.isfinite(np.asarray(d["y"], dtype=float)))
             assert np.all(np.diff(d["x"]) >= 0)
-            assert max(d.get("energy_per_nucleon", d["x"])) <= D.E_MAX
+            assert max(d["x"]) <= D.E_CAP_EXTENDED
             assert 0 < d["systematic_normalization_error"] < 0.5
 
 
 def test_inverse_kinematics_energies(inverse):
     (p,) = _rec(inverse, "E2794002")
     en = _col(_raw("E2794", "E2794002"), "EN")
-    keep = en <= D.E_MAX
+    xp = ic.equivalent_proton_energy(en, 17, 9)
+    keep = xp <= D.energy_cap(xp)
     np.testing.assert_allclose(p["data"]["energy_per_nucleon"], en[keep])
     np.testing.assert_allclose(p["data"]["x"], ic.equivalent_proton_energy(en[keep], 17, 9))
     assert p["inverse_kinematics"] and p["nucleus"] == "F-17" and p["measured_quantity"] == "sigma_R"
@@ -247,7 +248,8 @@ def test_renberg_one_value_per_energy(sigr):
         x = p["data"]["x"]
         assert len(x) == len(set(x))
         ds = _raw("O0213", sub)
-        assert len(x) == sum(1 for r in ds.data if r[list(ds.labels).index("MISC")] == 0.0 and r[0] <= D.E_MAX)
+        e = np.array([r[0] for r in ds.data if r[list(ds.labels).index("MISC")] == 0.0])
+        assert len(x) == int(np.sum(e <= D.energy_cap(e)))
 
 
 def test_year_from_reference():
@@ -429,20 +431,30 @@ def test_author_corrected_data_get_no_composition_weights(sigtot):
 
 
 def test_sample_thickness_and_self_shielding():
-    """Kyle 12-10 (F): areal density parsed from EXFOR SAMPLE text; shielding tau(E) s(E) below 3.26 MeV."""
+    """Areal density parsed from EXFOR SAMPLE text; shielding w tau(E) s_k(E) per class below 6.5 MeV, class A signed,
+    a per-set tau mode where the thickness is not stated."""
     assert ic.sample_thickness("Sample thickness 0.2304 atoms/barn.")["atoms_per_b"] == 0.2304
     assert ic.sample_thickness("Inverse sample thickness 2.016 b/atom.")["atoms_per_b"] == pytest.approx(1 / 2.016)
     assert ic.sample_thickness("thickness = 1.146*10**23 atoms/cm**2.")["atoms_per_b"] == pytest.approx(0.1146)
     assert ic.sample_thickness("graphite cylinder")["atoms_per_b"] is None
+    assert ic.sample_thickness("C (0.5925+-0.0002) atom/b")["atoms_per_b"] == pytest.approx(0.5925)
     x = np.geomspace(0.3, 20, 200)
     y = np.full(x.size, 3.4)
-    thick = ic.self_shielding(x, y, {"atoms_per_b": 0.9211}, 3.0)
-    thin = ic.self_shielding(x, y, {"atoms_per_b": 0.2304}, 3.0)
-    assert thick["kind"] == "shape" and max(thick["E_MeV"]) < 3.26
-    # the Perey calibration: thick - thin ~ 9 % below 1.6 MeV
-    assert thick["fraction_profile"][0] - thin["fraction_profile"][0] == pytest.approx((0.9211 - 0.2304) * 3.4 * 0.04)
-    dflt = ic.self_shielding(x, y, {"atoms_per_b": None}, 3.0)
-    assert dflt["tau_assumed"] == pytest.approx(np.log(2)) and ic.self_shielding(x[x > 4], y[x > 4], {}, 3.0) is None
+    (thick,) = ic.self_shielding(x, y, {"atoms_per_b": 0.9211}, (58, 28), "X")
+    (thin,) = ic.self_shielding(x, y, {"atoms_per_b": 0.2304}, (58, 28), "X")
+    assert thick["kind"] == "shape" and thick["group"] == "self_shielding/class_A" and max(thick["E_MeV"]) < 6.5
+    assert thick["prior_mean_profile"] == thick["fraction_profile"] and not thick["zero_mean"]
+    # class A: 1 sigma and prior mean are half of tau s; s = 0.04 below 1.63 MeV
+    assert thick["fraction_profile"][0] - thin["fraction_profile"][0] == pytest.approx((0.9211 - 0.2304) * 3.4 * 0.02)
+    cls, tau = ic.self_shielding(x, y, {"atoms_per_b": None}, (120, 50), "Y")
+    assert cls["group"] == "self_shielding/class_B" and cls["zero_mean"] and cls["tau_assumed"] == pytest.approx(np.log(2))
+    assert tau["group"] == "Y/self_shielding_tau" and tau["fraction_profile"][0] == pytest.approx(
+        np.sqrt(1.6 ** 2 - 1) * cls["fraction_profile"][0])
+    assert ic.self_shielding(x[x > 7], y[x > 7], {}, (58, 28), "X") == []
+    # a natural element: one term per class present, weighted by abundance (natSr: 88Sr class A, the rest class B)
+    groups = {c["group"]: c["class_weight"] for c in ic.self_shielding(x, y, {"atoms_per_b": 0.3}, (0, 38), "Z")}
+    assert set(groups) == {"self_shielding/class_A", "self_shielding/class_B"}
+    assert groups["self_shielding/class_A"] == pytest.approx(0.8258, abs=2e-3)
 
 
 def test_thickness_overrides_and_thin_preferred_rule():
@@ -482,8 +494,7 @@ def test_kyle_1210_answers_switches():
     assert "assay from sibling subentry" in D.FLAGGED["41005027"]
     for sub in D.SILENT_CO.split():
         assert D.ISOTOPE_CODED[sub]["action"] == "natural"
-    assert D.ENERGY_SYSTEMATIC["14661"][2] == 0.09
-    assert D.ENERGY_SYSTEMATIC["13569"][2] == D.ENERGY_SYSTEMATIC["13753"][2] == 0.05
+    assert set(D.DRIFT_SETUP) == {"13569", "13753"} and D.DRIFT_PRIOR_SCALE == pytest.approx(0.0679, abs=1e-4)
     for sub in ("O0475002", "O0475005", "O0475006", "O0732002", "O0732005", "O0732006"):
         assert sub in D.SET_ASIDE
     for sub in ("13587003", "13587007", "13587008", "13587009", "13742002"):

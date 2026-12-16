@@ -79,12 +79,13 @@ Integral sectors (`neutron_total`, `proton_reaction`, `proton_reaction_inverse`;
 | `error_roles` | the role of each EXFOR error column (statistical, per-point systematic, normalisation, total) |
 | `error_model` | a remark on the error model none of the other fields carries; omitted otherwise |
 | `digitized` | read from a figure (EXFOR's digitisation flags) |
-| `norm_group` | the normalisation group: records in one group share one normalisation |
-| `normalization_components` | `[{group, fraction, reason, kind}]`: normalisation (and shape) contributions; a group shared by records is correlated across them |
+| `norm_group` | the normalisation group: records in one group share one normalisation (σ_tot: the physical sample) |
+| `normalization_components` | `[{group, fraction, reason, kind, ...}]`: normalisation (and shape) contributions; a group shared by records is correlated across them. Shape terms add `form`, `mode` and the form's fields (`E0_MeV`, `E_ref_MeV`, `prior` for the high-energy drift; `E_MeV`, `fraction_profile`, `class`, `prior_mean_profile` for self-shielding); the σ_tot modes are defined in `data/<corpus>/neutron_total/systematic_modes.json` (docs/METHODS.md, Normalisation components and shape terms) |
 | `composition` | the sample: kind (isotopic, natural, mixture), isotopes and fractions, source |
 | `exfor` | the EXFOR reaction, quantity, first author, year, institute, facility and target as coded |
-| `regions` | σ_tot and σ_R: `windows`, the system's energy windows (`spec/windows.csv`): `ang`, `int`, `ang_check`, `int_check` as lists of `[lo, hi]` MeV bands (lo <= E < hi; a band from the floor starts at 0.01 MeV) and one `reason` with its evidence anchor; `write_from_MeV` (nothing below is written); σ_tot also `smooth_min_MeV` (the energy above which the self-shielding estimate takes σ_tot as smooth) |
+| `regions` | σ_tot and σ_R: `windows`, the system's energy windows (`spec/windows.csv`): `ang`, `int`, `ang_check`, `int_check` as lists of `[lo, hi]` MeV bands (lo <= E < hi; a band from the floor starts at 0.01 MeV) and one `reason` with its evidence anchor; `write_from_MeV` (nothing below is written); σ_tot also `smooth_min_MeV` (the energy above which σ_tot is taken as smooth) |
 | `sample_thickness`, `self_shielding_corrected_by_authors` | σ_tot: the sample thickness read from EXFOR and whether the authors corrected for self-shielding |
+| `implausible_point_errors` | `{e_range_MeV: [lo, hi], reason}`: the reported per-point errors in this range are implausibly small; the values are kept, the points take the ELM floor and stay out of reported-error statistics (docs/METHODS.md, The ELM relative error floor) |
 | `inverse_kinematics`, `nucleus`, `measured_quantity`, `energy_per_nucleon_source`, `data.energy_per_nucleon` | `proton_reaction_inverse` only: the beam nucleus on hydrogen, what was measured, and the beam energy per nucleon; `x` is the equal-velocity proton energy |
 
 `_direct` sectors and `kduq_evaluated_direct` (compound elastic subtracted, `add_model`): `data.ce_fraction`

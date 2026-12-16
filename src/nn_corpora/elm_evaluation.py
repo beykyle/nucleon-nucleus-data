@@ -32,7 +32,8 @@ import copy
 import numpy as np
 
 from . import spec
-from .chain import Drop, ErrorAdd, ErrorFloor, apply_to_payload, chain_of, mark, payload_points, unmark
+from .chain import (Drop, ErrorAdd, ErrorFloor, apply_to_payload, chain_of, implausible_error_mask, mark,
+                    payload_points, unmark)
 
 MARK = "elm-evaluation v1"
 # Deformed targets are not excluded here: the rotor rule (Kyle 12-11, spec.elm_targets) replaced the beta2 cut that
@@ -161,10 +162,16 @@ def evaluate(payload: dict, sector: str, target: tuple[int, int], corpus: str | 
         data = payload["data"]
         y = np.asarray(data["y"], dtype=float)
         e = np.asarray(data["y_err"], dtype=float)
-        raised = np.flatnonzero(e < REL_ERR_FLOOR * np.abs(y))
+        low = e < REL_ERR_FLOOR * np.abs(y)
+        raised = np.flatnonzero(low)
+        why = FLOOR_REASON
+        flagged = implausible_error_mask(payload)[raised]  # reported errors flagged as implausible: stated here
+        if flagged.any():
+            why += (f"; {int(flagged.sum())} of these points have reported errors flagged as implausibly small: "
+                    + payload["implausible_point_errors"]["reason"])
         if raised.size:
             apply_to_payload(payload, ErrorFloor(frac=REL_ERR_FLOOR, idx=raised.tolist(), before=e[raised].tolist(),
-                                                 reason=FLOOR_REASON))
+                                                 reason=why))
     mark(payload, MARK)
     return payload
 

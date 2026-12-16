@@ -36,6 +36,7 @@ import numpy as np
 
 from .. import chain as C
 from .common import DATA, REPO, load, observable, set_label, status, status_reasons, stem_label
+from ..serialize import record_files
 
 REVIEW_STAGES = ("curate", "evaluate", "model")
 CONVERT_STAGES = ("read", "convert")
@@ -372,7 +373,7 @@ def trace_record(record: dict, mode: str = "canonical", path: Path | None = None
 def find(keys, corpus: str = "elm", data: Path = DATA, sectors=None):
     """(path, record) for records matching subentries, entries or target stems."""
     keys = set(keys)
-    for path in sorted((Path(data) / corpus).glob("*/*.json")):
+    for path in record_files((Path(data) / corpus).glob("*/*.json")):
         if sectors and path.parent.name not in sectors:
             continue
         stem_match = path.stem in keys

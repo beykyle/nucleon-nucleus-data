@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import copy
 from dataclasses import dataclass, field
+from functools import lru_cache
 
 import numpy as np
 
@@ -80,8 +81,10 @@ class ElmSectorResult:
 
 
 def query_elastic(projectile: tuple[int, int], quantities: tuple[str, ...],
-                  targets, einc_range, min_num_pts: int, vocal: bool = False) -> dict:
-    """Query EXFOR for elastic scattering on every ELM target."""
+                  targets, einc_range, min_num_pts: int, vocal: bool = False, split_quantities: bool = False) -> dict:
+    """Query EXFOR for elastic scattering on every ELM target. ``split_quantities``: one exfor_tools query per
+    quantity, merged, so that exfor_tools removes no absolute cross section duplicated by a ratio to Rutherford; the
+    caller then applies ``drop_duplicate_records``."""
     settings = {
         "Einc_range": list(einc_range),
         # EXFOR writes some elastic data as scattering (SCT) against an excitation
@@ -93,8 +96,17 @@ def query_elastic(projectile: tuple[int, int], quantities: tuple[str, ...],
         "filter_kwargs": {"min_num_pts": min_num_pts, "allow_cos": True,
                           "filter_lab_angle": False},
     }
-    return {target: _query_screened(Reaction(target=target, projectile=projectile, process="el"),
-                                    list(quantities), settings, vocal) for target in targets}
+    out = {}
+    for target in targets:
+        reaction = Reaction(target=target, projectile=projectile, process="el")
+        parts = [_query_screened(reaction, [q], settings, vocal) for q in quantities] if split_quantities else [
+            _query_screened(reaction, list(quantities), settings, vocal)]
+        out[target] = parts[0]
+        for p in parts[1:]:
+            out[target].data.update(p.data)
+            out[target].unparseable.update(p.unparseable)
+        out[target].quantities = list(quantities)
+    return out
 
 
 #: entry -> error: entries exfor_tools cannot parse at all (its query raises for the whole reaction). With the fixed
@@ -228,6 +240,80 @@ def exclude_entries(data: dict, quantity: str, excluded: dict[str, str], result:
                     result.excluded.append(f"{quantity} {entry_id}: {reason}")
 
 
+#: the angular cross-section quantities the duplicate rules compare (either kind may be the copy of the other)
+XS_QUANTITIES = ("dXS/dA", "dXS/dRuth")
+
+
+def _quantity(p: dict) -> str:
+    """The EXFOR quantity a record was read as (its Read step), "" if it does not start with one."""
+    first = (p.get("chain") or [{}])[0]
+    return (first.get("args") or {}).get("quantity", "") if first.get("op") == "read" else ""
+
+
+@lru_cache(maxsize=None)
+def error_kind(sub: str, quantity: str) -> str:
+    """"digitised" where a subentry's EXFOR data set has a reader (digitising) error column
+    (``author_errors.classify``: ERR-DIG, or a column ERR-ANALYS calls the data-point reader uncertainty): read off a
+    figure, whatever author error bars were read with it; "table" where it has author error columns and no reader
+    column; "" otherwise, or where the data set is not found or not unique."""
+    try:
+        ds = author_errors._data_set(sub, quantity, ())
+    except ValueError:
+        return ""
+    if ds is None:
+        return ""
+    reader, author, _ = author_errors.classify(sub, ds)
+    return "digitised" if reader else "table" if author else ""
+
+
+def drop_duplicate_records(result: ElmSectorResult) -> None:
+    """The duplicate data sets of one EXFOR entry (same reaction, target and incident energy) among the records a
+    sector writes, after ``finalize``, so a set is dropped only for a twin that is itself written. Queries made with
+    ``split_quantities``, so that exfor_tools removes none itself:
+
+    - a digitised copy: a record read off a figure (reader error columns, ``error_kind``), where the entry tabulates a
+      record with author errors and no reader column at the same energy (either quantity), is dropped: the table is
+      used;
+    - an absolute cross section (dXS/dA) at an energy where the entry also gives the ratio to Rutherford (dXS/dRuth)
+      is dropped: the ratio is used (exfor_tools' rule, ``curate.remove_duplicates``, by exact energy)."""
+    groups: dict[tuple, list] = {}
+    for r in result.records:
+        p = r.payload
+        if p.get("energy") is not None and _quantity(p) in XS_QUANTITIES:
+            groups.setdefault((p["EXFORAccessionNumber"][:5], p.get("target"), p.get("projectile")), []).append(r)
+    gone: dict[int, str] = {}
+    for rs in groups.values():
+        if len(rs) < 2:
+            continue
+        kind = {id(r): error_kind(r.payload["EXFORAccessionNumber"][:8], _quantity(r.payload)) for r in rs}
+        tables = [r for r in rs if kind[id(r)] == "table"]
+        t_e = np.array([float(r.payload["energy"]) for r in tables])
+        for r in rs:
+            if kind[id(r)] == "digitised" and tables:
+                twin = np.flatnonzero(np.isclose(t_e, float(r.payload["energy"]), rtol=2e-3))
+                if twin.size:
+                    gone[id(r)] = (f"digitised copy of the tabulated {tables[twin[0]].payload['EXFORAccessionNumber']}"
+                                   " (same experiment, target and energy); the table is used")
+        ratio = {float(r.payload["energy"]): r for r in rs
+                 if _quantity(r.payload) == "dXS/dRuth" and id(r) not in gone}
+        for r in rs:
+            E = float(r.payload["energy"])
+            if _quantity(r.payload) == "dXS/dA" and id(r) not in gone and E in ratio:
+                gone[id(r)] = (f"absolute cross section also given as the ratio to Rutherford in the same entry "
+                               f"({ratio[E].payload['EXFORAccessionNumber']}); the ratio is used")
+    keep = []
+    for r in result.records:
+        why = gone.get(id(r))
+        if why is None:
+            keep.append(r)
+            continue
+        p = r.payload
+        result.dropped.append(f"{p['EXFORAccessionNumber']} at {float(p['energy']):g} MeV: {why}")
+        exclusions.exclude_payload(result.corpus, result.sector, p, why, register="elm_curate.drop_duplicate_records",
+                                   key=p["EXFORAccessionNumber"][:8])
+    result.records = keep
+
+
 def drop_subentries(data: dict, quantity: str, drops: dict[str, str], result: ElmSectorResult,
                     register: str = "", projectile: str | None = None) -> None:
     """Remove the measurements of the subentries in ``drops`` (subentry -> reason). An entry that failed only because
@@ -329,8 +415,9 @@ def finalize(data: dict, sector: str, projectile: str, result: ElmSectorResult,
              default_norm_err: float = munge.DEFAULT_SYSTEMATIC_NORM_ERR,
              min_points: int = spec.ELM_MIN_NUM_PTS, corpus: str = "elm", min_distinct_angles: int = 0) -> None:
     """Munge and serialize every measurement of one sector of an ELM-family corpus (spec.ELM_CORPORA). A measurement
-    whose EXFOR flags mark separate runs (``flags``) becomes one record per run (``split_runs``), once it has passed
-    the minimum-angle rules (``min_points`` points, ``min_distinct_angles`` distinct angles) as a whole."""
+    whose EXFOR flags mark separate runs (``flags``) becomes one record per run (``split_runs``) once it has passed the
+    minimum-angle rules (``min_points`` points, ``min_distinct_angles`` distinct angles) as a whole; each run must pass
+    them too. An entry's energies above its energy cap are left out first (``cap_entry``)."""
     if corpus not in spec.ELM_CORPORA:
         raise ValueError(f"{corpus!r} is not an ELM-family corpus")
     for target, multi in data.items():
@@ -344,15 +431,15 @@ def finalize(data: dict, sector: str, projectile: str, result: ElmSectorResult,
             for entry_id, entry in entries.entries.items():
                 citation = entry.meta.citation() if entry.meta is not None else ""
                 merge_pointer_sets(entry, result)
+                cap_entry(entry, entry_id, target, projectile, result)
                 for parent in list(entry.measurements):
                     entry.measurements.remove(parent)
                     entry.measurements += split_runs(parent, result, min_points, min_distinct_angles)
                 for measurement in list(entry.measurements):
                     proj = spec.PROJECTILES[projectile]
-                    run = getattr(measurement, "run", None)
                     # ELM stores charged-projectile elastic data as a ratio to Rutherford, as the other corpora here
                     why = (decisions.drop_reason(str(measurement.subentry), corpus)
-                           or munge.convert(measurement, target, proj, min_points=0 if run else min_points,
+                           or munge.convert(measurement, target, proj, min_points=min_points,
                                             channel=channel_kwargs(sector, target, measurement),
                                             ratio=sector == "elastic_diff_xs" and proj[1] > 0,
                                             min_err=elm.MIN_STAT_ERR, default_norm_err=default_norm_err))
@@ -378,6 +465,21 @@ def finalize(data: dict, sector: str, projectile: str, result: ElmSectorResult,
                         result.bibtex[entry_id] = entry.bibtex()
                     except Exception:  # noqa: BLE001 - a missing citation is not fatal
                         result.bibtex[entry_id] = None
+
+
+def cap_entry(entry, entry_id: str, target, projectile: str, result: ElmSectorResult) -> None:
+    """The soft energy cap of an angular entry (``decisions.energy_cap``): an entry with most of its data sets at or
+    below ``decisions.E_CAP`` keeps them up to ``E_CAP_EXTENDED`` (the query's top), one with most above it keeps only
+    those at or below E_CAP. The data sets above the cap are left out."""
+    energies = [float(m.Einc) for m in entry.measurements]
+    if not energies:
+        return
+    cap = decisions.energy_cap(energies)
+    why = decisions.energy_cap_reason(cap) + f" (EXFOR entry {entry_id}: {len(energies)} data sets)"
+    for m in [m for m in entry.measurements if float(m.Einc) > cap]:
+        result.dropped.append(f"{m.subentry} at {float(m.Einc):g} MeV: {why}")
+        result.exclude(m, why, target=target, projectile=projectile, register="decisions.E_CAP", key=entry_id)
+        entry.measurements.remove(m)
 
 
 def split_runs(m, result: ElmSectorResult, min_points: int = spec.ELM_MIN_NUM_PTS,

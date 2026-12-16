@@ -327,6 +327,7 @@ READER_ONLY_DROPS: dict[tuple[str, float], str] = {
     ("F1013003", 4.402): "O_16 p elastic_diff_xs: 23 of 23 points carry only the EXFOR reader (digitisation) error",
     ("F1013003", 4.54): "O_16 p elastic_diff_xs: 23 of 23 points carry only the EXFOR reader (digitisation) error",
     ("F1019002", 6.03): "Mg_24 p elastic_diff_xs: 29 of 29 points carry only the EXFOR reader (digitisation) error",
+    ("F1019003", 6.03): "Mg_24 p elastic_diff_xs: 30 of 30 points carry only the EXFOR reader (digitisation) error",
     ("F1090007", 1.365): "C_12 p elastic_diff_xs: 32 of 32 points carry only the EXFOR reader (digitisation) error",
     ("F1090007", 1.548): "C_12 p elastic_diff_xs: 32 of 32 points carry only the EXFOR reader (digitisation) error",
     ("F1090007", 1.734): "C_12 p elastic_diff_xs: 32 of 32 points carry only the EXFOR reader (digitisation) error",
@@ -340,9 +341,6 @@ READER_ONLY_DROPS: dict[tuple[str, float], str] = {
     ("O0062002", 135.0): "O_16 p elastic_diff_xs: 27 of 33 points carry only the EXFOR reader (digitisation) error",
     ("O0079002", 20.0): "C_12 p elastic_diff_xs: 21 of 21 points carry only the EXFOR reader (digitisation) error",
     ("O0211002", 61.4): "C_12 p elastic_diff_xs: 33 of 38 points carry only the EXFOR reader (digitisation) error",
-    ("O0226015", 4.613): "C_12 p elastic_diff_xs: 29 of 29 points carry only the EXFOR reader (digitisation) error",
-    ("O0226016", 5.574): "C_12 p elastic_diff_xs: 13 of 13 points carry only the EXFOR reader (digitisation) error",
-    ("O0226017", 4.964): "C_12 p elastic_diff_xs: 24 of 24 points carry only the EXFOR reader (digitisation) error",
     ("O0254008", 17.8): "C_12 p elastic_diff_xs: 21 of 21 points carry only the EXFOR reader (digitisation) error",
     ("O0384022", 14.1): "Ar_40 p elastic_diff_xs: 27 of 27 points carry only the EXFOR reader (digitisation) error",
     ("O0384023", 16.9): "Ar_40 p elastic_diff_xs: 25 of 25 points carry only the EXFOR reader (digitisation) error",
@@ -590,8 +588,7 @@ def apply_manual_drops(records, result) -> list:
             why, reg, key = MANUAL_RECORD_DROPS[rec_key], "MANUAL_RECORD_DROPS", str(rec_key)
         elif vkey in VALUE_KEYED_DROPS:
             why, reg, key = VALUE_KEYED_DROPS[vkey], "VALUE_KEYED_DROPS", str(vkey)
-        elif "energy" in r.payload and "run" not in r.payload \
-                and len(set(np.round(r.payload["data"]["x"], 2))) < MIN_DISTINCT_ANGLES:
+        elif "energy" in r.payload and len(set(np.round(r.payload["data"]["x"], 2))) < MIN_DISTINCT_ANGLES:
             why, reg, key = (f"only {len(set(np.round(r.payload['data']['x'], 2)))} distinct angles (fewer than "
                              f"{MIN_DISTINCT_ANGLES})"), "", ""
         elif _reader_key(r) is not None:

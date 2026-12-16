@@ -22,6 +22,7 @@ import numpy as np
 import periodictable
 
 from . import snapshot as _snapshot
+from .serialize import record_files
 
 #: top-level record keys mapped to Measurement fields; every other top-level key goes to ``extra``
 _MAPPED = {"type", "energy", "energy_err", "energy_units", "EXFORAccessionNumber", "source", "x_units", "y_units", "data",
@@ -150,7 +151,7 @@ def load(root: str | os.PathLike, corpus: str, sector: str, *, targets=None,
         raise FileNotFoundError(f"{directory}: no such sector (have: {', '.join(sectors(root, corpus)) or 'none'})")
     wanted = None if targets is None else {tuple(t) for t in targets}
     out = []
-    for path in sorted(directory.glob("*.json")):
+    for path in record_files(directory.glob("*.json")):
         file_target = parse_target(path.stem)
         if wanted is not None and file_target not in wanted:
             continue

@@ -907,20 +907,22 @@ def _evaluate_errors(s: IntegralSet, parts: list[str]) -> None:
             norm = float(np.sqrt(np.sum(np.square(consts))))
             src = "author: EXFOR constant column(s) " + ", ".join(
                 lab for lab, _, _ in s.columns if s.roles.get(lab) in ("norm", "norm_component"))
+    sigma_tot = s.sector in ("neutron_total", D.HOLDOUT_SECTOR)
+    default = D.DEFAULT_NORM
+    default_src = f"default {100 * default:g} % (none stated)"
     if norm is None:
-        norm, src = D.DEFAULT_NORM, f"default {100 * D.DEFAULT_NORM:g} % (none stated)"
-    s.norm_components = [(norm_group(s), norm, "the set's normalisation")]
-    if s.subentry in D.NORM_COMPONENTS:  # Kyle 12-10: separate, correlatable contributions (Pruitt water samples)
-        s.norm_components = list(D.NORM_COMPONENTS[s.subentry])
-        norm = float(np.sqrt(sum(f * f for _, f, _ in s.norm_components)))
-        src = "components: " + "; ".join(f"{g} {100 * f:g} % ({w})" for g, f, w in s.norm_components)
+        norm, src = default, default_src
     if s.subentry in D.COMPOSITION_NORM:  # assumed enrichment (Kyle 12-10): a scale-type composition systematic
         frac, why = D.COMPOSITION_NORM[s.subentry]
         norm, src = float(np.hypot(norm, frac)), f"{src} (+) {100 * frac:g} % composition: {why}"
-        s.norm_components = [(norm_group(s), float(np.hypot(s.norm_components[0][1], frac)), src)]
+    own = "the sample's normalisation" if sigma_tot else "the set's normalisation"
+    s.norm_components = [(norm_group(s), norm, own)] + list(D.NORM_COMPONENTS.get(s.subentry, []))
+    if len(s.norm_components) > 1:  # separate, correlatable contributions (Pruitt water samples, Horen's offset)
+        norm = float(np.sqrt(sum(c[1] ** 2 for c in s.norm_components)))
+        src = f"{own} {src}; " + "; ".join(f"{g} {100 * f:g} % ({w})" for g, f, w in s.norm_components[1:])
     # F9: only the bare default is the convert-stage default; with a composition term (or components) it is a
     # curation choice (stage curate)
-    bare_default = src == f"default {100 * D.DEFAULT_NORM:g} % (none stated)"
+    bare_default = src == default_src
     s.apply(Norm(to=norm, before=0.0, default=bare_default, reason=src))
     if s.subentry in D.NORM_IN_POINT_ERROR:
         before = s.y_err.copy()
@@ -935,18 +937,14 @@ def _evaluate_errors(s: IntegralSet, parts: list[str]) -> None:
     if s.subentry in D.ADDED_ERRORS:  # review bug 9
         frac, why = D.ADDED_ERRORS[s.subentry]
         s.apply(ErrorAdd(idx=list(range(s.n)), frac=frac, before=s.y_err.tolist(), stage="curate", reason=why))
-    if s.entry in D.ENERGY_SYSTEMATIC:  # Pruitt above 100 MeV (12-10): energy-dependent, correlated within the set
-        e0, e1, f1, why = D.ENERGY_SYSTEMATIC[s.entry]
-        frac = f1 * np.clip((s.x - e0) / (e1 - e0), 0.0, None)
-        if np.any(frac > 0):  # review C: a shape component only, not in y_err
-            if s.entry in D.DRIFT_GROUP:  # Kyle 12-10 (E): one mode shared by the LANSCE analog family
-                grp = D.DRIFT_GROUP[s.entry]
-            else:
-                grp = D.RUN_CONFIGURATION.get(s.subentry, {}).get("group", f"{s.entry}/config_not_stated")
-                grp += "/high_energy_drift"
-            s.norm_components.append((grp, f1, why, {
-                "kind": "shape", "form": "linear above E0", "E0_MeV": e0, "E1_MeV": e1, "fraction_at_E1": f1,
-                "zero_mean": True}))
+    if sigma_tot and np.any(s.x > D.DRIFT_E0):  # the high-energy drift mode of the set's detector setup
+        grp, setup = drift_group(s)
+        s.norm_components.append((grp, D.DRIFT_PRIOR_SCALE, (
+            f"high-energy drift of the detector setup ({setup}), one coefficient per setup, linear in E above "
+            f"{D.DRIFT_E0:g} MeV: {D.DRIFT_SOURCE}"), {
+            "kind": "shape", "form": "linear above E0", "mode": "high_energy_drift", "setup": setup,
+            "E0_MeV": D.DRIFT_E0, "E_ref_MeV": D.DRIFT_E_REF, "zero_mean": True,
+            "prior": {"amplitude": "half_normal", "scale": D.DRIFT_PRIOR_SCALE}}))
     if s.subentry in D.LOW_E_SET_SYSTEMATIC and np.any(s.x < D.LOW_E_SET_SYSTEMATIC[s.subentry][0]):  # (H)
         emax, f, why = D.LOW_E_SET_SYSTEMATIC[s.subentry]
         s.norm_components.append((f"{s.subentry}/low_energy", f, why, {
@@ -1210,7 +1208,7 @@ def _composition(s: IntegralSet) -> dict:
 # ---------------------------------------------------------------------------
 
 _NUM = r"(\d+(?:\.\d*)?|\.\d+)"
-_THICK_N = re.compile(_NUM + r"\s*(?:\+-?\s*[\d.]+\s*)?(?:atoms?|nuclei|nucleii|at\.?)\s*/\s*(?:b\b|barn)", re.I)
+_THICK_N = re.compile(_NUM + r"\s*(?:\+-?\s*[\d.]+\s*)?\)?\s*(?:atoms?|nuclei|nucleii|at\.?)\s*/\s*(?:b\b|barn)", re.I)
 _THICK_AND = re.compile(_NUM + r"\s+AND\s+" + _NUM + r"\s*(?:atoms?|nuclei|nucleii|at\.?)\s*/\s*(?:b\b|barn)", re.I)
 _THICK_INV = re.compile(_NUM + r"\s*(?:\+-?\s*[\d.]+\s*)?b(?:arns?)?\s*/\s*(atoms?|at\b|molecules?)", re.I)
 _THICK_CM2 = re.compile(_NUM + r"\s*[x*]\s*10\s*\*\*\s*\(?(\d+)\)?\s*(?:atoms?|nuclei|nucleii)\s*/\s*"
@@ -1239,39 +1237,98 @@ def sample_thickness(text: str) -> dict:
             + (" (several samples: the largest)" if len(vals) > 1 else "")}
 
 
-def _shielding_s(E: np.ndarray) -> np.ndarray:
+def _class_s(cls: str, Z: int) -> tuple[float, ...]:
+    return D.SELF_SHIELDING_ELEMENT_S.get(Z) if cls == "A" and Z in D.SELF_SHIELDING_ELEMENT_S else \
+        D.SELF_SHIELDING_CLASS_S[cls]
+
+
+def shielding_classes(target: tuple[int, int]) -> list[tuple[str, float, tuple[float, ...], str]]:
+    """[(class, atom fraction, s steps, source)] of a sigma_tot target (``decisions`` section F): an isotope its
+    class; a natural element its own class where one is named, else the abundance mixture of its isotopes' classes."""
+    A, Z = int(target[0]), int(target[1])
+    if Z not in D.SELF_SHIELDING_ELEMENT_CLASS:
+        raise KeyError(f"no self-shielding class for Z = {Z} (decisions.SELF_SHIELDING_ELEMENT_CLASS)")
+
+    def of(a: int) -> tuple[str, str]:
+        return D.SELF_SHIELDING_ISOTOPE_CLASS.get((a, Z)) or D.SELF_SHIELDING_ELEMENT_CLASS[Z]
+
+    if A:
+        cls, why = of(A)
+        return [(cls, 1.0, _class_s(cls, Z), why)]
+    if Z in D.SELF_SHIELDING_NATURAL_CLASS or not any(z == Z for _, z in D.SELF_SHIELDING_ISOTOPE_CLASS):
+        cls, why = D.SELF_SHIELDING_NATURAL_CLASS.get(Z) or D.SELF_SHIELDING_ELEMENT_CLASS[Z]
+        return [(cls, 1.0, _class_s(cls, Z), why)]
+    mix: dict[str, list] = {}
+    for a, _, f in C.natural_abundances(Z):
+        cls, why = of(a)
+        m = mix.setdefault(cls, [0.0, []])
+        m[0] += f
+        m[1].append(f"{a}: {why}")
+    return [(cls, f, _class_s(cls, Z), "natural abundance mixture; " + "; ".join(w))
+            for cls, (f, w) in sorted(mix.items())]
+
+
+def _step_s(E: np.ndarray, steps: tuple[float, ...]) -> np.ndarray:
     out = np.zeros_like(E, dtype=float)
     lo = 0.0
-    for emax, sv in D.SELF_SHIELDING_S:
-        out[(E >= lo) & (E < emax)] = sv
-        lo = emax
+    for hi, sv in zip(D.SELF_SHIELDING_EDGES, steps):
+        out[(E >= lo) & (E < hi)] = sv
+        lo = hi
     return out
 
 
-def self_shielding(x, y, thickness: dict, e_max: float) -> dict | None:
-    """The shape component of the resonance-region self-shielding (decisions section F), or None above it."""
+def self_shielding(x, y, thickness: dict, target: tuple[int, int], subentry: str) -> list[dict]:
+    """The resonance-region self-shielding components of a sigma_tot record (``decisions`` section F): per class of
+    the target, one mode shared by every record of the class (group ``self_shielding/class_<k>``, profile
+    w tau(E) s_k(E); class A signed: prior mean and 1 sigma both half of it), and, where the thickness is not stated,
+    a per-set tau mode (``<subentry>/self_shielding_tau``) that widens the record's term by
+    ``SELF_SHIELDING_TAU_WIDEN``. tau(E) = n sigma(E), sigma the median of the data in factor-1.25 bins below the last
+    s(E) step; tau = ln 2 where n is not stated. [] where s is 0 at every energy of the data."""
     x, y = np.asarray(x, float), np.asarray(y, float)
-    m = (x < min(e_max, D.SELF_SHIELDING_S[-1][0])) & np.isfinite(y)
+    m = (x < D.SELF_SHIELDING_EDGES[-1]) & np.isfinite(y)
     if not m.any():
-        return None
+        return []
     edges = log_bins(max(x[m].min(), 1e-6), x[m].max() * (1 + 1e-9), 1.25)
-    E, frac = [], []
+    E, tau = [], []
     n = thickness.get("atoms_per_b")
     for lo, hi in zip(edges[:-1], edges[1:]):
         k = m & (x >= lo) & (x < hi)
-        if not k.any():
+        if k.any():
+            E.append(float(np.sqrt(lo * hi)))
+            tau.append(n * float(np.median(y[k])) if n else D.SELF_SHIELDING_DEFAULT_TAU)
+    E_, tau_ = np.array(E), np.array(tau)
+    out, total = [], np.zeros(E_.size)
+    for cls, w, steps, why in shielding_classes(target):
+        full = w * tau_ * _step_s(E_, steps)
+        if not np.any(full > 0):
             continue
-        e = float(np.sqrt(lo * hi))
-        tau = n * float(np.median(y[k])) if n else D.SELF_SHIELDING_DEFAULT_TAU
-        E.append(e)
-        frac.append(float(min(D.SELF_SHIELDING_CAP, tau * _shielding_s(np.array([e]))[0])))
-    if not frac or max(frac) <= 0:
-        return None
-    return {"fraction": max(frac), "kind": "shape", "form": "tabulated", "E_MeV": E, "fraction_profile": frac,
-            "zero_mean": True, "thickness_atoms_per_b": n,
-            "tau_assumed": None if n else D.SELF_SHIELDING_DEFAULT_TAU,
-            "sign": "transmission data are biased low by the shielding; carried as a zero-mean 1-sigma mode of this size",
-            "source": D.SELF_SHIELDING_SOURCE}
+        signed = cls in D.SELF_SHIELDING_SIGNED
+        sd = np.minimum(D.SELF_SHIELDING_CAP, full / 2 if signed else full)
+        total += sd
+        c = {"group": f"self_shielding/class_{cls}", "fraction": float(sd.max()), "kind": "shape", "form": "tabulated",
+             "mode": "self_shielding_class", "class": cls, "class_weight": round(float(w), 6),
+             "s_steps": list(steps), "s_edges_MeV": list(D.SELF_SHIELDING_EDGES), "E_MeV": E,
+             "fraction_profile": [float(v) for v in sd], "zero_mean": not signed,
+             "thickness_atoms_per_b": n, "tau_assumed": None if n else D.SELF_SHIELDING_DEFAULT_TAU,
+             "reason": (f"resonance-region self-shielding, class {cls} ({why}): tau(E) s(E), one coefficient shared by "
+                        f"every sigma_tot record of class {cls}" + ("" if n else "; thickness not stated: tau = ln 2")
+                        + ("; signed: the data lie below the unshielded cross section, prior mean +tau s / 2, "
+                           "1 sigma tau s / 2" if signed else "; zero-mean, 1 sigma tau s")),
+             "source": D.SELF_SHIELDING_SOURCE}
+        if signed:
+            c["prior_mean_profile"] = [float(v) for v in sd]
+        out.append(c)
+    if out and not n:
+        widen = float(np.sqrt(D.SELF_SHIELDING_TAU_WIDEN ** 2 - 1.0))
+        prof = np.minimum(D.SELF_SHIELDING_CAP, widen * total)
+        out.append({"group": f"{subentry}/self_shielding_tau", "fraction": float(prof.max()), "kind": "shape",
+                    "form": "tabulated", "mode": "self_shielding_tau", "E_MeV": E,
+                    "fraction_profile": [float(v) for v in prof], "zero_mean": True,
+                    "reason": (f"thickness not stated (tau = ln 2 assumed): the self-shielding term widened by "
+                               f"{D.SELF_SHIELDING_TAU_WIDEN:g}, sqrt({D.SELF_SHIELDING_TAU_WIDEN:g}^2 - 1) = "
+                               f"{widen:.3g} times the class term, a mode of this set alone"),
+                    "source": D.SELF_SHIELDING_SOURCE})
+    return out
 
 
 def assign_composition(result: IntegralResult) -> None:
@@ -1317,12 +1374,33 @@ def equivalent_proton_energy(e_per_nucleon: np.ndarray, A: int, Z: int) -> np.nd
     return M_PROTON * A * np.asarray(e_per_nucleon, dtype=float) / M
 
 
+def thickness(s: IntegralSet) -> dict:
+    """The sample's stated areal density (``decisions.THICKNESS_OVERRIDE``, else the EXFOR SAMPLE text)."""
+    return dict(D.THICKNESS_OVERRIDE[s.subentry]) if s.subentry in D.THICKNESS_OVERRIDE else sample_thickness(s.sample)
+
+
 def norm_group(s: IntegralSet) -> str:
-    if s.entry in D.NORM_GROUP_BY_SUBENTRY:
-        return s.subentry
-    if s.entry in D.NORM_GROUP_BY_TARGET:
-        return f"{s.entry}/{_label(s.nucleus)}"
-    return s.entry
+    """sigma_tot: the physical sample (``decisions.SAMPLE_GROUP_RULE``): the subentry, or ``<entry>/sample/<target>/<n>``
+    for the subentries of one entry and target with the same single stated areal density n (atoms/b); the
+    other sectors: the entry."""
+    if s.sector not in ("neutron_total", D.HOLDOUT_SECTOR):
+        return s.entry
+    th = thickness(s)
+    if th.get("atoms_per_b") and len(th.get("all_atoms_per_b") or []) == 1:
+        return f"{s.entry}/sample/{_label(s.nucleus)}/{th['atoms_per_b']:.4g}"
+    return s.subentry
+
+
+def drift_group(s: IntegralSet) -> tuple[str, str]:
+    """(group, setup) of the set's high-energy drift mode: Pruitt's run configuration, an entry's stated setup
+    (``decisions.DRIFT_SETUP``), else the entry (one setup per experiment)."""
+    if s.entry == "14661":
+        rc = D.RUN_CONFIGURATION.get(s.subentry)
+        return (f"{rc['group']}/drift", rc["source"]) if rc else (
+            "14661/config_not_stated/drift", "Pruitt et al. 2020, run configuration not stated (C and Pb samples)")
+    if s.entry in D.DRIFT_SETUP:
+        return D.DRIFT_SETUP[s.entry]
+    return f"{s.entry}/drift", f"EXFOR entry {s.entry}, one setup"
 
 
 def log_bins(lo: float, hi: float, factor: float = 2.0) -> np.ndarray:
@@ -1356,12 +1434,13 @@ def to_records(result: IntegralResult) -> None:
 
 def _window(s: IntegralSet, result: IntegralResult) -> str | None:
     units = "MeV/u" if s.kinematics == "inverse" else "MeV"
-    keep = s.x <= D.E_MAX
+    cap = D.energy_cap(s.x)
+    keep = s.x <= cap
     if not keep.any():
-        return f"no point at or below {D.E_MAX:g} MeV{'/u' if s.kinematics == 'inverse' else ''}"
+        return f"no point at or below {cap:g} {units}"
     if not keep.all():
-        s.cut(keep, Window(hi=D.E_MAX, removed=np.flatnonzero(~keep).tolist(), units=units,
-                           reason=f"the curated energy range (up to {D.E_MAX:g} MeV)"))
+        s.cut(keep, Window(hi=cap, removed=np.flatnonzero(~keep).tolist(), units=units,
+                           reason=D.energy_cap_reason(cap, units)))
     if s.subentry in D.POINT_ENERGY_MAX:
         emax, why = D.POINT_ENERGY_MAX[s.subentry]
         k = s.x <= emax
@@ -1491,17 +1570,16 @@ def _record(s: IntegralSet) -> serialize.Record:
         if sector == "neutron_total":
             payload["regions"]["smooth_min_MeV"] = D.SMOOTH_MIN_DEFAULT[corpus]
     if sector in ("neutron_total", D.HOLDOUT_SECTOR):  # Kyle 12-10 (F): thickness metadata and self-shielding
-        th = dict(D.THICKNESS_OVERRIDE[s.subentry]) if s.subentry in D.THICKNESS_OVERRIDE else sample_thickness(s.sample)
+        th = thickness(s)
         payload["sample_thickness"] = th
-        smooth = (payload.get("regions") or {}).get("smooth_min_MeV", 3.0)
         ss_corr = D.AUTHOR_SELF_SHIELDING_CORRECTED.get(s.entry)
         if ss_corr:
             payload["self_shielding_corrected_by_authors"] = ss_corr
-        ss = self_shielding(s.x, s.y, th, smooth) if not ss_corr else None
-        if ss is not None:
-            payload["normalization_components"].append({"group": f"{s.subentry}/self_shielding", "reason": (
-                "resonance-region self-shielding: tau(E) s(E)" + ("" if th["atoms_per_b"] else
-                                                                   " (thickness not stated: tau = ln 2 assumed)")), **ss})
+        else:
+            payload["normalization_components"] += self_shielding(s.x, s.y, th, s.file_target, s.subentry)
+    if s.subentry in D.IMPLAUSIBLE_POINT_ERRORS:  # reported per-point errors flagged, values kept
+        emax, why = D.IMPLAUSIBLE_POINT_ERRORS[s.subentry]
+        payload["implausible_point_errors"] = {"e_range_MeV": [None, emax], "reason": why}
     if s.natural_target:
         payload["natural_target"] = True
     payload["corpus"], ood = D.route(out_of_domain, corpus)  # Kyle 12-10: out-of-domain data in elm_test (switch)
@@ -1574,10 +1652,10 @@ def _eval_status(payload: dict, spec_: dict) -> dict:
 
 
 def _resonance_span(p: dict) -> tuple[float, float] | None:
-    """The record's default-use energy span inside the resonance region (below the last self-shielding step)."""
+    """The record's default-use energy span inside the resonance region (below THIN_PREFERRED_MAX_MEV)."""
     x = np.asarray(p["data"]["x"], float)
     lo_u, hi_u = (p.get("selection", {}).get("default_use_e_range_MeV") or [None, None])
-    m = x < D.SELF_SHIELDING_S[-1][0]
+    m = x < D.THIN_PREFERRED_MAX_MEV
     if lo_u is not None:
         m &= x >= lo_u
     if hi_u is not None:
@@ -1607,7 +1685,7 @@ def _thicker_samples(records) -> dict[str, str]:
             continue
         groups.setdefault((p["EXFORAccessionNumber"][:5], tuple(r.target)), []).append((n, span, p))
     out = {}
-    s1 = float(_shielding_s(np.array([1.0]))[0])
+    s1 = D.THIN_PREFERRED_S_1MEV
     for (entry, t), rows in groups.items():
         for n, (a, b), p in rows:
             thinner = []
@@ -1666,7 +1744,7 @@ def unique_coverage(records, rec, lost: np.ndarray) -> list[list[float]]:
 
 def _apply_thin_preferred(records, log: list[str]) -> None:
     thick = _thicker_samples(records)
-    emax = D.SELF_SHIELDING_S[-1][0]
+    emax = D.THIN_PREFERRED_MAX_MEV
     for r in records:
         p = r.payload
         sub = p["EXFORAccessionNumber"]
@@ -1800,6 +1878,141 @@ def apply_selection(records) -> list[str]:
     return log
 
 
+def apply_keep_lists(result: IntegralResult) -> None:
+    """sigma_tot sets of a target with a hand-picked keep list (``decisions.SIGMA_TOT_KEEP``) that are not on it are
+    dropped, with the list's reason. After ``assign_composition`` (the record's target)."""
+    keep = []
+    for s in result.sets:
+        t = tuple(s.file_target or s.nucleus)
+        rule = D.SIGMA_TOT_KEEP.get(t) if s.sector == "neutron_total" else None
+        if rule is None or s.subentry in rule[0]:
+            keep.append(s)
+            continue
+        why = f"hand-picked keep list: {rule[1]}"
+        result.excluded.append(f"{s.key} ({_label(t)}): {why}")
+        result.exclude(s, why, register="decisions.SIGMA_TOT_KEEP", key=_label(t))
+    result.sets = keep
+
+
+def drop_sparse_sets(result: IntegralResult) -> None:
+    """A sigma_tot record with fewer than ``decisions.SPARSE_MIN_POINTS`` points is dropped where denser used records
+    of the same target (at least SPARSE_MIN_POINTS used points) have a point within a factor SPARSE_COVER_RATIO of
+    each of its used energies; the reason names them. A record with no used point, or with an energy no denser set
+    covers, is kept. After ``apply_selection``."""
+    def key(r):
+        return r.payload["corpus"], r.payload["sector"], tuple(r.target)
+
+    dense: dict = {}
+    for r in result.records:
+        if r.payload["sector"] == "neutron_total" and _used_x(r.payload).size >= D.SPARSE_MIN_POINTS:
+            dense.setdefault(key(r), []).append(r)
+    keep = []
+    for r in result.records:
+        p = r.payload
+        x = _used_x(p)
+        if p["sector"] != "neutron_total" or len(p["data"]["x"]) >= D.SPARSE_MIN_POINTS or not x.size:
+            keep.append(r)
+            continue
+        cover = []
+        for e in x:
+            by = [q.payload["EXFORAccessionNumber"] for q in dense.get(key(r), [])
+                  if np.any(np.abs(np.log(_used_x(q.payload) / e)) <= np.log(D.SPARSE_COVER_RATIO))]
+            if not by:
+                break
+            cover += [b for b in by if b not in cover]
+        else:
+            n = len(p["data"]["x"])
+            names = ", ".join(cover[:4]) + (f" and {len(cover) - 4} more" if len(cover) > 4 else "")
+            why = (f"sparse sigma_tot set ({n} point{'s' if n > 1 else ''}, "
+                   f"{', '.join(f'{v:.4g}' for v in sorted(set(x)))} MeV): fewer than {D.SPARSE_MIN_POINTS} points, "
+                   f"and denser {p['target']} sets ({D.SPARSE_MIN_POINTS} or more points) have points within a factor "
+                   f"{D.SPARSE_COVER_RATIO:g} in energy of each of its energies: {names}")
+            k = p["EXFORAccessionNumber"] + (f"#{p['pointer']}" if p.get("pointer") else "")
+            result.dropped.append(f"{k} ({p['target']}): {why}")
+            if result.ledger:
+                exclusions.exclude_payload(p["corpus"], result.ledger_sector, p, why,
+                                           register="decisions.SPARSE_MIN_POINTS", key=k)
+            continue
+        keep.append(r)
+    result.records = keep
+
+
+def _record_key(p: dict) -> str:
+    return (p["EXFORAccessionNumber"] + (f"#{p['pointer']}" if p.get("pointer") else "")
+            + (f" run {p['run']}" if p.get("run") else "") + f" ({p['target']})")
+
+
+def systematic_modes(records, corpus: str) -> dict:
+    """The correlated-systematic modes of a corpus's sigma_tot records (``data/<corpus>/neutron_total/
+    systematic_modes.json``): each mode's definition, prior, group key, evidence, and the records of each group. The
+    records carry their components (``normalization_components``); this file states what the modes are."""
+    groups: dict[str, dict[str, list[str]]] = {}
+    setups: dict[str, str] = {}
+    for r in records:
+        p = r.payload
+        for c in p.get("normalization_components") or []:
+            mode = c.get("mode") or ("normalisation" if c.get("kind") == "scale" else "shape")
+            groups.setdefault(mode, {}).setdefault(c["group"], []).append(_record_key(p))
+            if mode == "high_energy_drift":
+                setups[c["group"]] = c.get("setup", "")
+    drift = {
+        "form": "linear above E0",
+        "definition": (f"y_true = y (1 + c_g b(E)), b(E) = (E - E0) / (E_ref - E0) for E > E0, 0 below; b(E_ref) = 1; "
+                       "one coefficient c_g per group, shared by every record of the group"),
+        "E0_MeV": D.DRIFT_E0, "E_ref_MeV": D.DRIFT_E_REF,
+        "prior": {"coefficients": "c_g ~ N(0, a^2), independent between groups; marginalised analytically by the "
+                                  "calibration",
+                  "amplitude": {"distribution": "half_normal", "scale": D.DRIFT_PRIOR_SCALE},
+                  "derivation": ("least squares of sqrt(2) a b(E) on the overlap table's midpoints at the bin "
+                                 "centres: two independent coefficients differ by sqrt(2) a b(E) (rms)"),
+                  "overlap_table": [{"E_MeV": [lo, hi], "deficit": [a, b]} for lo, hi, a, b in D.DRIFT_OVERLAP]},
+        "group_key": ("detector setup / run configuration: <entry>/drift, Pruitt 2020 <14661/run configuration>/drift"
+                      "; every sigma_tot record with a point above E0"),
+        "evidence": D.DRIFT_SOURCE,
+        "groups": {g: {"setup": setups.get(g, ""), "records": sorted(v)}
+                   for g, v in sorted(groups.get("high_energy_drift", {}).items())},
+    }
+    classes = {
+        "form": "tabulated",
+        "definition": ("y_true = y (1 + c_k u(E)), u(E) the record's fraction_profile = w tau(E) s_k(E) (class A: half "
+                       "of it), tau(E) = n sigma(E) (n the stated areal density, else tau = ln 2), w the atom fraction "
+                       "of the class in the sample; one coefficient c_k per class, shared by every record of it"),
+        "s_edges_MeV": list(D.SELF_SHIELDING_EDGES), "class_s": D.SELF_SHIELDING_CLASS_S,
+        "element_s": {str(z): v for z, v in D.SELF_SHIELDING_ELEMENT_S.items()},
+        "prior": {"A": "c_A ~ N(1, 1): the data are biased low; prior mean +tau s / 2 (prior_mean_profile), 1 sigma "
+                       "tau s / 2", "B": "c_B ~ N(0, 1)", "C": "c_C ~ N(0, 1)"},
+        "group_key": "self_shielding/class_<k>",
+        "cap": D.SELF_SHIELDING_CAP,
+        "evidence": D.SELF_SHIELDING_SOURCE,
+        "groups": {g: {"records": sorted(v)} for g, v in sorted(groups.get("self_shielding_class", {}).items())},
+    }
+    tau = {
+        "form": "tabulated",
+        "definition": (f"y_true = y (1 + c u(E)), u(E) = sqrt({D.SELF_SHIELDING_TAU_WIDEN:g}^2 - 1) times the record's "
+                       "class terms: the record's self-shielding term widened by "
+                       f"{D.SELF_SHIELDING_TAU_WIDEN:g} where its thickness is not stated (tau = ln 2 assumed)"),
+        "prior": "c ~ N(0, 1), one per record",
+        "group_key": "<subentry>/self_shielding_tau",
+        "records": sorted(k for v in groups.get("self_shielding_tau", {}).values() for k in v),
+    }
+    return {"corpus": corpus, "sector": "neutron_total",
+            "convention": ("each mode m multiplies the data: y_true = y (1 + sum_m c_m u_m(E)); a scale mode has u = "
+                           "its fraction, a shape mode its profile; zero-mean modes unless a prior mean is stated"),
+            "modes": {"normalisation": {"definition": "one scale term per physical sample: " + D.SAMPLE_GROUP_RULE,
+                                        "default_fraction": D.DEFAULT_NORM},
+                      "high_energy_drift": drift, "self_shielding_class": classes, "self_shielding_tau": tau}}
+
+
+def write_systematic_modes(records, corpus: str, data_dir: Path | None = None) -> Path:
+    """``data/<corpus>/neutron_total/systematic_modes.json`` (after ``serialize.write_sector``, which clears the
+    directory)."""
+    import json
+
+    out = Path(data_dir or spec.DATA_DIR) / corpus / "neutron_total" / serialize.MODES_FILE
+    out.write_text(json.dumps(systematic_modes(records, corpus), indent=1) + "\n")
+    return out
+
+
 def _window_use_from(win: dict) -> float | None:
     """The firm edge of a ``regions.windows`` integral band that starts at the floor (``Windows.use_from``: where
     its band ``int_check`` starts, else its top), or None."""
@@ -1859,12 +2072,13 @@ def curate_holdout(table=None) -> IntegralResult:
     keep = []
     refs = {}
     for s in result.sets:
-        m = (s.x >= D.HOLDOUT_E_MIN) & (s.x <= D.E_MAX)
+        m = (s.x >= D.HOLDOUT_E_MIN) & (s.x <= D.energy_cap(s.x))
         if s.subentry in D.HOLDOUT_REFERENCE.values():
             refs[tuple(s.file_target)] = {"EXFORAccessionNumber": s.subentry,
                                           "data": {"x": s.x[m].tolist(), "y": s.y[m].tolist()}}
     for s in result.sets:
-        m = (s.x >= D.HOLDOUT_E_MIN) & (s.x <= D.E_MAX)
+        hi = D.energy_cap(s.x)
+        m = (s.x >= D.HOLDOUT_E_MIN) & (s.x <= hi)
         t = tuple(s.file_target)
         t = D.HOLDOUT_NATURAL_OWN_FILE.get(t, t)  # the reference of a natural element: its dominant isotope's
         if s.subentry in D.HOLDOUT_EXCLUDED:
@@ -1875,7 +2089,7 @@ def curate_holdout(table=None) -> IntegralResult:
             s.notes.append(f"reference set (Lisowski et al. 2024); {D.HOLDOUT_E_MIN_REASON}")
         else:
             if m.sum() < D.HOLDOUT_MIN_POINTS:
-                why = (f"{int(m.sum())} point(s) in {D.HOLDOUT_E_MIN:g}-{D.E_MAX:g} MeV, fewer than "
+                why = (f"{int(m.sum())} point(s) in {D.HOLDOUT_E_MIN:g}-{hi:g} MeV, fewer than "
                        f"{D.HOLDOUT_MIN_POINTS} (not dense)")
                 result.dropped.append(f"{s.key} ({_label(t)}): {why}")
                 result.exclude(s, why)
@@ -1898,8 +2112,8 @@ def curate_holdout(table=None) -> IntegralResult:
                            f"{ratio.size} common energies (+-2 % windows, overlap only)")
             result.repaired.append(f"{s.key} ({_label(t)}): taken, median ratio to the reference {med:.4f} "
                                    f"({ratio.size} energies)")
-        s.cut(m, Window(lo=D.HOLDOUT_E_MIN, hi=D.E_MAX, removed=np.flatnonzero(~m).tolist(),
-                        reason=D.HOLDOUT_E_MIN_REASON))
+        s.cut(m, Window(lo=D.HOLDOUT_E_MIN, hi=hi, removed=np.flatnonzero(~m).tolist(),
+                        reason=D.HOLDOUT_E_MIN_REASON + ("; " + D.energy_cap_reason(hi) if (s.x > hi).any() else "")))
         keep.append(s)
     result.sets = keep
     to_records(result)
@@ -1986,8 +2200,10 @@ def curate_sector(sector: str, targets=None, table=None) -> IntegralResult:
     split_runs(result)
     average_pointers(result)
     assign_composition(result)
+    apply_keep_lists(result)
     to_records(result)
     result.flagged += apply_selection(result.records)
+    drop_sparse_sets(result)
     return result
 
 

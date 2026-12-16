@@ -5,6 +5,7 @@ from collections import Counter
 import numpy as np
 
 from nn_corpora import chain, elm_evaluation, decisions, elm_light, spec
+from nn_corpora.serialize import record_files
 
 LIGHT = spec.DATA_DIR / "elm_light"
 SYMBOL = {6: "C", 8: "O", 10: "Ne", 12: "Mg", 14: "Si", 16: "S", 18: "Ar"}
@@ -16,7 +17,7 @@ INVERSE = "proton_reaction_inverse"
 
 
 def _records(direct=False):
-    for path in sorted(LIGHT.glob("*/*.json")):
+    for path in record_files(LIGHT.glob("*/*.json")):
         if path.parent.name == INVERSE or path.parent.name.endswith("_direct") != direct:
             continue
         for rec in json.loads(path.read_text()):

@@ -57,6 +57,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "src"))
 from nn_corpora import exclusions, serialize, spec  # noqa: E402
 from nn_corpora.chain import AddModel, apply_to_payload  # noqa: E402
+from nn_corpora.serialize import record_files  # noqa: E402
 
 #: the TALYS checkout (git submodule); NN_TALYS_DIR points at a built one elsewhere, e.g. another worktree's
 TALYS = Path(os.environ.get("NN_TALYS_DIR", REPO_ROOT / "external" / "talys"))
@@ -184,7 +185,7 @@ def energy_tag(E: float) -> str:
 def systems(corpus: str, sector: str, targets=None) -> dict:
     """{(projectile, target file stem): sorted energies} for the angular records of a corpus sector."""
     out = {}
-    for path in sorted((spec.DATA_DIR / corpus / sector).glob("*.json")):
+    for path in record_files((spec.DATA_DIR / corpus / sector).glob("*.json")):
         if targets and path.stem not in targets:
             continue
         for rec in json.loads(path.read_text()):
@@ -358,7 +359,7 @@ def apply(args) -> None:
     for stale in dst.glob("*.json"):
         stale.unlink()
     n_rec = 0
-    for path in sorted(src.glob("*.json")):
+    for path in record_files(src.glob("*.json")):
         out = []
         for rec in json.loads(path.read_text()):
             proj = PROJ[rec["projectile"]][0]
@@ -386,13 +387,21 @@ def apply(args) -> None:
                     note = (f"reaction (OM) = measured nonelastic: every point above {CE_ZERO_ABOVE_MEV:g} MeV, "
                             "compound elastic set to 0 (CE / sigma_R <= 1.3e-5 there in every TALYS run)")
             else:
-                table = load_angular(base / "angular.csv")
+                table = load_angular(base / "angular.csv") if (base / "angular.csv").exists() else {}
                 ratio = str(rec.get("y_units", "")).lower() in ("no-dim", "", "arb-units") and rec["projectile"] == "proton"
-                ce, model = talys_at(table, float(rec["energy"]), np.asarray(d["x"], float), ratio)
-                if not ratio:
-                    ce, model = ce / 1000.0, model / 1000.0  # mb/sr -> b/sr
+                E = float(rec["energy"])
                 sign = -1.0
                 note = "direct (shape) elastic = measured - TALYS compound elastic"
+                top = max(table, default=CE_ZERO_ABOVE_MEV)
+                if round(E, 3) not in table and E > max(CE_ZERO_ABOVE_MEV, top):  # above the TALYS run
+                    ce, model = np.zeros(len(d["x"])), np.full(len(d["x"]), np.nan)
+                    note = (f"direct (shape) elastic = measured: compound elastic set to 0 above {top:g} MeV, the top "
+                            f"of the TALYS runs (CE / sigma_R <= 1.3e-5 above {CE_ZERO_ABOVE_MEV:g} MeV in every TALYS "
+                            "run)")
+                else:
+                    ce, model = talys_at(table, E, np.asarray(d["x"], float), ratio)
+                    if not ratio:
+                        ce, model = ce / 1000.0, model / 1000.0  # mb/sr -> b/sr
             meta = base / "meta.json"
             if meta.exists():
                 model_name = model_text(json.loads(meta.read_text()))
@@ -433,7 +442,7 @@ def copy(args) -> None:
     note = (f"copied unchanged from {args.corpus}: no compound-elastic correction (sigma_tot already contains "
             "compound elastic; analysing powers as in ELM)")
     n_rec = 0
-    for path in sorted(src.glob("*.json")):
+    for path in record_files(src.glob("*.json")):
         out = []
         for rec in json.loads(path.read_text()):
             rec["corpus"] = args.out_corpus

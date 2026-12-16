@@ -124,7 +124,8 @@ def exclude_measurement(corpus: str, sector: str, m, reason: str, *, target=None
 
 def payload_identity(p: dict) -> dict:
     sub = str(p.get("EXFORAccessionNumber", ""))
-    return {"subentry": sub, "entry": sub[:5], "run": p.get("run"), "target": p.get("target"),
+    return {"subentry": sub, "entry": sub[:5], "pointer": p.get("pointer"), "run": p.get("run"),
+            "target": p.get("target"),
             "projectile": p.get("projectile"),
             "type": p.get("type"), "energy": p.get("energy"), "ex_energy": p.get("ex_energy")}
 

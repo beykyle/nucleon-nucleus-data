@@ -79,6 +79,18 @@ def _step(theta, below, above):
     return lambda th, y, ay, tgt: np.where(th < theta, below, above) * np.abs(y)
 
 
+def _with_angle(rel, dtheta):
+    """A relative error (+) an angle uncertainty dtheta (deg) carried through the distribution, |dy/dtheta| dtheta
+    (central differences in angle)."""
+    def f(th, y, ay, tgt):
+        o = np.argsort(th)
+        slope = np.zeros_like(y, dtype=float)
+        if th.size > 1:
+            slope[o] = np.gradient(y[o], th[o])
+        return np.hypot(rel * np.abs(y), np.abs(slope) * dtheta)
+    return f
+
+
 def _by_element(table, ay_rule):
     def f(th, y, is_ay, tgt):
         if is_ay:
@@ -114,6 +126,9 @@ PER_PAPER = {
               "small angles, up to 15 % (read as below 45 deg c.m.); absolute 10 %"),
     "O1104": (_split(_rel(0.02), lambda th, y, ay, tgt: np.maximum(0.02 * np.abs(y), 0.01)),
               "Petit et al., JPG 20 (1994) 1955: minimal error of 2 % assumed for cross section and analysing power"),
+    "O0226": (_with_angle(0.005, 0.1), "Reich, Phillips & Russell, PR 104 (1956) 143, EXFOR O0226001 ERR-ANALYS and "
+              "COMMON: ERR-1 geometry 0.5 % (+) ERR-3 angle 0.1 deg; ERR-2 current integration 3 %, ERR-4 detector "
+              "efficiency 2 % and ERR-5 gas purity 1 % are the normalisation"),
 }
 
 #: entry -> the EXFOR column holding the authors' per-point errors, read as absolute in the data's units whatever its
@@ -214,6 +229,8 @@ NORM = {
     "C0826002": (0.10, "Alarcon et al., PRC 31, 697 (1985): normalised to an optical-model value calculated at "
                  "15 deg (EXFOR MONITOR ... CALC), no absolute uncertainty given: 10 %"),
     "D0049035": (0.25, "Carlson et al., NPA 249 (1975) 29, p.36: absolute cross sections +-25 % for 208Pb"),
+    "O0226": (float(np.sqrt(0.03 ** 2 + 0.02 ** 2 + 0.01 ** 2)), "Reich, Phillips & Russell, PR 104 (1956) 143, EXFOR "
+              "O0226001: ERR-2 current integration 3 % (+) ERR-4 detector efficiency 2 % (+) ERR-5 gas purity 1 %"),
 }
 # angle-integrated (energy-distribution) records: neutron total and proton reaction cross sections
 _FINLAY = "Finlay et al., PRC 47, 237 (1993), ERR-ANALYS: normalization uncertainty is "

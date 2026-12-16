@@ -59,7 +59,7 @@ def curate_elastic(sector: str):
         plan = (("neutron", ("Ay",), {}), ("proton", ("Ay",), {"Ay": "EXCLUDED_AY"}))
     for proj, quantities, exclusions in plan:
         data = elm_curate.query_elastic(spec.PROJECTILES[proj], quantities, QUERY_TARGETS,
-                                        spec.ELM_LIGHT_ELASTIC_EINC_RANGE, spec.ELM_MIN_NUM_PTS)
+                                        spec.ELM_LIGHT_ELASTIC_EINC_RANGE, spec.ELM_MIN_NUM_PTS, split_quantities=True)
         elm_curate.repair_failed_parses(data, quantities, result)
         elm_light.repair_by_supplement_rule(data, quantities, result)
         result.read_sets(data, proj)
@@ -69,6 +69,7 @@ def curate_elastic(sector: str):
         finalize_with_natural(data, sector, proj, result)
         result.data.update({t: m for t, m in data.items() if t[0] != 0})
     result.records = elm_light.apply_manual_drops(result.records, result)
+    elm_curate.drop_duplicate_records(result)  # after the drops: a set gives way only to a twin that is written
     return result
 
 
@@ -88,6 +89,7 @@ def curate_pn():
     result.data = dict(pn)
     result.records = elm_light.drop_pn_not_ias(result.records, result)
     result.records = elm_light.apply_manual_drops(result.records, result)
+    elm_curate.drop_duplicate_records(result)
     return result
 
 

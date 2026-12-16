@@ -1040,3 +1040,14 @@ def replay_columns(payload: dict) -> tuple[Points, dict] | None:
             q = step.apply(q)
         out[label] = q.y_err
     return chain.run(), out
+
+
+def implausible_error_mask(payload: dict, x=None) -> np.ndarray:
+    """Points whose reported errors the record flags as implausible (``implausible_point_errors``: lo <= x < hi, None
+    open); all False otherwise. Such points take the per-point floor and stay out of reported-error statistics."""
+    x = np.asarray(payload["data"]["x"] if x is None else x, dtype=float)
+    flag = payload.get("implausible_point_errors")
+    if not flag:
+        return np.zeros(x.shape, bool)
+    lo, hi = flag["e_range_MeV"]
+    return (x >= (-np.inf if lo is None else lo)) & (x < (np.inf if hi is None else hi))

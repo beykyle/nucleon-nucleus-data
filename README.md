@@ -11,7 +11,7 @@ every data set left out is recorded with its reason, so the data document themse
 | `test` | data post-dating the KD and CH89 analyses, from EXFOR |
 | `kduq_evaluated`, `chuq_evaluated`, `test_evaluated` | the same records with the authors' uncertainties (from the EXFOR entry and the publication) |
 | `kduq_evaluated_direct` | `kduq_evaluated` with the compound elastic subtracted (TALYS) |
-| `elm` | the data of the ELM calibrations ([Beyer et al., arXiv:2603.28599](https://arxiv.org/abs/2603.28599)): elastic (0-200 MeV), analysing powers, (p,n) to the IAS, σ_tot and σ_R on near-spherical targets (Z ≥ 20), with compound-elastic-subtracted `_direct` sectors |
+| `elm` | the data of the ELM calibrations ([Beyer et al., arXiv:2603.28599](https://arxiv.org/abs/2603.28599)): elastic (0-300 MeV, to 500 MeV within an experiment mostly below 300 MeV), analysing powers, (p,n) to the IAS, σ_tot and σ_R on near-spherical targets (Z ≥ 20), with compound-elastic-subtracted `_direct` sectors |
 | `elm_light` | the same curation on light even-even targets (12C to 40Ar; natural targets as their dominant isotope) |
 | `elm_test` | out of the model's domain: deformed targets and inverse kinematics, curated the same way |
 | `sm3` | the data sets of Danielewicz, Singh & Lee, NPA 958 (2017) 147 |

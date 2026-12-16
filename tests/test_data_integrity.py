@@ -15,6 +15,7 @@ import pytest
 from exfor_tools.distribution import AngularDistribution, EnergyDistribution
 
 from nn_corpora import chain, report, serialize, spec
+from nn_corpora.serialize import record_files
 
 DATA_DIR = spec.DATA_DIR
 
@@ -25,7 +26,7 @@ ANGULAR_TYPES = {"ECS", "ECS_Rutherford", "APower"}
 
 
 def corpus_files() -> list[Path]:
-    return sorted(DATA_DIR.glob("*/*/*.json"))
+    return record_files(DATA_DIR.glob("*/*/*.json"))
 
 
 def load(path: Path) -> list[dict]:

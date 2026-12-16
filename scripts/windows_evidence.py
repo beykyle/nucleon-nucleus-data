@@ -53,6 +53,7 @@ import warnings
 from pathlib import Path
 
 import numpy as np
+from nn_corpora.serialize import record_files
 
 ROOT = Path(__file__).resolve().parents[1]
 TABLE = ROOT / "spec" / "windows.csv"
@@ -103,7 +104,7 @@ def systems(data: Path = DATA) -> list[tuple[str, str, str]]:
     element's)."""
     out = set()
     for corpus in CORPORA:
-        for f in sorted((data / corpus).glob("*/*.json")):
+        for f in record_files((data / corpus).glob("*/*.json")):
             if f.name in ("excluded.json", "manifest.json"):
                 continue
             for rec in _load(f):
@@ -385,7 +386,7 @@ def ce_fraction(corpus: str, stem: str, projectile: str) -> dict:
     sector = DATA / corpus / "elastic_diff_xs_direct"
     if stem.endswith("_0"):
         recs = _load(sector / f"{stem}.json") + [
-            r for f in sorted(sector.glob(f"{stem.split('_')[0]}_*.json")) if f.stem != stem
+            r for f in record_files(sector.glob(f"{stem.split('_')[0]}_*.json")) if f.stem != stem
             for r in _load(f) if r.get("natural_target")]
     else:
         recs = [r for r in _load(sector / f"{stem}.json") if not r.get("natural_target")]

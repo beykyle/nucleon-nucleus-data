@@ -24,7 +24,7 @@ evaluated corpora only.
 
 Entries, in EXFOR order:
 [F1173](#f1173) · [O0079](#o0079) · [O0083](#o0083) · [O0091](#o0091) · [O0124](#o0124) · [O0157](#o0157) ·
-[O0169](#o0169) · [O0178](#o0178) · [O0211](#o0211) · [O0225](#o0225) · [O0239](#o0239) · [O0246](#o0246) ·
+[O0169](#o0169) · [O0178](#o0178) · [O0211](#o0211) · [O0225](#o0225) · [O0226](#o0226) · [O0239](#o0239) · [O0246](#o0246) ·
 [O0253](#o0253) · [O0254](#o0254) · [O0259](#o0259) · [O0272](#o0272) · [O0300](#o0300) · [O0328](#o0328) ·
 [O0370](#o0370) · [O0372](#o0372) · [O0382](#o0382) · [O0384](#o0384) · [O0387](#o0387) · [O0446](#o0446) ·
 [O0456](#o0456) · [O0458](#o0458) · [O0471](#o0471) · [O0545](#o0545) · [O0549](#o0549) · [O0552](#o0552) ·
@@ -311,7 +311,24 @@ is not independent of optical-model predictions.
 
 ---
 
-## O0239
+## O0226
+
+**C. W. Reich, G. C. Phillips, J. L. Russell, Phys. Rev. 104, 143 (1956)**; 12C(p,p) 4.6-5.6 MeV, methane gas target
+(O0226015-017, angular distributions digitised from Fig. 3; STATUS (CURVE)). EXFOR O0226001 ERR-ANALYS and COMMON:
+- ERR-1 "The uncertainty in the geometry", 0.5 %;
+- ERR-2 "The error in the current integration", 3 %;
+- ERR-3 "The angular uncertainty", 0.1 deg;
+- ERR-4 "The error in the detector efficiency", 2 %;
+- ERR-5 "The error in the gas purity", 1 %.
+The data subentries carry only ERR-DIG (the digitising error); the authors' sources are in the common subentry.
+
+**Applied:** σ 0.5 % ⊕ |dσ/dθ| × 0.1° ⊕ reader per point (ERR-1, ERR-3); normalisation 3 % ⊕ 2 % ⊕ 1 % = 3.7 %
+(ERR-2, ERR-4, ERR-5). Confidence medium (the per-point terms are the authors' geometry and angle uncertainties, not
+a statistical error).
+
+---
+
+## O0239)
 
 **J. C. Lombardi, R. N. Boyd, R. Arking, A. B. Robbins, Nucl. Phys. A188, 103 (1972)**; 40Ca and 48Ca, 14–16.3 MeV.
 

@@ -71,6 +71,17 @@ for _s in ("elastic_diff_xs", "proton_reaction"):
     EXPECTED_UNITS[f"{_s}_direct"] = EXPECTED_UNITS[_s]
 
 
+#: a sector directory's files that are not record lists: the correlated-systematic mode definitions of the sigma_tot
+#: sectors (``integral_curate.systematic_modes``)
+MODES_FILE = "systematic_modes.json"
+
+
+def record_files(paths) -> list:
+    """The record files among ``paths`` (a glob of a sector, corpus or data directory), sorted: every ``*.json`` but
+    ``MODES_FILE``."""
+    return sorted(p for p in paths if p.name != MODES_FILE)
+
+
 def target_filename(target: tuple[int, int]) -> str:
     """``(48, 20)`` -> ``"Ca_48"``, ``(0, 26)`` -> ``"Fe_0"`` for a natural target."""
     return get_exfor_particle_symbol(*target).replace("-", "_")

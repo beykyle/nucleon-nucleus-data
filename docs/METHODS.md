@@ -211,7 +211,8 @@ Op: `norm` (convert when it is the default; curate when it is the authors'). Cod
 Every record carries a correlated normalisation uncertainty, `data.systematic_normalization_error` (a fraction).
 Where the data set reports none, it is 5 % (`munge.DEFAULT_SYSTEMATIC_NORM_ERR`, `decisions.DEFAULT_NORM`): a `norm`
 step marked `default`, stage convert. The same 5 % is used by the ELM notebooks, and the KDUQ / CHUQ analyses
-likewise carry an uncertainty beyond the tabulated errors.
+likewise carry an uncertainty beyond the tabulated errors. For sigma_tot it is the default of each physical sample
+(Normalisation components and shape terms).
 
 Where the authors state their own, a `norm` step (stage curate) sets it, with the statement as the reason. Cross
 sections and analysing powers are treated apart: target thickness, beam integration and detector efficiency scale an
@@ -222,41 +223,78 @@ normalisation as free.
 
 For angle-integrated sets the normalisation is, in order: the authors' (`decisions.AUTHOR_NORM`), a number stated in
 the subentry's ERR-ANALYS ("normalization uncertainty is < 3 %", read automatically, `stated_norm`), EXFOR's constant
-columns in quadrature, else the 5 % default. A composition term is added in quadrature where the sample's enrichment
+columns in quadrature, else the default. A composition term is added in quadrature where the sample's enrichment
 is assumed (`decisions.COMPOSITION_NORM`; [evidence/composition.md](../evidence/composition.md)). Only the bare default
 is a convert step.
 
 ## Normalisation components and shape terms
 
-Not a step: record metadata. Code: `integral_curate._evaluate_errors`, `_record`; `decisions.NORM_COMPONENTS`,
-`ENERGY_SYSTEMATIC`, `LOW_E_SET_SYSTEMATIC`, `SELF_SHIELDING_S`.
+Not a step: record metadata. Code: `integral_curate._evaluate_errors`, `_record`, `self_shielding`,
+`systematic_modes`; `decisions.NORM_COMPONENTS`, `DRIFT_*`, `LOW_E_SET_SYSTEMATIC`, `SELF_SHIELDING_*`.
 
 Angle-integrated records list their correlated terms in `normalization_components`, one object per term: `group`
-(the mode it belongs to; records of one group share it), `fraction`, `reason`, and `kind`:
+(the mode it belongs to; records of one group share one coefficient), `fraction`, `reason`, and `kind`. Every term
+multiplies the data, y_true = y (1 + sum_m c_m u_m(E)), with u_m the term's fraction (`scale`) or profile (`shape`)
+and c_m ~ N(0, 1) unless the term states a prior mean.
 
-- `scale`: an overall normalisation. The default is one component per record, in the record's `norm_group`. A
-  record's normalisation can be split into separately correlated contributions (`NORM_COMPONENTS`), e.g. an entry-wide
-  term shared by every sample of one experiment and a term shared only by its water samples; then
-  `systematic_normalization_error` is their quadrature sum.
-- `shape`: a zero-mean, energy-dependent mode, never added to `y_err`. Forms:
-  - `linear above E0`: zero below E0, linear in E to `fraction_at_E1` at E1 (a high-energy drift between facilities,
-    one mode per run configuration or per facility family; `ENERGY_SYSTEMATIC`);
+- `scale`: an overall normalisation. For sigma_tot it is one term per physical sample (`norm_group`, below); a record's
+  normalisation can be split into separately correlated contributions (`NORM_COMPONENTS`: Pruitt's water samples,
+  Horen's offset); then `systematic_normalization_error` is their quadrature sum. There is no facility-wide scale
+  term.
+- `shape`: an energy-dependent mode, never added to `y_err`. Forms:
+  - `linear above E0`: the high-energy drift of a detector setup (below);
   - `step below E_max`: a set-specific systematic below E_max where two sets disagree there and the cause is not
     identified (`LOW_E_SET_SYSTEMATIC`);
-  - `tabulated`: resonance-region self-shielding of a transmission sample, `E_MeV` and `fraction_profile`.
+  - `tabulated`: resonance-region self-shielding, `E_MeV` and `fraction_profile` (below).
+
+The sigma_tot modes are defined once per corpus in `data/<corpus>/neutron_total/systematic_modes.json`: each mode's
+definition, E0 / E_ref, prior, group key, evidence, and the records of each group. A calibration marginalises the
+coefficients analytically; the records name their groups.
+
+**Sample normalisation.** `norm_group` of a sigma_tot record is its physical sample: `<entry>/sample/<target>/<n>`
+where the EXFOR SAMPLE text states one thickness n (atoms/b), so sets measured with the same sample share it, else
+the subentry. The angular and reaction records keep the entry ([Normalisation groups of angular
+records](#normalisation-groups-of-angular-records)).
+
+**High-energy drift.** Pruitt et al. (PRC 102, 034601, p. 6) compare their two LANSCE approaches: they "show slight
+deviation above 100 MeV (a relative difference of up to 5% at 300 MeV), suggesting a small systematic error at high
+energies in one or both approaches when the instantaneous neutron flux is highest". Their overlap table (natC, natO
+and natCa, DRIFT_OVERLAP) gives the deficit of one approach against the other in 50 MeV bins. One mode per detector
+setup or run configuration g, for every sigma_tot record with points above E0 = 50 MeV:
+
+  u(E) = c_g b(E),  b(E) = (E - 50) / (300 - 50) for E > 50 MeV, 0 below;  b(300 MeV) = 1;  c_g ~ N(0, a^2).
+
+Two setups' coefficients differ by sqrt(2) a b(E) (rms), so a is fitted by least squares to the overlap table's bin
+midpoints d = (2, 4.5, 7.5, 8.5) % at the bin centres b = (0.3, 0.5, 0.7, 0.9):
+a = sum(d b) / sum(b^2) / sqrt(2) = 0.1575 / 1.64 / sqrt(2) = 0.068. The amplitude has a half-normal prior of that
+scale (`DRIFT_PRIOR_SCALE`). Groups: Pruitt by run configuration (`RUN_CONFIGURATION`), Finlay (13569) and
+Abfalterer (13753) one each, every other entry its own (`integral_curate.drift_group`).
 
 **Self-shielding.** A transmission sample of optical depth tau = n sigma_bar (n atoms/b) measures
-sigma_eff = -ln<T>/n, below <sigma>, where sigma fluctuates within the resolution. The bias is delta(E) = tau(E) s(E),
-with s(E) the bias per unit optical depth taken as an envelope from a thin / thick sample pair of the same
-experiment (natNi, 0.2304 and 0.9211 atoms/b): s = 0.04 below 1.63 MeV, 0.024 to 3.26 MeV, 0 above. The
-5 %-of-E fluctuation does not predict s, because the shielding comes from structure inside the resolution. The sample
-thickness is parsed from the EXFOR SAMPLE text (`sample_thickness`); where it is not stated tau = ln 2 (about 50 %
-transmission) is assumed and noted. Each component is capped at 30 %. Records whose authors corrected for
-self-shielding carry `self_shielding_corrected_by_authors` and no such component.
+sigma_eff = -ln<T>/n, below <sigma>, where sigma fluctuates within the resolution. The bias is tau(E) s(E), with
+s(E) the bias per unit optical depth, a step function of E with steps at 1.63, 3.26 and 6.5 MeV per class of
+nucleus (`SELF_SHIELDING_CLASS_S`):
 
-`norm_group` names the normalisation mode a calibration should share between sets: the EXFOR entry (one experiment)
-by default, split by target where the authors renormalised targets separately (`decisions.NORM_GROUP_BY_TARGET`) and
-by subentry where subentries are different runs or samples (`NORM_GROUP_BY_SUBENTRY`).
+| class | below 1.63 MeV | 1.63-3.26 MeV | 3.26-6.5 MeV | nuclei |
+|---|---|---|---|---|
+| A | 0.04 (Ca 0.04) | 0.024 (Ca 0.04) | 0 (Ca 0.01) | near closed shells, few broad resonances: Ca, Ti, Cr, Fe, Ni, Zn, Pb, 88Sr, 90Zr, 92Mo, 138Ba |
+| B | 0.02 | 0.01 | 0 | intermediate: Sr, Zr, Mo, Sn, Ba (other isotopes and natural Zr, Mo) |
+| C | 0.01 | 0.005 | 0 | light or dense-level nuclei: C, O, Ne, Mg, Si, S, Ar, Co, Sm, Hf, Ta, Th, U |
+
+The class values come from thin / thick sample pairs of one experiment (RPI Ti; ORELA Ca, Fe, Ni) and Perey's
+self-shielding analysis (`SELF_SHIELDING_SOURCE`); the class of each element is `SELF_SHIELDING_ELEMENT_CLASS`,
+of an isotope that differs from its element's `SELF_SHIELDING_ISOTOPE_CLASS`. A natural sample takes the abundance
+mixture: one term per class present, weighted by the atom fraction. tau(E) uses the stated thickness
+(`sample_thickness`, `THICKNESS_OVERRIDE`) and the record's own cross section; where the thickness is not stated
+tau = ln 2 (about 50 % transmission). Each term is capped at 30 %.
+
+The modes: (i) one per class, `self_shielding/class_<k>`, shared by every sigma_tot record of the class, profile
+w tau(E) s_k(E); (ii) for a record whose thickness is not stated, a mode of its own,
+`<subentry>/self_shielding_tau`, of sqrt(1.6^2 - 1) times its class terms, so the two together widen its term by 1.6.
+Class A is signed: shielding only lowers the measured cross section, so its mode has a non-zero prior mean. Its
+`fraction_profile` and `prior_mean_profile` are both tau s / 2: y_true = y (1 + c u(E)) with c ~ N(1, 1), centre
++tau s / 2, 1 sigma tau s / 2. Classes B and C are zero-mean with 1 sigma tau s. Records whose authors corrected for
+self-shielding carry `self_shielding_corrected_by_authors` and no such term.
 
 ## Normalisation groups of angular records
 
@@ -310,8 +348,13 @@ A `drop` step removes points and records their indices; it has no inverse.
 angles (static corpora) or 5 (ELM family, `spec.ELM_MIN_NUM_PTS`) cannot constrain a potential. The count is made
 after the subentry is unrolled into one data set per energy, because a subentry that scans many energies at a few
 angles passes a row count of the whole subentry. This is the supplement's criterion for data that "included over 100
-scattering energies but only a few angles for each energy". The angle-integrated sectors have no minimum: a
-one-point set is kept.
+scattering energies but only a few angles for each energy". A data set split into runs (`flags`) must pass the rule
+as a whole and each run must pass it too; a run that does not is left out.
+
+**Sparse sigma_tot sets** (stage curate, `integral_curate.drop_sparse_sets`): a sigma_tot record with fewer than 10
+points (`decisions.SPARSE_MIN_POINTS`) is left out where denser records of the same target (10 or more used points)
+have a point within a factor 1.25 in energy of each of its used energies (`SPARSE_COVER_RATIO`); the reason names
+them. A sparse set at energies no dense set covers is kept. The other angle-integrated sectors have no minimum.
 
 A data set any of whose remaining points has an uncertainty <= 0 is excluded (stage convert): the supplement lists the
 cross-section error as a necessary feature. The ELM family also requires the uncertainty to be above a small floor per
@@ -344,14 +387,22 @@ Sets are left out at these stages:
   power; a polarisation cross section; angular data in inverse kinematics; no point left above the minimum ratio angle.
 - **curate:** the decision tables, each entry with its reason: no author source of uncertainty, duplicates of tabulated
   data, sets inconsistent with independent data, sets miscompiled in EXFOR (`decisions.DROP_FLAGGED`,
-  `DROP_DUPLICATES`, `DROP_INCONSISTENT`, `DROP_MISCOMPILED`, `EXFOR_ERRORS`; the compilation errors are reported in
+  `DROP_INCONSISTENT`, `DROP_MISCOMPILED`, `EXFOR_ERRORS`; the compilation errors are reported in
   [EXFOR_ERRORS_FOR_NRDC.md](EXFOR_ERRORS_FOR_NRDC.md)); data superseded per EXFOR STATUS `SPSDD` (ELM family only);
   preliminary data (`decisions.PRELIMINARY`, ELM family only): a set with EXFOR STATUS `PRELM`, or marked
   preliminary in its REFERENCE or STATUS text, is left out when the final data are in EXFOR ("preliminary data; the
   final data are in EXFOR <subentry>"), and by decision where they are not ("preliminary data; the final data are not
   in EXFOR"); a preliminary conference report cited beside the final reference the data come from is not one;
   per-corpus tables (`decisions.EXCLUDED`, `elm_light.MANUAL_DROPS`, ...); sets with every point outside the curated
-  energy window or below the integral window's write cut.
+  energy window or below the integral window's write cut; angular data sets above their entry's energy cap
+  ([Energy cap](#energy-cap)); sigma_tot sets of a target with a hand-picked keep list that are not on it
+  (`decisions.SIGMA_TOT_KEEP`: natural Pb); sparse sigma_tot sets that denser sets cover ([Sparse sets, blanks, A_y
+  bounds, downsampling](#sparse-sets-blanks-a_y-bounds-downsampling)); duplicate angular data sets of one entry at one
+  incident energy (`elm_curate.drop_duplicate_records`, ELM family): a digitised copy (a data set with EXFOR reader-error
+  columns: read off a figure), where the entry tabulates the same data with author errors and no reader column (either quantity, dσ/dΩ or
+  σ/σ_R; "digitised copy of the tabulated <subentry> ...; the table is used"), and an absolute cross section where
+  the entry also gives the ratio to Rutherford (the ratio is used). The queries keep both quantities apart so that
+  exfor_tools removes neither itself.
 - **evaluate:** the ELM evaluation (`elm_evaluation.EXCLUDED_SUBENTRIES`, `EXCLUDED_RECORDS`), e.g. neutron elastic
   sets in the isolated-resonance region of 208Pb that disagree with an energy-averaged model by factors of 1.5–2.7.
 
@@ -368,6 +419,13 @@ On cross sections of the ELM family (sectors `elastic_diff_xs`, `charge_exchange
 uncertainties of about 2 % are typical, and without a floor a few sets with sub-percent errors dominate any calibration
 that does not first learn a model error. Analysing powers are exempt: they cross zero, so a relative floor means
 nothing there.
+
+**Implausible reported errors.** Where a set's reported per-point errors are implausibly small over an energy range
+(`decisions.IMPLAUSIBLE_POINT_ERRORS`: Finlay 1993 13569004, 005, 012 and 018 below 50 MeV, where DATA-ERR is
+0.01-0.09 % of the value against a point-to-point scatter of about 0.6-1 %), the record keeps its values and errors and
+names the range and reason in `implausible_point_errors`; its points there take the floor, and the floor step's reason
+says so. The review's reported-error statistics (`review.consistency` `SetData.err_stats`: the error histograms,
+percentiles and fractions below the floor) leave these points out, and the sector report states it.
 
 The step stores the indices of the points it raised and their uncertainties before, so it is invertible:
 `chain.pre_floor_errors` gives the errors before it, and `elm_evaluation.revert` removes it. `sm3`, which copies ELM
@@ -507,6 +565,17 @@ What is written of the integral points:
 the same default-use ranges: only for the scratch build that refreshes the table (`scripts/windows_evidence.py`),
 never for committed data. Records carry the result in `regions` (docs: [RECORD_SCHEMA.md](RECORD_SCHEMA.md)): the
 system's windows with the one reason, `write_from_MeV`, and for σ_tot `smooth_min_MeV`.
+
+## Energy cap
+
+Op: `window` (angle-integrated sets), `exclude` (angular data sets). Code: `decisions.energy_cap`,
+`integral_curate._window`, `elm_curate.cap_entry`; `decisions.E_CAP`, `E_CAP_EXTENDED`.
+
+The ELM corpora reach 300 MeV (`E_CAP`), softly: a data set or entry with most of its data at or below 300 MeV keeps
+its points up to 500 MeV (`E_CAP_EXTENDED`), so one experiment's energy range is not cut in two; one with most of its
+data above 300 MeV keeps only those at or below it. Angle-integrated sets count their points; angular entries count
+their data sets (one per incident energy), and the angular queries reach 500 MeV (`spec.ELM_ELASTIC_EINC_RANGE`,
+`ELM_PN_EINC_RANGE`). The data sets of an angular entry above its cap are left out with the reason.
 
 ## Energy averages of sigma_tot
 

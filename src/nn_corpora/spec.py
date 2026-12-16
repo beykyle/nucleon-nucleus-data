@@ -238,8 +238,10 @@ ELM_CANDIDATE_TARGETS: tuple[tuple[int, int], ...] = (
     (148, 62), (206, 82), (208, 82),
 )
 
-ELM_ELASTIC_EINC_RANGE = (0.0, 200.0)  # from 0 MeV since 2026-10-14: compound elastic is subtracted (TALYS)
-ELM_PN_EINC_RANGE = (5.0, 200.0)
+#: the angular query ranges (MeV): from 0 MeV (compound elastic is subtracted with TALYS) to the extended energy cap;
+#: an entry with most of its energies above decisions.E_CAP keeps only those at or below it (elm_curate.finalize)
+ELM_ELASTIC_EINC_RANGE = (0.0, 500.0)
+ELM_PN_EINC_RANGE = (5.0, 500.0)
 ELM_MIN_NUM_PTS = 5
 
 # Excitation energy of the isobaric analog state, in MeV, for the (p,n) sector.

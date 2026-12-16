@@ -17,11 +17,12 @@ import json
 from collections import defaultdict
 
 from nn_corpora import report, serialize, spec
+from nn_corpora.serialize import record_files  # noqa: E402
 
 
 def sector_stats(corpus: str, sector: str) -> dict:
     directory = spec.DATA_DIR / corpus / sector
-    records = [r for p in sorted(directory.glob("*.json"))
+    records = [r for p in record_files(directory.glob("*.json"))
                for r in json.loads(p.read_text())]
 
     stats = {
@@ -79,7 +80,7 @@ def write_elm_test_readme() -> None:
 
     root = spec.DATA_DIR / D.TEST_CORPUS
     rows = []
-    for path in sorted(root.glob("*/*.json")):
+    for path in record_files(root.glob("*/*.json")):
         for r in json.loads(path.read_text()):
             rows.append((r["out_of_domain"], path.parent.name, r["target"], r["EXFORAccessionNumber"],
                          len(r["data"]["x"]), r["curation"]["status"]))

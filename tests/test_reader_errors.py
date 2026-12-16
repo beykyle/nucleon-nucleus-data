@@ -20,6 +20,7 @@ from nn_corpora import author_errors as ae
 from nn_corpora import chain
 from nn_corpora import decisions as D
 from nn_corpora.spec import DATA_DIR
+from nn_corpora.serialize import record_files
 
 #: corpora the corrections apply to, and the static ones they must never touch
 CORRECTED = sorted(ae.SCOPE)
@@ -42,7 +43,7 @@ ALLOWLIST = {
 
 
 def records(corpus):
-    for path in sorted((DATA_DIR / corpus).rglob("*.json")):
+    for path in record_files((DATA_DIR / corpus).rglob("*.json")):
         if path.name in ("manifest.json", "excluded.json"):
             continue
         for rec in json.loads(path.read_text()):
@@ -150,7 +151,7 @@ def test_analysing_powers_take_only_their_own_normalisation():
 
 
 def test_drop_reasons_only_in_scope():
-    for sub in D.DROP_FLAGGED | D.DROP_DUPLICATES:
+    for sub in D.DROP_FLAGGED:
         for corpus in CORRECTED:
             assert D.drop_reason(sub, corpus)
         for corpus in STATIC:

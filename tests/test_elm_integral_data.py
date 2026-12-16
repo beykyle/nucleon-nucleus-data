@@ -7,6 +7,7 @@ import pytest
 
 from nn_corpora import decisions as D
 from nn_corpora import annotate, exclusions, spec
+from nn_corpora.serialize import record_files
 
 INTEGRAL = ("neutron_total", "proton_reaction", "proton_reaction_inverse")
 
@@ -14,7 +15,7 @@ INTEGRAL = ("neutron_total", "proton_reaction", "proton_reaction_inverse")
 def records(sectors=INTEGRAL, corpora=spec.ELM_CORPORA):
     for c in corpora:
         for s in sectors:
-            for path in sorted((spec.DATA_DIR / c / s).glob("*.json")):
+            for path in record_files((spec.DATA_DIR / c / s).glob("*.json")):
                 for r in json.loads(path.read_text()):
                     yield path, r
 
@@ -377,7 +378,7 @@ def test_review_1210_rebuild_in_the_written_data():
     n = 0
     for c in ("elm_light",):
         for s in ("elastic_diff_xs", "elastic_diff_xs_direct"):
-            for path in sorted((spec.DATA_DIR / c / s).glob("*.json")):
+            for path in record_files((spec.DATA_DIR / c / s).glob("*.json")):
                 for r in json.loads(path.read_text()):
                     sub = r["EXFORAccessionNumber"]
                     if sub in elm_light.LAB_FRAME_EXCLUDED:

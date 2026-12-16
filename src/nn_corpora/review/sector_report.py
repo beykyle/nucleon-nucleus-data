@@ -89,7 +89,7 @@ def excess_by_bin(A: CS.Analysis) -> dict:
 def summary(A: CS.Analysis) -> dict:
     """The headline numbers (also written as JSON next to the page)."""
     F = A.fit
-    pts = [(sd, sd.used) for sd in A.sets]
+    pts = [(sd, sd.err_stats) for sd in A.sets]  # reported errors flagged implausible are left out
     e_rel = np.concatenate([sd.e[m] / sd.y[m] for sd, m in pts])
     raised = e_rel < FLOOR
     nused = sum(1 for sd, m in pts if m.any())
@@ -121,7 +121,9 @@ def summary(A: CS.Analysis) -> dict:
     lr = A.loo_range.get("nu")
     return dict(
         corpus=A.corpus, sector=A.sector, sets=len(A.sets), sets_with_used_points=nused,
-        sets_with_averages=len(with_avg), sets_in_fit=len(in_fit), points_used=int(e_rel.size),
+        sets_with_averages=len(with_avg), sets_in_fit=len(in_fit), points_used=int(sum(sd.used.sum() for sd in A.sets)),
+        points_error_flagged=int(sum((sd.used & ~sd.err_stats).sum() for sd in A.sets)),
+        sets_error_flagged=sorted({sd.label for sd in A.sets if (sd.used & ~sd.err_stats).any()}),
         points_of_sets_in_fit=pts_fit, groups_in_fit=int(F.groups.size), observations_in_fit=int(F.nobs),
         sig_nu=F.sig_nu, sig_nu_profile68=_ci_of(F, "nu", "profile68"), sig_nu_profile95=_ci_of(F, "nu", "profile95"),
         sig_nu_boot68=_ci_of(F, "nu", "boot68"), sig_nu_boot95=_ci_of(F, "nu", "boot95"),
@@ -270,10 +272,10 @@ def _panel_grid(n, ncol=4, w=4.2, h=3.2):
 
 def fig_point_errors(A: CS.Analysis):
     """Histograms of the used points' relative uncorrelated errors per factor-2 bin, by point and by set, per role."""
-    E = np.concatenate([sd.x[sd.used] for sd in A.sets])
-    rel = np.concatenate([sd.e[sd.used] / sd.y[sd.used] for sd in A.sets])
-    role = np.concatenate([np.full(sd.used.sum(), sd.role) for sd in A.sets])
-    wset = np.concatenate([np.full(sd.used.sum(), 1.0 / max(sd.used.sum(), 1)) for sd in A.sets])
+    E = np.concatenate([sd.x[sd.err_stats] for sd in A.sets])
+    rel = np.concatenate([sd.e[sd.err_stats] / sd.y[sd.err_stats] for sd in A.sets])
+    role = np.concatenate([np.full(sd.err_stats.sum(), sd.role) for sd in A.sets])
+    wset = np.concatenate([np.full(sd.err_stats.sum(), 1.0 / max(sd.err_stats.sum(), 1)) for sd in A.sets])
     bins = _bins_with(E)
     fig, axs = _panel_grid(len(bins))
     h = np.geomspace(1e-4, 1.0, 41)
@@ -1007,14 +1009,23 @@ def write(A: CS.Analysis, out: Path) -> Path:
              f"reported (<code>decisions.DEFAULT_NORM</code>). On an average of N_eff points the point floor becomes "
              f"{FLOOR:.0%}/√N_eff: median <b>{_pct(S['floor_on_averages_median'], 2)}</b> over this sector's averages. "
              f"The floor raises <b>{_pct(S['fraction_points_raised'])}</b> of the {S['points_used']} used points.</p>")
+    if S["points_error_flagged"]:
+        h.append(f"<p>Left out of every reported-error statistic on this page (histograms, percentiles, the fraction "
+                 f"below the floor): {S['points_error_flagged']} used points whose reported errors the records flag "
+                 f"as implausibly small (<code>implausible_point_errors</code>; they take the per-point floor), of "
+                 f"{esc(', '.join(S['sets_error_flagged']))}.</p>")
     rows = []
     for k, sd in enumerate(A.sets):
         u = sd.used
         if not u.any():
             continue
         av = A.avg[k]
-        rows.append([esc(sd.label), R.stem_plain(sd.target), sd.role, str(u.sum()),
-                     _pct(np.median(sd.e[u] / sd.y[u]), 2), _pct(np.mean(sd.e[u] / sd.y[u] < FLOOR), 0),
+        q = sd.err_stats
+        nq = int((u & ~q).sum())
+        rows.append([esc(sd.label) + (f" ({nq} points with implausible reported errors left out of the error "
+                                      "columns)" if nq else ""), R.stem_plain(sd.target), sd.role, str(u.sum()),
+                     _pct(np.median(sd.e[q] / sd.y[q]), 2) if q.any() else "–",
+                     _pct(np.mean(sd.e[q] / sd.y[q] < FLOOR), 0) if q.any() else "–",
                      str(av.E.size), f"{np.median(av.neff):.0f}" if av.E.size else "–",
                      _pct(np.median(av.s), 2) if av.E.size else "–"])
     h.append("<details><summary>per set: points, errors, averages</summary>"
