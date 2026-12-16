@@ -449,8 +449,7 @@ def transplant_uncertainties(data: dict, result: ElmSectorResult) -> None:
     m, err = into.measurements[0], source.measurements[0].statistical_err
     for other in source.measurements:
         result.exclude(other, f"the same data as {t['into']} at another normalisation: its uncertainties are taken "
-                       f"into {t['into']}, which is kept", target=t["target"], register="elm.UNCERTAINTY_TRANSPLANT",
-                       key=str(t["from"]))
+                       f"into {t['into']}, which is kept", target=t["target"], register="elm.UNCERTAINTY_TRANSPLANT")
     apply_to_measurement(m, ErrorSet(idx=list(range(m.rows)), values=err.tolist(), from_subentry=str(t["from"]),
                                      before=m.statistical_err.tolist(), reason=t["note"]))
     munge.note(m, t["note"])
