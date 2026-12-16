@@ -24,7 +24,7 @@ curate = [
     "exfor-tools>=1.4",
     "pandas>=2.0",
     "matplotlib>=3.7",
-    "x4i3>=1.2.6",  # PyPI 1.2.6 carries the multi-line row fix ([0:66]); Kyle 12-11: the fork is dropped
+    "x4i3>=1.2.6",  # resolved by uv from Kyle's fork (tool.uv.sources below); PyPI 1.2.6 for other installers
 ]
 # Review tooling (nn_corpora.review: items, HTML dossiers, trace, plots; KD03 overlays). KD03 is computed with jitr
 # alone (jitr v4, JAX core; not on PyPI); the core never imports it. One jitr pin for the review and dev extras:
@@ -51,9 +51,12 @@ dev = [
 
 [tool.uv.sources]
 exfor-tools = { path = "external/exfor_tools", editable = true }
-# x4i3: PyPI >= 1.2.6 (Kyle 12-11), which contains the multi-line row fix of Kyle's former fork c54a129
-# (exfor_section.py [0:66]; design section 10 X11). The EXFOR database is never the bundled one: X43I_DATAPATH points at
-# a scratch copy of the 2025-12-31 release with its own index.
+# x4i3: Kyle's fork, branch master (Kyle 12-16, replacing the 12-11 PyPI pin), so that x4i3 fixes the curation needs
+# land without waiting for an upstream release. The fork's master merges upstream afedynitch/x4i3 by merge commits;
+# at the pin its tree is the v1.2.6 release's. uv.lock records the commit; move it with
+# `uv lock --upgrade-package x4i3`. Installers that ignore tool.uv.sources get PyPI x4i3>=1.2.6. The EXFOR database
+# is never the bundled one: X43I_DATAPATH points at a scratch copy of the 2025-12-31 release with its own index.
+x4i3 = { git = "https://github.com/beykyle/x4i3", branch = "master" }
 
 [tool.hatch.metadata]
 allow-direct-references = true  # jitr at its git pin (the review and dev extras)
