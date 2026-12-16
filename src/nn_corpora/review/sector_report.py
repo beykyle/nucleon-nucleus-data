@@ -72,21 +72,18 @@ def _lname(A, g) -> str:
 # numbers
 # --------------------------------------------------------------------------------------------------------------------
 
-def scatter_by_bin(A: CS.Analysis) -> dict:
-    """Per factor-2 bin: the measured per-point excess scatter about the set's own local average (median and 75 %
-    over the used points of sets in the fit, ``consistency.point_scatter``) and the number of points."""
-    E, fl = [], []
-    for k, (idx, f) in A.scatter.items():
-        if not A.set_fit[k].in_fit:
-            continue
-        sd = A.sets[k]
-        u = sd.used[idx]
-        E.append(sd.x[idx][u])
-        fl.append(f[u])
-    E, fl = (np.concatenate(v) if v else np.array([]) for v in (E, fl))
-    b = CS.ebin(E)
-    return {int(bb): (float(np.median(fl[b == bb])), float(np.percentile(fl[b == bb], 75)), int((b == bb).sum()))
-            for bb in np.unique(b)}
+def excess_by_bin(A: CS.Analysis) -> dict:
+    """Per factor-2 bin (and -1: every point above ``consistency.E_SMOOTH``): quantiles over the sets of their
+    per-point excess scatter (``consistency.set_excess``; sets with ≥ 20 points in the bin): {bin: (median, 75 %, 90 %,
+    max, number of sets, label of the max)}."""
+    out = {}
+    for bb in sorted({e.bin for e in A.excess}):
+        es = [e for e in A.excess if e.bin == bb]
+        v = np.array([e.excess for e in es])
+        top = max(es, key=lambda e: e.excess)
+        out[int(bb)] = (float(np.median(v)), float(np.percentile(v, 75)), float(np.percentile(v, 90)), float(v.max()),
+                        int(v.size), A.sets[top.set].label)
+    return out
 
 
 def summary(A: CS.Analysis) -> dict:
@@ -100,7 +97,7 @@ def summary(A: CS.Analysis) -> dict:
     in_fit = [k for k in range(len(A.sets)) if A.set_fit[k].in_fit]
     pts_fit = int(sum(A.sets[k].used.sum() for k in in_fit))
     ne = A.obs.neff
-    sc = scatter_by_bin(A)
+    sc = excess_by_bin(A)
     bins = []
     for j, b in enumerate(F.bins):
         name = f"delta{b}"
@@ -109,12 +106,14 @@ def summary(A: CS.Analysis) -> dict:
         lr = A.loo_range.get(name)
         bins.append(dict(bin=CS.bin_label(b), n_obs=int(F.nobs_bin[j]), sig_delta=float(F.sig_delta[j]),
                          profile68=_ci_of(F, name, "profile68"), profile95=_ci_of(F, name, "profile95"),
-                         jack68=_ci_of(F, name, "jack68"), jack95=_ci_of(F, name, "jack95"),
+                         boot68=_ci_of(F, name, "boot68"), boot95=_ci_of(F, name, "boot95"),
+                         boot_median=_ci_of(F, name, "boot_med"),
+                         sig_delta_shape=_shape_delta(A, b), shape_profile68=_shape_ci(A, name),
                          loo=None if lr is None else [lr[0], lr[1], _lname(A, lr[2]), _lname(A, lr[3])],
                          median_neff=nef, floor_on_averages=FLOOR / np.sqrt(nef),
-                         point_scatter_median=sc.get(int(b), (np.nan,) * 3)[0],
-                         point_scatter_75=sc.get(int(b), (np.nan,) * 3)[1],
-                         point_scatter_n=sc.get(int(b), (0, 0, 0))[2]))
+                         excess_median=sc.get(int(b), (np.nan,) * 6)[0], excess_75=sc.get(int(b), (np.nan,) * 6)[1],
+                         excess_90=sc.get(int(b), (np.nan,) * 6)[2], excess_max=sc.get(int(b), (np.nan,) * 6)[3],
+                         excess_nsets=sc.get(int(b), (0,) * 6)[4], excess_max_set=sc.get(int(b), ("",) * 6)[5]))
     cnt = {w: sum(c.p[w] < CS.P_FLAG for c in A.cells) for w in CS.CELL_MODELS}
     cnt_drop = {w: sum(c.p[w] < CS.P_FLAG and w in c.drop for c in A.cells) for w in CS.CELL_MODELS}
     nz = len(A.cell_z)
@@ -125,14 +124,19 @@ def summary(A: CS.Analysis) -> dict:
         sets_with_averages=len(with_avg), sets_in_fit=len(in_fit), points_used=int(e_rel.size),
         points_of_sets_in_fit=pts_fit, groups_in_fit=int(F.groups.size), observations_in_fit=int(F.nobs),
         sig_nu=F.sig_nu, sig_nu_profile68=_ci_of(F, "nu", "profile68"), sig_nu_profile95=_ci_of(F, "nu", "profile95"),
-        sig_nu_jack68=_ci_of(F, "nu", "jack68"), sig_nu_jack95=_ci_of(F, "nu", "jack95"),
+        sig_nu_boot68=_ci_of(F, "nu", "boot68"), sig_nu_boot95=_ci_of(F, "nu", "boot95"),
+        sig_nu_boot_median=_ci_of(F, "nu", "boot_med"), boot_reps=_ci_of(F, "nu", "boot_n"),
+        boot_outliers_found=_boot_found(A),
         sig_nu_loo=None if lr is None else [lr[0], lr[1], _lname(A, lr[2]), _lname(A, lr[3])],
         sig_nu_all_groups=A.fit_all.sig_nu, sig_beta=F.sig_beta, sig_beta_profile68=_ci_of(F, "beta", "profile68"),
-        sig_beta_jack68=_ci_of(F, "beta", "jack68"),
+        sig_beta_boot68=_ci_of(F, "beta", "boot68"),
         sig_nu_per_target={A.targets[t]: [Ft.sig_nu, _ci_of(Ft, "nu", "profile68"), int(Ft.groups.size)]
                            for t, Ft in A.per_target.items()},
         sig_delta_noslope=dict(zip([CS.bin_label(b) for b in A.fit_noslope.bins], A.fit_noslope.sig_delta.tolist())),
-        bins=bins,
+        bins=bins, excess_above_5MeV=sc.get(-1), null=A.null,
+        shape=None if A.fit_shape is None else dict(
+            names=A.fit_shape.shape_names, coef=A.fit_shape.shape.tolist(),
+            err=np.sqrt(np.diag(A.fit_shape.shape_cov)).tolist(), E0=CS.SHAPE_E0),
         fraction_points_raised=float(raised.mean()) if e_rel.size else np.nan,
         floor_on_averages_median=float(np.median(FLOOR / np.sqrt(ne))) if ne.size else np.nan,
         cells=len(A.cells), cells_flagged=cnt, cells_flagged_unflagged_by_one_drop=cnt_drop,
@@ -153,12 +157,35 @@ def summary(A: CS.Analysis) -> dict:
         keep_summary=None if A.keep_analysis is None else keep_numbers(A.keep_analysis))
 
 
+def _shape_delta(A: CS.Analysis, b) -> float:
+    """σ_δ of bin b in the fit with the lab-family shapes (NaN without it)."""
+    Fs = A.fit_shape
+    if Fs is None or b not in Fs.bins:
+        return np.nan
+    return float(Fs.sig_delta[list(Fs.bins).index(b)])
+
+
+def _shape_ci(A: CS.Analysis, name):
+    return None if A.fit_shape is None else _ci_of(A.fit_shape, name, "profile68")
+
+
+def _boot_found(A: CS.Analysis):
+    """(fraction of bootstrap replicates that set apart every input outlier group, mean number of other groups set
+    apart per replicate)."""
+    b = A.boot or {}
+    if not b.get("flagged"):
+        return None
+    out = set(b["outliers"])
+    return (float(np.mean([out <= set(f) for f in b["flagged"]])),
+            float(np.mean([len(set(f) - out) for f in b["flagged"]])))
+
+
 def keep_numbers(K: CS.Analysis) -> dict:
     F = K.fit
     return dict(sets=len(K.sets), sets_in_fit=sum(s.in_fit for s in K.set_fit), sig_nu=F.sig_nu,
-                sig_nu_profile68=_ci_of(F, "nu", "profile68"), sig_nu_jack68=_ci_of(F, "nu", "jack68"),
+                sig_nu_profile68=_ci_of(F, "nu", "profile68"), sig_nu_boot68=_ci_of(F, "nu", "boot68"),
                 sig_beta=F.sig_beta,
-                bins={CS.bin_label(b): [float(s), _ci_of(F, f"delta{b}", "profile68"), _ci_of(F, f"delta{b}", "jack68"),
+                bins={CS.bin_label(b): [float(s), _ci_of(F, f"delta{b}", "profile68"), _ci_of(F, f"delta{b}", "boot68"),
                                         int(n)] for b, s, n in zip(F.bins, F.sig_delta, F.nobs_bin)},
                 cells=len(K.cells), cells_flagged={w: sum(c.p[w] < CS.P_FLAG for c in K.cells)
                                                    for w in CS.CELL_MODELS},
@@ -342,33 +369,43 @@ def fig_map(A: CS.Analysis):
 
 
 def fig_floors(A: CS.Analysis):
-    """σ_δ per bin with profile and jackknife intervals and leave-one-group-out ranges, σ_ν, the measured per-point
-    excess scatter, against the 2 % per-point floor and the 5 % default normalisation."""
+    """σ_δ per bin with profile and parametric-bootstrap intervals and leave-one-group-out ranges, σ_δ with the
+    lab-family shapes, σ_ν, the per-set excess scatter of the raw points (quantiles over sets), against the 2 %
+    per-point floor and the 5 % default normalisation."""
     import matplotlib.pyplot as plt
 
     F, S = A.fit, summary(A)
     Ec = np.array([np.sqrt(CS.EDGES[b] * CS.EDGES[b + 1]) for b in F.bins])
     fig, ax = plt.subplots(figsize=(12, 7), layout="constrained")
     for i, (e, b) in enumerate(zip(Ec, S["bins"])):
-        p, bt, lo = b["profile68"], b["jack68"], b["loo"]
+        p, bt, lo = b["profile68"], b["boot68"], b["loo"]
         lab = i == 0
         if p:
             ax.plot([e / 1.04] * 2, [max(p[0], 1.2e-4), min(p[1], 1)], color="C0", lw=4,
                     label="σ_δ 68 % profile-likelihood interval" if lab else None)
         if bt:
             ax.plot([e * 1.04] * 2, [max(bt[0], 1.2e-4), min(bt[1], 1)], color="C2", lw=4,
-                    label="σ_δ ± 1 SE, delete-one-group jackknife" if lab else None)
+                    label="σ_δ 16–84 % of a parametric bootstrap (robust selection redone)" if lab else None)
         if lo:
             ax.plot([e * 1.12] * 2, [max(lo[0], 1.2e-4), max(lo[1], 1.2e-4)], color="0.4", lw=1.5, marker="_", ms=8,
                     label="σ_δ range leaving one group out" if lab else None)
         ax.plot(e, max(b["sig_delta"], 1.2e-4), "o", color="C0", ms=7,
                 label="σ_δ: scatter of a set's I(E) averages beyond their errors (set level, at the averaging "
                       "resolution; not a per-point floor)" if lab else None)
-        if np.isfinite(b["point_scatter_median"]):
-            ax.plot(e, max(b["point_scatter_median"], 1.2e-4), "s", mfc="white", mec="C3", ms=8, mew=1.5,
-                    label="per-point excess scatter about the set's own local average (median; zero drawn at the bottom)" if lab else None)
-            ax.plot(e, max(b["point_scatter_75"], 1.2e-4), "^", mfc="white", mec="C3", ms=7, mew=1.2,
-                    label="per-point excess scatter (75th percentile)" if lab else None)
+        top = CS.EDGES[int(F.bins[i]) + 1] > CS.SHAPE_E0
+        if top and np.isfinite(b.get("sig_delta_shape", np.nan)):
+            first = not any(CS.EDGES[int(bb) + 1] > CS.SHAPE_E0 for bb in F.bins[:i])
+            ax.plot(e * 1.22, max(b["sig_delta_shape"], 1.2e-4), "D", mfc="white", mec="C0", ms=7, mew=1.5,
+                    label=f"σ_δ with one shape per lab family above {CS.SHAPE_E0:g} MeV" if first else None)
+        if np.isfinite(b["excess_median"]):
+            first = not any(np.isfinite(x["excess_median"]) for x in S["bins"][:i])
+            ax.plot(e, max(b["excess_median"], 1.2e-4), "s", mfc="white", mec="C3", ms=8, mew=1.5,
+                    label="per-point excess scatter of a set about its own local fit: median over sets "
+                          "(zero drawn at the bottom)" if first else None)
+            ax.plot(e, max(b["excess_90"], 1.2e-4), "^", mfc="white", mec="C3", ms=7, mew=1.2,
+                    label="per-point excess scatter: 90 % over sets" if first else None)
+            ax.plot(e, max(b["excess_max"], 1.2e-4), "v", color="C3", ms=6,
+                    label="per-point excess scatter: largest set" if first else None)
         ax.annotate(f"{b['n_obs']}", (e, 1.3e-4), ha="center", fontsize=7, color="0.4")
     p = S["sig_nu_profile68"]
     if p:
@@ -382,7 +419,7 @@ def fig_floors(A: CS.Analysis):
     ax.plot(Ec, fa, "k_", ms=18, mew=2, label="2 % per-point floor on a median average (2 % / √N_eff)")
     ax.set_xscale("log")
     ax.set_yscale("log")
-    ax.set_ylim(1e-4, 3)
+    ax.set_ylim(1e-4, 100)
     ax.set_xlabel("lab energy (MeV)")
     ax.set_ylabel("relative uncertainty")
     ax.set_title(f"{A.corpus} {QUANTITY[A.sector]}: data-driven scatter per factor-2 energy bin (grey numbers: "
@@ -693,7 +730,7 @@ def _table(head, rows, cls="") -> str:
 
 
 def _sigma_rows(F: CS.Fit, A: CS.Analysis | None, S: dict | None = None):
-    """Rows: parameter, value, 68 % profile, 68 % jackknife, 95 % profile, leave-one-group-out range."""
+    """Rows: parameter, value, 68 % profile, 68 % bootstrap (median), 95 % profile, leave-one-group-out range."""
     rows = []
     names = F.names()
     for i, (name, v) in enumerate(zip(names, F.values())):
@@ -706,11 +743,133 @@ def _sigma_rows(F: CS.Fit, A: CS.Analysis | None, S: dict | None = None):
         extra = []
         if S is not None and name.startswith("delta"):
             b = next(x for x in S["bins"] if x["bin"] == CS.bin_label(int(name[5:])))
-            extra = [_pct(b["point_scatter_median"], 2) + " / " + _pct(b["point_scatter_75"], 2)]
+            extra = [" / ".join(_pct(b[x], 2) for x in ("excess_median", "excess_90", "excess_max"))
+                     + (f" <span class=small>({b['excess_nsets']} sets)</span>" if b["excess_nsets"] else "")]
+        bm = _ci_of(F, name, "boot_med")
         rows.append([lab, f"<b>{_pct(v, 2)}</b>", _ci(_ci_of(F, name, "profile68"), 2),
-                     _ci(_ci_of(F, name, "jack68"), 2), _ci(_ci_of(F, name, "profile95"), 2),
+                     _ci(_ci_of(F, name, "boot68"), 2) + ("" if bm is None else f" ({_pct(bm, 2)})"),
+                     _ci(_ci_of(F, name, "profile95"), 2),
                      f"<span class=small>{lo}</span>"] + extra)
     return rows
+
+
+#: notes on single sets found in the review (curation unchanged; for the curator)
+_FINLAY = ("EXFOR 13569 (Finlay 1993, WNR): the per-point errors are the DATA-ERR column (barns; ERR-ANALYS: counting "
+           "statistics). For most of the entry's targets they match the data's own point-to-point scatter (rms "
+           "difference of neighbours / √2 over 50–250 MeV: Cu 0.53 % vs 0.40 % quoted, Nb 0.56 / 0.50, Sn 0.74 / 0.73, "
+           "Ta 0.53 / 0.48, Bi 0.55 / 0.56). Not for 208Pb (13569018): 0.017 % quoted below 20 MeV, 0.026 % at 20–50, "
+           "0.086 % at 50–250 MeV, against a scatter of 0.56, 0.57, 0.66 %, i.e. 8–35 times too small at every "
+           "energy; and not below 50 MeV for N (13569004: 0.025–0.031 % vs 1.0 % at 20–50 MeV), O (13569005: 0.025 % "
+           "vs 0.85 %) and 90Zr (13569012: 0.04–0.07 % vs 1.2–1.5 %), where the column is 15–30 times smaller "
+           "than above 50 MeV. The column looks wrong there (a units or compilation slip is a guess; not checked "
+           "against the paper). Curation unchanged; the 2 % floor covers it in the calibrations, but any analysis "
+           "with the pre-floor errors gives these sets far too much weight (their χ²/dof about their own local fit "
+           "is in the table above).")
+#: notes on single sets found in the review (curation unchanged; for the curator)
+CURATION_NOTES = {"13569018": _FINLAY, "13569005": _FINLAY, "13569004": _FINLAY, "13569012": _FINLAY}
+
+
+def _excess_sentence(A: CS.Analysis, S: dict) -> str:
+    e5 = S.get("excess_above_5MeV")
+    if not e5:
+        return ""
+    es = [e for e in A.excess if e.bin == -1]
+    n2 = sum(e.excess > FLOOR for e in es)
+    n05 = sum(e.excess > 0.005 for e in es)
+    return (f"Per set, above {CS.E_SMOOTH:g} MeV the raw points scatter about their own local fit by more than their "
+            f"pre-floor errors: excess median {_pct(e5[0], 2)}, 90 % {_pct(e5[2], 2)}, largest {_pct(e5[3], 1)} "
+            f"({esc(e5[5])}) over {e5[4]} sets; {n05} sets above 0.5 %, {n2} above the {100 * FLOOR:.0f} % floor (section "
+            f"5). So for many sets the pre-floor errors alone understate the point-to-point scatter by 0.5–3 %.")
+
+
+def _excess_html(A: CS.Analysis, S: dict) -> str:
+    """Per-set excess scatter of the raw points (``consistency.set_excess``)."""
+    if not A.excess:
+        return ""
+    by = {}
+    for e in A.excess:
+        by.setdefault(e.set, {})[e.bin] = e
+    bins = sorted({e.bin for e in A.excess if e.bin >= 0})
+    rows = []
+    for k, d in sorted(by.items(), key=lambda kv: -(kv[1][-1].excess if -1 in kv[1] else -1)):
+        sd = A.sets[k]
+        a = d.get(-1)
+        rows.append([esc(sd.label), R.stem_plain(sd.target),
+                     "–" if a is None else str(a.n), "–" if a is None else _pct(a.med_err, 2),
+                     "–" if a is None else f"{a.chi2dof:.2f}", "–" if a is None else f"<b>{_pct(a.excess, 2)}</b>",
+                     "–" if a is None else _pct(a.excess_mad, 2)]
+                    + [("" if b not in d else (_pct(d[b].excess, 1) + ("*" if d[b].structure else ""))) for b in bins])
+    q = excess_by_bin(A)
+    qrow = [["quantiles over sets", "", "", "", "", "", ""] + [
+        (f"{_pct(q[b][0], 1)} / {_pct(q[b][2], 1)} / {_pct(q[b][3], 1)} ({q[b][4]})" if b in q else "") for b in bins]]
+    notes = "".join(f"<p class=small>{esc(v)}</p>" for v in dict.fromkeys(
+        v for key, v in CURATION_NOTES.items() if any(CS._sub(sd) == key for sd in A.sets)))
+    return ("<h3>Per-set excess scatter of the raw points</h3><p>Each used point (flagged outlier points left out) "
+            "against a weighted quadratic in log E through the set's other points within ±3I(E), with the pre-floor "
+            "errors: χ²/dof = mean d²/v (d the residual, v its error² plus the fit's), and the excess σ that makes it "
+            "1 (mean d²/(v + σ²) = 1; robust variant from the median |d|). Columns per factor-2 bin: the excess σ "
+            "(sets with ≥ 20 points; * the bin is below the set's smooth_min_MeV, where resonance structure narrower "
+            "than 3I counts as excess). Sorted by the excess above "
+            f"{CS.E_SMOOTH:g} MeV. Last row: median / 90 % / largest over sets (number of sets).</p>"
+            + "<details><summary>per set</summary>"
+            + _table(["set", "target", f"points > {CS.E_SMOOTH:g} MeV", "median pre-floor error", "χ²/dof",
+                      "excess σ", "excess σ (robust)"] + [CS.bin_label(b) for b in bins], rows + qrow)
+            + "</details>" + notes)
+
+
+def _shape_html(A: CS.Analysis, S: dict) -> str:
+    """σ_δ in the top bins with and without one shape per lab family, and the shapes."""
+    sh = S.get("shape")
+    if not sh:
+        return ""
+    Fs = A.fit_shape
+    fam = ", ".join(f"{n} ({', '.join(CS.LAB_FAMILIES[n])})" for n in sh["names"])
+    E1 = 250.0
+    L = np.log2(E1 / CS.SHAPE_E0)
+    sh_rows = [[esc(n), f"{100 * c:+.2f} ± {100 * e:.2f} %", f"{100 * np.expm1(c * L):+.1f} ± {100 * e * L:.1f} %"]
+               for n, c, e in zip(sh["names"], sh["coef"], sh["err"])]
+    if len(sh["names"]) == 2:
+        C = Fs.shape_cov
+        d = sh["coef"][0] - sh["coef"][1]
+        de = float(np.sqrt(C[0, 0] + C[1, 1] - 2 * C[0, 1]))
+        sh_rows.append([f"difference ({esc(sh['names'][0])} − {esc(sh['names'][1])})", f"{100 * d:+.2f} ± {100 * de:.2f} %",
+                        f"{100 * np.expm1(d * L):+.1f} ± {100 * de * L:.1f} %"])
+    rows = []
+    for b in S["bins"]:
+        lo = float(b["bin"].split("–")[0])
+        if lo < 20:
+            continue
+        rows.append([b["bin"], _pct(b["sig_delta"], 2), _ci(b["profile68"], 2), _pct(b["sig_delta_shape"], 2),
+                     _ci(b["shape_profile68"], 2)])
+    return (f"<h3>Lab-family shapes above {CS.SHAPE_E0:g} MeV</h3><p>The fit again with one shape per lab family, "
+            f"shared by its sets on every target: c_f · max(0, log2(E / {CS.SHAPE_E0:g} MeV)) on the averages of "
+            f"family f, c_f free (flat). Families: {esc(fam)}. On targets where the two families are the only data "
+            "above 60 MeV only their difference is fixed by the data. σ_ν with the shapes "
+            f"{_pct(Fs.sig_nu)}, σ_β {_pct(Fs.sig_beta, 2)}.</p>"
+            + _table(["family", "c per factor 2", f"at {E1:g} MeV"], sh_rows)
+            + _table(["bin (MeV)", "σ_δ", "68 % profile", "σ_δ with the shapes", "68 % profile"], rows))
+
+
+def _chance_html(A: CS.Analysis, S: dict) -> str:
+    """Chance rates of the range rules from the null simulations; the point joining from the data."""
+    nl = A.null or {}
+    out = []
+    if nl:
+        out.append(f"Null simulations ({nl['reps']} replicates of the fitted model on the real design, every group "
+                   f"in the fit, one refit each): per replicate {nl['cells_z3']:.2f} set × bin cells with |z| &gt; "
+                   f"{CS.Z_CELL:g} and {nl['cells_10']:.2f} more from the 10 % rule, of {nl['ncells']:.0f} cells; "
+                   f"{nl['ranges']:.2f} bins ranges covering {nl['range_bins']:.2f} bins, of which the |z| &gt; 2 "
+                   f"joining adds {nl['joined_bins']:.2f}. Found here: "
+                   f"{sum(abs(c.z) > CS.Z_CELL for c in A.cell_z)} cells with |z| &gt; {CS.Z_CELL:g}, "
+                   f"{sum(abs(c.z) > 2 and abs(c.z) <= CS.Z_CELL and abs(np.expm1(c.dev)) > CS.DEV_LARGE for c in A.cell_z)}"
+                   f" from the 10 % rule, {sum(r.kind == 'bins' for r in A.ranges)} bins ranges.")
+    z = np.concatenate([v[4][np.isfinite(v[4])] for v in A.point_all.values()] or [np.array([])])
+    if z.size:
+        p2 = float(np.mean(np.abs(z) > 2))
+        out.append(f"Points: {100 * p2:.1f} % of the tested points have |z| &gt; 2 (4.6 % for independent normal z), "
+                   f"so the joining adds about {p2 / 2 / (1 - p2 / 2):.2f} points per side of a flagged point by "
+                   "chance.")
+    return "<p class=small>" + " ".join(out) + "</p>" if out else ""
 
 
 def write(A: CS.Analysis, out: Path) -> Path:
@@ -752,7 +911,7 @@ def write(A: CS.Analysis, out: Path) -> Path:
         f"points). The fit says nothing about the other sets' offsets; their points are checked one by one against "
         f"the consensus (section 7, {S['few_point_sets']} sets).",
         f"<b>Normalisation.</b> Robust σ_ν = <b>{_pct(F.sig_nu)}</b> (68 % profile {_ci(S['sig_nu_profile68'])}, "
-        f"jackknife over groups {_ci(S['sig_nu_jack68'])}; leaving one group out "
+        f"parametric bootstrap {_ci(S['sig_nu_boot68'])}; leaving one group out "
         + ("–" if lr is None else f"{_pct(lr[0])} – {_pct(lr[1])}") + f") after setting apart "
         f"{len(S['flagged_groups'])} group(s) whose offsets are beyond {CS.Z_SET:g}σ: "
         + ("; ".join(f"{esc(n)} {_deve(v, e)}" for n, v, e, _ in S["flagged_groups"]) or "none")
@@ -763,8 +922,7 @@ def write(A: CS.Analysis, out: Path) -> Path:
         f"{_ci(S['sig_beta_profile68'], 2)}); after each set's slope the median lag-1 autocorrelation of its "
         f"residuals is {S['rho_after_slope_median']:.2f}.",
         "<b>σ_δ</b> (section 5) is the scatter of a set's I(E) averages beyond their reported errors and its offset "
-        "and slope: set level, at the averaging resolution, not a per-point floor. The measured per-point excess "
-        "scatter about each set's own local average is the per-point number (section 5).",
+        "and slope: set level, at the averaging resolution, not a per-point floor. " + _excess_sentence(A, S),
         f"<b>Cells</b> ({S['cells']} target × bin; about {S['cells_expected_by_chance']:.1f} below p = 0.01 by "
         f"chance): <b>{cf['model']}</b> flagged under the fitted model ({ce['model']} of them unflagged by dropping "
         f"one set), <b>{cf['norm_delta']}</b> under reported normalisations + σ_δ ({ce['norm_delta']} by one drop). "
@@ -860,16 +1018,25 @@ def write(A: CS.Analysis, out: Path) -> Path:
              f"set), d_kj ~ N(0, σ_δ²) per node with one σ_δ per factor-2 bin, ε the reported error. Restricted "
              f"maximum likelihood over {F.nobs} averages of {F.sets.size} sets in {F.groups.size} groups at "
              f"{F.nodes.size} nodes, after the pre-clean and the robust exclusion (section 7). Intervals: profile "
-             f"likelihood (roots of Δ(−2 log L) = 1 and 3.84) and the delete-one-group jackknife (value ± 1 SE "
-             f"over {F.groups.size} leave-one-group-out fits), which keeps any correlation within a group together; a "
-             "bootstrap with replacement would duplicate groups, and a duplicate agrees with its copy at every node, "
-             "which biases σ_δ low. A lower bound at zero reads as an upper limit. The last column: "
-             "the measured excess scatter of the raw points about their own set's local average (median / 75 % over "
-             "the points of sets in the fit), the honest estimate of an uncorrelated per-point floor.</p>")
-    h.append(_table(["parameter", "value", "68 % profile", "68 % jackknife (± 1 SE)", "95 % profile",
-                     "leaving one group out (min – max)", "per-point excess scatter (median / 75 %)"],
+             f"likelihood (roots of Δ(−2 log L) = 1 and 3.84; the main intervals) and a parametric bootstrap on the "
+             f"real design ({S['boot_reps'] or 0} replicates simulated from the robust fit with the groups set apart at "
+             f"their measured offsets, the robust selection redone in each; 16–84 % of the replicate estimates, their "
+             f"median in brackets: against the value, the bias). A lower bound at zero reads as an upper limit. The "
+             "last column: the per-point excess scatter of the raw points of each set about its own local fit "
+             "(median / 90 % / largest over the sets with ≥ 20 points in the bin; table below).</p>")
+    h.append("<p class=small>Where the profile interval is much wider than the bootstrap's, the likelihood of the "
+             "real data is flatter than the model's own sampling spread: a sign of misfit in that parameter; the "
+             "wider interval is the safer one.</p>")
+    bf = S.get("boot_outliers_found")
+    if bf:
+        h.append(f"<p class=small>In the bootstrap the robust loop set apart every input outlier group in "
+                 f"{100 * bf[0]:.0f} % of the replicates, and {bf[1]:.2f} other groups per replicate.</p>")
+    h.append(_table(["parameter", "value", "68 % profile", "68 % bootstrap (median)", "95 % profile",
+                     "leaving one group out (min – max)", "per-point excess scatter (median / 90 % / largest set)"],
                     [r + ([""] if len(r) == 6 else []) for r in _sigma_rows(F, A, S)]))
     h.append(save(fig_floors(A), "floors.png"))
+    h.append(_shape_html(A, S))
+    h.append(_excess_html(A, S))
     rows = [[R.stem_plain(A.targets[t]), str(Ft.groups.size), _pct(Ft.sig_nu), _ci(_ci_of(Ft, "nu", "profile68"))]
             for t, Ft in A.per_target.items()]
     h.append("<p>σ_ν per target (each target fitted alone, its own σ_δ's):</p>"
@@ -894,19 +1061,15 @@ def write(A: CS.Analysis, out: Path) -> Path:
     h.append("<h2>6. Energy-dependent systematics and the targets</h2>")
     h.append(f"<p>Per set against the consensus of the fit without its group: its slope β̂ per factor 2 in energy "
              f"(prior N(0, σ_β²)), and the lag-1 autocorrelation ρ of its residuals after offset and slope (z = ρ√n). "
-             f"Knees: a hinge (a departure starting at some energy, above or below) against a constant, Δχ² &gt; 25 "
-             f"and a departure above 2 % at the end. Bold: |β̂ / error| or z_ρ above {CS.Z_DRIFT:g}.</p>")
+             f"Bold: |β̂ / error| or z_ρ above {CS.Z_DRIFT:g}.</p>")
     rows = []
     for s in sorted([s for s in A.set_fit if s.n >= 4], key=lambda s: -np.nan_to_num(abs(s.z_beta))):
         fl = abs(np.nan_to_num(s.z_beta)) > CS.Z_DRIFT or np.nan_to_num(s.z_rho) > CS.Z_DRIFT
         sd = A.sets[s.set]
-        kn = [kk for kk in A.knees if kk.set == s.set]
         rows.append([("<b>" if fl else "") + esc(sd.label) + ("</b>" if fl else ""), tl(sd.target), str(s.n),
-                     _deve(s.beta, s.beta_err, 2), f"{s.z_beta:+.1f}", f"{s.rho:+.2f}", f"{s.z_rho:+.1f}",
-                     "; ".join(f"{kk.side} {kk.E:.3g} MeV: {_dev(kk.dev_end)} at the end (Δχ² {kk.dchi2:.0f})"
-                               for kk in kn)])
-    h.append("<details><summary>slopes, autocorrelation and knees per set</summary>"
-             + _table(["set", "target", "averages", "slope per factor 2", "z slope", "ρ after slope", "z ρ", "knee"],
+                     _deve(s.beta, s.beta_err, 2), f"{s.z_beta:+.1f}", f"{s.rho:+.2f}", f"{s.z_rho:+.1f}"])
+    h.append("<details><summary>slopes and autocorrelation per set</summary>"
+             + _table(["set", "target", "averages", "slope per factor 2", "z slope", "ρ after slope", "z ρ"],
                       rows) + "</details>")
     for t in A.targets:
         h.append(f"<h3 id='{t}'>{R.stem_plain(t)}</h3>" + save(fig_target(A, t), tfig[t]))
@@ -931,10 +1094,11 @@ def write(A: CS.Analysis, out: Path) -> Path:
                                                                   "deviation", "z"], rows))
     h.append(f"<h3>Flagged ranges ({len(A.ranges)})</h3><p class=small>Points: a point with |z| &gt; "
              f"{CS.Z_POINT:g} joined with its neighbours of the same sign and |z| &gt; 2. Bins: a set × bin cell with "
-             f"|z| &gt; {CS.Z_CELL:g} joined with adjacent bins of the same sign and |z| &gt; 2. Knee: the departing "
-             "range of a change point. z of points and bins: against the consensus of the fit without the set's group, "
-             "after the set's offset and slope fitted outside the tested bin; for points the error includes the set's "
-             "own local fine-structure scatter, measured without the candidate points.</p>")
+             f"|z| &gt; {CS.Z_CELL:g}, or |z| &gt; 2 and a deviation beyond {100 * CS.DEV_LARGE:.0f} % (the 10 % rule), joined "
+             f"with adjacent bins of the same sign and |z| &gt; 2. Change points are not detected here; they are "
+             "picked by eye in the review (the target figures). z of points and bins: against the consensus of the fit without the set's group, after the "
+             "set's offset and slope fitted outside the tested bin; for points the error includes the set's own local "
+             "fine-structure scatter, measured without the candidate points.</p>" + _chance_html(A, S))
     rows = [[esc(A.sets[g.set].label), tl(A.targets[g.target]), g.kind, f"{g.lo:.4g} – {g.hi:.4g}", str(g.n or ""),
              _dev(g.dev), f"{g.z:.1f}", esc(g.note)] for g in A.ranges]
     h.append(_table(["set", "target", "kind", "energies (MeV)", "averages / points", "deviation", "max |z| or √Δχ²",
@@ -968,11 +1132,18 @@ def write(A: CS.Analysis, out: Path) -> Path:
 
     # 8 keep lists
     h.append("<h2>8. Keep lists (hand-picked sets)</h2>")
-    h.append("<p>Kyle's choices (12-15) where marked; elsewhere a proposal by stated criteria: sets in the robust fit, "
-             "from 1970 on, with no flagged range, |ν̂| &lt; 2 σ_ν against the others; greedily the set that adds the "
-             "most of the target's used energy range (log scale; ties: more points per factor 2 in energy, a "
-             "resolution proxy), at most four. Offsets against the consensus of the fit without the set's group "
-             "(the robust fit: the groups set apart are not in it).</p>")
+    h.append(f"<p>Kyle's choices (12-15) where marked; elsewhere a proposal by a stated rule. A set passes if it is in "
+             f"the robust fit, from 1970 on, |ν̂| &lt; 2 σ_ν against the others, and its flagged ranges whose "
+             f"deviation exceeds the current {100 * FLOOR:.0f} % floor take at most a third of its energy range (log scale); "
+             f"those ranges are cut from it (flagged ranges below the floor are ignored). Normalisation groups are "
+             f"kept whole: a group is a candidate if every set of it with averages passes. Greedily the group that most "
+             f"raises Σ log2(length) × min(groups covering, 2) over the target's used range, i.e. two independent "
+             f"groups wherever the data allow (ties: more points per factor 2 in energy, a resolution proxy), until "
+             f"a group adds less than 0.05 factor-2 or six groups; then, only where nothing chosen covers, groups that "
+             f"fail only the offset criterion (fallback, marked). Each target lists the energies covered by fewer "
+             f"independent keep groups than the data allow. Offsets against the consensus of the fit without the "
+             f"set's group (the robust fit: the groups set apart are not in it).</p>")
+    gap_rows = []
     for t in A.targets:
         if not any(sd.target == t and sd.used.any() for sd in A.sets):
             continue
@@ -985,13 +1156,20 @@ def write(A: CS.Analysis, out: Path) -> Path:
             cov = ", ".join(f"{a:.3g}–{b:.3g}" for a, b in A.cover.get(k, []))
             rg = "; ".join(f"{g.kind} {g.lo:.3g}–{g.hi:.3g} {_dev(g.dev)}" for g in A.ranges if g.set == k)
             kp = CS._sub(sd) in subs
+            why = (A.keep_info.get(t) or {}).get("why", {}).get(k, "")
             rows.append([("<b>" if kp else "") + esc(sd.label) + ("</b>" if kp else ""), "keep" if kp else "",
                          cov, str(sd.used.sum()), _deve(s.nu, s.nu_err) if s.n else "–",
-                         _deve(s.beta, s.beta_err, 2) if s.n else "–", esc(rg)])
+                         _deve(s.beta, s.beta_err, 2) if s.n else "–", esc(rg), f"<span class=small>{esc(why)}</span>"])
         rows.sort(key=lambda r: r[1] != "keep")
+        gaps = (A.keep_info.get(t) or {}).get("gaps", [])
+        gt = "; ".join(f"{a:.3g}–{b:.3g} MeV: {n} keep group(s), data also from {', '.join(o_)}"
+                       for a, b, n, o_ in gaps) or "none"
+        gap_rows.append([R.stem_plain(t), esc(gt)])
         h.append(f"<h3>{R.stem_plain(t)}: keep list {'(' + who + ')' if who else '(none)'}</h3>"
+                 f"<p>Energies with fewer independent keep groups than the data allow (min(2, groups with data)): "
+                 f"{esc(gt)}.</p>"
                  + _table(["set", "", "used energies (MeV)", "points", "ν̂ against the others", "slope per factor 2",
-                           "flagged ranges"], rows) + save(fig_coverage(A, t), f"coverage_{t}.png"))
+                           "flagged ranges", "keep rule"], rows) + save(fig_coverage(A, t), f"coverage_{t}.png"))
         pr = pairs(A, t, subs)
         if pr:
             h.append("<p>Keep sets that disagree with each other (common nodes, reported errors only; ratio of the "
@@ -1009,8 +1187,10 @@ def write(A: CS.Analysis, out: Path) -> Path:
                  f"{esc('; '.join(KS['flagged_groups']) or 'none')}. Flagged ranges: "
                  + esc("; ".join(f"{a} {b} {c:.3g}–{d:.3g} {100 * e:+.1f} %" for a, b, c, d, e in KS["ranges"])
                        or "none") + ".</p>")
-        h.append(_table(["parameter", "value", "68 % profile", "68 % jackknife (± 1 SE)", "95 % profile",
+        h.append(_table(["parameter", "value", "68 % profile", "68 % bootstrap (median)", "95 % profile",
                          "leaving one group out (min – max)"], _sigma_rows(K.fit, K)))
+    if gap_rows:
+        h.append("<h3>Coverage gaps of the keep lists</h3>" + _table(["target", "gaps"], gap_rows))
 
     # 9 energy and angle uncertainties
     h.append("<h2>9. Reported energy and angle uncertainties</h2>")
@@ -1050,8 +1230,9 @@ def write(A: CS.Analysis, out: Path) -> Path:
         "σ_δ is set-level scatter of the averages (width I) beyond their errors, offset and slope; it includes the "
         "residual Ericson / resonance fluctuation of the averages and any correlated structure narrower than a set's "
         "range. The per-point excess scatter is measured separately on the raw points.",
-        "Residual correlation along a set beyond its slope (ρ above) still narrows the profile intervals; the block "
-        "jackknife over groups does not assume it away.",
+        "Residual correlation along a set beyond its slope (ρ above) still narrows the profile intervals, and the "
+        "parametric bootstrap simulates from the same model, so it does not see it either; leaving one group out "
+        "shows which groups drive each σ.",
         "Every z of a set is against the consensus of the fit without its group; its own offset and slope are fitted "
         "outside the tested bin.",
         "The error roles mix: 'total' errors may hold systematic parts the authors also count in a normalisation.",

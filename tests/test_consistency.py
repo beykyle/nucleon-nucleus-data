@@ -125,12 +125,11 @@ def test_clean_data_not_flagged():
     loo = CS.loo_fits(o, F)
     sg = np.arange(n)
     assert not [c for c in CS.cell_outliers(o, F, loo, n, sg) if abs(c.z) > CS.Z_CELL + 1]
-    assert not CS.knees(o, F, loo, n, sg)
 
 
 def test_slopes_and_correlated_delta():
     """Per-set slopes (σ_β = 2 % per factor 2) and AR(1) δ (ρ = 0.5): the slope model recovers σ_β and σ_ν; a set
-    drifting by 8 % per factor 2 has a large slope z; the jackknife interval of σ_ν covers the truth."""
+    drifting by 8 % per factor 2 has a large slope z; the parametric bootstrap's 95 % range of σ_ν covers the truth."""
     o, n = synthetic(seed=8, sig_beta=0.02, rho=0.5, drift=(1, 0.08))
     F = CS.fit(o)
     assert 0.01 < F.sig_beta < 0.04
@@ -138,8 +137,8 @@ def test_slopes_and_correlated_delta():
     loo = CS.loo_fits(o, F)
     sf = CS.set_fits(o, F, loo, list(range(n)), np.arange(n))
     assert sf[1].z_beta > 3 and abs(sf[1].beta - 0.08) < 4 * sf[1].beta_err
-    CS.jackknife(F, loo)
-    lo, hi = F.ci["nu"]["jack95"]
+    CS.bootstrap(o, F, [], reps=40)
+    lo, hi = F.ci["nu"]["boot95"]
     assert lo <= SIG_NU <= hi
 
 
@@ -240,7 +239,7 @@ def _raw_sets(seed=2, nsets=4, sig_nu=0.0, sig_delta=0.0, end_outliers=True, err
 
 def test_point_outliers_found_as_one_range():
     sets = _raw_sets()
-    A = CS.analyse_sets(sets, {"X_0": AV.width()}, intervals=False)
+    A = CS.analyse_sets(sets, {"X_0": AV.width()}, intervals=False, boot_reps=0, null_reps=0)
     hits = {(p.set, p.i) for p in A.point_z}
     n0 = sets[0].x.size
     assert {(0, n0 - 3), (0, n0 - 2), (0, n0 - 1)} <= hits
@@ -255,7 +254,7 @@ def test_raw_points_to_sigmas():
     for k, sd in enumerate(sets):                 # two targets of eight sets: more groups for σ_ν
         if k >= 8:
             sets[k] = CS.replace(sd, target="Y_0")
-    A = CS.analyse_sets(sets, {"X_0": AV.width(), "Y_0": AV.width()}, intervals=False)
+    A = CS.analyse_sets(sets, {"X_0": AV.width(), "Y_0": AV.width()}, intervals=False, boot_reps=0, null_reps=0)
     assert 0.012 < A.fit_all.sig_nu < 0.06
     assert 0.012 < np.median(A.fit.sig_delta) < 0.03
 
@@ -263,8 +262,9 @@ def test_raw_points_to_sigmas():
 def test_gradient_matches_finite_differences():
     o, _ = synthetic(seed=5, ntargets=1, nsets=8, nnodes=20, sig_beta=0.02)
     o = CS.fit_obs(o)
-    for slope in (True, False):
-        M = CS._Model(o, slope)
+    extra = np.c_[np.where(o.set < 3, np.maximum(0, np.log2(o.E / 20)), 0.0)]
+    for slope, ex in ((True, None), (False, None), (True, extra)):
+        M = CS._Model(o, slope, ex)
         p = np.log(np.r_[0.025, [0.02] if slope else [], np.full(M.bins.size, 0.015)])
         _, g = M.grad(p)
         h = 1e-5
@@ -289,3 +289,40 @@ def test_resolution_columns_parsed():
     assert RS._describe("EN-RSL-FW") == ("energy", "resolution", "FW", "lab")
     assert RS._describe("ANG-ERR") == ("angle", "uncertainty", "not stated", "not stated")
     assert RS._float("1.5+3") == 1500.0
+
+
+def test_lab_shape_recovered():
+    """A shape 4 % per factor 2 above 60 MeV planted on five sets of every target: the family term recovers it and
+    σ_δ of the top bins drops back."""
+    o, n = synthetic(seed=13, E=(10.0, 250.0), nnodes=40, sig_delta=0.005)
+    fam = np.where(np.arange(n) % 25 < 5, 0, -1)
+    o.y = o.y + np.where(fam[o.set] == 0, 0.04 * np.maximum(0, np.log2(o.E / CS.SHAPE_E0)), 0.0)
+    F0 = CS.fit(o)
+    F1 = CS.fit(o, shape=(fam, ["lab"]))
+    assert F1.shape_names == ["lab"]
+    assert abs(F1.shape[0] - 0.04) < 3 * np.sqrt(F1.shape_cov[0, 0])
+    top = F1.bins >= CS.ebin(np.array([164.0]))[0]
+    assert np.all(F1.sig_delta[top] <= F0.sig_delta[top] + 1e-4)
+
+
+def test_set_excess_recovers_scatter():
+    """Raw points with 1 % errors and 2 % extra scatter about a smooth curve: excess ≈ 2 %; without it ≈ 0."""
+    from types import SimpleNamespace
+
+    rng = np.random.default_rng(14)
+    x = np.geomspace(5.0, 200.0, 3000)
+    K = 3.0 + np.sin(np.log(x))
+    for extra, lo, hi in ((0.02, 0.016, 0.024), (0.0, 0.0, 0.004)):
+        y = K * np.exp(rng.normal(0, 0.01, x.size) + rng.normal(0, extra, x.size) * (extra > 0))
+        sd = SimpleNamespace(x=x, y=y, e=0.01 * y, K=K, used=np.ones(x.size, bool), smooth_min=0.0)
+        ex = {e.bin: e for e in CS.set_excess(0, sd, AV.width())}
+        assert lo <= ex[-1].excess <= hi
+
+
+def test_null_chance_rates():
+    """On data drawn from the fitted model the cell rules fire at about their nominal rates."""
+    o, n = synthetic(seed=15, sig_beta=0.01)
+    F = CS.fit(o)
+    nl = CS.null_calibration(o, F, n, np.arange(n), reps=20)
+    assert nl["ncells"] > 50
+    assert nl["cells_z3"] < 0.02 * nl["ncells"] and nl["ranges"] >= nl["cells_z3"] * 0.5

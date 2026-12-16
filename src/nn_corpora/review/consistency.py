@@ -12,8 +12,9 @@ that sets at nearby energies can be compared; the consensus comes from the data.
 3. **Model** (``fit``): log r̄_kj = m_j + ν_g(k) + β_k x_kj + d_kj + ε_kj; m_j free per node (the consensus), ν_g ~
    N(0, σ_ν²) one per normalisation group, β_k ~ N(0, σ_β²) a slope per set in x = log2 E (centred on the set),
    d_kj ~ N(0, σ_δ,b²) per node with one σ_δ per factor-2 bin, ε the reported error. Restricted maximum likelihood
-   (m integrated); profile-likelihood intervals by root finding (``_profile``) and delete-one-group jackknife
-   intervals (``jackknife``). An offset common to every set of a target goes into m, not into the ν's.
+   (m integrated); profile-likelihood intervals by root finding (``_profile``, the main ones) and a parametric
+   bootstrap on the real design with the robust selection redone (``bootstrap``). An offset common to every set of a
+   target goes into m, not into the ν's. Optionally one shape per lab family above SHAPE_E0 (``fit(shape=...)``).
 4. **Cleaning** (documented, in this order): ``gross_cells`` sets apart set × bin cells with |z| > Z_GROSS (σ_δ capped
    at 3 × its median so that the cell it inflates does not hide it), worst first; ``robust`` then sets apart whole
    groups whose offset against the fit without them is beyond Z_SET (heavy-tailed offsets by exclusion), worst first.
@@ -21,9 +22,13 @@ that sets at nearby energies can be compared; the consensus comes from the data.
 5. **Tests**: per cell (target × bin) χ² under four error models (``cells``) and the one set whose removal unflags it;
    per set its offset, slope and residual autocorrelation against the consensus of the fit without its group
    (``set_fits``); per set × bin and per point z against that consensus after the set's offset and slope fitted
-   outside the tested bin (``cell_outliers``, ``point_outliers``); change points (``knees``); flagged points, bins and
-   knees joined into ranges (``ranges``).
-6. **Keep lists** (``KYLE_KEEP``, ``propose_keep``, ``keep_sets``): the hand-picked sets and the same analysis on them.
+   outside the tested bin (``cell_outliers``, ``point_outliers``); flagged points and bins joined into ranges
+   (``ranges``), with the chance rates of the rules from null simulations on the real design (``null_calibration``);
+   the per-set excess scatter of the raw points (``set_excess``). No change-point detector: change points are picked
+   by eye in the review (Kyle 12-15).
+6. **Keep lists** (``KYLE_KEEP``, ``propose_keep``, ``keep_gaps``, ``keep_sets``): the hand-picked sets, proposals by
+   a stated rule (whole groups, two independent groups per energy region where the data allow) and the same analysis
+   on them.
 
 Logs: r̄ and its error enter as log r̄ and s / r̄, so every σ is relative; deviations are shown as expm1(log).
 """
@@ -48,6 +53,11 @@ Z_FEW = 3.0         #: a point of a set without averages (no offset of its own)
 Z_DRIFT = 3.0
 Z_GROSS = 5.0       #: pre-clean: a set x bin cell this far from the others is set apart from the fit (and listed)
 DEV_LARGE = 0.10    #: a set x bin deviation this large (ratio − 1) is flagged already at |z| > 2
+FLOOR_NOW = 0.02    #: the current per-point floor (decisions); the keep rule ignores flagged ranges below it
+SHAPE_E0 = 60.0     #: MeV; the lab-family shape term starts here
+#: lab families with one shared shape above SHAPE_E0 (EXFOR entries): the LANSCE/WNR measurements of 1993 and 2001,
+#: and Pruitt 2020
+LAB_FAMILIES = {"Finlay 1993 / Abfalterer 2001": ("13569", "13753"), "Pruitt 2020": ("14661",)}
 #: σ bounds of the fit (relative)
 SIG_MIN, SIG_MAX = 1e-4, 1.0
 
@@ -454,7 +464,10 @@ class Fit:
     nll: float
     nobs_bin: np.ndarray
     slope: bool = True
-    ci: dict = field(default_factory=dict)     #: param name -> {"profile68", "profile95", "jack68", "jack95"}
+    ci: dict = field(default_factory=dict)     #: param name -> {"profile68", "profile95", "boot68", "boot95", ...}
+    shape_names: list = field(default_factory=list)     #: lab families with a shape term (``fit(shape=...)``)
+    shape: np.ndarray = field(default_factory=lambda: np.zeros(0))      #: their coefficients (log per factor 2)
+    shape_cov: np.ndarray = field(default_factory=lambda: np.zeros((0, 0)))
 
     def names(self) -> list[str]:
         return ["nu"] + (["beta"] if self.slope else []) + [f"delta{b}" for b in self.bins]
@@ -484,10 +497,11 @@ class Fit:
 
 
 class _Model:
-    """-2 log L_REML(σ_ν, σ_β, σ_δ,b) of the observations: y = m_node + ν_group + β_set x + d + ε, m flat (integrated),
-    ν ~ N(0, σ_ν²), β ~ N(0, σ_β²) (if ``slope``), d ~ N(0, σ_δ,b²), ε ~ N(0, s²). Parameters p = log σ's."""
+    """-2 log L_REML(σ_ν, σ_β, σ_δ,b) of the observations: y = m_node + ν_group + β_set x + extra·c + d + ε, m and c
+    flat (integrated), ν ~ N(0, σ_ν²), β ~ N(0, σ_β²) (if ``slope``), d ~ N(0, σ_δ,b²), ε ~ N(0, s²). ``extra``: fixed
+    columns (the lab-family shapes). Parameters p = log σ's."""
 
-    def __init__(self, o: Obs, slope: bool = True):
+    def __init__(self, o: Obs, slope: bool = True, extra: np.ndarray | None = None):
         self.y, self.s2, self.x = o.y, o.s ** 2, o.x
         self.nodes, nod = np.unique(o.node, return_inverse=True)
         self.groups, gr = np.unique(o.group, return_inverse=True)
@@ -496,14 +510,16 @@ class _Model:
         self.bins, self.bi = np.unique(ebin(o.E), return_inverse=True)
         self.slope = slope
         J, G, S = self.nodes.size, self.groups.size, (self.sets.size if slope else 0)
-        self.J, self.G, self.S = J, G, S
-        self.c_n, self.c_g, self.c_s = nod, J + gr, J + G + st
+        L = 0 if extra is None else extra.shape[1]
+        self.J, self.G, self.S, self.L = J, G, S, L
         n = o.n
-        self.A = np.zeros((n, J + G + S))
+        self.A = np.zeros((n, J + G + S + L))
         self.A[np.arange(n), nod] = 1
         self.A[np.arange(n), J + gr] = 1
         if slope:
             self.A[np.arange(n), J + G + st] = self.x
+        if L:
+            self.A[:, J + G + S:] = extra
         self.np = 1 + int(slope) + self.bins.size
 
     def _split(self, p):
@@ -521,7 +537,8 @@ class _Model:
         H = self.A.T @ (self.A / D[:, None])
         H[self.J:self.J + self.G, self.J:self.J + self.G] += np.eye(self.G) / a_nu
         if self.slope:
-            H[self.J + self.G:, self.J + self.G:] += np.eye(self.S) / a_b
+            s_ = slice(self.J + self.G, self.J + self.G + self.S)
+            H[s_, s_] += np.eye(self.S) / a_b
         b = self.A.T @ (self.y / D)
         try:
             cf = cho_factor(H)
@@ -549,13 +566,9 @@ class _Model:
         g_ = slice(self.J, self.J + self.G)
         out = [2 * a_nu * (self.G / a_nu - (np.trace(Hi[g_, g_]) + th[g_] @ th[g_]) / a_nu ** 2)]
         if self.slope:
-            s_ = slice(self.J + self.G, None)
+            s_ = slice(self.J + self.G, self.J + self.G + self.S)
             out.append(2 * a_b * (self.S / a_b - (np.trace(Hi[s_, s_]) + th[s_] @ th[s_]) / a_b ** 2))
-        n_, g, s = self.c_n, self.c_g, self.c_s
-        q = Hi[n_, n_] + Hi[g, g] + 2 * Hi[n_, g]
-        if self.slope:
-            x = self.x
-            q = q + x ** 2 * Hi[s, s] + 2 * x * Hi[n_, s] + 2 * x * Hi[g, s]
+        q = np.einsum("ij,ij->i", self.A @ Hi, self.A)
         e = self.y - self.A @ th
         gD = 1.0 / D - (q + e ** 2) / D ** 2
         out += list(np.bincount(self.bi, gD, minlength=self.bins.size) * 2 * sd2)
@@ -629,23 +642,47 @@ def fit_obs(o: Obs) -> Obs:
     return q.take(multi(q))
 
 
-def fit(o: Obs, intervals=False, slope: bool = True) -> Fit:
+def shape_columns(q: Obs, shape) -> tuple[np.ndarray | None, list]:
+    """The lab-family shape columns of q: per family f, max(0, log2(E / SHAPE_E0)) on its sets' averages (``shape``:
+    (family index per set, -1 for none; family names)). Families without an average above SHAPE_E0 are left out."""
+    if shape is None:
+        return None, []
+    fam, names = shape
+    h = np.maximum(0.0, np.log2(q.E / SHAPE_E0))
+    f = np.asarray(fam)[q.set]
+    cols, out = [], []
+    for i, nm in enumerate(names):
+        c = np.where(f == i, h, 0.0)
+        if np.count_nonzero(c) >= 3:
+            cols.append(c)
+            out.append(nm)
+    return (np.array(cols).T if cols else None), out
+
+
+def fit(o: Obs, intervals=False, slope: bool = True, shape=None) -> Fit:
     """REML fit on ``fit_obs(o)``. ``intervals``: True (every parameter) or a list of parameter indices for profile
-    intervals (68 %, 95 %)."""
+    intervals (68 %, 95 %). ``shape``: (family per set, names) adds one lab-family shape term per family
+    (``shape_columns``), flat prior."""
     from scipy.linalg import cho_factor, cho_solve
 
     q = fit_obs(o)
-    M = _Model(q, slope)
+    extra, snames = shape_columns(q, shape)
+    M = _Model(q, slope, extra)
     p, fmin = _minimise(M, np.full(M.np, np.log(0.02)))
     _, H, b, _ = M.parts(p)
     cf = cho_factor(H)
     th = cho_solve(cf, b)
     err = np.sqrt(np.diag(cho_solve(cf, np.eye(H.shape[0]))))
-    J, G = M.J, M.G
+    J, G, S = M.J, M.G, M.S
     F = Fit(M.bins, float(np.exp(p[0])), float(np.exp(p[1])) if slope else 0.0, np.exp(p[1 + int(slope):]),
             M.groups, th[J:J + G], err[J:J + G], M.sets, M.set_group,
-            th[J + G:] if slope else np.zeros(M.sets.size), err[J + G:] if slope else np.zeros(M.sets.size),
+            th[J + G:J + G + S] if slope else np.zeros(M.sets.size),
+            err[J + G:J + G + S] if slope else np.zeros(M.sets.size),
             M.nodes, th[:J], err[:J], q.n, fmin, np.bincount(M.bi, minlength=M.bins.size), slope)
+    if snames:
+        F.shape_names = snames
+        F.shape = th[J + G + S:]
+        F.shape_cov = cho_solve(cf, np.eye(H.shape[0]))[J + G + S:, J + G + S:]
     idx = range(p.size) if intervals is True else (intervals or [])
     names = F.names()
     for i in idx:
@@ -654,20 +691,74 @@ def fit(o: Obs, intervals=False, slope: bool = True) -> Fit:
     return F
 
 
-def jackknife(F: Fit, loo: dict) -> None:
-    """Delete-one-group jackknife intervals into ``F.ci`` ("jack68", "jack95": value ± 1 and 1.96 standard errors,
-    SE² = (G − 1)/G Σ (θ_-g − θ̄)² over the leave-one-group-out fits; clipped at 0). The block resampling over
-    groups: a group's offset, slope and any correlated δ leave together. (A bootstrap with replacement duplicates
-    groups, and a duplicate agrees with its copy at every node, which biases σ_δ low in a crossed design.)"""
-    names = F.names()
-    for i, name in enumerate(names):
-        v = np.array([Fg.values()[i] for Fg in loo.values() if Fg.names() == names])
-        if v.size < 3:
+def _workers() -> int:
+    import os
+
+    try:
+        n = int(os.environ.get("NN_REVIEW_WORKERS", "0")) or len(os.sched_getaffinity(0))
+    except (AttributeError, ValueError):
+        n = os.cpu_count() or 1
+    return max(1, n)
+
+
+def _pmap(fn, args: list) -> list:
+    """fn over args, in worker processes (spawned: nothing inherited) when more than one CPU is available."""
+    n = min(_workers(), len(args))
+    if n <= 1:
+        return [fn(a) for a in args]
+    import multiprocessing as mp
+    from concurrent.futures import ProcessPoolExecutor
+
+    with ProcessPoolExecutor(n, mp_context=mp.get_context("spawn")) as ex:
+        return list(ex.map(fn, args, chunksize=max(1, len(args) // (4 * n))))
+
+
+def simulate(o: Obs, F: Fit, rng, outliers: dict | None = None) -> Obs:
+    """Synthetic observations on the real design: o's averages at F's nodes, y = m̂_node + ν_group + β_set x + d + ε
+    with ν ~ N(0, σ_ν²) (``outliers``: group -> fixed ν instead), β ~ N(0, σ_β²), d ~ N(0, σ_δ(E)²), ε ~ N(0, s²);
+    the gross cells stay set apart, everything else is in the fit."""
+    oo = o.take(np.isin(o.node, F.nodes))
+    mh = dict(zip(F.nodes.tolist(), F.m.tolist()))
+    mm = np.array([mh[int(n)] for n in oo.node])
+    gs, gi = np.unique(oo.group, return_inverse=True)
+    nu = rng.normal(0.0, F.sig_nu, gs.size)
+    for g, v in (outliers or {}).items():
+        nu[gs == g] = v
+    ks, ki = np.unique(oo.set, return_inverse=True)
+    be = rng.normal(0.0, F.sig_beta, ks.size) if F.slope else np.zeros(ks.size)
+    oo.y = mm + nu[gi] + be[ki] * oo.x + rng.normal(size=oo.n) * F.delta_of(oo.E) + rng.normal(size=oo.n) * oo.s
+    oo.fit = ~oo.gross
+    return oo
+
+
+def _boot_rep(args):
+    o, F, outliers, seed = args
+    oo = simulate(o, F, np.random.default_rng(seed), outliers)
+    Fb, fl = robust(oo, slope=F.slope)
+    return dict(zip(Fb.names(), Fb.values().tolist())), [int(f[0]) for f in fl]
+
+
+def bootstrap(o: Obs, F: Fit, flagged: list, reps: int = 100, seed: int = 1) -> dict:
+    """Parametric bootstrap on the real design (``simulate`` from the robust fit, the groups it set apart at their
+    measured offsets), the robust selection (``robust``) redone in each replicate. Intervals into ``F.ci``:
+    "boot68", "boot95" (16-84 and 2.5-97.5 percentiles of the replicate estimates), "boot_med" (their median: against
+    the input value, the bias), "boot_n". Returns {"values": {name: array}, "flagged": [groups per replicate],
+    "outliers": the input outlier groups}."""
+    out_nu = {int(g): float(v) for g, v, _, _ in flagged}
+    res = _pmap(_boot_rep, [(o, F, out_nu, seed + r) for r in range(reps)])
+    vals = {}
+    for d, _ in res:
+        for k, v in d.items():
+            vals.setdefault(k, []).append(v)
+    for name, v in vals.items():
+        v = np.array(v)
+        if v.size < 10:
             continue
-        se = float(np.sqrt((v.size - 1) / v.size * np.sum((v - v.mean()) ** 2)))
-        th = F.values()[i]
-        F.ci.setdefault(name, {}).update(jack68=(max(th - se, 0.0), th + se), jack95=(max(th - 1.96 * se, 0.0),
-                                                                                       th + 1.96 * se), jack_n=int(v.size))
+        F.ci.setdefault(name, {}).update(boot68=tuple(np.percentile(v, [16, 84]).tolist()),
+                                         boot95=tuple(np.percentile(v, [2.5, 97.5]).tolist()),
+                                         boot_med=float(np.median(v)), boot_n=int(v.size))
+    return dict(values={k: np.array(v) for k, v in vals.items()}, flagged=[f for _, f in res],
+                outliers=sorted(out_nu))
 
 
 # --------------------------------------------------------------------------------------------------------------------
@@ -928,25 +1019,14 @@ class PointZ:
 
 
 @dataclass
-class Knee:
-    set: int
-    E: float                #: where the departure starts
-    side: str               #: "above" or "below"
-    dev_end: float          #: log departure at the set's end, beyond its offset
-    dchi2: float
-    lo: float               #: the departing range (MeV)
-    hi: float
-
-
-@dataclass
 class Range:
     set: int
     target: int
     lo: float
     hi: float
-    kind: str               #: "points", "bins", "knee"
+    kind: str               #: "points", "bins"
     dev: float              #: log
-    z: float                #: max |z| (points, bins) or √Δχ² (knee)
+    z: float                #: max |z|
     n: int
     note: str = ""
 
@@ -1095,55 +1175,128 @@ def point_outliers(o: Obs, F: Fit, loo: dict, sets: list, targets: list, I_of: d
     return out, allz, fls, ntest
 
 
-def knees(o: Obs, F: Fit, loo: dict, nsets: int, set_group, min_nodes: int = 6, min_side: int = 2,
-          dchi2_min: float = 25.0, dev_min: float = 0.02) -> list[Knee]:
-    """Change points: per set with ≥ ``min_nodes`` thinned averages against the consensus of the fit without its
-    group, the residual r = y - μ against a constant (the offset) and against a hinge c + Δ·max(0, x - x_c) (a
-    departure above x_c) or c + Δ·max(0, x_c - x) (below), x_c scanned over its nodes with ≥ ``min_side`` nodes
-    departing; weights 1 / (s² + σ_δ² + var μ). A knee: Δχ² > ``dchi2_min`` (scan included: about 5σ) and a departure
-    at the end above ``dev_min``."""
+@dataclass
+class SetExcess:
+    """A set's raw points about a local smooth fit of their own, per factor-2 bin (bin -1: every point above
+    E_SMOOTH): χ²/dof with the pre-floor errors, and the excess relative scatter that makes it 1."""
+    set: int
+    bin: int
+    n: int
+    med_err: float          #: median pre-floor relative error of the points
+    chi2dof: float          #: mean z² about the local fit
+    excess: float           #: σ with mean d²/(v + σ²) = 1 (0 if χ²/dof ≤ 1)
+    excess_mad: float       #: √(max(0, (1.4826 median |d|)² − median v)): robust to a few outliers
+    structure: bool         #: the bin is below the set's smooth_min_MeV
+
+
+E_SMOOTH = 5.12             #: MeV; the per-set excess is also summarised over all points above this energy
+
+
+def set_excess(k: int, sd, I, exclude=(), min_points: int = 20, min_nb: int = 6) -> list[SetExcess]:
+    """Per set and factor-2 bin: each used point (not in ``exclude``: flagged outlier points) against a weighted
+    quadratic in log E through the set's other points within ±3I(E) (pre-floor errors; at least ``min_nb``):
+    d = log r − fit, v = e² + var fit. χ²/dof = mean d²/v; the excess σ solves mean d²/(v + σ²) = 1. Structure
+    narrower than 3I that the quadratic does not follow counts as excess (resonance regions)."""
+    from scipy.optimize import brentq
+
+    m = sd.used.copy()
+    ex = np.asarray(list(exclude), int)
+    if ex.size:
+        m[ex] = False
+    x, r, er = sd.x[m], np.log(sd.y[m] / sd.K[m]), sd.e[m] / sd.y[m]
+    if x.size < min_points:
+        return []
+    h = 3 * np.asarray(I(x), float)
+    lo, hi = np.searchsorted(x, x - h), np.searchsorted(x, x + h, side="right")
+    d2, v0, e0, xe = [], [], [], []
+    for i in range(x.size):
+        j = np.r_[lo[i]:i, i + 1:hi[i]]
+        if j.size < min_nb:
+            continue
+        t = np.log(x[j] / x[i])
+        X = np.c_[np.ones(j.size), t, t ** 2]
+        W = 1.0 / er[j] ** 2
+        try:
+            Hi = np.linalg.inv(X.T @ (W[:, None] * X))
+        except np.linalg.LinAlgError:
+            continue
+        b = Hi @ (X.T @ (W * r[j]))
+        d2.append((r[i] - b[0]) ** 2)
+        v0.append(er[i] ** 2 + Hi[0, 0])
+        e0.append(er[i])
+        xe.append(x[i])
+    d2, v0, e0, xe = (np.array(a) for a in (d2, v0, e0, xe))
     out = []
-    for k in range(nsets):
-        q = o.take((o.set == k) & o.thin & ~o.gross)
-        if q.n < min_nodes:
+    bins = ebin(xe) if xe.size else np.array([], int)
+    for bb, mm in [(int(b), bins == b) for b in np.unique(bins)] + [(-1, xe > E_SMOOTH)]:
+        if mm.sum() < min_points:
             continue
-        g = int(set_group[k])
-        Fr = ref_fit(k, F, loo, set_group)
-        cons = consensus(o, Fr, exclude_group=g)
-        mu = np.array([cons.get(int(n), (np.nan, np.nan, 0))[0] for n in q.node])
-        vm = np.array([cons.get(int(n), (np.nan, np.nan, 0))[1] for n in q.node])
-        ok = np.isfinite(mu)
-        if ok.sum() < min_nodes:
-            continue
-        o_ = np.argsort(q.E[ok])
-        E = q.E[ok][o_]
-        x = np.log2(E)
-        r = (q.y[ok] - mu[ok])[o_]
-        w = 1.0 / (q.s[ok] ** 2 + Fr.delta_of(q.E[ok]) ** 2 + vm[ok])[o_]
-        c0 = np.sum(w * r) / w.sum()
-        chi0 = np.sum(w * (r - c0) ** 2)
-        best = None
-        for j in range(1, x.size - 1):
-            for side in ("above", "below"):
-                h = np.maximum(0, x - x[j]) if side == "above" else np.maximum(0, x[j] - x)
-                if (h > 0).sum() < min_side or (h == 0).sum() < 2:
-                    continue
-                X = np.c_[np.ones_like(x), h]
-                th = np.linalg.solve(X.T @ (w[:, None] * X), X.T @ (w * r))
-                chi = np.sum(w * (r - X @ th) ** 2)
-                if best is None or chi0 - chi > best[0]:
-                    best = (chi0 - chi, j, side, th[1] * h.max())
-        if best and best[0] > dchi2_min and abs(best[3]) > dev_min:
-            d, j, side, dev = best
-            lo, hi = (E[j], E[-1]) if side == "above" else (E[0], E[j])
-            out.append(Knee(k, float(E[j]), side, float(dev), float(d), float(lo), float(hi)))
+        dd, vv = d2[mm], v0[mm]
+        c2 = float(np.mean(dd / vv))
+        s = 0.0
+        if c2 > 1:
+            s = float(np.sqrt(brentq(lambda s2: np.mean(dd / (vv + s2)) - 1.0, 0.0, max(1.0, 10 * dd.max()))))
+        mad = 1.4826 * np.median(np.sqrt(dd))
+        out.append(SetExcess(k, bb, int(mm.sum()), float(np.median(e0[mm])), c2, s,
+                             float(np.sqrt(max(0.0, mad ** 2 - np.median(vv)))),
+                             bool(bb >= 0 and EDGES[bb + 1] <= sd.smooth_min)))
     return out
 
 
-def ranges(sets, targets, cell_z, point_z_all, knee_list, z_cell=None, z_point=None, z_join: float = 2.0) -> list:
+def _cell_ranges(cell_z, z_cell=None, z_join: float = 2.0) -> list:
+    """Bins ranges: a set × bin cell with |z| > ``Z_CELL`` (or |z| > z_join and |ratio − 1| > ``DEV_LARGE``) joined with
+    adjacent bins of the same sign and |z| > z_join. Returns [(set, target, first bin, last bin, [cells])]."""
+    z_cell = Z_CELL if z_cell is None else z_cell
+    by, out = {}, []
+    for c in cell_z:
+        by.setdefault((c.set, c.target), {})[c.bin] = c
+    for (k, t), cb in by.items():
+        done = set()
+        for b0, c in sorted(cb.items()):
+            big = abs(c.z) > z_cell or (abs(c.z) > z_join and abs(np.expm1(c.dev)) > DEV_LARGE)
+            if not big or b0 in done:
+                continue
+            s = np.sign(c.z)
+            a = b0
+            while a - 1 in cb and np.sign(cb[a - 1].z) == s and abs(cb[a - 1].z) > z_join:
+                a -= 1
+            b = b0
+            while b + 1 in cb and np.sign(cb[b + 1].z) == s and abs(cb[b + 1].z) > z_join:
+                b += 1
+            done |= set(range(a, b + 1))
+            out.append((k, t, a, b, [cb[i] for i in range(a, b + 1)]))
+    return out
+
+
+def _null_rep(args):
+    o, F, nsets, set_group, seed = args
+    oo = simulate(o, F, np.random.default_rng(seed))
+    Fs = fit(oo, slope=F.slope)
+    cz = cell_outliers(oo, Fs, {}, nsets, set_group)
+    cr = _cell_ranges(cz)
+    z = np.array([c.z for c in cz])
+    dev = np.array([c.dev for c in cz])
+    return dict(ncells=int(z.size), n3=int(np.sum(np.abs(z) > Z_CELL)),
+                n10=int(np.sum((np.abs(z) > 2) & (np.abs(z) <= Z_CELL) & (np.abs(np.expm1(dev)) > DEV_LARGE))),
+                nranges=len(cr), nbins=int(sum(b - a + 1 for _, _, a, b, _ in cr)),
+                n_ext=int(sum((b - a + 1) - sum(abs(c.z) > Z_CELL for c in cs) for _, _, a, b, cs in cr)))
+
+
+def null_calibration(o: Obs, F: Fit, nsets: int, set_group, reps: int = 200, seed: int = 1000) -> dict:
+    """Null simulations on the real design (``simulate`` from the robust fit, no outliers, every group in the fit,
+    one refit per replicate; consensus without each set's group, σ's from the replicate's fit): the chance rates per
+    corpus of the cell rules (|z| > Z_CELL; the 10 % rule) and of the bins ranges and the bins the |z| > 2 joining
+    adds to them."""
+    res = _pmap(_null_rep, [(o, F, nsets, set_group, seed + r) for r in range(reps)])
+    per = lambda key: float(np.mean([r[key] for r in res]))  # noqa: E731
+    return dict(reps=reps, ncells=per("ncells"), cells_z3=per("n3"), cells_10=per("n10"), ranges=per("nranges"),
+                range_bins=per("nbins"), joined_bins=per("n_ext"))
+
+
+def ranges(sets, targets, cell_z, point_z_all, z_cell=None, z_point=None, z_join: float = 2.0) -> list:
     """Flagged ranges per set: a flagged point (|z| > ``Z_POINT``) with its neighbours (in the set's order) of the same
-    sign and |z| > ``z_join``; a flagged set × bin cell (|z| > ``Z_CELL``) with adjacent bins of the same sign and
-    |z| > z_join; each knee's departing range."""
+    sign and |z| > ``z_join``; a flagged set × bin cell (``_cell_ranges``) with adjacent bins of the same sign and
+    |z| > z_join."""
     z_cell = Z_CELL if z_cell is None else z_cell
     z_point = Z_POINT if z_point is None else z_point
     out = []
@@ -1165,31 +1318,11 @@ def ranges(sets, targets, cell_z, point_z_all, knee_list, z_cell=None, z_point=N
             out.append(Range(k, targets.index(sets[k].target), float(x[a]), float(x[b]), "points",
                              float(np.sum(w * dev[a:b + 1]) / w.sum()), float(np.max(np.abs(zz[a:b + 1]))), b - a + 1,
                              "below smooth_min_MeV" if x[b] < sets[k].smooth_min else ""))
-    by = {}
-    for c in cell_z:
-        by.setdefault((c.set, c.target), {})[c.bin] = c
-    for (k, t), cb in by.items():
-        done = set()
-        for b0, c in sorted(cb.items()):
-            big = abs(c.z) > z_cell or (abs(c.z) > z_join and abs(np.expm1(c.dev)) > DEV_LARGE)
-            if not big or b0 in done:
-                continue
-            s = np.sign(c.z)
-            a = b0
-            while a - 1 in cb and np.sign(cb[a - 1].z) == s and abs(cb[a - 1].z) > z_join:
-                a -= 1
-            b = b0
-            while b + 1 in cb and np.sign(cb[b + 1].z) == s and abs(cb[b + 1].z) > z_join:
-                b += 1
-            cs = [cb[i] for i in range(a, b + 1)]
-            done |= set(range(a, b + 1))
-            w = np.array([1 / c_.err ** 2 for c_ in cs])
-            out.append(Range(k, t, float(EDGES[a]), float(EDGES[b + 1]), "bins",
-                             float(np.sum(w * [c_.dev for c_ in cs]) / w.sum()), float(max(abs(c_.z) for c_ in cs)),
-                             sum(c_.n for c_ in cs)))
-    for kn in knee_list:
-        out.append(Range(kn.set, targets.index(sets[kn.set].target), kn.lo, kn.hi, "knee", kn.dev_end,
-                         float(np.sqrt(kn.dchi2)), 0, f"departs {kn.side} {kn.E:.3g} MeV"))
+    for k, t, a, b, cs in _cell_ranges(cell_z, z_cell, z_join):
+        w = np.array([1 / c_.err ** 2 for c_ in cs])
+        out.append(Range(k, t, float(EDGES[a]), float(EDGES[b + 1]), "bins",
+                         float(np.sum(w * [c_.dev for c_ in cs]) / w.sum()), float(max(abs(c_.z) for c_ in cs)),
+                         sum(c_.n for c_ in cs)))
     return sorted(out, key=lambda r: (r.target, sets[r.set].key, r.lo))
 
 
@@ -1225,7 +1358,6 @@ class Analysis:
     point_all: dict
     scatter: dict           #: set -> (point indices, excess scatter)
     n_points_tested: int
-    knees: list
     ranges: list
     rho_thin: tuple
     warnings: list
@@ -1233,6 +1365,13 @@ class Analysis:
     keep: dict = field(default_factory=dict)    #: target -> keep list (labels) and whose choice
     keep_analysis: "Analysis | None" = None
     cover: dict = field(default_factory=dict)   #: set -> its used energy ranges (``coverage``)
+    boot: dict = field(default_factory=dict)    #: ``bootstrap`` output
+    null: dict = field(default_factory=dict)    #: ``null_calibration`` output
+    fit_shape: "Fit | None" = None              #: the robust set with the lab-family shape terms
+    family: np.ndarray | None = None            #: lab family index per set (-1: none)
+    excess: list = field(default_factory=list)  #: ``SetExcess`` per set and bin
+    keep_info: dict = field(default_factory=dict)   #: target -> {"why": {set: reason}, "gaps": [...]}
+    keep_cuts: dict = field(default_factory=dict)   #: subentry -> energy ranges cut from it in the proposed keep list
 
     def group_of(self, k):
         return int(self.set_group[k])
@@ -1264,7 +1403,7 @@ def build_obs(sets, targets, avg, grid, set_group) -> tuple[Obs, np.ndarray]:
 
 
 def analyse(data_dir, corpus: str, sector: str, compute: bool = True, intervals: bool = True,
-            keep: bool = False) -> Analysis:
+            keep: bool = False, boot_reps: int = 100, null_reps: int = 200) -> Analysis:
     """The full analysis; with ``keep`` also the analysis of the keep sets (``KYLE_KEEP``, and proposals for the
     other targets, ``propose_keep``) alone (``keep_sets``)."""
     if sector not in INTEGRAL:
@@ -1276,23 +1415,30 @@ def analyse(data_dir, corpus: str, sector: str, compute: bool = True, intervals:
         I_of[t], I_note[t] = target_width(t, compute)
     from . import resolution as RES
 
-    A = analyse_sets(sets, I_of, I_note, corpus, sector, intervals, warnings)
+    A = analyse_sets(sets, I_of, I_note, corpus, sector, intervals, warnings, boot_reps=boot_reps,
+                     null_reps=null_reps)
     A.resolution = [RES.of_set(sd) for sd in sets]
     if keep:
         A.keep = {t: ([s for s, _ in v], "Kyle 12-15") for t, v in KYLE_KEEP.items() if t in A.targets}
-        for t, v in propose_keep(A).items():
+        prop, why, A.keep_cuts = propose_keep(A)
+        for t, v in prop.items():
             A.keep.setdefault(t, (v, "proposed"))
+        for t in A.targets:
+            A.keep_info[t] = {"why": why.get(t, {}), "gaps": keep_gaps(A, t)}
         sub = keep_sets(A)
         A.keep_analysis = analyse_sets(sub, {t: I_of[t] for t in {sd.target for sd in sub}}, I_note, corpus, sector,
-                                       intervals, [])
+                                       intervals, [], boot_reps=boot_reps, null_reps=null_reps)
     return A
 
 
 def analyse_sets(sets: list, I_of: dict, I_note: dict | None = None, corpus: str = "", sector: str = "",
-                 intervals: bool = True, warnings: list | None = None, slope: bool = True) -> Analysis:
+                 intervals: bool = True, warnings: list | None = None, slope: bool = True, boot_reps: int = 100,
+                 null_reps: int = 200) -> Analysis:
     """Every statistic of a list of ``SetData`` with the targets' widths ``I_of``: pre-clean (``gross_cells``),
-    robust fit (``robust``), profile intervals, leave-one-group-out fits and their jackknife intervals, per-target fits, the
-    cell tests, the set fits, cell and point outliers, knees and the flagged ranges."""
+    robust fit (``robust``), profile intervals, the parametric bootstrap (``bootstrap``), leave-one-group-out fits,
+    per-target fits, the fit with the lab-family shapes, the chance rates of the range rules (``null_calibration``),
+    the cell tests, the set fits, cell and point outliers, the flagged ranges and
+    the per-set excess scatter of the raw points (``set_excess``)."""
     targets = list(dict.fromkeys(sd.target for sd in sets))
     gkeys = list(dict.fromkeys((sd.target, sd.group or sd.key) for sd in sets))
     set_group = np.array([gkeys.index((sd.target, sd.group or sd.key)) for sd in sets])
@@ -1308,7 +1454,8 @@ def analyse_sets(sets: list, I_of: dict, I_note: dict | None = None, corpus: str
     if intervals:
         F = fit(o, intervals=True, slope=slope)
     loo = loo_fits(o, F, slope=slope)
-    jackknife(F, loo)
+    boot = bootstrap(o, F, flagged, reps=boot_reps) if boot_reps else {}
+    null = null_calibration(o, F, len(sets), set_group, reps=null_reps) if null_reps else {}
     rng = {}
     for i, name in enumerate(F.names()):
         vals = [(Fg.values()[i] if name in Fg.names() and len(Fg.values()) == len(F.values()) else np.nan, g)
@@ -1331,12 +1478,29 @@ def analyse_sets(sets: list, I_of: dict, I_note: dict | None = None, corpus: str
     sf = set_fits(o, F, loo, sets, set_group)
     cz = cell_outliers(o, F, loo, len(sets), set_group)
     pz, pall, fls, ntest = point_outliers(o, F, loo, sets, targets, I_of, set_group, centers)
-    kn = knees(o, F, loo, len(sets), set_group)
-    rg = ranges(sets, targets, cz, pall, kn)
+    rg = ranges(sets, targets, cz, pall)
+    fam = np.full(len(sets), -1)
+    names = list(LAB_FAMILIES)
+    for k, sd in enumerate(sets):
+        for i, ents in enumerate(LAB_FAMILIES.values()):
+            if _sub(sd)[:5] in ents:
+                fam[k] = i
+    top = [i for i, nm in enumerate(F.names()) if nm.startswith("delta") and EDGES[int(nm[5:])] >= 40.0]
+    try:
+        Fsh = fit(o, intervals=top if intervals else False, slope=slope, shape=(fam, names))
+        Fsh = Fsh if Fsh.shape_names else None
+    except Exception as exc:  # noqa: BLE001
+        (warnings if warnings is not None else []).append(f"lab-family shape fit: {exc}")
+        Fsh = None
+    flagged_pts = {}
+    for p_ in pz:
+        flagged_pts.setdefault(p_.set, []).append(p_.i)
+    ex = [e for k, sd in enumerate(sets) for e in set_excess(k, sd, I_of[sd.target], flagged_pts.get(k, []))]
     A = Analysis(corpus, sector, sets, targets, I_of, I_note or {}, grid, avg, o, F, set_group, centers, gross,
-                    flagged, F_all, loo, rng, per_t, Fn, cl, sf, cz, pz, pall, fls, ntest, kn, rg,
+                    flagged, F_all, loo, rng, per_t, Fn, cl, sf, cz, pz, pall, fls, ntest, rg,
                     thin_correlation(AV.width()), warnings or [])
     A.cover = {k: coverage(sd, I_of[sd.target]) for k, sd in enumerate(sets)}
+    A.boot, A.null, A.fit_shape, A.family, A.excess = boot, null, Fsh, fam, ex
     return A
 
 
@@ -1390,43 +1554,175 @@ def _union_len(rs) -> float:
     return tot + (cur[1] - cur[0] if cur else 0.0)
 
 
-def propose_keep(A: Analysis, max_sets: int = 4, min_year: int = 1970, nu_max: float = 2.0) -> dict:
-    """A keep list per target without Kyle's: candidates are sets in the robust fit, from ``min_year`` on, with no
-    flagged range, |ν̂| < ``nu_max`` σ_ν against the others; greedily the one adding the most log-energy coverage of
-    the target's used range (ties: more points per factor 2 in energy, the resolution proxy), until nothing is added
-    or ``max_sets``. Returns {target: [subentries]}."""
-    F = A.fit
-    flagged = {r.set for r in A.ranges if not r.note.startswith("below")}
-    out = {}
-    for t in A.targets:
-        if t in KYLE_KEEP:
+def _depth(ranges_by_group: dict, lo: float, hi: float) -> list[tuple[float, float, list]]:
+    """Segments of [lo, hi] with the groups covering each: [(a, b, [groups])], ranges in MeV."""
+    pts = {lo, hi}
+    for rs in ranges_by_group.values():
+        for a, b in rs:
+            pts |= {min(max(a, lo), hi), min(max(b, lo), hi)}
+    pts = sorted(pts)
+    out = []
+    for a, b in zip(pts[:-1], pts[1:]):
+        if b <= a:
             continue
-        cand = []
-        for k, sd in enumerate(A.sets):
-            s = A.set_fit[k]
-            if sd.target != t or not s.in_fit or k in flagged or _year(sd) < min_year or not np.isfinite(s.nu):
-                continue
-            if abs(s.nu) > nu_max * F.sig_nu:
-                continue
-            cov = A.cover[k]
-            dens = sd.used.sum() / max(_union_len(cov), 0.1)
-            cand.append((k, cov, dens))
-        chosen, have = [], []
-        while cand and len(chosen) < max_sets:
-            gain = [(_union_len(have + c[1]) - _union_len(have), c[2], c) for c in cand]
-            g, _, best = max(gain, key=lambda v: (round(v[0], 2), v[1]))
-            if g < 0.05:
-                break
-            chosen.append(best[0])
-            have += best[1]
-            cand.remove(best)
-        if chosen:
-            out[t] = [_sub(A.sets[k]) for k in chosen]
+        mid = np.sqrt(a * b)
+        out.append((a, b, [g for g, rs in ranges_by_group.items() if any(u <= mid <= v for u, v in rs)]))
     return out
 
 
+def _score(ranges_by_group: dict, lo: float, hi: float, cap: int = 2) -> float:
+    """Σ over segments of log2 length × min(groups covering, cap)."""
+    return float(sum(np.log2(b / a) * min(len(g), cap) for a, b, g in _depth(ranges_by_group, lo, hi)))
+
+
+def _group_cover(A: Analysis, ks) -> list:
+    return [r for k in ks for r in A.cover[k] if r[1] > r[0]]
+
+
+def _cut_used(sd, cuts) -> np.ndarray:
+    """sd.used without the points inside the ``cuts`` [(lo, hi)] (MeV, inclusive)."""
+    used = sd.used.copy()
+    for lo, hi in cuts:
+        used &= ~((sd.x >= lo * (1 - 1e-9)) & (sd.x <= hi * (1 + 1e-9)))
+    return used
+
+
+def keep_reason(A: Analysis, k: int, floor: float = None, min_year: int = 1970, nu_max: float = 2.0,
+                max_cut: float = 1 / 3) -> tuple[str, str, list]:
+    """(kind, reason, cuts) for set k in a proposed keep list. kind "": it passes (after the cuts); "offset": only its
+    offset is beyond ``nu_max`` σ_ν (a fallback where nothing else covers); "out": it cannot be kept. Flagged ranges
+    (structure region aside) whose deviation exceeds the current 2 % floor are cut from the set (the cuts); a set whose
+    cuts take more than ``max_cut`` of its log-energy coverage is out."""
+    floor = FLOOR_NOW if floor is None else floor
+    sd, s = A.sets[k], A.set_fit[k]
+    if not s.in_fit:
+        return "out", "not in the robust fit" + (" (group set apart)" if any(
+            A.group_of(k) == g for g, *_ in A.flagged_groups) else " (no averages)"), []
+    if _year(sd) < min_year:
+        return "out", f"before {min_year}", []
+    big = [r for r in A.ranges if r.set == k and not r.note.startswith("below") and abs(np.expm1(r.dev)) > floor]
+    cuts = [(r.lo, r.hi) for r in big]
+    if cuts:
+        full = _union_len(A.cover[k])
+        left = _union_len(coverage(replace(sd, used=_cut_used(sd, cuts)), A.I_of[sd.target])) if A.I_of else full
+        if full > 0 and 1 - left / full > max_cut:
+            r = max(big, key=lambda r: np.log2(max(r.hi, r.lo * 1.0001) / r.lo))
+            return "out", (f"flagged ranges beyond the {100 * floor:.0f} % floor take {100 * (1 - left / full):.0f} % "
+                           f"of its range (e.g. {r.lo:.3g}–{r.hi:.3g} MeV, {r.kind}, "
+                           f"{100 * np.expm1(r.dev):+.1f} %)"), cuts
+    if not np.isfinite(s.nu) or abs(s.nu) > nu_max * A.fit.sig_nu:
+        return "offset", f"offset {100 * np.expm1(s.nu):+.1f} % beyond {nu_max:g} σ_ν", cuts
+    return "", "", cuts
+
+
+def _cut_text(cuts) -> str:
+    return ", ".join(f"{a:.3g}" + (f"–{b:.3g}" if b > a * 1.0001 else "") + " MeV" for a, b in cuts)
+
+
+def propose_keep(A: Analysis, max_groups: int = 6, min_gain: float = 0.05, **kw) -> tuple[dict, dict, dict]:
+    """Keep lists for the targets without Kyle's, by normalisation groups, each kept whole (every set of it that
+    passes ``keep_reason``; a group with a set that is "out" is not a candidate). A set passes if it is in the robust
+    fit, from 1970 on, its flagged ranges beyond the 2 % floor take at most a third of its range (they are cut), and
+    |ν̂| < 2σ_ν against the others. Greedily the candidate group that most raises Σ log2 length × min(groups covering,
+    2) over the target's used range (two independent groups wherever the data allow; ties: more points per factor 2),
+    until it adds less than ``min_gain`` or ``max_groups``; then, where nothing chosen covers, groups that fail only
+    the offset criterion (fallback, marked). Returns ({target: [subentries]}, {target: {set: reason}},
+    {subentry: cuts})."""
+    out, why, cut = {}, {}, {}
+    for t in A.targets:
+        ks = [k for k, sd in enumerate(A.sets) if sd.target == t]
+        res = {k: keep_reason(A, k, **kw) for k in ks}
+        why[t] = {k: (r[1] if r[0] else (f"flagged beyond the floor at {_cut_text(r[2])}" if r[2] else ""))
+                  for k, r in res.items()}
+        if t in KYLE_KEEP:
+            continue
+        allr = _group_cover(A, ks)
+        if not allr:
+            continue
+        lo, hi = min(a for a, _ in allr), max(b for _, b in allr)
+        groups = {}
+        for k in ks:
+            if A.set_fit[k].n > 0:
+                groups.setdefault(A.group_of(k), []).append(k)
+
+        def cov(v):
+            return [r for k in v for r in (coverage(replace(A.sets[k], used=_cut_used(A.sets[k], res[k][2])),
+                                                    A.I_of[t]) if A.I_of else A.cover[k])]
+
+        cand = {g: v for g, v in groups.items() if all(res[k][0] == "" for k in v)}
+        fall = {g: v for g, v in groups.items() if g not in cand and all(res[k][0] in ("", "offset") for k in v)}
+        for g, v in groups.items():
+            if g not in cand and g not in fall:
+                for k in v:
+                    if res[k][0] != "out":
+                        why[t][k] = "another set of its group is out"
+        chosen = {}
+        for pool, cap, tag in ((cand, 2, ""), (fall, 1, "fallback")):
+            while pool and len(chosen) < max_groups:
+                base = _score(chosen, lo, hi, cap)
+                best = None
+                for g, v in pool.items():
+                    cv = cov(v)
+                    gain = _score({**chosen, g: cv}, lo, hi, cap) - base
+                    dens = sum(A.sets[k].used.sum() for k in v) / max(_union_len(cv), 0.1)
+                    if best is None or (round(gain, 2), dens) > (round(best[1], 2), best[2]):
+                        best = (g, gain, dens, cv)
+                if best[1] < min_gain:
+                    break
+                chosen[best[0]] = best[3]
+                del pool[best[0]]
+                for k in groups[best[0]]:
+                    if tag:
+                        why[t][k] = f"fallback (kept although {res[k][1]}: nothing else covers its energies)"
+        for pool in (cand, fall):
+            for g, v in pool.items():
+                for k in v:
+                    why[t][k] = (why[t][k] + "; " if why[t][k] else "") + \
+                        f"group not chosen (adds < {min_gain:g} factor-2 of new coverage)"
+        if chosen:
+            out[t] = [_sub(A.sets[k]) for g in chosen for k in groups[g]]
+            for g in chosen:
+                for k in groups[g]:
+                    if res[k][2]:
+                        cut[_sub(A.sets[k])] = res[k][2]
+                        why[t][k] = f"kept without {_cut_text(res[k][2])}" + (
+                            "; " + why[t][k] if why[t][k].startswith("fallback") else "")
+    return out, why, cut
+
+
+def keep_gaps(A: Analysis, t: str, min_len: float = 0.1) -> list:
+    """Energy regions of target t (within its used data) covered by fewer than min(2, groups with data there)
+    independent groups of the keep list: [(lo, hi, keep groups, [labels of the other sets with data there])], merged,
+    at least ``min_len`` in log2."""
+    subs = set(A.keep.get(t, ([], ""))[0])
+    ks = [k for k, sd in enumerate(A.sets) if sd.target == t and A.cover[k]]
+    if not ks:
+        return []
+    allg, keepg = {}, {}
+    for k in ks:
+        allg.setdefault(A.group_of(k), []).extend(A.cover[k])
+        if _sub(A.sets[k]) in subs:
+            keepg.setdefault(A.group_of(k), []).extend(A.cover[k])
+    lo = min(a for rs in allg.values() for a, _ in rs)
+    hi = max(b for rs in allg.values() for _, b in rs)
+    segs = []
+    for a, b, gs in _depth(allg, lo, hi):
+        mid = np.sqrt(a * b)
+        kg = [g for g, rs in keepg.items() if any(u <= mid <= v for u, v in rs)]
+        need = min(2, len(gs))
+        if len(kg) < need:
+            others = [A.sets[k].label for k in ks if A.group_of(k) in gs and A.group_of(k) not in kg
+                      and any(u <= mid <= v for u, v in A.cover[k])]
+            if segs and abs(segs[-1][1] - a) < 1e-9 * a and segs[-1][2] == len(kg):
+                segs[-1] = (segs[-1][0], b, len(kg), sorted(set(segs[-1][3]) | set(others)))
+            else:
+                segs.append((a, b, len(kg), sorted(set(others))))
+    return [s for s in segs if np.log2(s[1] / s[0]) >= min_len]
+
+
 def keep_sets(A: Analysis) -> list:
-    """Copies of the kept sets (``A.keep``; Kyle's list with points dropped from the high-energy end)."""
+    """Copies of the kept sets (``A.keep``; Kyle's list with points dropped from the high-energy end; the proposed
+    lists without their cuts, ``A.keep_cuts``)."""
     out = []
     for t, (subs, _) in A.keep.items():
         drop = dict(KYLE_KEEP.get(t, ()))
@@ -1434,7 +1730,7 @@ def keep_sets(A: Analysis) -> list:
             if sd.target != t or _sub(sd) not in subs:
                 continue
             n = drop.get(_sub(sd), 0)
-            used = sd.used.copy()
+            used = _cut_used(sd, A.keep_cuts.get(_sub(sd), []))
             if n:
                 used[np.flatnonzero(used)[-n:]] = False
             out.append(replace(sd, used=used))
