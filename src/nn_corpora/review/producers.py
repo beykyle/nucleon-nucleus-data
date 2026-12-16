@@ -4,14 +4,15 @@
 ==================  =====================================================================  ==========================
 producer            what                                                                   input (``ctx.inputs``)
 ==================  =====================================================================  ==========================
-windows             the rows of ``spec/windows.csv`` with a window band (an edge that is   the build; figures from
-                    borderline), with the evidence anchor and figure; per system the       ``window_figures`` (a dir)
+windows             the rows of ``spec/windows.csv`` with a window band (an edge that is   the build
+                    borderline), with the evidence anchor; per system the
                     final σ_tot use (``sigma_tot_use``)
 kd03_distance       a used σ_tot / σ_R set far from KD03 (|mean| > 25 %) or offset as      the build; KD03 (cache or
                     a whole (median > 5 %, 75 % on one side): look; a review aid           jitr at the pinned rev)
 odd_a               odd-A fractions of 5 % or more (``odd_a``): per system and sector,     the build
                     and per record in an isotope's file
 norm_groups         an entry's angular subentries in separate groups by reference          the build, EXFOR BIB
+duplicates          a data set whose (x, y, y_err) repeat another subentry's in the build   the build
 flags               the EXFOR FLAG rows of ``spec/flags.csv`` and the records' FLAG notes  the build
 flag_census         census categories (unclear, drop) the flag table does not settle       ``census`` (JSON)
 preliminary         EXFOR STATUS (PRELM) and BIB mentions of preliminary data              the EXFOR database
@@ -48,14 +49,6 @@ def _systems_of(ctx: Context, sub: str) -> list[tuple[str, str]]:
 # windows
 # --------------------------------------------------------------------------------------------------------------------
 
-def window_figure(ctx: Context, corpus: str, stem: str, proj: str):
-    d = ctx.inputs.get("window_figures")
-    if d is None:
-        return None
-    f = d / f"{corpus}_{stem}_{proj}.png"
-    return f if f.exists() else None
-
-
 @producer("windows")
 def windows(ctx: Context):
     """A row of ``spec/windows.csv`` with a window band (an edge that is borderline): look. The rows themselves are
@@ -71,10 +64,9 @@ def windows(ctx: Context):
         band = [f"{n} band {W.fmt(b)} MeV" for n, b in (("W_ang", w.ang_check), ("W_int", w.int_check)) if b]
         if not band:
             continue
-        fig = window_figure(ctx, corpus, stem, proj)
         yield Item(corpus, stem, "window", "look", f"{w.label}: {', '.join(band)}",
                    f"{P.window_title(w)}. The edge is borderline: the band's data stay in use, marked; the run "
-                   "decides.", projectile=proj, evidence="; ".join(filter(None, (w.evidence, str(fig) if fig else ""))))
+                   "decides.", projectile=proj, evidence=w.evidence)
     yield from sigma_tot_use(ctx)
 
 
@@ -322,6 +314,58 @@ def norm_groups(ctx: Context):
                        " | ".join(f"{s}: {refs[s] or 'no REFERENCE'}" for s in subs)
                        + ". One group per reference (docs/METHODS.md); the same experiment cited twice would share one.",
                        projectile=proj[(entry, kind)], evidence="EXFOR BIB REFERENCE")
+
+
+# --------------------------------------------------------------------------------------------------------------------
+# duplicate data
+# --------------------------------------------------------------------------------------------------------------------
+
+#: a data set repeats another when every point's x, y and y_err agree to this many significant digits
+DUPLICATE_DIGITS = 6
+#: data sets with fewer points are not compared (one or two points can agree by chance)
+DUPLICATE_MIN_POINTS = 3
+
+
+def fingerprint(rec: dict):
+    """The record's points (x, y, y_err rounded to ``DUPLICATE_DIGITS`` significant digits, sorted), with its
+    observable; None below ``DUPLICATE_MIN_POINTS`` points."""
+    x, y, e = R.arrays(rec)
+    if x.size < DUPLICATE_MIN_POINTS:
+        return None
+    pts = sorted(zip(*(tuple(float(f"{v:.{DUPLICATE_DIGITS}g}") for v in a) for a in (x, y, e))))
+    return R.observable(rec), tuple(pts)
+
+
+@producer("duplicates")
+def duplicates(ctx: Context):
+    """A data set whose (x, y, y_err) points repeat those of a data set of another subentry anywhere in the build (the
+    same measurement compiled twice, or copied into another subentry): look, on each of them. The ``*_direct``
+    copies (the same sets with the TALYS step) are not compared."""
+    seen: dict = defaultdict(list)
+    for corpus, stem in ctx.all_systems:
+        for sec, recs in ctx.records(corpus, stem).items():
+            if sec.endswith("_direct"):
+                continue
+            for r in recs:
+                fp = fingerprint(r)
+                if fp is not None:
+                    seen[fp].append((corpus, stem, sec, r))
+    for group in seen.values():
+        if len({str(r["EXFORAccessionNumber"])[:8] for *_, r in group}) < 2:
+            continue
+        for corpus, stem, sec, r in group:
+            if not ctx.covers(corpus, stem):
+                continue
+            sub = str(r["EXFORAccessionNumber"])[:8]
+            other = [o for o in group if str(o[3]["EXFORAccessionNumber"])[:8] != sub]
+            names = "; ".join(f"{R.set_label(o)} ({c}/{s} {sc}{'' if R.energy_of(o) is None else f', {R.energy_of(o):g} MeV'})"
+                              for c, s, sc, o in other)
+            yield Item(corpus, stem, "duplicate data", "look",
+                       f"points repeat {', '.join(sorted({str(o[3]['EXFORAccessionNumber']) for o in other}))}",
+                       f"Its {len(r['data']['x'])} points (x, y, y_err to {DUPLICATE_DIGITS} significant digits) are "
+                       f"those of {names}. Status here: {R.status(r)}; there: "
+                       + ", ".join(sorted({R.status(o) for *_, o in other})) + ".",
+                       subentry=sub, record=R.set_key(r), projectile=_proj(r))
 
 
 # --------------------------------------------------------------------------------------------------------------------

@@ -75,7 +75,7 @@ def test_trace_skips_unchanged_and_code_locations():
     rec["chain"] = rec["chain"][:1]
     assert not T.has_review_steps(rec)
     assert T.class_location("error_floor").startswith("src/nn_corpora/chain.py:")
-    assert T.cited("as decisions.E_MAX says")[0].startswith("decisions.E_MAX src/nn_corpora/decisions.py:")
+    assert T.cited("as decisions.E_CAP says")[0].startswith("decisions.E_CAP src/nn_corpora/decisions.py:")
 
 
 def test_trace_drop_without_exfor_is_partial():
@@ -474,10 +474,160 @@ def test_integral_figure_draws_unused_points_open_and_band_points_larger(windows
     rec["curation"]["window_band"] = {"window": "int", "range_MeV": [1.28, 2.56], "reason": "r", "evidence": "e"}
     fig = P.integral_figure("Ar_40", "neutron_total", [rec], R.Palette({"neutron_total": [rec]}), "elm", kd=False,
                             row=row)
+    assert len(fig.axes) == 2                                   # one panel per decade: 0.1-1 and 1-10 MeV
     lines = [ln for ln in fig.axes[0].get_lines() if ln.get_marker() not in ("None", "", None)]
     open_ = [ln for ln in lines if to_rgba(ln.get_markerfacecolor()) == to_rgba("white")
              and ln.get_fillstyle() == "full"]
     assert any(list(ln.get_xdata()) == [0.5, 1.0] for ln in open_)
+    lines = [ln for ln in fig.axes[1].get_lines() if ln.get_marker() not in ("None", "", None)]
     band = [ln for ln in lines if ln.get_fillstyle() == "bottom"]
     assert [list(b.get_xdata()) for b in band] == [[1.5, 2.0]] and band[0].get_markersize() > 4
     plt.close(fig)
+
+
+# --------------------------------------------------------------------------------------------------------------------
+# correlated systematics, figure rules
+# --------------------------------------------------------------------------------------------------------------------
+
+DRIFT = {"group": "13569/drift", "fraction": 0.0679, "kind": "shape", "form": "linear above E0",
+         "mode": "high_energy_drift", "E0_MeV": 50, "E_ref_MeV": 300, "zero_mean": True}
+SHIELD_A = {"group": "self_shielding/class_A", "fraction": 0.02, "kind": "shape", "form": "tabulated",
+            "mode": "self_shielding_class", "class": "A", "class_weight": 1, "s_steps": [0.04, 0.024, 0],
+            "s_edges_MeV": [1.63, 3.26, 6.5], "E_MeV": [1.0, 2.0, 4.0], "fraction_profile": [0.02, 0.012, 0.0],
+            "prior_mean_profile": [0.02, 0.012, 0.0], "zero_mean": False, "thickness_atoms_per_b": None}
+
+
+def _tot(sub, x, comps, y=4.0, err=0.02):
+    x = np.asarray(x, float)
+    return {"EXFORAccessionNumber": sub, "sector": "neutron_total", "type": "SIG", "projectile": "neutron",
+            "target": "Pb-208", "source": "A.Author, et al., Journal 1, 1 (1999)",
+            "data": {"x": x.tolist(), "y": (y * np.ones_like(x)).tolist(), "y_err": (err * y * np.ones_like(x)).tolist()},
+            "curation": {"status": "use", "reasons": []}, "chain": [], "norm_group": comps[0]["group"],
+            "normalization_components": comps}
+
+
+def test_term_profiles():
+    from nn_corpora.review import systematics as S
+
+    scale = {"group": "g", "fraction": 0.05, "kind": "scale"}
+    np.testing.assert_allclose(S.profile(scale, [1.0, 100.0]), [0.05, 0.05])
+    np.testing.assert_allclose(S.profile(DRIFT, [10.0, 50.0, 175.0, 300.0]), [0, 0, 0.0679 * 0.5, 0.0679])
+    step = {"group": "s", "fraction": 0.1, "kind": "shape", "form": "step below E_max", "E_max_MeV": 1.5}
+    np.testing.assert_allclose(S.profile(step, [1.0, 2.0]), [0.1, 0.0])
+    np.testing.assert_allclose(S.profile(SHIELD_A, [0.95, 2.1, 4.2, 7.0, 100.0]), [0.02, 0.012, 0.0, 0.0, 0.0])
+    np.testing.assert_allclose(S.prior_mean(SHIELD_A, [1.0]), [0.02])
+    assert S.size(DRIFT) == "a = 6.79 % at 300 MeV, linear above 50 MeV"
+    with pytest.raises(ValueError):
+        S.profile({"group": "x", "kind": "shape", "form": "cubic"}, [1.0])
+
+
+def test_correlation_of_two_records_sharing_a_drift_group():
+    """V_ij = δ_ij (y_err/y)² + Σ u_m(E_i) u_m(E_j) over shared groups: two records with their own scale and one
+    drift group correlate only above 50 MeV, by the drift."""
+    from nn_corpora.review import systematics as S
+
+    a = _tot("13569010", [100.0, 300.0], [{"group": "a", "fraction": 0.03, "kind": "scale"}, DRIFT])
+    b = _tot("13569018", [100.0, 300.0], [{"group": "b", "fraction": 0.04, "kind": "scale"}, DRIFT])
+    cor = S.correlation([a, b])
+    assert [blk[1:] for blk in cor["blocks"]] == [(0, 2), (2, 4)]
+    u = 0.0679
+    va = 0.02 ** 2 + 0.03 ** 2 + u ** 2                         # a at 300 MeV
+    vb = 0.02 ** 2 + 0.04 ** 2 + u ** 2
+    np.testing.assert_allclose(cor["V"][1, 3], u * u)
+    np.testing.assert_allclose(cor["C"][1, 3], u * u / np.sqrt(va * vb))
+    np.testing.assert_allclose(cor["V"][0, 1], 0.03 ** 2 + (u * 0.2) * u)
+    assert S.pick_points(np.geomspace(1, 99, 50)).size == 6        # three per decade
+
+
+def test_trace_terms_name_the_other_records_of_a_group(tmp_path):
+    from nn_corpora.review import systematics as S
+
+    d = tmp_path / "data" / "elm" / "neutron_total"
+    d.mkdir(parents=True)
+    a = _tot("13569018", [1.0, 100.0], [{"group": "13569018", "fraction": 0.005, "kind": "scale"}, DRIFT, SHIELD_A])
+    b = _tot("13569010", [100.0, 200.0], [{"group": "13569010", "fraction": 0.005, "kind": "scale"}, DRIFT])
+    (d / "Pb_208.json").write_text(json.dumps([a]))
+    (d / "Ca_40.json").write_text(json.dumps([b]))
+    S._members.cache_clear()
+    terms = {t["group"]: t for t in T.terms(a, tmp_path / "data", "elm", "neutron_total", "Pb_208")}
+    assert terms["13569/drift"]["shared"] == ["13569010 (Ca_40)"] and terms["13569018"]["shared"] == []
+    assert terms["self_shielding/class_A"]["form"] == "tabulated"
+    assert any("correlated term 13569/drift" in s for s in T.trace_record(a, allow_replay=False).text())
+    fig = T.terms_figure(a)
+    labels = [t.get_text() for t in fig.axes[0].get_legend().get_texts()]
+    assert any("prior mean" in s for s in labels) and any("13569/drift" in s for s in labels)
+    plt.close(fig)
+
+
+def test_correlation_figure_names_records_and_axes():
+    a = _tot("13569010", np.geomspace(1, 300, 40), [{"group": "a", "fraction": 0.03, "kind": "scale"}, DRIFT])
+    b = _tot("13569018", np.geomspace(20, 300, 30), [{"group": "b", "fraction": 0.04, "kind": "scale"}, DRIFT])
+    fig = P.correlation_figure("Pb_208", [a, b], "elm")
+    ax = fig.axes[0]
+    assert len(ax.get_yticklabels()) == 2 and "MeV" in ax.get_yticklabels()[0].get_text()
+    assert ax.get_xlabel() and ax.get_ylabel() and "correlation" in fig.axes[1].get_ylabel()
+    plt.close(fig)
+
+
+def test_window_band_is_a_labelled_bar_not_a_hatch(windows_csv):
+    from nn_corpora.review import changes as CH
+
+    row = CH.read_windows(windows_csv)[("elm", "Ar_40", "n")]
+    fig, ax = plt.subplots()
+    ax.set_xscale("log")
+    P.draw_windows(ax, row, 0.1, 10.0)
+    assert not any(p.get_hatch() for p in ax.patches)
+    assert any("window band 1.28–2.56 MeV" == t.get_text() for t in ax.texts)
+    assert any(a.arrow_patch is not None for a in ax.texts if hasattr(a, "arrow_patch"))
+    plt.close(fig)
+
+
+def test_integral_panels_per_decade_with_robust_limits_and_context():
+    rec = _tot("Z9999003", np.geomspace(0.5, 50.0, 200), [{"group": "g", "fraction": 0.05, "kind": "scale"}])
+    rec["data"]["y"] = (4.0 + 0.2 * np.sin(np.arange(200))).tolist()
+    rec["data"]["y"][10] = 1000.0                                   # one wild point
+    ctx_rec = dict(_tot("Z9999004", np.geomspace(1.0, 5.0, 20), [{"group": "h", "fraction": 0.05, "kind": "scale"}]))
+    fig = P.integral_figure("C_12", "neutron_total", [rec], R.Palette({"neutron_total": [rec]}), "elm_light",
+                            kd=False, context=[ctx_rec], context_label="natC data (grey, context)")
+    assert len(fig.axes) == 3                                       # 0.1-1, 1-10, 10-100 MeV
+    assert fig.axes[0].get_ylim()[1] < 100                          # the wild point does not set the range
+    assert any("outside the y range" in t.get_text() for t in fig.axes[0].texts)
+    labels = [t.get_text() for t in fig.axes[0].get_legend().get_texts()]
+    assert "natC data (grey, context)" in labels
+    plt.close(fig)
+    assert P.decades([0.05, 0.5, 5.0]) == [(0.01, 0.1), (0.1, 1.0), (1.0, 10.0)]
+    assert P.robust_ylim([1, 2, 3, 1000], q=(0, 75)) is not None
+
+
+def test_ratio_is_log_where_it_spans_decades():
+    lo = P.energy_slots([_rec(10.0, y=(1.0, 0.9, 1.1), typ="ECS_Rutherford")])
+    hi = P.energy_slots([_rec(100.0, y=(1.0, 1e-2, 1e-4), typ="ECS_Rutherford")])
+    assert not P.is_log("ratio", lo) and P.is_log("ratio", hi) and P.is_log("dsdo", lo) and not P.is_log("ay", hi)
+    assert P.offsets("ratio", hi * 2) == [1.0, 10.0 ** -P.decade_step(hi * 2)]
+
+
+def test_sigma_tot_figure_marks_the_averaging_width(talys_tree, windows_csv, monkeypatch):
+    from nn_corpora.review import changes as CH
+
+    monkeypatch.setattr(P, "_weights", lambda rec: (_ for _ in ()).throw(KeyError("synthetic")))
+    row = CH.read_windows(windows_csv)[("elm", "Ar_40", "n")]
+    fig = P.sigma_tot_figure(_sigtot(np.linspace(0.2, 8.0, 400)), "Ar_40", "C0", None, "elm", compute=False, row=row)
+    labels = [t.get_text() for t in fig.axes[0].get_legend().get_texts()]
+    assert any(s.startswith("±I(E)") for s in labels) and any(s.startswith("±3I(E)") for s in labels)
+    plt.close(fig)
+
+
+def test_kd03_cache_writes_through_a_unique_temporary(tmp_path, monkeypatch):
+    """Concurrent jobs computing one curve never share a temporary file: the old fixed name stays untouched and no
+    temporary is left behind."""
+    from nn_corpora.review import kd03
+
+    monkeypatch.setattr(kd03, "CACHE", tmp_path)
+    key = kd03._key(kind="t", proj="n", A=1, Z=1)
+    fixed = kd03._path("t", "n", 1, 1, key).with_suffix(".tmp.npz")
+    fixed.write_text("another job's file")
+    y = kd03._cached("t", "n", 1, 1, True, lambda: [1.0, 2.0])
+    np.testing.assert_allclose(y, [1.0, 2.0])
+    assert fixed.read_text() == "another job's file"
+    assert sorted(p.name for p in tmp_path.iterdir()) == sorted([fixed.name, kd03._path("t", "n", 1, 1, key).name])
+    np.testing.assert_allclose(kd03._cached("t", "n", 1, 1, False, None), [1.0, 2.0])

@@ -35,7 +35,8 @@ from pathlib import Path
 import numpy as np
 
 from .. import chain as C
-from .common import DATA, REPO, load, observable, set_label, status, status_reasons, stem_label
+from . import systematics as S
+from .common import DATA, REPO, load, observable, set_key, set_label, status, status_reasons, stem_label
 from ..serialize import record_files
 
 REVIEW_STAGES = ("curate", "evaluate", "model")
@@ -227,6 +228,8 @@ class Trace:
             out += [f"       {line}" for line in t.summary()]
         if self.note:
             out.append(f"    note: {self.note}")
+        for c in S.components(r):
+            out.append(f"    correlated term {c['group']}: {S.form_of(c)}, {S.size(c)}")
         return out
 
 
@@ -479,6 +482,55 @@ def figure(t: Trace):
     if t.mode == "raw":
         for a in (ax, *lower):
             a.set_xlabel(xlab)
+    fig.tight_layout()
+    return fig
+
+
+# --------------------------------------------------------------------------------------------------------------------
+# correlated error terms
+# --------------------------------------------------------------------------------------------------------------------
+
+def terms(rec: dict, data: Path, corpus: str, sector: str, stem: str) -> list[dict]:
+    """The record's correlated error terms (``systematics.components``), each with group, kind, form, size, reason and
+    the other records of the build in its group (``systematics.others``)."""
+    key = set_key(rec)
+    return [dict(group=c["group"], kind=c.get("kind", "scale"), form=S.form_of(c), size=S.size(c),
+                 reason=c.get("reason", ""), shared=S.others(data, corpus, sector, c["group"], stem, key))
+            for c in S.components(rec)]
+
+
+def terms_figure(rec: dict):
+    """The profiles u(E) of the record's correlated terms over its energy range (percent of the value; a scale term
+    flat; a signed term's prior mean dashed), with the record's own y_err / y in grey for comparison."""
+    import matplotlib.pyplot as plt
+
+    x, y, e = (np.asarray(rec["data"][k], float) for k in ("x", "y", "y_err"))
+    ok = x > 0
+    lo, hi = (x[ok].min(), x[ok].max()) if ok.any() else (0.1, 300.0)
+    E = np.geomspace(lo, hi, 600) if hi > lo else np.array([lo])
+    fig, ax = plt.subplots(figsize=(9, 3.8))
+    ax.plot(x[ok], 100 * e[ok] / np.abs(y[ok]), ".", ms=2, color="0.7", zorder=1,
+            label="y_err / y of each point (uncorrelated)")
+    for k, c in enumerate(S.components(rec)):
+        col = f"C{k % 10}"
+        ax.plot(E, 100 * S.profile(c, E), color=col, lw=2, zorder=3,
+                label=f"{c['group']}: {S.form_of(c)}, {S.size(c)}")
+        if c.get("prior_mean_profile"):
+            ax.plot(E, 100 * S.prior_mean(c, E), color="k", lw=1.0, ls=(0, (4, 3)), zorder=4,
+                    label=f"{c['group']}: prior mean shift (dashed black; equal to its 1σ)")
+    from matplotlib.ticker import FuncFormatter, LogLocator, NullFormatter
+
+    ax.set_xscale("log")
+    ax.xaxis.set_major_locator(LogLocator(subs=(1.0, 2.0, 5.0)))
+    ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
+    ax.xaxis.set_minor_formatter(NullFormatter())
+    ax.set_xlabel("lab energy (MeV)")
+    ax.set_ylabel("u(E): 1σ of the term (% of the value)")
+    ax.set_title(f"Correlated error terms of {set_label(rec)}", fontsize=10)
+    ax.legend(fontsize=7, loc="upper left", bbox_to_anchor=(1.01, 1.0), frameon=False)
+    ax.grid(alpha=0.3, which="both")
+    top = max([float(np.nanmax(100 * S.profile(c, E))) for c in S.components(rec)] + [1.0])
+    ax.set_ylim(0, 1.25 * top)
     fig.tight_layout()
     return fig
 

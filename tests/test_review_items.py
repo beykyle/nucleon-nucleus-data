@@ -130,21 +130,19 @@ def test_context_covers_only_its_systems(build):
 
 def test_windows_producer(build, tmp_path):
     """A row with a window band is a look; a row without one is the system's rule (the dossier's table), no item."""
-    figs = tmp_path / "figs"
-    figs.mkdir()
-    (figs / "elm_Pb_0_n.png").write_bytes(b"png")
-    got = [it for it in I.collect(I.Context(build, inputs={"window_figures": figs}), ["windows"])
+    got = [it for it in I.collect(I.Context(build), ["windows"])
            if it.kind == "window"]
     assert [(it.system, it.level) for it in got] == [("Pb_0", "look")]
-    assert "W_int band 0.32-0.64" in got[0].title and str(figs / "elm_Pb_0_n.png") in got[0].evidence
+    assert "W_int band 0.32-0.64" in got[0].title and got[0].evidence == "evidence/windows.md#n-pb"
+
 
 def test_no_producer_compares_with_an_earlier_build():
     """The dossier states the final curation: no change-log producer (the change gate is its own tool)."""
     import nn_corpora.review.producers  # noqa: F401
     from nn_corpora.review import changes as CH
 
-    assert set(I.PRODUCERS) == {"windows", "kd03_distance", "odd_a", "norm_groups", "flags", "flag_census",
-                                "preliminary", "notes"}
+    assert set(I.PRODUCERS) == {"windows", "kd03_distance", "odd_a", "norm_groups", "duplicates", "flags",
+                                "flag_census", "preliminary", "notes"}
     assert not hasattr(CH, "to_json")
 
 
@@ -372,7 +370,7 @@ def test_a_crowded_target_keeps_one_colour_per_group_and_repeats_with_a_variant(
     fig = P.integral_figure("Pb_208", "neutron_total", [dict(r, sector="neutron_total") for r in recs],
                             R.Palette({"neutron_total": [dict(r, sector="neutron_total") for r in recs]}), "elm",
                             kd=False)
-    assert len(fig.axes) == -(-len(recs) // P.PANEL_SETS)                # split over panels
+    assert len(fig.axes) == len(P.decades(np.concatenate([r["data"]["x"] for r in recs])))   # one per decade
     import matplotlib.pyplot as plt
     plt.close(fig)
 
@@ -520,3 +518,141 @@ def test_a_subentry_at_many_energies_in_a_slot_gets_one_range_label():
     assert [got.get(id(r)) for r in few] == [None, "4–4.5 MeV (2 energies)"]
     assert [got.get(id(r)) for r in many] == [None] * (len(many) - 1) + ["4–4.4 MeV (5 energies)"]
     assert len(got) == 2
+
+
+# --------------------------------------------------------------------------------------------------------------------
+# duplicates, keep lists, consistency links, context, correlated systematics
+# --------------------------------------------------------------------------------------------------------------------
+
+def test_duplicates_producer(build):
+    """A data set whose x, y and y_err repeat another subentry's is a look on both; runs of one subentry and the
+    *_direct copies are not duplicates."""
+    d = build / "data" / "elm" / "elastic_diff_xs"
+    recs = json.loads((d / "Pb_208.json").read_text())
+    copy = _rec("J0005002", E=40.0, norm_group="J0005002")                     # E0001002's points at another energy
+    recs.append(copy)
+    (d / "Pb_208.json").write_text(json.dumps(recs))
+    got = [it for it in I.collect(I.Context(build), ["duplicates"])]
+    subs = {it.subentry for it in got}
+    assert "J0005002" in subs and "E0001002" in subs and "F0002002" in subs   # every set with these points
+    it = next(i for i in got if i.subentry == "J0005002")
+    assert it.level == "look" and it.record == "J0005002" and "E0001002" in it.title
+    assert PR.fingerprint(_rec("K0006002")) == PR.fingerprint(_rec("K0007002", E=3.0))
+    short = _rec("K0006002")
+    short["data"] = {"x": [1.0], "y": [1.0], "y_err": [0.1]}
+    assert PR.fingerprint(short) is None
+
+
+def _consistency(tmp_path, keep):
+    d = tmp_path / "cons" / "elm" / "neutron_total"
+    d.mkdir(parents=True)
+    (d / "summary.json").write_text(json.dumps({"keep": keep}))
+    (d / "target_Pb_208.png").write_bytes(b"png")
+    (tmp_path / "cons" / "elm" / "neutron_total.html").write_text("<html></html>")
+    return tmp_path / "cons"
+
+
+def test_keep_list_and_consistency_links(build, tmp_path):
+    cons = _consistency(tmp_path, {"Pb_208": [["10047092", "99999002"], "proposed"]})
+    ctx = I.Context(build, [("elm", "Pb_208")])
+    D = PG.Dossier(ctx, "elm", "Pb_208", [], build / "review", compute_kd=False, consistency=cons)
+    links = dict(D.consistency_links())
+    href = links["consistency report (neutron_total)"]
+    assert href.endswith("neutron_total.html#Pb_208")
+    assert (build / "review" / "elm" / href.split("#")[0]).resolve() == (cons / "elm" / "neutron_total.html").resolve()
+    html = D.keep_html()
+    assert "keep list (proposed)" in html and "10047092" in html and "not in this system's files" in html
+    assert 'href="#row-' in html and "#keep-Pb_208" in html
+    assert PG.Dossier(ctx, "elm", "Pb_208", [], build / "review", compute_kd=False).keep_html() == ""
+
+
+def test_an_isotope_that_is_most_of_its_element_shows_the_element_as_context(build):
+    ctx = I.Context(build)
+    assert PG.context_stem(ctx, "elm", "Pb_208") is None              # 52 % of natPb
+    assert PG.context_stem(ctx, "elm", "Pb_0") is None
+    d = build / "data" / "elm_light" / "neutron_total"
+    d.mkdir(parents=True)
+    for stem in ("C_0", "C_12"):
+        (d / f"{stem}.json").write_text(json.dumps([_rec("10884005", "neutron_total", None, target=stem)]))
+    assert PG.context_stem(I.Context(build), "elm_light", "C_12") == "C_0"
+
+
+def test_sigma_tot_terms_and_correlation_on_the_page(build, tmp_path, monkeypatch):
+    """The dossier's σ_tot section: a table of the correlated groups with the rows in each, the correlation figure,
+    and the trace page of a σ_tot record lists its correlated terms; systematics.html is linked."""
+    from nn_corpora.review import systematics as S
+
+    d = build / "data" / "elm" / "neutron_total"
+    drift = {"group": "13569/drift", "fraction": 0.0679, "kind": "shape", "form": "linear above E0",
+             "mode": "high_energy_drift", "E0_MeV": 50, "E_ref_MeV": 300}
+    x = np.geomspace(10, 300, 30).tolist()
+    recs = [_rec(s, "neutron_total", None, target="Pb-208", norm_group=s,
+                 data={"x": x, "y": [5.0] * 30, "y_err": [0.1] * 30},
+                 normalization_components=[{"group": s, "fraction": 0.01, "kind": "scale", "reason": "sample"}, drift])
+            for s in ("13569018", "13732002")]
+    (d / "Pb_208.json").write_text(json.dumps(recs))
+    S._members.cache_clear()
+    monkeypatch.setattr(P.kd03, "CACHE", tmp_path / "no_cache")
+    ctx = I.Context(build, [("elm", "Pb_208")])
+    D = PG.Dossier(ctx, "elm", "Pb_208", [], build / "review", compute_kd=False, sigma_tot=False,
+                   window_figures=False)
+    D.make_figures()
+    html = D.sigma_tot_terms_html()
+    assert "13569/drift" in html and "high_energy_drift" in html and "corr_neutron_total.png" in html
+    assert (build / "review" / "elm" / "Pb_208" / "corr_neutron_total.png").exists()
+    row = next(r for r in D.rows if r.sector == "neutron_total")
+    page = (build / "review" / "elm" / D.make_traces(row)).read_text()
+    assert "Correlated error terms" in page and "1 other record" in page and "systematics.html" in page
+
+
+def test_systematics_page_explains_every_term_with_build_examples(tmp_path):
+    """systematics.html: the drift amplitude computed from the overlap table (a = Σ d b / Σ b² / √2 = 0.068), the
+    self-shielding steps, the τ widening, step terms and implausible errors, with worked examples from the build."""
+    from nn_corpora.review import systematics as S
+
+    d = tmp_path / "data" / "elm" / "neutron_total"
+    d.mkdir(parents=True)
+    table = [{"E_MeV": [100, 150], "deficit": [0.01, 0.03]}, {"E_MeV": [150, 200], "deficit": [0.04, 0.05]},
+             {"E_MeV": [200, 250], "deficit": [0.06, 0.09]}, {"E_MeV": [250, 300], "deficit": [0.07, 0.1]}]
+    modes = {"modes": {
+        "normalisation": {"definition": "one scale term per physical sample", "default_fraction": 0.05},
+        "high_energy_drift": {"form": "linear above E0", "E0_MeV": 50.0, "E_ref_MeV": 300.0, "evidence": "Pruitt",
+                              "prior": {"amplitude": {"distribution": "half_normal", "scale": 0.0679},
+                                        "overlap_table": table},
+                              "group_key": "setup", "groups": {"14661/x/drift": {"setup": "LANSCE",
+                                                                                  "records": ["14661008 (Ni-0)"]}}},
+        "self_shielding_class": {"form": "tabulated", "definition": "u = w tau s", "s_edges_MeV": [1.63, 3.26, 6.5],
+                                 "class_s": {"A": [0.04, 0.024, 0.0], "B": [0.02, 0.01, 0.0]},
+                                 "element_s": {"20": [0.04, 0.04, 0.01]}, "prior": {"A": "c_A ~ N(1, 1)"},
+                                 "cap": 0.3, "evidence": "pairs", "groups": {}},
+        "self_shielding_tau": {"group_key": "<subentry>/self_shielding_tau", "records": ["14661008 (Ni-0)"]}}}
+    (d / "systematic_modes.json").write_text(json.dumps(modes))
+    drift = {"group": "14661/x/drift", "fraction": 0.0679, "kind": "shape", "form": "linear above E0",
+             "mode": "high_energy_drift", "E0_MeV": 50, "E_ref_MeV": 300}
+    cls = {"group": "self_shielding/class_A", "fraction": 0.0139, "kind": "shape", "form": "tabulated",
+           "mode": "self_shielding_class", "class": "A", "class_weight": 1, "s_steps": [0.04, 0.024, 0],
+           "s_edges_MeV": [1.63, 3.26, 6.5], "E_MeV": [1.1, 2.7], "fraction_profile": [0.0139, 0.0083],
+           "prior_mean_profile": [0.0139, 0.0083], "thickness_atoms_per_b": None}
+    tau = {"group": "14661008/self_shielding_tau", "fraction": 0.0173, "kind": "shape", "form": "tabulated",
+           "mode": "self_shielding_tau", "E_MeV": [1.1, 2.7], "fraction_profile": [0.0173, 0.0104]}
+    x = np.geomspace(0.5, 300, 40).tolist()
+    ni = _rec("14661008", "neutron_total", None, target="Ni-0", norm_group="14661008",
+              data={"x": x, "y": [3.0] * 40, "y_err": [0.03] * 40},
+              normalization_components=[{"group": "14661008", "fraction": 0.01, "kind": "scale"}, drift, cls, tau])
+    fin = _rec("13569018", "neutron_total", None, target="Pb-208", norm_group="13569018",
+               data={"x": x, "y": [5.0] * 40, "y_err": [0.1] * 40},
+               normalization_components=[{"group": "13569018", "fraction": 0.005, "kind": "scale"}],
+               implausible_point_errors={"e_range_MeV": [None, 50], "reason": "too small"})
+    (d / "Ni_0.json").write_text(json.dumps([ni]))
+    (d / "Pb_208.json").write_text(json.dumps([fin]))
+    S._members.cache_clear()
+    page = S.write_page(tmp_path / "data", tmp_path / "review").read_text()
+    assert "<b>0.0679</b>" in page and "0.1575 / 1.64 / √2" in page
+    for anchor in ("normalisation", "drift", "self_shielding", "tau", "step", "implausible", "examples"):
+        assert f"id={anchor}>" in page
+    assert "√(1.6² − 1) = 1.249" in page and "too small" in page
+    assert "Pruitt 2020" in page and "natNi" in page and "Finlay 1993" in page
+    assert "b(200 MeV) = (200 − 50) / (300 − 50) = 0.60" in page
+    assert (tmp_path / "review" / "systematics" / "drift.png").exists()
+    import re
+    assert not re.search(r"\b(now|newly|previously)\b", page, re.I)

@@ -3,14 +3,20 @@
 - ``differential_figures``: dsigma/dOmega, sigma/sigma_R, A_y and (p,n) per target and observable. Energy slots
   (sets within ``SLOT_MEV`` of the slot's lowest energy share one), at most ``SLOTS_PER_FIGURE`` a figure, the lowest
   energy on top, offset by decades (cross sections) or additively (ratio, A_y); KD03 behind each slot at its energy.
-- ``integral_figure``: sigma_tot(n) or sigma_R(p) of one target, every set on one wide log-energy axis, KD03 behind.
+- ``integral_figure``: sigma_tot(n) or sigma_R(p) of one target, every set, one panel per energy decade, KD03 behind.
 - ``sigma_tot_figure``: one sigma_tot set: its points in grey, the excluded ranges shaded with their reasons, and the
-  I(E) = max(0.05E, 5D) averages (``nn_corpora.averaging``) with experimental and fluctuation-envelope errors.
+  I(E) = max(0.05E, 5D) averages (``nn_corpora.averaging``) with experimental and fluctuation-envelope errors, each
+  average marked with ±I (its width) and ±3I (the points it takes).
   The averaging convention is ``AVERAGING_NOTE``.
+- ``correlation_figure``: the correlation of a system's sigma_tot points implied by their correlated terms
+  (``systematics.correlation``).
+
+σ/σ_R is on a log scale (multiplicative offsets) where it spans decades (``is_log``); integral panels and sigma_tot
+figures take their y range from the 1st to 99th percentile of the points (``robust_ylim``), naming the points outside.
 
 Rules (Kyle): plain titles, axes with units and legends inside the figure; data drawn as reported (error bars are the
 record's y_err) in front of model curves; excluded / out-of-domain sets drawn with open markers and labelled so, data
-in a window band (``band``) half-filled, the bands hatched;
+in a window band (``band``) half-filled, the bands a labelled bar;
 legends name sets by subentry, first author and year; colour = normalisation group (``common.Palette``: the same
 colour means a shared normalisation, fixed across a target's figures); marker = subentry; the runs of a split
 subentry (``run``) share their subentry's marker and colour, the unflagged run filled and the others in lighter fills
@@ -38,8 +44,6 @@ MARKERS = ("o", "s", "^", "v", "D", "<", ">", "p", "h", "*")
 VARIANT_LS = ("-", (0, (4, 2)), (0, (1, 1.5)))
 VARIANT_MARKER = ("o", "s", "^")
 VARIANT_MARKER_FEW = ("D", "P", "X")
-#: integral figures with more sets than this split them over panels (the other panels' sets in grey behind)
-PANEL_SETS = 20
 KD_STYLE = dict(color="0.55", lw=1.2, zorder=1)
 OBS_TITLE = {"dsdo": "elastic dσ/dΩ", "ratio": "elastic σ/σ_R", "ay": "elastic A_y", "pn": "(p,n) IAS dσ/dΩ"}
 OBS_YLABEL = {"dsdo": r"d$\sigma$/d$\Omega$ (b/sr), × offset", "pn": r"d$\sigma$/d$\Omega$ (b/sr), × offset",
@@ -91,11 +95,31 @@ def pages(slots: list[Slot], per: int = SLOTS_PER_FIGURE) -> list[list[Slot]]:
     return [slots[i:i + size] for i in range(0, n, size)]
 
 
-def offsets(obs: str, slots: list[Slot]) -> list[float]:
-    """Offset of each slot, top (lowest energy, index 0) first: a factor 10^(-d k) for cross sections (d decades,
-    chosen so neighbouring slots barely overlap), an additive shift -k Δ for ratios and A_y."""
-    n = len(slots)
+#: σ/σ_R is drawn on a log scale (multiplicative offsets) where it spans more than this factor on a figure (5th to
+#: 95th percentile): at higher energies, where it falls by decades at large angles
+RATIO_LOG_SPAN = 20.0
+
+
+def is_log(obs: str, slots: list[Slot]) -> bool:
+    """Log y scale: cross sections always, σ/σ_R where its values span more than ``RATIO_LOG_SPAN``."""
     if obs in LOG_OBS:
+        return True
+    if obs != "ratio":
+        return False
+    ys = np.concatenate([arrays(r)[1] for s in slots for r in s.records] or [np.array([])])
+    ys = ys[ys > 0]
+    if ys.size < 2 or ys.size < sum(arrays(r)[1].size for s in slots for r in s.records):
+        return False
+    lo, hi = np.percentile(ys, [5, 95])
+    return hi / lo > RATIO_LOG_SPAN
+
+
+def offsets(obs: str, slots: list[Slot], log: bool | None = None) -> list[float]:
+    """Offset of each slot, top (lowest energy, index 0) first: a factor 10^(-d k) on a log scale (cross sections, and
+    σ/σ_R where ``is_log``; d decades, chosen so neighbouring slots barely overlap), an additive shift -k Δ for ratios
+    and A_y."""
+    n = len(slots)
+    if is_log(obs, slots) if log is None else log:
         d = decade_step(slots)
         return [10.0 ** (-d * k) for k in range(n)]
     step = additive_step(obs, slots)
@@ -206,7 +230,7 @@ def _marker_kw(rec, colour, marker):
 #: the legend title of the curated figures: what colour, marker and fill say
 CODING = ("colour: normalisation group (past 32 groups the colours repeat with dashed / dotted error bars); "
           "marker: subentry; lighter fill: a flagged run of a split subentry; open: excluded / out of domain; "
-          "half-filled, black edge: in a window band (hatched); [n]: row n of the table has notes")
+          "half-filled, black edge: in a window band (the labelled bar or bracket); [n]: row n of the table has notes")
 
 
 def _style_errorbar(eb, variant: int) -> None:
@@ -292,7 +316,8 @@ def differential_figures(stem: str, obs: str, projectile: str, records: list[dic
     slots = energy_slots(records)
     pgs = pages(slots)
     for ip, page in enumerate(pgs):
-        offs = offsets(obs, page)
+        log = is_log(obs, page)
+        offs = offsets(obs, page, log)
         nleg = sum(len(s.records) for s in page)
         pal = palette
         fig, ax = plt.subplots(figsize=(15, 4 + 1.05 * len(page)))
@@ -302,12 +327,12 @@ def differential_figures(stem: str, obs: str, projectile: str, records: list[dic
             if kd and obs in kd03.QUANTITY and A > 0:
                 y = kd03.angular(obs, projectile, A, Z, s.E, compute=compute_kd)
                 if y is not None:
-                    yy = y * off if obs in LOG_OBS else y + off
+                    yy = y * off if log else y + off
                     ax.plot(kd03.THETA, yy, **KD_STYLE, label=None if kd_drawn else f"{kd03.label(A)} at each group's energy")
                     kd_drawn = True
             b = baseline(obs)
             if b is not None:
-                ax.axhline(b + off, color="0.85", lw=0.7, zorder=0)
+                ax.axhline(b * off if log else b + off, color="0.85", lw=0.7, zorder=0)
             marks = slot_markers(s.records)
             several = _energies_of_a_subentry(s.records)
             elabels = energy_labels(s.records)
@@ -318,7 +343,7 @@ def differential_figures(stem: str, obs: str, projectile: str, records: list[dic
                 x, y, e = arrays(r)
                 mk = marks[k]
                 col = pal.of(r)
-                yy, ee = (y * off, e * off) if obs in LOG_OBS else (y + off, e)
+                yy, ee = (y * off, e * off) if log else (y + off, e)
                 ms = 4 + min(several.get(id(r), 0), 4)
                 eb = ax.errorbar(x, yy, ee, ls="none", ms=ms, lw=0.8, capsize=0, zorder=3 + k,
                                  label=_legend_label(r, badges=badges), **_marker_kw(r, col, mk))
@@ -337,23 +362,21 @@ def differential_figures(stem: str, obs: str, projectile: str, records: list[dic
                     i = int(np.argmin(x))
                     badge(ax, x[i], yy[i], n, col, offset=(-9 - 18 * (nb % 3), 7))     # staggered within a slot
                     nb += 1
-            if band_y:                                # the slot holds data in a window band: hatched behind
-                lo, hi = min(band_y), max(band_y)
-                pad = (hi / lo) ** 0.08 if obs in LOG_OBS and lo > 0 else 0.0
-                ax.axhspan(lo / pad if pad else lo - 0.1, hi * pad if pad else hi + 0.1, **WINDOW_STYLE["band"])
+            if band_y:                                # the slot holds data in a window band: a labelled bracket
+                band_bracket(ax, min(band_y), max(band_y), log)
             # slot label at the right end of the slot's data
             xs = np.concatenate([arrays(r)[0] for r in s.records])
             ys = np.concatenate([arrays(r)[1] for r in s.records])
             xr = float(np.nanmax(xs))
             yr = float(np.nanmedian(ys[xs >= np.nanpercentile(xs, 80)]))
-            tag = (f"×10$^{{{int(round(np.log10(off)))}}}$" if obs in LOG_OBS else
+            tag = (f"×10$^{{{int(round(np.log10(off)))}}}$" if log else
                    (f"{off:+g}" if off else "+0"))
-            ax.annotate(f"{s.label} ({tag})", (xr, yr * off if obs in LOG_OBS else yr + off),
+            ax.annotate(f"{s.label} ({tag})", (xr, yr * off if log else yr + off),
                         xytext=(6, 0), textcoords="offset points", fontsize=8, va="center", color="0.2")
-        if obs in LOG_OBS:
+        if log:
             ax.set_yscale("log")
         ax.set_xlabel(r"$\theta_{\rm cm}$ (deg)")
-        ax.set_ylabel(OBS_YLABEL[obs])
+        ax.set_ylabel(r"$\sigma/\sigma_{\rm R}$ × offset" if log and obs == "ratio" else OBS_YLABEL[obs])
         ax.set_xlim(0, 195)
         part = f", part {ip + 1} of {len(pgs)}" if len(pgs) > 1 else ""
         ax.set_title(f"{corpus}: {projectile} {OBS_TITLE[obs]} on {stem_label(stem)}, "
@@ -391,11 +414,92 @@ def kd_integral(stem: str, projectile: str, compute: bool = True):
     return kd03.integral_mixture(projectile, w, compute=compute)
 
 
+def decades(x) -> list[tuple[float, float]]:
+    """The energy decades [10^k, 10^(k+1)) that hold points of ``x`` (positive values), lowest first."""
+    x = np.asarray(x, float)
+    x = x[x > 0]
+    return [(10.0 ** k, 10.0 ** (k + 1)) for k in np.unique(np.floor(np.log10(x)).astype(int))] if x.size else []
+
+
+#: ``robust_ylim`` leaves out values further than this many scaled MADs from the median before taking percentiles
+ROBUST_MADS = 8.0
+
+
+def robust_ylim(y, log: bool = False, q=(1.0, 99.0), pad: float = 0.08) -> tuple[float, float] | None:
+    """y limits from the ``q`` percentiles of the values within ``ROBUST_MADS`` scaled median absolute deviations of
+    their median (a few wild points among a few dozen would set a percentile), padded by ``pad`` of the range (of the
+    decades on a log scale); None without finite values."""
+    y = np.asarray(y, float)
+    y = y[np.isfinite(y) & ((y > 0) if log else True)]
+    if not y.size:
+        return None
+    v = np.log(y) if log else y
+    med = np.median(v)
+    mad = 1.4826 * np.median(np.abs(v - med))
+    if mad > 0:
+        y = y[np.abs(v - med) <= ROBUST_MADS * mad]
+    lo, hi = np.percentile(y, q)
+    if log:
+        f = (hi / lo) ** pad if hi > lo else 1.3
+        return lo / f, hi * f
+    d = (hi - lo) or (abs(hi) * 0.1 or 1.0)
+    return lo - pad * d, hi + pad * d
+
+
+def _outside_note(ax, y, lim) -> None:
+    """Name the points outside a robust y range in the panel's corner."""
+    y = np.asarray(y, float)
+    n = int(np.sum((y < lim[0]) | (y > lim[1])))
+    if n:
+        ax.text(0.995, 0.01, f"{n} point{'s' if n > 1 else ''} outside the y range (1st–99th percentile)",
+                transform=ax.transAxes, ha="right", va="bottom", fontsize=7, color="0.35", zorder=60)
+
+
+def _integral_set(ax, r, k, palette, row, badges, sel):
+    """One set's points ``sel`` in an integral panel (``integral_figure``)."""
+    x, y, e = (v[sel] for v in arrays(r))
+    if not x.size:
+        return
+    col, var = palette.of(r), palette.variant(r)
+    nall = arrays(r)[0].size
+    many, few = nall > 300, nall <= 5
+    mk = (VARIANT_MARKER_FEW if few else VARIANT_MARKER)[min(var, 2)]
+    ms = 2.5 if many else (7 if few else 4)
+    # a used set's points: filled where in use, open inside W_int's clear part (not used, like excluded data),
+    # half-filled with a black edge and larger in a window band
+    inb = in_bands(x, B.ranges(r)) if not is_open(r) else np.zeros(x.shape, bool)
+    off = (in_bands(x, row.int_) & ~inb) if (row is not None and not is_open(r)) else np.zeros(x.shape, bool)
+    used = ~(inb | off)
+    kw = _marker_kw(r, col, mk) if used.any() else dict(marker=mk, mfc="white", mec=col, color=col)
+    if kw.get("fillstyle") == "bottom":      # the band is marked per point below, not on the whole set
+        kw = dict(marker=mk, mfc=col, mec=col, color=col)
+    eb = ax.errorbar(x, y, e, ls="none", ms=ms, lw=0.5 if many else 0.8, elinewidth=0.4 if many else 0.8,
+                     zorder=3 + k, label=_legend_label(r, False, badges) + f" ({nall} pt)",
+                     markevery=None if used.all() or not used.any() else used, **kw)
+    _style_errorbar(eb, var)
+    if off.any() and used.any():
+        ax.plot(x[off], y[off], ls="none", ms=ms, zorder=3 + k, marker=mk, color=col, mfc="white", mec=col)
+    if inb.any():
+        ax.plot(x[inb], y[inb], ls="none", ms=ms * BAND_SCALE, zorder=30 + k, marker=mk, color=col, mfc=col,
+                fillstyle="bottom", mfcalt="white", **BAND_EDGE)
+    n = (badges or {}).get(set_key(r))
+    xa = arrays(r)[0]
+    mid = int(np.argsort(xa)[xa.size // 2])
+    if n and sel[mid]:
+        badge(ax, xa[mid], arrays(r)[1][mid], n, col, offset=(0, 12))
+
+
+#: the context records of an integral figure (another file's sets, e.g. natC on the 12C page): grey, behind
+CONTEXT_STYLE = dict(ls="none", marker="o", ms=2.2, color="0.72", mfc="0.72", mec="0.72", zorder=1)
+
+
 def integral_figure(stem: str, sector: str, records: list[dict], palette: Palette, corpus: str = "",
-                    kd: bool = True, compute_kd: bool = True, row=None, badges=None):
-    """sigma_tot(n) or sigma_R(p) of one target, every set, KD03 behind, and the system's windows (``row``);
-    ``badges``: {set key: row number} drawn at each such set's middle point. More than ``PANEL_SETS`` sets: one panel
-    per ``PANEL_SETS`` (largest sets first), the other panels' sets in grey behind."""
+                    kd: bool = True, compute_kd: bool = True, row=None, badges=None, context=None,
+                    context_label: str = ""):
+    """sigma_tot(n) or sigma_R(p) of one target, every set, KD03 behind, and the system's windows (``row``), one panel
+    per energy decade (``decades``) with its y range from the 1st to 99th percentile of its points (``robust_ylim``);
+    ``badges``: {set key: row number} drawn at each such set's middle point; ``context``: records of another file
+    drawn grey behind (``context_label`` in the legend). One legend, right of the top panel."""
     import matplotlib.pyplot as plt
 
     proj = "neutron" if sector == "neutron_total" else "proton"
@@ -407,75 +511,58 @@ def integral_figure(stem: str, sector: str, records: list[dict], palette: Palett
         size[r["EXFORAccessionNumber"]] = max(size.get(r["EXFORAccessionNumber"], 0), len(r["data"]["x"]))
     order = [r for r in sorted(records, key=lambda r: (-size[r["EXFORAccessionNumber"]], r["EXFORAccessionNumber"],
                                                         set_key(r))) if arrays(r)[0].size]
-    npan = max(1, -(-len(order) // PANEL_SETS))
-    per = -(-len(order) // npan) if order else 1
-    panels = [order[i:i + per] for i in range(0, len(order), per)] or [[]]
+    context = [r for r in (context or []) if arrays(r)[0].size]
     xs = np.concatenate([arrays(r)[0] for r in order]) if order else np.array([])
-    xs = xs[xs > 0]
-    xmin, xmax = (xs.min(), xs.max()) if xs.size else (np.inf, 0.0)
-    fig, axs = plt.subplots(len(panels), 1, figsize=(22, 8 if len(panels) == 1 else 5.2 * len(panels)), sharex=True,
-                            squeeze=False)
-    kdc = None
-    if kd and np.isfinite(xmin):
-        kdc = kd_integral(stem, proj, compute_kd)
+    panels = decades(xs) or [(1.0, 10.0)]
+    fig, axs = plt.subplots(len(panels), 1, figsize=(22, 1.6 + 4.6 * len(panels)), squeeze=False)
+    kdc = kd_integral(stem, proj, compute_kd) if kd and xs.size else None
     A, _ = stem_AZ(stem)
-    for ip, (ax, recs) in enumerate(zip(axs[:, 0], panels)):
-        if len(panels) > 1:                          # the other panels' sets, grey, for context
-            for r in order:
-                if r in recs:
-                    continue
-                x, y, e = arrays(r)
-                ax.plot(x, y, ls="none", marker=".", ms=1.5, color="0.82", zorder=1)
-        for k, r in enumerate(recs):
-            x, y, e = arrays(r)
-            col, var = palette.of(r), palette.variant(r)
-            many, few = x.size > 300, x.size <= 5
-            mk = (VARIANT_MARKER_FEW if few else VARIANT_MARKER)[min(var, 2)]
-            ms = 2.5 if many else (7 if few else 4)
-            # a used set's points: filled where in use, open inside W_int's clear part (not used, like excluded
-            # data), half-filled with a black edge and larger in a window band
-            inb = in_bands(x, B.ranges(r)) if not is_open(r) else np.zeros(x.shape, bool)
-            off = (in_bands(x, row.int_) & ~inb) if (row is not None and not is_open(r)) else np.zeros(x.shape, bool)
-            used = ~(inb | off)
-            kw = _marker_kw(r, col, mk) if used.any() else dict(marker=mk, mfc="white", mec=col, color=col)
-            if kw.get("fillstyle") == "bottom":      # the band is marked per point below, not on the whole set
-                kw = dict(marker=mk, mfc=col, mec=col, color=col)
-            eb = ax.errorbar(x, y, e, ls="none", ms=ms, lw=0.5 if many else 0.8, elinewidth=0.4 if many else 0.8,
-                             zorder=3 + k, label=_legend_label(r, False, badges) + f" ({x.size} pt)",
-                             markevery=None if used.all() or not used.any() else used, **kw)
-            _style_errorbar(eb, var)
-            if off.any() and used.any():
-                ax.plot(x[off], y[off], ls="none", ms=ms, zorder=3 + k, marker=mk, color=col, mfc="white", mec=col)
-            if inb.any():
-                ax.plot(x[inb], y[inb], ls="none", ms=ms * BAND_SCALE, zorder=30 + k, marker=mk, color=col, mfc=col,
-                        fillstyle="bottom", mfcalt="white", **BAND_EDGE)
-            n = (badges or {}).get(set_key(r))
-            if n:
-                i = int(np.argsort(x)[x.size // 2])
-                badge(ax, x[i], y[i], n, col, offset=(0, 12))
+    handles: dict = {}
+    for ip, (ax, (lo, hi)) in enumerate(zip(axs[:, 0], panels)):
+        ax.set_xscale("log")
+        xlo, xhi = lo / 1.04, hi * 1.04
+        if xs.size:                                  # the decade, or the part of it the data reach
+            xlo, xhi = max(xlo, xs[xs > 0].min() / 1.04), min(xhi, xs.max() * 1.04)
+        ax.set_xlim(xlo, xhi)
+        shown = []
+        for r in context:
+            x, y, _ = arrays(r)
+            m = (x >= xlo) & (x < xhi)
+            if m.any():
+                ax.plot(x[m], y[m], **CONTEXT_STYLE, label=context_label or "context")
+        for k, r in enumerate(order):
+            x, y, _ = arrays(r)
+            sel = (x >= xlo) & (x < xhi)
+            if sel.any():
+                _integral_set(ax, r, k, palette, row, badges, sel)
+                shown.append(y[(x >= lo) & (x < hi)])
         if kdc is not None:
             E, sg = kdc
-            m = (E >= xmin / 1.5) & (E <= xmax * 1.5)
-            lab = kd03.label(A) if A else "KD03, natural-abundance mixture"
-            ax.plot(E[m], sg[m], **{**KD_STYLE, "lw": 1.8}, label=lab)
-        ax.set_xscale("log")
-        if np.isfinite(xmin) and row is not None:
-            draw_windows(ax, row, xmin / 1.5, xmax * 1.5, integral=True)
-            ax.set_xlim(xmin / 1.5, xmax * 1.5)
+            m = (E >= xlo) & (E <= xhi)
+            if m.any():
+                ax.plot(E[m], sg[m], **{**KD_STYLE, "lw": 1.8},
+                        label=kd03.label(A) if A else "KD03, natural-abundance mixture")
+        if row is not None:
+            draw_windows(ax, row, xlo, xhi, integral=True)
+        yy = np.concatenate(shown) if shown else np.array([])
+        lim = robust_ylim(yy)
+        if lim is not None:
+            ax.set_ylim(*lim)
+            _outside_note(ax, yy, lim)
         ax.set_ylabel(f"{q} (b)")
         ax.grid(alpha=0.25, which="both")
-        part = f"; panel {ip + 1} of {len(panels)} (grey: the other panels' sets)" if len(panels) > 1 else ""
-        if ip == 0:
-            ax.set_title(f"{corpus}: {q} ({'n' if proj == 'neutron' else 'p'}) on {stem_label(stem)}, "
-                         f"{len(records)} data sets (open markers: excluded / out of domain, or not used: inside "
-                         "W_int; half-filled, black edge, larger: points in a window band)"
-                         + (f"\n{window_title(row, True)}" if row is not None else "") + part)
-        elif part:
-            ax.set_title(part.lstrip("; "), fontsize=10)
-        ax.legend(fontsize=7, loc="upper left", bbox_to_anchor=(1.005, 1.0), frameon=False, ncol=1,
-                  title=("subentry author year (points)\n" + textwrap.fill(CODING, 52)) if ip == 0 else None,
-                  title_fontsize=7)
-    axs[-1, 0].set_xlabel("lab energy (MeV)")
+        ax.set_title(f"{lo:g}–{hi:g} MeV", fontsize=10, loc="right")
+        for h, lab in zip(*ax.get_legend_handles_labels()):
+            handles.setdefault(lab, h)
+        ax.set_xlabel("lab energy (MeV)")
+    axs[0, 0].set_title(f"{corpus}: {q} ({'n' if proj == 'neutron' else 'p'}) on {stem_label(stem)}, "
+                        f"{len(records)} data set{'s' if len(records) != 1 else ''}, one panel per energy decade "
+                        "(open markers: excluded / out of "
+                        "domain, or not used: inside W_int; half-filled, black edge, larger: points in a window band)"
+                        + (f"\n{window_title(row, True)}" if row is not None else ""), loc="left", fontsize=11)
+    axs[0, 0].legend(list(handles.values()), list(handles), fontsize=7, loc="upper left", bbox_to_anchor=(1.005, 1.0),
+                     frameon=False, ncol=1 if len(handles) <= 4 + 12 * len(panels) else 2,
+                     title="subentry author year (points)\n" + textwrap.fill(CODING, 52), title_fontsize=7)
     fig.tight_layout()
     return fig
 
@@ -500,17 +587,51 @@ def excluded_ranges(rec: dict) -> list[tuple[float | None, float | None, str]]:
 
 
 # --------------------------------------------------------------------------------------------------------------------
-# windows (spec/windows.csv): W_int shaded orange, the rest of W_ang yellow, window bands hatched
+# windows (spec/windows.csv): W_int shaded orange, the rest of W_ang yellow, window bands a labelled bar
 # --------------------------------------------------------------------------------------------------------------------
 
 WINDOW_STYLE = {
     "W_int": dict(color="#f6b26b", alpha=0.35, lw=0, zorder=0),
     "W_ang": dict(color="#ffe599", alpha=0.45, lw=0, zorder=0),
-    "band": dict(facecolor="none", edgecolor="0.35", hatch="///", lw=0.0, zorder=0.5),
 }
+#: a window band: a double-headed bar across the band at the top of the axes, labelled with its range
+BAND_BAR = dict(color="0.2", lw=1.6)
 WINDOW_LABEL = {"W_int": "W_int: integral data not used (resonance window)",
                 "W_ang": "rest of W_ang: angular data not used",
                 "band": "window band (between the clear-structure and outer edges; status use)"}
+
+
+def band_bar(ax, lo: float, hi: float, text: str, level: int = 0, label=None) -> None:
+    """A window band drawn as a double-headed bar from lo to hi near the top of the axes (``level`` stacks bars
+    downwards), with ``text`` on it; ``label`` names it in the legend."""
+    from matplotlib.transforms import blended_transform_factory
+
+    tr = blended_transform_factory(ax.transData, ax.transAxes)
+    y = 0.965 - 0.075 * level
+    ax.annotate("", xy=(hi, y), xytext=(lo, y), xycoords=tr, textcoords=tr, zorder=60,
+                arrowprops=dict(arrowstyle="<|-|>", mutation_scale=9, shrinkA=0, shrinkB=0, **BAND_BAR))
+    mid = np.sqrt(lo * hi) if ax.get_xscale() == "log" and lo > 0 else 0.5 * (lo + hi)
+    ax.text(mid, y - 0.012, text, transform=tr, ha="center", va="top", fontsize=8, color=BAND_BAR["color"],
+            zorder=60, bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none", alpha=0.85))
+    if label:
+        ax.plot([], [], marker="$↔$", ms=12, ls="none", color=BAND_BAR["color"], label=label)
+
+
+def band_bracket(ax, lo: float, hi: float, log: bool) -> None:
+    """The data of a slot in a window band (angular figures): a bracket from lo to hi at the left edge, labelled."""
+    from matplotlib.transforms import blended_transform_factory
+
+    tr = blended_transform_factory(ax.transAxes, ax.transData)
+    if log and lo > 0:
+        pad = (hi / lo) ** 0.08 if hi > lo else 1.2
+        a, b = lo / pad, hi * pad
+    else:
+        pad = 0.05 * max(hi - lo, 0.2)
+        a, b = lo - pad, hi + pad
+    ax.annotate("", xy=(0.006, b), xytext=(0.006, a), xycoords=tr, textcoords=tr, zorder=60,
+                arrowprops=dict(arrowstyle="|-|", mutation_scale=4, shrinkA=0, shrinkB=0, **BAND_BAR))
+    ax.text(0.012, np.sqrt(a * b) if log and a > 0 else 0.5 * (a + b), "window band", transform=tr, rotation=90,
+            ha="left", va="center", fontsize=7, color=BAND_BAR["color"], zorder=60)
 
 
 def _minus(bands, cuts):
@@ -561,18 +682,23 @@ def in_bands(E, bands) -> np.ndarray:
 
 
 def draw_windows(ax, row, xlo: float, xhi: float, label: bool = True, integral: bool = False) -> None:
-    """Shade a window row's W_int (orange) and the rest of its W_ang (yellow), hatch its window bands; each kind
-    labelled once (the legend says what the shades are)."""
+    """Shade a window row's W_int (orange) and the rest of its W_ang (yellow), and mark each window band by a labelled
+    bar (``band_bar``); each kind labelled once in the legend. Call it after the x scale is set."""
     from .. import decisions as D
 
     seen = set()
+    nb = 0
     for lo, hi, kind in window_spans(row, integral):
         a, b = (xlo if lo <= D.E_FLOOR_MEV else max(lo, xlo)), min(hi, xhi)
         if b <= a:
             continue
         lab = WINDOW_LABEL[kind] if label and kind not in seen else None
         seen.add(kind)
-        ax.axvspan(a, b, label=lab, **WINDOW_STYLE[kind])
+        if kind == "band":
+            band_bar(ax, a, b, f"window band {lo:g}–{hi:g} MeV", level=nb, label=lab)
+            nb += 1
+        else:
+            ax.axvspan(a, b, label=lab, **WINDOW_STYLE[kind])
 
 
 def window_title(row, integral: bool = False) -> str:
@@ -775,7 +901,7 @@ def pieces_without_averages(x, edges, E) -> list[tuple[float, float]]:
 def sigma_tot_figure(rec: dict, stem: str, colour, tf: TargetFluct | None = None, corpus: str = "", compute=True,
                      row=None):
     """One sigma_tot set: its points, the system's integral window (``row``: W_int orange, its window
-    bands hatched), the ranges the record itself leaves out, and the averages per piece between the window edges
+    bands a labelled bar), the ranges the record itself leaves out, and the averages per piece between the window edges
     (filled: outside W_int, of a used set; half-filled: in a window band; open: the others)."""
     import matplotlib.pyplot as plt
 
@@ -784,10 +910,13 @@ def sigma_tot_figure(rec: dict, stem: str, colour, tf: TargetFluct | None = None
     ax.errorbar(x, y, e, ls="none", marker="o", ms=2, color="0.6", mfc="0.6", mec="0.6", lw=0.4, zorder=2,
                 label=f"curated points ({x.size}; error bars: y_err)")
     xlo, xhi = (x[x > 0].min() / 1.6, x.max() * 1.6) if (x > 0).any() else (1e-2, 1e2)
+    ax.set_xscale("log")
+    ax.set_xlim(xlo, xhi)
     draw_windows(ax, row, xlo, xhi, integral=True)
-    for lo, hi in B.ranges(rec):
-        ax.axvspan(max(lo, xlo), min(hi, xhi), label="this set's window-band range",
-                   **{**WINDOW_STYLE["band"], "hatch": "\\\\\\"})
+    nb = len([s for s in window_spans(row, True) if s[2] == "band"])
+    for k, (lo, hi) in enumerate(B.ranges(rec)):
+        band_bar(ax, max(lo, xlo), min(hi, xhi), f"this set's window-band range {lo:g}–{hi:g} MeV", level=nb + k,
+                 label="this set's window-band range" if k == 0 else None)
     shades = ["#f4cccc", "#d9ead3", "#cfe2f3", "#d9d2e9", "#ead1dc"]
     for k, (lo, hi, why) in enumerate(excluded_ranges(rec)):
         a, b = (xlo if lo is None else lo), (xhi if hi is None else hi)
@@ -808,6 +937,11 @@ def sigma_tot_figure(rec: dict, stem: str, colour, tf: TargetFluct | None = None
         groups = (("training", av["used"], "outside W_int (used)"),
                   ("band", av["band"], "in a window band"),
                   ("other", ~av["used"] & ~av["band"], "in W_int below its band, or set not used"))
+        Iw = np.asarray(av["I"](av["E"]), float)
+        ax.errorbar(av["E"], av["A"], xerr=3 * Iw, fmt="none", ecolor=colour, elinewidth=0.7, alpha=0.45, capsize=2.5,
+                    zorder=4, label="±3I(E): the points each average takes, [E-3I, E+3I)")
+        ax.errorbar(av["E"], av["A"], xerr=Iw, fmt="none", ecolor="k", elinewidth=3.0, alpha=0.6, capsize=0,
+                    zorder=4, label="±I(E): the averaging width (Lorentzian half-width)")
         for kind, m, lab in groups:
             if not m.any():
                 continue
@@ -816,8 +950,10 @@ def sigma_tot_figure(rec: dict, stem: str, colour, tf: TargetFluct | None = None
                         label=f"I(E) averages, {lab}: experimental ⊕ fluctuation envelope", **mk)
             ax.errorbar(av["E"][m], av["A"][m], av["stat"][m], ls="none", lw=2.6, capsize=0, zorder=6,
                         label="  experimental (pre-floor y_err propagated)", **mk)
-    ax.set_xscale("log")
-    ax.set_xlim(xlo, xhi)
+    lim = robust_ylim(y)
+    if lim is not None:
+        ax.set_ylim(*lim)
+        _outside_note(ax, y, lim)
     ax.set_xlabel("lab energy (MeV)")
     ax.set_ylabel(r"$\sigma_{\rm tot}$ (b)")
     st = status(rec)
@@ -836,5 +972,52 @@ def sigma_tot_figure(rec: dict, stem: str, colour, tf: TargetFluct | None = None
         ax.text(0.01, 0.02, "; ".join(note), transform=ax.transAxes, fontsize=8, color="0.3")
     ax.legend(fontsize=7, loc="upper left", bbox_to_anchor=(1.005, 1.0), frameon=False)
     ax.grid(alpha=0.25, which="both")
+    fig.tight_layout()
+    return fig
+
+
+# --------------------------------------------------------------------------------------------------------------------
+# the correlation of a system's sigma_tot points
+# --------------------------------------------------------------------------------------------------------------------
+
+def correlation_figure(stem: str, records: list[dict], corpus: str = "", row=None):
+    """The correlation of the used sigma_tot records' points in use (outside W_int's clear part) implied by their
+    correlated terms (``systematics.correlation``: one point per record per third of a decade, y_err on the
+    diagonal); records separated by lines and named on the y axis. None without a used point."""
+    import matplotlib.pyplot as plt
+
+    from . import systematics as S
+
+    recs = sorted([r for r in records if status(r) == "use"], key=lambda r: (energy_of(r) or 0.0, set_key(r)))
+
+    def used(r):
+        x = arrays(r)[0]
+        if row is None:
+            return np.ones(x.shape, bool)
+        return ~in_bands(x, row.int_) | in_bands(x, row.int_check)
+
+    cor = S.correlation(recs, used)
+    n = cor["E"].size
+    if not n:
+        return None
+    size = min(18.0, 6.0 + 0.03 * n)
+    fig, ax = plt.subplots(figsize=(size + 3.5, size))
+    im = ax.imshow(cor["C"], cmap="viridis", vmin=0.0, vmax=1.0, interpolation="nearest", origin="upper")
+    ticks, labels = [], []
+    for rec, a, b in cor["blocks"]:
+        ax.axhline(a - 0.5, color="w", lw=0.6)
+        ax.axvline(a - 0.5, color="w", lw=0.6)
+        E = cor["E"][a:b]
+        ticks.append(0.5 * (a + b - 1))
+        labels.append(f"{set_label(rec)} ({E.min():.3g}–{E.max():.3g} MeV)")
+    ax.set_yticks(ticks, labels, fontsize=7 if len(ticks) < 40 else 5)
+    ax.set_xticks(ticks, [str(i + 1) for i in range(len(ticks))], fontsize=7 if len(ticks) < 40 else 5)
+    ax.set_xlabel("record (numbered as on the y axis), points in energy order")
+    ax.set_ylabel("record (subentry author year, energy range), points in energy order")
+    cb = fig.colorbar(im, ax=ax, fraction=0.04, pad=0.02)
+    cb.set_label("correlation of the two points")
+    ax.set_title(f"{corpus}: σ_tot(n) on {stem_label(stem)}, correlation of the points in use implied by the "
+                 f"correlated terms\n(one point per record per third of a decade; diagonal: y_err; {n} points, "
+                 f"{len(ticks)} used records)", fontsize=10)
     fig.tight_layout()
     return fig

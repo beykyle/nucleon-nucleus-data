@@ -21,6 +21,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import tempfile
 from functools import lru_cache
 from pathlib import Path
 
@@ -80,9 +81,14 @@ def _cached(kind, proj, A, Z, compute, fn, **kw):
         return None
     y = np.asarray(fn(), float)
     CACHE.mkdir(parents=True, exist_ok=True)
-    tmp = p.with_suffix(".tmp.npz")
-    np.savez(tmp, y=y, meta=json.dumps(dict(kind=kind, proj=proj, A=A, Z=Z)))
-    tmp.replace(p)
+    fd, tmp = tempfile.mkstemp(prefix=p.stem + ".", suffix=".tmp.npz", dir=CACHE)  # unique: concurrent jobs
+    os.close(fd)
+    try:
+        np.savez(tmp, y=y, meta=json.dumps(dict(kind=kind, proj=proj, A=A, Z=Z)))
+        os.replace(tmp, p)
+    except BaseException:
+        Path(tmp).unlink(missing_ok=True)
+        raise
     return y
 
 

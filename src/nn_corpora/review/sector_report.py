@@ -866,7 +866,8 @@ def _shape_html(A: CS.Analysis, S: dict) -> str:
             "measurement of the split: the hinge is misspecified (the raw ratios above rise faster than linearly in "
             "log E) and its difference understates the split at the top. The fit again with one shape per lab family, "
             f"shared by its sets on every target: c_f · max(0, log2(E / {CS.SHAPE_E0:g} MeV)) on the averages of "
-            f"family f, c_f free (flat). Families: {esc(fam)}. On targets where the two families are the only data "
+            f"family f, c_f free (flat). Families: {esc(fam)}; both are LANSCE/WNR measurements, two setups or eras at "
+            "one facility (Finlay 1993 and Abfalterer 2001 one setup line, Pruitt 2020 a later setup). On targets where the two families are the only data "
             "above 60 MeV only their difference is fixed by the data. σ_ν with the shapes "
             f"{_pct(Fs.sig_nu)}, σ_β {_pct(Fs.sig_beta, 2)}.</p>"
             + _table(["family", "c per factor 2", f"at {E1:g} MeV"], sh_rows)
@@ -1214,7 +1215,8 @@ def write(A: CS.Analysis, out: Path) -> Path:
              f"those ranges are cut from it (flagged ranges below the floor are ignored). Normalisation groups are "
              f"kept whole: a group is a candidate if every set of it with averages passes. Greedily the group that most "
              f"raises Σ log2(length) × min(groups covering, 2) over the target's used range, i.e. two independent "
-             f"groups wherever the data allow; Finlay 1993 and Abfalterer 2001 (one LANSCE/WNR line) count as one "
+             f"groups wherever the data allow; Finlay 1993 and Abfalterer 2001 (one LANSCE/WNR setup line) count as one; "
+             f"Pruitt 2020, a later LANSCE setup, counts apart "
              f"(ties: more points per factor 2 in energy, a resolution proxy), until "
              f"a group adds less than 0.05 factor-2 or six groups; then, only where nothing chosen covers, groups that "
              f"fail only the offset criterion (fallback, marked). Each target lists the energies covered by fewer "
@@ -1242,7 +1244,7 @@ def write(A: CS.Analysis, out: Path) -> Path:
         gt = "; ".join(f"{a:.3g}–{b:.3g} MeV: {n} keep group(s), data also from {', '.join(o_)}"
                        for a, b, n, o_ in gaps) or "none"
         gap_rows.append([R.stem_plain(t), esc(gt)])
-        h.append(f"<h3>{R.stem_plain(t)}: keep list {'(' + who + ')' if who else '(none)'}</h3>"
+        h.append(f"<h3 id='keep-{t}'>{R.stem_plain(t)}: keep list {'(' + who + ')' if who else '(none)'}</h3>"
                  f"<p>Energies with fewer independent keep groups than the data allow (min(2, groups with data)): "
                  f"{esc(gt)}.</p>"
                  + _table(["set", "", "used energies (MeV)", "points", "ν̂ against the others", "slope per factor 2",

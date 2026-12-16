@@ -56,8 +56,8 @@ Z_GROSS = 5.0       #: pre-clean: a set x bin cell this far from the others is s
 DEV_LARGE = 0.10    #: a set x bin deviation this large (ratio − 1) is flagged already at |z| > 2
 FLOOR_NOW = 0.02    #: the current per-point floor (decisions); the keep rule ignores flagged ranges below it
 SHAPE_E0 = 60.0     #: MeV; the lab-family shape term starts here
-#: lab families with one shared shape above SHAPE_E0 (EXFOR entries): the LANSCE/WNR measurements of 1993 and 2001,
-#: and Pruitt 2020
+#: lab families with one shared shape above SHAPE_E0 (EXFOR entries). Both are LANSCE/WNR measurements, two setups or
+#: eras at one facility: Finlay 1993 and Abfalterer 2001 (one setup line), and Pruitt 2020 (a later setup)
 LAB_FAMILIES = {"Finlay 1993 / Abfalterer 2001": ("13569", "13753"), "Pruitt 2020": ("14661",)}
 #: σ bounds of the fit (relative)
 SIG_MIN, SIG_MAX = 1e-4, 1.0
