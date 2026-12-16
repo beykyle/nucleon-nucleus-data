@@ -262,8 +262,10 @@ def test_smoke_real_figures(tmp_path, talys_tree):
     fig = P.integral_figure("Ca_40", "neutron_total", recs["neutron_total"], pal, "elm", kd=False)
     fig.savefig(tmp_path / "int.png", dpi=40)
     plt.close(fig)
+    # some 40Ca sigma_tot set leaves a range out itself (a window trim, or the whole set); the densest one is written
+    # from one factor-2 bin below the window's band, so it may need no trim
+    assert any(P.excluded_ranges(x) for x in recs["neutron_total"])
     r = max(recs["neutron_total"], key=lambda r: len(r["data"]["x"]))
-    assert P.excluded_ranges(r)
     fig = P.sigma_tot_figure(r, "Ca_40", pal.of(r), None, "elm", compute=False)
     fig.savefig(tmp_path / "avg.png", dpi=40)
     plt.close(fig)
