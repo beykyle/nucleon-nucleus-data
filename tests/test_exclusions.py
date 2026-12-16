@@ -47,6 +47,10 @@ _GUARD = "no corpus reads this data set now; kept so that a corpus whose query a
 UNUSED_KEYS_ALLOWED: dict[tuple[str, str], str] = {
     **{("decisions.EXCLUDED", f"13569{k:03d}"): _GUARD for k in (6, 7, 15, 16)},
     ("decisions.EXCLUDED", "O0325005"): _GUARD + " (19F is in no corpus)",
+    # exfor_tools' query (curate.remove_duplicates) drops a dXS/dA data set at any energy where the same entry has
+    # dXS/dRuth data: O0889002 (a 1-angle excitation function) has 1.877 and 1.887 MeV, so these O0889003 sets are
+    # not read. The keys stay for a query that reads them again
+    **{("elm_light.READER_ONLY_DROPS", str(("O0889003", E))): _GUARD for E in (1.877, 1.887)},
 }
 
 
