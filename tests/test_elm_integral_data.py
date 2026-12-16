@@ -347,9 +347,13 @@ def test_kyle_1210_answers_in_the_written_data():
             assert not any(x.startswith("thicker sample") for x in sel["reasons"]), (sub, sel["reasons"])
     for sub in ("10721002", "41005027", "41005031", "20302008", "12715003", "13569010", "14261002"):
         assert sub in seen, sub
-    # Perey natNi thin / thick pair: the thick sample still loses the resonance region
-    (_, perey), = [v for v in seen["10342003"]]
-    assert annotate.selection(perey)["default_use_e_range_MeV"][0] == D.SELF_SHIELDING_S[-1][0]
+    # Perey natNi thin / thick pair: the thick sample still loses the resonance region, unless it is left out as
+    # preliminary data (decisions.PRELIMINARY: STATUS (PRELM), no final set compiled)
+    if "10342003" in D.PRELIMINARY:
+        assert "10342003" not in seen
+    else:
+        (_, perey), = [v for v in seen["10342003"]]
+        assert annotate.selection(perey)["default_use_e_range_MeV"][0] == D.SELF_SHIELDING_S[-1][0]
 
 
 def test_review_1210_rebuild_in_the_written_data():
